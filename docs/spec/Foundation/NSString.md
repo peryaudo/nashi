@@ -1556,6 +1556,27 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   properties of 16.0 (U+A7D3 and U+A7D5 keep their case and compare unequal to U+A7D2 and
   U+A7D4 as the target's data does for them; no conjunct joining); (b) the 17.0 properties;
   (c) a mix. Answered in O-X: (a) for the case members, the three sets and case folding.
+- A38. The lower side of the cut: every scalar Unicode 16.0 added (N28, with A32, A34 and
+  A35). The memo takes the standard library's properties for the scalars 16.0 assigns, and
+  A32 records only 52 of them, the cased letters. Which of the other 16.0 scalars the target
+  knows, for case folding, canonical order, composed sequences and the digit and letter sets,
+  is one datum per scalar and no rule gives it, so the domain is recorded whole (R68): the
+  5185 scalars whose age is 16.0 in `DerivedAge.txt` of Unicode 17.0 as Apple's official OSS
+  ships it (swiftlang/swift, `utils/gen-unicode-data/Data/17/DerivedAge.txt`; 47 ranges,
+  written in each probe), among them the marks of Kawi, Garay, Todhri and others, the decimal
+  digits of Garay, Gurung Khema, Kirat Rai and Ol Onal, and the Egyptian hieroglyph and
+  Tulu-Tigalari letters. Five probes `a38_age16_<first>_to_<last>` split the domain by count
+  and record as A34 does (the three case members, `capitalized` of two, `.letters`,
+  `.decimalDigits`, `.whitespaces`, `caseInsensitive` against the lowercased and uppercased
+  result, by runs), and the pairs that compare equal with `caseInsensitive` for each scalar
+  a case member changes against every other scalar of the probe. Five probes over the whole
+  domain record as A35 does: `a38_age16_composed_at_0_after_a`,
+  `a38_age16_composed_at_1_after_a`, `a38_age16_composed_sequences_c_then_a`,
+  `a38_age16_reorder_overlay` (U+0334, class 1) and `a38_age16_reorder_acute` (U+0301, class
+  230). Open answers, each scalar on its own: (a) the 16.0 properties (a mark joins `"a"`
+  and reorders by its class, digits are in `.decimalDigits`, letters in `.letters`, the cased
+  letters have partners and fold); (b) the target predates 16.0 for it, as for 17.0 (O-V);
+  (c) a mix. The records over the 52 can be read against A32.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
@@ -2138,14 +2159,14 @@ R62).
   version of the target's data. Every other scalar Unicode 17.0 added is answered in O-V
   (A34): unassigned for case, the three sets and case folding, and for composed sequences and
   canonical order (A35, O-W). The scalars of age 16.0 or earlier whose properties 17.0
-  changed keep those of 16.0 for case, the three sets and case folding (A37, O-X). Still not
-  probed for the 52: case folding (`compare(_:options:)` with
-  `caseInsensitive` of each scalar against each result A32 records for it), canonical
-  decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`
-  of each against itself decides nothing), and `.decimalDigits`; and all of these for every
-  other scalar the standard library leaves unassigned, of which this memo has no list that
-  an official source gives. Inputs: `rangeOfCharacter(from:)` with `.letters` and
-  `.decimalDigits`, and the three case members, over every scalar of the ranges of A11.
+  changed keep those of 16.0 for case, the three sets and case folding (A37, O-X). Every
+  other scalar of age 16.0 is asked in A38 (case members, the three sets, case folding,
+  composed sequences, canonical order), and not yet answered by an oracle run. Still not
+  probed: canonical decompositions (`decomposedStringWithCanonicalMapping` is not of this
+  area; `compare(_:)` of a scalar against itself decides nothing), and, for scalars of age
+  15.1 or earlier, any property other than those of A37 and the ranges of A11. Inputs:
+  `rangeOfCharacter(from:)` with `.letters` and `.decimalDigits`, and the three case
+  members, over every scalar of the ranges of A11.
 - N29. The numbers `CFStringGetTypeID()` and `CFGetTypeID(_:)` answer (Not in this area): no
   page documents them and no golden records them. Nashi numbers its CoreFoundation types
   from 1 in its own order, and `CFGetTypeID(_:)` of every string, of Foundation's class or a
