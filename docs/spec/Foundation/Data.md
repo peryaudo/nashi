@@ -477,9 +477,10 @@ an implementation follows them (PROMPT.md §3).
   `NSMutableData()` and `Data() as NSData`: record whether `UInt(bitPattern: n.bytes)` is 0.
   [NSm] says nil and declares a non-optional pointer; [SF] returns a fixed non-null placeholder
   from the bridged subclass when the storage has no bytes.
-  Also `NSMutableData(bytes:length:)` with a non-nil pointer and length 0.
+  Also `NSMutableData(bytes:length:)` with a non-nil pointer and length 0, and with a nil pointer
+  and length 0 (length and an append of two bytes).
   Probes: `nsdata_bytes_zero_length`, `nsmutabledata_bytes_zero_length`, `bridge_empty_bytes`,
-  `nsmutabledata_bytes_length_zero_nonnil_pointer`.
+  `nsmutabledata_bytes_length_zero_nonnil_pointer`, `nsmutabledata_init_nil_zero_length_append`.
 - N2. `init(bytes:length:)`: that it copies (overwrite the source after the call and read the
   object: old or new bytes); a `nil` pointer with length 0 (`length` 0, or the process ends);
   whether `NSData(bytes: p, length: 3) is NSMutableData`, and the same for
@@ -608,7 +609,9 @@ records, except where noted.
   `length` 0), and `Data() as NSData` does (`bridge_empty_bytes`). The sentence of the page
   holds for the immutable class only. `NSMutableData(bytes:length:)` with a non-nil pointer and
   length 0 has a non-null `bytes` too and appends to `length` 1
-  (`nsmutabledata_bytes_length_zero_nonnil_pointer`).
+  (`nsmutabledata_bytes_length_zero_nonnil_pointer`). `NSMutableData(bytes: nil, length: 0)`
+  has `length` 0 and, after an append of `[7, 8]`, `length` 2 and the bytes `[7, 8]`
+  (`nsmutabledata_init_nil_zero_length_append`).
 - N2: the object keeps the old bytes after the source is overwritten
   (`nsdata_init_bytes_length_copies`: `[1, 1, 1]`); a nil pointer with length 0 gives `length` 0
   (`nsdata_init_nil_zero_length`); `NSData(bytes:length:)` is not an `NSMutableData` and
