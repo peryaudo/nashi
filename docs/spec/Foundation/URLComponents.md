@@ -17,6 +17,8 @@ pages are cited by URL and not quoted. The pinned oracle is iOS 26.2 (`oracle/OR
 | OSS | Apple's swift-foundation, https://github.com/swiftlang/swift-foundation/blob/release/6.2/Sources/FoundationEssentials/URL/URLComponents.swift (read only to see which setters end in a fatal error; no behavior below is taken from it without being marked OSS) |
 | D-ref-item | https://developer.apple.com/documentation/foundation/nsurlqueryitem/init(name:value:) , `…/nsurlqueryitem/name` , `…/nsurlqueryitem/value` , https://developer.apple.com/documentation/foundation/nscopying/copy(with:) |
 | OSS-pin | the same file at the commit Nashi vendors (ADR-0041), https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/URL/URLComponents.swift , and the table of allowed characters in `URLParser.swift` beside it; in the repository under `ThirdParty/swift-foundation` |
+| D-ref-members | the member pages of `NSURLComponents`, `https://developer.apple.com/documentation/foundation/nsurlcomponents/<member>`; the exact URLs are the `url` fields of the `NSURLComponents.*` entries in `api-docs/Foundation.json` (fetched 2026-12-08) |
+| OSS-objc | swift-foundation's `URLComponents_ObjC.swift` at the pinned commit, https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/URL/URLComponents_ObjC.swift , in the repository under `ThirdParty/swift-foundation` |
 | RFC | RFC 3986, which D-type names as the grammar the type follows: https://www.rfc-editor.org/rfc/rfc3986 |
 
 M1, before the first oracle run (historical)
@@ -313,6 +315,40 @@ holdout set.
   `NSStringFromClass_private_class`, `NSStringFromClass_generic_class`,
   `NSStringFromClass_NSObject_subclasses`, `NSStringFromClass_framework_classes`.
 
+- U31. The members of `NSURLComponents` beyond `init()` and `copy(with:)` (T4). [D-ref-members]
+  pairs each with the structure's member of the same name; [OSS-objc] has the object that
+  `NSURLComponents()` makes (`_NSSwiftURLComponents`, A28) answer each by its held
+  `URLComponents`: the text getters and setters as the value's, `path` set to `nil` storing the
+  empty path, `port` as the value's port boxed in an `NSNumber` (and set through its `intValue`),
+  each `rangeOf…` as the value's range measured in UTF-16 units of `string` with
+  `{NSNotFound, 0}` when `string` or the range is `nil`, and `init?(string:)` and
+  `init?(url:resolvingAgainstBaseURL:)` failing where the value's `init?(string:)` fails, the
+  latter parsing the URL's `absoluteString` when `resolve` is true and its `relativeString`
+  otherwise. None of it is observed. Unspecified: confirm with a probe:
+  - (a) whether each getter of an object equals the value's member for the same input string
+    (inputs: `https://u:p@h.example:8080/a%20b?q=1&r#f`, `mailto:a@b`, `//h/p`, the empty string),
+    and `rangeOfHost` and `rangeOfPort` of the first as `location`/`length` pairs, and of a
+    string with non-ASCII host `https://例え.jp/` (UTF-16 against the value's `String.Index`);
+  - (b) what a setter does with input the value's percent-encoded setter rejects: a scheme `1a`,
+    a port `-1` (`NSNumber(value: -1)`), `percentEncodedUser` `a b` and `percentEncodedHost`
+    `[`. Open answers: the property keeps its old value, takes `nil`, takes the text, or the
+    process ends (bounded by a probe that records `before` ahead of the assignment and `after`
+    following it);
+  - (c) whether `NSURLComponents(string: "a b")` is `nil` while
+    `NSURLComponents(string: "a b", encodingInvalidCharacters: true)` is not, and what the latter's
+    `percentEncodedPath` is;
+  - (d) whether `NSURLComponents(url:resolvingAgainstBaseURL:)` of
+    `URL(string: "b", relativeTo: URL(string: "https://h/a/"))` gives `string` `https://h/a/b` for
+    `true` and `b` for `false`;
+  - (e) whether the spelling `NSURLComponents(URL:resolvingAgainstBaseURL:)` compiles at all
+    for a Swift caller on the oracle: [D-ref-members] lists it twice under that name, once as a
+    designated and once as a convenience initializer imported from the class's factory method,
+    beside the lower-case `init?(url:resolvingAgainstBaseURL:)`; open answers: it builds and
+    behaves as the lower-case one, it builds with a deprecation or renaming warning, or the
+    compiler rejects it as unavailable (a compile probe's diagnostic tells them apart);
+  - (f) whether `port` returns a new `NSNumber` each read or the one set (the page declares it
+    `@NSCopying`): `===` of two reads after `c.port = n`, and `c.port === n`.
+
 ## Answered by the oracle run
 
 Each line states only what the named public golden under
@@ -534,8 +570,8 @@ No public golden records these; each stays open until a probe with the stated in
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6 to N8 are now the items U27 to U29 (A27 to A29). The members
-  of the two classes `api-docs` does not transcribe stay unprobed (see "On the target").
+- N6 to N8 are now the items U27 to U29 (A27 to A29). The members of `NSURLComponents` that
+  T4 transcribes have no probe and no golden: U31.
 - N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
   only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
   `final class Sub: NSURLComponents {}`, `NSStringFromClass` of the class of the result taken as
@@ -706,9 +742,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   [OSS-pin] holds the conformances and the bridging members only in the part compiled for Apple's
   own framework, so the target's build has neither. Declared now in
   `Sources/Foundation/URLComponents/URLComponents.swift`, every body `nashiUnimplemented`:
-  - `NSURLComponents`: the class and `copy(with:)`. Its other members ([D-ref] lists the same
-    initializers and properties as the structure, with `port` an `NSNumber?`) stay untranscribed
-    (`membersTranscribed: false`), as in M1.
+  - `NSURLComponents`: the class and `copy(with:)`. Its initializers and properties are
+    transcribed since T4.
   - `NSURLQueryItem`: the class, `init(name:value:)`, the read-only `name` and `value`, and
     `copy(with:)` [D-ref-item]. Its page also lists `NSSecureCoding` with `init(coder:)`; those
     are not declared and not transcribed (`docs/known-gaps.md`): the target has no `NSCoder`
@@ -763,6 +798,30 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   `url_password_unescaped_colon` and `url_password_escaped_colon` of this area judge that change
   (and the holdout's copy of U29), once their goldens are committed; listing `Foundation/URL`
   belongs to that area's own item.
+- T4. The initializers and properties of `NSURLComponents` ([D-ref-members]) are transcribed
+  into `api-docs` (32 entries, each with `compileProbe` null until its compile probe exists) and
+  declared in `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` in an extension of
+  the class, every body `nashiUnimplemented("NSURLComponents.<member>")`. Their behavior is U31.
+  Notes for the implementer:
+  - The declarations sit in an extension, so a program's own subclass cannot override them; on
+    the oracle they are open members of an Objective-C class. Moving them into the class body
+    (as `open`) is the implementer's, together with their bodies.
+  - The initializers are declared `convenience`; [D-ref-members] does not say which are
+    designated, except that it lists one `init(URL:resolvingAgainstBaseURL:)` page as
+    `convenience`. With `init()` the one designated initializer (A28, N10), a subclass that writes
+    a designated initializer of its own does not inherit them. [OSS-objc] overrides
+    `init?(string:)` and `init?(url:resolvingAgainstBaseURL:)` in `_NSSwiftURLComponents`, which
+    on Apple's side makes them designated or at least overridable; no golden says whether a
+    subclass inherits them.
+  - `init?(URL:resolvingAgainstBaseURL:)`: two pages share this Swift name (one designated, one
+    convenience, both from the factory method); one entry and one declaration stand for both
+    (U31 e).
+  - `port`: the page marks it `@NSCopying`, which Swift accepts only on stored properties; the
+    declaration leaves it out, and `api-docs` records the declaration without it (U31 f).
+  - `percentEncodedHost` is deprecated at 27.3 on every platform, as is the structure's member;
+    the declaration says so with `@available(…, deprecated: 27.3)`.
+  - `url(relativeTo:)` and `string`, `url` and the `rangeOf…` are read-only; the rest are
+    read-write, as [D-ref-members] states.
 - T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
   baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. The
   area is listed in `conformance/TARGET_AREAS.txt` since the item `Foundation/URLComponents`, so
