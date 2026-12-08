@@ -643,7 +643,9 @@ them as checks:
   `indexGreaterThanIndex(NSNotFound)` on `{2, 3}`.
 - A left shift drops an index it would move below 0, the only rule `h3_left_past_zero` (empty
   after `{2, 3}` at 2 by -5) is one datum of; the inputs that settle it are `{1, 6, 9}` at 6
-  by -7 (dropped: `{2}`; clamped: `{0, 2}`) and `{1, 4, 5}` at 4 by -6.
+  by -7 (dropped: `{2}`; clamped: `{0, 2}`; public probe `h3_left_past_zero_keeps_below`) and
+  `{1, 4, 5}` at 4 by -6 (holdout twin); both await an oracle run, and the implementation's rule
+  is not to be relied on until their goldens exist.
 - A negative start index moves nothing for a negative delta either, as for a positive one
   (`h6_negative_argument`); the input is `{1, 2}` at -3 by -1.
 - `getIndexes` with a negative `maxCount` copies nothing and leaves the range; the input is
@@ -846,7 +848,10 @@ respelled (below), the same run in the worktree (2026-12-08) printed 276 of 282 
 respelled getIndexes probe is NO_GOLDEN until the oracle records it again, and
 `s6_concurrent_indexes` is quarantined.
 
-Answers to the review of these six:
+Answers to the review of these six (the first answer below is withdrawn: the probe text the
+golden was recorded from is restored, so `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
+spells `NSRangePointer?` again; the target not declaring that alias is a gap of the target, for
+`docs/known-gaps.md`):
 
 - `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` now spells the third parameter
   `UnsafeMutablePointer<NSRange>?`, the type `NSRangePointer` aliases, so it no longer needs an
