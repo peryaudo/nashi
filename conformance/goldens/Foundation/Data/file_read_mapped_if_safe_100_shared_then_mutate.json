@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/file_read_mapped_if_safe_100_shared_then_mutate",
+  "records": [
+    {
+      "key": "valueHead",
+      "kind": "value",
+      "value": [200, 1, 2]
+    },
+    {
+      "key": "otherHead",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "fileHead",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "fileCount",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70483db5fb6f2202c2c71cb825631c339ece9b8c8219dc4bbab8edcefab4ae80"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Data/option_raw_values_writing_file_protection",
+  "records": [
+    {
+      "key": "noFileProtection",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "completeFileProtection",
+      "kind": "value",
+      "value": 536870912
+    },
+    {
+      "key": "completeFileProtectionUnlessOpen",
+      "kind": "value",
+      "value": 805306368
+    },
+    {
+      "key": "completeFileProtectionUntilFirstUserAuthentication",
+      "kind": "value",
+      "value": 1073741824
+    },
+    {
+      "key": "fileProtectionMask",
+      "kind": "value",
+      "value": 4026531840
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f56afc7e5b6c4815d54dc753b9af163480bf7b3ac446d8466e77662db383484"
+}

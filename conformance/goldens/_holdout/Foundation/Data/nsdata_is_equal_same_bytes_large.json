@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_is_equal_same_bytes_large",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7e95aa1c7cc4e68db87d636702e25248385e168250ddb76604bd5d63fbcb797"
+}

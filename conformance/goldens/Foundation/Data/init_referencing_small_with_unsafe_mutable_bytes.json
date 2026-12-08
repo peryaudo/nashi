@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_referencing_small_with_unsafe_mutable_bytes",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [9, 2, 3]
+    },
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ff0715a925b760f653e44a9363117de7276c3290b84dbb5900768f40865558b"
+}

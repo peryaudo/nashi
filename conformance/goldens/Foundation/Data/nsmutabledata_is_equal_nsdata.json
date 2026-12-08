@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Data/nsmutabledata_is_equal_nsdata",
+  "records": [
+    {
+      "key": "mutableEqualsImmutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutableEqualsMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutableEqualsData",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f864d0dbd2614f2c10eaf0193e222e4df345f928b680fb4f071f7e0a19891302"
+}

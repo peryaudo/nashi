@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_same_bytes",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2e5de558c780473e44af884d11b88f4be67c119bf6710492ab1d46a94765829"
+}

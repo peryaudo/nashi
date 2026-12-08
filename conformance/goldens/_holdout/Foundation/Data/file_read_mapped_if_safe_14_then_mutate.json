@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/file_read_mapped_if_safe_14_then_mutate",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [200, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    },
+    {
+      "key": "file",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1ab068c5f6307a56d4cf0fd4aa97a35a6d82d2cd0e92c721ef56127a3d8e0e6"
+}

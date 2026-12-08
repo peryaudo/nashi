@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_100_differ_at_79",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd24082903c7c24d62ddb29b5af3e0bbb52632a5a26401ec0e4b97d0ca17b1c0"
+}

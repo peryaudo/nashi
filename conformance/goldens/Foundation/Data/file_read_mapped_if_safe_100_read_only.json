@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/file_read_mapped_if_safe_100_read_only",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "head",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 99
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd342485ebcc13d6a239e176134c6b9a8d92e19c04dabeb33e8b9eb71c5b5a0a"
+}

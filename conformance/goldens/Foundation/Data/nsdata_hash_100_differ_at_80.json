@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_100_differ_at_80",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88be0b4e367e78b388f628bec23a83ce7616401e091aab8e7b2099482815fbc"
+}

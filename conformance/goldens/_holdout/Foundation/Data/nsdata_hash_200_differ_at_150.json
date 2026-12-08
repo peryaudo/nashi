@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_200_differ_at_150",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5012b6cc05eeb34bdb90780d14a14f57bddb7bbbc748ab733c2a627e9cc1a943"
+}

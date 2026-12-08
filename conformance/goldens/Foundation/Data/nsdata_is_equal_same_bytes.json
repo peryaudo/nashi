@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsdata_is_equal_same_bytes",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqualReversed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a4b923cb365e742f27a0827e6ef48763244489684d67ed3e39406b616711708"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsdata_is_equal_different_bytes",
+  "records": [
+    {
+      "key": "lastByteDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengthDiffers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bothEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae69a58082a66a69ccb06ecaa7a977f407702707e45222bf02d298607c720416"
+}

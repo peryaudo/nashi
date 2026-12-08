@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_differ_length",
+  "records": [
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d8421359567a0a52bdbd33abb63b36abb9641c3f153bbf886a32b98597e1c5"
+}

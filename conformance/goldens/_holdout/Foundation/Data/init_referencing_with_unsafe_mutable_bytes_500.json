@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/init_referencing_with_unsafe_mutable_bytes_500",
+  "records": [
+    {
+      "key": "valueMiddle",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "referenceMiddle",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b09c78a3c60d5766bcf03cb2d2b66bc9833790e70bf830b83643c1efb60db83"
+}

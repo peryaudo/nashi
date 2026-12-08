@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_value_small",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "three",
+      "kind": "value",
+      "value": 291
+    },
+    {
+      "key": "fourteen",
+      "kind": "value",
+      "value": 179235518
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e70e09247480e21975e189ad1a1c329811dd10574260cfa21ecaa911fa22e37"
+}

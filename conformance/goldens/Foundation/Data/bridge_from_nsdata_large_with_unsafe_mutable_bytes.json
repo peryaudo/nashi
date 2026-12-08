@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Data/bridge_from_nsdata_large_with_unsafe_mutable_bytes",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "valueLast",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "referenceLast",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7f568362d6b28ab740687af197634b8951e02ba463e3a26b5251d1017fb4b62"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Data/init_referencing_large_with_unsafe_mutable_bytes",
+  "records": [
+    {
+      "key": "valueFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "valueLast",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "referenceFirst",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "referenceLast",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "referenceLength",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbeba6ea0fbad19e721b00f09bdb6cf0e3535f0827c26d8a05c5b2ca4c170e6e"
+}

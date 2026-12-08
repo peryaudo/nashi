@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Data/nsdata_hash_value_100",
+  "records": [
+    {
+      "key": "nsdata",
+      "kind": "value",
+      "value": 192585359
+    },
+    {
+      "key": "nsmutabledata",
+      "kind": "value",
+      "value": 192585359
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec5667eb8c7a026c8bb28c5def199e337cf4404160a907eaa87bbe1a10206a2b"
+}
