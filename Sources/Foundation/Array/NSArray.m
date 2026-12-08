@@ -205,13 +205,16 @@ static NSInteger compareBySelector(id one, id other, void *context) {
     _capacity = capacity;
 }
 
+// The new element is retained before the bounds are read and the storage is touched, so that
+// what its retain runs finds the array whole and its count current.
 - (void)insertObject:(id)anObject atIndex:(NSUInteger)index {
+    [anObject retain];
     if (anObject == nil || index > _count) {
         NASHI_UNIMPLEMENTED("NSMutableArray.insert(_:at:)");
     }
     [self makeRoom];
     memmove(&_objects[index + 1], &_objects[index], (_count - index) * sizeof(id));
-    _objects[index] = [anObject retain];
+    _objects[index] = anObject;
     _count++;
     _mutations++;
 }
@@ -242,12 +245,14 @@ static NSInteger compareBySelector(id one, id other, void *context) {
     }
 }
 
+// Retained first for the same reason as in insertObject:atIndex:.
 - (void)replaceObjectAtIndex:(NSUInteger)index withObject:(id)anObject {
+    [anObject retain];
     if (anObject == nil || index >= _count) {
         NASHI_UNIMPLEMENTED("NSMutableArray.replaceObject(at:with:)");
     }
     id replaced = _objects[index];
-    _objects[index] = [anObject retain];
+    _objects[index] = anObject;
     _mutations++;
     [replaced release];
 }

@@ -97,6 +97,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Calendar/Internationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
 - `Sources/Foundation/Calendar/Internationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
 
+- `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation`
 - `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Bridge/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
