@@ -59,6 +59,11 @@ open class DateFormatter: Formatter {
             nashiDateFormatterRefused("udat_open", status)
         }
         defer { swift_udat_close(format) }
+        // For a calendar keyword it does not hold, ICU opens its default calendar without an error.
+        guard let opened = swift_ucal_getType(swift_udat_getCalendar(format), &status), status.rawValue <= U_ZERO_ERROR.rawValue,
+              String(cString: opened) == calendar.identifier.cldrIdentifier else {
+            nashiDateFormatterRefused("ucal_getType", status)
+        }
         guard let weeks = swift_ucal_clone(swift_udat_getCalendar(format), &status), status.rawValue <= U_ZERO_ERROR.rawValue else {
             nashiDateFormatterRefused("ucal_clone", status)
         }
@@ -66,10 +71,11 @@ open class DateFormatter: Formatter {
         swift_ucal_setAttribute(weeks, UCAL_FIRST_DAY_OF_WEEK, Int32(calendar.firstWeekday))
         swift_ucal_setAttribute(weeks, UCAL_MINIMAL_DAYS_IN_FIRST_WEEK, Int32(calendar.minimumDaysInFirstWeek))
         swift_udat_setCalendar(format, weeks)
-        // ICU drops a fraction of a millisecond. As CFDateFormatterCreateStringWithAbsoluteTime
+        // ICU floors to the millisecond, so adding half a millisecond rounds to the nearest one,
+        // a tie toward +infinity. As CFDateFormatterCreateStringWithAbsoluteTime
         // (swift-corelibs-foundation, CFDateFormatter.c) does, the 1970 offset is added in seconds
-        // before scaling and half a millisecond after (goldens of Foundation/JSONEncoder
-        // date_formatted_fraction_* and Foundation/DateFormatter/string_from_fraction_*).
+        // before scaling (goldens of Foundation/JSONEncoder date_formatted_fraction_* and
+        // Foundation/DateFormatter/string_from_fraction_*).
         let instant = (date.timeIntervalSinceReferenceDate + 978_307_200) * 1000 + 0.5
         var buffer = [UChar](repeating: 0, count: 64)
         var length = swift_udat_format(format, instant, &buffer, Int32(buffer.count), nil, &status)

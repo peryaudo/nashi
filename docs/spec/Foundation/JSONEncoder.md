@@ -345,6 +345,11 @@ the documentation permits (PROMPT.md §3):
 - Misuse of the encoder a value is handed: a second value written into a single-value
   container, or a container of another kind asked for after one was written to. The pages of
   this area name no outcome, and no oracle run has shown one; it stays open until a probe asks.
+- `.formatted` with a formatter whose calendar the target's ICU date format does not hold
+  (on the toolchain checked, any identifier whose opened calendar type differs from the one
+  asked for). The simulator gives text in that calendar; Nashi traps with
+  `nashiUnimplemented("DateFormatter.string(from:)")`. A probe that formats a date under each
+  `Calendar.Identifier` would settle which identifiers the target must serve.
 - The order of keys without `.sortedKeys`, of a struct or of a dictionary with several keys.
   Oracle observation: the three oracle runs of `encode_struct_key_order_unsorted` did not agree
   and it is quarantined (`conformance/quarantine.txt`), so the order varies per run. Every other
@@ -546,12 +551,16 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   `calendar`, the time zone's identifier, and the calendar's first weekday and minimum days in
   the first week to ICU's date format (UTS #35 [DFG]); a change made to the formatter after the
   assignment shows in the output, as `date_formatted_formatter_changed_later` records ("01").
-  When ICU refuses the settings the call is a trap.
+  When ICU refuses the settings the call is a trap, and so is a calendar whose identifier ICU's
+  date format does not hold: ICU then opens its default calendar without an error, so
+  `string(from:)` compares the opened calendar's type (`ucal_getType`) with the identifier asked
+  for and traps when they differ.
 - A fraction of a second beyond what the pattern shows is rounded, not cut: the golden of
   `date_formatted_fraction_rounds` (iOS simulator) records `["02.000"]` for 1.9996 s and
   `["02.568"]` for 2.5678 s under `ss.SSS`, and `["03.12"]` for 3.1234 s under `ss.SS`. ICU
-  drops a fraction of a millisecond, so `string(from:)` rounds the instant to the nearest
-  millisecond before ICU formats it. A pattern of fewer than three `S` rounds to its own
+  floors the instant to the millisecond, so `string(from:)` adds half a millisecond before ICU
+  formats it: the instant goes to the nearest millisecond, a tie toward +infinity (not away from
+  zero), as the source and the golden named below for -1.0625 s decide. A pattern of fewer than three `S` rounds to its own
   digits: the public golden of Foundation/DateFormatter/string_from_fraction_rounding_per_width
   records `05.5|05.56|05.568`. The ties and the dates before 1970 are probed in
   `date_formatted_fraction_tie_after_1970` (1.0625 s, 1.9995 s), `date_formatted_fraction_tie_before_1970`
