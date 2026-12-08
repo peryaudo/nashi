@@ -10,6 +10,9 @@
 // a hash table: a key goes to the bucket of its hash modulo the number of buckets, or the next
 // free one after it, and the table grows by the sizes of NSArray.m when it is full. The keys
 // come out in the order of their buckets, which is the order the oracle lists (A2, A3, T3, T9).
+// When the table grows, shrinks or is made again is adapted from CoreFoundation's hash tables
+// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashAddValue and __CFBasicHashRemoveValue).
 //
 // The answers the oracle gave where the pages say nothing: of keys that are equal, the first
 // one given at creation stays, with its value (C1, C2); setting a value for a key that is there

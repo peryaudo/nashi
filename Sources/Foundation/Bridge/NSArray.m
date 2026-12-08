@@ -201,10 +201,10 @@ NSArray *_NashiNewArray(const id *objects, NSUInteger count) {
 }
 
 // The number of buckets of a hash table and the number of entries it holds before it grows, by
-// the index of its size: the two tables of CoreFoundation's hash tables
-// (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFBasicHash.c,
-// __CFBasicHashTableSizes and __CFBasicHashTableCapacities), as far as a table in memory can
-// reach. The oracle's dictionaries list their keys in the order of buckets of tables of 3, 7 and
+// the index of its size: adapted from the two tables of CoreFoundation's hash tables
+// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashTableSizes and
+// __CFBasicHashTableCapacities), as far as a table in memory can reach. The oracle's dictionaries list their keys in the order of buckets of tables of 3, 7 and
 // 13 buckets (docs/spec/Foundation/NSDictionary.md, A2, A3, T3, T9).
 static const NSUInteger hashTableBuckets[] = {
     0, 3, 7, 13, 23, 41, 71, 127, 191, 251, 383, 631, 1087, 1723, 2803, 4523, 7351, 11959, 19447,
