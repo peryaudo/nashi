@@ -31,7 +31,9 @@ The oracle has run for U1 to U30: each of their public probes has a golden under
 `conformance/goldens/Foundation/URLComponents/`, except `NSURLComponents_subclass_designated_init`
 and `NSURLComponents_subclass_inherited_init`, for which the oracle run left none (N10); the
 two `NSURLComponents_subclass_*_init_type` probes added after that run have goldens from the
-oracle's second run. The
+oracle's second run. The oracle's third run, after `NSURLComponents_subclass_copy_class_name` and
+the two `NSURLComponents_subclass_*_init_convert` probes were added, left no golden for any of the
+three (N9, N10). The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -494,7 +496,9 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   object the inherited `init()` makes is exactly of that subclass and is an `NSURLComponents`
   (`NSURLComponents_subclass_inherited_init_type`), and so is the object a designated
   initializer of the subclass's own makes after calling `super.init()`
-  (`NSURLComponents_subclass_designated_init_type`).
+  (`NSURLComponents_subclass_designated_init_type`). The third run left no golden for
+  `NSURLComponents_subclass_copy_class_name`, `NSURLComponents_subclass_inherited_init_convert`
+  and `NSURLComponents_subclass_designated_init_convert` (N9, N10).
 - A29 (U29). `http://u:a:b@h` parses through `init(string:)` and through
   `init(string:encodingInvalidCharacters: false)` with the encoded user `u`, the encoded password
   `a:b` and `string` as given (`init_string_password_unescaped_colon`,
@@ -531,7 +535,12 @@ No public golden records these; each stays open until a probe with the stated in
   only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
   `final class Sub: NSURLComponents {}`, `NSStringFromClass` of the class of the result taken as
   `AnyObject`, and whether that is `NSNull`: that probe is `NSURLComponents_subclass_copy_class_name`
-  (no golden until the oracle runs it). Until then the copy is `nashiUnimplemented`.
+  (no golden: the oracle's third run left none). ProbeKit writes no golden for a probe that
+  stops (`conformance/ProbeKit/README.md`), so the run did not record the probe's end; which of
+  its statements stopped it is not recorded, and the copy itself returned in
+  `NSURLComponents_subclass_copy_type`. The copy stays `nashiUnimplemented`; settling N9 needs the
+  oracle job's report of how that probe stopped, or a probe that records the class through a
+  call the oracle completes.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
   designated initializer of its own that calls `super.init()`, and the conversion of either
   object to `URLComponents` (`NSURLComponents_subclass_inherited_init`,
@@ -549,8 +558,14 @@ No public golden records these; each stays open until a probe with the stated in
   `URLComponents` and records only whether the conversion returned, before any read of the
   value: `NSURLComponents_subclass_inherited_init_convert` and
   `NSURLComponents_subclass_designated_init_convert` record `built` before and `converted` after
-  the conversion, and no `tag` read, so a golden with `built` only names the conversion as the
-  call that ended the process. They need an oracle run; the two older probes stay until then.
+  the conversion, and no `tag` read. The oracle's third run left no golden for either. That does
+  not give the "golden with `built` only" this item planned: ProbeKit writes no golden for a
+  probe that stops (`conformance/ProbeKit/README.md`), so no golden can hold `built` without
+  `converted`. With the `…_type` goldens it narrows the call that did not complete to the
+  conversion `s as NSURLComponents as URLComponents`, but no golden records that, and the target
+  keeps its reading (the conversion returns the empty value) until the oracle job's report of
+  how the probes stopped, which belongs under an "Ended the process" section with the removal of
+  the probes under PROMPT.md §7.2, settles it. The four probes without a golden stay until then.
 - N11. The copy of an object of a program's own subclass of `NSURLQueryItem`: no probe. It gives
   an `_NSSwiftURLQueryItem` with the same name and value, the documented copy; settled by a probe
   like N9's for `NSURLQueryItem(name:value:)` in a subclass.
