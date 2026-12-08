@@ -15,11 +15,22 @@ pages are cited by URL and not quoted. The pinned oracle is iOS 26.2 (`oracle/OR
 | D-ref | https://developer.apple.com/documentation/foundation/nsurlcomponents , https://developer.apple.com/documentation/foundation/nsurlqueryitem , https://developer.apple.com/documentation/foundation/referenceconvertible |
 | D-swift | the requirement pages of the Swift protocols the types conform to, under https://developer.apple.com/documentation/swift/ (`customstringconvertible/description`, `customdebugstringconvertible/debugdescription`, `customreflectable/custommirror`, `hashable/hash(into:)`, `equatable/==(_:_:)`, `encodable/encode(to:)`, `decodable/init(from:)`) |
 | OSS | Apple's swift-foundation, https://github.com/swiftlang/swift-foundation/blob/release/6.2/Sources/FoundationEssentials/URL/URLComponents.swift (read only to see which setters end in a fatal error; no behavior below is taken from it without being marked OSS) |
+| D-ref-item | https://developer.apple.com/documentation/foundation/nsurlqueryitem/init(name:value:) , `…/nsurlqueryitem/name` , `…/nsurlqueryitem/value` , https://developer.apple.com/documentation/foundation/nscopying/copy(with:) |
+| OSS-pin | the same file at the commit Nashi vendors (ADR-0041), https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/URL/URLComponents.swift , and the table of allowed characters in `URLParser.swift` beside it; in the repository under `ThirdParty/swift-foundation` |
 | RFC | RFC 3986, which D-type names as the grammar the type follows: https://www.rfc-editor.org/rfc/rfc3986 |
+
+M1, before the first oracle run (historical)
 
 No oracle observation exists yet for this area; every line marked "Unspecified" is to be settled
 by the golden of the probe named beside it, and where a golden and a page disagree the golden
 decides (PROMPT.md §3).
+
+M4
+
+The oracle has run: every public probe of the area has a golden under
+`conformance/goldens/Foundation/URLComponents/`. "Answered by the oracle run" states what they
+record, item by item of "Unspecified"; where a golden and a page disagree the golden decides
+(RULEBOOK R2). What no public golden records is under "Not probed".
 
 ## Scope
 
@@ -33,9 +44,11 @@ decides (PROMPT.md §3).
   the two types; they are recorded in `api-docs` with `requirementOf` and the protocol's page.
 - `Copyable`, `Escapable`, and `SendableMetatype` are also listed on the type pages; every struct
   has them without a declaration, so `api-docs` carries no entry for them.
-- Out: the members of `NSURLComponents` and `NSURLQueryItem`. The two classes are in `api-docs` at
-  type level only (`membersTranscribed: false`), because `ReferenceConvertible.ReferenceType` names
-  them; they need the Objective-C runtime of M2 and belong to an area of their own.
+- Out: the members of `NSURLComponents`, and of `NSURLQueryItem` its coding. The two classes are
+  in `api-docs` because `ReferenceConvertible.ReferenceType` names them, with
+  `membersTranscribed: false`; since M4 `api-docs` also carries `copy(with:)` of both, the
+  initializer and two properties of `NSURLQueryItem`, and the bridging members of the two
+  structures ("On the target", T1).
 - `URL` itself is the area `Foundation/URL`. Probes here use `URL(string:)`,
   `URL(string:relativeTo:)`, `absoluteString`, `relativeString`, `relativePath`, and `baseURL` only
   to observe what `URLComponents` produced.
@@ -204,6 +217,161 @@ holdout set.
 - U21. Value semantics of both structs (a copy does not follow later changes). Probes:
   `copy_is_independent`, `URLQueryItem_copy_is_independent`.
 
+## Answered by the oracle run
+
+Each line states only what the named public golden under
+`conformance/goldens/Foundation/URLComponents/` records (iOS 26.2), with the probe's input. `F` is
+the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2Fx`. Ranges are
+`[lower, upper]` offsets into `string`.
+
+- A1 (U1). `init(string:)` gives `nil` for `1http://example.com` (`init_string_scheme_starting_with_digit`)
+  and for `http://[::1/x` (`init_string_unclosed_bracket`). It gives a value for the empty string
+  (`init_string_empty`: no scheme, host, query or fragment, empty path, `string` empty), for
+  `http://example.com/a b` (`init_string_space`: `string` is `http://example.com/a%20b`), for
+  `http://example.com/%zz` (`init_string_invalid_percent`: `percentEncodedPath` is `/%25zz`), for
+  `http://example.com/#a#b` (`init_string_second_number_sign`: `percentEncodedFragment` is `a%23b`)
+  and for `http://bücher.example/` (`init_string_non_ascii_host`).
+- A2 (U2). `init(string:)` therefore encodes what is not valid, as `encodingInvalidCharacters: true`
+  does. With `false`, a string with spaces gives `nil` (`init_encoding_false_spaces`) and `F`
+  parses as with the one-argument form (`init_encoding_false_valid`). With `true`:
+  `http://example.com/100%` has `percentEncodedPath` `/100%25` (`init_encoding_true_lone_percent`);
+  spaces in path, query and fragment each become `%20` (`init_encoding_true_spaces`); a non-ASCII
+  host becomes its IDNA form and non-ASCII path and query text becomes UTF-8 escapes
+  (`init_encoding_true_non_ascii`).
+- A3 (U3). `URLComponents()`: every optional component and `queryItems` are `nil`, `path` is empty
+  (`init_empty_defaults`); `string` is the empty string (`init_empty_string`); `url` is not `nil`
+  and its `absoluteString` is empty (`url_empty_components`); the value equals
+  `URLComponents(string: "")` (`init_empty_equals_empty_string`).
+- A4 (U4). Case is kept and significant: `HTTP://example.com/` and `http://example.com/` are not
+  equal (`equatable_scheme_case`); `string` of `http://example.com/%7Euser/%e9?x=%41` is that same
+  text (`string_preserves_parsed_encoding`); `%e9%E9` stays as written
+  (`percentEncodedFragment_hex_case_kept`).
+- A5 (U5), the decoded setters. Kept unencoded in every one of user, password, query and fragment:
+  ASCII letters and digits of the inputs and `-._~!$&'()*+,;=` (`user_set_allowed_punctuation`,
+  `password_set_allowed_punctuation`, `query_set_allowed_punctuation`,
+  `fragment_set_allowed_punctuation`); query and fragment also keep `:@/?` (same two goldens).
+  - user: of `a b:c@d/é?#[]` the `:` stays and space, `@`, `/`, `é`, `?`, `#`, `[`, `]` are
+    escaped; `string` is `http://a%20b:c%40d%2F%C3%A9%3F%23%5B%5D@example.com/`
+    (`user_set_encodes`). The getter `user` still returns the whole text given.
+  - password: of `p@ss:w/rd #?é` the `:` stays and `@`, `/`, space, `#`, `?`, `é` are escaped
+    (`password_set_encodes`).
+  - path: space, `?`, `#`, `%` are escaped, `/` stays (`path_set_encodes`); `[]{}|\^` and the
+    backquote, `<`, `>`, `"` are all escaped (`path_set_brackets_and_other_ascii`); non-ASCII is
+    escaped as UTF-8 (`path_set_non_ascii`); the setter does not recognize an escape in its input:
+    `/100%25` is stored as `/100%2525` (`path_set_already_encoded_text`).
+  - query: space, `é`, `#`, `[`, `]` are escaped, `=` and `&` stay (`query_set_encodes`).
+  - fragment: space, `#`, `é` are escaped, `/` and `?` stay (`fragment_set_encodes`).
+  - Escapes are written with upper-case hex digits in every golden above.
+- A6 (U6). A non-ASCII host, set or parsed: `host` returns the Unicode text, `encodedHost` and
+  `string` carry the IDNA form (`xn--bcher-kva.example` for `bücher.example`), and
+  `percentEncodedHost` returns UTF-8 escapes (`b%C3%BCcher.example`) (`host_set_non_ascii`,
+  `init_string_non_ascii_host`, `encodedHost_get_punycode`, `encodedHost_set_punycode`). A host
+  with an escape (`ex%61mple.com`) is decoded by `host` and returned as written by both encoded
+  getters (`host_get_decodes`). IPv6: `host` includes the brackets (`init_string_ipv6`,
+  `host_set_ipv6_literal`); `[fe80::1%25en0]` reads back through `host` as `[fe80::1%en0]` and
+  through both encoded getters as written (`host_ipv6_zone`). `file:///dir/x` has an empty,
+  non-`nil` host (`host_empty_authority`). Setting `encodedHost` and then `host` leaves the second
+  value in both (`encodedHost_set_then_host_set`).
+- A7 (U7). `port = 99999` is stored and written (`port_set_beyond_16_bits`). `http://example.com:/p`
+  has a `nil` port while `string` keeps the `:` (`port_empty_in_string`), and `rangeOfPort` of
+  `http://example.com:/` is `nil` (`rangeOfPort_zero_length`). `http://example.com/` has a `nil`
+  port: none is derived from the scheme (`port_absent`).
+- A8 (U8). Escapes that are not UTF-8 (`%FF`): `path` is the empty string (`path_get_invalid_utf8`),
+  `query` and `fragment` are `nil` (`query_get_invalid_utf8`, `fragment_get_invalid_utf8`), and the
+  item `a=%FF` has the name `a` and a `nil` value (`queryItems_invalid_utf8_value`). The encoded
+  getters return the text as written.
+- A9 (U9). `+` is not a space, in `query` and in item values (`query_plus_sign_kept`,
+  `queryItems_decodes`, `percentEncodedQuery_set`); `;` does not separate items
+  (`queryItems_semicolon_not_a_separator`); the query `&a&&=b&c=&` gives the six items the page's
+  rules predict (`queryItems_empty_pairs`). The `queryItems` setter escapes `&`, `=`, space and
+  non-ASCII inside a name or value and keeps `+` and `;` (`queryItems_set_special_characters`,
+  `percentEncodedQueryItems_after_query_items`). An empty array gives the query `""` and the
+  string a trailing `?` (`queryItems_set_empty_array`); `nil` removes it (`queryItems_set_nil`).
+- A10 (U10). `string` is `nil` for host `example.com` with path `x/y`
+  (`string_authority_with_relative_path`), as `url` is (`url_authority_with_relative_path`); `url`
+  is `nil` for the path `//x/y` without authority (`url_double_slash_path_without_authority`).
+  Only a user: `//user@` and `host` reads as empty (`string_user_without_host`). Host and password
+  without user: `//:secret@example.com` and `user` reads as empty (`string_password_without_user`).
+  Empty query and fragment: `http://example.com?#` (`string_empty_query_and_fragment`). Only a
+  scheme: `x:` (`string_scheme_only`).
+- A11 (U11). The path `a:b/c` set on an empty value is stored as `a%3Ab/c`, in `percentEncodedPath`
+  and in `string` (`string_colon_in_first_path_segment`); parsing `a:b/c` gives the scheme `a` and
+  the path `b/c` (`init_string_colon_in_first_segment`).
+- A12 (U12). `string` of a parsed value is the parsed text (`init_string_then_string`,
+  `string_preserves_parsed_encoding`); dot segments stay in `path` (`path_dot_segments_kept`).
+- A13 (U13). `host = nil`, `encodedHost = nil` and `percentEncodedHost = nil` on
+  `http://example.com/p` all give `http:/p` (`host_set_nil`, `encodedHost_set_nil`,
+  `percentEncodedHost_set_nil`). `user = nil` or `percentEncodedUser = nil` while a password
+  remains: `user` reads as the empty string and `string` keeps `:password@` (`user_set_nil`,
+  `percentEncodedUser_set_nil`). `fragment = ""` leaves a trailing `#` (`fragment_set_empty`);
+  `nil` removes the delimiter for fragment, query, port, password and scheme (`fragment_set_nil`,
+  `query_set_nil`, `port_set_nil`, `percentEncodedPassword_set_nil`, `scheme_set_nil`).
+  `path = ""` on `http://example.com/a/b` gives `http://example.com` (`path_set_empty`).
+- A14 (U14). For `F`: scheme `[0, 5]`, user `[8, 12]`, host `[18, 29]`, port `[30, 34]`, path
+  `[34, 42]`, fragment `[61, 69]` (`rangeOf…_full`); the same value built with setters has password
+  `[13, 17]`, query `[43, 60]`, fragment `[61, 67]` (`rangeOf…_after_setters`). For
+  `scheme://:@/?#`: password `[10, 10]`, host `[11, 11]`, query `[13, 13]`, fragment `[14, 14]`
+  (`rangeOf…_zero_length`). The IPv6 host range covers the brackets (`rangeOfHost_ipv6_literal`:
+  `[7, 12]` in `http://[::1]:80/`). The path of the empty string is `[0, 0]` (`rangeOfPath_absent`).
+  Absent scheme, user, password, port and query give `nil` (`rangeOf…_absent`). Offsets count the
+  escaped text (`rangeOfPath_non_ascii_before`).
+- A15 (U15). Unresolved, the relative URL `c/d?x=1` gives its own parts only
+  (`init_url_relative_unresolved`); resolved against its base it gives the merged absolute form,
+  `http://example.com/a/c/d?x=1` (`init_url_relative_resolved`). An absolute URL gives the same
+  value as its string does (`init_url_absolute`, `init_url_absolute_resolving`,
+  `init_url_matches_string`).
+- A16 (U16). `url(relativeTo:)` with components that have no scheme keeps the base: `baseURL` is
+  the base, `relativeString` is the components' own string, and `absoluteString` is the resolved
+  form, for a path with query, a query alone and a fragment alone (`url_relative_to_base`,
+  `url_relative_to_query_only`, `url_relative_to_fragment_only`). Components with a scheme give a
+  URL without base (`url_relative_to_with_scheme`). A `nil` base gives the same as `url`
+  (`url_relative_to_nil`).
+- A17 (U17). A parsed value equals the one built by setters, and their hashes agree
+  (`equatable_parsed_and_built`); `path = "a b"` equals `percentEncodedPath = "a%20b"`
+  (`equatable_encoded_and_unencoded_setters`); an absent and an empty query differ
+  (`equatable_nil_and_empty_query`). Equality is of the encoded form: `F` decoded from its own
+  JSON is not equal to `F`, because the fragment comes back as `frag/x` and not `frag%2Fx`
+  (`codable_round_trip`).
+- A18 (U18). `description` and `debugDescription` are the value of `string`, empty for an empty
+  value (`description_full`, `description_empty`, `debug_description_full`,
+  `debug_description_empty`, `debug_description_after_setters`). The mirror has the display style
+  `struct` and, for `F`, the children `scheme`, `user`, `password`, `host`, `port`, `path`,
+  `queryItems`, `fragment` in that order, each described by its decoded value (`mirror_full`,
+  `mirror_after_setters`).
+- A19 (U19). Encoded to JSON, `F` is an object keyed by `fragment`, `host`, `password`, `path`,
+  `port`, `query`, `scheme`, `user`, with decoded strings and the port as a number
+  (`codable_json_shape`); an empty value is `{"path":""}` (`codable_json_shape_empty`).
+- A20 (U20). `URLQueryItem`: the description is `name=value`, the name alone for a `nil` value and
+  `=` for an empty name with an empty value (`URLQueryItem_description…`); the debug description
+  is the same in the two cases recorded, the `nil` value and the empty strings
+  (`URLQueryItem_debug_description…`). The mirror has the children
+  `name` and `value` and the style `struct` (`URLQueryItem_mirror…`). Items with the same name and
+  value are equal with equal hashes; a different name or value is unequal (`URLQueryItem_equal`).
+  The initializer stores text as given (`URLQueryItem_init_keeps_text_unencoded`).
+- A21 (U21). A copy keeps its own state (`copy_is_independent`, `URLQueryItem_copy_is_independent`).
+
+## Not probed
+
+No public golden records these; each stays open until a probe with the stated input has one.
+
+- N1. The full table of characters each decoded setter keeps. It is one answer per ASCII
+  character and component, and A5 shows that a grammar does not generate it (`:` in the user is
+  not allowed by RFC 3986's `userinfo` split, and stays), so it has to be recorded whole (R68):
+  each of the 128 ASCII characters set alone through `user`, `password`, `host`, `path`, `query`,
+  `fragment`, and as an item name and value, reading the percent-encoded getter. Not in a public
+  golden today: for user and password `"`, `%`, `<`, `>`, `\`, `^`, the backquote, `{`, `|`, `}`,
+  the control characters and DEL (and `[`, `]` for the password); for path `!$&'()*+,;=:@` after
+  the first segment and `;` anywhere; for fragment `[`, `]`; for host everything but letters,
+  digits, `.`, `-`, `:` and brackets.
+- N2. What a value whose user was set to text with `:` reads back after `string` is parsed again
+  (the first `:` would end the user); input: A5's user text, then `URLComponents(string:)` of the
+  result, reading `user` and `password`.
+- N3. Whether `percentEncodedUser` and `percentEncodedPassword` accept an unescaped `:`; the call
+  may end the process, so a probe needs the bounding inputs `a:b` and `a%3Ab`.
+- N4. `URLQueryItem` with a `nil` value against one with an empty value under `==`.
+- N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
+- N6. Everything about the two classes beyond their existence as types (see "On the target").
+
 ## Probes
 
 - Compile probes (§7.5 item 2), one per symbol, named `compile_<symbol>`; each only binds the
@@ -230,7 +398,9 @@ holdout set.
   Foundation has no `URLQueryItem.ReferenceType`). D-item lists the conformance, so the probe
   stays and the oracle decides.
 
-## Module placement in M1 (decision for the supervisor to record as an ADR)
+## On the target (M4)
+
+### Module placement in M1 (historical)
 
 - Situation: step 3 of §7.6 asks for public declarations with `nashiUnimplemented` bodies. §6.4
   puts them in `Sources/Foundation/`, but until M2 the package is built with the unmodified
@@ -252,3 +422,50 @@ holdout set.
   longer see them); writing no declarations (step 3 would be skipped silently).
 - `api-docs/Foundation.json` is one file shared by every Foundation area. This unit's commit holds
   only this area's entries; units that merge in another order will meet in that file.
+### M4 target
+
+The section "Module placement in M1" that stood here is superseded by ADR-0041: on the Nashi
+target the module `Foundation` exports Apple's swift-foundation, vendored at the commit of
+`toolchain/PINS.json` under `ThirdParty/swift-foundation` (tag OSS-pin in "Sources"), and
+`URLComponents` and `URLQueryItem` are that code. Three public probes are outside
+`conformance/PASSING.txt` at the baseline (`docs/known-gaps.md`); they name what the area lacks.
+
+- T1. `compile_URLQueryItem_reference_type`, and on the target its sibling
+  `compile_URLComponents_reference_type`: the conformance to `ReferenceConvertible` and the two
+  classes. [D-ref] gives `NSURLComponents` (iOS 7) and `NSURLQueryItem` (iOS 8) as subclasses of
+  `NSObject` that conform to `NSCopying`, and each structure's page lists `ReferenceConvertible`.
+  [OSS-pin] holds the conformances and the bridging members only in the part compiled for Apple's
+  own framework, so the target's build has neither. Declared now in
+  `Sources/Foundation/URLComponents/URLComponents.swift`, every body `nashiUnimplemented`:
+  - `NSURLComponents`: the class and `copy(with:)`. Its other members ([D-ref] lists the same
+    initializers and properties as the structure, with `port` an `NSNumber?`) stay untranscribed
+    (`membersTranscribed: false`), as in M1.
+  - `NSURLQueryItem`: the class, `init(name:value:)`, the read-only `name` and `value`, and
+    `copy(with:)` [D-ref-item]. Its page also lists `NSSecureCoding` with `init(coder:)`; those
+    are not declared and not transcribed (`docs/known-gaps.md`).
+  - `URLComponents` and `URLQueryItem`: `ReferenceType` and the four members of
+    `_ObjectiveCBridgeable`. These have no documentation page; names and types are those of
+    [OSS-pin] (PROMPT §2.3a), as `api-docs` records with that URL. [OSS-pin] also states what
+    they do: a value converts to an object that carries it, an object converts back by its
+    encoded components (scheme, encoded user, password, host, path, query, fragment, and the
+    port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
+    and value. None of it is observed by a golden (N6).
+  - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
+    spells the members `initWithName:value:`, `name`, `value`, and `copyWithZone:` is
+    `NSCopying`'s; attaching them is the implementer's, where the target's bridge of `String`
+    allows it.
+- T2. `user_set_encodes` and `password_set_encodes`: the oracle keeps `:` unescaped when text is
+  set through `user` and through `password` (A5). [OSS-pin] differs: its table of characters
+  allowed in a user and in a password is the same for both and holds letters, digits and
+  `-._~!$&'()*+,;=`, without `:`, so the setters of the pinned code write `%3A`. Everything else
+  in the two goldens (the escapes of space, `@`, `/`, `?`, `#`, `[`, `]` and non-ASCII, and the
+  getter returning the text given) agrees with that table. What the implementation needs is the
+  oracle's set for these two setters: the pinned set plus `:`. Whether the parser's validation of
+  a user or password (the percent-encoded setters, and `init(string:)`, where the first `:` of the
+  user information already separates the two) should change with it is not observed: N2, N3.
+  `password_get_decodes` and `percentEncodedPassword_set` show only that an escaped `%3A` in a
+  password is kept as written and decoded by the getter.
+- T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
+  baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. Whether
+  the vendored code matches them on the target is for `make conform` there to print; this memo
+  claims nothing about it.
