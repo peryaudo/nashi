@@ -9,10 +9,12 @@ names the public probes that ask the oracle. Probe names are relative to
 (RULEBOOK R56), so an item may have more probes than it lists. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
-`Foundation/JSONEncoder` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift` has no
-`Foundation` target, `import Foundation` in a probe is the toolchain's module, and this unit is
-the memo, the `api-docs` entries, the probes, and their goldens. Nothing is written under
-`Sources/` (RULEBOOK R61).
+`Foundation/JSONEncoder` was written as a baseline area (PROMPT_AMENDMENTS item 24): the memo,
+the `api-docs` entries, the probes and their goldens, judged against the toolchain's Foundation
+with nothing under `Sources/`. The unit of 2026-12-07 brings it to the Nashi target
+(`conformance/TARGET_AREAS.txt`, PROMPT_AMENDMENTS item 31); what the area has there and what
+it lacks is "On the target", and what is declared for it is "Declarations". The pages, the
+entries, the probes and the goldens are unchanged by that unit; no page was fetched for it.
 
 ## Sources
 
@@ -440,9 +442,79 @@ below, and is listed here:
 - `encode_struct_key_order_unsorted` gave the members in neither declaration nor alphabetical
   order on Linux; on the oracle it was not stable either (see "Not probed").
 
-## Declarations: none
+## On the target
 
-`Package.swift` has no `Foundation` target, so this baseline area has no declarations
-(PROMPT_AMENDMENTS item 24, RULEBOOK R61). The declarations with
-`nashiUnimplemented("JSONEncoder.<member>")` bodies are due when `Sources/Foundation` becomes a
-target, and the area is then judged by the gate of item 14.
+For the implementer of the unit that lists the area. Nothing here is an observation of the
+oracle; the oracle's answers are the goldens the sections above cite.
+
+- The class, the option set and the four enumerations are on the target already: Nashi's
+  `Foundation` exports the modules of swift-foundation (ADR-0041, `docs/known-gaps.md`,
+  "Foundation on the target"), and `JSONEncoder` is declared in
+  `ThirdParty/swift-foundation/Sources/FoundationEssentials/JSON/JSONEncoder.swift`, Apple's
+  official OSS at the release `ThirdParty/swift-foundation/VERSION` names. No declaration of
+  the 47 entries is written a second time under `Sources/Foundation/`.
+- T1. What that source lacks is the case `formatted(_:)` of `DateEncodingStrategy` [dateE]. The
+  source declares the case, and the branch that writes the result of the formatter's
+  `string(from:)` as a JSON string, only under a build condition that holds for Apple's
+  framework build and not for the target's, because the payload type `DateFormatter` is not
+  part of swift-foundation. A case can be declared only inside its enumeration, so it cannot be
+  added from `Sources/Foundation/`; this unit writes no declaration of it. The implementer
+  chooses how the enumeration comes to name the class (R62, an ADR if `ThirdParty/` changes,
+  with the change recorded in `ThirdParty/swift-foundation/README.md`). What the choice must
+  give, each point held by a public probe:
+  - `formatted` is a case with one payload of the type `DateFormatter`, not a static function
+    that returns another case: `date_set_and_read_back` and `date_read_back_formatter` match it
+    in a pattern, and those two are the probes of the area that do not build against the
+    toolchain's Foundation (`docs/known-gaps.md`, 2026-11-25, "JSONEncoder 2");
+  - the payload read back is the object that was assigned (`date_read_back_formatter` compares
+    with `===`), so the strategy holds the formatter and no copy of its settings; the golden of
+    `date_formatted_formatter_changed_later` decides whether a change made to the formatter
+    after the assignment shows in the output;
+  - the function type of the case is `(DateFormatter) -> JSONEncoder.DateEncodingStrategy`
+    (`compile_DateEncodingStrategy_formatted`), and the enumeration stays `Sendable` with the
+    class as a payload (`compile_type_DateEncodingStrategy`).
+- T2. `DateFormatter` is not on the target (`docs/known-gaps.md`, "Foundation on the target":
+  the `Formatter` classes are not in swift-foundation). Nine public probes of this area name
+  it: `compile_DateEncodingStrategy_formatted`, `date_set_and_read_back`,
+  `date_read_back_formatter`, `date_formatted_basic`, `date_formatted_milliseconds`,
+  `date_formatted_slashes`, `date_formatted_time_zone`, `date_formatted_empty_pattern`,
+  `date_formatted_formatter_changed_later`. They use `DateFormatter()`, the setters of
+  `locale` (always `en_US_POSIX`), `calendar` (always Gregorian), `timeZone` (a fixed offset
+  from GMT) and `dateFormat`, and through the strategy `string(from:)`. The class and those
+  members are declared by this unit ("Declarations"); what each does is specified in
+  `docs/spec/Foundation/DateFormatter.md` and judged in full by the area
+  `Foundation/DateFormatter`, which is not listed for the target. For this area the members
+  need to answer only for the patterns, offsets and dates the nine probes and the holdout
+  probes of the same group give, and whatever they are not made to answer stays a trap of
+  `nashiUnimplemented`, never a made-up string (PROMPT.md §2.3 item 2).
+- T3. The other 323 public probes name only types swift-foundation holds (`Data`, `Date`,
+  `Decimal`, `URL`, `UUID`, `Locale`, `Calendar`, `TimeZone`) and the standard library. Whether
+  each passes on the target is what the area's gate prints; this memo predicts none of it. The
+  differences of the target's build from the toolchain's that could reach this area are those
+  `docs/known-gaps.md` lists under "Foundation on the target" (the branches the sources take
+  where they ask for iOS; a type of swift-foundation described with its module's name).
+- T4. The order of unsorted keys stays undecided (see "Not probed"; `docs/known-gaps.md`,
+  2026-11-24): no probe observes it and the target may give any order.
+
+## Declarations
+
+`Sources/Foundation/Formatting/DateFormatter.swift`, written 2026-12-07; every body is
+`nashiUnimplemented("<Type.member>")` and nothing else. Each public name has its entry in
+`api-docs/Foundation.json` under the area `Foundation/DateFormatter`, from the pages
+`docs/spec/Foundation/DateFormatter.md` cites
+(https://developer.apple.com/documentation/foundation/formatter,
+https://developer.apple.com/documentation/foundation/dateformatter and below it `dateformat`,
+`locale`, `calendar`, `timezone`, `string(from:)`).
+
+- `Formatter`: the class as a name, a subclass of `NSObject` with the Objective-C name
+  `NSFormatter`, without members (its entry has `"membersTranscribed": false`).
+- `DateFormatter`: a subclass of `Formatter` with the Objective-C name `NSDateFormatter`;
+  `init()`, the initializer it inherits from the root class and the only way the probes make
+  one; the properties `dateFormat`, `locale`, `calendar` and `timeZone`, each an implicitly
+  unwrapped optional that can be read and set, as their entries declare them; and
+  `string(from:)`.
+- Not declared: every other member of the two classes, and the case `formatted(_:)` (T1).
+- Not checked by this unit, which runs no build: that the framework build takes sources from
+  the new directory `Sources/Foundation/Formatting/`, and that the four properties, whose
+  types are value types without a bridge on the target, are accepted in a class with an
+  Objective-C name without an attribute.
