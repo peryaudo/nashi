@@ -376,7 +376,6 @@ svg{display:block;width:100%}
 .label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px} summary{cursor:pointer}
 </style></head><body>
 <h1>Nashi profiler</h1>
-<div class="key" id="key"></div>
 <div class="dim">Bars are agent-seconds summed over parallel agents; the black tick is the loop's wall-clock time.
 A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
 <h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
@@ -392,7 +391,6 @@ const ROLES={supervisor:"#4c78a8",planner:"#f58518","spec-author":"#54a24b","pro
   implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b"};
 const SPARE=["#ff9da6","#9d755d","#bab0ac","#17becf","#bcbd22"];
 const roleColor=role=>{if(ROLES[role])return ROLES[role];let h=0;for(const c of role)h=(h*31+c.charCodeAt(0))>>>0;return SPARE[h%SPARE.length]};
-document.getElementById("key").innerHTML=Object.values(CATS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function dur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+" h ":"")+(h||m?m+" min ":"")+s%60+" s"}
 const num=n=>n.toLocaleString("en-US");
@@ -407,7 +405,8 @@ function bar(r){
   const segs=Object.entries(CATS).map(([k,[n,c]])=>[n,r.times[k],c,`${n}: ${dur(r.times[k])} (${pct(r.times[k],sum)})`]);
   const wx=Math.min(999,r.wall/max*1000);
   const tick=`<rect x="${wx-1}" y="0" width="2" height="20" fill="#000"><title>wall clock: ${dur(r.wall)}</title></rect>`;
-  return `<div class="label">time by category</div>${stacked(segs,max,tick)}
+  const key=Object.values(CATS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
+  return `<div class="label">time by category <span class="key">${key}</span></div>${stacked(segs,max,tick)}
     <div class="dim">agent time ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
 function roles(r){
   const all=Object.entries(r.by_role||{}).sort((a,b)=>b[1]-a[1]),sum=all.reduce((a,b)=>a+b[1],0);
