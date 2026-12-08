@@ -2,8 +2,5 @@
 
 <What changed and why, in full sentences, wrapped at 72 columns. Say what
 was wrong or missing before, what the code does now, and anything a reader
-of the diff could not see from the diff itself (a rule or section followed,
-a judge's output, a decision taken). One paragraph is enough for a small
-change; use a short list for several separate changes.>
-
-Item: <unit id, exactly as the workflow gave it>
+of the diff could not see from the diff itself. One paragraph is enough for
+a small change; use a short list for several separate changes.>

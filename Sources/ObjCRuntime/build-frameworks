@@ -3,7 +3,7 @@
 """Builds Nashi's modules over the Objective-C runtime for the Nashi target.
 
     Sources/ObjCRuntime/build-frameworks --out <dir> [--swiftc <swiftc>] [--timeout <seconds>]
-                                         [--third-party <dir>] [--cache <dir>] [--official-swiftc <swiftc>]
+                                         [--third-party <dir>] [--official-swiftc <swiftc>]
     Sources/ObjCRuntime/build-frameworks --threads
 
 The package (Package.swift) is still built with the official toolchain, which has no
@@ -47,34 +47,27 @@ declarations (FOUNDATION_AVAILABILITY below). ICU is not built: the headers and 
 release toolchain/SWIFT_VERSION names, the one whose swiftc is <official-swiftc>, by default the
 first swiftc on PATH.
 
-That build takes minutes, so it is kept: <cache>, by default .build/nashi-value-types beside
-that ThirdParty/, holds one entry, named by a hash of everything the modules are made from (every file
-below the two Sources directories, the commands, the compilers and the standard library of the
-target, the headers and the library of ICU). A run whose hash is that of the entry copies it; any
-other run removes what the directory holds, builds, and leaves its entry. An entry that lacks a
-file it should hold is built again. Runs that share a cache wait for one another. <cache> is, as
-<dir> is, a directory of this tool's: one that does not exist yet, holds nothing, or carries the
-marker an earlier run left in it; any other is refused untouched, before anything is built.
+That build is made by every run: nothing of an earlier one is kept. The C sources are compiled
+through ccache when it is installed, which shares one cache among all worktrees.
 
 The compilers use the threads the limits of the process allow, and `--threads` prints that number
-and builds nothing (harness/build-daemon gives it to the compilers it starts itself). It is the
+and builds nothing. It is the
 smallest of: the CPUs the process may run on, the CPU quota of its cgroup and of every cgroup above
 it in whole CPUs, one for each THREAD_MEMORY of the memory limit of those cgroups and of the
-address space, one for each THREAD_TASKS of their limit of tasks (harness/limited sets them all:
-NASHI_CPUS and .harness/limited/cpus, NASHI_CPU_QUOTA, NASHI_MEM_MAX, NASHI_TASKS_MAX),
-NASHI_COMPILER_THREADS when it is set, and at least one. A module compiled whole
+address space, one for each THREAD_TASKS of their limit of tasks (harness/limited sets
+NASHI_MEM_MAX and NASHI_TASKS_MAX), NASHI_COMPILER_THREADS when it is set, and at least one. A module compiled whole
 (-wmo) is given them as -num-threads, one compiled file by file as -j, and the number bounds all
 that runs: a Swift compiler holds every thread, a C compiler or a step of this tool's own one, and
 steps run at once only as far as what they hold adds up to no more, each in a thread of this tool
 of its own. The steps that need nothing of each other may run at once: the value types (their C
-sources and _FoundationCollections, then each module after the one it imports, then the copy of
-the entry, each file or directory of it renamed into place whole), NashiRuntime and the
+sources and _FoundationCollections, then each module after the one it imports, then each file or
+directory of them renamed into place whole), NashiRuntime and the
 Objective-C sources of ObjectiveC (then ObjectiveC, which imports NashiRuntime), and the
 Objective-C sources of Foundation; Foundation is built last, against all of them. With one thread
 nothing runs at once and no compiler is given a number: that is the serial build, which
 NASHI_COMPILER_THREADS=1 asks for. After any step fails none is started, those running are waited
 for, and of the steps that failed the first in the order of the serial build is the one the
-diagnostic names. The number of threads is not part of the hash of the value types.
+diagnostic names.
 
 Objective-C sources are compiled without automatic reference counting; assembly is written per
 architecture, in files named <what>-<architecture>.S (*-arm64.S on aarch64, *-x86_64.S on x86_64).
@@ -96,8 +89,6 @@ on standard error); 2 for a wrong command line; 3 when there is no toolchain to 
 Nashi's compilers, or the official toolchain of the pinned release with its ICU.
 """
 import argparse
-import fcntl
-import hashlib
 import importlib.machinery
 import importlib.util
 import json
@@ -119,10 +110,9 @@ PINNED = os.path.dirname(os.path.realpath(os.path.join(ROOT, "toolchain")))
 FAILED, USAGE, NO_TOOLCHAIN = 1, 2, 3
 MADE = ("include", "lib", "obj", "toolchain", "flags.json")
 MARKER = ".nashi-frameworks"
-CACHE_MARKER, CACHE_LOCK = ".nashi-value-types", ".lock"
 # The name the assembly of each architecture of the target carries (<what>-<name>.S).
 ASSEMBLY_NAMES = {"aarch64": "arm64", "x86_64": "x86_64"}
-# What an entry of the cache holds besides the files of the two C modules.
+# What the build of the value types makes besides the files of the two C modules.
 VALUE_TYPE_MODULES = ("_FoundationCollections", "FoundationEssentials", "FoundationInternationalization")
 VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
@@ -296,9 +286,17 @@ def at_once(steps, threads):
         raise failures[min(failures, key=index.get)]
 
 
+CCACHE = shutil.which("ccache")
+CCACHE_ENV = dict(os.environ, CCACHE_DIR=os.environ.get("CCACHE_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "nashi-ccache"),
+                  CCACHE_BASEDIR=os.environ.get("CCACHE_BASEDIR") or ROOT)
+
+
 def run(command, timeout):
+    # A C compiler that compiles one file goes through ccache, the one cache of all worktrees.
+    cached = CCACHE is not None and os.path.basename(command[0]) == "clang" and "-c" in command
     try:
-        done = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=timeout)
+        done = subprocess.run([CCACHE] + command if cached else command, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                              timeout=timeout, env=CCACHE_ENV if cached else None)
     except subprocess.TimeoutExpired:
         raise Failed("%s\ndid not end within %d seconds" % (" ".join(command), timeout))
     except OSError as error:
@@ -490,41 +488,8 @@ def value_type_steps(third_party, work, swiftc, clang, triple, threads):
     return stages
 
 
-def value_types_key(third_party, steps, tools, unicode_headers, unicode_library):
-    """The hash of everything the modules of the value types are made from."""
-    digest = hashlib.sha256()
-
-    def add(*words):
-        for word in words:
-            data = word if isinstance(word, bytes) else str(word).encode("utf-8", "surrogateescape")
-            digest.update(b"%d:" % len(data) + data)
-
-    def content(path):
-        inner = hashlib.sha256()
-        with open(path, "rb") as f:
-            for block in iter(lambda: f.read(1 << 20), b""):
-                inner.update(block)
-        return inner.digest()
-
-    for repository in ("swift-collections", "swift-foundation"):
-        top = os.path.join(third_party, repository, "Sources")
-        for name in tree_files(top):
-            add(repository, name, content(os.path.join(top, name)))
-    for stage in steps:
-        add("stage", len(stage))
-        for step in stage:
-            add("step", len(step), *step)
-    for tool in tools:
-        status = os.stat(tool)
-        add("tool", os.path.realpath(tool), status.st_size, status.st_mtime_ns)
-    for name in tree_files(unicode_headers):
-        add("unicode", name, content(os.path.join(unicode_headers, name)))
-    add("unicode-library", content(unicode_library))
-    return digest.hexdigest()
-
-
 def entry_files(entry):
-    """Whether a cache entry holds the modules and the libraries it is copied for."""
+    """Whether the build of the value types holds the modules and the libraries it must make."""
     wanted = [os.path.join("include", name + ".swiftmodule") for name in VALUE_TYPE_MODULES]
     wanted += [os.path.join("lib", "lib%s.so" % name) for name in VALUE_TYPE_LIBRARIES]
     wanted += [os.path.join("include", directory, "module.modulemap") for directory in (ICU_HEADERS, SHIM_HEADERS)]
@@ -532,18 +497,6 @@ def entry_files(entry):
         return all(stat.S_ISREG(os.lstat(os.path.join(entry, name)).st_mode) for name in wanted)
     except OSError:
         return False
-
-
-def own_cache(cache):
-    """Refuse a cache that is not this tool's: anything but a directory (a link to one too), and
-    a directory that holds more than a lock and does not carry the marker."""
-    if not os.path.lexists(cache):
-        return
-    if not stat.S_ISDIR(os.lstat(cache).st_mode):
-        raise Failed("%s is not a directory" % cache)
-    held = set(os.listdir(cache))
-    if held - {CACHE_LOCK} and CACHE_MARKER not in held:
-        raise Failed("%s holds something this tool did not make; name an empty directory as the cache" % cache)
 
 
 def put(entry, out):
@@ -570,75 +523,35 @@ def put(entry, out):
     shutil.rmtree(staging)
 
 
-def value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads):
-    """The steps that put the modules and the libraries of the value types into `out`/include and
-    `out`/lib from the entry of the cache, which they build first unless it is there, and a function
-    that unlocks the cache and removes what a build of an entry left; the cache is locked from now
-    until the last step has copied the entry, and the caller calls the function whatever happens."""
+def value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threads):
+    """The steps that build the modules and the libraries of the value types below `out`/obj and
+    then put them into `out`/include and `out`/lib."""
     headers, library = unicode
     third_party = os.path.abspath(third_party)
     shims = os.path.join(third_party, "swift-foundation", "Sources", "_FoundationCShims", "include")
-    stdlib = os.path.join(os.path.dirname(os.path.dirname(swiftc)), "lib", "swift", "nashi", "libswiftCore.so")
-    # The number of threads changes how the work is shared out, not what is built: the key is the serial build's.
-    key = value_types_key(third_party, value_type_steps(third_party, "<work>", "<swiftc>", "<clang>", triple, 1),
-                          (swiftc, clang, stdlib), headers, library)
-    os.makedirs(cache, exist_ok=True)
-    own_cache(cache)
-    lock = open(os.path.join(cache, CACHE_LOCK), "a")
-    work = os.path.join(cache, "building")
+    work = os.path.join(out, "obj", "value-types-build")
+    for name in ("include", "lib", "obj"):
+        os.makedirs(os.path.join(work, name))
+    for directory, source in ((SHIM_HEADERS, shims), (ICU_HEADERS, headers)):
+        os.makedirs(os.path.join(work, "include", directory))
+        for name in tree_files(source):
+            os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
+            shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
+    shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
+    steps, before = [], []
+    for stage in value_type_steps(third_party, work, swiftc, clang, triple, threads):
+        made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before) for step in stage]
+        steps += made
+        before = made
 
-    def release():
-        if not lock.closed:
-            shutil.rmtree(work, ignore_errors=True)
-            lock.close()
-
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        own_cache(cache)
-        with open(os.path.join(cache, CACHE_MARKER), "w") as f:
-            f.write("made by Sources/ObjCRuntime/build-frameworks\n")
-        entry = os.path.join(cache, key)
-        steps = []
-        if not entry_files(entry):
-            for name in os.listdir(cache):
-                path = os.path.join(cache, name)
-                if name in (CACHE_LOCK, CACHE_MARKER):
-                    continue
-                if stat.S_ISDIR(os.lstat(path).st_mode):
-                    shutil.rmtree(path)
-                else:
-                    os.remove(path)
-            for name in ("include", "lib", "obj"):
-                os.makedirs(os.path.join(work, name))
-            for directory, source in ((SHIM_HEADERS, shims), (ICU_HEADERS, headers)):
-                os.makedirs(os.path.join(work, "include", directory))
-                for name in tree_files(source):
-                    os.makedirs(os.path.dirname(os.path.join(work, "include", directory, name)), exist_ok=True)
-                    shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
-            shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
-            before = []
-            for stage in value_type_steps(third_party, work, swiftc, clang, triple, threads):
-                made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before) for step in stage]
-                steps += made
-                before = made
-
-            def keep():
-                shutil.rmtree(os.path.join(work, "obj"))
-                if not entry_files(work):
-                    raise Failed("the build of the value types ended without a file it must make")
-                os.rename(work, entry)
-            steps.append(Step(keep, 1, before))
-
-        def copy():
-            try:
-                put(entry, out)
-            finally:
-                release()
-        steps.append(Step(copy, 1, steps[-1:]))
-    except BaseException:
-        release()
-        raise
-    return steps, release
+    def keep():
+        shutil.rmtree(os.path.join(work, "obj"))
+        if not entry_files(work):
+            raise Failed("the build of the value types ended without a file it must make")
+        put(work, out)
+        shutil.rmtree(work)
+    steps.append(Step(keep, 1, before))
+    return steps
 
 
 def compiler_weight(command, threads):
@@ -649,7 +562,7 @@ def compiler_weight(command, threads):
     return 1
 
 
-def build(out, swiftc, timeout, third_party, cache, official):
+def build(out, swiftc, timeout, third_party, official):
     machine = platform.machine()
     triple = "%s-nashi-linux-gnu" % machine
     clang = os.path.join(os.path.dirname(swiftc), "clang")
@@ -657,7 +570,6 @@ def build(out, swiftc, timeout, third_party, cache, official):
         if not (os.path.isfile(tool) and os.access(tool, os.X_OK)):
             raise NoToolchain("%s is not an executable file" % tool)
     unicode = official_unicode(official)
-    own_cache(cache)
     threads = allowed_threads()
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
@@ -704,20 +616,17 @@ def build(out, swiftc, timeout, third_party, cache, official):
     # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
     # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
     # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
-    steps, release = value_types(out, third_party, cache, swiftc, clang, triple, unicode, timeout, threads)
-    try:
-        runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
-        objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
-                                  threads, runtime)
-        steps += runtime + [objective_c_module]
-        steps += compiling(foundation_commands)
-        # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
-        # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
-        steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
-                                                ["-import-underlying-module", "-lBlocksRuntime"]), threads, list(steps)))
-        at_once(steps, threads)
-    finally:
-        release()
+    steps = value_types(out, third_party, swiftc, clang, triple, unicode, timeout, threads)
+    runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
+    objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
+                              threads, runtime)
+    steps += runtime + [objective_c_module]
+    steps += compiling(foundation_commands)
+    # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
+    # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open").
+    steps.append(Step(lambda: swift_library("Foundation", "Foundation", foundation_swift + foundation_objects,
+                                            ["-import-underlying-module", "-lBlocksRuntime"]), threads, list(steps)))
+    at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))
     os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
@@ -736,7 +645,6 @@ def main():
     parser.add_argument("--swiftc", help="the swiftc of Nashi's toolchain (default: the one toolchain/build kept)")
     parser.add_argument("--timeout", type=int, default=900, help="seconds each compiler may take")
     parser.add_argument("--third-party", default=os.path.join(PINNED, "ThirdParty"), help="the directory that holds swift-foundation and swift-collections")
-    parser.add_argument("--cache", default=os.path.join(PINNED, ".build", "nashi-value-types"), help="the directory that keeps the build of the value types")
     parser.add_argument("--official-swiftc", help="the swiftc of the official toolchain, whose ICU is used (default: the first on PATH)")
     args = parser.parse_args()
     if args.threads and len(sys.argv) != 2:
@@ -750,7 +658,7 @@ def main():
             print(allowed_threads())
             return 0
         swiftc = os.path.abspath(args.swiftc) if args.swiftc else kept_swiftc()
-        build(os.path.abspath(args.out), swiftc, args.timeout, args.third_party, os.path.abspath(args.cache), args.official_swiftc)
+        build(os.path.abspath(args.out), swiftc, args.timeout, args.third_party, args.official_swiftc)
     except NoToolchain as error:
         print("build-frameworks: %s" % error, file=sys.stderr)
         return NO_TOOLCHAIN

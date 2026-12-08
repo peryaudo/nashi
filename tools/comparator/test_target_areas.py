@@ -9,7 +9,7 @@ states the format of the list; the docstring of harness/merge-request):
   `make check` runs the check of the list, and that the list of the repository itself passes it;
 - `--baseline` is refused for a listed area, before anything is built;
 - a run of a tree that lists an area: the probes of each area are staged for, built by, and run in
-  the build of that area alone, with stand-ins for the build daemon's gateway and the two hosts;
+  the build of that area alone, with stand-ins for tools/build's gateway and the two hosts;
   a listed probe that does not compile is FAIL and none is skipped; with no area listed the run
   is the one runner's, as before; a run names as judged on the target, and a run that writes
   marks in STATUS.json, the areas whose results the runner of the target wrote in that run, and
@@ -17,8 +17,8 @@ states the format of the list; the docstring of harness/merge-request):
 - harness/merge-request: a unit that adds an area's line is judged by the ordinary gate of that
   area, and a unit that removes a line is sent back.
 
-The fourth step of the build daemon, which compiles the stage for the target, has its tests in
-harness/build-daemon itself. Run by `tools/conform --selftest`, and so by `make check`."""
+The fourth step of tools/build, which compiles the stage for the target, has its tests in
+tools/build itself. Run by `tools/conform --selftest`, and so by `make check`."""
 import contextlib
 import fcntl
 import importlib.machinery

@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# The one way to commit on main in the root checkout: harness/commit-main <path>... -m <message>
+# Takes the lock every write to main takes (harness/land's fast-forward too), requires the root
+# tree to be clean but for the paths given, and commits exactly those paths.
+set -euo pipefail
+root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+cd "$root"
+paths=()
+while [ $# -gt 0 ] && [ "$1" != -m ]; do paths+=("$1"); shift; done
+[ "${1:-}" = -m ] && [ $# -eq 2 ] && [ ${#paths[@]} -gt 0 ] || { echo "usage: harness/commit-main <path>... -m <message>" >&2; exit 2; }
+exec 9>"$root/.git/nashi-main.lock"
+flock 9
+[ "$(git symbolic-ref --short HEAD)" = main ] || { echo "commit-main: the root checkout is not on main" >&2; exit 1; }
+other="$(git status --porcelain -- . "${paths[@]/#/:!}")"
+[ -z "$other" ] || { echo "commit-main: the root tree is dirty outside the given paths:" >&2; echo "$other" >&2; exit 1; }
+git add -A -- "${paths[@]}"
+git diff --cached --quiet -- "${paths[@]}" && exit 0
+git commit -q -m "$2" -- "${paths[@]}"
+git rev-parse --short HEAD

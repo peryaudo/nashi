@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Builds ProbeKit and the Linux probe host for the Nashi target and runs ProbeKit's self-probes
-in that host: the third step of a build (harness/build-daemon), which alone starts this tool.
+in that host: the third step of a build (tools/build), which alone starts this tool.
 
     conformance/ProbeKit/Linux/target.py --flags <file> --out <dir> [--kit <dir>] [--timeout <seconds>]
 
@@ -74,7 +74,7 @@ WAITS = {
 }
 # The self-probes that need a set beside the core.
 PROBE_SETS = {"run_loop": "main-queue"}
-SWIFT_VERSION = "6"  # the language mode of the package, as in harness/build-daemon
+SWIFT_VERSION = "6"  # the language mode of the package, as in tools/build
 MARKER = ".nashi-probekit-target"
 FLAGS_KEYS = {"version": int, "triple": str, "swiftc": str, "clang": str, "swiftc_flags": list, "clang_flags": list, "link_flags": list}
 TIMEOUT_LIMIT = 86400

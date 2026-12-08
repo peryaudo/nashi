@@ -44,7 +44,7 @@ with open(os.path.join(state, "conform.jsonl"), "a") as f:
     f.write(json.dumps(args) + "\n")
 mode = open(os.path.join(state, "conform.mode")).read().strip() if os.path.exists(os.path.join(state, "conform.mode")) else ""
 if mode == "fail":
-    sys.stderr.write("conform: the build daemon did not answer\n")
+    sys.stderr.write("conform: tools/build did not answer\n")
     sys.exit(3)
 module, output = args[args.index("--fuzz") + 1], args[args.index("--output") + 1]
 if "--seeds" in args:
@@ -932,7 +932,7 @@ class Conform(unittest.TestCase):
         with contextlib.redirect_stdout(out):
             conform.print_regressions(entries[:1])
         self.assertEqual(out.getvalue(), "conform: regression cases: 1/1 PASS\n")
-        for error, status in ((fuzzlib.Unusable("not a regression case"), 2), (runner.Stop(runner.FAILED, "the build daemon did not answer"), 3),
+        for error, status in ((fuzzlib.Unusable("not a regression case"), 2), (runner.Stop(runner.FAILED, "tools/build did not answer"), 3),
                               (runner.Stop(runner.LIMITED, "ended"), 6)):
             def fails(root, prefix, error=error):
                 raise error
@@ -1027,7 +1027,7 @@ class Conform(unittest.TestCase):
                 answers["Beta"] = ["the fixed case x gave another log"]
                 self.assertEqual(conform.fuzzer_checks(root), 1)
                 self.assertIn("the fuzzer of Beta: the fixed case x gave another log", err.getvalue())
-                answers["Alpha"] = runner.Stop(runner.FAILED, "the build daemon did not answer")
+                answers["Alpha"] = runner.Stop(runner.FAILED, "tools/build did not answer")
                 self.assertEqual(conform.fuzzer_checks(root), 3)
                 answers["Alpha"] = fuzzlib.Unusable("check.py cannot be used")
                 self.assertEqual(conform.fuzzer_checks(root), 2)

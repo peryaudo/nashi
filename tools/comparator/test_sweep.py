@@ -252,7 +252,7 @@ class Sweep(unittest.TestCase):
 
         def fails_in_run_2(prefix, pinned):
             if len(self.s.calls) == 5:
-                raise runner.Stop(runner.FAILED, "the build daemon failed")
+                raise runner.Stop(runner.FAILED, "tools/build failed")
             return real(prefix, pinned)
         self.s.calls.clear()
         with self.assertRaises(runner.Stop):

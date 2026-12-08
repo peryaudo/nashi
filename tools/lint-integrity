@@ -5,14 +5,15 @@
  1. Sources/ must not refer to probes, goldens, or the conformance tree.
  2. Nashi's Swift sources start with the SPDX header.
  3. No image files in conformance/ (outside fixtures/) or docs/, tracked or not.
- 4. .claude/settings.json and the hook keep every required restriction.
+ 4. .claude/settings.json, the hook, the agents and the workflows keep every required restriction.
  5. Apple-named modules expose no public symbol missing from api-docs/<Module>.json.
  6. Long comment blocks that argue for a workaround are rejected.
+ 7. PROMPT.md §2.1-§2.3 has the pinned text (--print-section2-hash prints the hash of the file's).
 """
+import hashlib
 import json
 import os
 import re
-import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,18 +23,23 @@ EXCUSE = re.compile(r"\b(workaround|hack|temporar|for now|special[- ]case|to mak
 NASHI_MODULES = re.compile(r"^(Nashi|nashi|ObjCRuntime$)")
 REQUIRED_DENY = [
     "Bash(git stash:*)", "Bash(git reset --hard:*)", "Bash(git clean:*)", "Bash(git push:*)",
-    "Bash(git rebase:*)", "Bash(git commit --amend:*)", "Bash(git filter-branch:*)", "Bash(git filter-repo:*)",
-    "Bash(git reflog expire:*)", "Bash(git reflog delete:*)", "Bash(git update-ref:*)",
+    "Bash(git commit --amend:*)", "Bash(git filter-branch:*)", "Bash(git filter-repo:*)",
+    "Bash(git reflog expire:*)", "Bash(git reflog delete:*)",
     "Bash(ssh:*)", "Bash(scp:*)", "Bash(rsync:*)", "Bash(sftp:*)",
-    "Bash(swift build:*)", "Bash(swift test:*)", "Bash(swift run:*)",
     "Bash(swift symbolgraph-extract:*)", "Bash(swift-api-digester:*)", "Bash(gh:*)",
-    "Edit(/PROMPT.md)",
 ]
-REQUIRED_MODELS = ["claude-fable-5-2", "claude-opus-5-5"]
-# Sonnet 5.5 is allowed for the two helper roles and for no other (PROMPT_AMENDMENTS item 37 (e)).
-HELPER_MODEL = "claude-sonnet-5-5"
-HELPER_AGENTS = {"nashi-helper", "nashi-helper-critical"}
-AVAILABLE_MODELS = REQUIRED_MODELS + [HELPER_MODEL]
+FABLE, OPUS, SONNET = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5"
+AVAILABLE_MODELS = [FABLE, OPUS, SONNET]
+# Each role's model is written in one place, the model: field of its agent definition, and is this.
+REQUIRED_MODELS = {
+    "nashi-planner": FABLE, "nashi-spec-author": FABLE, "nashi-reviewer": FABLE,
+    "nashi-probe-author": OPUS, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,
+    "nashi-runner": SONNET,
+}
+WORKFLOWS = ["area.js", "fix.js", "nightly.js"]
+BASH_TIMEOUT_MS = "240000"
+# The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
+SECTION2_SHA256 = "b40419348d2a5df04c4fb874ec76ace384f0a6c7ce32f31e8906efc97ec341bd"
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
 HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 DECLARATION = re.compile(
@@ -85,7 +91,7 @@ def check_images(errors):
     if os.path.exists(path):
         with open(path) as f:
             if re.search(r"!\[[^\]]*\]\(|<img\b", f.read()):
-                errors.append("README.md: no images (PROMPT_AMENDMENTS.md item 12)")
+                errors.append("README.md: no images (§8.2)")
 
 
 def check_settings(errors):
@@ -97,77 +103,56 @@ def check_settings(errors):
         errors.append(".claude/settings.json: unreadable (%s)" % error)
         return
     if settings.get("availableModels") != AVAILABLE_MODELS:
-        errors.append(".claude/settings.json: availableModels must be exactly %s (§4.4.1, PROMPT_AMENDMENTS item 37 (e))" % AVAILABLE_MODELS)
-    if settings.get("model") not in REQUIRED_MODELS:
-        errors.append(".claude/settings.json: model must be one of %s" % REQUIRED_MODELS)
+        errors.append(".claude/settings.json: availableModels must be exactly %s (§4)" % AVAILABLE_MODELS)
+    if settings.get("model") != OPUS:
+        errors.append(".claude/settings.json: model must be %s" % OPUS)
     permissions = settings.get("permissions", {})
     for rule in REQUIRED_DENY:
         if rule not in permissions.get("deny", []):
             errors.append(".claude/settings.json: deny rule %s is missing (§8.3)" % rule)
     for rule in permissions.get("allow", []):
-        if re.match(r"Bash\((git (stash|clean|push|rebase|reset)|ssh|scp|rsync|swift (build|test|run))", rule) or "PROMPT.md" in rule:
+        if re.match(r"Bash\((git (stash|clean|push|reset)|ssh|scp|rsync|gh)", rule):
             errors.append(".claude/settings.json: allow rule %s weakens a prohibition" % rule)
     if permissions.get("defaultMode") == "bypassPermissions" or settings.get("disableAllHooks"):
         errors.append(".claude/settings.json: hooks and permissions must stay enabled")
-    if "NASHI_ROLE" in settings.get("env", {}):
-        errors.append(".claude/settings.json: NASHI_ROLE must not be set for every session")
+    env = settings.get("env", {})
+    for name in ("BASH_DEFAULT_TIMEOUT_MS", "BASH_MAX_TIMEOUT_MS"):
+        if env.get(name) != BASH_TIMEOUT_MS:
+            errors.append(".claude/settings.json: env %s must be %s, so that no context waits past its prompt cache (§4)" % (name, BASH_TIMEOUT_MS))
     covered = set()
     for entry in settings.get("hooks", {}).get("PreToolUse", []):
         if any(h.get("type") == "command" and h.get("command") == HOOK_COMMAND for h in entry.get("hooks", [])):
             covered |= set(entry.get("matcher", "").split("|"))
     if not HOOK_TOOLS <= covered:
         errors.append(".claude/settings.json: the pre-tool-use hook must cover %s" % sorted(HOOK_TOOLS - covered))
-    local = os.path.join(ROOT, ".claude", "settings.local.json")
-    if os.path.exists(local):
+    if os.path.exists(os.path.join(ROOT, ".claude", "settings.local.json")):
         errors.append(".claude/settings.local.json must not exist; it could override the restrictions")
     if not os.access(os.path.join(ROOT, ".claude", "hooks", "pretool.py"), os.R_OK):
         errors.append(".claude/hooks/pretool.py is missing")
     agents = os.path.join(ROOT, ".claude", "agents")
-    if os.path.isdir(agents):
-        for name in sorted(os.listdir(agents)):
-            with open(os.path.join(agents, name)) as f:
-                model = re.search(r"^model:\s*(\S+)", f.read(), re.M)
-            if name[:-len(".md")] in HELPER_AGENTS:
-                if not model or model.group(1) != HELPER_MODEL:
-                    errors.append(".claude/agents/%s: a helper runs on %s (PROMPT_AMENDMENTS item 37 (e))" % (name, HELPER_MODEL))
-            elif not model or model.group(1) not in REQUIRED_MODELS:
-                errors.append(".claude/agents/%s: model must be one of %s (§4.4.1)" % (name, REQUIRED_MODELS))
+    found = sorted(os.listdir(agents)) if os.path.isdir(agents) else []
+    if found != sorted(name + ".md" for name in REQUIRED_MODELS):
+        errors.append(".claude/agents: the agents must be exactly %s" % sorted(REQUIRED_MODELS))
+    for name in found:
+        with open(os.path.join(agents, name)) as f:
+            model = re.search(r"^model:\s*(\S+)", f.read(), re.M)
+        required = REQUIRED_MODELS.get(name[:-len(".md")])
+        if required and (not model or model.group(1) != required):
+            errors.append(".claude/agents/%s: model must be %s (§4)" % (name, required))
     workflows = os.path.join(ROOT, ".claude", "workflows")
-    if os.path.isdir(workflows):
-        for name in sorted(os.listdir(workflows)):
-            with open(os.path.join(workflows, name)) as f:
-                text = f.read()
-            if re.search(r"Date\.now|Math\.random|new Date\(\)", text):
-                errors.append(".claude/workflows/%s: workflows must not use the current time or random numbers (§4.3)" % name)
-            for call in re.finditer(r"\bagent\(", text):
-                depth, end = 0, call.end()
-                while end < len(text):
-                    depth += text[end] in "([{"
-                    depth -= text[end] in ")]}"
-                    if depth < 0:
-                        break
-                    end += 1
-                if not re.search(r"\.\.\.(\(?[^)]*ROLES\.\w+|(implementerFor|fixerFor|helperFor)\()", text[call.end():end]):
-                    line = text.count("\n", 0, call.start()) + 1
-                    errors.append(".claude/workflows/%s:%d: agent() must take its model and agent type from ROLES (§4.4.1)" % (name, line))
-            table = re.search(r"^const ROLES = \{(.*?)^\}", text, re.S | re.M)
-            constants = dict(re.findall(r"^const (FABLE|OPUS|SONNET) = '([^']+)'", text, re.M))
-            if any(constants.get(k, v) != v for k, v in (("FABLE", REQUIRED_MODELS[0]), ("OPUS", REQUIRED_MODELS[1]), ("SONNET", HELPER_MODEL))):
-                errors.append(".claude/workflows/%s: FABLE, OPUS, and SONNET must name the permitted models" % name)
-            if HELPER_MODEL in re.sub(r"^const SONNET = '[^']+'$", "", text, flags=re.M):
-                errors.append(".claude/workflows/%s: %s is named only by the constant SONNET" % (name, HELPER_MODEL))
-            for entry in re.findall(r"^\s+\w+: \{([^}]*)\}", table.group(1) if table else "", re.M):
-                model = re.search(r"model: (FABLE|OPUS|SONNET)\b", entry)
-                agent = re.search(r"agentType: '(nashi-[^']+)'", entry)
-                if not model or not agent:
-                    errors.append(".claude/workflows/%s: every ROLES entry needs model: FABLE|OPUS|SONNET and a nashi- agent type" % name)
-                elif (model.group(1) == "SONNET") != (agent.group(1) in HELPER_AGENTS):
-                    errors.append(".claude/workflows/%s: a ROLES entry runs on SONNET exactly when it is a helper (PROMPT_AMENDMENTS item 37 (e)): %s" % (name, entry.strip()))
-            for helper in re.findall(r"^const \w+For = .*$", text, re.M):
-                if not re.fullmatch(r"const \w+For = critical => \(critical \? ROLES\.\w+Critical : ROLES\.\w+\)", helper):
-                    errors.append(".claude/workflows/%s: role helper must choose between two ROLES entries: %s" % (name, helper))
-            if not table:
-                errors.append(".claude/workflows/%s: no ROLES table" % name)
+    found = sorted(os.listdir(workflows)) if os.path.isdir(workflows) else []
+    if found != WORKFLOWS:
+        errors.append(".claude/workflows: the workflows must be exactly %s" % WORKFLOWS)
+    for name in found:
+        with open(os.path.join(workflows, name)) as f:
+            text = f.read()
+        if re.search(r"Date\.now|Math\.random|new Date\(\)", text):
+            errors.append(".claude/workflows/%s: workflows must not use the current time or random numbers" % name)
+        if re.search(r"\bmodel\s*:|claude-(fable|opus|sonnet|haiku)", text):
+            errors.append(".claude/workflows/%s: workflows name no model; a role's model is in its agent definition (§4)" % name)
+        for kind in re.findall(r"agentType:\s*['\"]([^'\"]*)['\"]", text):
+            if kind not in REQUIRED_MODELS:
+                errors.append(".claude/workflows/%s: agent type %s is not one of the roles" % (name, kind))
 
 
 def check_public_symbols(errors):
@@ -195,17 +180,29 @@ def check_public_symbols(errors):
                         errors.append("%s:%d: public symbol %s is not in api-docs/%s.json (§7.5)" % (os.path.relpath(path, ROOT), number, m.group(1), module))
 
 
+def section2_hash():
+    """SHA-256 of PROMPT.md from the heading of §2.1 up to the first heading after §2.3."""
+    with open(os.path.join(ROOT, "PROMPT.md"), encoding="utf-8") as f:
+        lines = f.read().split("\n")
+    start = next((i for i, l in enumerate(lines) if l.startswith("### 2.1 ")), None)
+    if start is None:
+        return None
+    end = next((i for i in range(start + 1, len(lines))
+                if lines[i].startswith("#") and not re.match(r"### 2\.[123] ", lines[i])), len(lines))
+    return hashlib.sha256("\n".join(lines[start:end]).encode("utf-8")).hexdigest()
+
+
 def check_prompt(errors):
-    """PROMPT.md is the human's; no commit in the agents' "[M<n>][module]" format may touch it (§2.4)."""
-    log = subprocess.run(["git", "log", "--format=%h %s", "--", "PROMPT.md"], cwd=ROOT, text=True, capture_output=True).stdout
-    for line in log.splitlines():
-        if re.match(r"^\w+ \[M\d+\]", line):
-            errors.append("PROMPT.md was changed by an agent commit: %s" % line)
-    if subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "PROMPT.md"], cwd=ROOT).returncode != 0:
-        errors.append("PROMPT.md has uncommitted modifications")
+    found = section2_hash()
+    if found != SECTION2_SHA256:
+        errors.append("PROMPT.md: the text of §2.1-§2.3 is not the pinned one (found %s); it changes only on the human's instruction, "
+                      "together with SECTION2_SHA256 in tools/lint-integrity" % found)
 
 
 def main():
+    if sys.argv[1:] == ["--print-section2-hash"]:
+        print(section2_hash())
+        return 0
     errors = []
     check_prompt(errors)
     check_sources(errors)

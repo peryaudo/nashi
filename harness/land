@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Lands one item on main: harness/land <id>, run from the root checkout.
+
+Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
+harness/commit-main, rebase once more and fast-forward main; `make check` is not run again. Then
+the worktree and the branch are removed and main is pushed. Prints one JSON line:
+{"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
+status merged | dirty | conflict | judge-changed | check-failed | root-dirty; a conflict names
+its "paths" and whether one is "protected" (a path an implementer may not edit or read), a failed
+check the "output" file. Exit status 0 only for merged.
+"""
+import fcntl
+import json
+import os
+import re
+import subprocess
+import sys
+
+JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
+PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/quarantine\.txt|api-docs/)")
+
+
+def git(where, *args, check=True):
+    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True)
+    if check and done.returncode != 0:
+        sys.exit("land: git %s: %s" % (" ".join(args), done.stderr.strip()))
+    return done
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit("usage: harness/land <id>")
+    item = sys.argv[1]
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    slug = item.replace("/", "_")
+    wt, branch = os.path.join(root, ".worktrees", slug), "item/" + slug
+    answer = {"status": None, "item": item, "commit": None, "phases": {}}
+
+    def end(status, **more):
+        answer.update(status=status, **more)
+        print(json.dumps(answer))
+        return 0 if status == "merged" else 1
+
+    def rebase():
+        if git(wt, "rebase", "main", check=False).returncode == 0:
+            return None
+        paths = git(wt, "diff", "--name-only", "--diff-filter=U").stdout.split()
+        git(wt, "rebase", "--abort", check=False)
+        return {"paths": paths, "protected": any(PROTECTED.match(path) for path in paths)}
+
+    if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
+        sys.exit("land: run it from the root checkout, for an item that has a worktree")
+    if git(wt, "status", "--porcelain").stdout.strip():
+        return end("dirty")
+    conflict = rebase()
+    if conflict:
+        return end("conflict", **conflict)
+    changed = git(wt, "diff", "--name-only", "main...HEAD").stdout.split()
+    with open(os.path.join(root, "BACKLOG.md")) as f:
+        kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), f.read(), re.M)
+    if any(JUDGES.match(path) for path in changed) and not (item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
+        return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
+    output = os.path.join(wt, ".build", "check.out")
+    os.makedirs(os.path.dirname(output), exist_ok=True)
+    with open(output, "w") as out:
+        status = subprocess.run(["make", "check"], cwd=wt, stdin=subprocess.DEVNULL, stdout=out, stderr=subprocess.STDOUT).returncode
+    try:
+        with open(os.path.join(wt, ".build", "check-phases.json")) as f:
+            answer["phases"] = json.load(f)
+    except (OSError, ValueError):
+        pass
+    if status != 0:
+        return end("check-failed", output=output)
+    with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        conflict = rebase()
+        if conflict:
+            return end("conflict", **conflict)
+        if git(root, "status", "--porcelain").stdout.strip():
+            return end("root-dirty")
+        git(root, "merge", "-q", "--ff-only", branch)
+    answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+    subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root, check=True)
+    pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root, capture_output=True, text=True)
+    return end("merged", **({} if pushed.returncode == 0 else {"push": "failed: " + pushed.stdout.strip()[-200:]}))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

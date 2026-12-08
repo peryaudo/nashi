@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of the parts of a run built and run at once (README.md, "At once"), against the stand-ins
-of test_runner.py made to build the stages of slots as harness/build-daemon does. Every run at once
+of test_runner.py made to build the stages of slots as tools/build does. Every run at once
 is held to the serial run of the same tree: the same result document of every probe, the same
 excluded.json, the same probes left out and the same number of builds.
 
@@ -37,7 +37,7 @@ def swapped(text, *pairs):
 
 
 # How the stand-in reads its request: `--json`, and for the build of a stage `--slot <n> --stage
-# <kind>` and perhaps `--cpus <n>`, as harness/build-request takes them. A build of the worktree (no
+# <kind>` and perhaps `--cpus <n>`, as tools/build takes them. A build of the worktree (no
 # slot) with a table in a stage of the worktree is the serial run's, of the package's stage or of the
 # target's; one without (the build of the worktree of a run at once) compiles nothing, notes itself in
 # base.calls and fails as base.mode says. A build of a stage notes in slots.log when it begins and ends,
@@ -360,7 +360,7 @@ class AtOnce(unittest.TestCase):
         message = self.stop_at_once(runner.FAILED)
         self.assertEqual(lines(self.tree, "meet.missed"), [])
         self.assertTrue(os.path.exists(self.tree.path("meet.met")))
-        self.assertIn("the answer of harness/build-request is not", message)
+        self.assertIn("the answer of tools/build is not", message)
         self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "A")))
         begun = [line for line in lines(self.tree, "slots.log") if line[0] == "begin"]
         self.assertLess(len(begun), 6)

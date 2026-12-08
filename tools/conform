@@ -141,9 +141,9 @@ lists no area every run is what it was. Otherwise a run is made by two runners (
 below), each
 of which knows only the probes of its build: the first stages the unlisted probes in the package,
 as before; the second stages the listed ones in .build/nashi-target/stage, which the fourth step
-of the build daemon compiles with Nashi's compilers into .build/nashi-target/probes, and runs
+of tools/build compiles with Nashi's compilers into .build/nashi-target/probes, and runs
 them in the host built there. Both write into the one directory that is judged, so each result
-is of the build of its probe's area. Through the build daemon both run at once, their parts in
+is of the build of its probe's area. Through tools/build both run at once, their parts in
 the slots of one pool, each part staged in a slot of its own (.build/stages/<n>/) and built
 there alone, after one build of the worktree with both stages empty (run_areas_at_once;
 conformance/ProbeKit/Linux/README.md, "At once"); with NASHI_CONFORM_SERIAL set, one after the
@@ -181,7 +181,7 @@ is. Under --filter only the probes under the filter are built and run, with the 
 
 Results are PASS, FAIL, NO_GOLDEN, QUARANTINED, TRAP. Holdout probes are reported only as counts
 per area (§7.4). Exit codes: 0 everything judged passes, 1 something does not, 2 the request or
-the conformance tree is unusable, 3 the probes could not be built or run (the build daemon, the
+the conformance tree is unusable, 3 the probes could not be built or run (tools/build, the
 host, or the runner itself failed), which is a verdict on no probe, 4 the verification of the
 judges could not be carried out, which is a verdict on no judge, 5 a discard that was not refused
 could not be carried through (running it again carries it on), 6 a build of the probes was ended
@@ -553,7 +553,7 @@ def discard(args):
 
 TARGET_AREAS_FILE = ("conformance", "TARGET_AREAS.txt")
 TARGET_AREAS = "/".join(TARGET_AREAS_FILE)
-# Below .build/nashi-target, where the build daemon builds for the Nashi target: the stage the
+# Below .build/nashi-target, where tools/build builds for the Nashi target: the stage the
 # runner of the listed areas writes, and what the daemon's fourth step makes of it.
 TARGET_OUT = (".build", "nashi-target")
 TARGET_STAGE = TARGET_OUT + ("stage",)

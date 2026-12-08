@@ -3,13 +3,13 @@
 # Runs a command that takes minutes without one call of the agent that waits for it lasting
 # minutes. An agent's prompt cache is dropped five minutes after its last request, so a call that
 # blocks longer makes the next request write the agent's whole context to the cache again; through
-# cycle 32 that was more than half of all cache writes. Every call here returns within four minutes.
+# that was once more than half of all cache writes. Every call here returns within four minutes.
 #
 #   harness/long-run start <name> <command> [args...]
 #       Starts the command detached, in the current directory, and returns at once. Prints
 #       "start=ok", or "start=busy" and exit status 3 when a run of that name is still going.
 #   harness/long-run wait <name> [seconds]
-#       Waits for the run's end, at most the given seconds (default and maximum 240). Prints
+#       Waits for the run's end, at most the given seconds (default and maximum 200, so that the call stays inside the 240 s cap of a tool call). Prints
 #       "state=running", or "state=exited" and "exit=<status>" followed by the last 60 lines of
 #       what the command printed. Repeat it while it prints "state=running".
 #   harness/long-run show <name>
@@ -41,9 +41,9 @@ case "$verb" in
     ;;
   wait)
     [ -f "$dir/pid" ] || { echo "long-run: no run named $name" >&2; exit 2; }
-    seconds="${1:-240}"
+    seconds="${1:-200}"
     case "$seconds" in ''|*[!0-9]*) usage ;; esac
-    [ "$seconds" -le 240 ] || seconds=240
+    [ "$seconds" -le 200 ] || seconds=200
     if alive; then timeout "$seconds" tail --pid="$(cat "$dir/pid")" -f /dev/null; fi
     if alive; then echo "state=running"; exit 0; fi
     echo "state=exited"

@@ -1,114 +1,37 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Checks a commit message against harness/commit-template.txt (RULEBOOK R31).
-
+"""Checks a commit message against harness/commit-template.txt:
   subject   "[M<n>][<module>] <summary>", at most 72 characters, no trailing period
   line 2    blank
-  body      at least one line of description, each line at most 100 characters
-  trailer   "Item: <id>" in a shard worktree (the unit the merge queue selects by), exactly once
-
-git reads trailers only from the last paragraph of a message. harness/item and harness/merge-request
-select a unit's commits by what git reads, so every "Item:" line must be one that
-`git interpret-trailers --parse` returns: "Item: <id>", a blank line, then "Co-Authored-By: ..." names
-no unit, and is rejected (ADR-0015).
-
-The message is read as git reads it: a line ends at LF only (a lone CR does not end one), and only
-space, tab, CR, and LF are blank.
-
-Merges, reverts, and replays (cherry-pick) made by git or the harness are not checked.
-"""
+  body      at least one line of description
+Merges, reverts, and replays made by git are not checked."""
 import os
 import re
 import subprocess
 import sys
 
-SUBJECT_MAX = 72
-BODY_LINE_MAX = 100
-
-
-def git(*args):
-    return subprocess.run(["git"] + list(args), capture_output=True, text=True).stdout.strip()
-
-
-ITEM_LINE = re.compile(r"^\s*item\s*:", re.I)
-ITEM_TRAILER = re.compile(r"Item: [A-Za-z0-9_./+-]+")
-
-
-BLANK = " \t\r\n"
-
-
-def decode(data):
-    return data.decode("utf-8", "replace")
-
-
-def item_trailers(data):
-    """The Item trailers git reads from the bytes of a message, as "Item: <value>" lines; None when git cannot say."""
-    proc = subprocess.run(["git", "interpret-trailers", "--parse", "--no-divider"], input=data, capture_output=True)
-    if proc.returncode != 0:
-        return None
-    return [l for l in decode(proc.stdout).split("\n") if ITEM_LINE.match(l)]
-
 
 def main():
     with open(sys.argv[1], "rb") as f:
-        raw = f.read()
-    kept = [l for l in raw.split(b"\n") if not l.startswith(b"#")]
-    while kept and not kept[-1].strip(BLANK.encode()):
-        kept.pop()
-    lines = [decode(l) for l in kept]
-    if not lines:
-        return 0
-    git_dir = git("rev-parse", "--git-dir")
-    if any(os.path.exists(os.path.join(git_dir, name)) for name in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD")):
-        return 0
-    subject = lines[0]
-    if subject.startswith("Merge "):
+        lines = [line.decode("utf-8", "replace") for line in f.read().split(b"\n") if not line.startswith(b"#")]
+    while lines and not lines[-1].strip():
+        lines.pop()
+    git_dir = subprocess.run(["git", "rev-parse", "--git-dir"], capture_output=True, text=True).stdout.strip()
+    if not lines or lines[0].startswith("Merge ") or any(os.path.exists(os.path.join(git_dir, name)) for name in ("MERGE_HEAD", "CHERRY_PICK_HEAD", "REVERT_HEAD", "rebase-merge", "rebase-apply")):
         return 0
     errors = []
-    if not re.match(r"^\[M\d+\]\[[^\]\s]+\] \S", subject):
+    if not re.match(r"^\[M\d+\]\[[^\]\s]+\] \S", lines[0]):
         errors.append('the subject must start with "[M<n>][<module>] "')
-    if len(subject) > SUBJECT_MAX:
-        errors.append("the subject has %d characters; the limit is %d (move detail to the body)" % (len(subject), SUBJECT_MAX))
-    if subject.endswith("."):
+    if len(lines[0]) > 72:
+        errors.append("the subject has %d characters; the limit is 72 (move detail to the body)" % len(lines[0]))
+    if lines[0].endswith("."):
         errors.append("the subject must not end with a period")
-    if re.search(r"\(item: [^)]*\)\s*$", subject):
-        errors.append('the unit goes in the trailer "Item: <id>", not in the subject')
-    if len(lines) < 3 or lines[1].strip(BLANK):
-        errors.append("the second line must be blank and a description must follow it")
-    trailer = re.compile(r"^[A-Z][A-Za-z-]*: \S")
-    body = [l for l in lines[2:] if l.strip(BLANK) and not trailer.match(l)]
-    if not body:
-        errors.append("the description is missing: say what changed and why")
-    for l in lines[2:]:
-        if len(l) > BODY_LINE_MAX and " " in l.strip():
-            errors.append("a description line has %d characters; wrap at 72 (limit %d)" % (len(l), BODY_LINE_MAX))
-            break
-    items = [l for l in lines[2:] if ITEM_LINE.match(l)]
-    # git keeps or drops comment lines depending on how the message was given, so both forms are asked.
-    for text in (raw, b"\n".join(kept) + b"\n"):
-        read = item_trailers(text)
-        if read is None:
-            errors.append("git interpret-trailers could not read the message, so its trailers are not known")
-        elif len(read) != len(items):
-            errors.append('an "Item:" line is outside the last paragraph: git reads trailers only there, so the merge queue '
-                          "would not see the unit; put every trailer (Item, Co-Authored-By) in one block with no blank line inside")
-        elif not all(ITEM_TRAILER.fullmatch(l) for l in read) or not all(ITEM_TRAILER.fullmatch(l) for l in items):
-            errors.append('the trailer must be written "Item: <id>" on one line; an id has only letters, digits, and _ . / + -')
-        else:
-            continue
-        break
-    in_shard = "/.worktrees/shard-" in (git("rev-parse", "--show-toplevel") + "/")
-    if in_shard and len(items) != 1:
-        errors.append('exactly one trailer "Item: <unit id>" is required in a shard')
-    if items and (len(lines) < 2 or not lines[-1].startswith(("Item: ", "Co-Authored-By: ", "Claude-Session: "))):
-        errors.append("trailers go last, after a blank line")
-    if errors:
-        sys.stderr.write("commit-msg: the message does not follow harness/commit-template.txt:\n")
-        for e in errors:
-            sys.stderr.write("  - %s\n" % e)
-        sys.stderr.write("Write it as:\n  git commit -F - -- <paths> <<'EOF'\n  [M<n>][<module>] <summary, at most 72 characters>\n\n  <what changed and why>\n\n  Item: <unit id>\n  EOF\n")
-        return 1
-    return 0
+    if len(lines) < 3 or lines[1].strip() or not [l for l in lines[2:] if l.strip() and not re.match(r"^[A-Z][A-Za-z-]*: \S", l)]:
+        errors.append("the second line must be blank and a description must follow it: say what changed and why")
+    for error in errors:
+        sys.stderr.write("commit-msg: %s (harness/commit-template.txt)\n" % error)
+    return 1 if errors else 0
 
 
-sys.exit(main())
+if __name__ == "__main__":
+    sys.exit(main())

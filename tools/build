@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Builds this worktree, directly: no daemon, no queue.
+
+Usage: tools/build [--test] [--filter <pattern>] [--json] [--cpus <n>]
+       tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
+Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot be made.
+
+A build of the worktree is four steps, good only when all that are run are:
+1. the package (Package.swift) with the official toolchain: `swift build`;
+2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
+   (Sources/ObjCRuntime/build-frameworks, Sources/UIKit/build-module, and one compiler command for
+   each module of Swift alone), which leaves .build/nashi-target/flags.json;
+3. ProbeKit and the probe host for the Nashi target, and the self-probes in that host
+   (conformance/ProbeKit/Linux/target.py), into .build/nashi-target/ProbeKit/;
+4. the probes tools/conform staged in .build/nashi-target/stage/, when there are any, as the module
+   ProbeStage with their host, into .build/nashi-target/probes/.
+With --test the runner of every test target then runs, all at once; with --filter, `swift test`
+with the filter.
+
+With --slot the build is of the stage of slot <n> alone (conformance/ProbeKit/Linux/README.md, "At
+once"): of the package's stage in a mirror package .build/stages/<n>/package (--stage toolchain), or
+step 4 of .build/stages/<n>/target/stage (--stage target). Builds of different slots run at once;
+a build of the worktree waits for them and they for it (a lock of this worktree alone).
+
+Every compiler gets every CPU (or --cpus), and every command runs under the memory limit of
+harness/limited. The answer of --json is {"build_ok", "target_ok", "probekit_ok", "probes_ok",
+"tests_ok", "ok", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot.
+"""
+import argparse
+import concurrent.futures
+import fcntl
+import json
+import os
+import re
+import shutil
+import stat
+import subprocess
+import sys
+import time
+
+WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+LIMITED = os.path.join(WT, "harness", "limited")
+LOGS = os.path.join(WT, ".build", "logs")
+TARGET_OUT = os.path.join(WT, ".build", "nashi-target")
+# The entries of Sources/ and what builds each for the Nashi target.
+TARGET_TOOLS = ("NashiRuntime", "ObjCRuntime", "Foundation", "UIKit")
+TARGET_SWIFT_MODULES = ("Combine",)  # modules of Swift sources alone, in import order
+SWIFT_VERSION = "6"
+STAGE_TABLE = os.path.join("conformance", "holdout", "RegisteredProbes.swift")
+HOST_SOURCE = os.path.join(WT, "conformance", "ProbeKit", "Linux", "Host", "main.swift")
+MIRROR_STAGE = ("conformance", "ProbeKit", "Linux", "Stage")
+NO_TESTS_FOUND = 69  # the status of a Swift Testing run that found no test
+FLAGS_KEYS = {"version": int, "triple": str, "swiftc": str, "clang": str, "swiftc_flags": list, "clang_flags": list, "link_flags": list}
+DIAGNOSTIC = re.compile(r"^(?P<file>[^:\s][^:]*):(?P<line>\d+):(?P<column>\d+): (?P<severity>error|warning): (?P<message>.*)$")
+
+
+class Failed(Exception):
+    pass
+
+
+def environment():
+    """The environment of every command: the pinned toolchain first on PATH and one ccache for all worktrees."""
+    env = dict(os.environ)
+    with open(os.path.join(WT, "toolchain", "SWIFT_VERSION")) as f:
+        version = f.read().strip()
+    home = os.path.expanduser("~")
+    toolchain = os.path.join(env.get("NASHI_TOOLCHAIN_DIR") or os.path.join(home, ".local", "toolchains"),
+                             "swift-%s-RELEASE-ubuntu24.04-%s" % (version, os.uname().machine), "usr", "bin")
+    if toolchain not in env.get("PATH", "").split(os.pathsep):
+        env["PATH"] = toolchain + os.pathsep + env.get("PATH", "")
+    env.setdefault("CCACHE_DIR", os.path.join(home, ".cache", "nashi-ccache"))
+    env.setdefault("CCACHE_BASEDIR", WT)
+    return env
+
+
+ENV = environment()
+
+
+def run(args, log_path, cwd=None):
+    with open(log_path, "a") as log:
+        log.write("$ " + " ".join(args) + "\n")
+        log.flush()
+        return subprocess.run([LIMITED] + args, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=ENV).returncode
+
+
+def say(log_path, text):
+    with open(log_path, "a") as log:
+        log.write("tools/build: error: %s\n" % text)
+
+
+def read_flags(path):
+    try:
+        with open(path) as f:
+            flags = json.load(f)
+    except (OSError, ValueError) as error:
+        raise Failed("%s: %s" % (path, error))
+    if not isinstance(flags, dict) or set(flags) != set(FLAGS_KEYS) or flags["version"] != 1 \
+            or any(type(flags[key]) is not kind for key, kind in FLAGS_KEYS.items()):
+        raise Failed("%s is not a flags.json of version 1" % path)
+    return flags
+
+
+def threads_option(threads):
+    return ["-num-threads", str(threads)] if threads > 1 else []
+
+
+def swift_sources(directory):
+    """Every *.swift file below `directory`, sorted; anything else there is an error, so that nothing is left out unseen."""
+    found = []
+    for name in sorted(os.listdir(directory)):
+        path = os.path.join(directory, name)
+        mode = os.lstat(path).st_mode
+        if name.startswith(".") or not (stat.S_ISDIR(mode) or stat.S_ISREG(mode)):
+            raise Failed("%s is not a source file or a directory of them" % path)
+        if stat.S_ISDIR(mode):
+            found += swift_sources(path)
+        elif name.endswith(".swift"):
+            found.append(path)
+        else:
+            raise Failed("%s is not a *.swift file" % path)
+    return found
+
+
+def fresh(directory):
+    if os.path.lexists(directory):
+        shutil.rmtree(directory)
+
+
+def swift_module(module, files, out, flags, threads, log_path):
+    """Compile `files` as the module `module` for the Nashi target into `out` and add it to `flags`."""
+    include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
+    fresh(out)
+    os.makedirs(include)
+    os.makedirs(lib)
+    status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module,
+                  "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
+                  "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
+                  *flags["swiftc_flags"], *flags["link_flags"],
+                  "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
+                  *files, "-o", os.path.join(lib, "lib%s.so" % module)], log_path)
+    if status != 0:
+        raise Failed("the module %s was not built for %s: the compiler ended with status %d" % (module, flags["triple"], status))
+    flags["swiftc_flags"] = flags["swiftc_flags"] + ["-I", include]
+    flags["link_flags"] = flags["link_flags"] + ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]
+
+
+def target_modules(log_path, threads):
+    """Step 2: every module of Sources/ for the Nashi target."""
+    sources = os.path.join(WT, "Sources")
+    final = os.path.join(TARGET_OUT, "flags.json")
+    for earlier in (final, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
+        if os.path.lexists(earlier):
+            os.remove(earlier)
+    unbuilt = sorted(set(os.listdir(sources)) - set(TARGET_TOOLS) - set(TARGET_SWIFT_MODULES))
+    if unbuilt:
+        raise Failed("nothing builds Sources/%s for the Nashi target; name it in tools/build" % ", Sources/".join(unbuilt))
+    files = {module: swift_sources(os.path.join(sources, module)) for module in TARGET_SWIFT_MODULES}
+    frameworks, uikit = os.path.join(TARGET_OUT, "frameworks"), os.path.join(TARGET_OUT, "UIKit")
+    for command in ([os.path.join(sources, "ObjCRuntime", "build-frameworks"), "--out", frameworks],
+                    [os.path.join(sources, "UIKit", "build-module"), "--frameworks", frameworks, "--out", uikit]):
+        status = run(command, log_path)
+        if status != 0:
+            raise Failed("%s ended with status %d" % (os.path.relpath(command[0], WT), status))
+    flags = read_flags(os.path.join(uikit, "flags.json"))
+    for module in TARGET_SWIFT_MODULES:
+        swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path)
+    with open(final + ".tmp", "w") as f:
+        json.dump(flags, f, indent=1)
+        f.write("\n")
+    os.rename(final + ".tmp", final)
+
+
+def probekit_target(log_path):
+    """Step 3: ProbeKit, the probe host and the self-probes for the Nashi target."""
+    tool = os.path.join("conformance", "ProbeKit", "Linux", "target.py")
+    status = run([sys.executable, "-B", os.path.join(WT, tool), "--flags", os.path.join(TARGET_OUT, "flags.json"),
+                  "--out", os.path.join(TARGET_OUT, "ProbeKit")], log_path)
+    if status != 0:
+        raise Failed("%s ended with status %d" % (tool, status))
+
+
+def probe_stage(log_path, threads, stage=None, made=None):
+    """Step 4: the probes staged in `stage` and their host, into `made`. None when no stage is there."""
+    stage, made = stage or os.path.join(TARGET_OUT, "stage"), made or os.path.join(TARGET_OUT, "probes")
+    fresh(made)
+    if not os.path.lexists(os.path.join(stage, STAGE_TABLE)):
+        return None
+    try:
+        flags = read_flags(os.path.join(TARGET_OUT, "ProbeKit", "flags.json"))
+        sources = swift_sources(stage)
+        include, lib, host = os.path.join(made, "include"), os.path.join(made, "lib"), os.path.join(made, "bin", "ProbeHost")
+        for directory in (include, lib, os.path.dirname(host)):
+            os.makedirs(directory)
+        status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeStage",
+                      "-parse-as-library", "-Onone", "-whole-module-optimization", *threads_option(threads),
+                      "-emit-module", "-emit-module-path", os.path.join(include, "ProbeStage.swiftmodule"),
+                      "-emit-library", "-module-link-name", "ProbeStage", *flags["swiftc_flags"], *flags["link_flags"],
+                      "-Xlinker", "-soname", "-Xlinker", "libProbeStage.so", "-Xlinker", "--no-undefined", *sources,
+                      "-o", os.path.join(lib, "libProbeStage.so")], log_path)
+        if status != 0:
+            raise Failed("the compiler ended with status %d on the %d sources of %s" % (status, len(sources), stage))
+        status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeHost", "-Onone",
+                      *flags["swiftc_flags"], "-I", include, HOST_SOURCE, "-o", host,
+                      *flags["link_flags"], "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib], log_path)
+        if status != 0 or not os.path.isfile(host):
+            raise Failed("the compiler ended with status %d on the probe host" % status)
+    except (Failed, OSError):
+        shutil.rmtree(made, True)
+        raise
+    return True
+
+
+def mirror(slot):
+    """The package of a slot: every entry of the worktree a build of the package reads, linked, with
+    conformance/ProbeKit/Linux/Stage a directory of the slot's own. Returns the package's directory."""
+    package = os.path.join(WT, ".build", "stages", "%d" % slot, "package")
+    here, there = package, WT
+    for depth, step in enumerate(MIRROR_STAGE + (None,)):
+        os.makedirs(here, exist_ok=True)
+        if step is None:
+            return package
+        wanted = {} if depth == 1 else {name: os.path.join(there, name) for name in os.listdir(there) if not name.startswith(".") and name != step}
+        for name in sorted(os.listdir(here)):
+            path = os.path.join(here, name)
+            if name == step or name.startswith("."):
+                continue
+            if not os.path.islink(path):
+                raise Failed("%s is in the way of the package of the stage; remove it" % os.path.relpath(path, WT))
+            if wanted.get(name) != os.readlink(path):
+                os.unlink(path)
+        for name, target in sorted(wanted.items()):
+            if not os.path.lexists(os.path.join(here, name)):
+                os.symlink(target, os.path.join(here, name))
+        here, there = os.path.join(here, step), os.path.join(there, step)
+
+
+def test_runners():
+    """<bin>/<target>-test-runner of every test target of the package."""
+    def ask(command):
+        done = subprocess.run(command, cwd=WT, stdin=subprocess.DEVNULL, capture_output=True, text=True, env=ENV)
+        if done.returncode != 0:
+            raise Failed("%s ended with status %d: %s" % (" ".join(command), done.returncode, done.stderr.strip()[-400:]))
+        return done.stdout
+    directory = ask(["swift", "build", "--show-bin-path"]).strip()
+    names = sorted(target["name"] for target in json.loads(ask(["swift", "package", "describe", "--type", "json"]))["targets"] if target["type"] == "test")
+    runners = [os.path.join(directory, name + "-test-runner") for name in names]
+    missing = [runner for runner in runners if not os.access(runner, os.X_OK)]
+    if not names or missing:
+        raise Failed("the package names no test target, or one has no runner: %s" % ", ".join(missing))
+    return runners
+
+
+def run_test_runners(runners, log_path):
+    """Every runner at once, each as `swift test` runs it (its XCTest tests, then its Swift Testing
+    tests), each under harness/limited; what each printed goes to the log whole, runner after runner."""
+    def one(runner):
+        env = dict(ENV, NO_COLOR="1", LD_LIBRARY_PATH=os.pathsep.join(part for part in (ENV.get("LD_LIBRARY_PATH"), os.path.dirname(runner)) if part))
+        parts = []
+        for command, passing in (([runner], (0,)), ([runner, "--testing-library", "swift-testing"], (0, NO_TESTS_FOUND))):
+            done = subprocess.run([LIMITED] + command, cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, env=env)
+            parts.append((command, done.stdout, done.returncode, done.returncode in passing))
+        return parts
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(runners)) as pool:
+        ended = list(pool.map(one, runners))
+    failed = False
+    with open(log_path, "ab") as log:
+        for parts in ended:
+            for command, said, status, passed in parts:
+                log.write(("$ " + " ".join(command) + "\n").encode() + said + (b"" if said.endswith(b"\n") or not said else b"\n"))
+                if not passed:
+                    failed = True
+                    log.write(("tools/build: error: %s ended with status %d\n" % (" ".join(command), status)).encode())
+    return 1 if failed else 0
+
+
+def diagnostics(log_path, package=None):
+    seen, out = set(), []
+    with open(log_path, errors="replace") as log:
+        for line in log:
+            m = DIAGNOSTIC.match(line.rstrip("\n"))
+            if not m:
+                continue
+            d = m.groupdict()
+            if package is not None and os.path.isabs(d["file"]) and os.path.normpath(d["file"]).startswith(package + os.sep):
+                d["file"] = os.path.realpath(d["file"])
+            d["file"] = os.path.relpath(d["file"], WT) if os.path.isabs(d["file"]) else d["file"]
+            d["line"], d["column"] = int(d["line"]), int(d["column"])
+            key = (d["file"], d["line"], d["column"], d["message"])
+            if key not in seen:
+                seen.add(key)
+                out.append(d)
+    return out
+
+
+def tail(log_path, lines=40):
+    with open(log_path, errors="replace") as log:
+        return "".join(log.readlines()[-lines:])
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--test", action="store_true")
+    parser.add_argument("--filter")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--slot", type=int)
+    parser.add_argument("--stage", choices=("toolchain", "target"))
+    parser.add_argument("--cpus", type=int)
+    args = parser.parse_args()
+    if (args.slot is None) != (args.stage is None) or (args.slot is not None and (args.test or args.filter or args.slot < 1)) or (args.cpus is not None and args.cpus < 1):
+        parser.error("--slot <n> goes with --stage and takes neither --test nor --filter; --cpus is a positive number")
+    args.test = args.test or bool(args.filter)
+    threads = args.cpus or len(os.sched_getaffinity(0))
+    ENV["NASHI_COMPILER_THREADS"] = "%d" % threads
+    os.makedirs(LOGS, exist_ok=True)
+    log_path = os.path.join(LOGS, "%d.log" % time.time_ns())
+    open(log_path, "a").close()
+    result = {"build_ok": False, "target_ok": None, "probekit_ok": None, "probes_ok": None, "tests_ok": None}
+    package = None
+    # A build of the worktree and the builds of its slots do not overlap; slots do.
+    lock = open(os.path.join(WT, ".build", "build.lock"), "a")
+    fcntl.flock(lock, fcntl.LOCK_SH if args.slot is not None else fcntl.LOCK_EX)
+    try:
+        if args.slot is not None:
+            result.update(slot=args.slot, build=args.stage, cpus=threads)
+            if args.stage == "toolchain":
+                package = mirror(args.slot)
+                result["build_ok"] = run(["swift", "build", "--product", "ProbeHost", "--jobs", "%d" % threads], log_path, cwd=package) == 0
+            else:
+                work = os.path.join(WT, ".build", "stages", "%d" % args.slot, "target")
+                os.makedirs(work, exist_ok=True)
+                result["probes_ok"] = False
+                result["probes_ok"] = probe_stage(log_path, threads, os.path.join(work, "stage"), os.path.join(work, "probes"))
+                result["build_ok"] = True
+        elif run(["swift", "build", "--jobs", "%d" % threads] + (["--build-tests"] if args.test else []), log_path) == 0:
+            for key, step in (("target_ok", lambda: target_modules(log_path, threads)), ("probekit_ok", lambda: probekit_target(log_path)),
+                              ("probes_ok", lambda: probe_stage(log_path, threads))):
+                result[key] = False
+                result[key] = step() is not None or (None if key == "probes_ok" else True)
+            result["build_ok"] = True
+            if args.test:
+                status = run(["swift", "test", "--skip-build", "--filter", args.filter], log_path) if args.filter else run_test_runners(test_runners(), log_path)
+                result["tests_ok"] = status == 0
+    except (Failed, OSError) as error:
+        say(log_path, error if isinstance(error, Failed) else "%s: %s" % (error.filename or "a file", error.strerror))
+    result["ok"] = result["build_ok"] and result["tests_ok"] is not False
+    result.update(diagnostics=diagnostics(log_path, package), log=log_path, tail="" if result["ok"] else tail(log_path))
+    if args.json:
+        json.dump(result, sys.stdout, indent=1)
+        print()
+    else:
+        errors = [d for d in result["diagnostics"] if d["severity"] == "error"]
+        warnings = [d for d in result["diagnostics"] if d["severity"] == "warning"]
+        for d in errors + warnings[:20]:
+            print("%s:%d:%d: %s: %s" % (d["file"], d["line"], d["column"], d["severity"], d["message"]))
+        print(result["tail"], end="")
+        print("tools/build: %s (%d errors, %d warnings; log %s)" % ("ok" if result["ok"] else "tests failed" if result["build_ok"] else "build failed",
+                                                                    len(errors), len(warnings), log_path))
+    return 0 if result["ok"] else 1 if result["build_ok"] else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

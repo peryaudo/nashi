@@ -9,7 +9,7 @@ sources. The tally is `docs/api-usage.md` (PROMPT.md §9.1 M1); it orders the wo
     tools/api-usage/run --json <file>                every count, not only the most referenced
     tools/api-usage/run --help
 
-`run` builds the tool through `harness/build-request` and starts it. Run `tools/clone-apps --verify`
+`run` builds the tool through `tools/build` and starts it. Run `tools/clone-apps --verify`
 first: this tool reads the clones as they are and does not ask git whether they are at their pins.
 
 ## Inputs

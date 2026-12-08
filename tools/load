@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Whether the machine has room for one more item: prints {"cpu_busy", "mem_available_gib",
+"items", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
+tools/profiler keeps, or over a few seconds sampled here when it is not running. There is room
+while the CPUs are below CPU_BUSY, the memory available holds one more item's measured peak
+(ITEM_PEAK_GIB), and fewer than NASHI_MAX_ITEMS (default 12) item worktrees exist."""
+import json
+import os
+import subprocess
+import time
+
+CPU_BUSY = 90.0
+ITEM_PEAK_GIB = 16  # the measured peak of one item's `make check`, rounded up
+SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
+
+
+def stat():
+    with open("/proc/stat") as f:
+        words = [int(word) for word in f.readline().split()[1:]]
+    return sum(words), words[3] + words[4]
+
+
+def busy():
+    try:
+        with open(SAMPLES) as f:
+            rows = [line.split("\t") for line in f.readlines()[-12:]]
+        recent = [float(row[1]) for row in rows if time.time() - float(row[0]) < 60]
+        if recent:
+            return sum(recent) / len(recent)
+    except (OSError, ValueError, IndexError):
+        pass
+    (total, idle), _ = stat(), time.sleep(3)
+    total2, idle2 = stat()
+    return 100.0 * (1 - (idle2 - idle) / max(1, total2 - total))
+
+
+with open("/proc/meminfo") as f:
+    available = [int(line.split()[1]) for line in f if line.startswith("MemAvailable:")][0] / 1024 ** 2
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
+cpu = busy()
+room = cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items < int(os.environ.get("NASHI_MAX_ITEMS", "12"))
+print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "room": room}))

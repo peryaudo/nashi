@@ -1,0 +1,450 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Real-time profiler of the agent loop: where its time goes and which models it uses.
+
+  tools/profiler [--port 8765] [--projects-dir DIR]
+
+Serves one page on 127.0.0.1 and the JSON behind it at /api/data. Read-only: it reads Claude
+Code's transcripts of this repository and /proc, and writes only its utilization samples under
+~/.cache/nashi-profiler/.
+
+Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
+  <session>.jsonl                                       a session: the supervisor
+  <session>/subagents/workflows/wf_<run>/agent-<id>.jsonl   an agent of one workflow run
+  <session>/subagents/agent-<id>.jsonl                  an agent started outside a workflow
+  agent-<id>.meta.json beside each gives "agentType".
+
+A loop is one workflow run: the directory wf_<run> groups its agents (verified on this host), so
+attribution needs no text. The loop's name is the `ITEM: <id>` line that ends the first user
+message of its agents, else an `--item <id>` in that message, else the run id.
+
+Counting. One assistant message spans several lines that repeat its usage, and a resumed session
+copies earlier lines: a message (message.id, else requestId, else uuid) is counted once, in the
+first file that holds it, with the largest value of each count. Lines whose message.model is
+"<synthetic>" are errors written by Claude Code, not requests.
+
+Time categories, per agent, each second counted once (priority B, A, then C to F):
+  A  LLM generation: from the line before an assistant message to that message's last line.
+  B  Usage-limit wait. Marker: an assistant line with "isApiErrorMessage": true and model
+     "<synthetic>" whose "error" or text names a limit (rate_limit, usage limit, limit reached),
+     or a system line with subtype "api_error"; the wait runs to the next real assistant line.
+     No such line existed in this host's transcripts when this was written (the one synthetic
+     line was error "authentication_failed"), so the marker is the documented shape, unobserved.
+  C build, D test, E simulator/oracle, F other: the time of tool calls (tool_use to its
+     tool_result; parallel calls as the union of their intervals), by COMMANDS below. Agent and
+     Workflow calls are left out: the children count that time. An agent of type nashi-runner
+     runs one command, and all its time outside A and B takes that command's category;
+     harness/land is split into C and D by the "phases" seconds of its final JSON line.
+Time between a session's turns is not counted, so an idle supervisor costs nothing here; for the
+same reason a limit wait of the supervisor that leaves no marker cannot be told from idling.
+
+A cache-expiry event is two consecutive requests of one agent context more than 300 s apart.
+"""
+import argparse
+import bisect
+import glob
+import json
+import os
+import re
+import threading
+import time
+from datetime import datetime
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CACHE = os.path.expanduser("~/.cache/nashi-profiler")
+SAMPLE_S, KEEP_S, EXPIRY_S, RUNNING_S, RECENT = 5, 24 * 3600, 300, 360, 10
+CATS = ["A", "B", "C", "D", "E", "F"]
+TOKEN_KEYS = ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")
+MODELS = ("fable", "opus", "sonnet")
+CHILD_TOOLS = {"Agent", "Task", "Workflow"}
+LIMIT = re.compile(r"rate.?limit|usage limit|limit reached", re.I)
+# Category of a command: the first match wins; anything else is F.
+COMMANDS = [
+    ("E", re.compile(r"oracle-request|oracle/|xcodebuild|simctl")),
+    ("D", re.compile(r"make (check|test|conform|lint)|tools/conform|swift test|hook-test|check-suites|"
+                     r"test_\w+\.py|nightly|fuzz")),
+    ("C", re.compile(r"make build|tools/build|swift build|swiftc|clang|cmake|ninja|build-frameworks|"
+                     r"build-module|toolchain/build|harness/item start|nashi build|apps/")),
+]
+PHASES = re.compile(r'"phases"\s*:\s*(\{[^{}]*\})')
+
+
+def category(command):
+    return next((cat for cat, rx in COMMANDS if rx.search(command)), "F")
+
+
+def epoch(stamp):
+    try:
+        return datetime.fromisoformat(stamp.replace("Z", "+00:00")).timestamp()
+    except (AttributeError, ValueError):
+        return None
+
+
+class Agent:
+    """One transcript, parsed incrementally."""
+
+    def __init__(self, path):
+        self.path, self.offset = path, 0
+        try:
+            with open(path[:-len(".jsonl")] + ".meta.json") as f:
+                self.role = json.load(f).get("agentType") or "unknown-subagent"
+        except (OSError, ValueError):
+            self.role = "unknown-subagent" if "/subagents/" in path else "supervisor"
+        self.item = None
+        self.first = self.last = self.prev = None
+        self.messages = {}      # key -> [start, end, model, usage]
+        self.order = []         # keys in the order of their first line
+        self.open_tools = {}    # tool_use id -> (start, category or None)
+        self.tools = []         # (start, end, category)
+        self.waits = []         # [start, end or None]
+        self.command = None     # the last Bash command
+        self.runner = None      # the first Bash command of a runner
+        self.phases = None
+        self.expiries = []
+
+    def read(self, owners):
+        try:
+            with open(self.path, "rb") as f:
+                f.seek(self.offset)
+                data = f.read()
+        except OSError:
+            return
+        data = data[:data.rfind(b"\n") + 1]
+        self.offset += len(data)
+        for raw in data.splitlines():
+            try:
+                line = json.loads(raw)
+            except ValueError:
+                continue
+            if isinstance(line, dict):
+                self.line(line, owners)
+
+    def line(self, line, owners):
+        ts = epoch(line.get("timestamp"))
+        kind = line.get("type")
+        message = line.get("message") if isinstance(line.get("message"), dict) else {}
+        content = message.get("content")
+        blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+        if ts is None or kind not in ("assistant", "user", "system", "attachment", "api-request"):
+            return
+        self.first = self.first or ts
+        self.last = ts
+        if kind == "system" and line.get("subtype") == "api_error":
+            self.waits.append([ts, None])
+        if kind != "assistant":
+            if kind == "user":
+                if self.item is None:
+                    text = content if isinstance(content, str) else " ".join(b.get("text") or "" for b in blocks)
+                    found = re.search(r"ITEM: (\S+)\s*$", text) or re.search(r"--item (\S+)", text)
+                    self.item = found.group(1) if found else self.item
+                for b in blocks:
+                    if b.get("type") == "tool_result" and b.get("tool_use_id") in self.open_tools:
+                        start, cat = self.open_tools.pop(b["tool_use_id"])
+                        if cat:
+                            self.tools.append((start, ts, cat))
+                        found = PHASES.search(json.dumps(b.get("content")).replace('\\"', '"'))
+                        if found:
+                            try:
+                                self.phases = json.loads(found.group(1))
+                            except ValueError:
+                                pass
+            self.prev = ts
+            return
+        if message.get("model") == "<synthetic>":
+            text = str(line.get("error")) + " ".join(b.get("text") or "" for b in blocks)
+            if line.get("isApiErrorMessage") and LIMIT.search(text):
+                self.waits.append([ts, None])
+            return
+        if self.waits and self.waits[-1][1] is None:
+            self.waits[-1][1] = ts
+        key = message.get("id") or line.get("requestId") or line.get("uuid")
+        if owners.setdefault(key, self.path) != self.path:
+            return
+        entry = self.messages.get(key)
+        if entry is None:
+            start = self.prev or ts
+            if self.order:
+                before = self.messages[self.order[-1]][1]
+                if start - before > EXPIRY_S:
+                    self.expiries.append({"at": start, "gap": start - before, "role": self.role,
+                                          "agent": os.path.basename(self.path)[:-len(".jsonl")],
+                                          "command": (self.command or "")[:200]})
+            entry = self.messages[key] = [start, ts, message.get("model") or "", dict.fromkeys(TOKEN_KEYS, 0)]
+            self.order.append(key)
+        entry[1] = max(entry[1], ts)
+        usage = message.get("usage") if isinstance(message.get("usage"), dict) else {}
+        for k in TOKEN_KEYS:
+            if isinstance(usage.get(k), int):
+                entry[3][k] = max(entry[3][k], usage[k])
+        for b in blocks:
+            if b.get("type") == "tool_use":
+                name, given = b.get("name"), b.get("input") if isinstance(b.get("input"), dict) else {}
+                cat = "F"
+                if name == "Bash":
+                    self.command = str(given.get("command"))
+                    self.runner = self.runner or self.command
+                    cat = category(self.command)
+                self.open_tools[b.get("id")] = (ts, None if name in CHILD_TOOLS else cat)
+
+    def segments(self, now):
+        """[(start, end, category)], no two overlapping."""
+        live = self.last is not None and now - self.last < RUNNING_S
+        marks = [(m[0], m[1], "A") for m in self.messages.values()]
+        marks += [(s, e or (now if live else s), "B") for s, e in self.waits]
+        if self.role == "nashi-runner" and self.first:
+            end = now if live and self.open_tools else self.last
+            command = self.runner or ""
+            if "harness/land" in command:
+                p = self.phases or {}
+                build = float(p.get("build_s") or 0)
+                rest = sum(float(p.get(k) or 0) for k in ("unit_s", "probes_s", "lint_s"))
+                cut = self.first + (end - self.first) * (build / (build + rest) if build + rest else 0)
+                marks += [(self.first, cut, "C"), (cut, end, "D")]
+            else:
+                marks.append((self.first, end, category(command)))
+        else:
+            marks += self.tools
+            if live:
+                marks += [(s, now, cat) for s, cat in self.open_tools.values() if cat]
+        events = sorted([(s, 1, cat) for s, e, cat in marks if e > s] + [(e, -1, cat) for s, e, cat in marks if e > s])
+        active, out, at = dict.fromkeys(CATS, 0), [], None
+        for t, change, cat in events:
+            top = next((c for c in ("B", "A", "C", "D", "E", "F") if active[c]), None)
+            if top and t > at:
+                out.append((at, t, top))
+            active[cat] += change
+            at = t
+        return out
+
+
+class Machine:
+    """CPU busy % and memory used % every SAMPLE_S seconds, the last KEEP_S kept."""
+
+    def __init__(self):
+        self.path = os.path.join(CACHE, "utilization.tsv")
+        self.samples = []
+        try:
+            with open(self.path) as f:
+                rows = [tuple(map(float, l.split())) for l in f if l.count("\t") == 2]
+            self.samples = [r for r in rows if r[0] > time.time() - KEEP_S]
+        except (OSError, ValueError):
+            pass
+        os.makedirs(CACHE, exist_ok=True)
+        self.rewrite()
+        threading.Thread(target=self.run, daemon=True).start()
+
+    def rewrite(self):
+        with open(self.path, "w") as f:
+            f.writelines("%.0f\t%.1f\t%.1f\n" % s for s in self.samples)
+
+    @staticmethod
+    def cpu():
+        with open("/proc/stat") as f:
+            v = list(map(int, f.readline().split()[1:]))
+        return sum(v), v[3] + v[4]
+
+    def run(self):
+        total, idle = self.cpu()
+        while True:
+            time.sleep(SAMPLE_S)
+            t, i = self.cpu()
+            with open("/proc/meminfo") as f:
+                mem = dict((l.split(":")[0], int(l.split()[1])) for l in f)
+            sample = (time.time(), 100 * (1 - (i - idle) / max(1, t - total)),
+                      100 * (1 - mem["MemAvailable"] / mem["MemTotal"]))
+            total, idle = t, i
+            self.samples.append(sample)
+            with open(self.path, "a") as f:
+                f.write("%.0f\t%.1f\t%.1f\n" % sample)
+            if self.samples[0][0] < sample[0] - KEEP_S - 3600:
+                self.samples = [s for s in self.samples if s[0] > sample[0] - KEEP_S]
+                self.rewrite()
+
+    def average(self, start, end):
+        rows = self.samples[bisect.bisect_left(self.samples, (start,)):bisect.bisect_right(self.samples, (end,))]
+        if not rows:
+            return None
+        return {"cpu": sum(r[1] for r in rows) / len(rows), "mem": sum(r[2] for r in rows) / len(rows)}
+
+    def series(self, points=600):
+        step = max(1, len(self.samples) // points)
+        rows = self.samples
+        return [[round(rows[i][0]), round(max(r[1] for r in rows[i:i + step]), 1),
+                 round(max(r[2] for r in rows[i:i + step]), 1)] for i in range(0, len(rows), step)]
+
+
+class Profiler:
+    def __init__(self, projects):
+        self.projects, self.agents, self.owners = projects, {}, {}
+        self.machine, self.lock = Machine(), threading.Lock()
+
+    def summary(self, name, agents, now, since=None):
+        times, models, expiries = dict.fromkeys(CATS, 0.0), {}, []
+        first = min((a.first for a in agents if a.first), default=None)
+        last = max((a.last for a in agents if a.last), default=None)
+        for a in agents:
+            for s, e, cat in a.segments(now):
+                if since is None or e > since:
+                    times[cat] += e - max(s, since or s)
+            for start, _, model, usage in a.messages.values():
+                if since is None or start >= since:
+                    m = next((x for x in MODELS if x in model), "other")
+                    row = models.setdefault(m, dict.fromkeys(TOKEN_KEYS + ("requests", "expiries"), 0))
+                    row["requests"] += 1
+                    for k in TOKEN_KEYS:
+                        row[k] += usage[k]
+            for x in a.expiries:
+                if since is None or x["at"] >= since:
+                    model = next((m[2] for m in a.messages.values() if m[0] >= x["at"]), "")
+                    m = next((y for y in MODELS if y in model), "other")
+                    models.setdefault(m, dict.fromkeys(TOKEN_KEYS + ("requests", "expiries"), 0))["expiries"] += 1
+                    expiries.append(dict(x, model=model))
+        running = last is not None and now - last < RUNNING_S
+        start = max(first, since) if first and since else first
+        end = now if running else last
+        return {"name": name, "times": times, "models": models, "expiries": expiries, "start": start,
+                "end": end, "running": running, "wall": (end - start) if start and end else 0,
+                "roles": sorted({a.role for a in agents}),
+                "util": self.machine.average(start, end) if start and end else None}
+
+    def data(self):
+        with self.lock:
+            now = time.time()
+            for path in sorted(glob.glob(os.path.join(self.projects, "**", "*.jsonl"), recursive=True)):
+                if os.path.basename(path) != "journal.jsonl":
+                    self.agents.setdefault(path, Agent(path)).read(self.owners)
+            groups, sessions = {}, []
+            for path, a in self.agents.items():
+                rel = os.path.relpath(path, self.projects).split(os.sep)
+                if len(rel) == 1:
+                    sessions.append(a)
+                elif "workflows" in rel:
+                    groups.setdefault(rel[rel.index("workflows") + 1], []).append(a)
+                else:
+                    groups.setdefault("outside workflows, session " + rel[0][:8], []).append(a)
+            loops = []
+            for run, agents in groups.items():
+                item = next((a.item for a in agents if a.item), None)
+                loops.append(self.summary(f"{item} ({run})" if item else run, agents, now))
+            loops = sorted((l for l in loops if l["start"]), key=lambda l: -l["start"])
+            recent = loops[:RECENT]
+            since = min((l["start"] for l in recent), default=None)
+            total = {"name": f"most recent {len(recent)} loops", "times": dict.fromkeys(CATS, 0.0), "models": {},
+                     "expiries": [], "wall": 0}
+            for l in recent:
+                total["wall"] += l["wall"]
+                total["expiries"] += l["expiries"]
+                for c in CATS:
+                    total["times"][c] += l["times"][c]
+                for m, row in l["models"].items():
+                    mine = total["models"].setdefault(m, dict.fromkeys(row, 0))
+                    for k, v in row.items():
+                        mine[k] += v
+            total["util"] = self.machine.average(since, now) if since else None
+            supervisor = self.summary("supervisor (sessions, since the oldest loop shown)", sessions, now, since)
+            return {"now": now, "total": total, "supervisor": supervisor, "loops": loops[:100],
+                    "machine": self.machine.series()}
+
+
+PAGE = r"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Nashi profiler</title>
+<style>
+body{font:13px/1.4 system-ui,sans-serif;margin:16px;color:#222;background:#fafafa}
+h1{font-size:16px;margin:0 0 4px} h2{font-size:14px;margin:18px 0 6px}
+.row{background:#fff;border:1px solid #ddd;border-radius:4px;padding:8px;margin:6px 0}
+.name{font-weight:600} .dim{color:#777} .red{color:#c22;font-weight:600}
+table{border-collapse:collapse;margin-top:4px} td,th{padding:1px 8px;text-align:right;font-variant-numeric:tabular-nums}
+th{font-weight:500;color:#555} td:first-child,th:first-child{text-align:left}
+.key span{display:inline-block;margin-right:12px} .key i{display:inline-block;width:10px;height:10px;margin-right:4px}
+svg{display:block;width:100%}
+</style></head><body>
+<h1>Nashi profiler</h1>
+<div class="key" id="key"></div>
+<div class="dim">Bars are agent-seconds summed over parallel agents; the black tick is the loop's wall-clock time.
+A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
+<h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
+<div class="row"><svg id="strip" viewBox="0 0 1000 90" preserveAspectRatio="none" height="90"></svg></div>
+<h2>Totals</h2><div id="total"></div>
+<h2>Loops, most recent first</h2><div id="loops"></div>
+<script>
+const CATS={A:["LLM generation","#4c78a8"],B:["Usage-limit wait","#d62728"],C:["Build","#f2a33a"],
+  D:["Test","#59a14f"],E:["Simulator/oracle","#9467bd"],F:["Other commands","#8c8c8c"]};
+const KEYS=["input_tokens","output_tokens","cache_read_input_tokens","cache_creation_input_tokens"];
+document.getElementById("key").innerHTML=Object.entries(CATS).map(([k,[n,c]])=>`<span><i style="background:${c}"></i>${k}. ${n}</span>`).join("");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function dur(s){s=Math.round(s);const h=Math.floor(s/3600),m=Math.floor(s%3600/60);return (h?h+" h ":"")+(h||m?m+" min ":"")+s%60+" s"}
+const num=n=>n.toLocaleString("en-US");
+function bar(r,scale){
+  const sum=Object.values(r.times).reduce((a,b)=>a+b,0),max=Math.max(sum,r.wall,1)*(scale||1);let x=0,out="";
+  for(const k in CATS){const w=r.times[k]/max*1000;if(w>0)out+=`<rect x="${x}" y="2" width="${w}" height="16" fill="${CATS[k][1]}"><title>${k}. ${CATS[k][0]}: ${dur(r.times[k])} (${(100*r.times[k]/sum).toFixed(1)}%)</title></rect>`;x+=w}
+  const wx=Math.min(999,r.wall/max*1000);
+  out+=`<rect x="${wx-1}" y="0" width="2" height="20" fill="#000"><title>wall clock: ${dur(r.wall)}</title></rect>`;
+  return `<svg viewBox="0 0 1000 20" preserveAspectRatio="none" height="20">${out}</svg>
+    <div class="dim">${Object.keys(CATS).filter(k=>r.times[k]>0).map(k=>k+" "+dur(r.times[k])).join(" · ")} — agent time ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
+function models(r){
+  const rows=Object.entries(r.models).map(([m,v])=>{const all=v.input_tokens+v.cache_read_input_tokens+v.cache_creation_input_tokens;
+    return `<tr><td>${m}</td>${KEYS.map(k=>`<td title="${v[k]} tokens">${num(v[k])}</td>`).join("")}<td>${all?(100*v.cache_read_input_tokens/all).toFixed(1)+"%":"–"}</td><td>${v.requests}</td><td class="${v.expiries?"red":""}">${v.expiries}</td></tr>`}).join("");
+  const ex=r.expiries.map(e=>`<div class="red" title="${esc(e.command)}">cache expiry: ${esc(e.role)} ${esc(e.agent)} waited ${dur(e.gap)} after: ${esc(e.command.slice(0,110))||"(no command)"}</div>`).join("");
+  return (rows?`<table><tr><th>model</th><th>input</th><th>output</th><th>cache read</th><th>cache creation</th><th>cache-read ratio</th><th>requests</th><th>cache expiries</th></tr>${rows}</table>`:"")+ex}
+function row(r){
+  const u=r.util?` · avg CPU ${r.util.cpu.toFixed(0)}%, memory ${r.util.mem.toFixed(0)}%`:"";
+  const when=r.start?` <span class="dim">${new Date(r.start*1000).toLocaleString()}${r.running?" · running":""}${u}</span>`:`<span class="dim">${u}</span>`;
+  return `<div class="row"><span class="name">${esc(r.name)}</span>${when}${r.roles?`<div class="dim">${esc(r.roles.join(", "))}</div>`:""}${bar(r)}${models(r)}</div>`}
+function strip(d){
+  const t1=d.now,t0=t1-86400,X=t=>(t-t0)/86400*1000,Y=v=>88-v*0.86;
+  const line=i=>d.machine.filter(s=>s[0]>=t0).map(s=>X(s[0]).toFixed(1)+","+Y(s[i]).toFixed(1)).join(" ");
+  let out=`<line x1="0" x2="1000" y1="${Y(100)}" y2="${Y(100)}" stroke="#eee"/><line x1="0" x2="1000" y1="${Y(50)}" y2="${Y(50)}" stroke="#eee"/>`;
+  for(const l of d.loops)for(const [t,c] of [[l.start,"#6a6"],[l.running?null:l.end,"#aaa"]])if(t&&t>=t0)
+    out+=`<line x1="${X(t)}" x2="${X(t)}" y1="0" y2="90" stroke="${c}" stroke-width="1" vector-effect="non-scaling-stroke"><title>${esc(l.name)} ${c=="#6a6"?"start":"end"} ${new Date(t*1000).toLocaleString()}</title></line>`;
+  out+=`<polyline points="${line(1)}" fill="none" stroke="#1f77b4" stroke-width="1.2" vector-effect="non-scaling-stroke"/><polyline points="${line(2)}" fill="none" stroke="#e6862a" stroke-width="1.2" vector-effect="non-scaling-stroke"/>`;
+  const last=d.machine[d.machine.length-1];
+  if(last)out+=`<rect x="0" y="0" width="1000" height="90" fill="transparent"><title>now: CPU ${last[1]}%, memory ${last[2]}%</title></rect>`;
+  document.getElementById("strip").innerHTML=out}
+async function tick(){
+  try{const d=await (await fetch("/api/data")).json();strip(d);
+    document.getElementById("total").innerHTML=row(d.total)+row(d.supervisor);
+    document.getElementById("loops").innerHTML=d.loops.map(row).join("")||'<div class="dim">no loop yet</div>';
+  }catch(e){}
+  setTimeout(tick,5000)}
+tick();
+</script></body></html>
+"""
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    parser.add_argument("--port", type=int, default=8765)
+    parser.add_argument("--projects-dir", default=os.path.join(
+        os.path.expanduser("~/.claude/projects"), ROOT.replace("/", "-").replace(".", "-")))
+    args = parser.parse_args()
+    profiler = Profiler(args.projects_dir)
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/api/data":
+                body, kind = json.dumps(profiler.data()).encode(), "application/json"
+            elif self.path == "/":
+                body, kind = PAGE.encode(), "text/html; charset=utf-8"
+            else:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, *_):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", args.port), Handler)
+    print(f"profiler: http://127.0.0.1:{args.port}/", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+if __name__ == "__main__":
+    main()

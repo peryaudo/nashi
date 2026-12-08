@@ -3,9 +3,9 @@
 // The Linux probe host (PROMPT.md §7.1): runs the staged probes a plan names, in the plan's
 // order, on the main actor, and writes the result document of each. `../README.md` ("Plan",
 // "Journal", "Output", "Exit statuses of the host") is the statement of everything this file
-// shares with `../runner.py`, which builds it through the build daemon and launches it.
+// shares with `../runner.py`, which builds it through tools/build and launches it.
 //
-// The build daemon also builds this file for the Nashi target (`../target.py`), whose Foundation
+// tools/build also builds this file for the Nashi target (`../target.py`), whose Foundation
 // has the value types and the C library and not yet the classes: the host writes, locks, waits
 // and reads the time with the C library, and what needs a run loop is ProbeKit's (`ProbeStart`).
 

@@ -1,158 +1,30 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Work on the commits of one unit of work inside a shard. A unit's commits are those whose message
-# has the trailer "Item: <id>" (or, in commits older than the template, whose subject ends with
-# "(item: <id>)") and that are not yet on main.
-# git reads trailers only from the last paragraph of a message, so "Item: <id>" followed by a blank
-# line and another trailer is not one; harness/git-hooks/commit-msg rejects such a message.
-#
-# The unit a commit names (harness/merge-request applies this rule too, and harness/tests tests both
-# against it): the value of its one Item trailer as git prints it, or, with no Item trailer, the tag
-# at the end of its subject. A commit with two Item trailers, with a trailer and a different tag, or
-# whose value is not made only of letters, digits, and _ . / + - names no unit. Both tools read
-# `git log` with each field ended by NUL, so no byte of a subject or a value can shift a field.
-# Usage (inside a shard worktree):
-#   harness/item commits <id>   list the unit's commits, oldest first
-#   harness/item diff <id>      show them as patches (what the reviewers read)
-#   harness/item revert <id>    undo them with revert commits, so the unit does not leak into others
-#
-# revert makes one commit "Revert: <subject>" per commit it undoes, newest first, with the unit's
-# trailer and the line "This reverts commit <sha> of the unit <id>". It may run again on a unit it has
-# already reverted in part or in full: a "Revert:" commit of the unit is never itself reverted, a
-# commit that such a commit names is already undone and is left alone, and a commit whose revert would
-# change nothing is skipped and reported. A "Revert:" commit that names an earlier "Revert:" commit of
-# the unit (what this tool made before it left them alone) put a change back: the commit it names then
-# undoes nothing, and the commit that one names is reverted anew. Each revert is worked out without touching the index or the
-# working tree and then taken by a fast-forward, so a revert that cannot be made leaves the commits
-# made so far and nothing in progress.
-# api-docs/<Module>.json is merged by the driver tools/api-docs-merge (.gitattributes), so a revert
-# takes out the entries the commit added and leaves those other units appended after them; revert
-# defines the driver in the repository's configuration before it works anything out.
-# Exit status of revert: 0 when nothing of the unit is left to undo; 1 with "could not revert" when
-# the commit it names cannot be undone as the shard stands, or a "Revert:" commit of the unit cannot
-# be read; 3 when git itself failed, the merge driver failed (a file it cannot merge, or the driver
-# missing: git merge-tree then fails, it reports no conflict), or the driver could not be registered.
+# One item = one branch item/<slug> = one fresh worktree .worktrees/<slug>; <slug> is the id with
+# "/" replaced by "_".
+#   harness/item start <id>     make the worktree (on the item's branch if a parked one exists,
+#                               otherwise on a new branch from main) and print its path
+#   harness/item park <id>      remove the worktree, keep the branch (a stuck item)
+#   harness/item abandon <id>   remove the worktree and delete the branch
 set -euo pipefail
-cmd="${1:-}"
-id="${2:-}"
-if [ -z "$cmd" ] || [ -z "$id" ]; then
-  echo "usage: harness/item commits|diff|revert <id>" >&2
-  exit 2
-fi
-if [[ ! "$id" =~ ^[A-Za-z0-9_./+-]+$ ]]; then
-  echo "item: a unit id may contain only letters, digits, and _ . / + -" >&2
-  exit 2
-fi
-tag="(item: $id)"
-# A commit replayed onto main by the merge queue keeps its author date and subject; those are skipped.
-on_main="$(git log --no-merges -n 5000 --format='%at %s' main)"
-commits=()
-# The unit's own "Revert:" commits, whether or not main has them.
-reverts=()
-declare -A revert_subject=()
-while IFS= read -r -d '' sha && IFS= read -r -d '' at && IFS= read -r -d '' trailers && IFS= read -r -d '' subject; do
-  sha="${sha#$'\n'}"
-  legacy=""
-  [[ "$subject" =~ \(item:\ ([^\)]*)\)$ ]] && legacy="${BASH_REMATCH[1]}"
-  if [ -z "$trailers" ]; then unit="$legacy"
-  elif [ -z "$legacy" ] || [ "$legacy" = "$trailers" ]; then unit="$trailers"
-  else unit=""
-  fi
-  [ "$unit" = "$id" ] || continue
-  if [[ "$subject" == "Revert: "* ]]; then
-    reverts+=("$sha")
-    revert_subject[$sha]="$subject"
-  fi
-  grep -qxF -- "$at $subject" <<< "$on_main" || commits+=("$sha")
-done < <(git log --reverse --no-merges --format='%H%x00%at%x00%(trailers:key=Item,valueonly,unfold,separator=%x2C)%x00%s%x00' main..HEAD)
-
+cmd="${1:-}"; id="${2:-}"
+case "$id" in ''|*[!A-Za-z0-9_./+-]*) echo "usage: harness/item start|park|abandon <id>" >&2; exit 2 ;; esac
+root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
+slug="${id//\//_}"; wt="$root/.worktrees/$slug"; branch="item/$slug"
 case "$cmd" in
-  commits)
-    printf '%s\n' "${commits[@]}"
-    ;;
-  diff)
-    if [ "${#commits[@]}" -eq 0 ]; then
-      echo "item: no commits with the trailer \"Item: $id\" between main and HEAD" >&2
-      exit 1
-    fi
-    git show --stat --patch --format='commit %h%n%s%n' "${commits[@]}"
-    ;;
-  revert)
-    # api-docs/<Module>.json is merged by entries (.gitattributes); the driver's definition is not versioned.
-    if ! "$(dirname "${BASH_SOURCE[0]}")/../tools/api-docs-merge" --register; then
-      echo "item: the merge driver of api-docs (tools/api-docs-merge --register) could not be registered" >&2
-      exit 3
-    fi
-    # position: where a "Revert:" commit of the unit stands, oldest first, counted from 1.
-    declare -A position=() names=() cancelled=() undone=()
-    for (( i=0; i<${#reverts[@]}; i++ )); do
-      sha="${reverts[$i]}"
-      position[$sha]=$((i + 1))
-      if [[ ! "$(git log -1 --format=%b "$sha")" =~ (^|$'\n')This\ reverts\ commit\ ([0-9a-f]{40,64})\  ]]; then
-        echo "item: could not revert $id: its commit $sha is a \"Revert:\" commit that names no commit; the shard needs attention" >&2
-        exit 1
-      fi
-      names[$sha]="${BASH_REMATCH[2]}"
-    done
-    # Newest first: a revert that a later one in force names put nothing out of the unit any more.
-    for (( i=${#reverts[@]}-1; i>=0; i-- )); do
-      sha="${reverts[$i]}"
-      [ -z "${cancelled[$sha]:-}" ] || continue
-      named="${names[$sha]}"
-      if [ -n "${position[$named]:-}" ]; then
-        if [ "${position[$named]}" -gt "$i" ]; then
-          echo "item: could not revert $id: its commit $sha is a \"Revert:\" commit that names $named, which is not before it; the shard needs attention" >&2
-          exit 1
-        fi
-        cancelled[$named]=1
-      elif [[ "${revert_subject[$sha]}" == "Revert: Revert: "* ]]; then
-        echo "item: could not revert $id: its commit $sha reverts a \"Revert:\" commit, $named, that is not one of the unit in the shard; the shard needs attention" >&2
-        exit 1
+  start)
+    if [ ! -d "$wt" ]; then
+      git -C "$root" worktree prune
+      if git -C "$root" show-ref --verify -q "refs/heads/$branch"; then
+        git -C "$root" worktree add -q "$wt" "$branch"
       else
-        undone[$named]=1
+        git -C "$root" worktree add -q -b "$branch" "$wt" main
       fi
-    done
-    made=0
-    for (( i=${#commits[@]}-1; i>=0; i-- )); do
-      sha="${commits[$i]}"
-      [ -z "${position[$sha]:-}" ] && [ -z "${undone[$sha]:-}" ] || continue
-      subject="$(git log -1 --format=%s "$sha")"
-      # What reverting the commit on top of HEAD gives, as a tree: status 0 clean, 1 conflict.
-      status=0
-      merged="$(git merge-tree --write-tree --merge-base="$sha" HEAD "$sha^")" || status=$?
-      if [ "$status" -eq 1 ]; then
-        tail -n +2 <<< "$merged" >&2
-        echo "item: could not revert $sha cleanly; the shard needs attention" >&2
-        exit 1
-      elif [ "$status" -ne 0 ]; then
-        echo "item: git merge-tree failed with status $status on $sha: git or the merge driver of api-docs failed, which is no conflict; nothing was reverted for it" >&2
-        exit 3
-      fi
-      tree="${merged%%$'\n'*}"
-      if ! head_tree="$(git rev-parse --verify -q 'HEAD^{tree}')"; then
-        echo "item: git rev-parse failed on HEAD" >&2
-        exit 3
-      fi
-      if [ "$tree" = "$head_tree" ]; then
-        echo "item: skipped $sha: reverting it changes nothing"
-        continue
-      fi
-      short="${subject% "$tag"}"
-      if ! new="$(git commit-tree "$tree" -p HEAD -m "Revert: ${short:0:60}" -m "This reverts commit $sha of the unit $id, which did not pass its judges." -m "Item: $id")"; then
-        echo "item: git commit-tree failed on the revert of $sha" >&2
-        exit 3
-      fi
-      # Uncommitted changes to the files of the revert stop the fast-forward before it changes anything.
-      if ! git merge -q --ff-only "$new"; then
-        echo "item: could not revert $sha cleanly; the shard needs attention" >&2
-        exit 1
-      fi
-      made=$((made + 1))
-    done
-    echo "item: reverted $made commits of $id"
-    ;;
-  *)
-    echo "usage: harness/item commits|diff|revert <id>" >&2
-    exit 2
-    ;;
+    fi
+    echo "$wt" ;;
+  park|abandon)
+    [ ! -d "$wt" ] || git -C "$root" worktree remove --force "$wt"
+    git -C "$root" worktree prune
+    [ "$cmd" = park ] || git -C "$root" branch -q -D "$branch" 2>/dev/null || true ;;
+  *) echo "usage: harness/item start|park|abandon <id>" >&2; exit 2 ;;
 esac

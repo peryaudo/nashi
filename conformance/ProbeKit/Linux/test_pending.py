@@ -434,7 +434,7 @@ class First(PackageCase):
         self.tree.mode("gateway", "first-error until %d" % (len(self.tree.gateway_calls()) + 2))
         with self.assertRaises(runner.Stop) as caught:
             self.run_printing(first_from=3)
-        self.assertEqual(caught.exception.message, "the build daemon did not answer")
+        self.assertEqual(caught.exception.message, "tools/build did not answer")
         # What the two failed builds of all named is found; the rest is still to try.
         self.assertEqual(self.list(), (sorted(broken[:2] + self.KEPT), sorted(broken[2:] + waits)))
         self.assertEqual(os.listdir(self.tree.runner.stage), [])

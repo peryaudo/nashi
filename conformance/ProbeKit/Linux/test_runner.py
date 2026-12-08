@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of the Linux probe runner (runner.py) against stand-ins for the build daemon's gateway
+"""Tests of the Linux probe runner (runner.py) against stand-ins for tools/build's gateway
 and for the built host. The real tools/gen-registry writes the tables, and the comparator's
 judge reads the results, so both contracts are exercised from the runner's side. The real host
 is checked by the runner itself in every run (README.md, "Self-check").
@@ -35,7 +35,7 @@ RECORD = ("conformance/STATUS.json", "conformance/PASSING.txt", "conformance/gol
 KEPT = ("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
         "harness/merge-request records them on main\n")
 
-# Stands in for harness/build-request --json. It "compiles" the stage by reading it: a staged
+# Stands in for tools/build --json. It "compiles" the stage by reading it: a staged
 # source that holds DOES_NOT_COMPILE gets an error, one that holds ROW_ERROR gets an error in its
 # row of the table, one that holds UNPLACED an error in the host's source, one that holds
 # LINKS_BADLY a failure with no diagnostic, and a successful build writes a host that behaves as
@@ -136,7 +136,7 @@ if mode == "stray-in-stage":
 failed = silent or mode == "no-log" or any(item["severity"] == "error" for item in diagnostics)
 answer = {"id": "x", "build_ok": not failed, "tests_ok": None, "ok": not failed, "diagnostics": diagnostics, "log": "/the/build.log", "tail": ""}
 if mode in ("colored", "colored-fifo") and failed:
-    # What the build daemon answers where the compiler colors its diagnostics: an empty list.
+    # What tools/build answers where the compiler colors its diagnostics: an empty list.
     log = os.path.join(root, "build.log")
     if mode == "colored" :
         with open(log, "w") as f:
@@ -796,7 +796,7 @@ class Build(RunnerCase):
     def test_a_run_that_is_stopped_keeps_the_probes_it_found_not_to_compile(self):
         broken = self.broken_and_fine(6)
         self.tree.mode("gateway", "first-error until 4")
-        self.assertEqual(self.tree.stop(self, runner.FAILED), "the build daemon did not answer")
+        self.assertEqual(self.tree.stop(self, runner.FAILED), "tools/build did not answer")
         self.assertEqual(len(self.tree.gateway_calls()), 5)
         self.assertEqual(self.excluded(), broken[:4])
         self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "Mod", "Area", "a_fine.json")))
@@ -918,7 +918,7 @@ class Build(RunnerCase):
         stops before it touches the tree; the same runner outside the tests goes on to the build."""
         import unittest.mock
         self.tree.probe("Mod/Area/fine")
-        self.tree.write("harness/build-request", "#!/bin/sh\necho asked >> \"$(dirname \"$0\")/asked\"\nexit 4\n")
+        self.tree.write("tools/build", "#!/bin/sh\necho asked >> \"$(dirname \"$0\")/asked\"\nexit 4\n")
         os.chmod(self.tree.path("harness", "build-request"), 0o755)
         real = runner.Runner(self.tree.root, registry=self.tree.runner.registry, limiter=[])
         self.assertEqual(real.gateway, [self.tree.path("harness", "build-request")])
@@ -926,7 +926,7 @@ class Build(RunnerCase):
             with self.assertRaises(runner.Stop) as caught:
                 real.run()
             self.assertEqual(caught.exception.status, runner.FAILED)
-            self.assertIn("a test of the judges asked for a build through the build daemon (NASHI_CONFORM_SELFTEST is set)", caught.exception.message)
+            self.assertIn("a test of the judges asked for a build through tools/build (NASHI_CONFORM_SELFTEST is set)", caught.exception.message)
             self.assertFalse(os.path.exists(self.tree.path(".build")))
             self.assertFalse(os.path.exists(self.tree.path("harness", "asked")))
             # A stand-in for the gateway is what a test is to use, and it runs.
@@ -936,7 +936,7 @@ class Build(RunnerCase):
         with unittest.mock.patch.dict(os.environ, environment, clear=True):
             with self.assertRaises(runner.Stop) as caught:
                 real.run()
-        self.assertEqual((caught.exception.status, caught.exception.message), (runner.FAILED, "the build daemon did not answer"))
+        self.assertEqual((caught.exception.status, caught.exception.message), (runner.FAILED, "tools/build did not answer"))
         self.assertTrue(os.path.exists(self.tree.path("harness", "asked")))
 
     def test_a_list_of_excluded_probes_that_cannot_be_used_is_ignored_and_replaced(self):
@@ -978,8 +978,8 @@ class Build(RunnerCase):
 
     def test_a_build_that_cannot_be_used_stops_the_run(self):
         self.tree.probe("Mod/Area/fine")
-        expected = {"no-answer": "the build daemon did not answer", "garbage": "is not JSON", "no-host": "left no host at .build/debug/ProbeHost",
-                    "silent-failure": "without an error the build daemon could place; its log is %s" % self.tree.path("link.log"),
+        expected = {"no-answer": "tools/build did not answer", "garbage": "is not JSON", "no-host": "left no host at .build/debug/ProbeHost",
+                    "silent-failure": "without an error tools/build could place; its log is %s" % self.tree.path("link.log"),
                     "no-log": "the build failed, and the build log cannot be examined",
                     "bad-diagnostic": "holds a diagnostic that is not one", "stray-in-stage": "an error in the stage that is about no probe",
                     "mismatch": "does not fit its answer"}
@@ -1208,7 +1208,7 @@ class EarlierExclusions(RunnerCase):
         self.assertEqual(len(self.tree.gateway_calls()), 2)
         self.change_the_package()
         self.tree.mode("gateway", "first-error until 4")
-        self.assertEqual(self.tree.stop(self, runner.FAILED), "the build daemon did not answer")
+        self.assertEqual(self.tree.stop(self, runner.FAILED), "tools/build did not answer")
         self.assertEqual([self.staged(call) for call in self.tree.gateway_calls()[2:]],
                          [([], broken + ["fine"]), (["b1", "b2", "b3"], ["fine"]), (["b2", "b3"], ["fine"])])
         # Found on this package are the two a build of this run named; the other two are only an earlier run's.
@@ -1957,8 +1957,8 @@ class Command(unittest.TestCase):
             self.assertEqual([call[0] for call in calls], ["judge"], arguments)
 
     def test_a_run_that_stops_judges_nothing_and_has_its_own_status(self):
-        status, errors, calls, tree = self.call(["--ratchet"], runner.Stop(runner.FAILED, "the build daemon did not answer"))
-        self.assertEqual((status, errors), (3, "conform: the build daemon did not answer\n"))
+        status, errors, calls, tree = self.call(["--ratchet"], runner.Stop(runner.FAILED, "tools/build did not answer"))
+        self.assertEqual((status, errors), (3, "conform: tools/build did not answer\n"))
         self.assertEqual([call[0] for call in calls], ["root", "run"])
         status, errors, calls, tree = self.call([], runner.Stop(runner.UNUSABLE, "oracle/ORACLE_ENV.json does not name a time zone"))
         self.assertEqual(status, 2)

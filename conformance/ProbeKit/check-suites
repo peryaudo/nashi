@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Build and test through the build daemon, and require the named XCTest suites to have run.
+"""Build and test through tools/build, and require the named XCTest suites to have run.
 
     conformance/ProbeKit/check-suites <suite>...     what `make test` runs
     conformance/ProbeKit/check-suites --self-test    run the unit tests
 
 ProbeKit once merged without being compiled, because no target named it and a test run without its
-suites still passed. This check asks `harness/build-request --test --json` for a build and a test
+suites still passed. This check asks `tools/build --test --json` for a build and a test
 run, takes the path of the build log from that answer, and requires for every suite named that the
 log shows it passing with at least one test. XCTest writes, for each suite,
 
@@ -20,7 +20,7 @@ skipped test did not run: a suite counts only when every such pair of lines for 
 still prints `passed`, with a count of zero, and does not count; neither does one all of whose
 tests were skipped. The tests skipped in the named suites are counted on the OK line as skipped.
 
-`--gateway <file>` runs another command in place of harness/build-request; the self-test uses it.
+`--gateway <file>` runs another command in place of tools/build; the self-test uses it.
 
 Exit status
 -----------
@@ -29,13 +29,13 @@ Exit status
    test skipped;
 2  a wrong command line: no suite, a suite named twice, a name that is not an identifier;
 3  the build failed;
-4  the build daemon did not answer;
+4  tools/build did not answer;
 5  the check could not be made: the gateway could not be run or ended with a status it does not
    document, its answer is not the JSON object it documents or disagrees with its exit status, the
    log is missing, not a regular file, over 64 MiB, cut off inside a suite's result, or counts
    more tests skipped than executed, or this tool failed in a way it did not foresee.
 
-Statuses 1, 3, and 4 are those of harness/build-request. Every failure is named on standard error.
+Statuses 1, 3, and 4 are those of tools/build. Every failure is named on standard error.
 """
 import argparse
 import json
@@ -49,7 +49,7 @@ import unittest
 import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-GATEWAY = os.path.join(ROOT, "harness", "build-request")
+GATEWAY = os.path.join(ROOT, "tools", "build")
 MAX_LOG_BYTES = 64 * 1024 * 1024
 SUITE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
 RESULT_LINE = re.compile(r"Test Suite '([^']*)' (passed|failed) at [^\n]*\Z")
@@ -164,7 +164,7 @@ def ask_gateway(gateway):
 
 
 def show(result):
-    """The compiler's diagnostics and the end of a failed log, as harness/build-request prints them."""
+    """The compiler's diagnostics and the end of a failed log, as tools/build prints them."""
     shown = [d for d in result["diagnostics"] if isinstance(d, dict)]
     errors = [d for d in shown if d.get("severity") == "error"]
     warnings = [d for d in shown if d.get("severity") == "warning"]
@@ -181,7 +181,7 @@ def show(result):
 def check(gateway, suites):
     status, result = ask_gateway(gateway)
     if status == NO_ANSWER:
-        say("the build daemon did not answer; nothing was built or tested")
+        say("tools/build did not answer; nothing was built or tested")
         return NO_ANSWER
     show(result)
     if status == BUILD_FAILED:
@@ -479,7 +479,7 @@ class SelfTest(unittest.TestCase):
         self.answer(FAILED, self.result(tests_ok=False, ok=False, tail="XCTAssertEqual failed"))
         self.expect(FAILED, "XCTAssertEqual failed\n", "check-suites: the tests failed (log %s)\n" % self.log)
         self.answer(NO_ANSWER, "")
-        self.expect(NO_ANSWER, "", "check-suites: the build daemon did not answer; nothing was built or tested\n")
+        self.expect(NO_ANSWER, "", "check-suites: tools/build did not answer; nothing was built or tested\n")
 
     def test_a_gateway_that_cannot_be_run_or_ends_otherwise_cannot_be_checked(self):
         missing = os.path.join(self.directory, "none")
@@ -497,7 +497,7 @@ class SelfTest(unittest.TestCase):
         self.cannot("%s ended with status -9, which it does not document" % self.gateway)
 
     def test_an_answer_that_is_not_the_documented_object_cannot_be_checked(self):
-        for printed in ("", "build-request: ok (0 errors, 0 warnings; log %s)\n" % self.log, "{"):
+        for printed in ("", "tools/build: ok (0 errors, 0 warnings; log %s)\n" % self.log, "{"):
             with self.subTest(printed=printed):
                 self.answer(0, printed)
                 self.cannot("%s did not print a JSON document" % self.gateway)

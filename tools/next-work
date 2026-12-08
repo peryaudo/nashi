@@ -1,199 +1,51 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Deterministic work queue (PROMPT.md §4.1, §4.4.2).
+"""The work queue: BACKLOG.md, top to bottom.
 
-  tools/next-work [--limit N]
-      Print the next items of the current milestone as JSON.
-  tools/next-work --record <id> ok|fail
-      Record the judged outcome of an item: ok ticks it in BACKLOG.md; fail counts an attempt.
-  tools/next-work --yield <module> <unit-id> <0|1>
-      Record whether a sampled second review found a new must-fix defect.
+  tools/next-work [--limit N]            the next runnable items as JSON: unticked, every id of
+                                         after= ticked, and no worktree of the item exists
+  tools/next-work --done <id>            tick the item and commit (harness/commit-main)
+  tools/next-work --stuck <id> <reason>  mark the item stuck with one line of reason and commit
 
-BACKLOG.md lines have the form
-  - [ ] <kind> <id> [paths=<glob>,<glob>] [trial] [sendback] [critical] [baseline] -- free text
-with kind one of task, area, burndown, compile-fix, fuzz, app. Items are taken top to bottom.
-The flag baseline marks an area whose module has no target in Package.swift (PROMPT_AMENDMENTS.md
-item 24): the item is returned with "baseline": true, which area-loop and the merge gate act on.
-Only an area can carry it; on any other kind the line is reported under "problems" and not returned.
-"""
-import fnmatch
-import hashlib
+A line is `- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>` with kind one of area,
+baseline, fix, fuzz, app; `[x]` is done and `[!]` is stuck (the planner decides what follows).
+Every other line of the file is ignored."""
 import json
 import os
 import re
+import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BACKLOG = os.path.join(ROOT, "BACKLOG.md")
-ATTEMPTS = os.path.join(ROOT, "harness", "attempts.json")
-YIELD = os.path.join(ROOT, "harness", "review-yield.jsonl")
-WORKFLOW = {"task": "task-loop", "area": "area-loop", "burndown": "burndown", "compile-fix": "compile-fix", "fuzz": "fuzz-loop", "app": "app-bringup"}
-LINE = re.compile(r"^- \[( |x)\] (\S+) (\S+)(.*)$")
-
-
-def critical_globs():
-    with open(os.path.join(ROOT, "harness", "critical-paths.txt")) as f:
-        return [l.strip() for l in f if l.strip() and not l.startswith("#")]
-
-
-def is_critical(paths, globs):
-    """True if a path lies on a critical path, or contains one (a parent directory counts)."""
-    for path in paths:
-        probe = path.split("*")[0].rstrip("/")
-        for glob in globs:
-            prefix = glob.split("*")[0].rstrip("/")
-            if fnmatch.fnmatch(path, glob) or fnmatch.fnmatch(probe, glob) or probe == prefix or probe.startswith(prefix + "/") or prefix.startswith(probe + "/") or probe == "":
-                return True
-    return False
-
-
-def two_reviewer_modules():
-    """Modules moved to two reviewers by the sampling inspection of §4.4.2."""
-    state = {}
-    if not os.path.exists(YIELD):
-        return set()
-    with open(YIELD) as f:
-        for line in f:
-            if not line.strip():
-                continue
-            r = json.loads(line)
-            s = state.setdefault(r["module"], {"two": False, "samples": [], "since": []})
-            if s["two"]:
-                s["since"].append(r["new_defect"])
-                recent = s["since"][-100:]
-                if len(recent) >= 100 and sum(recent) / len(recent) < 0.02:
-                    s.update(two=False, samples=[], since=[])
-            else:
-                s["samples"].append(r["new_defect"])
-                recent = s["samples"][-50:]
-                if len(recent) >= 10 and sum(recent) / len(recent) >= 0.10:
-                    s.update(two=True, since=[])
-    return {m for m, s in state.items() if s["two"]}
-
-
-def load_attempts():
-    if os.path.exists(ATTEMPTS):
-        with open(ATTEMPTS) as f:
-            return json.load(f)
-    return {}
-
-
-def advice(entry):
-    """What §3 prescribes after repeated failures."""
-    fails, moved = entry.get("fails", 0), entry.get("moved", 0)
-    if moved >= 2:
-        return "known-gap"
-    if fails >= 4:
-        return "move-to-end"
-    if fails >= 3:
-        return "change-approach"
-    return ""
-
-
-def milestone():
-    with open(os.path.join(ROOT, "PROGRESS.md")) as f:
-        m = re.search(r"^Current milestone: (M\d+)", f.read(), re.M)
-    return m.group(1) if m else "M0"
-
-
-def parse():
-    items = []
-    current, section = milestone(), None
-    with open(BACKLOG) as f:
-        for number, line in enumerate(f.read().splitlines()):
-            heading = re.match(r"^## (M\d+)\b", line)
-            if heading:
-                section = heading.group(1)
-            m = LINE.match(line)
-            if m and section == current:
-                done, kind, item_id, rest = m.group(1) == "x", m.group(2), m.group(3), m.group(4)
-                flags = rest.split("--")[0].split()
-                paths = []
-                for flag in flags:
-                    if flag.startswith("paths="):
-                        paths = [p for p in flag[len("paths="):].split(",") if p]
-                items.append({"line": number, "done": done, "kind": kind, "id": item_id, "paths": paths,
-                              "trial": "trial" in flags, "sendback": "sendback" in flags, "critical": "critical" in flags, "baseline": "baseline" in flags,
-                              "text": rest.split("--", 1)[1].strip() if "--" in rest else ""})
-    return items
-
-
-def cmd_list(limit):
-    with open(os.path.join(ROOT, "harness", "concurrency.json")) as f:
-        concurrency = json.load(f)
-    globs, two, attempts = critical_globs(), two_reviewer_modules(), load_attempts()
-    out, problems = [], []
-    for item in parse():
-        if item["done"]:
-            continue
-        if item["kind"] not in WORKFLOW:
-            problems.append("BACKLOG.md line %d: unknown kind %r" % (item["line"] + 1, item["kind"]))
-            continue
-        if item["baseline"] and item["kind"] != "area":
-            problems.append("BACKLOG.md line %d: the flag baseline belongs to an area, not to kind %r" % (item["line"] + 1, item["kind"]))
-            continue
-        module = item["id"].split("/")[0]
-        paths = item["paths"] or (["Sources/%s/%s/**" % tuple(item["id"].split("/")[:2])] if item["kind"] == "area" and "/" in item["id"] else [])
-        # Without paths nothing can be ruled out for a task, so it is treated as critical.
-        critical = item["critical"] or is_critical(paths, globs) or (item["kind"] != "area" and not paths)
-        sampled = not critical and int(hashlib.sha256(item["id"].encode()).hexdigest(), 16) % 10 == 0
-        # One reviewer at most, by the human's instruction (PROMPT_AMENDMENTS.md item 23).
-        reviewers = 1
-        entry = attempts.get(item["id"], {})
-        out.append({"kind": item["kind"], "id": item["id"], "module": module, "workflow": WORKFLOW[item["kind"]], "paths": paths,
-                    "critical": critical, "reviewers": reviewers, "sampled": sampled and reviewers == 2 and not (item["trial"] or item["sendback"] or module in two),
-                    "trial": item["trial"], "baseline": item["baseline"], "description": item["text"], "fails": entry.get("fails", 0), "advice": advice(entry)})
-        if len(out) >= limit:
-            break
-    print(json.dumps({"milestone": milestone(), "concurrency": concurrency, "items": out, "problems": problems}, indent=1))
-    return 0
-
-
-def cmd_record(item_id, outcome):
-    with open(BACKLOG) as f:
-        lines = f.read().splitlines()
-    index = next((i for i, l in enumerate(lines) if (m := LINE.match(l)) and m.group(3) == item_id and m.group(1) == " "), None)
-    if index is None:
-        print("next-work: no open item %r in BACKLOG.md" % item_id, file=sys.stderr)
-        return 1
-    attempts = load_attempts()
-    entry = attempts.setdefault(item_id, {"fails": 0, "moved": 0})
-    if outcome == "ok":
-        lines[index] = lines[index].replace("- [ ]", "- [x]", 1)
-    else:
-        entry["fails"] += 1
-        if advice(entry) == "move-to-end":
-            entry["moved"] += 1
-            entry["fails"] = 0
-            # to the end of the item's own milestone section
-            end = next((i for i in range(index + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
-            while end > index + 1 and not lines[end - 1].strip():
-                end -= 1
-            lines.insert(end - 1, lines.pop(index))
-    with open(BACKLOG, "w") as f:
-        f.write("\n".join(lines) + "\n")
-    with open(ATTEMPTS, "w") as f:
-        json.dump(attempts, f, indent=1, sort_keys=True)
-        f.write("\n")
-    print(json.dumps({"id": item_id, "outcome": outcome, **entry, "advice": advice(entry)}))
-    return 0
+LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
 
 
 def main():
     args = sys.argv[1:]
-    if args[:1] == ["--record"] and len(args) == 3 and args[2] in {"ok", "fail"}:
-        return cmd_record(args[1], args[2])
-    if args[:1] == ["--yield"] and len(args) == 4 and args[3] in {"0", "1"}:
-        with open(YIELD, "a") as f:
-            f.write(json.dumps({"module": args[1], "unit": args[2], "new_defect": int(args[3])}) + "\n")
-        return 0
-    if args[:1] == ["--limit"] and len(args) == 2:
-        return cmd_list(int(args[1]))
-    if not args:
-        with open(os.path.join(ROOT, "harness", "concurrency.json")) as f:
-            return cmd_list(json.load(f)["agents"])
-    print(__doc__, file=sys.stderr)
-    return 2
+    with open(BACKLOG) as f:
+        lines = f.read().split("\n")
+    items = [(index, LINE.match(line)) for index, line in enumerate(lines) if LINE.match(line)]
+    if args[:1] in (["--done"], ["--stuck"]) and len(args) == (2 if args[0] == "--done" else 3):
+        found = [index for index, m in items if m.group(3) == args[1] and m.group(1) != "x"]
+        if not found:
+            sys.exit("next-work: no open item %s" % args[1])
+        line = lines[found[0]]
+        lines[found[0]] = "- [x]" + line[5:] if args[0] == "--done" else "- [!]" + line[5:].split(" (stuck: ")[0] + " (stuck: %s)" % " ".join(args[2].split())
+        with open(BACKLOG, "w") as f:
+            f.write("\n".join(lines))
+        done = re.findall(r"M(\d+)", ([l for l in lines if l.startswith("## Completed milestones:")] or [""])[0])
+        subject = "[M%d][backlog] %s %s" % (max(map(int, done), default=-1) + 1, "Close" if args[0] == "--done" else "Mark stuck", args[1])
+        body = "The item landed on main." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
+        return subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", subject[:72] + "\n\n" + body]).returncode
+    limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
+    worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+    running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))
+    ticked = {m.group(3) for _, m in items if m.group(1) == "x"}
+    runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items
+                if m.group(1) == " " and m.group(3).replace("/", "_") not in running and set(filter(None, (m.group(4) or "").split(","))) <= ticked]
+    print(json.dumps({"runnable": runnable[:limit], "running": sorted(running)}))
+    return 0
 
 
 if __name__ == "__main__":

@@ -3,8 +3,8 @@
 the host it would write: which sources are handed to the compiler, what is staged, what is asked
 of the host, and what each failure leaves. The real tools/gen-registry writes the table and the
 real runner.py judges the self-probes. None of these tests starts a compiler: the step itself
-runs with Nashi's compilers in every build, and the build daemon's own tests that build
-(harness/build-daemon) hold it to a client compiled for the target.
+runs with Nashi's compilers in every build, and tools/build's own tests that build
+(tools/build) hold it to a client compiled for the target.
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """

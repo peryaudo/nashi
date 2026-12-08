@@ -6,7 +6,7 @@
 // classes of the Objective-C layer. They lie in this target because it is the one of Foundation
 // that the package holds; they share its one build of the modules (FrameworkBuild.swift).
 //
-// The tests of how that build is kept (the cache) give build-frameworks a small stand-in for
+// The tests of that build itself give build-frameworks a small stand-in for
 // the two source trees, with --third-party, so that each of its runs takes seconds; everything
 // else of those runs is the real build, with Nashi's compilers and the ICU of the toolchain.
 
@@ -151,86 +151,24 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertEqual(asked, 15)
     }
 
-    // MARK: - How the build of the value types is kept
+    // MARK: - The build of the value types
 
-    /// A run with the sources of an entry copies it and builds nothing; a changed source, a
-    /// missing file of the entry, and what another run left behind each mean a new build, after
-    /// which the cache holds that one entry and the client gets what the sources now say.
-    func testTheKeptBuildFollowsItsSources() throws {
+    /// Every run builds what the sources say now: nothing of an earlier run is kept.
+    func testEveryRunBuildsWhatTheSourcesSay() throws {
         let stand = try StandIn(name: "follows")
-        let first = try stand.build()
+        try stand.build()
         XCTAssertEqual(try stand.answer(), "7 14 76\n")
-        let library = first.appendingPathComponent("lib/libFoundationEssentials.so")
-        let made = try stamp(library)
-
-        let second = try stand.build()
-        XCTAssertEqual(second, first, "the same sources name the same entry")
-        XCTAssertEqual(try stamp(library), made, "the entry was built again")
-        XCTAssertEqual(try stand.answer(), "7 14 76\n")
-
         try (StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 5 + collected() }\n").write(to: stand.essentials, atomically: true, encoding: .utf8)
-        let third = try stand.build()
-        XCTAssertNotEqual(third, first, "a changed source names another entry")
-        XCTAssertFalse(FileManager.default.fileExists(atPath: first.path), "the entry of the earlier sources is still there")
+        try stand.build()
         XCTAssertEqual(try stand.answer(), "9 18 76\n")
-
         // A header of the C module counts as a source does.
         try "static inline int shim_three(void) { return 4; }\n".write(to: stand.shimHeader, atomically: true, encoding: .utf8)
-        let fourth = try stand.build()
-        XCTAssertNotEqual(fourth, third)
+        try stand.build()
         XCTAssertEqual(try stand.answer(), "10 20 76\n")
-
-        // An entry that lost a file is no entry; a directory and a file of another run go.
-        try FileManager.default.removeItem(at: fourth.appendingPathComponent("lib/libFoundationInternationalization.so"))
-        try FileManager.default.createDirectory(at: stand.cache.appendingPathComponent("building/lib"), withIntermediateDirectories: true)
-        try Data("left".utf8).write(to: stand.cache.appendingPathComponent("building/lib/libFoundationEssentials.so"))
-        try Data("left".utf8).write(to: stand.cache.appendingPathComponent("stray"))
-        let fifth = try stand.build()
-        XCTAssertEqual(fifth, fourth)
-        XCTAssertTrue(FileManager.default.fileExists(atPath: fifth.appendingPathComponent("lib/libFoundationInternationalization.so").path))
-        XCTAssertEqual(try stand.answer(), "10 20 76\n")
-    }
-
-    /// The cache is emptied only when it is this tool's: a directory that holds something and
-    /// not the marker of an earlier run, a link to a directory, and a file are refused with
-    /// their names, untouched, and nothing is built.
-    func testACacheThatIsNotThisToolsIsRefusedUntouched() throws {
-        let stand = try StandIn(name: "foreign")
-        let manager = FileManager.default
-        let foreign = stand.top.appendingPathComponent("work")
-        try manager.createDirectory(at: foreign.appendingPathComponent("kept"), withIntermediateDirectories: true)
-        try Data("mine".utf8).write(to: foreign.appendingPathComponent("kept/notes"))
-        try Data("mine".utf8).write(to: foreign.appendingPathComponent("file"))
-        let link = stand.top.appendingPathComponent("link")
-        let empty = stand.top.appendingPathComponent("empty")
-        try manager.createDirectory(at: empty, withIntermediateDirectories: true)
-        try manager.createSymbolicLink(at: link, withDestinationURL: empty)
-        for (cache, said) in [(foreign, "work holds something this tool did not make; name an empty directory as the cache"),
-                              (link, "link is not a directory"),
-                              (foreign.appendingPathComponent("file"), "file is not a directory")] {
-            let ended = try execute([buildFrameworks, "--out", stand.out.path, "--third-party", stand.thirdParty.path, "--cache", cache.path])
-            XCTAssertEqual(ended.status, 1, "\(cache.path): \(ended.everything)")
-            XCTAssertTrue(ended.errors.contains(said), "\(cache.path): \(ended.errors)")
-            XCTAssertEqual(ended.output, "")
-            XCTAssertFalse(manager.fileExists(atPath: stand.out.path), cache.path)
-        }
-        XCTAssertEqual(try manager.contentsOfDirectory(atPath: foreign.path).sorted(), ["file", "kept"])
-        XCTAssertEqual(try manager.contentsOfDirectory(atPath: foreign.appendingPathComponent("kept").path), ["notes"])
-        XCTAssertEqual(try Data(contentsOf: foreign.appendingPathComponent("kept/notes")), Data("mine".utf8))
-        XCTAssertEqual(try Data(contentsOf: foreign.appendingPathComponent("file")), Data("mine".utf8))
-        XCTAssertEqual(try manager.contentsOfDirectory(atPath: empty.path), [])
-
-        // An empty directory becomes the cache and carries the marker from then on, so the
-        // next run may empty it of what an earlier one left (testTheKeptBuildFollowsItsSources).
-        let ended = try execute([buildFrameworks, "--out", stand.out.path, "--third-party", stand.thirdParty.path, "--cache", empty.path])
-        XCTAssertEqual(ended.status, 0, ended.everything)
-        XCTAssertEqual(ended.everything, "")
-        XCTAssertTrue(manager.fileExists(atPath: empty.appendingPathComponent(".nashi-value-types").path))
-        XCTAssertEqual(try manager.contentsOfDirectory(atPath: empty.path).filter { !$0.hasPrefix(".") }.count, 1)
     }
 
     /// What is no regular file among the sources, and a module without sources, fail the build
-    /// with their names; nothing is kept of such a run.
+    /// with their names.
     func testSourcesThatAreNotFilesFailTheBuild() throws {
         let linked = try StandIn(name: "linked")
         try FileManager.default.createSymbolicLink(at: linked.essentials.deletingLastPathComponent().appendingPathComponent("Linked.swift"),
@@ -238,7 +176,6 @@ final class ValueTypesTests: XCTestCase {
         var ended = try linked.run()
         XCTAssertEqual(ended.status, 1, ended.everything)
         XCTAssertTrue(ended.errors.contains("Linked.swift is neither a regular file nor a directory"), ended.errors)
-        XCTAssertEqual(try linked.entries(), [])
 
         let empty = try StandIn(name: "empty")
         try FileManager.default.removeItem(at: empty.essentials)
@@ -246,19 +183,17 @@ final class ValueTypesTests: XCTestCase {
         ended = try empty.run()
         XCTAssertEqual(ended.status, 1, ended.everything)
         XCTAssertTrue(ended.errors.contains("no *.swift file was found for the module FoundationEssentials"), ended.errors)
-        XCTAssertEqual(try empty.entries(), [])
 
         let broken = try StandIn(name: "broken")
         try (StandIn.imports + "public func essential() -> Int { nothing }\n").write(to: broken.essentials, atomically: true, encoding: .utf8)
         ended = try broken.run()
         XCTAssertEqual(ended.status, 1, ended.everything)
         XCTAssertTrue(ended.errors.contains("cannot find 'nothing' in scope"), ended.errors)
-        XCTAssertEqual(try broken.entries(), [])
         XCTAssertFalse(FileManager.default.fileExists(atPath: broken.out.appendingPathComponent("flags.json").path))
     }
 
     /// ICU comes from the official toolchain of the pinned release: with a swiftc that is not
-    /// its compiler there is no build, no directory and no entry (status 3).
+    /// its compiler there is no build and no directory (status 3).
     func testWithoutTheOfficialToolchainThereIsNoBuild() throws {
         let stand = try StandIn(name: "official")
         let nashi = try FrameworkBuild.made().flags.swiftc
@@ -273,22 +208,17 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertTrue(ended.errors.contains(said), "\(swiftc): \(ended.errors)")
             XCTAssertEqual(ended.output, "")
             XCTAssertFalse(FileManager.default.fileExists(atPath: stand.out.path), swiftc)
-            XCTAssertFalse(FileManager.default.fileExists(atPath: stand.cache.path), swiftc)
         }
     }
 
-    private func stamp(_ file: URL) throws -> Date {
-        try XCTUnwrap(try FileManager.default.attributesOfItem(atPath: file.path)[.modificationDate] as? Date)
-    }
 }
 
 /// A small stand-in for ThirdParty/: the directories and the module names build-frameworks
-/// expects, with sources of a few lines, and a cache and an output directory of its own.
+/// expects, with sources of a few lines, and an output directory of its own.
 private final class StandIn {
     static let imports = "import _FoundationCShims\nimport _FoundationCollections\n"
     let top: URL
     var thirdParty: URL { top.appendingPathComponent("third-party") }
-    var cache: URL { top.appendingPathComponent("cache") }
     var out: URL { top.appendingPathComponent("out") }
     var essentials: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/FoundationEssentials/Inner/Essential.swift") }
     var shimHeader: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/_FoundationCShims/include/three.h") }
@@ -364,26 +294,15 @@ private final class StandIn {
     }
 
     func run(_ more: [String] = []) throws -> Ended {
-        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path, "--cache", cache.path] + more)
+        try execute([buildFrameworks, "--out", out.path, "--third-party", thirdParty.path] + more)
     }
 
-    /// The entries of the cache: everything it holds but its lock and its marker.
-    func entries() throws -> [String] {
-        guard FileManager.default.fileExists(atPath: cache.path) else {
-            return []
-        }
-        return try FileManager.default.contentsOfDirectory(atPath: cache.path).filter { $0 != ".lock" && $0 != ".nashi-value-types" }.sorted()
-    }
-
-    /// Runs the build, which must succeed without a word and leave exactly one entry: that entry.
-    func build(file: StaticString = #filePath, line: UInt = #line) throws -> URL {
+    /// Runs the build, which must succeed without a word.
+    func build() throws {
         let ended = try run()
         guard ended.status == 0, !ended.signalled, ended.everything.isEmpty else {
             throw TestFailure(description: "build-frameworks ended with status \(ended.status) and said:\n\(ended.everything)")
         }
-        let held = try entries()
-        XCTAssertEqual(held.count, 1, "\(held)", file: file, line: line)
-        return cache.appendingPathComponent(try XCTUnwrap(held.first, file: file, line: line))
     }
 
     /// What a client of the module Foundation of this build prints.

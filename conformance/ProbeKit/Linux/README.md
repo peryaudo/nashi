@@ -10,7 +10,7 @@ This file is the one statement of what the runner shares with anything else (RUL
 does not state is cited: the result document and where a result lies are the contract of
 `tools/comparator/README.md` ("Documents", "Where things are"), `schema` 1; the table of probes is
 the one in the docstring of `tools/gen-registry`, format 2; the build is asked of
-`harness/build-request --json`, whose answer and exit statuses that tool documents.
+`tools/build --json`, whose answer and exit statuses that tool documents.
 
 | Convention | Sections | Version |
 |---|---|---|
@@ -29,8 +29,8 @@ the one in the docstring of `tools/gen-registry`, format 2; the build is asked o
 | `test_pending.py` | the same for what a change of the package does to the list of probes that do not compile ("What a run does"), against manifests that the real SwiftPM reads |
 | `test_limits.py` | the same for a build that a signal or the memory limit ended ("Builds that are ended") and for a run built in parts ("Parts"), and tests of the real `harness/limited` against what those two sections say of it |
 | `test_at_once.py`, `test_same_as_serial.py`, `test_same_as_serial_filters.py` | the same for the parts built and run at once ("At once"), each run at once held to the serial run of the same tree, and for the runs of both builds at once in `tools/conform`; apart, so that the self-test runs them at once |
-| `test_build_daemon.py` | runs the tests of the build daemon itself that start no compiler (`harness/build-daemon --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
-| `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by the build daemon alone |
+| `test_build_daemon.py` | runs the tests of tools/build itself that start no compiler (`tools/build --self-test`): the three steps of a build and its answer ("Builds that are ended"). Those that build with Nashi's compilers are run by the daemon itself, as a part of the second step of the first good build of its life |
+| `target.py` | the third step of a build: ProbeKit's core, a stage of the self-probes, and the host for the Nashi target, and the self-probes run in that host ("The Nashi target"). Started by tools/build alone |
 | `test_target.py` | tests of `target.py` against stand-ins for Nashi's compiler and for the host it writes; run by `tools/conform --selftest`, and so by `make check` |
 
 ## When it runs
@@ -56,14 +56,14 @@ reaches ("Modules"), and in a session a run that was already made is not made ag
    reach only when the run is to run them. It copies each source into `Stage/` and has
    `tools/gen-registry` write the table of exactly those copies. The bytes copied are the bytes
    hashed for `source_sha256`. Whatever else lies in the stage is removed.
-5. Asks the build daemon for a build. When it fails, every probe with an error diagnostic in its
+5. Asks tools/build for a build. When it fails, every probe with an error diagnostic in its
    staged source or in its row of the table is `build_error` with those diagnostics, and the build
    is asked for again without them, within the budget of builds stated below. When the compiler places the errors in no
    probe (a declaration of a probe that meets one outside its file, an error of the linker), the
    build is asked for with the runner's own probes alone: if that fails too, the failure is not
    the probes' and ends the run; otherwise the probe that causes it is searched for by halving
    (the last probe, in id order, of the shortest run of probes with which the build fails) and
-   is `build_error`. The diagnostics are those the build daemon lists; when it lists no error
+   is `build_error`. The diagnostics are those tools/build lists; when it lists no error
    for a failed build, they are read from the log it names, without the colors the compiler
    gives them where the terminal type allows, which the daemon's list does not see through.
    A build that a signal or the memory limit of its scope ended is none of these: it is asked
@@ -249,7 +249,7 @@ ended from one the compiler failed, by the first of these that holds:
   ran (`memory.peak cannot be read` in place of the peak when that file cannot be read). It
   decides whatever else the build printed, diagnostics in probes included. The command is the
   process `harness/limited` was started as, so a process beside it writes the line, a moment
-  after the command has ended; a line that comes too late for the build daemon's answer is not
+  after the command has ended; a line that comes too late for tools/build's answer is not
   seen, and the next two signs are what is left then.
 - A line at the end of the build log, read without the colors, in which the compiler's driver
   or clang says that a command of the build was killed from outside:
@@ -259,17 +259,17 @@ ended from one the compiler failed, by the first of these that holds:
   `harness/limited` could make no scope or could not watch it, and when the machine itself was
   out of memory. A command that ended by another signal has crashed on what it was given: that
   is an error of the compiler placed in no probe.
-- A failed build for which the build daemon lists no error and whose log, read in full without
+- A failed build for which tools/build lists no error and whose log, read in full without
   the colors, holds no `error:` at all, unless the log shows that `harness/limited` did not run
   the build (below). A failure of the linker, or an error of the compiler
   placed in no probe, says `error:` and is searched for as step 5 of "What a run does" says.
 
-A build of the build daemon is two steps: the package, with the probes in its stage, and then
-every module of `Sources/` for the Nashi target with Nashi's compilers (`harness/build-daemon`,
+A build of tools/build is two steps: the package, with the probes in its stage, and then
+every module of `Sources/` for the Nashi target with Nashi's compilers (`tools/build`,
 PROMPT.md §6.3). The probes, ProbeKit and the host are of the first step alone and are still
 built with the official toolchain ("Not here yet"). When the second step fails, the build has
 failed, and the daemon writes one line of its own into the log,
-`harness/build-daemon: error: the modules were not built for the Nashi target: <what failed>`,
+`tools/build: error: the modules were not built for the Nashi target: <what failed>`,
 after whatever the compiler said. The line says `error:`: such a build was not ended, its errors
 are of no probe, and the build without a probe of the tree fails the same way, which ends the
 run with status 3.
@@ -286,7 +286,7 @@ A build that was ended is asked for again, at most twice, each time with half th
 asks `harness/limited --limits` for the CPUs a build gets (`{"cpus", "memory_max"}`, the second
 in bytes) and writes the number for the next build into `.harness/limited/cpus` of the worktree,
 one positive integer and a newline, which `harness/limited` reads for every command started
-there: the build daemon passes nothing of a request on. `harness/limited` lets the command run on
+there: tools/build passes nothing of a request on. `harness/limited` lets the command run on
 that many CPUs and gives `swift build` and `swift test` `--jobs <n>` as well, because the build
 system runs as many compilers at once as the machine has CPUs, whatever CPUs it may run on (six
 were seen at once on two CPUs, and two with `--jobs 2`). The number holds for the builds of the
@@ -345,7 +345,7 @@ after another in the worktree's stages, as before. The times of a full check by 
 
 ## At once
 
-A run through the build daemon builds and runs its parts at once, at most 4 (`AT_ONCE`), each in
+A run through tools/build builds and runs its parts at once, at most 4 (`AT_ONCE`), each in
 a slot of its own: `.build/stages/<n>/` of the worktree, `<n>` from 1 to 4, which the runs of both
 builds of one `tools/conform` share (`Pool`). `NASHI_CONFORM_SERIAL` set to anything but the
 empty string keeps the serial run, with the worktree's stages and builds of the worktree, for a
@@ -353,7 +353,7 @@ comparison and for the tests; a runner given a stand-in for the gateway runs ser
 asked for this (`at_once`). In a run at once:
 
 1. The worktree's stages are emptied, and one build of the worktree is asked for
-   (`harness/build-request --json`, the package and every step for the Nashi target, with only
+   (`tools/build --json`, the package and every step for the Nashi target, with only
    `Stage.swift` staged). It counts toward no budget. When it fails, the build fails without a
    probe of the tree and the run ends with status 3, as a serial run ends when the build of its own
    probes alone fails; one that was ended is asked for again as "Builds that are ended" says.
@@ -363,13 +363,13 @@ asked for this (`at_once`). In a run at once:
 3. The part is staged in its slot, the package's stage in
    `.build/stages/<n>/package/conformance/ProbeKit/Linux/Stage/` with the worktree's
    `Stage.swift`, the target's in `.build/stages/<n>/target/stage/`, and every build of it is a
-   build of that stage alone (`harness/build-request --slot <n> --stage toolchain|target`, with
+   build of that stage alone (`tools/build --slot <n> --stage toolchain|target`, with
    `--cpus` after a build that was ended, half the CPUs the daemon says the build had). The host is
    the one that build makes (`.build/stages/<n>/package/.build/debug/ProbeHost`,
    `.build/stages/<n>/target/probes/bin/ProbeHost`). The daemon shares the limits of
    `harness/limited` among the builds of stages at once: CPUs of their own and as many compiler
    threads each, so that all of them never ask for more than one build of the worktree
-   (`harness/build-daemon`, "Builds of stages").
+   (`tools/build`, "Builds of stages").
 4. Everything else of the part is as in a serial run: its builds, its self-check, its launches in
    the plan's order one at a time on the main actor of one host process, and its stage taken away
    when it ends. The signatures of the package are those of the worktree's stage, read once.
@@ -400,11 +400,11 @@ build of the worktree, and of the self-checks and launches.
 
 The tests of the judges never build or run the repository's probes: `tools/conform` runs them
 with `NASHI_CONFORM_SELFTEST` set, and a runner that was given no stand-in for
-`harness/build-request` then stops with exit code 3 before it touches a file. `make check`
+`tools/build` then stops with exit code 3 before it touches a file. `make check`
 builds and runs the probes once, for the ratchet and the verification of the judges together.
 
 Every build of the package compiles what lies in the stage, so the stage holds probes only while
-a run builds and runs them: `harness/build-request` and `make check` otherwise build
+a run builds and runs them: `tools/build` and `make check` otherwise build
 `Stage.swift` alone, and a probe that has stopped compiling is `build_error` in the next run and
 fails no other build. Only a run that was killed outright leaves its stage behind, until the
 next run.
@@ -565,7 +565,7 @@ case end the run with status 3, named. A stage directory that is not a real dire
 | Status | Meaning |
 |---|---|
 | 2 | the tree cannot be used: `oracle/ORACLE_ENV.json` or `api-docs/` is unusable, `tools/gen-registry` refuses the probe tree, a probe of the tree uses the module name `ProbeKitSelfTest`, `--timeout` is not a number in 0.001...600, a module of `--modules` is no name, `NASHI_CONFORM_SESSION` names no session |
-| 3 | the run failed, which is a verdict on no probe: the build daemon did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM, a slot of a run at once is held by another run ("At once") |
+| 3 | the run failed, which is a verdict on no probe: tools/build did not answer or answered something else than it documents, the build fails without any probe of the tree, the host is not there or is of another stage, the self-check failed, the host cannot run in the pinned time zone, its journal does not fit the plan, a document is not the probe's, something is in the way of a file, `harness/limited --limits` gave no limits, `harness/limited` did not run the build, a run is of more parts than it may ask for builds, the run was ended by SIGTERM, a slot of a run at once is held by another run ("At once") |
 | 6 | a build was ended by a signal or by the memory limit of its scope, or failed without naming any error, and did so again each time it was asked for with fewer CPUs ("Builds that are ended"), which is a verdict on no probe |
 
 Nothing is judged after any of them, and when `tools/gen-registry` refuses the tree the comparator is
@@ -667,7 +667,7 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 
 ## The Nashi target
 
-Every build of the build daemon has a third step (ADR-0042, the docstring of `target.py`): with
+Every build of tools/build has a third step (ADR-0042, the docstring of `target.py`): with
 `.build/nashi-target/flags.json` of the second step it compiles, for `<arch>-nashi-linux-gnu` and
 against Nashi's `Foundation` as it is, the core of ProbeKit (`../README.md`, "Source sets"), a stage
 that holds the self-probes of `SelfProbes/` and their table, and `Host/main.swift`, into
@@ -688,7 +688,7 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
 ## Not here yet
 
 - No probe of `conformance/` is built or judged for the Nashi target (PROMPT.md §6.3,
-  PROMPT_AMENDMENTS item 31): every result of a run is one of the build daemon's first step, and
+  PROMPT_AMENDMENTS item 31): every result of a run is one of tools/build's first step, and
   the third step runs the self-probes only. The areas of `conformance/TARGET_AREAS.txt` are
   `M4/probe-stage-on-target`.
 - ProbeKit's sets beside the core and the run-loop set (`../README.md`, "Source sets") are not
@@ -700,13 +700,13 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
   than a plan of another stage have no test, because `runner.py` writes no such plan.
 - `tools/comparator/README.md` still names `.build/conform/results` as the directory judged and
   says the runner is not there; with the runner, that directory holds the public results only.
-- A run that runs holdout probes hands their sources to the build daemon, which builds the whole
+- A run that runs holdout probes hands their sources to tools/build, which builds the whole
   package in `.build/` (in a run at once the stages in `.build/stages/<n>/`) and keeps the
   compiler's output in `.harness/build/`, both outside the sealed directory; the run at once
   changes neither what lies there nor what the sealed directory keeps. The staged name of a holdout probe says nothing, but the objects and the
   host name the probe, and a diagnostic about it quotes its source in the daemon's log and in
   its answer to every request of the same batch. The runner cannot close that: it needs a build
-  whose products and log lie below a sealed path, which is a change of `harness/build-daemon`
-  and `harness/build-request`, or of the hooks. A run without the holdout builds none of it.
+  whose products and log lie below a sealed path, which is a change of `tools/build`
+  and `tools/build`, or of the hooks. A run without the holdout builds none of it.
 - The hooks close a path that contains `conformance/holdout/`; a recursive search started at
   `conformance/ProbeKit` or at `.build` still descends into the sealed directories.

@@ -458,7 +458,7 @@ The rest of a run is not touched by this. In the run before it took 400.8 second
 judges' own tests, 111.8 for the fuzzers' tests and self-checks, 1,314.2 for the build and the
 run of the probes, and 45.3 for the regression cases: 2,203.8 seconds in all, alone on the
 machine. In the build and the run of the probes (1,427.0 seconds in the run after) the runner
-waits for the build daemon (39 builds, 1,339 seconds) and for the host (86 seconds of launches,
+waits for tools/build (39 builds, 1,339 seconds) and for the host (86 seconds of launches,
 44 of self-checks); finding and staging the probes took 8 seconds, so nothing there reads the
 tree again and again. A check that is started while another one runs in the same worktree waits
 for the runner's lock all that time, as the run after did for 790 seconds.
@@ -499,7 +499,7 @@ of 819 MiB with `NASHI_CONFORM_SERIAL=1` (the resident memory of the process tre
 
 The probes of both builds are built and run at once (`conformance/ProbeKit/Linux/README.md`,
 "At once"): the parts of a run, at most 4 at once, each in a slot of its own with a build of its
-stage alone (`harness/build-daemon`, "Builds of stages"), which shares the limits of
+stage alone (`tools/build`, "Builds of stages"), which shares the limits of
 `harness/limited` with the others, and the runs of the toolchain's build and of the target's in
 one pool, after one build of the worktree that makes the steps for the target once. The
 verdicts, both lists, `STATUS.json` and the probes left out are those of the serial run, which

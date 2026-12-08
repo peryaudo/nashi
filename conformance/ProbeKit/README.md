@@ -16,7 +16,7 @@ change of the document changes the contract and raises `schema` there and `Recor
 here in the same unit of work. `Tests/` checks the document against the contract, not against what
 `tools/conform` accepts.
 
-The Linux host that runs the probes, and the runner that builds it through the build daemon and
+The Linux host that runs the probes, and the runner that builds it through tools/build and
 writes the result documents, are in `Linux/`; `Linux/README.md` is their contract.
 
 ProbeKit opens, reads, and writes no file and never looks at the file system. The one place where a
@@ -27,7 +27,7 @@ only in letter case mean.
 ## Source sets
 
 `Sources/` is one directory, which the oracle compiles whole for the simulator and `Package.swift`
-whole for Linux with the official toolchain. For the Nashi target the build daemon's third step
+whole for Linux with the official toolchain. For the Nashi target tools/build's third step
 (`Linux/target.py`, which holds the list `SETS`) compiles only the sets the target's Foundation can
 carry, so every file belongs to one set:
 
@@ -184,8 +184,8 @@ themselves again in a child process to see the public call stop it. The one chec
 view, the root transform in `snapshot`, has no test on Linux.
 
 `Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
-`harness/build-request --test` and `make check` compile it and run these tests. `make test` runs
-`check-suites`, which asks the build daemon for the build and the test run and fails unless the
+`tools/build --test` and `make check` compile it and run these tests. `make test` runs
+`check-suites`, which asks tools/build for the build and the test run and fails unless the
 build log shows every suite named in the `Makefile` passing with at least one test; its docstring
 states its exit statuses, and `make check` runs its self-test.
 

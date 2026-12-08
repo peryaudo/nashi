@@ -1041,7 +1041,7 @@ class ExitCodeAndOutput(Case):
 
     def test_the_tests_never_build_or_run_the_probes_of_the_tree(self):
         """Each of the three test runs is told that it is under test, which is what makes the
-        runner refuse the build daemon (conformance/ProbeKit/Linux/README.md)."""
+        runner refuse tools/build (conformance/ProbeKit/Linux/README.md)."""
         command = self.command()
         calls = []
         real = command.subprocess.run
@@ -1140,7 +1140,7 @@ class ExitCodeAndOutput(Case):
         self.assertEqual((status, errors), (0, ""))
         listed = self.command().read_target_areas(repository)
         run = ("run", {"prefix": None, "kinds": (judge.PUBLIC, judge.HOLDOUT), "timeout": 10.0})
-        # No stand-in is handed over: these are the runners that ask harness/build-request. A
+        # No stand-in is handed over: these are the runners that ask tools/build. A
         # tree that lists areas has one for each build, the toolchain's first, and each runs once.
         runs = [("runner", (repository, listed, False), {}), ("runner", (repository, listed, True), {}), run, run] if listed \
             else [("runner", (repository,), {}), run]
@@ -1155,7 +1155,7 @@ class ExitCodeAndOutput(Case):
         """Exit code 3 is a verdict on no probe, and the reason the runner gave is on standard
         error: with it thrown away, a failure of `make check` could not be told from a failing
         probe or named (R54)."""
-        reason = "the build daemon did not answer"
+        reason = "tools/build did not answer"
         status, out, errors, calls, repository, _ = self.ratchet_of_the_real_tree(0, stop=(3, reason))
         self.assertEqual((status, out, errors), (3, "", "conform: %s\n" % reason))
         # The first run stops: with two runners, the second is made and never runs.

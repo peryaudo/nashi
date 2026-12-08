@@ -81,8 +81,6 @@ MAX_BUILD_SECONDS = 3600.0
 FIRST_FROM = 25
 # How often a build that was ended is asked for again, each time with fewer CPUs for its jobs.
 ENDED_RETRIES = 2
-# Where harness/limited takes the number of CPUs a command started in the worktree may see.
-CPUS_REQUEST = (".harness", "limited", "cpus")
 LIMITS_TIMEOUT = 60
 # The probes of the tree one build holds at most, an area apart (README.md, "Parts").
 PART_PROBES = 2048
@@ -129,9 +127,9 @@ extension ProbeHostStage {
 STAGE_KEPT = (".gitignore", "Stage.swift")
 # The parts of a run built and run at once (README.md, "At once"): the variable that keeps the serial
 # run, how many parts at once at most (the slots, below the worktree, of the builds of stages of
-# harness/build-daemon), and where in a slot the stage and the host of each build are.
+# tools/build), and where in a slot the stage and the host of each build are.
 SERIAL = "NASHI_CONFORM_SERIAL"
-AT_ONCE = 4
+AT_ONCE = max(1, len(os.sched_getaffinity(0)) // 4)  # each build of a stage uses every CPU; a quarter as many run at once
 STAGES = (".build", "stages")
 # How long a part waits for the lock of its slot before it takes the slot for another run's.
 SLOT_WAIT = 5.0
@@ -581,7 +579,7 @@ class Runner:
     # so what one failed build of all names at least when they are staged first.
     first_from = FIRST_FROM
     clock = staticmethod(time.monotonic)
-    # The build a stage of this runner is for, in a build of a stage (harness/build-request --stage).
+    # The build a stage of this runner is for, in a build of a stage (tools/build --stage).
     kind = "toolchain"
     # What the parts of a run count together (Budget).
     builds = property(lambda self: self.budget.builds, lambda self, value: setattr(self.budget, "builds", value))
@@ -597,7 +595,7 @@ class Runner:
         # False only for `tools/conform --retract-chance-passes`, which needs runs of a random seed.
         self.pinned_hashing = pinned_hashing
         self.real_build = gateway is None
-        self.gateway = gateway or [os.path.join(self.root, "harness", "build-request")]
+        self.gateway = gateway or [os.path.join(self.root, "tools", "build")]
         self.registry = registry or [sys.executable, "-B", os.path.join(self.root, "tools", "gen-registry")]
         self.limiter = [os.path.join(self.root, "harness", "limited")] if limiter is None else limiter
         self.host = host or os.path.join(self.root, ".build", "debug", "ProbeHost")
@@ -613,7 +611,7 @@ class Runner:
         self.public_results = os.path.join(self.root, *self.work_parts, "results")
         self.budget = Budget()
         # Whether the parts are built and run at once, in slots of a Pool (README.md, "At once"):
-        # in a run through the build daemon unless NASHI_CONFORM_SERIAL is set; a run with a
+        # in a run through tools/build unless NASHI_CONFORM_SERIAL is set; a run with a
         # stand-in for the gateway is serial unless it is asked for.
         if at_once is not None and type(at_once) is not bool:
             raise Stop(UNUSABLE, "whether the parts are built at once is true or false")
@@ -1172,7 +1170,7 @@ class Runner:
         return self.builds >= self.max_builds or self.seconds(now) > self.max_build_seconds
 
     def request_build(self, counted=True):
-        """Asks the build daemon for a build. Returns None when it succeeded, otherwise the
+        """Asks tools/build for a build. Returns None when it succeeded, otherwise the
         diagnostics of the failed build. A run asks for no more builds than its budget allows:
         a failed build names few of the probes that do not compile, so a cause shared by many
         probes would otherwise be found one build at a time, with the lock held. The seconds
@@ -1231,43 +1229,34 @@ class Runner:
         return answer
 
     def one_build(self, counted=True, reserved=False):
-        """One build by the build daemon. Returns its answer (None for a build that
+        """One build by tools/build. Returns its answer (None for a build that
         succeeded) and, for a build that was ended, what shows that and of which kind of
         ADVICE it is (otherwise None). The runner of a part of a run at once asks for the
         build of the stage of its slot, with the CPUs it asks for in the request."""
         if counted and not reserved:
             with self.budget.lock:
                 self.builds += 1
-        arguments = ["--json"]
+        arguments = ["--json"] + ([] if self.cpus is None else ["--cpus", "%d" % self.cpus])
         if self.slot is not None:
-            arguments += ["--slot", "%d" % self.slot, "--stage", self.kind] + ([] if self.cpus is None else ["--cpus", "%d" % self.cpus])
-        # The request to harness/limited is there for the build alone: the host and whatever
-        # else is started in the worktree keep their CPUs.
-        asked = self.cpus is not None and self.slot is None
-        if asked:
-            self.ask_cpus(self.cpus)
-        try:
-            status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
-        finally:
-            if asked:
-                self.withdraw_cpus()
+            arguments += ["--slot", "%d" % self.slot, "--stage", self.kind]
+        status, out, err = self.tool(self.gateway + arguments, 4000, cwd=self.root)
         if status == 4:
-            raise Stop(FAILED, "the build daemon did not answer")
+            raise Stop(FAILED, "tools/build did not answer")
         try:
-            answer = strict_json(out, "the answer of harness/build-request")
+            answer = strict_json(out, "the answer of tools/build")
             if not isinstance(answer, dict) or type(answer.get("build_ok")) is not bool or not isinstance(answer.get("diagnostics"), list):
-                raise ValueError("the answer of harness/build-request is not the object it documents")
+                raise ValueError("the answer of tools/build is not the object it documents")
             for item in answer["diagnostics"]:
                 if not (isinstance(item, dict) and isinstance(item.get("file"), str) and type(item.get("line")) is int and type(item.get("column")) is int
                         and isinstance(item.get("severity"), str) and isinstance(item.get("message"), str)):
-                    raise ValueError("the answer of harness/build-request holds a diagnostic that is not one")
+                    raise ValueError("the answer of tools/build holds a diagnostic that is not one")
         except ValueError as error:
             raise Stop(FAILED, "%s (status %d): %s" % (error, status, one_line(err[-300:])))
         if status not in (0, 3) or (status == 0) != answer["build_ok"]:
-            raise Stop(FAILED, "harness/build-request ended with status %d, which does not fit its answer" % status)
+            raise Stop(FAILED, "tools/build ended with status %d, which does not fit its answer" % status)
         if self.slot is not None:
             if answer.get("slot") != self.slot or answer.get("build") != self.kind:
-                raise Stop(FAILED, "harness/build-request answered for another stage than that of slot %d for the %s" % (self.slot, self.kind))
+                raise Stop(FAILED, "tools/build answered for another stage than that of slot %d for the %s" % (self.slot, self.kind))
             cpus = answer.get("cpus")
             self.slot_cpus = cpus if type(cpus) is int and cpus > 0 else None
         if answer["build_ok"]:
@@ -1354,37 +1343,12 @@ class Runner:
             else len(os.sched_getaffinity(0))
         return max(1, had // 2) if had > 1 else None
 
-    def ask_cpus(self, count):
-        """Asks harness/limited for at most `count` CPUs for every command started in the
-        worktree while the file is there: the build daemon passes nothing of a request on, so
-        the file harness/limited reads there is the way. It is there while a build is waited
-        for and at no other time."""
-        directory = self.own(CPUS_REQUEST[:-1])
-        self.replace(os.path.join(directory, CPUS_REQUEST[-1]), b"%d\n" % count)
-
     def forget_cpus(self):
-        """Takes away what a run asked of harness/limited, this one or one that was killed,
-        and with it the number this run goes by."""
+        """Forgets the number of CPUs a run asked its builds to use after one was ended."""
         self.cpus = None
-        self.withdraw_cpus()
-
-    def withdraw_cpus(self):
-        """Takes the request to harness/limited away. A directory there is in the way of
-        every build of the worktree, which harness/limited refuses to start beside it, and
-        ends the run."""
-        path = os.path.join(self.root, *CPUS_REQUEST)
-        try:
-            mode = os.lstat(path).st_mode
-        except (FileNotFoundError, NotADirectoryError):
-            return
-        except OSError as error:
-            raise Stop(FAILED, "%s cannot be examined (%s)" % ("/".join(CPUS_REQUEST), type(error).__name__))
-        if stat.S_ISDIR(mode):
-            raise Stop(FAILED, "%s is a directory, where the runner keeps a file; remove it" % "/".join(CPUS_REQUEST))
-        os.unlink(path)
 
     def log_text(self, log):
-        """The log of a failed build, or None when the build daemon names none."""
+        """The log of a failed build, or None when tools/build names none."""
         if not isinstance(log, str) or not os.path.isabs(log):
             return None
         try:
@@ -1393,7 +1357,7 @@ class Runner:
             raise Stop(FAILED, "the build failed, and %s" % error)
 
     def log_diagnostics(self, text):
-        """The diagnostics in the log of a failed build for which the build daemon listed no
+        """The diagnostics in the log of a failed build for which tools/build listed no
         error; `text` is the log (None: there is none). The compiler colors its diagnostics
         where the terminal type allows, and the daemon's list then misses them; the log is
         read without the colors."""
@@ -1446,7 +1410,7 @@ class Runner:
             return Stop(FAILED, "the runner's own probes do not build:\n%s" % "\n".join(blamed[identifier] for identifier in mine))
         if stray:
             return Stop(FAILED, "the build fails outside the probes, so no probe can be run:\n%s" % "\n".join(stray[:20]))
-        return Stop(FAILED, "the build failed without an error the build daemon could place; its log is %s" % one_line(str(answer.get("log"))))
+        return Stop(FAILED, "the build failed without an error tools/build could place; its log is %s" % one_line(str(answer.get("log"))))
 
     def culprit(self, candidates, own, stray):
         """The probe behind a failed build whose errors the compiler placed in no probe (a
@@ -1788,8 +1752,8 @@ class Runner:
         if isinstance(timeout, bool) or not isinstance(timeout, (int, float)) or not math.isfinite(timeout) or not 0.001 <= timeout <= MAX_TIMEOUT:
             raise Stop(UNUSABLE, "the time a probe may run must be between 0.001 and %d seconds" % MAX_TIMEOUT)
         if self.real_build and os.environ.get(SELFTEST):
-            raise Stop(FAILED, "a test of the judges asked for a build through the build daemon (%s is set); a test gives the runner a "
-                               "stand-in for harness/build-request, and the probes of the repository are built and run by the check itself" % SELFTEST)
+            raise Stop(FAILED, "a test of the judges asked for a build through tools/build (%s is set); a test gives the runner a "
+                               "stand-in for tools/build, and the probes of the repository are built and run by the check itself" % SELFTEST)
         self.own(self.work_parts)
         lock = os.open(os.path.join(self.root, *self.work_parts, "runner.lock"), os.O_RDWR | os.O_CREAT | os.O_CLOEXEC | os.O_NOFOLLOW, 0o644)
         handled = threading.current_thread() is threading.main_thread()

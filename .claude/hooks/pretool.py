@@ -6,7 +6,7 @@ Reads the hook event JSON on stdin. Exit 0 allows the call; exit 2 rejects it an
 stderr is returned to the agent. Malformed input is rejected.
 
 The hook stops mistakes by cooperating agents; it parses shell text heuristically and is not a
-sandbox. The judges (make check, the merge queue, adversarial review) are the second line.
+sandbox. The judges (make check at landing, adversarial review, the nightly) are the second line.
 """
 import json
 import os
@@ -19,9 +19,8 @@ ROOT = os.path.realpath(os.environ.get("CLAUDE_PROJECT_DIR") or os.path.join(os.
 IMAGE_EXT = r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp|ico|icns)$"
 IMAGE_PATH = re.compile(r"(^|/)(conformance/(?!fixtures/)|docs/)(.*/)?[^/]*" + IMAGE_EXT, re.I)
 IMAGE_DIR = re.compile(r"(^|/)(conformance(?!/fixtures)|docs)(/|$)")
-PROMPT_PATH = re.compile(r"(^|/)PROMPT\.md$")
 # What implementers must not read: the holdout, its goldens, the oracle daemon's copies of both
-# (below holdout-named directories), and the oracle's queue, whose jobs name holdout probes (RULEBOOK R56).
+# (below holdout-named directories), and the oracle's queue, whose jobs name holdout probes.
 HOLDOUT_PATH = re.compile(r"(^|/)conformance/(holdout|goldens/_holdout)(/|$)|^oracle/queue(/|$)")
 # Directories that are not holdout-named themselves but have a holdout-named directory below them:
 # every conformance/ and conformance/goldens/, and what leads to the oracle daemon's copies
@@ -34,8 +33,12 @@ FILTER_OPTIONS = {"-g", "--glob", "--iglob", "--include", "--exclude", "--exclud
 PATTERN_OPTIONS = {"-e", "--regexp", "-f", "--file"}
 GOLDEN_PATH = re.compile(r"(^|/)conformance/(goldens/|PASSING\.txt$|STATUS\.json$|quarantine\.txt$)")
 PROBE_PATH = re.compile(r"(^|/)conformance/(probes|holdout|regressions)/")
-RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|RULEBOOK\.md|PROMPT_AMENDMENTS\.md)$")
-HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/(?!state/)|tools/|Makefile$|Package\.swift$)")
+# What only the supervisor edits, and what a worker edits only in the worktree of an item whose id
+# is under harness/ (slug harness_*), the items harness/land lets change a judge.
+RULES_PROTECTED = re.compile(r"(^|/)(CLAUDE\.md|PROMPT\.md)$")
+HARNESS_PROTECTED = re.compile(r"(^|/)(\.claude/|harness/|tools/|Makefile$|Package\.swift$)")
+RULES_MESSAGE = "only the supervisor edits PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."
+HARNESS_MESSAGE = "workers edit .claude/, harness/, tools/, Makefile, or Package.swift only in the worktree of a fix item whose id is under harness/ (PROMPT.md §8.3)."
 # Locations of Apple's SDK, Xcode, and simulator runtimes, and API-description files inside them.
 APPLE_PLACE = r"(\.sdk(/|$)|Xcode[^/\s]*\.app|CoreSimulator|\.simruntime|iPhone(OS|Simulator)\.platform|/Library/Developer|/Applications/Xcode)"
 SDK_PATH = re.compile(APPLE_PLACE + r"|xcrun\s+--show-sdk|[A-Za-z]+\.framework/\S|(^|/)(UIKit|SwiftUI|Foundation|CoreGraphics|QuartzCore|CoreText|Combine)[^/]*\.(swiftinterface|tbd)$")
@@ -63,26 +66,18 @@ MODIFY_ALL_ARGS = {"tee", "truncate", "touch", "chmod", "chown", "mv", "patch"} 
 MODIFY_LAST_ARG = {"cp", "install", "ln", "rsync"}
 IMAGE_READERS = {"ls", "file", "stat", "cat", "du", "test", "[", "echo", "git", "head", "wc", "sha256sum", "find", "identify", "xxd", "cmp", "diff", "printf"} | DELETE_CMDS
 SEARCHERS = {"grep", "egrep", "fgrep", "rg", "ag", "find", "ls", "tree", "tar", "cp", "cat", "head", "tail", "less", "more", "awk", "sed", "wc", "du", "zip", "bat", "xxd"}
-PRIVILEGED_ROLES = {"", "supervisor", "rule-amend"}
-# The planner (PROMPT_AMENDMENTS item 35 (a)) writes these two files in the root worktree and nothing
-# else anywhere. In Bash it runs only the programs below, which write no file but where a redirect or
-# tee points, and of git only what reads.
+PRIVILEGED_ROLES = {"", "supervisor"}
+# The Fable roles run no build, test, or oracle request: their contexts are large and must not wait.
+FABLE_ROLES = {"planner", "spec-author", "reviewer"}
+FABLE_PROGRAMS = {"make", "swiftc", "check-suites", "tools/build", "tools/conform", "toolchain/build",
+                  "harness/oracle-request", "harness/land", "harness/long-run"}
+MAX_TIMEOUT_MS = 240000
+# The planner writes these two files in the root worktree and nothing else anywhere.
 PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
 PLANNER_DISCARD = {"/dev/null"}
-PLANNER_GIT = {"", "status", "log", "show", "diff", "grep", "blame", "ls-files", "ls-tree", "rev-parse", "rev-list",
-               "cat-file", "describe", "shortlog", "merge-base", "for-each-ref", "name-rev", "whatchanged", "version", "help"}
-PLANNER_PROGRAMS = {"cat", "ls", "head", "tail", "wc", "grep", "egrep", "fgrep", "rg", "echo", "printf", "true", "false",
-                    "test", "[", "basename", "dirname", "pwd", "stat", "du", "cut", "tr", "nl", "diff", "cmp", "comm",
-                    "jq", "realpath", "readlink", "sha256sum", "tee", "find", "sed", "git", "next-work"}
-PLANNER_GIT_OPTIONS = {"-C", "--no-pager", "-P", "--no-optional-locks", "--literal-pathspecs", "--no-replace-objects"}
-# find actions that run a program or write a file; git options that write a file or run a program.
-PLANNER_FIND_ACTIONS = {"-exec", "-execdir", "-ok", "-okdir", "-delete", "-fprint", "-fprint0", "-fprintf", "-fls"}
-PLANNER_SED_SCRIPT = re.compile(r"^(\d+|\$)(,(\d+|\$))?p$")
-PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT_AMENDMENTS item 35 (a))."
-PLANNER_RUN_MESSAGE = ("the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere: in Bash it runs only programs "
-                       "that read (%s), writes only by a redirect or tee into those two files, and does not commit, merge, build, "
-                       "launch, or run the harness (PROMPT_AMENDMENTS item 35 (a)).")
+FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the runner does (PROMPT.md §4)."
+PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT.md §4)."
 
 
 def deny(reason):
@@ -91,28 +86,22 @@ def deny(reason):
 
 
 def role_of(event):
-    """Role of the caller. A subagent's role is its agent type, whatever the environment says:
-    subagents inherit the supervisor session's environment. Only a main session (no agent type)
-    takes its role from NASHI_ROLE, and a main session without one is the human-started supervisor."""
-    role = (event.get("agent_type") or os.environ.get("NASHI_ROLE") or "").strip().lower()
-    return role[len("nashi-"):] if role.startswith("nashi-") else role
+    """Role of the caller: its agent type without "nashi-". The main session is "" or, started with
+    --agent, "supervisor"; a subagent (it has an agent_id) is never either, whatever type it claims."""
+    role = (event.get("agent_type") or "").strip().lower()
+    role = role[len("nashi-"):] if role.startswith("nashi-") else role
+    return "subagent" if event.get("agent_id") and role in PRIVILEGED_ROLES else role
 
 
 def is_implementer(role):
-    return role.startswith("implementer")
+    return role == "implementer"
 
 
-def changes_no_probes(role):
-    return is_implementer(role) or role.startswith("fixer")
-
-
-def protected_for(role):
-    """Pattern of paths the role must not modify, or None (PROMPT.md §8.3, §4.4.2)."""
-    if role in PRIVILEGED_ROLES:
-        return None
-    if role.endswith("-critical"):
-        return RULES_PROTECTED
-    return re.compile(RULES_PROTECTED.pattern + "|" + HARNESS_PROTECTED.pattern)
+def slug_of(path, base):
+    """Slug of the item worktree path lies in, or "" outside .worktrees/."""
+    real = os.path.realpath(os.path.normpath(path if os.path.isabs(path) else os.path.join(base, path)))
+    m = re.match(r"^\.worktrees/([^/]+)(/|$)", os.path.relpath(real, ROOT)) if real.startswith(ROOT + os.sep) else None
+    return m.group(1) if m else ""
 
 
 def rel(path, base):
@@ -354,22 +343,6 @@ def check_git(args, role, cwd):
     def has(name):
         return any(long_opt(f, name) for f in flags)
 
-    if role == PLANNER and sub not in PLANNER_GIT:
-        deny("the planner runs only git commands that read; git %s changes the repository, and the supervisor commits what the planner wrote (PROMPT_AMENDMENTS item 35 (a))." % sub)
-    global_options = args[:len(args) - len(rest) - (1 if sub else 0)]
-    if role == PLANNER and (any(a in {"-c", "--config-env"} or a.startswith("--config-env=") or a.startswith("--exec-path") for a in global_options)
-                            or has("--output") or has("--open-files-in-pager") or any(re.match(r"^-[a-zA-Z]*O", f) for f in flags if sub == "grep")
-                            or (sub == "help" and any(f in {"-w", "-m", "-i"} or long_opt(f, "--web") or long_opt(f, "--man") or long_opt(f, "--info") for f in flags))):
-        deny("the planner runs only git commands that read; --output, -O, -c, --exec-path, and help -w/-m/-i write files or run programs (PROMPT_AMENDMENTS item 35 (a)).")
-    # Of the options before the subcommand only these, so that none takes the subcommand as its value.
-    options = iter(global_options)
-    for a in options:
-        if role == PLANNER and a not in PLANNER_GIT_OPTIONS:
-            deny("the planner runs only git commands that read; before the subcommand it gives only -C <dir>, %s (PROMPT_AMENDMENTS item 35 (a))."
-                 % ", ".join(sorted(PLANNER_GIT_OPTIONS - {"-C"})))
-        if a == "-C":
-            next(options, None)
-
     if sub == "stash":
         deny("git stash is prohibited (PROMPT.md §2.4).")
     if sub == "clean":
@@ -381,10 +354,12 @@ def check_git(args, role, cwd):
         moves = positional and "--" not in rest and any(re.search(r"HEAD|[~^@]|^[0-9a-f]{7,40}$", a) for a in positional)
         if any(has(n) for n in ("--hard", "--soft", "--mixed", "--merge", "--keep")) or moves:
             deny("git reset --hard, and any reset that moves the branch, is prohibited; only `git reset -- <paths>` to unstage is allowed (PROMPT.md §2.4).")
-    if sub in {"rebase", "filter-branch", "filter-repo", "replace", "gc", "prune"}:
+    if sub in {"filter-branch", "filter-repo", "replace", "gc", "prune"}:
         deny("git %s rewrites or discards history and is prohibited (PROMPT.md §2.4)." % sub)
+    if sub == "rebase" and in_root_worktree(directory):
+        deny("git rebase is allowed on item branches only, never in the root checkout: main's history is not rewritten (PROMPT.md §2.4).")
     if sub == "pull" and (has("--rebase") or "-r" in flags or worker):
-        deny("git pull is prohibited here; there is no upstream, and rebasing rewrites history (PROMPT.md §2.4).")
+        deny("git pull is prohibited here; main moves only by harness/land (PROMPT.md §2.4).")
     if sub == "reflog" and rest and rest[0] in {"expire", "delete"}:
         deny("git reflog %s discards history and is prohibited (PROMPT.md §2.4)." % rest[0])
     if sub == "commit":
@@ -404,15 +379,15 @@ def check_git(args, role, cwd):
         deny("blanket checkout/restore discards others' work and is prohibited (PROMPT.md §2.4).")
     if sub == "remote" and rest and rest[0] in {"add", "set-url", "rename"}:
         deny("adding or changing remotes is prohibited; nothing is published (PROMPT.md §2.4).")
-    if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"}:
-        deny("worktrees are managed by harness/shards only (PROMPT.md §4.5).")
     if sub in {"clone", "fetch", "submodule", "ls-remote"} and any(FORBIDDEN_SOURCE.search(a) for a in rest):
         deny("that repository is an SDK copy or a third-party reimplementation of Apple frameworks (PROMPT.md §2.1 item 2, §2.2 item 1).")
     if worker:
+        if sub == "worktree" and rest and rest[0] in {"add", "remove", "prune", "move"}:
+            deny("worktrees are managed by harness/item only (PROMPT.md §4).")
         if sub in {"merge", "cherry-pick", "am"} and not has("--abort"):
-            deny("workers do not merge; changes reach main only through harness/merge-request (PROMPT.md §4.5).")
+            deny("workers do not merge; changes reach main only through harness/land (PROMPT.md §4).")
         if sub in {"commit", "add", "rm", "mv", "revert"} and in_root_worktree(directory):
-            deny("workers commit only inside their shard worktree, never in the root worktree (PROMPT.md §4.5).")
+            deny("workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4).")
     if is_implementer(role):
         patch_view = sub in {"show", "diff", "grep"} or (sub == "log" and any(f in {"-p", "-u"} or long_opt(f, "--patch") or f.startswith("-S") or f.startswith("-G") for f in flags))
         if patch_view:
@@ -467,30 +442,6 @@ def planner_may_write(path):
     return rel(path, ROOT) in PLANNER_WRITES and in_root_worktree(os.path.dirname(os.path.normpath(path)))
 
 
-def check_planner_program(words, start, prog, args, cwd):
-    """The planner's Bash is an allowlist: a program outside PLANNER_PROGRAMS, or one used in a way
-    that writes a file or runs another program, is denied."""
-    message = PLANNER_RUN_MESSAGE % ", ".join(sorted(PLANNER_PROGRAMS))
-    # No assignment and no wrapper: xargs adds arguments the hook never sees, env --chdir moves the
-    # program to another directory.
-    if prog not in PLANNER_PROGRAMS or any(re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w) or os.path.basename(w) in WRAPPERS for w in words[:start]):
-        deny(message)
-    if prog == "next-work":
-        if rel(os.path.join(cwd, words[start]), cwd) != "tools/next-work" or any(a.startswith("--r") or a.startswith("--y") for a in args):
-            deny(message)
-    elif "/" in words[start]:
-        deny(message)
-    if prog == "find" and any(a in PLANNER_FIND_ACTIONS for a in args):
-        deny(message)
-    if prog == "rg" and any(a.startswith("--pre") or a.startswith("--search-zip") or a.startswith("--hostname-bin") or re.match(r"^-[a-zA-Z]*z", a) for a in args):
-        deny(message)
-    if prog == "sed":
-        options = [a for a in args if a.startswith("-")]
-        scripts = [a for a in args if not a.startswith("-")][:1]
-        if any(o != "-n" for o in options) or not scripts or not PLANNER_SED_SCRIPT.match(scripts[0]):
-            deny(message)
-
-
 def check_bash_writes(words, start, cwd, role, write_rules):
     if role == PLANNER:
         for path in paths_written(words, start, cwd, True):
@@ -501,28 +452,32 @@ def check_bash_writes(words, start, cwd, role, write_rules):
             continue
         for path in paths_written(words, start, cwd, deleting_counts):
             r = rel(path, cwd)
-            if not os.path.isabs(r) and pattern.search(r):
+            if not os.path.isabs(r) and pattern.search(r) and not (pattern is HARNESS_PROTECTED and slug_of(path, cwd).startswith("harness_")):
                 deny(message)
 
 
 def check_bash(event, role):
-    raw = (event.get("tool_input") or {}).get("command") or ""
+    inp = event.get("tool_input") or {}
+    raw = inp.get("command") or ""
+    if role not in PRIVILEGED_ROLES:
+        timeout = inp.get("timeout")
+        if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
+            deny("subagents run no command in the background and none with a timeout above %d ms: a context must not wait past its prompt cache. "
+                 "End with a note naming the command; the workflow gives it to the runner (PROMPT.md §4)." % MAX_TIMEOUT_MS)
     commands = simple_commands(strip_heredocs(raw))
     cwd = event.get("cwd") or ROOT
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
     write_rules = [
-        (True, PROMPT_PATH, "PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md."),
         (False, IMAGE_PATH, image_message),
         (False, GOLDEN_PATH, "goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3)."),
-        (True, PROBE_PATH if changes_no_probes(role) else None, "implementers and fixers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
-        (True, protected_for(role), "only the supervisor and rule-amend edit CLAUDE.md, RULEBOOK.md, and PROMPT_AMENDMENTS.md, and only critical-path roles edit .claude/, harness/, tools/, Makefile, or Package.swift (PROMPT.md §8.3, §4.4.2)."),
+        (True, PROBE_PATH if is_implementer(role) else None, "implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3)."),
+        (True, None if role in PRIVILEGED_ROLES else RULES_PROTECTED, RULES_MESSAGE),
+        (True, None if role in PRIVILEGED_ROLES else HARNESS_PROTECTED, HARNESS_MESSAGE),
     ]
     for words in commands:
         start, prog = program(words)
         if not prog:
             # Only assignments and redirections: `> file` still truncates the file.
-            if role == PLANNER and any(re.match(r"^[A-Za-z_][A-Za-z0-9_]*=", w) for w in words):
-                deny(PLANNER_RUN_MESSAGE % ", ".join(sorted(PLANNER_PROGRAMS)))
             check_bash_writes(words, len(words), cwd, role, write_rules)
             continue
         args = words[start + 1:]
@@ -531,8 +486,6 @@ def check_bash(event, role):
             check_bash_writes(words, len(words), cwd, role, write_rules)
             targets = [a for i, a in enumerate(args) if not redirection(a) and not (i and redirection(args[i - 1]) and not re.search(r"&\d$", args[i - 1]))]
             targets = [a for a in targets if a not in {"-L", "-P", "-e", "-@", "--"}]
-            if role == PLANNER and (len(targets) > 1 or any(a == "-" or "$" in a or "`" in a for a in targets)):
-                deny("the planner writes only BACKLOG.md and DECISIONS.md, so it gives cd one written-out directory and the hook knows where those are (PROMPT_AMENDMENTS item 35 (a)).")
             cwd = os.path.normpath(os.path.join(cwd, os.path.expanduser(targets[-1] if targets else "~")))
             if is_implementer(role) and HOLDOUT_PATH.search(rel(cwd, cwd) + "/"):
                 deny("implementers must not enter the holdout (PROMPT.md §7.4).")
@@ -548,19 +501,21 @@ def check_bash(event, role):
             base = os.path.basename(words[i])
             later = words[i + 1:]
             if base in REMOTE_TOOLS:
-                deny("direct %s is prohibited; only the oracle daemon talks to the Mac. Queue work with harness/oracle-request (PROMPT.md §4.5)." % base)
+                deny("direct %s is prohibited; only the oracle daemon talks to the Mac. Queue work with harness/oracle-request (PROMPT.md §2.4)." % base)
             if base in XCODE_TOOLS:
-                deny("Xcode tools run only on the Mac via the oracle daemon (PROMPT.md §4.5).")
+                deny("Xcode tools run only on the Mac via the oracle daemon (PROMPT.md §2.4).")
             if base == "git" and i > start:
                 check_git(later, role, cwd)
             if base in {"swift", "swift-build", "swift-test", "swift-run", "swift-package"}:
                 verbs = {base[6:]} if "-" in base else {w for w in later if not w.startswith("-")}
-                if verbs & {"build", "test", "run"}:
-                    deny("direct swift build/test/run is prohibited; use harness/build-request so the shard's build daemon builds (PROMPT.md §4.5).")
+                if verbs & {"build", "test", "run"} and role in FABLE_ROLES:
+                    deny(FABLE_MESSAGE)
                 if verbs & {"symbolgraph-extract", "api-digester"}:
                     deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
                 if "publish" in verbs:
                     deny("publishing packages is prohibited (PROMPT.md §2.4).")
+            if role in FABLE_ROLES and (base in FABLE_PROGRAMS or "/".join(os.path.normpath(words[i]).split("/")[-2:]) in FABLE_PROGRAMS):
+                deny(FABLE_MESSAGE)
             if base in EXTRACT_ALWAYS:
                 deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
             if base in PUBLISHERS or (base in PUBLISH_VERBS and PUBLISH_VERBS[base] & set(later)):
@@ -578,9 +533,6 @@ def check_bash(event, role):
                 method = args[i + 1].upper() if a in {"-X", "--request", "--method"} and i + 1 < len(args) else ""
                 if method in {"POST", "PUT", "PATCH", "DELETE"} or re.match(r"^(-d|-F|-T|--data|--form|--upload-file|--post-data|--post-file|--body-data)", a) or re.match(r"^-X(POST|PUT|PATCH|DELETE)$", a):
                     deny("sending data to external services is prohibited (PROMPT.md §2.4).")
-
-        if role == PLANNER:
-            check_planner_program(words, start, prog, args, cwd)
 
         # -- writes
         check_bash_writes(words, start, cwd, role, write_rules)
@@ -630,29 +582,30 @@ def check_write(event, role, path):
     base = event.get("cwd") or ROOT
     r = rel(path, base)
     if role == PLANNER:
-        # Its two files in the root worktree; never a shard's copy or a file outside the repository.
+        # Its two files in the root worktree; never a worktree's copy or a file outside the repository.
         if not path or not planner_may_write(os.path.join(base, path)):
             deny(PLANNER_MESSAGE)
         return
     if os.path.isabs(r):
         return  # outside the repository
-    if PROMPT_PATH.search(r):
-        deny("PROMPT.md must not be modified (PROMPT.md §2.4). Write interpretations in PROMPT_AMENDMENTS.md.")
     if IMAGE_PATH.search(r):
         deny("image files must not be written into conformance/ or docs/ (PROMPT.md §7.8).")
     if GOLDEN_PATH.search(r):
         deny("goldens and judge outputs are written only by the oracle daemon and the comparator, never by hand (PROMPT.md §2.3 item 3).")
-    if changes_no_probes(role) and PROBE_PATH.search(r):
-        deny("implementers and fixers must not change probes; fix the implementation (PROMPT.md §2.3 item 3).")
+    if is_implementer(role) and PROBE_PATH.search(r):
+        deny("implementers must not change probes; fix the implementation (PROMPT.md §2.3 item 3).")
     if os.path.basename(r) == "AGENTS.md":
         deny("AGENTS.md must not be created (PROMPT.md §8.3).")
-    protected = protected_for(role)
-    if protected and protected.search(r):
-        deny("only the supervisor and rule-amend edit CLAUDE.md, RULEBOOK.md, and PROMPT_AMENDMENTS.md, and only critical-path roles edit .claude/, harness/, tools/, Makefile, or Package.swift (PROMPT.md §8.3, §4.4.2).")
+    if role in PRIVILEGED_ROLES:
+        return
+    if RULES_PROTECTED.search(r):
+        deny(RULES_MESSAGE)
+    if HARNESS_PROTECTED.search(r) and not slug_of(path, base).startswith("harness_"):
+        deny(HARNESS_MESSAGE)
     if is_implementer(role) and HOLDOUT_PATH.search(r):
         deny("implementers must not touch the holdout (PROMPT.md §7.4).")
-    if role not in PRIVILEGED_ROLES and in_root_worktree(os.path.dirname(os.path.join(base, path))):
-        deny("workers edit files only inside their shard worktree (.worktrees/shard-<n>/), never in the root worktree (PROMPT.md §4.5).")
+    if in_root_worktree(os.path.dirname(os.path.join(base, path))):
+        deny("workers write and commit only inside their item worktree (.worktrees/<slug>/), never in the root checkout (PROMPT.md §4).")
 
 
 def check_read(event, role, path, recursive):
@@ -662,7 +615,7 @@ def check_read(event, role, path, recursive):
     if is_implementer(role):
         r = rel(path, base) if path else rel(base, base)
         if HOLDOUT_PATH.search(r + "/"):
-            deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4, RULEBOOK R56).")
+            deny("implementers must not read conformance/holdout/, its goldens, or the oracle's queue, which names holdout probes (PROMPT.md §7.4).")
         if recursive and exposes_holdout(r):
             deny("implementers must give searches a path below conformance/probes, conformance/goldens/<Module>, or Sources/ so the holdout is not read (PROMPT.md §7.4).")
 
@@ -684,7 +637,7 @@ def main():
     elif tool == "NotebookEdit":
         check_write(event, role, inp.get("notebook_path") or "")
     elif role == PLANNER and tool in {"Task", "Agent"}:
-        deny("the planner launches no agent; the supervisor launches what the planner queues (PROMPT_AMENDMENTS item 35 (a)).")
+        deny("the planner launches no agent; the supervisor launches what the planner queues (PROMPT.md §4).")
     elif tool == "Read":
         check_read(event, role, inp.get("file_path") or "", False)
     elif tool in {"Grep", "Glob"}:

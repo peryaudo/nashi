@@ -40,7 +40,7 @@ limited = limited_module()
 
 
 def daemon_module():
-    """harness/build-daemon, for the line it writes of a build whose second step failed."""
+    """tools/build, for the line it writes of a build whose second step failed."""
     path = os.path.join(REPO, "harness", "build-daemon")
     loader = importlib.machinery.SourceFileLoader("build_daemon_for_runner", path)
     module = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_daemon_for_runner", loader))
@@ -63,8 +63,8 @@ SIGNALLED = "signal 9 ended the compile command of it, and no line of harness/li
 ENDED = "the build was ended, not failed by the compiler: %s. It was asked for %s, and each one ended that way; the last had %s for its compile jobs, and its log is %s. This is a verdict on no probe: %s"
 PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[110 / 495] ProbeStage\n"
 
-# Stands before the stand-in for harness/build-request. It notes the CPUs the runner has asked
-# of harness/limited for this build, and, as `ended.mode` says, answers as the build daemon does
+# Stands before the stand-in for tools/build. It notes the CPUs the runner has asked
+# of harness/limited for this build, and, as `ended.mode` says, answers as tools/build does
 # for a build that was ended: `kind` is what the log shows of it, `above` the CPUs asked for with
 # which the build is no longer ended (a build with every CPU always is), `when` a word in the name
 # of a staged file without which the build is not ended. With `quote` it leaves the build to the
@@ -74,7 +74,7 @@ PROGRESS = "$ swift build\nBuilding for debugging...\n[109 / 495] ProbeStage\n[1
 # `-with-errors` that are of no source; `silent` nothing; `fallback` nothing but the line with
 # which harness/limited still runs the command; `refused` a line with which it does not;
 # `crash` the compiler's line of a command that ended itself, which is no ended build;
-# `target` the line of the build daemon for modules that were not built for the Nashi target,
+# `target` the line of tools/build for modules that were not built for the Nashi target,
 # with nothing of a compiler: no ended build either, and a failure with whatever is staged.
 BEFORE = r'''#!/usr/bin/env python3
 import json, os, subprocess, sys
@@ -379,7 +379,7 @@ class Ended(LimitsCase):
     def test_modules_that_were_not_built_for_the_target_are_no_ended_build_and_stop_the_run_as_a_failure_outside_the_probes(self):
         self.ended(kind="target")
         stop, printed, calls, cpus = self.run_once()
-        self.assertEqual((stop.status, stop.message), (runner.FAILED, "the build failed without an error the build daemon could place; its log is %s"
+        self.assertEqual((stop.status, stop.message), (runner.FAILED, "the build failed without an error tools/build could place; its log is %s"
                                                        % self.tree.path("ended.log")))
         # The build of every probe, then the one without a probe of the tree, which fails as well: no search, and no fewer CPUs.
         self.assertEqual((calls, cpus), ([staged(*self.NAMES), []], [None, None]))
