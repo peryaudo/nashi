@@ -502,14 +502,18 @@ U22. Agreement with the neighbours that claim the same format.
   as swift-corelibs-foundation does (`CFDateFormatterCreateStringWithAbsoluteTime`) and returns
   ICU's text; the inputs that would settle it: `string(from:)` of
   `Date(timeIntervalSinceReferenceDate: .nan)`, `.infinity` and `-.infinity`, default options.
-- The empty text under option sets other than `[]` and `[.withYear]`. Oracle observation:
-  `formatOptions_empty_date_from` gives `nil` for it under `[]`, and
-  `date_from_empty_string_year_option` gives `nil` under `[.withYear]` (whose `string(from:)`,
-  recorded as `pattern`, is the empty string too), where the toolchain's Foundation on Linux
-  reads it as the first instant of the year 2000. The target answers `nil` for the empty text
+- The empty text under option sets other than `[]`. Oracle observation:
+  `formatOptions_empty_date_from` gives `nil` under `[]`, `date_from_empty_string` under the
+  default options, and `date_from_empty_string_year_option` under `[.withYear]` (whose
+  `string(from:)`, recorded as `pattern`, is the empty string too), where the toolchain's
+  Foundation on Linux reads it as the first instant of the year 2000. The probes
+  `date_from_empty_string_time_option`, `_time_zone_option`, `_separator_only_option`,
+  `_year_month_option`, `_full_date_option` and `_internet_date_time_option` ask the same of a
+  lone time, a lone zone, a separator alone, a two-component pattern, and the two common
+  combinations; they are written and wait for the oracle's run, so until they have goldens the
+  answer for those sets is not an observation. The target answers `nil` for the empty text
   under every option set, the reading that assumes least (a text without a character holds no
-  date). The inputs that would settle the rest: `date(from: "")` under the default options and
-  under `[.withTime]`.
+  date).
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
 - Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
   process"). Oracle observation: the
@@ -606,8 +610,9 @@ each from the golden named:
 - `copy(with:)` answers the formatter itself (`copy_is_distinct_object`: `sameObject` true;
   `copy_is_independent`).
 - Assigning `nil` to `timeZone` gives GMT again (`timeZone_set_nil`, U14).
-- The empty text is no date (`formatOptions_empty_date_from` under `[]`,
-  `date_from_empty_string_year_option` under `[.withYear]`; see "Not probed").
+- The empty text is no date under `[]`, the default options and `[.withYear]`
+  (`formatOptions_empty_date_from`, `date_from_empty_string`,
+  `date_from_empty_string_year_option`); other sets wait for the oracle (see "Not probed").
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
 Every other answer of U1 to U22 comes out of ICU so set up: `make conform
