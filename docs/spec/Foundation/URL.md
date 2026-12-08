@@ -153,8 +153,8 @@ relative string and the base (O-D); its parser in [SF-P] splits at the first col
 standardizing uses the same RFC 1808 option as [SF-I], so O-I is not explained by it.
 
 How the goal's `Sources/Foundation/` and these bodies in `ThirdParty/swift-foundation` were
-reconciled is decided by ADR-0068: the 39 behavior probes of "Observed" call members whose bodies
-are in that copy, so the changes of behavior are made there as its README's change 4, and only
+reconciled is decided by ADR-0085: the 39 behavior probes of "Observed" call members whose bodies
+are in that copy, so the changes of behavior are made there as its README's change 7, and only
 the members the exported structure lacks are declared under `Sources/Foundation/` (points 1 and
 the `decomposedStringWithCanonicalMapping` declaration above). Each change rests on [SF] (official
 OSS) or on the goldens, and none depends on a probe's name or input (PROMPT.md §2.3.1).
@@ -753,7 +753,7 @@ probes below on other input text.
   agree). A standardized path that starts with two slashes and has no authority is written as it
   is, with no `/.` before it: `a/..//b` and `/a/..//b` give `//b`, and `file:/a/..//b` gives
   `file:////b` (`standardized_relative_double_slash_after_dot_dot`, `_absolute_path_`,
-  `_file_no_authority_`), so upstream's guard that writes `/.` there is removed (README, change 6).
+  `_file_no_authority_`), so upstream's guard that writes `/.` there is removed (README, change 7).
 
 ## Not probed
 
@@ -791,7 +791,7 @@ probes below on other input text.
 
 The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
 pass on the target adds the line. With the line added for one run (`make conform
-FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0068 and the bitmap-based
+FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0085 and the bitmap-based
 decomposition above), 1432 of the 1438 public probes pass on the target, the 41 of "Observed" and
 the 72 of "Settled by the second run" among them; the six that fail are the six below. Listing it now makes six probes of `PASSING.txt` fail on the
 target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the five
