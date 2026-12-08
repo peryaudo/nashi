@@ -6,7 +6,6 @@
     "claude-sonnet-5-5",
     "claude-haiku-5-5"
   ],
-  "subagentPromptCacheTtl": "1h",
   "env": {
     "BASH_DEFAULT_TIMEOUT_MS": "240000",
     "BASH_MAX_TIMEOUT_MS": "240000"
