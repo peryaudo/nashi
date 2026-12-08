@@ -1,0 +1,139 @@
+{
+  "probe": "Foundation/NSString/a38_age16_14025_to_1CC00",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          81957,
+          82938,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          90368,
+          90415,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          90416,
+          90425,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          93504,
+          93548,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          93549,
+          93551,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          93552,
+          93561,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          101631,
+          101631,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ],
+        [
+          117760,
+          117760,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0cfa09ceaf45b4d995228ef087e7f5c3047322194d23cd28e5cff3aedd79f9a"
+}

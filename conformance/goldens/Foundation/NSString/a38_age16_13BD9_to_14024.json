@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSString/a38_age16_13BD9_to_14024",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [
+          80857,
+          81956,
+          [
+            "same",
+            "same",
+            "same",
+            "same",
+            [false, 0, 2],
+            [true, "NSNotFound", 0],
+            [true, "NSNotFound", 0],
+            0,
+            0
+          ]
+        ]
+      ]
+    },
+    {
+      "key": "pairs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b15b8425fe1bc8466c2fc9d10eb9acaa107c3adcb36bbf98762a355a29b15c"
+}
