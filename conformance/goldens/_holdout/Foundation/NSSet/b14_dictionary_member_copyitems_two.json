@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/b14_dictionary_member_copyitems_two",
+  "records": [
+    {
+      "key": "is_nsmutabledictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_original",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy_count_after_change",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd01d90c42a43421c9710e6fef4c1633859cba315f27c42e64845e5a91ed9e1"
+}

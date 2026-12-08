@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/b14_dictionary_member_copyitems",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_nsdictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutabledictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_original",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value_k",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "174769f16870bcec3cf996f026b4861fd796c6da8b0b9f9ea0ecf2bb28756fac"
+}

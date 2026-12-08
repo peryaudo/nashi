@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/b14_dictionary_member_base",
+  "records": [
+    {
+      "key": "base_is_swift_dictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_nsdictionary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_original",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4880c7f1815f213e248269bd88e5d2c85d61369c057f3d18ccb52d3a1ea588c"
+}
