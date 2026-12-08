@@ -123,8 +123,8 @@ open class ISO8601DateFormatter: Formatter, NSSecureCoding {
         icuFormat().string(from: date)
     }
 
-    /// Text without a character holds no date (`formatOptions_empty_date_from`,
-    /// `date_from_empty_string_year_option`).
+    /// Text without a character holds no date under any options (`formatOptions_empty_date_from`,
+    /// `date_from_empty_string_*_option`).
     open func date(from string: String) -> Date? {
         string.isEmpty ? nil : icuFormat().date(from: string)
     }

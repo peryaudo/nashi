@@ -502,18 +502,19 @@ U22. Agreement with the neighbours that claim the same format.
   as swift-corelibs-foundation does (`CFDateFormatterCreateStringWithAbsoluteTime`) and returns
   ICU's text; the inputs that would settle it: `string(from:)` of
   `Date(timeIntervalSinceReferenceDate: .nan)`, `.infinity` and `-.infinity`, default options.
-- The empty text under option sets other than `[]`. Oracle observation:
-  `formatOptions_empty_date_from` gives `nil` under `[]`, `date_from_empty_string` under the
-  default options, and `date_from_empty_string_year_option` under `[.withYear]` (whose
-  `string(from:)`, recorded as `pattern`, is the empty string too), where the toolchain's
-  Foundation on Linux reads it as the first instant of the year 2000. The probes
-  `date_from_empty_string_time_option`, `_time_zone_option`, `_separator_only_option`,
-  `_year_month_option`, `_full_date_option` and `_internet_date_time_option` ask the same of a
-  lone time, a lone zone, a separator alone, a two-component pattern, and the two common
-  combinations; they are written and wait for the oracle's run, so until they have goldens the
-  answer for those sets is not an observation. The target answers `nil` for the empty text
-  under every option set, the reading that assumes least (a text without a character holds no
-  date).
+- The empty text under option sets the probes do not name. Oracle observation: `date(from: "")`
+  is `nil` under `[]` (`formatOptions_empty_date_from`), the default options
+  (`date_from_empty_string`), `[.withYear]` (`date_from_empty_string_year_option`), `[.withTime]`
+  (`date_from_empty_string_time_option`), `[.withTimeZone]`
+  (`date_from_empty_string_time_zone_option`), a separator alone
+  (`date_from_empty_string_separator_only_option`), `[.withYear, .withMonth]`
+  (`date_from_empty_string_year_month_option`, pattern `200101`), `[.withFullDate]`
+  (`date_from_empty_string_full_date_option`, pattern `2001-01-01`) and
+  `[.withInternetDateTime]` (`date_from_empty_string_internet_date_time_option`, pattern
+  `2001-01-01T00:00:00Z`), whether the pattern is empty or not; the toolchain's Foundation on
+  Linux reads it under `[.withYear]` as the first instant of the year 2000. The target answers
+  `nil` for the empty text under every option set; the sets left unprobed (for example
+  `[.withWeekOfYear, .withDay]` or `[.withFullTime]`) would settle the rest.
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
 - Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
   process"). Oracle observation: the
@@ -537,7 +538,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-324 public probes, and 83 holdout at the last count. Every entry of `api-docs` for the area names one
+330 public probes, and 83 holdout at the last count. Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
@@ -610,15 +611,16 @@ each from the golden named:
 - `copy(with:)` answers the formatter itself (`copy_is_distinct_object`: `sameObject` true;
   `copy_is_independent`).
 - Assigning `nil` to `timeZone` gives GMT again (`timeZone_set_nil`, U14).
-- The empty text is no date under `[]`, the default options and `[.withYear]`
-  (`formatOptions_empty_date_from`, `date_from_empty_string`,
-  `date_from_empty_string_year_option`); other sets wait for the oracle (see "Not probed").
+- The empty text is no date under each of the nine option sets the probes name, empty
+  patterns and non-empty ones alike (`formatOptions_empty_date_from`, `date_from_empty_string`,
+  `date_from_empty_string_*_option`; see "Not probed").
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
 Every other answer of U1 to U22 comes out of ICU so set up: `make conform
 FILTER=Foundation/ISO8601DateFormatter` with the area listed in `conformance/TARGET_AREAS.txt`
 gave public 314 of 324 PASS on the target on 2026-12-08, the 10 that fail being the probes
-below that do not compile there. The area is therefore not listed yet: listing it would turn
+below that do not compile there; the six `date_from_empty_string_*_option` probes added since
+then record `nil`, which `date(from:)` returns for any empty text, and await a run of all 330. The area is therefore not listed yet: listing it would turn
 nine probes that pass against the toolchain's Foundation (`coding_round_trip_*`,
 `secureCoding_round_trip`, `init_default_matches_documented_pattern` and the three
 `date_from_*_beside_date_formatter_pattern`) into failures. The BACKLOG orders this item before Foundation/NSCodingSources and
