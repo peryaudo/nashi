@@ -502,13 +502,14 @@ U22. Agreement with the neighbours that claim the same format.
   as swift-corelibs-foundation does (`CFDateFormatterCreateStringWithAbsoluteTime`) and returns
   ICU's text; the inputs that would settle it: `string(from:)` of
   `Date(timeIntervalSinceReferenceDate: .nan)`, `.infinity` and `-.infinity`, default options.
-- The empty text under options other than the empty set. `formatOptions_empty_date_from` shows
-  `nil` for it under `[]`, where any other text is read as the first instant of 2000; the target
-  answers `nil` for the empty text under every option set, the reading that assumes least (a
-  text without a character holds no date). The input that would settle it: `date(from: "")`
-  under `[.withYear]`, whose pattern is empty too: the public probe
-  `date_from_empty_string_year_option` records it (with the text that option set writes), so the
-  golden settles it once the oracle has run.
+- The empty text under option sets other than `[]` and `[.withYear]`. Oracle observation:
+  `formatOptions_empty_date_from` gives `nil` for it under `[]`, and
+  `date_from_empty_string_year_option` gives `nil` under `[.withYear]` (whose `string(from:)`,
+  recorded as `pattern`, is the empty string too), where the toolchain's Foundation on Linux
+  reads it as the first instant of the year 2000. The target answers `nil` for the empty text
+  under every option set, the reading that assumes least (a text without a character holds no
+  date). The inputs that would settle the rest: `date(from: "")` under the default options and
+  under `[.withTime]`.
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
 - Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
   process"). Oracle observation: the
@@ -532,7 +533,7 @@ U22. Agreement with the neighbours that claim the same format.
 
 ## Probes
 
-406 probes: 323 public and 83 holdout (20.4%). Every entry of `api-docs` for the area names one
+324 public probes, and 83 holdout at the last count. Every entry of `api-docs` for the area names one
 of the 35 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, constant, type, and class conformance, and one for the conformances of `Options`.
 A property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type,
@@ -605,12 +606,13 @@ each from the golden named:
 - `copy(with:)` answers the formatter itself (`copy_is_distinct_object`: `sameObject` true;
   `copy_is_independent`).
 - Assigning `nil` to `timeZone` gives GMT again (`timeZone_set_nil`, U14).
-- The empty text is no date (`formatOptions_empty_date_from`; see "Not probed").
+- The empty text is no date (`formatOptions_empty_date_from` under `[]`,
+  `date_from_empty_string_year_option` under `[.withYear]`; see "Not probed").
 - `supportsSecureCoding` is true (`secureCoding_supportsSecureCoding`).
 
 Every other answer of U1 to U22 comes out of ICU so set up: `make conform
 FILTER=Foundation/ISO8601DateFormatter` with the area listed in `conformance/TARGET_AREAS.txt`
-gave public 313 of 323 PASS on the target on 2026-12-08, the 10 that fail being the probes
+gave public 314 of 324 PASS on the target on 2026-12-08, the 10 that fail being the probes
 below that do not compile there. The area is therefore not listed yet: listing it would turn
 nine probes that pass against the toolchain's Foundation (`coding_round_trip_*`,
 `secureCoding_round_trip`, `init_default_matches_documented_pattern` and the three
