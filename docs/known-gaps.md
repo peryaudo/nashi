@@ -27,6 +27,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 
 - 2026-11-24 `Foundation/NumberFormatter`, `Foundation/JSONDecoder`: behaviors only a holdout probe observes, reported out of scope by the fixers and left open (R60): `multiplier` under a per mille pattern; assigning nil to `perMillSymbol`, `currencyGroupingSeparator`, `positiveSuffix`.
 - 2026-11-24 `Foundation/JSONEncoder`: `encode_struct_key_order_unsorted` was discarded after a quarantine (2026-11-25); no probe observes the order of unsorted keys, and the implementation may order them in any way the documentation permits.
+- 2026-12-07 `Foundation/NSAttributedString`: the type alias `NSAttributedStringKey` has no documentation page (only Apple's OSS swift-corelibs-foundation declares it), so it has no `api-docs` entry and no probe; `docs/spec/Foundation/NSAttributedString.md`, "Out of scope".
 
 ## Combine
 

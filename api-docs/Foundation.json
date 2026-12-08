@@ -42683,6 +42683,1322 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/IndexSet.swift",
       "area": "Foundation/NSIndexSet"
+    },
+    {
+      "name": "NSAttributedString",
+      "kind": "class",
+      "declaration": "class NSAttributedString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString"
+    },
+    {
+      "name": "NSAttributedString.init(string:)",
+      "kind": "init",
+      "declaration": "init(string str: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(string:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_init_string"
+    },
+    {
+      "name": "NSAttributedString.init(string:attributes:)",
+      "kind": "init",
+      "declaration": "init(string str: String, attributes attrs: [NSAttributedString.Key : Any]? = nil)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(string:attributes:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_init_string_attributes"
+    },
+    {
+      "name": "NSAttributedString.init(attributedString:)",
+      "kind": "init",
+      "declaration": "init(attributedString attrStr: NSAttributedString)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(attributedstring:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_init_attributedString"
+    },
+    {
+      "name": "NSAttributedString.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/init(coder:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_init_coder"
+    },
+    {
+      "name": "NSAttributedString.string",
+      "kind": "property",
+      "declaration": "var string: String { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/string",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_string"
+    },
+    {
+      "name": "NSAttributedString.length",
+      "kind": "property",
+      "declaration": "var length: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/length",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_length"
+    },
+    {
+      "name": "NSAttributedString.attributedSubstring(from:)",
+      "kind": "method",
+      "declaration": "func attributedSubstring(from range: NSRange) -> NSAttributedString",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/attributedsubstring(from:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_attributedSubstring_from"
+    },
+    {
+      "name": "NSAttributedString.attributes(at:effectiveRange:)",
+      "kind": "method",
+      "declaration": "func attributes(at location: Int, effectiveRange range: NSRangePointer?) -> [NSAttributedString.Key : Any]",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/attributes(at:effectiverange:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_attributes_at_effectiveRange"
+    },
+    {
+      "name": "NSAttributedString.attributes(at:longestEffectiveRange:in:)",
+      "kind": "method",
+      "declaration": "func attributes(at location: Int, longestEffectiveRange range: NSRangePointer?, in rangeLimit: NSRange) -> [NSAttributedString.Key : Any]",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/attributes(at:longesteffectiverange:in:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_attributes_at_longestEffectiveRange_in"
+    },
+    {
+      "name": "NSAttributedString.attribute(_:at:effectiveRange:)",
+      "kind": "method",
+      "declaration": "func attribute(_ attrName: NSAttributedString.Key, at location: Int, effectiveRange range: NSRangePointer?) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/attribute(_:at:effectiverange:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_attribute_at_effectiveRange"
+    },
+    {
+      "name": "NSAttributedString.attribute(_:at:longestEffectiveRange:in:)",
+      "kind": "method",
+      "declaration": "func attribute(_ attrName: NSAttributedString.Key, at location: Int, longestEffectiveRange range: NSRangePointer?, in rangeLimit: NSRange) -> Any?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/attribute(_:at:longesteffectiverange:in:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_attribute_at_longestEffectiveRange_in"
+    },
+    {
+      "name": "NSAttributedString.enumerateAttribute(_:in:options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateAttribute(_ attrName: NSAttributedString.Key, in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions = [], using block: (Any?, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerateattribute(_:in:options:using:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_enumerateAttribute_in_options_using"
+    },
+    {
+      "name": "NSAttributedString.enumerateAttributes(in:options:using:)",
+      "kind": "method",
+      "declaration": "func enumerateAttributes(in enumerationRange: NSRange, options opts: NSAttributedString.EnumerationOptions = [], using block: ([NSAttributedString.Key : Any], NSRange, UnsafeMutablePointer<ObjCBool>) -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerateattributes(in:options:using:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_enumerateAttributes_in_options_using"
+    },
+    {
+      "name": "NSAttributedString.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to other: NSAttributedString) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/isequal(to:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_isEqual_to"
+    },
+    {
+      "name": "NSAttributedString:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : CVarArg",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_cvararg"
+    },
+    {
+      "name": "NSAttributedString:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSAttributedString:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSAttributedString:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : Equatable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_equatable"
+    },
+    {
+      "name": "NSAttributedString:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : Hashable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_hashable"
+    },
+    {
+      "name": "NSAttributedString:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_nscoding"
+    },
+    {
+      "name": "NSAttributedString:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSCopying",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_nscopying"
+    },
+    {
+      "name": "NSAttributedString:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSMutableCopying",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSAttributedString:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSAttributedString:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString : NSSecureCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSAttributedString.Key",
+      "kind": "struct",
+      "declaration": "struct Key",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key"
+    },
+    {
+      "name": "NSAttributedString.Key.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/init(_:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_init"
+    },
+    {
+      "name": "NSAttributedString.Key.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key/init(rawvalue:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_init_rawValue"
+    },
+    {
+      "name": "NSAttributedString.Key.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_rawValue"
+    },
+    {
+      "name": "NSAttributedString.Key:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.Key : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_equatable"
+    },
+    {
+      "name": "NSAttributedString.Key:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.Key : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_hashable"
+    },
+    {
+      "name": "NSAttributedString.Key:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.Key : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_rawrepresentable"
+    },
+    {
+      "name": "NSAttributedString.Key:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.Key : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_sendable"
+    },
+    {
+      "name": "NSAttributedString.Key:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.Key : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/key",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_Key_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions",
+      "kind": "struct",
+      "declaration": "struct EnumerationOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions.reverse",
+      "kind": "property",
+      "declaration": "static var reverse: NSAttributedString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions/reverse",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_reverse"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions.longestEffectiveRangeNotRequired",
+      "kind": "property",
+      "declaration": "static var longestEffectiveRangeNotRequired: NSAttributedString.EnumerationOptions { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions/longesteffectiverangenotrequired",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_longestEffectiveRangeNotRequired"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions/init(rawvalue:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_init_rawValue"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_rawValue"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_bitwisecopyable"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_equatable"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_expressiblebyarrayliteral"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : OptionSet",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_optionset"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_rawrepresentable"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_sendable"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_sendablemetatype"
+    },
+    {
+      "name": "NSAttributedString.EnumerationOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension NSAttributedString.EnumerationOptions : SetAlgebra",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSAttributedString_EnumerationOptions_conforms_setalgebra"
+    },
+    {
+      "name": "NSMutableAttributedString",
+      "kind": "class",
+      "declaration": "class NSMutableAttributedString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString"
+    },
+    {
+      "name": "NSMutableAttributedString.mutableString",
+      "kind": "property",
+      "declaration": "var mutableString: NSMutableString { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/mutablestring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_mutableString"
+    },
+    {
+      "name": "NSMutableAttributedString.replaceCharacters(in:with:)",
+      "kind": "method",
+      "declaration": "func replaceCharacters(in range: NSRange, with str: String)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/replacecharacters(in:with:)-6oq9r",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_replaceCharacters_in_with_String"
+    },
+    {
+      "name": "NSMutableAttributedString.replaceCharacters(in:with:)",
+      "kind": "method",
+      "declaration": "func replaceCharacters(in range: NSRange, with attrString: NSAttributedString)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/replacecharacters(in:with:)-1uaw7",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_replaceCharacters_in_with_NSAttributedString"
+    },
+    {
+      "name": "NSMutableAttributedString.deleteCharacters(in:)",
+      "kind": "method",
+      "declaration": "func deleteCharacters(in range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/deletecharacters(in:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_deleteCharacters_in"
+    },
+    {
+      "name": "NSMutableAttributedString.setAttributes(_:range:)",
+      "kind": "method",
+      "declaration": "func setAttributes(_ attrs: [NSAttributedString.Key : Any]?, range: NSRange)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/setattributes(_:range:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_setAttributes_range"
+    },
+    {
+      "name": "NSMutableAttributedString.addAttribute(_:value:range:)",
+      "kind": "method",
+      "declaration": "func addAttribute(_ name: NSAttributedString.Key, value: Any, range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/addattribute(_:value:range:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_addAttribute_value_range"
+    },
+    {
+      "name": "NSMutableAttributedString.addAttributes(_:range:)",
+      "kind": "method",
+      "declaration": "func addAttributes(_ attrs: [NSAttributedString.Key : Any] = [:], range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/addattributes(_:range:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_addAttributes_range"
+    },
+    {
+      "name": "NSMutableAttributedString.removeAttribute(_:range:)",
+      "kind": "method",
+      "declaration": "func removeAttribute(_ name: NSAttributedString.Key, range: NSRange)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/removeattribute(_:range:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_removeAttribute_range"
+    },
+    {
+      "name": "NSMutableAttributedString.append(_:)",
+      "kind": "method",
+      "declaration": "func append(_ attrString: NSAttributedString)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/append(_:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_append"
+    },
+    {
+      "name": "NSMutableAttributedString.insert(_:at:)",
+      "kind": "method",
+      "declaration": "func insert(_ attrString: NSAttributedString, at loc: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/insert(_:at:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_insert_at"
+    },
+    {
+      "name": "NSMutableAttributedString.setAttributedString(_:)",
+      "kind": "method",
+      "declaration": "func setAttributedString(_ attrString: NSAttributedString)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/setattributedstring(_:)",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_setAttributedString"
+    },
+    {
+      "name": "NSMutableAttributedString.beginEditing()",
+      "kind": "method",
+      "declaration": "func beginEditing()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/beginediting()",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_beginEditing"
+    },
+    {
+      "name": "NSMutableAttributedString.endEditing()",
+      "kind": "method",
+      "declaration": "func endEditing()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring/endediting()",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_endEditing"
+    },
+    {
+      "name": "NSMutableAttributedString:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : CVarArg",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_cvararg"
+    },
+    {
+      "name": "NSMutableAttributedString:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_customdebugstringconvertible"
+    },
+    {
+      "name": "NSMutableAttributedString:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_customstringconvertible"
+    },
+    {
+      "name": "NSMutableAttributedString:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : Equatable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_equatable"
+    },
+    {
+      "name": "NSMutableAttributedString:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : Hashable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_hashable"
+    },
+    {
+      "name": "NSMutableAttributedString:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : NSCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nscoding"
+    },
+    {
+      "name": "NSMutableAttributedString:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : NSCopying",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nscopying"
+    },
+    {
+      "name": "NSMutableAttributedString:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : NSMutableCopying",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nsmutablecopying"
+    },
+    {
+      "name": "NSMutableAttributedString:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nsobjectprotocol"
+    },
+    {
+      "name": "NSMutableAttributedString:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : NSSecureCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSMutableAttributedString:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : Sendable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_sendable"
+    },
+    {
+      "name": "NSMutableAttributedString:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension NSMutableAttributedString : SendableMetatype",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutableattributedstring",
+      "area": "Foundation/NSAttributedString",
+      "compileProbe": "Foundation/NSAttributedString/compile_NSMutableAttributedString_conforms_sendablemetatype"
     }
   ]
 }

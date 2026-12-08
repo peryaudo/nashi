@@ -1,0 +1,522 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Foundation/NSAttributedString
+
+Spec memo for the classes `NSAttributedString` and `NSMutableAttributedString` (creation from a
+string, from a string with one attribute dictionary, and from another attributed string; the
+characters and the length; the attributes of one index with the effective and the longest
+effective range; enumeration of attributes; setting, adding and removing attributes; replacing,
+deleting, inserting and appending characters; `isEqual(to:)`), for the option set
+`NSAttributedString.EnumerationOptions` that the enumeration members take, and for
+`NSAttributedString.Key` as a type (its two initializers, its raw value, its conformances)
+(PROMPT.md §7.6 step 2).
+
+Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
+is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
+make the open answers differ and the value that tells them apart. No golden of this area exists
+at the time of writing, so nothing in this memo is an oracle answer: every item of "Unspecified"
+and of "Ends the process" is not probed yet, and stays so until a golden that is cited by its
+probe id records the answer (RULEBOOK R70). Where a documented statement and a golden later
+disagree, the golden decides, and the statement is then marked so.
+
+This is a baseline area (PROMPT.md §7.6 "Baseline areas"): the area is not listed in
+`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
+their goldens, and nothing under `Sources/`. No declaration is written for it; the declarations
+with `nashiUnimplemented` bodies belong to the later `area` item that implements and lists it.
+
+By the item's goal the area names no archiver (nothing is archived or unarchived, see
+"Out of scope"), no key-value coding, no key constant of `NSAttributedString.Key` (those belong
+to the frameworks that give them a meaning) and no drawing or measuring.
+
+## Sources
+
+Fetched 2026-12-07, one page at a time, more than one second apart. The developer.apple.com
+reference pages were read as the page data the documentation site renders
+(`https://developer.apple.com/tutorials/data/documentation/<path>.json` for the page
+`https://developer.apple.com/documentation/<path>`); the archived guide was read as the HTML
+pages named; the OSS file was read from its repository. The exact URL of each symbol is in
+`api-docs/Foundation.json` under `url`.
+
+| Tag | Source |
+|---|---|
+| [AS] | https://developer.apple.com/documentation/foundation/nsattributedstring (overview: text plus key-value pairs applied to ranges of characters, immutable, created from a string and a dictionary of attributes; lists of members and conformances) |
+| [ASc] | https://developer.apple.com/documentation/foundation/creation-methods (the list of initializers) and the pages `init(string:)`, `init(string:attributes:)`, `init(attributedstring:)`, `init(coder:)` under [AS] |
+| [ASm] | the member pages under [AS]: `string`, `length`, `attributedsubstring(from:)`, `attributes(at:effectiverange:)`, `attributes(at:longesteffectiverange:in:)`, `attribute(_:at:effectiverange:)`, `attribute(_:at:longesteffectiverange:in:)`, `enumerateattribute(_:in:options:using:)`, `enumerateattributes(in:options:using:)`, `isequal(to:)` |
+| [EO] | https://developer.apple.com/documentation/foundation/nsattributedstring/enumerationoptions and its pages `reverse`, `longesteffectiverangenotrequired`, `init(rawvalue:)` |
+| [K] | https://developer.apple.com/documentation/foundation/nsattributedstring/key (the discussion and the lists of members and conformances) and its pages `init(_:)`, `init(rawvalue:)` |
+| [MS] | https://developer.apple.com/documentation/foundation/nsmutableattributedstring (overview: the two primitive methods; lists of members and conformances) |
+| [MSm] | the member pages under [MS]: `mutablestring`, `replacecharacters(in:with:)-6oq9r` (a `String`), `replacecharacters(in:with:)-1uaw7` (an `NSAttributedString`), `deletecharacters(in:)`, `setattributes(_:range:)`, `addattribute(_:value:range:)`, `addattributes(_:range:)`, `removeattribute(_:range:)`, `append(_:)`, `insert(_:at:)`, `setattributedstring(_:)`, `beginediting()`, `endediting()` |
+| [G-C] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/AttributedStrings/Concepts/AttrStrings.html (archived "Attributed String Programming Guide", "Attributed Strings": not a subclass of `NSString`, copying protocols, values stored by name) |
+| [G-A] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/AttributedStrings/Tasks/AccessingAttrs.html ("Accessing Attributes": effective and maximal ranges, walking a string by ranges) |
+| [G-M] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/AttributedStrings/Tasks/ChangingAttrStrings.html ("Changing an Attributed String": the mutating methods, values must not change after they are set, `beginEditing` and `endEditing`) |
+| [SCF] | https://github.com/swiftlang/swift-corelibs-foundation/blob/main/Sources/Foundation/NSAttributedString.swift (Apple's official OSS: the declarations of the same types for Linux; read for the declarations and the two raw values of the options only) |
+
+The guide [G-*] was last updated in 2014 and written for Objective-C; it names the methods by
+their selectors (`attributesAtIndex:effectiveRange:` is `attributes(at:effectiveRange:)`,
+`attribute:atIndex:longestEffectiveRange:inRange:` is
+`attribute(_:at:longestEffectiveRange:in:)`, `replaceCharactersInRange:withString:` is
+`replaceCharacters(in:with:)`, `setAttributes:range:` is `setAttributes(_:range:)`). [SCF] is the
+source of the toolchain's Foundation, against which the Linux results of a baseline area are
+taken; it is not evidence of what iOS answers, and no statement below rests on its bodies.
+
+## Scope
+
+### The declarations
+
+73 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSAttributedString"`:
+
+- `NSAttributedString`, kind `class` [AS]; 14 members: `init(string:)`,
+  `init(string:attributes:)`, `init(attributedString:)`, `init(coder:)` [ASc]; `string`, `length`,
+  `attributedSubstring(from:)`, `attributes(at:effectiveRange:)`,
+  `attributes(at:longestEffectiveRange:in:)`, `attribute(_:at:effectiveRange:)`,
+  `attribute(_:at:longestEffectiveRange:in:)`, `enumerateAttribute(_:in:options:using:)`,
+  `enumerateAttributes(in:options:using:)`, `isEqual(to:)` [ASm]; and 10 conformances:
+  `CVarArg`, `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`,
+  `NSCoding`, `NSCopying`, `NSMutableCopying`, `NSObjectProtocol`, `NSSecureCoding`.
+- `NSAttributedString.Key`, kind `struct` [K]; `init(_:)`, `init(rawValue:)`; `rawValue`,
+  recorded as the requirement of `RawRepresentable` (it has no page of its own under [K]; the
+  declaration `var rawValue: String { get }` follows from the parameter type of
+  `init(rawValue:)`); and 5 conformances: `Equatable`, `Hashable`, `RawRepresentable`,
+  `Sendable`, `SendableMetatype`.
+- `NSAttributedString.EnumerationOptions`, kind `struct` [EO]; the constants `reverse` and
+  `longestEffectiveRangeNotRequired`, `init(rawValue:)`; `rawValue`, recorded as the requirement
+  of `RawRepresentable` (`var rawValue: UInt { get }`, from the parameter type of
+  `init(rawValue:)`); and 8 conformances: `BitwiseCopyable`, `Equatable`,
+  `ExpressibleByArrayLiteral`, `OptionSet`, `RawRepresentable`, `Sendable`, `SendableMetatype`,
+  `SetAlgebra`.
+- `NSMutableAttributedString`, kind `class` [MS]; 13 members: `mutableString`; two entries named
+  `replaceCharacters(in:with:)` told apart by declaration (one takes a `String`, one an
+  `NSAttributedString`); `deleteCharacters(in:)`, `setAttributes(_:range:)`,
+  `addAttribute(_:value:range:)`, `addAttributes(_:range:)`, `removeAttribute(_:range:)`,
+  `append(_:)`, `insert(_:at:)`, `setAttributedString(_:)`, `beginEditing()`, `endEditing()`
+  [MSm]; and 12 conformances: the 10 of `NSAttributedString`, `Sendable` and `SendableMetatype`.
+
+Each entry names a compile probe under `compileProbe`; the probes themselves are the probe
+author's stage.
+
+### Decisions taken from the pages
+
+- Availability is as each page gives it. The two class pages, `init(coder:)`, `string`,
+  `attributes(at:effectiveRange:)`, `replaceCharacters(in:with:)` taking a `String` and
+  `setAttributes(_:range:)` say iOS 3.2; both enumeration members say iOS 4.0; every other
+  member, `Key` and `EnumerationOptions` with their members say iOS 2.0. The pages disagree with
+  one another here (members older than their class); the entries copy each page and no
+  behavior depends on it. Nothing in the area is marked deprecated.
+- Declarations as the pages give them: `init(string:attributes:)` has a default of `nil` for its
+  dictionary; `addAttributes(_:range:)` has a default of an empty dictionary for its first
+  parameter, while `setAttributes(_:range:)` takes an optional dictionary with no default; both
+  enumeration members default `options` to the empty set and take a non-escaping closure whose
+  third parameter is `UnsafeMutablePointer<ObjCBool>`; the range out-parameters are
+  `NSRangePointer?`; `mutableString` is read-only and of type `NSMutableString`.
+- [MS] lists no initializer of its own: `NSMutableAttributedString` is created with the three
+  initializers [ASc] gives, inherited. No entry is written for them under the subclass; a compile
+  probe of the subclass must still create it with each of the three.
+- [MS] lists `Sendable` and `SendableMetatype` among the conformances of the mutable class while
+  [AS] lists neither for the immutable one. The entries copy the pages. `Foundation/NSDictionary`
+  met the same on its mutable class and the oracle's build refused `Sendable` there; the compile
+  probes of the two conformances decide here too, and a refused one is corrected in `api-docs`
+  from the diagnostic (PROMPT.md §7.5 step 2).
+- [AS] also lists `Copyable` and `Escapable` (implicit for every class; no earlier area records
+  them), `NSItemProviderReading`, `NSItemProviderWriting`, `NSPasteboardReading` and
+  `NSPasteboardWriting` (UIKit's and AppKit's data transfer). None has an entry here.
+- `isEqual(_:)`, `hash`, `copy()`, `mutableCopy()`, `description` and `debugDescription` are
+  members of `NSObject` and `NSObjectProtocol` (`Foundation/Root`); they have no page under [AS]
+  or [MS] and no entry here. What they answer for an attributed string is specified below,
+  because the conformances that bring them are in this area.
+
+### Out of scope
+
+- Archiving. `init(coder:)` and the conformances `NSCoding` and `NSSecureCoding` are recorded
+  as declarations only: [ASc] gives the initializer no description, and the item names no
+  archiver. No probe of this area encodes or decodes an attributed string; that belongs to an
+  item of `Foundation/NSCoding`'s kind.
+- Key-value coding (`value(forKey:)` and its kin on an attributed string).
+- Every constant of `NSAttributedString.Key` ([K] lists about a hundred: rendering, text,
+  attachment, accessibility, Markdown, translation, formatting and writing-tools keys). Probes
+  of this area use keys they create themselves with made-up raw values and never a constant.
+- The other members [AS] and [MS] list: exporting and importing (RTF, RTFD, HTML, Word formats,
+  Markdown, file wrappers, document attributes and their key types), conversion from
+  `AttributedString`, `inflecting()`, font and ruler attributes, linguistic units, text lists,
+  blocks and tables, attachments, drawing and metrics, the `fix...` members, alignment, writing
+  direction, font traits and super- and subscript, `updateAttachments(fromPath:)`, the `read`
+  members, and the types `TextHighlightStyle`, `TextHighlightColorScheme`, `TextEffectStyle`,
+  `SpellingState`, `DocumentAttributeKey`, `DocumentReadingOptionKey`, `DocumentType`,
+  `TextLayoutSectionKey`, `CompletionHandler`.
+- The default font the overview of [AS] names for a string without font information: it is a
+  statement about rendering. What this area needs of it is C1 (such a string holds no attribute).
+- Toll-free bridging to `CFAttributedString` and `CFMutableAttributedString` ([AS], [MS], [G-C]).
+- The type alias `NSAttributedStringKey` that [SCF] declares for `NSAttributedString.Key`: it has
+  no documentation page (the address `foundation/nsattributedstringkey` answers "not found"), so
+  it has no entry; `docs/known-gaps.md` records it.
+
+## Documented behavior
+
+Terms: an *attribute* is a pair of a name (`NSAttributedString.Key`) and a value (`Any`); the
+*attributes of an index* are the dictionary of all attributes that apply to the character at
+that index; `len` is the value of `length`.
+
+### C. Creation
+
+- C1. `init(string:)` gives an attributed string with the characters of the argument and no
+  attribute at all [ASc].
+- C2. `init(string:attributes:)` gives the characters of the argument with the dictionary applied
+  to the whole string [ASc]. The dictionary is optional and defaults to `nil`.
+- C3. `init(attributedString:)` gives the characters and the attributes of the argument [ASc].
+- C4. An `NSAttributedString` cannot be changed after creation; text and attributes are fixed
+  when it is made [AS]. `NSMutableAttributedString` is the subclass that can be [AS], [MS].
+- C5. An attributed string is not a string: `NSAttributedString` is not a subclass of `NSString`
+  and holds a string to which the attributes apply [G-C].
+- C6. Any name may be paired with any object value on any range of characters; the system keys
+  are not the only ones [G-C], [G-A], [MSm].
+
+### S. Characters
+
+- S1. `string` is the characters without the attributes [ASm]. Attachment characters stay in it
+  [ASm] (attachments are out of scope; no probe makes one).
+- S2. `length` is the length of the attributed string [ASm]. The page names no unit (U1).
+- S3. `attributedSubstring(from:)` gives an attributed string with the characters and the
+  attributes that lie inside the range. The range must lie inside the receiver; a range whose
+  location is `len` and whose length is 0 is valid and gives an empty attributed string [ASm].
+
+### A. The attributes of one index, with the effective range
+
+- A1. `attributes(at:effectiveRange:)` answers the attributes of the index [ASm]. The index must
+  lie within the receiver [ASm].
+- A2. When the range pointer is given, it receives a range that contains the index and over
+  which the attributes and their values are the same as at the index. It need not be the
+  largest such range; how far it reaches depends on the implementation [ASm], which reports
+  what its storage has at hand, and that can depend on the history of changes [G-A].
+- A3. The range pointer may be `nil` when the range is not wanted [ASm].
+- A4. `attribute(_:at:effectiveRange:)` answers the value of the named attribute at the index,
+  or `nil` when the character has no attribute of that name [ASm].
+- A5. Its range, when asked for: if the attribute exists at the index, a range over which that
+  value applies; if it does not, a range over which the attribute is absent. Again not
+  necessarily the largest [ASm].
+- A6. Walking a string by calling `attribute(_:at:effectiveRange:)` at the end of the last
+  range visits every character once and can report the same value in consecutive calls [G-A].
+
+### L. The longest effective range
+
+- L1. `attributes(at:longestEffectiveRange:in:)` answers the attributes of the index and, when
+  the range pointer is given, the largest range containing the index over which the attributes
+  and values are the same as at the index, cut down to `rangeLimit` [ASm], [G-A].
+- L2. `attribute(_:at:longestEffectiveRange:in:)` answers the value of the named attribute, or
+  `nil`; its range is the full range over which the named attribute has the same value as at the
+  index, or, when the attribute is absent at the index, the full range over which it is absent;
+  either is cut down to `rangeLimit` [ASm]. Other attributes do not bound this range: it is
+  about the one name.
+- L3. Both index and `rangeLimit` must lie within the receiver [ASm].
+- L4. The longest range is found by comparing past the stored range for as long as the values
+  stay the same, which is why these members are slower and why `rangeLimit` should be small
+  [G-A]. Walking by `rangeLimit` (start at the whole string, continue after the end of each
+  answered range) visits each maximal stretch once [G-A].
+
+### E. Enumeration
+
+- E1. `enumerateAttributes(in:options:using:)` calls the closure for each stretch of the range
+  with: the attributes of the stretch as a dictionary, the range of the stretch, and a pointer
+  to a Boolean that the closure sets to true to end the enumeration [ASm].
+- E2. `enumerateAttribute(_:in:options:using:)` does the same for one name: the closure receives
+  the value (optional), the range of that value, and the stop pointer [ASm].
+- E3. `options` defaults to the empty set [ASm]. `.reverse` makes the enumeration run backwards
+  [EO]. With `.longestEffectiveRangeNotRequired` the longest effective range is not computed, and
+  the closure may then be called for consecutive stretches that have the same value [EO]; so
+  without it each call covers a longest effective range.
+- E4. On a mutable receiver the closure may change the string, but only inside the range it was
+  handed. The enumeration then goes on with the range that follows the handled one, shifted by
+  the change in length: a closure that is handed a range starting at `N` and deletes all its
+  characters is next handed a range that starts at `N` too [ASm].
+
+### Q. Equality
+
+- Q1. `isEqual(to:)` is true when both the text and the attributes of the two strings are the
+  same, compared character by character: each character and its attributes must be the same in
+  both [ASm].
+- Q2. Equality between an attributed string and a plain string is not simply defined, which is
+  given as the reason the class is not a string [G-C].
+
+### P. Copying
+
+- P1. Both classes adopt `NSCopying` and `NSMutableCopying`, which is how one kind is turned
+  into the other [G-C].
+
+### M. Changing a mutable attributed string
+
+- M1. Two members are the primitives every other is built on: `replaceCharacters(in:with:)`
+  taking a `String`, and `setAttributes(_:range:)` [MS].
+- M2. `replaceCharacters(in:with:)` with a `String` replaces the characters of the range and
+  leaves the attributes outside the range as they were [MS]. The new characters take the
+  attributes of the first replaced character. When the range is empty they take the attributes
+  of the character before the range if there is one, otherwise those of the character after it
+  [MSm].
+- M3. `setAttributes(_:range:)` sets the attributes of the characters in the range to the
+  dictionary; whatever attributes those characters had are gone [MS], [MSm].
+- M4. `addAttribute(_:value:range:)` adds one name and value to the characters of the range, and
+  `addAttributes(_:range:)` adds every pair of a dictionary [MSm].
+- M5. `removeAttribute(_:range:)` removes the named attribute from the characters of the range
+  [MSm].
+- M6. `deleteCharacters(in:)` removes the characters of the range together with their attributes
+  [MSm].
+- M7. `replaceCharacters(in:with:)` with an `NSAttributedString` replaces the characters and the
+  attributes of the range with the characters and attributes of the argument [MSm].
+- M8. `insert(_:at:)` puts the characters and attributes of the argument at the index; what was
+  at the index and after moves up by the argument's length [MSm]. `append(_:)` adds them at the
+  end [MSm]. `setAttributedString(_:)` replaces the whole content with the argument's characters
+  and attributes [MSm].
+- M9. `mutableString` is the characters as an `NSMutableString`; the attributed string follows
+  the changes made through it and keeps its attributes in step [MSm].
+- M10. `beginEditing()` and `endEditing()` exist for subclasses to group changes; pairs may be
+  nested [MSm]. The implementation of `endEditing()` in this class does nothing [MSm], and the
+  guide says so of both [G-M].
+- M11. A value that has been handed to an attributed string must not be changed afterwards: the
+  string caches and shares attribute dictionaries on the assumption that `isEqual` and `hash` of
+  a value stay as they were [G-M]. No probe changes a value after setting it.
+
+### K. `NSAttributedString.Key`
+
+- K1. `Key` is a structure that names an attribute [K]. It is created from a `String` by
+  `init(_:)` or by `init(rawValue:)` [K]; the second, with `rawValue`, is the requirement of
+  `RawRepresentable`, which also gives `==` and hashing by the raw value (Swift's rule for a
+  `RawRepresentable` type that is `Equatable` and `Hashable`,
+  https://developer.apple.com/documentation/swift/rawrepresentable).
+- K2. `init(rawValue:)` is not failable [K]: every string is a key.
+- K3. Keys may come from a framework or be made up by the caller [MSm], [K].
+
+### O. `NSAttributedString.EnumerationOptions`
+
+- O1. An option set with the raw type `UInt` and two constants, `reverse` and
+  `longestEffectiveRangeNotRequired` [EO]. Set algebra, array literals and equality are those of
+  `OptionSet`.
+- O2. [SCF] declares `reverse` with the raw value 2 (bit 1) and
+  `longestEffectiveRangeNotRequired` with 1048576 (bit 20). The pages give no raw value; see U30.
+
+### X. What the pages say raises
+
+The pages say an exception is raised (a range exception unless noted) when:
+
+- X1. the index of `attributes(at:effectiveRange:)` or `attribute(_:at:effectiveRange:)` lies
+  beyond the end of the characters [ASm];
+- X2. the index, or any part of `rangeLimit`, of either `longestEffectiveRange` member lies
+  beyond the end [ASm];
+- X3. any part of the range of `attributedSubstring(from:)` lies beyond the end [ASm];
+- X4. any part of the range of `replaceCharacters(in:with:)` (both), `deleteCharacters(in:)`,
+  `setAttributes(_:range:)`, `addAttribute(_:value:range:)`, `addAttributes(_:range:)` or
+  `removeAttribute(_:range:)` lies beyond the end [MSm];
+- X5. the index of `insert(_:at:)` lies beyond the end [MSm];
+- X6. (an invalid-argument exception) the name or the value of `addAttribute(_:value:range:)`,
+  or the dictionary of `addAttributes(_:range:)`, is `nil` [MSm]. The Swift declarations take
+  no optional there, so no Swift call can pass `nil`; no probe is owed.
+
+The pages of the two enumeration members name no exception (U17). See "Ends the process" for
+how a probe treats X1 to X5.
+
+## Unspecified: confirm with a probe
+
+Not probed: no golden exists yet for any item below. Each item gives the inputs and the
+recorded value that tell the open answers apart. In the inputs, `k` and `j` are keys made with
+made-up raw values, and a string written `"abcdef"` has `len` 6 under every candidate unit.
+
+### Characters and creation
+
+- U1. The unit of `length` and of every index and range. Input: the string of `a`, U+1F600 and
+  `b`. `length` 4 means UTF-16 code units; 3 means characters or Unicode scalars; 6 means UTF-8
+  bytes. A second input, `e` followed by U+0301, separates characters (1) from scalars and
+  UTF-16 units (2). The same strings then show whether a range may split a surrogate pair:
+  record `attributedSubstring(from:)` of location 1, length 1 of the first string (its `length`
+  and whether its `string` compares equal to anything well-formed), or that the process ended.
+- U2. C2 with `nil` against an empty dictionary against C1: record `isEqual(to:)` between each
+  pair, and the count of `attributes(at: 0, effectiveRange:)` for each (0 in all three if they
+  are the same thing).
+- U3. C2 with an empty string and a non-empty dictionary: `length` is 0, so no index holds the
+  attributes. Whether they are kept shows after a change: make it mutable (as created, and as
+  `mutableCopy()` of the immutable one), call `replaceCharacters(in:with:)` with location 0,
+  length 0 and `"x"`, and record whether index 0 has `k` (kept) or nothing (dropped).
+- U4. C3 on a mutable argument: change the argument afterwards and record the copy's `string`
+  and attributes (unchanged if it is a snapshot).
+- U5. `string` of a mutable receiver read into a variable, then the receiver changed: record
+  the variable (the page speaks of handing out the backing store; in Swift the result is a
+  `String` value, and the open answers are "the old text" and "the new text").
+- U6. S3: the class of the result for a mutable receiver (record `is NSMutableAttributedString`),
+  whether its ranges are counted from 0 (record the longest effective range of `k` in the
+  substring taken from location 2, length 3 of `"abcdef"` with `k` on location 3, length 2:
+  location 1, length 2 if rebased), and whether a substring that covers the whole receiver
+  `isEqual(to:)` it.
+- U7. Values: what comes back for a value that went in. Record, for a value stored under `k`:
+  an `NSObject` instance (`===` the stored one, or a different object); a Swift `Int` (does
+  `as? Int` give it back; does `as? NSNumber`); a Swift `String` (`as? String`, `as? NSString`);
+  a Swift structure of the probe's own (does `as?` to its type give it back).
+
+### Effective ranges
+
+- U8. A1 on a string with no attribute: the count of the answered dictionary (0 by C1) and the
+  effective range at index 2 of `"abcdef"` (the whole string, or less).
+- U9. A2 after two calls that give neighbouring stretches the same attribute:
+  `addAttribute(k, value: 1, range:)` on location 0, length 2 and then on location 2, length 2 of
+  `"abcd"`. Record the effective range of `attributes(at: 0, ...)` and of
+  `attribute(k, at: 0, ...)`: location 0, length 2 (stored stretches are not joined) or location
+  0, length 4 (joined). The longest effective range must be the second by L1.
+- U10. A5 for an absent attribute when another attribute cuts the stretch: `"abcdef"` with `j`
+  on location 0, length 1 and `k` on location 4, length 2; `attribute(k, at: 0, effectiveRange:)`
+  answers `nil`, and its range is location 0, length 1 (the stored stretch), location 0, length 4
+  (the whole absence), or something else. By L2 the longest range within the whole string is
+  location 0, length 4.
+- U11. The comparison that decides "the same value" in L1, L2, E3 and Q1. Give two neighbouring
+  stretches of `k` values that are equal under `isEqual(_:)` but are different objects (two
+  `NSMutableString` instances with the same text; an `NSNumber` of the integer 1 and one of the
+  floating-point 1.0), and record the longest effective range at index 0: both stretches if
+  `isEqual(_:)` decides, the first only if identity decides. A second input separates values
+  that are equal only as Swift values: two instances of the probe's own `Equatable` structure
+  with equal contents.
+- U12. L1 against L2 on one string: `"abcd"` with `k` on the whole string and `j` on location 1,
+  length 1. `attribute(k, at: 0, longestEffectiveRange:in:)` must give location 0, length 4 and
+  `attributes(at: 0, longestEffectiveRange:in:)` location 0, length 1; the probe records both.
+- U13. `rangeLimit` that does not contain the index (index 0, `rangeLimit` location 2, length 2
+  in `"abcdef"` with `k` everywhere): the answered range is empty, is `rangeLimit`, is the
+  unclipped range, or the process ends. And `rangeLimit` of length 0 at the index.
+- U14. The range pointer of a call whose value is `nil` and of a call on index `len - 1`: the
+  ranges are still filled (record them).
+
+### Enumeration
+
+- U15. E2 for stretches where the name is absent: `"abcdef"` with `k` on location 2, length 2.
+  The closure is called three times (`nil` for location 0, length 2; the value; `nil` for
+  location 4, length 2) or once (the value only). The optional value parameter suggests the
+  first; no page says so.
+- U16. An empty enumeration range (location 3, length 0 of `"abcdef"`; location 0, length 0 of an
+  empty string): the closure is not called, or is called once with an empty range.
+- U17. An enumeration range that reaches beyond the end (location 0, length 7 of `"abcdef"`): the
+  pages name no exception. Record the calls if it returns (clipped), or that the process ended.
+- U18. E3 `.reverse`: the order of the calls for three stretches (last stretch first), and that
+  each handed range still has its location at the low end. With E1's stop set in the first call:
+  exactly one call, forwards and backwards.
+- U19. E3 `.longestEffectiveRangeNotRequired` on the string of U9: one call of length 4 or two of
+  length 2 for `enumerateAttribute`; the same for `enumerateAttributes`. And without the option,
+  on the string of U12, the number of calls of `enumerateAttribute(k, ...)` (1 if stretches that
+  differ only in `j` are joined, 3 if not) against `enumerateAttributes` (3).
+- U20. The enumeration range cuts a stretch (`k` on location 0, length 6; enumerate location 2,
+  length 2): the handed range is clipped to the enumeration range, or is the whole stretch.
+- U21. E4: a closure that deletes its whole handed range in the first of three stretches; record
+  the location of the second call (the same `N` by E4) and the total number of calls. A second
+  probe replaces its handed range with a longer string and records the next location. Both are
+  bounded: the closure stops the enumeration after four calls whatever happens.
+
+### Equality, hashing, copying, description
+
+- U22. Q1 across different histories: the same attributes reached by one `setAttributes` call
+  and by two `addAttribute` calls on halves (true if history does not matter). Across different
+  value classes that are `isEqual(_:)` (the pairs of U11). Across the classes: an immutable and
+  a mutable string of the same content, both ways.
+- U23. `isEqual(_:)` with something that is not an attributed string: an `NSString` and a Swift
+  `String` of the same characters, `nil`, an `NSNumber` (false in each case if Q2 means what it
+  seems to). And `==` between two equal attributed strings (true if it goes through
+  `isEqual(_:)`).
+- U24. `hash`: equal for two strings that are `isEqual(to:)` (required of any `NSObject`); record
+  only whether two hashes are equal, never a hash value. Inputs that tell apart what the hash
+  looks at: the same characters with and without an attribute (equal hashes mean the characters
+  alone are hashed).
+- U25. P1: `copy()` of an immutable string is the same object or a new one (`===`); `copy()` of a
+  mutable one is not `NSMutableAttributedString` and does not follow later changes;
+  `mutableCopy()` of either is an `NSMutableAttributedString`, equal to the receiver and
+  independent of it.
+- U26. `description`: no page gives the text. Record it whole for: an empty string; `"ab"`
+  with no attribute; `"ab"` with `k` holding the string `"v"`; two stretches with different
+  values; one stretch with two keys (which shows the order of the keys). `debugDescription` for
+  the same inputs (the same text or not). An implementation needs the format, so these goldens
+  are compared as text.
+
+### Changing
+
+- U27. M2 at the edges: an empty range at location 0 of a string whose first character has `k`
+  (the new characters have `k`, by "otherwise the character after"); an empty range between a
+  stretch with `k` and one with `j` (they have `k`); an empty range at `len` (they take the
+  last character's); a range that spans two stretches (they take the first's); an empty
+  replacement string (the same as M6); a mutable string that is empty (no attribute to take).
+- U28. M7 and M8 with an argument that has no attribute, placed inside a stretch that has `k`:
+  the new characters have no attribute (they bring their own, which is none) or inherit `k`.
+  And `insert(_:at:)` at `len` (the same as `append(_:)` if allowed), `append(_:)` of an empty
+  attributed string, `setAttributedString(_:)` of an empty one (length 0).
+- U29. M8 with the receiver as its own argument (`m.append(m)`, `m.insert(m, at: 1)` for `"ab"`):
+  the content doubles, or something else happens. The probe is bounded by the length of the
+  result (4) and runs once.
+- U30. O2: `rawValue` of the two constants (2 and 1048576 if iOS agrees with [SCF]); that
+  `init(rawValue:)` keeps bits that are not constants (record `rawValue` after `init(rawValue: 5)`)
+  and that the empty set has raw value 0.
+- U31. M3 with `nil`: the characters of the range lose every attribute (the same as an empty
+  dictionary), or nothing changes. Record the attributes afterwards for both arguments.
+- U32. M3, M4, M5 on an empty range inside the string, and at `len`: nothing changes and the
+  call returns, or the process ends.
+- U33. M4 where the name is already present with another value on part of the range: `k` = 1 on
+  `"abcd"`, then `k` = 2 on location 1, length 2. Record the value at each index (1, 2, 2, 1 if
+  the new value replaces) and that an attribute `j` set before on the same characters is still
+  there (M4 adds; it does not clear). `addAttributes` with an empty dictionary changes nothing.
+- U34. M5 for a name no character of the range has: nothing changes. After removing the only
+  attribute that made two stretches differ, the longest effective range spans both (L1); the
+  effective range (A2) is recorded, not derived.
+- U35. M9: whether two reads of `mutableString` give the same object; what `length` and the
+  attributes are after `mutableString.insert("xy", at: 1)`, `mutableString.deleteCharacters(in:)`,
+  `mutableString.replaceCharacters(in:with:)` and `mutableString.setString("")` on `"abcd"` with
+  `k` on location 0, length 2 and `j` on location 2, length 2 (the open answers for the inserted
+  characters are those of M2, or no attribute); and whether `string` of the attributed string
+  shows the change at once.
+- U36. M10: a change made between `beginEditing()` and `endEditing()` is visible to
+  `attributes(at:effectiveRange:)` before `endEditing()` (yes, if both do nothing);
+  `endEditing()` without a `beginEditing()` returns or ends the process; nested pairs.
+- U37. A dictionary read with A1 from a mutable string and kept, then the string changed: the
+  kept dictionary still shows the old attributes (a snapshot) or the new ones.
+
+### `Key`
+
+- U38. K1: a key from `init(_:)` and one from `init(rawValue:)` with the same string are `==`
+  and hash alike (compare two hashes, record no hash value); keys with different strings are
+  not `==`; comparison is exact (`"a"` against `"A"`; U+00E9 against `e` with U+0301, which are
+  equal as Swift strings: record `==` of the keys); the empty string is a key; `rawValue` gives
+  back the string.
+- U39. The text of a key in string interpolation and from `String(describing:)` and
+  `String(reflecting:)`: the raw value alone, or a rendering that names the type. Record the
+  three texts for the key of raw value `"k"`.
+- U40. A key as `AnyObject`: record whether `key as AnyObject` is an `NSString` equal to the raw
+  value, and whether an `NSString` cast with `as? NSAttributedString.Key` gives the key. Only
+  public casts are used; the pages say nothing of how keys cross to Objective-C.
+- U41. A dictionary with two keys of the same raw value made by the two initializers has one
+  entry (follows from K1).
+
+## Ends the process
+
+Not probed. The pages say X1 to X5 raise an Objective-C exception. A Swift probe cannot catch
+one, so what a probe can record of such a call is that the process ended (the result `TRAP`),
+never a message. For each precondition the probes come in pairs that bound it, the last input
+that returns and the first that does not (RULEBOOK R66); the first of each pair is an ordinary
+value probe, the second a probe of one call. With `len` 6 (`"abcdef"`):
+
+| Precondition | Returns (documented or expected) | Ends the process (documented) | Open, record which |
+|---|---|---|---|
+| X1 index within the string | index 5 | index 7 | index 6 (`len` itself; A1 says "within", X1 says "beyond the end"); index 0 of an empty string; index -1 |
+| X2 index and `rangeLimit` | index 5, limit location 0, length 6 | limit location 0, length 7 | limit location 6, length 0 with index 5; index 6 |
+| X3 substring range | location 6, length 0 (S3) | location 6, length 1; location 0, length 7 | location 7, length 0 |
+| X4 range of a changing member | location 0, length 6 | location 0, length 7 for each of the seven members | location 6, length 0 for the four attribute members (U32); location 7, length 0 |
+| X5 insertion index | index 6 (U28) | index 7 | index -1 |
+| U17 enumeration range | location 0, length 6 | (none documented) | location 0, length 7; location 7, length 0 |
+
+A range whose location is `NSNotFound`, and one whose location plus length overflows `Int`, are
+further inputs of X3 and X4 with a small cost; each is one call on a six-character string.
+
+## A domain to be recorded whole
+
+No member of this area answers with one datum per point of a domain that no rule generates
+(RULEBOOK R68): there is no table of codes or names here. The nearest thing is `description`
+(U26), whose format is one rule to be found from a handful of inputs, not a table.
+
+## Notes for the probe author
+
+- Use only keys made by `NSAttributedString.Key("...")` with made-up raw values and only values
+  of Foundation and Swift types; name no archiver, no key-value coding, no key constant, no
+  UIKit type.
+- A2 and A5 make the plain effective range depend on history. A probe that records one fixes
+  the exact sequence of calls that built the string, and a probe that needs a range that does
+  not depend on history asks for the longest effective range.
+- Record a hash only as a comparison of two hashes, and a dictionary of attributes as its
+  entries sorted by raw value, never in iteration order.
+- The inherited initializers on `NSMutableAttributedString` (three calls) belong in its compile
+  probe (see "Decisions taken from the pages").
+- [SCF] declares `addAttributes(_:range:)` without the default value the page gives, so a
+  compile probe that omits the first argument is expected to be the kind of probe a baseline
+  area lists as failing on Linux; write it as the page declares it all the same.
