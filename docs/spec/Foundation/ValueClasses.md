@@ -971,8 +971,15 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   negative side. The public probes `s5_bound_1e13` to `s5_bound_1e17`, `s5_bound_6e16`,
   `s5_bound_7e16` (2^31 years is about 6.8e16 seconds, the bound if the year is held in 32
   bits) and `s5_bound_minus_1e12` to `s5_bound_minus_1e17`, `s5_bound_minus_6e16`,
-  `s5_bound_minus_7e16`, each alone, bracket it by a decade (the oracle has not yet run them;
-  their goldens give the answer). Which value inside the final bracket is not probed (N13).
+  `s5_bound_minus_7e16`, each alone, bracket it by a decade.
+  Answer for the bound (the oracle's fifth run, the `s5_bound_` goldens): 1e13 prints
+  `318888-05-20 17:46:40 +0000` and 1e14 `3170874-11-07 09:46:40 +0000`; 1e15, 1e16, 6e16,
+  7e16 and 1e17 print the empty string. -1e12 prints `-29688-11-16 22:13:20 +0000`, -1e13
+  `-314880-02-02 06:13:20 +0000` and -1e14 `-3166808-03-08 14:13:20 +0000`; -1e15, -1e16,
+  -6e16, -7e16 and -1e17 print the empty string. The bound lies in (1e14, 1e15) on the
+  positive side and in (-1e15, -1e14) on the negative side, so it is not a 32-bit year (6e16
+  and 7e16 answer alike). Which value inside each bracket is not probed (N13). The toolchain's
+  Foundation on Linux gives the same fifteen answers (each `s5_bound_` probe PASS).
 - S6. `debugDescription`, `String(describing:)` and `"\(d)"` of the interval 0: equal to
   `description`, or not.
 - S7. `description(with:)` with `Locale(identifier: "en_US")`, `"fr_FR"` and `"ja_JP"` for
@@ -1171,8 +1178,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   below 1.1 milliseconds.
 
 - N13. The exact interval at which `NSDate.description` turns from text to the empty string
-  (S5), within the bracket the `s5_bound_` goldens leave once the oracle has run: inputs
-  halving that bracket, each alone, settle it.
+  (S5), within the brackets the `s5_bound_` goldens leave, (1e14, 1e15) and (-1e15, -1e14):
+  inputs halving each bracket, each alone, settle it (2e14, 5e14 and -2e14, -5e14 first).
 
 ## Ended the process
 
