@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_f7_init_absent_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let n = NSURL(fileURLWithPath: "/nashi-probe-absent/probe/y")
+    let n = NSURL(fileURLWithPath: "/nashi-probe-absent/wq/y")
     r.record("absoluteString", absText(n))
     r.record("hasDirectoryPath", n.hasDirectoryPath)
 }

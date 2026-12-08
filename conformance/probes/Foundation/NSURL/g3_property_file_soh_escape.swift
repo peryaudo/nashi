@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// G3: the property fileSystemRepresentation. May end the process.
+// G3: the property fileSystemRepresentation of file:///nashi/a%01b, the nearest input to %00. May end the process.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_NSURL_g3_property_file_nul_escape(_ r: Recorder) {
+func probe_Foundation_NSURL_g3_property_file_soh_escape(_ r: Recorder) {
     func cText(_ p: UnsafePointer<CChar>) -> [Int] {
         var out: [Int] = []
         var i = 0
@@ -13,7 +13,7 @@ func probe_Foundation_NSURL_g3_property_file_nul_escape(_ r: Recorder) {
         }
         return out
     }
-    guard let n = NSURL(string: "file:///nashi/a%00b") else {
+    guard let n = NSURL(string: "file:///nashi/a%01b") else {
         r.record("unwrapped_n", false)
         return
     }

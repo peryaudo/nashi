@@ -12,7 +12,7 @@ func probe_Foundation_NSURL_f8_domain_other(_ r: Recorder) {
     }
     var values: [String?] = []
     for v in UInt32(1)...UInt32(127) {
-        let n = NSURL(fileURLWithPath: "/probe/x" + scalar(v) + "y", isDirectory: false)
+        let n = NSURL(fileURLWithPath: "/wq/k" + scalar(v) + "m", isDirectory: false)
         values.append(absText(n))
     }
     r.record("absoluteStrings", values)

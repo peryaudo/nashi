@@ -11,7 +11,7 @@ func probe_Foundation_NSURL_a1_domain_other(_ r: Recorder) {
     }
     var values: [String?] = []
     for v in UInt32(1)...UInt32(127) {
-        values.append(n.appendingPathComponent("x" + scalar(v) + "y", isDirectory: false)?.absoluteString)
+        values.append(n.appendingPathComponent("k" + scalar(v) + "m", isDirectory: false)?.absoluteString)
     }
     r.record("absoluteStrings", values)
 }

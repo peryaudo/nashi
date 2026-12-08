@@ -1,9 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// F3: fileURL(withPath:) of the empty path. May end the process.
+// F3: fileURL(withPath:) of ".", the nearest input to the empty path. Bounds the ended case f3_class_empty.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_NSURL_f3_class_empty(_ r: Recorder) {
+func probe_Foundation_NSURL_f3_class_dot(_ r: Recorder) {
     func urlRelativeReadings(_ u: URL, _ p: String) {
         // A text in absolute form would hold the working directory or a home directory: only its form is recorded.
         func absoluteForm(_ t: String) -> Bool { t.hasPrefix("/") || t.lowercased().hasPrefix("file:") }
@@ -15,6 +15,6 @@ func probe_Foundation_NSURL_f3_class_empty(_ r: Recorder) {
         r.record(p + "relativePath", absoluteForm(rp) ? nil : rp)
         r.record(p + "baseURL_isNil", u.baseURL == nil)
     }
-    let u = NSURL.fileURL(withPath: "")
+    let u = NSURL.fileURL(withPath: ".")
     urlRelativeReadings(u, "")
 }

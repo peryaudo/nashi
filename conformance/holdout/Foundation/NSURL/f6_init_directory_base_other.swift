@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_f6_init_directory_base_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    guard let base = URL(string: "file:///probe/p/") else {
+    guard let base = URL(string: "file:///wq/p/") else {
         r.record("unwrapped_base", false)
         return
     }

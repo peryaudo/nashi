@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_f1_init_space_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let n = NSURL(fileURLWithPath: "/probe/x y", isDirectory: false)
+    let n = NSURL(fileURLWithPath: "/wq/x y", isDirectory: false)
     r.record("absoluteString", absText(n))
     r.record("path", n.path)
     r.record("hasDirectoryPath", n.hasDirectoryPath)

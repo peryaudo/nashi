@@ -15,6 +15,6 @@ func probe_Foundation_NSURL_f4_tilde_slash_x_other(_ r: Recorder) {
         r.record(p + "relativePath", (rp.map { absoluteForm($0) } ?? false) ? nil : rp)
         r.record(p + "baseURL_isNil", n.baseURL == nil)
     }
-    let n = NSURL(fileURLWithPath: "~/probe/y", isDirectory: false)
+    let n = NSURL(fileURLWithPath: "~/wq/y", isDirectory: false)
     relativeReadings(n, "")
 }

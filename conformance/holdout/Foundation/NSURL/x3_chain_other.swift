@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_x3_chain_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let start = NSURL.fileURL(withPath: "/probe/x", isDirectory: true) as NSURL
+    let start = NSURL.fileURL(withPath: "/wq/x", isDirectory: true) as NSURL
     var steps: [String?] = [absText(start)]
     let s1 = start.appendingPathComponent("y", isDirectory: false)
     steps.append(s1?.absoluteString)

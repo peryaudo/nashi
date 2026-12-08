@@ -11,10 +11,13 @@ both directions (PROMPT.md §7.6 step 2). The pinned oracle is iOS 26.2
 Every statement under "Documented behavior" is an own-words summary of the cited page; nothing is
 quoted. "What Apple's open source shows" summarizes two open-source files and is a statement about
 that code only. "Unspecified" marks what the sources do not say; each item states the inputs that
-make the open answers differ and the value that tells them apart. No statement of this memo is an
-oracle answer: the area has no golden yet, and the goldens of `Foundation/URL` are observations of
-`URL`, cited only where an item compares the two types. Where a documented statement and a golden
-later disagree, the golden decides, and the statement is then marked so.
+make the open answers differ and the value that tells them apart. The statements that rest on an
+observation are those of "What the oracle's build refused", "Ended the process" and the lines
+"Answer" added to items K1 to K6, C1, C8, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
+oracle's first run of this area (iOS 26.2), each naming the probe whose golden gives it; the
+goldens answer the rest. The goldens of `Foundation/URL` are observations of `URL`, cited only
+where an item compares the two types. Where a documented statement and a golden disagree, the
+golden decides, and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -98,7 +101,8 @@ wording is read as "when the string has the hierarchical form".
   `deletingLastPathComponent`, `deletingPathExtension`, `standardized`, `standardizingPath`,
   `resolvingSymlinksInPath`.
 - `customPlaygroundQuickLook` (deprecated; a compile probe only).
-- The six `relativeToURL:` spellings that [NU] lists under "Initializers" (K2).
+- The six `relativeToURL:` spellings that [NU] lists under "Initializers" (K2); the oracle's
+  build refused all six ("What the oracle's build refused").
 - `init(coder:)`, as [NU] lists it; its behavior is `Foundation/NSCoding`.
 - Five members that have no page under [NU] and are recorded with `requirementOf` and the
   protocol's page, as `Foundation/URL` records its conformance members: `isEqual(_:)`, `hash`,
@@ -109,8 +113,8 @@ wording is read as "when the string has the hierarchical form".
   `Sendable`, `SendableMetatype`.
 - `NSURLFileScheme`, kind `property` (a global constant, as `NSURLErrorKey` is recorded) [FS].
 
-Each entry names a compile probe under `compileProbe`; the probes themselves are the probe
-author's stage.
+Each entry names a compile probe under `compileProbe`, except the six `relativeToURL:` spellings
+that the oracle's build refused (K2, "What the oracle's build refused").
 
 ### Decisions taken from the pages
 
@@ -361,7 +365,7 @@ statement about Apple's behavior.
   object whose identity matters is kept in a constant to the end of the probe.
 - **Class** of a result is recorded only through `is` or `isKind(of:)` with `NSURL`, never
   through `type(of:)` or a class name.
-- **Paths.** Made-up text (`/nashi/…`, `/probe/…`). The members that may look at the file system
+- **Paths.** Made-up text (`/nashi/…`). The members that may look at the file system
   (D9, D27, D31) are given `/`, which is a directory on both sides, or a path under
   `/nashi-probe-absent`, which exists on neither. A relative or empty path is resolved against
   the process's working directory, which differs per machine: such probes record only
@@ -384,6 +388,21 @@ statement about Apple's behavior.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member) is a behavior with an answer of its own.
 
+## What the oracle's build refused
+
+The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
+the compiler, not of the pages, and the compiler decides what source can use.
+
+- `init(string:relativeToURL:)`, `init(fileURLWithPath:relativeToURL:)`,
+  `init(fileURLWithPath:isDirectory:relativeToURL:)`,
+  `init(fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:)`,
+  `init(dataRepresentation:relativeToURL:)` and
+  `init(absoluteURLWithDataRepresentation:relativeToURL:)`: each is refused as obsoleted in
+  Swift 3 and renamed to the spelling with `relativeTo:`, which has an entry of its own. They are
+  unavailable, not deprecated. The six entries carry `null` availability for every platform,
+  `"deprecated": false`, and no compile probe, the form `Foundation/NSDictionary` uses for
+  `init(contentsOfURL:)`; their compile probes were removed and no probe calls them.
+
 ## Unspecified: confirm with a probe
 
 Unless an item says otherwise, "the standard readings" of a URL are `relativeString`,
@@ -397,6 +416,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   factory methods and deriving members return `URL` and `URL?` and not `NSURL`; that `port` is
   `NSNumber?`; that `absoluteString` is `String?` while `relativeString` is `String`; that
   `fileSystemRepresentation` is a non-optional `UnsafePointer<CChar>`.
+  Answer: every entry with a compile probe builds as written (the 68 `compile_NSURL_` probes);
+  the six of K2 do not.
 - K2. Whether the six `relativeToURL:` spellings build:
   `init(string:relativeToURL:)`, `init(fileURLWithPath:relativeToURL:)`,
   `init(fileURLWithPath:isDirectory:relativeToURL:)`,
@@ -408,15 +429,21 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   Each spelling is alone in a compile probe of its own, so that the build answers it; a refused
   spelling is then recorded under a section "What the oracle's build refused", its entry given
   `null` availability and no compile probe. No run probe calls these spellings.
+  Answer from the oracle's build: all six are refused, each renamed to its `relativeTo:`
+  spelling (see "What the oracle's build refused").
 - K3. Whether the deprecated members build with a warning only: `parameterString`,
   `init(scheme:host:path:)`, `customPlaygroundQuickLook`.
+  Answer: all three build (their compile probes have goldens); a warning is not recorded.
 - K4. Whether `NSURL` can be used where `Sendable`, `Hashable`, `Equatable` and `CVarArg` are
   required (a generic function constrained to each), and whether `==` between two `NSURL`
   values and `NSURL` as a `Set` element and `Dictionary` key build.
+  Answer: all build (`k4_` probes and the conformance compile probes).
 - K5. Which casts the compiler accepts without `!` or `?`: `url as NSURL`, `nsurl as URL`,
   `url as AnyObject`, and whether `nsurl as? URL` and `url as? NSURL` build (with or without a
   warning that they always succeed). Each alone in a compile probe.
+  Answer: all five build (`k5_` probes); both conditional casts give a non-`nil` value.
 - K6. Whether `NSURL()` (the inherited `init()`) builds; if it does, C8 runs it.
+  Answer: it builds (`k6_init_builds`), so C8 runs.
 
 ### C: creating from a string
 
@@ -425,6 +452,12 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   readings, `path` (`nil` or empty), `isEqual` to a second one. Also `NSURL(string: "",
   relativeTo: base)` with `base` `http://example.com/a/b?q#f`: `nil` or an object, and if an
   object its `absoluteString` (RFC 3986 section 5.2.2 gives `http://example.com/a/b?q`).
+  Answer: an object (`c1_empty_string`): `relativeString` and `absoluteString` are `""`, no base,
+  `scheme`, `host`, `path`, `query`, `fragment` are all `nil`, and it `isEqual` a second one.
+  With the base (`c1_empty_string_relative_to_base`): an object whose `absoluteString` is the
+  whole base, `http://example.com/a/b?q#f`, fragment included, not RFC 3986's result, while its
+  `fragment` is `nil`, `query` `q` and `path` `/a/b`. So the cases of A2, T2 and B9 that use the
+  object of C1 apply.
 - C2. Agreement with `URL` on what is rejected and how accepted text is rewritten, for the
   inputs of `URL.md` U1: a space in the path and in the host, a newline, non-ASCII text in the
   path, the query, the fragment and the host, a lone `%`, `%zz`, a second `#`, an unclosed
@@ -455,6 +488,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
 - C8. `NSURL()`, if K6 builds: `relativeString`, `absoluteString` ("is nil" first), `path`,
   `isEqual` to `NSURL(string: "")` when C1 gives an object. May end the process; each reading
   alone in its probe.
+  Answer: no reading ends the process (`c8_init_` probes): `relativeString` and `absoluteString`
+  are `""` (not `nil`), `path` is `nil`, and it `isEqual` the object of C1.
 
 ### F: file URLs
 
@@ -470,6 +505,10 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   recording `relativeString`, `relativePath` and whether a base exists. The open answers: the
   process ends; `./` or `.` relative to the working directory, as `URL` gives; an empty
   relative string.
+  Answer: the two initializers with `isDirectory:` give an empty relative string, a `nil`
+  `relativePath` and no base (`f3_empty_not_directory`, `f3_empty_directory`);
+  `init(fileURLWithPath: "")` is the `f3_init_empty` probe. `NSURL.fileURL(withPath: "")` ended
+  the process (see "Ended the process").
 - F4. A path starting with a tilde, unexpanded: `~/x` and `~` with `isDirectory: false`:
   `relativeString`, `relativePath`, whether a base exists (expanded to a home directory, or
   kept as a relative path named `~`).
@@ -493,6 +532,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   (`/nashi/a%20b`: the `%` encoded again or not), non-ASCII composed and decomposed
   (`\u{E9}` against `e\u{301}`: the bytes encoded), dot segments and doubled slashes (kept or
   resolved), a NUL inside the Swift string (may end the process; alone).
+  Answer for the NUL: the process goes on, and the object's `absoluteString` is `nil`
+  (`f8_nul_inside`).
 - F9. `NSURLFileScheme`: its text; whether `NSURL(fileURLWithPath: "/nashi/a", isDirectory:
   false).scheme == NSURLFileScheme`.
 - F10. `fileURL(withPathComponents:)`: `["/", "nashi", "a b"]`, `["nashi", "a"]` (no leading
@@ -506,6 +547,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   file base and with an `http` base (D13 says the base must be a file URL); an absolute C
   string with a base (D13: ignored); the class method and the initializer on the same input.
   Bytes that are not UTF-8 may end the process; alone.
+  Answer for those bytes: the process goes on; the byte is percent-encoded
+  (`f11_init_invalid_utf8`: `file:///n%FF`).
 - F12. `isFileURL`: an upper-case scheme (`FILE:///a`), a scheme inherited from a file base
   (`NSURL(string: "b", relativeTo: fileBase)`), no scheme, a scheme that starts with `file`
   (`filex:///a`). `hasDirectoryPath`: a path ending in `/`, in `/.`, in `/..`, in `%2F`, the
@@ -523,6 +566,10 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `pathComponents` for (b) is `nil` or an empty array; `pathExtension` and `lastPathComponent`
   for (b) are `nil` or empty (D21 ties `pathExtension` to `path`); whether anything but (e)
   ever gives `nil` for `path`.
+  Answer (`p1_` probes): for (b) `path`, `relativePath`, `lastPathComponent` and `pathExtension`
+  are `""` and `pathComponents` is `[]`; among the five inputs only (e) gives `nil` for `path`,
+  and there every part but `scheme`, `absoluteString` and `resourceSpecifier` is `nil`. Outside
+  P1, `path` is also `nil` for the objects of C1 and C8.
 - P2. D18 case by case, on `http://us%65r:p%61ss@h%6Fst.example/p%61th/l%61st.t%78t?q%75ery#fr%61g`:
   each part, to see which are decoded. And escapes that do not decode to UTF-8 (`%FF` in the
   user, the host, the path, the last component): `nil`, the escape kept, or a replacement
@@ -569,6 +616,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `absoluteURL` of an absolute receiver: `isEqual` to the receiver; of a relative one: its
   `baseURL == nil` and `relativeString`. Whether `absoluteString` is ever `nil` for an object
   that exists (C1, C8 and E3 are the candidates).
+  Answer: not for C1, C8 or E3 (`""` or a text each); it is `nil` for the file URL of a path
+  holding a NUL (F8, `f8_nul_inside`).
 - P12. `baseURL`: of `NSURL(string: "http://example.com/x", relativeTo: base)` (`nil` by D24's
   wording "absolute", or the base given); of a URL whose base is itself relative.
 
@@ -628,6 +677,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   UTF-8 of non-ASCII text, a NUL byte, a space. Each alone in its probe (may end the process):
   `relativeString`, `absoluteString` "is nil" and text, `path` "is nil", `dataRepresentation`,
   and the same bytes through `URL(dataRepresentation:relativeTo:)` ("is nil").
+  Answer: none ends the process (`e3_` probes). `URL(dataRepresentation:relativeTo:)` is `nil`
+  only for the empty `Data`; the object of empty bytes has an empty `relativeString` and, with a
+  base, the base's text as `absoluteString`. The byte 0xFF and the UTF-8 of `\u{E9}` come back
+  in `relativeString` as `%C3%BF` and `%C3%A9`, while `dataRepresentation` keeps the bytes
+  given.
 
 ### G: file system representation
 
@@ -642,6 +696,9 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   and with `%00` in the path: `getFileSystemRepresentation` (the result and the string). The
   property `fileSystemRepresentation` on the same inputs may end the process (S6): for the file
   URLs of G1 it is recorded with them; for each input of this item it is alone in its probe.
+  Answer: `getFileSystemRepresentation` answers `false` only for `%00` in the path
+  (`g3_get_file_nul_escape`); the property returns for every input but that one, which ended
+  the process (see "Ended the process").
 - G4. Agreement: the string from `fileSystemRepresentation`, from
   `getFileSystemRepresentation`, from `path`, and from `URL.withUnsafeFileSystemRepresentation`
   for the URL of G1 (four strings).
@@ -725,6 +782,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `NSURL(string: "")! as URL`: its `relativeString`, `absoluteString`, and `== (NSURL(string:
   "")! as URL)`. May end the process; alone in its probe. The same for the object of C8 and for
   an object made from the bytes of E3 that `URL(dataRepresentation:relativeTo:)` rejects.
+  Answer: none ends the process (`b9_` probes); the objects of C1 and C8 bridge to a `URL` whose
+  `relativeString` and `absoluteString` are `""`, and two such bridges are `==`.
 - B10. The results the class declares as `URL` or `URL?` (K1): `NSURL.fileURL(withPath:
   "/nashi/a", isDirectory: false)` bridged back, `=== `-compared with a second call (two
   objects or one), and `n.absoluteURL`, `n.baseURL`, `n.standardized` each `as NSURL?` with
@@ -748,6 +807,8 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   against `init(fileURLWithPath:isDirectory: false)` of the same path (D11: `isEqual`, and both
   `absoluteString`s), an invalid scheme (`1x`, empty). "Is nil" and `absoluteString`. The
   encoding domain of the path is recorded whole as in F8, one array of 127 entries.
+  Answer for the paths that do not start with `/`: the empty path and `a` ended the process (see
+  "Ended the process").
 - X3. A chain: `fileURL(withPath:isDirectory:)`, bridged to `NSURL`, `appendingPathComponent`,
   `appendingPathExtension`, `deletingPathExtension`, `deletingLastPathComponent`: after each
   step `absoluteString`, and at the end `isEqual` to the start.
@@ -825,28 +886,50 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-Nothing is recorded yet: the area has not been run on the oracle. A case that ends the oracle
-host's process is entered here by its item, the precondition as a property of the receiver and
-the inputs, and the probes that bound it; the probe is then removed. The candidates are the
-calls marked "May end the process": C8, F3, F8 (NUL), F11 (bad bytes), E3, G3
-(`fileSystemRepresentation`), B9.
+Each case below ended the oracle host's process on the area's first run (RULEBOOK R64). The
+probe was removed; the precondition is stated as a property of the receiver and the inputs, and
+the probes named bound the case. Of the other calls marked "May end the process" (C8, F8 with a
+NUL, F11 with bytes that are not UTF-8, E3, B9) none ended it.
+
+- F3. `NSURL.fileURL(withPath: "")`, the class method whose result is declared `URL` (probe
+  `f3_class_empty`, removed). The host reported no exception text. Precondition: the path is not
+  empty, as D8 requires. Bounded by `f3_init_empty` (one step short: the initializer on the same
+  path, which gives the object without handing it out as a `URL`), `f3_empty_not_directory` and
+  `f3_empty_directory` (the initializers with `isDirectory:`, which return), and `f3_class_dot`
+  (the nearest other input, `.`).
+- G3. The property `fileSystemRepresentation` of `NSURL(string: "file:///nashi/a%00b")` (probe
+  `g3_property_file_nul_escape`, removed): an `NSInvalidArgumentException` saying the conversion
+  failed. Precondition: the URL's path converts to a file system representation, that is,
+  `getFileSystemRepresentation(_:maxLength:)` with room enough answers `true` (S6 states the same
+  of [CF]). Bounded by `g3_get_file_nul_escape` (the same receiver through the method, which
+  answers `false`), `g3_property_file_nul_escape_path` (one step short: the decoded path of the
+  receiver) and `g3_property_file_soh_escape` (the nearest other input, `%01`).
+- X2. `NSURL(scheme: "http", host: "example.com", path: "")` and the same with `path: "a"`
+  (probes `x2_empty_path` and `x2_path_no_slash`, removed): an `NSInvalidArgumentException`
+  saying the path is not absolute. Precondition: the path starts with `/`. The call is the
+  probe's first step, so nothing lies one step short; bounded by the nearest absolute paths,
+  `x2_path_root` (`/`) and `x2_path_slash_a` (`/a`), and by `x2_basic`.
 
 ## Probes
 
 What the probe files of the area are to hold; nothing here is a statement about Apple's
 behavior. The counts are the probe author's to add.
 
-- Public probes go in `conformance/probes/Foundation/NSURL/`: the 74 compile probes the
+- Public probes go in `conformance/probes/Foundation/NSURL/`: the 68 compile probes the
   `api-docs` entries name, and the probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `q3_`); each case an item lists has a probe of its
   own; every item of "Unspecified" has at least one public probe.
 - The holdout holds about one probe in five; each holdout probe observes the same case of the
   same item as a public probe with other inputs, and no item is observed by the holdout alone.
   The whole-domain arrays (C3, F8, A1, X2) are public; a holdout probe of those items uses
-  another surrounding text (`/probe/x<c>y`).
+  another surrounding text than the public one.
 - No probe depends on time, locale, the network, an archiver or key-value coding.
-- Written: 596 public probes, the 74 compile probes and 522 others (9 of them the compile
-  questions of K4 to K6). A probe whose relative readings may hold the working directory or a
+- Written: 592 public probes, the 68 compile probes and 524 others (9 of them the compile
+  questions of K4 to K6). After the first run the six compile probes of K2 and the four probes
+  of "Ended the process" were removed, and six probes that bound the ended cases were added
+  (`f3_init_empty`, `f3_class_dot`, `g3_property_file_nul_escape_path`,
+  `g3_property_file_soh_escape`, `x2_path_root`, `x2_path_slash_a`). K2, answered by the refused
+  build, keeps no probe. A probe whose relative readings may hold the working directory or a
   home directory (F3, F4, F5, F6 with a `nil` base, F10 without a root) records the text of
   `relativeString` and `relativePath` only when it is not in absolute form (it does not start
   with `/` or `file:`) and otherwise records only that it is. A force-unwrapped creator that

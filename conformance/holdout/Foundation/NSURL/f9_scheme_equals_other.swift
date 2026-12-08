@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_f9_scheme_equals_other(_ r: Recorder) {
-    let n = NSURL(fileURLWithPath: "/probe/b", isDirectory: false)
+    let n = NSURL(fileURLWithPath: "/wq/b", isDirectory: false)
     r.record("scheme", n.scheme)
     r.record("equal", n.scheme == NSURLFileScheme)
 }

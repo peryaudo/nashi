@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_f10_root_nashi_space_other(_ r: Recorder) {
-    let u = NSURL.fileURL(withPathComponents: ["/", "probe", "x y"])
+    let u = NSURL.fileURL(withPathComponents: ["/", "wq", "x y"])
     r.record("isNil", u == nil)
     if let u {
         let n = u as NSURL

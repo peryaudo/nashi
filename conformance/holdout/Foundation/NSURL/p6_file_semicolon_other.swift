@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_p6_file_semicolon_other(_ r: Recorder) {
-    guard let n = NSURL(string: "file:///probe/x.tar;y=z") else {
+    guard let n = NSURL(string: "file:///wq/x.tar;y=z") else {
         r.record("unwrapped_n", false)
         return
     }

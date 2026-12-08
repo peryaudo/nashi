@@ -12,7 +12,7 @@ func probe_Foundation_NSURL_c3_host_string_domain_other(_ r: Recorder) {
     }
     var values: [String?] = []
     for v in UInt32(1)...UInt32(127) {
-        let text = "http://x" + scalar(v) + "y.example/"
+        let text = "http://k" + scalar(v) + "m.example/"
         values.append(absText(NSURL(string: text)))
     }
     r.record("absoluteStrings", values)

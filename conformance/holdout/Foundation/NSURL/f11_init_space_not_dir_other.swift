@@ -16,7 +16,7 @@ func probe_Foundation_NSURL_f11_init_space_not_dir_other(_ r: Recorder) {
         }
     }
     let base: URL? = nil
-    let n = withFSR("/probe/x y") { NSURL(fileURLWithFileSystemRepresentation: $0, isDirectory: false, relativeTo: base) }
+    let n = withFSR("/wq/x y") { NSURL(fileURLWithFileSystemRepresentation: $0, isDirectory: false, relativeTo: base) }
     r.record("relativeString", n.relativeString)
     r.record("absoluteString", absText(n))
     r.record("baseURL_isNil", n.baseURL == nil)

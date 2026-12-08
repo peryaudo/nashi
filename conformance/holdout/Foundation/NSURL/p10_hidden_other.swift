@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_p10_hidden_other(_ r: Recorder) {
-    let text = "file:///probe/.bashrc"
+    let text = "file:///wq/.bashrc"
     guard let n = NSURL(string: text) else {
         r.record("unwrapped_n", false)
         return

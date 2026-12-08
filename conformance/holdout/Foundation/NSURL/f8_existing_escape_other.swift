@@ -10,7 +10,7 @@ func probe_Foundation_NSURL_f8_existing_escape_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let n = NSURL(fileURLWithPath: "/probe/%41", isDirectory: false)
+    let n = NSURL(fileURLWithPath: "/wq/%41", isDirectory: false)
     r.record("absoluteString", absText(n))
     r.record("path", n.path)
     r.record("path_utf16", units(n.path))

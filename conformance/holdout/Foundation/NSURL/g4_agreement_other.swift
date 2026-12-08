@@ -27,7 +27,7 @@ func probe_Foundation_NSURL_g4_agreement_other(_ r: Recorder) {
         r.record(p + "byteCount", text.count)
         r.record(p + "bytes", text.map { Int($0) })
     }
-    guard let n = NSURL(string: "file:///probe/x%20y/z") else {
+    guard let n = NSURL(string: "file:///wq/x%20y/z") else {
         r.record("unwrapped_n", false)
         return
     }

@@ -10,7 +10,7 @@ func probe_Foundation_NSURL_a6_profile_other(_ r: Recorder) {
         r.record(p + "absoluteString", u?.absoluteString)
         r.record(p + "baseURL_isNil", u.map { $0.baseURL == nil })
     }
-    let text = "file:///probe/.zshrc"
+    let text = "file:///wq/.zshrc"
     guard let n = NSURL(string: text) else {
         r.record("unwrapped_n", false)
         return

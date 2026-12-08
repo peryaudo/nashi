@@ -49057,108 +49057,102 @@
       "kind": "init",
       "declaration": "init(absoluteURLWithDataRepresentation data: Data, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "9.0",
-        "iPadOS": "9.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.11",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(absoluteurlwithdatarepresentation:relativetourl:)",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_absoluteURLWithDataRepresentation_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(dataRepresentation:relativeToURL:)",
       "kind": "init",
       "declaration": "init(dataRepresentation data: Data, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "9.0",
-        "iPadOS": "9.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.11",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(datarepresentation:relativetourl:)-8fa9z",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_dataRepresentation_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(fileURLWithFileSystemRepresentation:isDirectory:relativeToURL:)",
       "kind": "init",
       "declaration": "init(fileURLWithFileSystemRepresentation path: UnsafePointer<CChar>, isDirectory isDir: Bool, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.9",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(fileurlwithfilesystemrepresentation:isdirectory:relativetourl:)",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_fileURLWithFileSystemRepresentation_isDirectory_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(fileURLWithPath:isDirectory:relativeToURL:)",
       "kind": "init",
       "declaration": "init(fileURLWithPath path: String, isDirectory isDir: Bool, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "9.0",
-        "iPadOS": "9.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.11",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(fileurlwithpath:isdirectory:relativetourl:)",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_fileURLWithPath_isDirectory_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(fileURLWithPath:relativeToURL:)",
       "kind": "init",
       "declaration": "init(fileURLWithPath path: String, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "9.0",
-        "iPadOS": "9.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.11",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(fileurlwithpath:relativetourl:)",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_fileURLWithPath_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(string:relativeToURL:)",
       "kind": "init",
       "declaration": "convenience init?(string URLString: String, relativeToURL baseURL: URL?)",
       "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.0",
-        "macOS": "10.0",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurl/init(string:relativetourl:)-48a3i",
-      "area": "Foundation/NSURL",
-      "compileProbe": "Foundation/NSURL/compile_NSURL_init_string_relativeToURL"
+      "area": "Foundation/NSURL"
     },
     {
       "name": "NSURL.init(coder:)",

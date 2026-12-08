@@ -9,7 +9,7 @@ func probe_Foundation_NSURL_f2_true_double_slash_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let n = NSURL(fileURLWithPath: "/probe/e//", isDirectory: true)
+    let n = NSURL(fileURLWithPath: "/wq/e//", isDirectory: true)
     r.record("absoluteString", absText(n))
     r.record("hasDirectoryPath", n.hasDirectoryPath)
     r.record("path", n.path)

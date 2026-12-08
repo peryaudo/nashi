@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_g2_exact_other(_ r: Recorder) {
-    guard let n = NSURL(string: "file:///probe/xyz") else {
+    guard let n = NSURL(string: "file:///wq/xyz") else {
         r.record("unwrapped_n", false)
         return
     }

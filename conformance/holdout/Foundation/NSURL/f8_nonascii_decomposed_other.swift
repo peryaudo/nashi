@@ -10,7 +10,7 @@ func probe_Foundation_NSURL_f8_nonascii_decomposed_other(_ r: Recorder) {
         let s: String? = n.absoluteString
         return s
     }
-    let n = NSURL(fileURLWithPath: "/probe/u\u{308}", isDirectory: false)
+    let n = NSURL(fileURLWithPath: "/wq/u\u{308}", isDirectory: false)
     r.record("absoluteString", absText(n))
     r.record("path", n.path)
     r.record("path_utf16", units(n.path))

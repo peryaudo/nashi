@@ -15,7 +15,7 @@ func probe_Foundation_NSURL_f11_init_relative_file_base_other(_ r: Recorder) {
             p.withMemoryRebound(to: CChar.self) { q in body(q.baseAddress!) }
         }
     }
-    let base: URL? = URL(string: "file:///probe/p/")!
+    let base: URL? = URL(string: "file:///wq/p/")!
     let n = withFSR("q") { NSURL(fileURLWithFileSystemRepresentation: $0, isDirectory: false, relativeTo: base) }
     r.record("relativeString", n.relativeString)
     r.record("absoluteString", absText(n))

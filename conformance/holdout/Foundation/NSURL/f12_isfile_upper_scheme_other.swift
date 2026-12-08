@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSURL_f12_isfile_upper_scheme_other(_ r: Recorder) {
-    let text = "File:///probe"
+    let text = "File:///wq"
     guard let n = NSURL(string: text) else {
         r.record("unwrapped_n", false)
         return
