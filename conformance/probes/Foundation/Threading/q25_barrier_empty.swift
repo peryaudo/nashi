@@ -1,13 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-// Q25: a barrier block added to an empty queue of the probe's own: whether it has run when
-// waitUntilAllOperationsAreFinished() returns; then, after a bounded wait, that it ran, off the
-// main thread, and whether OperationQueue.current inside it is the queue.
+// Q25: a barrier block added to an empty queue of the probe's own: whether
+// waitUntilAllOperationsAreFinished(), called on another thread, returns while the block is
+// still running (the block holds itself open until that return or a bounded wait ends); then,
+// after a bounded wait, that it ran, off the main thread, and whether OperationQueue.current
+// inside it is the queue.
 import Foundation
 import ProbeKit
 
 private final class Box: @unchecked Sendable {
     let gate = NSCondition()
     var ran = false
+    var waitReturned = false
+    var sawWaitReturn = false
     var checks: [Bool] = []
     func change(_ body: () -> Void) {
         gate.lock()
@@ -38,10 +42,16 @@ func probe_Foundation_Threading_q25_barrier_empty(_ r: Recorder) {
     let queue = OperationQueue()
     queue.addBarrierBlock {
         let checks = [Thread.isMainThread, OperationQueue.current === queue]
-        box.change { box.checks = checks; box.ran = true }
+        let saw = box.waitFor(0.5) { box.waitReturned }
+        box.change { box.checks = checks; box.sawWaitReturn = saw; box.ran = true }
     }
-    queue.waitUntilAllOperationsAreFinished()
-    r.record("ran_at_wait_return", box.read { box.ran })
-    r.record("ran", box.waitFor { box.ran })
+    let waiter = Thread {
+        queue.waitUntilAllOperationsAreFinished()
+        box.change { box.waitReturned = true }
+    }
+    waiter.start()
+    r.record("ran", box.waitFor(0.9) { box.ran })
+    r.record("wait_returned_while_barrier_ran", box.read { box.sawWaitReturn })
     r.record("main_thread_current_is_queue", box.read { box.checks })
+    _ = box.waitFor(0.05) { box.waitReturned }
 }

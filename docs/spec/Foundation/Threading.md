@@ -1109,11 +1109,14 @@ cycle 61; every other item was answered by the run of cycle 55. "Observed" gives
   (D53): `nil` (`Bool`).
 - Q24. `waitUntilFinished()` of an operation in a queue of the probe's own (D35): after it
   returns, `isFinished` `true`; the operation's `main()` count 1.
-- Q25 (cycle 61). A barrier block on an empty queue of the probe's own (D44):
-  `waitUntilAllOperationsAreFinished()` is called right after adding it and the block's flag is
-  recorded at its return (`true` if the wait covers a barrier block, which Q13's count of
-  operations leaves open); then a bounded wait for the flag (`true`). Inside the block:
-  `Thread.isMainThread` (`false`) and whether `OperationQueue.current === queue`.
+- Q25 (cycle 61, restructured). A barrier block on an empty queue of the probe's own (D44):
+  a thread of the probe's own calls `waitUntilAllOperationsAreFinished()` and sets a flag when
+  it returns; the block holds itself open until that flag is set or 0.5 seconds pass, and
+  records which came first (`true` if the wait does not cover a barrier block, `false` if it
+  does, since a covering wait cannot return while the block runs; Q13's count of operations
+  leaves this open). The order is forced either way, so no race decides the record. Then a
+  bounded wait for the block to have run (`true`). Inside the block: `Thread.isMainThread`
+  (`false`) and whether `OperationQueue.current === queue`.
 - Q26 (cycle 61). Two barrier blocks added to a suspended empty queue: `operationCount` right
   after (0 by Q13); after a bounded wait of 0.05 seconds neither has run (two `Bool`s);
   resumed, and after a bounded wait for both: the log of the order in which they ran
@@ -1903,11 +1906,13 @@ Cycle 61:
   process (P10).
 - Q25: a barrier on an empty queue had not run when `waitUntilAllOperationsAreFinished()`
   returned and ran afterwards, off the main thread, with `OperationQueue.current` not the queue
-  (`q25_barrier_empty`). The first of these is a race, not a documented order: nothing
-  orders the barrier's thread against the return of the wait on an empty queue, and Nashi's
-  barrier, started on a Dispatch thread at once, has been seen to finish first (`make check`
-  of Foundation/RetiredRuleReference recorded `ran_at_wait_return` `true`); the record breaks
-  "Making a race impossible, not unlikely" above and is left to a probe change. Q26: two barriers on a suspended empty queue are not counted, ran
+  (`q25_barrier_empty`). The first of these was a race, not a documented order: nothing
+  ordered the barrier's thread against the return of the wait on an empty queue, and Nashi's
+  barrier, started on a Dispatch thread at once, was seen to finish first (`make check` of
+  Foundation/RetiredRuleReference recorded `ran_at_wait_return` `true`), against "Making a
+  race impossible, not unlikely" above. The probe now drops that record for
+  `wait_returned_while_barrier_ran`, whose order the block itself forces (Q25 above); its
+  golden awaits an oracle re-run. Q26: two barriers on a suspended empty queue are not counted, ran
   while the queue was suspended, in the order added (`q26_barriers_suspended`). Q27: a barrier
   behind two operations of a suspended queue never ran once `cancelAllOperations()` was called;
   neither operation ran `main()` and both are cancelled (`q27_barrier_cancel_all`).
