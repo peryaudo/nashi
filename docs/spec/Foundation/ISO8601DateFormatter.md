@@ -506,7 +506,9 @@ U22. Agreement with the neighbours that claim the same format.
   `nil` for it under `[]`, where any other text is read as the first instant of 2000; the target
   answers `nil` for the empty text under every option set, the reading that assumes least (a
   text without a character holds no date). The input that would settle it: `date(from: "")`
-  under `[.withYear]`, whose pattern is empty too.
+  under `[.withYear]`, whose pattern is empty too: the public probe
+  `date_from_empty_string_year_option` records it (with the text that option set writes), so the
+  golden settles it once the oracle has run.
 - The cost of assigning `formatOptions` or `timeZone` again [fo], [tz]: not a value.
 - Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
   process"). Oracle observation: the
@@ -612,7 +614,9 @@ gave public 313 of 323 PASS on the target on 2026-12-08, the 10 that fail being 
 below that do not compile there. The area is therefore not listed yet: listing it would turn
 nine probes that pass against the toolchain's Foundation (`coding_round_trip_*`,
 `secureCoding_round_trip`, `init_default_matches_documented_pattern` and the three
-`date_from_*_beside_date_formatter_pattern`) into failures.
+`date_from_*_beside_date_formatter_pattern`) into failures. The BACKLOG orders this item before Foundation/NSCodingSources and
+Foundation/DateFormatter, so the line of the area in `TARGET_AREAS.txt` lands only after both;
+the ten probes stay as they are, since each observes a documented behavior.
 
 What the pages give for the target:
 
