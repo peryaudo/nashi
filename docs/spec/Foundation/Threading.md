@@ -38,7 +38,11 @@ run added to S4's form a record of whether the call returned or the block began;
 three runs did not agree on it for any of the four public inputs, so S4 does not ask it and
 says so (ADR-0059). The two step-4 probes of S1 and S2 whose goldens of three agreeing runs
 predate S4 stay in the common form; what those goldens hold, and what follows from them for
-the code, is under "Observed" (S) and X25.
+the code, is under "Observed" (S) and X25. The run of cycle 66 continues the same unit from
+the commits of the fourth run, which stopped at review: no statement of a behavior, no
+declaration and no `api-docs` entry changed, and it asks the oracle nothing new. It adds
+X28 to X30 under "Not probed", three cases the review of cycle 61 found decided by the code
+and named nowhere as unobserved (RULEBOOK R62).
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -1566,6 +1570,43 @@ R62).
 - X22. The Objective-C side of the classes (the selectors of "What Nashi declares" sent from
   Objective-C code, a subclass written in Objective-C): a probe is Swift source and reaches
   the members by their Swift names only.
+- X28. A service level whose raw value lies below -2 or above 40 and is not one of the far
+  values E6 lists: E6's goldens hold every integer from -2 to 40 and the far samples, and the
+  domain is every `Int`, which no set of probes records whole (RULEBOOK R68). No page says
+  what a level that is no case reads back as (D26). The far samples all read `default`, and
+  the rule the code may hold is the one that assumes no further exception: outside -2 to 40
+  every value reads `default` on an operation, a thread and a queue. It would be settled, for
+  any one value, by E6's probes with that value added.
+- X29. The instance property `threadPriority` set from another thread on a thread that
+  already runs, and NaN set through the property before `start()`: every probe sets the
+  property before `start()` (T13, A5, S2) or calls the class method inside the thread (T14,
+  A4, S1), and X4 holds only the class method with NaN. The page of the property [Thm] says
+  of it what D22 says of the scale, and nothing of when it may be set or of a value that
+  is no number. The open answers for a running thread are that the property reads
+  back the value as it was set while `Thread.threadPriority()` inside the thread is
+  unchanged, that both read the value rounded to 62nds as after the class method (D22), or
+  that the property reads back what it read before. It would be settled by a `Thread(block:)`
+  that has reported that it runs and waits on the probe's condition: the probe sets
+  `t.threadPriority = 0.75`, records `t.threadPriority` rounded to 6 places and lets the
+  thread go on, which records `Thread.threadPriority()` rounded to 6 places. The input stays
+  at 0.1 or above: below it a thread may not be returned to (D22, X25), and S4 says why
+  that is not asked again. NaN through the property would be settled by S2's form with
+  `.nan`, recording what the property reads before `start()` and nothing of whether the block
+  begins. Until a golden says otherwise the choice of R62 is the one that adds no rule: a
+  value set on a running thread is treated as the same value given to the class method on
+  that thread would be, so that the two routes never give two answers for one value, and NaN
+  through the property changes nothing, as X4 has it for the class method, so that the
+  thread starts as one whose priority was never set.
+- X30. One operation given twice in the array of `addOperations(_:waitUntilFinished:)`: D42
+  has the call raise for any operation of the array that is in a queue, executes or has
+  finished, and P7 records that `addOperation(_:)` of an operation waiting in the same queue
+  ended the process. No page and no golden says whether the second occurrence counts as
+  already in the queue. P7's precondition, as stated there, is met by the second occurrence
+  once the first has been taken, so the choice of R62 is that the call ends as P7's does and
+  the operation is never held twice. It would be settled by a probe of its own, handled as
+  RULEBOOK R64 says: a suspended queue of the probe's own, `addOperations([op, op],
+  waitUntilFinished: false)` with one `BlockOperation`, and `operationCount` recorded after
+  the call if it returns.
 
 ## Observed
 
@@ -2206,7 +2247,7 @@ Not a statement about Apple's behavior.
   cases, and every other value reads `default`, as the goldens of every integer from -2 to 40
   and of the far values show; the values beyond -2 to 40 other than the far samples are
   unrecorded, and the code reads them like the far samples.
-- The choices R62 asks for are X2 to X4, X23 to X27 under "Not probed". Of the
+- The choices R62 asks for are X2 to X4 and X23 to X30 under "Not probed". Of the
   priority scale, the goldens show steps 0 to 3 not returned from within the limit and step 5
   and above returned from (S1 to S3: `s3_set_priority_step3`, `s1_set_priority_step5`,
   `s2_instance_priority_step5`). Of step 4 the goldens of S4's form ("Observed", S4) are met
