@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: Apache-2.0
+# The smoke list of `make check` (tools/check): areas sampled across all modules, whose public
+# and holdout probes run when a change touches a foundational path (the Objective-C runtime,
+# NashiRuntime, the toolchain, ProbeKit, the comparator). One <Module>/<Area> a line.
+Combine/Sink
+Combine/Subjects
+Foundation/RunLoop
+Foundation/NSNumber
+Foundation/Data
+Foundation/JSONEncoder

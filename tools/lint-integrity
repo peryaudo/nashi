@@ -39,7 +39,7 @@ REQUIRED_MODELS = {
 WORKFLOWS = ["area.js", "fix.js", "nightly.js"]
 BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
-SECTION2_SHA256 = "b40419348d2a5df04c4fb874ec76ace384f0a6c7ce32f31e8906efc97ec341bd"
+SECTION2_SHA256 = "d3fce05138cd2e79abe42645c163c347da390c9494539f592ec374fb4b64f562"
 HOOK_COMMAND = 'python3 "${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py"'
 HOOK_TOOLS = {"Bash", "Write", "Edit", "MultiEdit", "NotebookEdit", "Read", "Grep", "Glob", "WebFetch", "WebSearch"}
 DECLARATION = re.compile(

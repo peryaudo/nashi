@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# `make setup`: checks what ./dev needs and prints exactly what is missing; installs the git
+# commit-msg hook and the api-docs merge driver. Idempotent.
+set -uo pipefail
+cd "$(dirname "$0")/.."
+. harness/env.sh
+missing=0
+miss() { echo "setup: missing: $*" >&2; missing=1; }
+[ -x "$NASHI_TOOLCHAIN/usr/bin/swift" ] || miss "the pinned Swift toolchain at $NASHI_TOOLCHAIN (run toolchain/fetch)"
+[ -d "$HOME/.cache/nashi-toolchain/build" ] || miss "Nashi's toolchain under ~/.cache/nashi-toolchain (run toolchain/build to its exit line with status 0)"
+if command -v ccache >/dev/null; then
+  # One cache for all worktrees, a tenth of the free space of its file system at most.
+  mkdir -p "$HOME/.cache/nashi-ccache"
+  CCACHE_DIR="$HOME/.cache/nashi-ccache" ccache -M "$(( $(df -Pk "$HOME/.cache" | awk 'NR==2 {print $4}') / 10 / 1024 / 1024 + 1 ))G" >/dev/null
+else
+  miss "ccache (install the package ccache)"
+fi
+command -v claude >/dev/null || miss "the claude command"
+if [ -f "$HOME/.nashi.env" ]; then
+  [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"
+else
+  miss "~/.nashi.env (ORACLE_HOST, ORACLE_REPO_DIR)"
+fi
+ls "$HOME"/.ssh/id_* >/dev/null 2>&1 || miss "an SSH key under ~/.ssh for the oracle host"
+if [ -f "$HOME/r2.env" ]; then
+  for name in R2_BUCKET R2_ENDPOINT R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY; do
+    grep -q "^\(export  *\)\{0,1\}$name=" "$HOME/r2.env" || miss "$name in ~/r2.env"
+  done
+else
+  miss "~/r2.env (R2_BUCKET, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY)"
+fi
+git config core.hooksPath harness/git-hooks
+tools/api-docs-merge --register || miss "the api-docs merge driver (tools/api-docs-merge --register failed)"
+[ "$missing" -eq 0 ] && echo "setup: ok"
+exit "$missing"

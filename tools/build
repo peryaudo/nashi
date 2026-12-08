@@ -2,15 +2,17 @@
 # SPDX-License-Identifier: Apache-2.0
 """Builds this worktree, directly: no daemon, no queue.
 
-Usage: tools/build [--test] [--filter <pattern>] [--json] [--cpus <n>]
+Usage: tools/build [--test | --build-tests] [--filter <pattern>] [--json] [--cpus <n>]
        tools/build --slot <n> --stage toolchain|target [--cpus <n>] [--json]
 Exit codes: 0 success, 1 tests failed, 3 build failed, 2 a request that cannot be made.
 
-A build of the worktree is four steps, good only when all that are run are:
+A build of the worktree is four steps, good only when all that are run are (1 runs beside 2 and 3):
 1. the package (Package.swift) with the official toolchain: `swift build`;
 2. every module of Sources/ for the Nashi target with Nashi's compilers, into .build/nashi-target/
    (Sources/ObjCRuntime/build-frameworks, Sources/UIKit/build-module, and one compiler command for
-   each module of Swift alone), which leaves .build/nashi-target/flags.json;
+   each module of Swift alone), which leaves .build/nashi-target/flags.json; like a rule of make,
+   it is not made again while that file is newer than everything below Sources/, ThirdParty/ and
+   toolchain/, and neither is step 3 while its flags.json is newer than step 2's and ProbeKit;
 3. ProbeKit and the probe host for the Nashi target, and the self-probes in that host
    (conformance/ProbeKit/Linux/target.py), into .build/nashi-target/ProbeKit/;
 4. the probes tools/conform staged in .build/nashi-target/stage/, when there are any, as the module
@@ -145,10 +147,29 @@ def swift_module(module, files, out, flags, threads, log_path):
     flags["link_flags"] = flags["link_flags"] + ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]
 
 
+def up_to_date(output, *inputs):
+    """Whether `output` exists and no file below the inputs (paths of the worktree) is newer, as make decides it."""
+    try:
+        made = os.stat(output).st_mtime_ns
+        for top in inputs:
+            top = os.path.join(WT, top)
+            if os.stat(top).st_mtime_ns > made:
+                return False
+            for directory, names, files in os.walk(top):
+                names[:] = [name for name in names if name != "__pycache__"]
+                if any(os.lstat(os.path.join(directory, name)).st_mtime_ns > made for name in names + files):
+                    return False
+    except OSError:
+        return False
+    return True
+
+
 def target_modules(log_path, threads):
-    """Step 2: every module of Sources/ for the Nashi target."""
+    """Step 2: every module of Sources/ for the Nashi target, unless what it made is newer than every source."""
     sources = os.path.join(WT, "Sources")
     final = os.path.join(TARGET_OUT, "flags.json")
+    if up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build")) and os.path.isfile(read_flags(final)["swiftc"]):
+        return
     for earlier in (final, os.path.join(TARGET_OUT, "ProbeKit", "flags.json")):
         if os.path.lexists(earlier):
             os.remove(earlier)
@@ -174,6 +195,9 @@ def target_modules(log_path, threads):
 def probekit_target(log_path):
     """Step 3: ProbeKit, the probe host and the self-probes for the Nashi target."""
     tool = os.path.join("conformance", "ProbeKit", "Linux", "target.py")
+    if up_to_date(os.path.join(TARGET_OUT, "ProbeKit", "flags.json"), os.path.join(".build", "nashi-target", "flags.json"),
+                  os.path.join("conformance", "ProbeKit"), os.path.join("tools", "gen-registry"), os.path.join("tools", "build")):
+        return
     status = run([sys.executable, "-B", os.path.join(WT, tool), "--flags", os.path.join(TARGET_OUT, "flags.json"),
                   "--out", os.path.join(TARGET_OUT, "ProbeKit")], log_path)
     if status != 0:
@@ -302,6 +326,7 @@ def tail(log_path, lines=40):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--test", action="store_true")
+    parser.add_argument("--build-tests", action="store_true", help="build the tests and do not run them")
     parser.add_argument("--filter")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--slot", type=int)
@@ -333,13 +358,30 @@ def main():
                 result["probes_ok"] = False
                 result["probes_ok"] = probe_stage(log_path, threads, os.path.join(work, "stage"), os.path.join(work, "probes"))
                 result["build_ok"] = True
-        elif run(["swift", "build", "--jobs", "%d" % threads] + (["--build-tests"] if args.test else []), log_path) == 0:
-            for key, step in (("target_ok", lambda: target_modules(log_path, threads)), ("probekit_ok", lambda: probekit_target(log_path)),
-                              ("probes_ok", lambda: probe_stage(log_path, threads))):
-                result[key] = False
-                result[key] = step() is not None or (None if key == "probes_ok" else True)
-            result["build_ok"] = True
-            if args.test:
+        else:
+            # The package (official toolchain) and the modules of the target (Nashi's compilers) need
+            # nothing of each other: they build at once, each into a log of its own part.
+            package_log = log_path + ".package"
+            with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                building = pool.submit(run, ["swift", "build", "--jobs", "%d" % threads] + (["--build-tests"] if args.test or args.build_tests else []), package_log)
+                try:
+                    for key, step in (("target_ok", lambda: target_modules(log_path, threads)), ("probekit_ok", lambda: probekit_target(log_path))):
+                        result[key] = False
+                        step()
+                        result[key] = True
+                finally:
+                    status = building.result()
+                    with open(package_log) as part, open(log_path, "a") as log:
+                        log.write(part.read())
+                    os.remove(package_log)
+            if status == 0 and result["probekit_ok"]:
+                result["probes_ok"] = False
+                result["probes_ok"] = probe_stage(log_path, threads)
+                result["build_ok"] = True
+            elif status != 0:
+                say(log_path, "swift build ended with status %d" % status)
+            if result["build_ok"] and args.test:
+                lock.close()  # the tests build nothing of the worktree
                 status = run(["swift", "test", "--skip-build", "--filter", args.filter], log_path) if args.filter else run_test_runners(test_runners(), log_path)
                 result["tests_ok"] = status == 0
     except (Failed, OSError) as error:

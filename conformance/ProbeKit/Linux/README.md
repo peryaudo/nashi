@@ -268,8 +268,8 @@ A build of tools/build is two steps: the package, with the probes in its stage, 
 every module of `Sources/` for the Nashi target with Nashi's compilers (`tools/build`,
 PROMPT.md §6.3). The probes, ProbeKit and the host are of the first step alone and are still
 built with the official toolchain ("Not here yet"). When the second step fails, the build has
-failed, and the daemon writes one line of its own into the log,
-`tools/build: error: the modules were not built for the Nashi target: <what failed>`,
+failed, and tools/build writes one line of its own into the log,
+`tools/build: error: <what failed>`,
 after whatever the compiler said. The line says `error:`: such a build was not ended, its errors
 are of no probe, and the build without a probe of the tree fails the same way, which ends the
 run with status 3.
@@ -284,12 +284,8 @@ ends with status 3 and the line.
 A build that was ended is asked for again, at most twice, each time with half the CPUs of the build before
 (at least one), and so with half the compile jobs at once. The runner
 asks `harness/limited --limits` for the CPUs a build gets (`{"cpus", "memory_max"}`, the second
-in bytes) and writes the number for the next build into `.harness/limited/cpus` of the worktree,
-one positive integer and a newline, which `harness/limited` reads for every command started
-there: tools/build passes nothing of a request on. `harness/limited` lets the command run on
-that many CPUs and gives `swift build` and `swift test` `--jobs <n>` as well, because the build
-system runs as many compilers at once as the machine has CPUs, whatever CPUs it may run on (six
-were seen at once on two CPUs, and two with `--jobs 2`). The number holds for the builds of the
+in bytes) and gives the number for the next build to tools/build as `--cpus <n>`, which gives it
+to `swift build` as `--jobs <n>` and to the compilers of the target as their threads. The number holds for the builds of the
 rest of the run. The file is there only while a build is waited for, so the host and the probes
 run on the CPUs they always have; a file that a killed run left is removed when the next one
 starts. Standard error says of each
@@ -345,7 +341,7 @@ after another in the worktree's stages, as before. The times of a full check by 
 
 ## At once
 
-A run through tools/build builds and runs its parts at once, at most 4 (`AT_ONCE`), each in
+A run through tools/build builds and runs its parts at once, at most a quarter as many as there are CPUs (`AT_ONCE`: each build uses every CPU), each in
 a slot of its own: `.build/stages/<n>/` of the worktree, `<n>` from 1 to 4, which the runs of both
 builds of one `tools/conform` share (`Pool`). `NASHI_CONFORM_SERIAL` set to anything but the
 empty string keeps the serial run, with the worktree's stages and builds of the worktree, for a
@@ -550,7 +546,6 @@ nowhere else. Standard error names a holdout probe only as "a holdout probe of `
 | `.build/conform/self-check/<n>/` | the launches of the self-check, which hold nothing of a probe of the tree |
 | `.build/conform/conformance/holdout/parts/<index>/` | in a run at once: what the runner of each part keeps of its own, its copy of the list of probes that do not build and its copy of the staged probes for `tools/gen-registry` ("At once") |
 | `.build/stages/<n>/` | in a run at once: the slots, each with its lock, the package of its stage and the target's stage, and what their builds made; a holdout probe is staged below its `conformance/holdout/`, as in the worktree's stage |
-| `.harness/limited/cpus` | while a build is waited for, after a build of the run was ended: the CPUs `harness/limited` is asked to give that build ("Builds that are ended") |
 | `Stage/probes/<function>.swift` | during a run: a staged public probe; the compiler takes no two files of one name, so the file is named after the function |
 | `Stage/again/<function>.swift` | during a run: a public probe that an earlier run left out, staged first ("What a run does") |
 | `Stage/conformance/holdout/` | during a run: the staged holdout probes, under names that say nothing (`held_<hash>.swift`, staged first `again_<hash>.swift`), the table, and `Staged.swift` |

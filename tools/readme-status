@@ -40,13 +40,12 @@ def read_modules(path):
 
 
 def block():
-    with open(os.path.join(ROOT, "PROGRESS.md")) as f:
-        progress = f.read()
-    current = re.search(r"^Current milestone: (M\d+)(.*)$", progress, re.M)
-    completed = re.search(r"^Completed milestones:(.*)$", progress, re.M)
-    done = ", ".join(re.findall(r"M\d+", completed.group(1))) if completed else ""
-    lines = ["- Milestone in progress: %s%s" % (current.group(1), current.group(2).rstrip()) if current else "- Milestone in progress: unknown",
-             "- Milestones complete: %s" % (done or "none yet")]
+    with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+        backlog = f.read()
+    completed = re.search(r"^## Completed milestones:(.*)$", backlog, re.M)
+    numbers = [int(number) for number in re.findall(r"M(\d+)", completed.group(1))] if completed else []
+    lines = ["- Milestone in progress: M%d" % (max(numbers) + 1 if numbers else 0),
+             "- Milestones complete: %s" % (", ".join("M%d" % number for number in numbers) or "none yet")]
     status_path = os.path.join(ROOT, "conformance", "STATUS.json")
     modules = read_modules(status_path) if os.path.lexists(status_path) else {}
     if modules:

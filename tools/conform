@@ -46,6 +46,12 @@ Usage:
       for them itself with --regressions --modules. A plain run with
       --modules judges and records the modules one by one, each as with --filter <Module>, and
       takes no --filter of its own.
+  tools/conform --changed <Module>[,<Module>...] [--area <Module>/<Area>] [--smoke <file>]
+      The probes' part of `make check`: the public and holdout probes of the modules a change
+      affects, and of the areas the smoke list names, each built and run by itself. It fails
+      when a probe under them that is listed as passing no longer passes, when the public and
+      holdout pass rates of --area differ by more than 10 points, or when a regression case of
+      the modules fails. A holdout probe is named by its area only. Writes nothing.
   tools/conform --regressions [--modules <Module>[,<Module>...]] [--json]
       The regression cases alone (below), of every module or of the modules named: no probe
       of the tree is built or run. Exits 0 when every case passes or there is none, 1 when one
@@ -1213,6 +1219,51 @@ def same_as_serial(args, root):
     return 0 if not differs else 1
 
 
+def changed(args, root):
+    """--changed: the probes' part of `make check`. For each module named, and for each area of
+    --smoke's list, one run of its public and holdout probes, built by themselves, and on its
+    results: no listed probe under it may have stopped passing, and --area, when it is under it,
+    may not have public and holdout pass rates more than 10 points apart. Then the regression
+    cases of the modules named. Writes nothing; a holdout probe is named by its area only."""
+    prefixes = sorted(module_names(args.changed)) if args.changed else []
+    modules = list(prefixes)
+    if args.smoke is not None:
+        with open(args.smoke) as f:
+            areas = [line.strip() for line in f if line.strip() and not line.startswith("#")]
+        if not areas or not all(judge.AREA.match(area) for area in areas):
+            raise judge.ConformError("%s lists no area, or a line that is not <Module>/<Area>" % args.smoke)
+        prefixes += [area for area in areas if area.split("/")[0] not in modules]
+    listed = read_target_areas(root)
+    check_listed(root, listed)
+    bad = False
+    for prefix in prefixes:
+        args.filter, args.holdout = prefix, True
+        session, refused = run_probes(root, args, "plain", None, listed)
+        if refused is not None:
+            raise refused
+        try:
+            report = judge.run(root, prefix=prefix, holdout=True, results_dir=session.results, mode="plain", write=False,
+                               target_areas=getattr(session, "target_areas", frozenset()))
+        finally:
+            session.close()
+        report.overfit = [area for area in report.overfit if area == args.area]
+        report.entries = [entry for entry in report.entries if entry["result"] == judge.PASS]
+        total = {kind: sum(counts[kind]["total"] for counts in report.areas.values() if kind in counts) for kind in (judge.PUBLIC, judge.HOLDOUT)}
+        report.areas = {}
+        print_report(report, "changed", False)
+        ok = not (report.ratchet or report.overfit or report.problems)
+        print("conform: %s: %d public and %d holdout probes run; %s" % (prefix, total[judge.PUBLIC], total[judge.HOLDOUT],
+                                                                         "no listed probe regressed" if ok else "FAILED"))
+        bad = bad or not ok
+    if modules and not bad:
+        regressed = regressions(root, None, frozenset(modules))
+        if not isinstance(regressed, list):
+            return regressed
+        print_regressions(regressed)
+        bad = bool(failing(regressed))
+    return 1 if bad else 0
+
+
 def regressions_alone(args, root):
     """The --regressions command. Returns its exit code."""
     try:
@@ -1339,6 +1390,7 @@ def main(argv=None):
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
     parser.add_argument("--no-write", action="store_true")
     parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them; the merge queue's run")
+    parser.add_argument("--rebaseline", action="store_true", help="with --record: a listed probe under the filter that no longer passes leaves its list; the nightly's run")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--timeout", type=float, help="seconds one probe may run on Linux (default %g; with --fuzz, the batch: %g)"
@@ -1353,6 +1405,9 @@ def main(argv=None):
     parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT_AMENDMENTS item 31)")
     parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
     parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
+    parser.add_argument("--changed", metavar="MODULE[,MODULE...]", help="the probes' part of `make check`: run the probes of these modules alone and hold them to the lists of passing probes")
+    parser.add_argument("--smoke", metavar="FILE", help="with or without --changed: also run the areas this file lists (conformance/SMOKE.txt)")
+    parser.add_argument("--area", metavar="MODULE/AREA", help="with --changed: the item's area, held to the overfit rule")
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
     args = parser.parse_args(argv)
     if args.retract_chance_passes or args.adr is not None:
@@ -1366,6 +1421,20 @@ def main(argv=None):
         if args.timeout is None:
             args.timeout = runner.DEFAULT_TIMEOUT
         return retract_chance_passes(args, os.path.dirname(HERE))
+    if args.changed is not None or args.smoke is not None:
+        if args.timeout is None:
+            args.timeout = runner.DEFAULT_TIMEOUT
+        try:
+            return changed(args, os.path.dirname(HERE))
+        except judge.ConformError as error:
+            print("conform: %s" % one_line(error), file=sys.stderr)
+            return 2
+        except runner.Stop as error:
+            print("conform: %s" % error.message, file=sys.stderr)
+            return error.status
+        except OSError as error:
+            print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
+            return 2
     if args.same_as_serial:
         others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "seeds", "input", "output", "modules", "adr") if getattr(args, name) is not None]
         others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json",
@@ -1410,6 +1479,9 @@ def main(argv=None):
         parser.error("--verify-judges verifies the judges on every probe of both sets; it takes no --filter, --holdout, or --baseline")
     if args.record and (args.ratchet or args.gate or args.verify_judges or args.selftest or args.no_write or args.results is not None):
         parser.error("--record belongs to a plain run that writes: not with --ratchet, --gate, --verify-judges, --selftest, --no-write, or --results")
+    if args.rebaseline and not args.record:
+        parser.error("--rebaseline belongs to --record")
+    judge.REBASELINE = args.rebaseline
     if args.oracle_daemon is not None and args.discard is None:
         parser.error("--oracle-daemon belongs to --discard")
     if args.oracle_daemon is not None and args.root is None:
@@ -1535,7 +1607,7 @@ def main(argv=None):
             (report.gate if mode == "gate" else report.problems).append(said)
     if kept:
         print("conform: STATUS.json and the lists of passing probes are tracked here and were left as they are; "
-              "harness/merge-request records them on main", file=sys.stderr)
+              "tools/nightly records them on main", file=sys.stderr)
     if args.json:
         document = {"ok": True, "mode": mode} if report is None else as_json(report, mode)
         if verification is not None:

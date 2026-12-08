@@ -1,0 +1,106 @@
+export const meta = {
+  name: 'fix',
+  description: 'One fix, fuzz or app item: build, implement (or run), review, apply findings, land',
+  whenToUse: 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|waiting-for-oracle, item, branch, reason, forPlanner?}. The area workflow runs it for its implement-review-land part.',
+  phases: [{ title: 'Start' }, { title: 'Work' }, { title: 'Review' }, { title: 'Land' }],
+}
+
+// SPDX-License-Identifier: Apache-2.0
+// Every step is a fresh subagent; every long command is a runner step. Models come from the agent definitions.
+const { id, kind, goal, milestone } = args
+const slug = id.replaceAll('/', '_')
+const wt = `.worktrees/${slug}`
+const result = (status, reason, more) => ({ status, item: id, branch: `item/${slug}`, reason, ...more })
+
+const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string', description: 'the last JSON line of the output, unchanged; empty when there is none' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
+const WORK = {
+  type: 'object',
+  properties: {
+    summary: { type: 'string', description: 'one or two sentences: what was committed' },
+    probeFindings: { type: 'array', items: { type: 'string' }, description: 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
+    areas: { type: 'array', items: { type: 'string' }, description: 'probe author only: every <Module>/<Area> whose probes changed' },
+    cappedCommand: { type: 'string', description: 'a command that hit the four-minute cap and must be run by the runner; empty when none' },
+  },
+  required: ['summary'],
+}
+const REVIEW = {
+  type: 'object',
+  properties: { findings: { type: 'array', items: { type: 'object', properties: {
+    file: { type: 'string' }, line: { type: 'integer' }, problem: { type: 'string' }, mustFix: { type: 'boolean' }, where: { type: 'string', enum: ['code', 'probe', 'other'] },
+  }, required: ['file', 'problem', 'mustFix', 'where'] } } },
+  required: ['findings'],
+}
+
+let step = 0
+const run = (dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${++step}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
+  { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
+const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
+const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
+
+// Probe findings go to a fresh probe author, then the oracle answers, then a fresh implementer (who may not edit probes).
+// Returns a result to end the run with, or null to go on.
+async function probes(findings, phase) {
+  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}`, phase)
+  for (const area of (authored && authored.areas) || []) {
+    const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase)
+    if (!oracle) return result('stuck', 'the oracle run gave no answer')
+    if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
+    if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
+  }
+  await worker('nashi-implementer', `Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase)
+  return null
+}
+
+async function implement(task, phase) {
+  const done = await worker('nashi-implementer', task, phase)
+  if (done && done.cappedCommand) await run(wt, done.cappedCommand, phase)
+  if (done && done.probeFindings && done.probeFindings.length) return probes(done.probeFindings, phase)
+  return null
+}
+
+if (!args.started) {
+  phase('Start')
+  const started = await run('.', `bash -c 'cd "$(harness/item start ${id})" && make build'`, 'Start')
+  if (!started) return result('stuck', 'the first build gave no answer')
+}
+
+phase('Work')
+let forPlanner
+if (kind === 'fuzz' || kind === 'app') {
+  // The goal names the command of the run between backquotes; its result is the planner's.
+  const command = (goal.match(/`([^`]+)`/) || [])[1]
+  if (!command) return result('stuck', 'the goal of a fuzz or app item must name its command between backquotes')
+  const ran = await run(wt, command, 'Work')
+  if (!ran) return result('stuck', 'the run gave no answer')
+  forPlanner = { item: id, exit: ran.exit, result: ran.json || ran.tail.slice(-1500) }
+} else if (!args.baseline) {
+  const ended = await implement(`Do the item: implement it in the item worktree and commit.\nGoal of the item: ${goal}`, 'Work')
+  if (ended) return ended
+}
+
+for (let attempt = 1; attempt <= 2; attempt++) {
+  phase('Review')
+  const review = await agent(`Review the item's diff.\nITEM: ${id}`, { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
+  const must = ((review && review.findings) || []).filter(f => f.mustFix)
+  const inProbes = must.filter(f => f.where === 'probe')
+  if (inProbes.length) {
+    const ended = await probes(inProbes, 'Review')
+    if (ended) return ended
+  }
+  if (must.length > inProbes.length) {
+    const ended = await implement(`Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n${JSON.stringify(must.filter(f => f.where !== 'probe'))}`, 'Review')
+    if (ended) return ended
+  }
+  phase('Land')
+  const ran = await run('.', `harness/land ${id}`, 'Land')
+  const land = ran && parsed(ran)
+  if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`, { forPlanner })
+  if (land.status === 'merged') return result('landed', land.commit, { forPlanner })
+  const retry = land.status === 'check-failed' || (land.status === 'conflict' && !land.protected)
+  if (!retry) return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`, { forPlanner })
+  if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`, { forPlanner })
+  const ended = await implement(land.status === 'conflict'
+    ? `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
+    : `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`, 'Land')
+  if (ended) return ended
+}

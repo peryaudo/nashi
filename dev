@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# The one way to start the loop. Run by the human, in their own terminal, at the repository root:
+# checks the setup, starts the profiler, and runs Claude Code in the foreground as the supervisor.
+# New instructions can be typed into its prompt at any time.
+set -uo pipefail
+cd "$(dirname "$0")"
+make -s setup || exit 1
+. harness/env.sh
+port="${NASHI_PROFILER_PORT:-8765}"
+if ! (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+  tools/profiler --port "$port" >/dev/null 2>&1 &
+  profiler=$!
+  trap 'kill "$profiler" 2>/dev/null' EXIT
+fi
+echo "profiler: http://127.0.0.1:$port/   (over SSH: ssh -L $port:127.0.0.1:$port $(hostname))"
+session=(claude --agent nashi-supervisor --model claude-opus-5-5 --permission-mode auto "Start.")
+# The session gets a memory-limited scope of its own, outside the slice of the builds and tests:
+# a runaway child is killed alone and the session lives on.
+if systemd-run --user --scope -q -p MemoryMax=1G -p OOMPolicy=continue true 2>/dev/null; then
+  systemd-run --user --scope -q -p MemoryMax="$(( $(awk '/MemTotal/ {print $2}' /proc/meminfo) / 8 ))K" -p MemorySwapMax=0 -p OOMPolicy=continue -- "${session[@]}"
+else
+  "${session[@]}"
+fi

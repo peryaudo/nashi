@@ -1,0 +1,94 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The nightly: the full run of every probe on main (PROMPT.md §4.2).
+
+  tools/nightly <date>   run it (from the root checkout, by the runner, through harness/long-run)
+  tools/nightly --due    print "due" when main has advanced past the last run and that run ended
+                         more than about 24 hours ago (or none has run), otherwise "not due"
+
+In a fresh worktree nightly-<date> at main it runs every public and holdout probe, runs the
+areas of the listed probes that no longer pass once more, and writes PASSING.txt, STATUS.json and
+the holdout's list with tools/conform --record: newly passing probes are added, and the lines
+that failed both times are removed. Those files are committed through harness/commit-main. For
+regressions one fix item is put at the top of BACKLOG.md, naming the areas and the commits since
+the tag nightly-good; a clean run moves that tag. Prints one JSON line.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RECORD = ["conformance/PASSING.txt", "conformance/STATUS.json", "conformance/goldens/_holdout/PASSING.txt"]
+DAY = 24 * 3600
+
+
+def git(*args, where=ROOT):
+    return subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True).stdout.strip()
+
+
+def last_run():
+    """(the commit the last nightly ran on, when it ended): the newer of the tag and the last record commit."""
+    tagged = git("for-each-ref", "--format=%(taggerdate:unix) %(*objectname)", "refs/tags/nightly-good").split()
+    recorded = git("log", "-1", "--format=%ct %H", "--grep=^\\[M[0-9]*\\]\\[nightly\\]", "main").split()
+    runs = [(int(run[0]), run[1]) for run in (tagged, recorded) if len(run) == 2]
+    return max(runs) if runs else (0, "")
+
+
+def conform(wt, *args):
+    done = subprocess.run(["tools/conform", "--holdout", "--record", "--rebaseline", "--json"] + list(args), cwd=wt, capture_output=True, text=True)
+    try:
+        report = json.loads(done.stdout)
+    except ValueError:
+        sys.exit("nightly: tools/conform %s ended with status %d and no report: %s" % (" ".join(args), done.returncode, done.stderr[-2000:]))
+    return sorted({"/".join(probe["id"].split("/")[:2]) for probe in report["ratchet"]["probes"]} | set(report["ratchet"]["holdout_areas"]))
+
+
+def main():
+    if sys.argv[1:] == ["--due"]:
+        ended, commit = last_run()
+        tree = lambda rev: git("rev-parse", rev + ":Sources") + git("rev-parse", rev + ":conformance") + git("rev-parse", rev + ":toolchain")
+        print("due" if not commit or (time.time() - ended > DAY and tree("main") != tree(commit)) else "not due")
+        return 0
+    if len(sys.argv) != 2 or not re.match(r"\d{4}-\d{2}-\d{2}\Z", sys.argv[1]):
+        sys.exit("usage: tools/nightly <YYYY-MM-DD> | --due")
+    item = "nightly-" + sys.argv[1]
+    wt = subprocess.check_output([os.path.join(ROOT, "harness", "item"), "start", item], text=True).strip()
+    try:
+        commit = git("rev-parse", "HEAD", where=wt)
+        # The first run only adds; the areas that lost a listed probe run once more, and what fails again leaves the lists.
+        suspects = conform(wt)
+        regressed = [area for area in suspects if conform(wt, "--filter", area)]
+        for path in RECORD:
+            with open(os.path.join(wt, path), "rb") as source, open(os.path.join(ROOT, path), "wb") as target:
+                target.write(source.read())
+        paths = list(RECORD)
+        good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}")
+        if regressed:
+            line = "- [ ] fix nightly/regression-%s -- probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
+                sys.argv[1], good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
+            with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+                lines = f.read().split("\n")
+            first = next((index for index, text in enumerate(lines) if text.startswith("- [")), len(lines))
+            with open(os.path.join(ROOT, "BACKLOG.md"), "w") as f:
+                f.write("\n".join(lines[:first] + [line] + lines[first:]))
+            paths.append("BACKLOG.md")
+        done = re.findall(r"M(\d+)", ([l for l in open(os.path.join(ROOT, "BACKLOG.md")) if l.startswith("## Completed milestones:")] or [""])[0])
+        message = "[M%d][nightly] Record the full run of %s\n\nEvery public and holdout probe ran on %s. %s" % (
+            max(map(int, done), default=-1) + 1, sys.argv[1], commit[:8],
+            "Listed probes regressed in %s; their lines are removed and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
+        if subprocess.run([os.path.join(ROOT, "harness", "commit-main")] + paths + ["-m", message], cwd=ROOT).returncode != 0:
+            sys.exit("nightly: harness/commit-main failed")
+        if not regressed:
+            subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + sys.argv[1], "nightly-good", commit], check=True, capture_output=True)
+        subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True)
+    finally:
+        subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT)
+    print(json.dumps({"status": "regressed" if regressed else "clean", "item": item, "commit": commit[:8], "areas": regressed}))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

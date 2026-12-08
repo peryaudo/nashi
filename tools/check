@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""`make check`: what one change must pass before it lands (PROMPT.md §4.2).
+
+The lint jobs start at once and run beside everything else; the build comes first (tools/build
+--build-tests), then the unit tests and the probes run at once. The probes are those of the
+modules the change affects, public and holdout (tools/conform --changed), with the smoke list
+conformance/SMOKE.txt when a foundational path changed. The self-tests of a tool run when the
+change touches the tools (TOOL_PATHS) and with FULL=1; nothing else narrows a run. Any number of
+runs may execute at once, one in each worktree. Prints the seconds and the machine's CPU
+utilization of each phase, and writes them to .build/check-phases.json, which harness/land reads.
+"""
+import concurrent.futures
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+
+WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
+TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
+               "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests").split()
+LINT = ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test", "tools/gen-registry --check",
+        "tools/conform --target-areas", "tools/clone-apps --check", "tools/readme-check"]
+# The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
+TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
+TOOL_TESTS = ["tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
+              "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_long_run.py",
+              "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
+TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
+# A change below these runs the smoke list: probes sampled across all modules.
+FOUNDATIONAL = re.compile(r"(Sources/ObjCRuntime/|Sources/NashiRuntime/|toolchain/|conformance/ProbeKit/|tools/comparator/|tools/conform$|tools/gen-registry$|tools/build$)")
+MODULE = re.compile(r"(?:Sources|conformance/probes|conformance/holdout|conformance/goldens(?:/_holdout)?|conformance/regressions)/([A-Za-z][A-Za-z0-9_]*)/")
+
+
+def git(*args):
+    return subprocess.run(["git", "-C", WT] + list(args), capture_output=True, text=True).stdout
+
+
+def cpu():
+    with open("/proc/stat") as f:
+        words = [int(word) for word in f.readline().split()[1:]]
+    return sum(words), words[3] + words[4]
+
+
+def step(command):
+    # Under harness/limited: in the slice of the builds and tests, with a memory limit of its own.
+    done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    return command, done.returncode, done.stdout
+
+
+def phase(name, commands, phases):
+    """Runs the commands at once; returns the results and records the phase's seconds and CPU utilization."""
+    began, (total, idle) = time.monotonic(), cpu()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, len(commands))) as pool:
+        results = list(pool.map(step, commands))
+    total2, idle2 = cpu()
+    phases[name + "_s"] = round(time.monotonic() - began, 1)
+    phases[name + "_cpu"] = round(100.0 * (1 - (idle2 - idle) / max(1, total2 - total)), 1)
+    return results
+
+
+def main():
+    full = bool(os.environ.get("FULL"))
+    base = git("merge-base", "main", "HEAD").strip() or "HEAD"
+    changed = sorted(set(git("diff", "--name-only", base).split()) | set(git("ls-files", "--others", "--exclude-standard").split()))
+    with_probes = {name for name in os.listdir(os.path.join(WT, "conformance", "probes"))}
+    modules = sorted({m.group(1) for m in map(MODULE.match, changed) if m} & with_probes)
+    smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
+    lint = LINT + (TOOL_TESTS if full or any(TOOL_PATHS.match(path) for path in changed) else []) \
+        + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
+    after_build = ["conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)]
+    if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
+        after_build.append("tools/api-usage/run --check docs/api-usage.md")
+    probes = None
+    if modules or smoke:
+        branch = git("symbolic-ref", "--short", "-q", "HEAD").strip()
+        area = branch[len("item/"):].replace("_", "/", 1) if branch.startswith("item/") else ""
+        probes = "tools/conform" + (" --changed " + ",".join(modules) if modules else "") + (" --smoke conformance/SMOKE.txt" if smoke else "") \
+            + (" --area " + area if modules and os.path.isdir(os.path.join(WT, "conformance", "probes", area)) and area.count("/") == 1 else "")
+    print("make check: %d changed paths; probes of: %s%s; tool self-tests: %s" % (
+        len(changed), ", ".join(modules) or "no module", " and the smoke list" if smoke else "", "yes" if len(lint) > len(LINT) else "no"), flush=True)
+
+    phases, results = {}, []
+    began = time.monotonic()
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
+        linting = pool.submit(phase, "lint", lint, phases)
+        built = phase("build", ["tools/build --build-tests"], phases)
+        results += built
+        if built[0][1] == 0:
+            unit = pool.submit(phase, "unit", after_build, phases)
+            if probes:
+                results += phase("probes", [probes], phases)
+            results += unit.result()
+        results += linting.result()
+    for directory in ("tools", "harness", ".claude/hooks", "harness/git-hooks"):
+        for name in sorted(os.listdir(os.path.join(WT, directory))):
+            path = os.path.join(directory, name)
+            if not os.path.isfile(os.path.join(WT, path)):
+                continue
+            with open(os.path.join(WT, path), "rb") as f:
+                first = f.readline()
+            if first.startswith(b"#!") and not os.access(os.path.join(WT, path), os.X_OK):
+                results.append((path, 1, "lint: %s has a shebang but is not executable\n" % path))
+            elif b"python3" in first:
+                results.append(step("python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], \"exec\")' " + path))
+            elif b"bash" in first:
+                results.append(step("bash -n " + path))
+    phases["total_s"] = round(time.monotonic() - began, 1)
+    failed = [command for command, status, _ in results if status != 0]
+    for command, status, said in results:
+        if status != 0:
+            print("$ %s\n%s\nmake check: FAILED (status %d): %s" % (command, said.rstrip("\n")[-20000:], status, command), flush=True)
+    for command, status, said in results:
+        if status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
+            print(said.rstrip("\n")[-3000:])
+    os.makedirs(os.path.join(WT, ".build"), exist_ok=True)
+    with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
+        json.dump(phases, f)
+    print("make check: phases %s" % json.dumps(phases, sort_keys=True))
+    print("make check: %s" % ("ok" if not failed else "FAILED: " + "; ".join(failed)))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

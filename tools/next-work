@@ -21,6 +21,12 @@ BACKLOG = os.path.join(ROOT, "BACKLOG.md")
 LINE = re.compile(r"^- \[( |x|!)\] (area|baseline|fix|fuzz|app) (\S+)(?: after=(\S+))? -- (.*)$")
 
 
+def milestone(lines):
+    """The number of the milestone in progress: one past the last of the heading `## Completed milestones: ...`."""
+    done = re.findall(r"M(\d+)", ([line for line in lines if line.startswith("## Completed milestones:")] or [""])[0])
+    return max(map(int, done), default=-1) + 1
+
+
 def main():
     args = sys.argv[1:]
     with open(BACKLOG) as f:
@@ -34,8 +40,7 @@ def main():
         lines[found[0]] = "- [x]" + line[5:] if args[0] == "--done" else "- [!]" + line[5:].split(" (stuck: ")[0] + " (stuck: %s)" % " ".join(args[2].split())
         with open(BACKLOG, "w") as f:
             f.write("\n".join(lines))
-        done = re.findall(r"M(\d+)", ([l for l in lines if l.startswith("## Completed milestones:")] or [""])[0])
-        subject = "[M%d][backlog] %s %s" % (max(map(int, done), default=-1) + 1, "Close" if args[0] == "--done" else "Mark stuck", args[1])
+        subject = "[M%d][backlog] %s %s" % (milestone(lines), "Close" if args[0] == "--done" else "Mark stuck", args[1])
         body = "The item landed on main." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
         return subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", subject[:72] + "\n\n" + body]).returncode
     limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
@@ -44,7 +49,7 @@ def main():
     ticked = {m.group(3) for _, m in items if m.group(1) == "x"}
     runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items
                 if m.group(1) == " " and m.group(3).replace("/", "_") not in running and set(filter(None, (m.group(4) or "").split(","))) <= ticked]
-    print(json.dumps({"runnable": runnable[:limit], "running": sorted(running)}))
+    print(json.dumps({"milestone": milestone(lines), "runnable": runnable[:limit], "running": sorted(running)}))
     return 0
 
 

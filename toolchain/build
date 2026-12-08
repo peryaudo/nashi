@@ -231,9 +231,9 @@ Before anything is started the tool checks, and refuses (exit 1) when one does n
   TREE_BYTES, the space `df` reports as available stays at or above a tenth of the file system.
 
 It then detaches a job and returns at once with exit 0. The job runs the build under
-harness/limited (a cgroup that bounds memory to all but 2 GiB of the machine and CPU to the
-compile jobs), with at most `--jobs` compile jobs (default: one per 3 GiB of memory, at most the
-number of cores) and one link job at a time. Every DISK_PERIOD seconds it reads `df` again and
+harness/limited (a cgroup that bounds its memory to the ceiling of all runs, nine tenths of the
+machine, and no CPU), with at most `--jobs` compile jobs (default: one for each core) and one
+link job at a time. Every DISK_PERIOD seconds it reads `df` again and
 stops the build when less than 10% is available. When the build succeeds it compiles a
 hello-world with the built swiftc, runs it, and compares what it printed, builds the Objective-C
 runtime and the standard library of the target, keeps a copy of the compiler (above), and
@@ -367,8 +367,6 @@ GIB = 1 << 30
 TREE_BYTES = 10 * GIB
 FREE_FRACTION = 10  # percent of the file system that stays available (PROMPT.md §4.5)
 DISK_PERIOD = 5
-BYTES_PER_JOB = 3 * GIB
-RESERVED_BYTES = 2 * GIB
 STOP_GRACE = 20
 HELLO_SOURCE = 'let words = ["hello", "world"]\nprint(words.joined(separator: ", ") + " from \\(words.count) words")\n'
 HELLO_OUTPUT = b"hello, world from 2 words\n"
@@ -408,7 +406,7 @@ def memory_bytes():
 
 
 def default_jobs():
-    return max(1, min(cores(), memory_bytes() // BYTES_PER_JOB))
+    return cores()
 
 
 def tool_output(argv, what):
@@ -1081,8 +1079,7 @@ def build_command(root, jobs):
 
 def limited_environment(jobs):
     """The environment of a command run under harness/limited with `jobs` compile jobs."""
-    return dict(os.environ, NASHI_MEM_MAX="%dK" % (max(memory_bytes() - RESERVED_BYTES, GIB) // 1024),
-                NASHI_CPU_QUOTA="%d%%" % (jobs * 100))
+    return dict(os.environ, NASHI_MEM_MAX="%dK" % (memory_bytes() * 9 // 10 // 1024))
 
 
 def build_environment(root, build, jobs):

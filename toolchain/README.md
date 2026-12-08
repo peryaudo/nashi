@@ -560,9 +560,9 @@ swift-driver, benchmarks, compiler-rt, clang-tools-extra or embedded standard li
 The compiler is `$NASHI_TOOLCHAIN_DIR/build/nashi/swift-linux-<arch>/bin/swiftc`. Its driver is
 the one built into the compiler (patch 0017); no swift-driver is built.
 
-The job runs under `harness/limited` in a cgroup that bounds its memory to all but 2 GiB of the
-machine, with one compile job per 3 GiB of memory (at most the number of cores; `--jobs <n>` sets
-another number) and one link job at a time. It writes everything to
+The job runs under `harness/limited` in a cgroup that bounds its memory to nine tenths of the
+machine and no CPU, with one compile job for each core (`--jobs <n>` sets another number) and
+one link job at a time. It writes everything to
 `$NASHI_TOOLCHAIN_DIR/build/nashi-build.log`, and the last line of the log is its exit line:
 
 ```

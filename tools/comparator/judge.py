@@ -727,12 +727,16 @@ def write_atomically(path, text):
         raise
 
 
+# Set by `tools/conform --record --rebaseline`, the nightly's run alone.
+REBASELINE = False
+
+
 def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset()):
     """Bring the lists of passing probes and STATUS.json up to date with a plain run, whose
     results of the areas `target_areas` were written by the build for the Nashi target.
 
     A list only grows by probes that pass; a listed probe that fails stays listed (that is the
-    ratchet), and only a quarantined probe leaves it. Every run writes the list of each set it
+    ratchet), and only a quarantined probe leaves it, but in the nightly's run (REBASELINE). Every run writes the list of each set it
     judged and then STATUS.json, so a STATUS.json without its lists means a list was removed.
     Both are read again under the lock, so runs that overlap in one tree keep each other's work."""
     conformance = os.path.join(root, "conformance")
@@ -741,6 +745,9 @@ def record(root, report, prefix, sets, quarantine, probes, target_areas=frozense
         fcntl.flock(lock, fcntl.LOCK_EX)
         for kind in sets:
             before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
+            if REBASELINE:
+                # The nightly's run: a listed probe under the filter that no longer passes leaves the list.
+                before = {probe_id for probe_id in before if not in_scope(probe_id, prefix)}
             after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
             write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
         areas = read_status(root) or {}
