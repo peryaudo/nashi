@@ -18,6 +18,14 @@ declaration changed. The oracle ran the revised probes again in cycle 39, and th
 the same answers as the run of cycle 38 for every item, including those that speak of a `cancel`
 after the task ended (D1 to D3, D11 to D13, I4, C1, C2, X9).
 
+Revised on 2026-12-08 (ADR-0093): item X8 now names the cause of the two `make check` runs in
+which the record `requests` of `replace_error` took a fourth entry, and holds the task at the gate
+before its third `next()` until the probe's `send(completion:)` has returned. "The gate" under
+"Means of observation" now also covers one call of the probe that delivers an element and then a
+completion. The answer of X8 under "Answers of the oracle run" is the golden of the source before
+this revision; the revised source has no golden until the oracle runs it. No documented behavior,
+no entry of `api-docs/Combine.json`, and no declaration changed.
+
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
 subscribed, what is requested of it and when, what becomes of an element nobody is waiting for,
@@ -212,7 +220,11 @@ probe that both touch is guarded by a lock.
   probe calls to let it through, built on a continuation and a lock. It takes no notice of the
   cancellation of the task. Where the probe makes two calls in a row that the task could answer
   in between, the task is held at the gate ("held"), so that no recorded value depends on which
-  thread ran first.
+  thread ran first. The same holds for one call of the probe that makes the chain deliver an
+  element and then a completion, as `send(completion: .failure(...))` does through
+  `replaceError(with:)`: the element resumes the task while the probe's thread has still to
+  deliver the completion, so a `next()` that follows that element is taken only after the probe's
+  call has returned and the probe has opened the gate (X8).
 - "The manual upstream": a publisher of the probe, a class, with output `Int` and failure `Never`
   ("the failing manual upstream": failure the error). It appends `subscribe` to its log for every
   `receive(subscriber:)`, keeps each subscriber, and hands each a subscription of the probe that
@@ -529,10 +541,30 @@ each step.
   (`true`).
 - X7. `eraseToAnyPublisher()` in front: `[1, 2].publisher.eraseToAnyPublisher().values` looped
   over (`1`, `2`, `done`); the same with `setFailureType(to: TheError.self)` and `for try await`.
-- X8. A failure turned into an element: a subject that can fail, `.replaceError(with: -1)` and
-  the request log, `.values` (non-throwing); the probe sends 1 after the first request and
-  `send(completion: .failure(.first))` after the second: the outcome log of three calls (`1`,
-  `-1`, `nil`).
+- X8. A failure turned into an element: a `PassthroughSubject<Int, TheError>`,
+  `.replaceError(with: -1)` and the request log, `.values` (non-throwing), the iterator made in
+  the task; the probe waits for the first request and sends 7, waits for the second request and
+  the first outcome, and calls `send(completion: .failure(.first))`. The task, held at the gate
+  after its second outcome, takes its third `next()` only once that call has returned and the
+  probe has opened the gate; the probe then waits for `done`. Recorded: the outcome log of the
+  three calls and `done` (`7`, `-1`, `nil`, `done`; `7`, `-1`, `pending`) under the key
+  `outcomes`, and the request log under the key `requests` (`subscription`, `request max(1)`,
+  `request max(1)`: the third call, made after the end, asks for nothing, as E3 shows for the
+  manual upstream; a third `request max(1)`).
+  Cause of the revision: [replaceError] (summarized in `docs/spec/Combine/Filtering.md`) makes
+  the operator answer an upstream failure with the element it was given and then a normal end,
+  so the one call `send(completion:)` on the probe's thread delivers two events to the iterator's
+  subscriber, one after the other. The element resumes the pending second `next()`, and the
+  source before this revision let the task call `next()` a third time at once. That third call
+  runs on the task's thread while the probe's thread is between the element and the end: if it
+  comes after the end it returns `nil` without a request (three entries in `requests`, as the
+  golden records); if it comes before, the subscriber is still subscribed and the call asks the
+  upstream for `max(1)`, which the request log records as a fourth entry. `outcomes` is the same
+  either way, since the end answers that call with `nil`. Which thread runs first is decided by
+  the host's scheduling, so under machine load one tree gives both records (ADR-0093); no code
+  can close the window, because the element must resume the waiter before the end is delivered.
+  Unspecified: confirm with a probe (the revised source): whether a `next()` made after the end
+  that `replaceError` delivered requests anything (three entries in `requests`; four).
 - X9. `handleEvents(receiveCancel:)` on a subject in front of `values`, the task cancelled with a
   `next()` pending: whether the closure ran (as C1, through a public publisher, the probe
   waiting for the `cancel` entry itself and the task held after the outcome) and the outcome.
@@ -599,7 +631,10 @@ is named in parentheses. The implementation follows every answer below.
   (copies share one subscription), `iterator_between_tasks`, `beside_sink`.
 - X1 to X9: `filter_example`, `future_success`, `future_failure`, `deferred_count` (0, 1, 1),
   `published_property`, `buffer_in_front`, `reduce`, `map_loop`, `contains`, `erased`,
-  `erased_throwing`, `replace_error`, `handle_events_cancel`.
+  `erased_throwing`, `replace_error`, `handle_events_cancel`. The golden of `replace_error` is of
+  the source before the revision of 2026-12-08 (third `next()` not held): `outcomes` `7`, `-1`,
+  `nil`, `done`; `requests` `subscription`, `request max(1)`, `request max(1)`. The revised
+  source of X8 is under "Not probed" until the oracle gives it a golden.
 
 ## Boundaries and interactions of each symbol
 
@@ -695,3 +730,9 @@ settle the case are named.
 - Elements delivered by the upstream from a thread other than the probe's while the task is
   between two calls of `next()`, not held: the answer depends on which ran first. Every item
   that sends without a pending `next()` holds the task.
+- A `next()` taken while the sending thread is between an element and the completion that
+  follows it (X8 before its revision): whether it requests depends on which thread ran first, so
+  no golden can hold it (R65). Every item in which one call of the probe delivers an element and
+  then a completion holds the task after that element. Until the oracle runs the revised X8,
+  its record `requests` is not probed either; the inputs that settle it are the revised source
+  of X8: three agreeing oracle runs of it.
