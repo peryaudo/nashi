@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_japanese",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"Heisei 13-09-09\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "148bfaa370c453e9f2ca86ea9c94f61a5a1da1af8066400139b608b199d21327"
+}

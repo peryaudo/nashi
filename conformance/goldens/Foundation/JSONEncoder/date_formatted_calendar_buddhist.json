@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_buddhist",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"BE 2544-09-09\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b98959154c7e189ac86145a02da602b5922e9d023916766a0e6c4db96256f58"
+}

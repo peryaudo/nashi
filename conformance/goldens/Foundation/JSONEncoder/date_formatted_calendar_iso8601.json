@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_iso8601",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AD 2001-09-09\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c093404592715aa1af536b2f3777a932be065d40ddc6bf2b3ed4b4c94b0b1c6"
+}

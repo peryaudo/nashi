@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_persian",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AP 1380-06-18\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f31cba07394502f72f2e3fc71fc448c3174e1a1603fa8be1646012f931b85ef"
+}

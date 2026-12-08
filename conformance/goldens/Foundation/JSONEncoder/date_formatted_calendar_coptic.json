@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_coptic",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"ERA1 1717-13-04\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae5f6d11f4c34e96940c4876c9c455a3de11a8972c39305b81531c3b68a95fd5"
+}

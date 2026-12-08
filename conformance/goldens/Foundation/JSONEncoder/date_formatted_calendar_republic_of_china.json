@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_republic_of_china",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"Minguo 90-09-09\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d537b2303ff66a0ed00cb01460b8941866c1978fb9ca93140721c72ae2f497d9"
+}

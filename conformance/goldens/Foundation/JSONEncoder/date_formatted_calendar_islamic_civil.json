@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_islamic_civil",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AH 1422-06-20\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d39a8f7da0f635679ac9e7aa52e6e4b322efd8182a20e1548113f0aaeabcd53b"
+}

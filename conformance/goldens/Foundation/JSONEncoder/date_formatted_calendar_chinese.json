@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_chinese",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"78 18-07-22\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "621f08344033aaf7a3f124245d999db5e1cd459aa13d8eb8f6dfc9fd488b28c8"
+}

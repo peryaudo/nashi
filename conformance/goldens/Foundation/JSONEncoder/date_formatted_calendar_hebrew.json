@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/JSONEncoder/date_formatted_calendar_hebrew",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[\"AM 5761-12-21\"]"
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bf454c981e7a8aa44a3baf6ea239c1758370a87a283e6a5ce6f88e840118d4b"
+}
