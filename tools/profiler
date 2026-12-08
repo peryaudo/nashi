@@ -12,7 +12,9 @@ Code's transcripts of this repository and /proc, and writes only its utilization
 Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
   <session>.jsonl                                       a session: the supervisor
   <session>/subagents/workflows/wf_<run>/agent-<id>.jsonl   an agent of one workflow run
-  <session>/subagents/agent-<id>.jsonl                  an agent started outside a workflow
+  <session>/subagents/agent-<id>.jsonl                  an agent the supervisor started itself, outside a
+                                                        workflow (the planner, a one-off runner): counted in
+                                                        the supervisor's row
   agent-<id>.meta.json beside each gives "agentType".
 
 A loop is one workflow run: the directory wf_<run> groups its agents (verified on this host), so
@@ -363,7 +365,8 @@ class Profiler:
                 elif "workflows" in rel:
                     groups.setdefault(rel[rel.index("workflows") + 1], []).append(a)
                 else:
-                    groups.setdefault("outside workflows, session " + rel[0][:8], []).append(a)
+                    # An agent the supervisor started itself (the planner, a one-off runner) belongs to it.
+                    sessions.append(a)
             loops = []
             for run, agents in groups.items():
                 item = next((a.item for a in agents if a.item), None)
@@ -390,7 +393,8 @@ class Profiler:
                     for k, v in row.items():
                         mine[k] += v
             total["util"] = self.machine.average(since, now) if since else None
-            supervisor = self.summary("supervisor (sessions, since the oldest loop shown)", sessions, now, since)
+            supervisor = self.summary("supervisor and the agents it starts itself (since the oldest loop shown)",
+                                      sessions, now, since)
             return {"now": now, "total": total, "supervisor": supervisor, "loops": loops[:100],
                     "machine": self.machine.series()}
 
