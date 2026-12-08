@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_turn_east",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [946609200.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [946650600.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [319671932400.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [319671963000.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [946686600.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [946695600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afefdea34db4cffd4b7f5ea1eaed4bc18da5816aff302fba034ba9a32bb03dc1"
+}

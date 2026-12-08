@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_hebrew",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [317786630400.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [317819894400.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [319332931200.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [319366022400.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [319396608000.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [317756044800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b37bd14dab02cca1c39e0b67d88845327a4de4e9cd2b352f1ab025b64eb1d50"
+}

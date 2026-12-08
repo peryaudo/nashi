@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_buddhist",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [318329308800.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [318360844800.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [316719849600.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [316751385600.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [316783008000.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [318297772800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b41b20f382e5f42e80cda011a4aa5f60df246c3ef46dbc637e082984c8ce7131"
+}

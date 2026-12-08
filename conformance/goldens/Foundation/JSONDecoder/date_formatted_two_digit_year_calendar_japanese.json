@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_japanese",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [1529020800.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [1560556800.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [3075321600.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [3106944000.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [3138480000.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [4653158400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f704a2b2aaf875febef2a1aa447fe4168868a06e9639be669e82a317587c648a"
+}

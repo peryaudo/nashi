@@ -1,0 +1,508 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_all_years_utc",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [961070400.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [992606400.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [1024142400.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [1055678400.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [1087300800.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [1118836800.0]
+    },
+    {
+      "key": "006",
+      "kind": "value",
+      "value": [1150372800.0]
+    },
+    {
+      "key": "007",
+      "kind": "value",
+      "value": [1181908800.0]
+    },
+    {
+      "key": "008",
+      "kind": "value",
+      "value": [1213531200.0]
+    },
+    {
+      "key": "009",
+      "kind": "value",
+      "value": [1245067200.0]
+    },
+    {
+      "key": "010",
+      "kind": "value",
+      "value": [1276603200.0]
+    },
+    {
+      "key": "011",
+      "kind": "value",
+      "value": [1308139200.0]
+    },
+    {
+      "key": "012",
+      "kind": "value",
+      "value": [1339761600.0]
+    },
+    {
+      "key": "013",
+      "kind": "value",
+      "value": [1371297600.0]
+    },
+    {
+      "key": "014",
+      "kind": "value",
+      "value": [1402833600.0]
+    },
+    {
+      "key": "015",
+      "kind": "value",
+      "value": [1434369600.0]
+    },
+    {
+      "key": "016",
+      "kind": "value",
+      "value": [1465992000.0]
+    },
+    {
+      "key": "017",
+      "kind": "value",
+      "value": [1497528000.0]
+    },
+    {
+      "key": "018",
+      "kind": "value",
+      "value": [1529064000.0]
+    },
+    {
+      "key": "019",
+      "kind": "value",
+      "value": [1560600000.0]
+    },
+    {
+      "key": "020",
+      "kind": "value",
+      "value": [1592222400.0]
+    },
+    {
+      "key": "021",
+      "kind": "value",
+      "value": [1623758400.0]
+    },
+    {
+      "key": "022",
+      "kind": "value",
+      "value": [1655294400.0]
+    },
+    {
+      "key": "023",
+      "kind": "value",
+      "value": [1686830400.0]
+    },
+    {
+      "key": "024",
+      "kind": "value",
+      "value": [1718452800.0]
+    },
+    {
+      "key": "025",
+      "kind": "value",
+      "value": [1749988800.0]
+    },
+    {
+      "key": "026",
+      "kind": "value",
+      "value": [1781524800.0]
+    },
+    {
+      "key": "027",
+      "kind": "value",
+      "value": [1813060800.0]
+    },
+    {
+      "key": "028",
+      "kind": "value",
+      "value": [1844683200.0]
+    },
+    {
+      "key": "029",
+      "kind": "value",
+      "value": [1876219200.0]
+    },
+    {
+      "key": "030",
+      "kind": "value",
+      "value": [1907755200.0]
+    },
+    {
+      "key": "031",
+      "kind": "value",
+      "value": [1939291200.0]
+    },
+    {
+      "key": "032",
+      "kind": "value",
+      "value": [1970913600.0]
+    },
+    {
+      "key": "033",
+      "kind": "value",
+      "value": [2002449600.0]
+    },
+    {
+      "key": "034",
+      "kind": "value",
+      "value": [2033985600.0]
+    },
+    {
+      "key": "035",
+      "kind": "value",
+      "value": [2065521600.0]
+    },
+    {
+      "key": "036",
+      "kind": "value",
+      "value": [2097144000.0]
+    },
+    {
+      "key": "037",
+      "kind": "value",
+      "value": [2128680000.0]
+    },
+    {
+      "key": "038",
+      "kind": "value",
+      "value": [2160216000.0]
+    },
+    {
+      "key": "039",
+      "kind": "value",
+      "value": [2191752000.0]
+    },
+    {
+      "key": "040",
+      "kind": "value",
+      "value": [2223374400.0]
+    },
+    {
+      "key": "041",
+      "kind": "value",
+      "value": [2254910400.0]
+    },
+    {
+      "key": "042",
+      "kind": "value",
+      "value": [2286446400.0]
+    },
+    {
+      "key": "043",
+      "kind": "value",
+      "value": [2317982400.0]
+    },
+    {
+      "key": "044",
+      "kind": "value",
+      "value": [2349604800.0]
+    },
+    {
+      "key": "045",
+      "kind": "value",
+      "value": [2381140800.0]
+    },
+    {
+      "key": "046",
+      "kind": "value",
+      "value": [2412676800.0]
+    },
+    {
+      "key": "047",
+      "kind": "value",
+      "value": [2444212800.0]
+    },
+    {
+      "key": "048",
+      "kind": "value",
+      "value": [2475835200.0]
+    },
+    {
+      "key": "049",
+      "kind": "value",
+      "value": [2507371200.0]
+    },
+    {
+      "key": "050",
+      "kind": "value",
+      "value": [-616852800.0]
+    },
+    {
+      "key": "051",
+      "kind": "value",
+      "value": [-585316800.0]
+    },
+    {
+      "key": "052",
+      "kind": "value",
+      "value": [-553694400.0]
+    },
+    {
+      "key": "053",
+      "kind": "value",
+      "value": [-522158400.0]
+    },
+    {
+      "key": "054",
+      "kind": "value",
+      "value": [-490622400.0]
+    },
+    {
+      "key": "055",
+      "kind": "value",
+      "value": [-459086400.0]
+    },
+    {
+      "key": "056",
+      "kind": "value",
+      "value": [-427464000.0]
+    },
+    {
+      "key": "057",
+      "kind": "value",
+      "value": [-395928000.0]
+    },
+    {
+      "key": "058",
+      "kind": "value",
+      "value": [-364392000.0]
+    },
+    {
+      "key": "059",
+      "kind": "value",
+      "value": [-332856000.0]
+    },
+    {
+      "key": "060",
+      "kind": "value",
+      "value": [-301233600.0]
+    },
+    {
+      "key": "061",
+      "kind": "value",
+      "value": [-269697600.0]
+    },
+    {
+      "key": "062",
+      "kind": "value",
+      "value": [-238161600.0]
+    },
+    {
+      "key": "063",
+      "kind": "value",
+      "value": [-206625600.0]
+    },
+    {
+      "key": "064",
+      "kind": "value",
+      "value": [-175003200.0]
+    },
+    {
+      "key": "065",
+      "kind": "value",
+      "value": [-143467200.0]
+    },
+    {
+      "key": "066",
+      "kind": "value",
+      "value": [-111931200.0]
+    },
+    {
+      "key": "067",
+      "kind": "value",
+      "value": [-80395200.0]
+    },
+    {
+      "key": "068",
+      "kind": "value",
+      "value": [-48772800.0]
+    },
+    {
+      "key": "069",
+      "kind": "value",
+      "value": [-17236800.0]
+    },
+    {
+      "key": "070",
+      "kind": "value",
+      "value": [14299200.0]
+    },
+    {
+      "key": "071",
+      "kind": "value",
+      "value": [45835200.0]
+    },
+    {
+      "key": "072",
+      "kind": "value",
+      "value": [77457600.0]
+    },
+    {
+      "key": "073",
+      "kind": "value",
+      "value": [108993600.0]
+    },
+    {
+      "key": "074",
+      "kind": "value",
+      "value": [140529600.0]
+    },
+    {
+      "key": "075",
+      "kind": "value",
+      "value": [172065600.0]
+    },
+    {
+      "key": "076",
+      "kind": "value",
+      "value": [203688000.0]
+    },
+    {
+      "key": "077",
+      "kind": "value",
+      "value": [235224000.0]
+    },
+    {
+      "key": "078",
+      "kind": "value",
+      "value": [266760000.0]
+    },
+    {
+      "key": "079",
+      "kind": "value",
+      "value": [298296000.0]
+    },
+    {
+      "key": "080",
+      "kind": "value",
+      "value": [329918400.0]
+    },
+    {
+      "key": "081",
+      "kind": "value",
+      "value": [361454400.0]
+    },
+    {
+      "key": "082",
+      "kind": "value",
+      "value": [392990400.0]
+    },
+    {
+      "key": "083",
+      "kind": "value",
+      "value": [424526400.0]
+    },
+    {
+      "key": "084",
+      "kind": "value",
+      "value": [456148800.0]
+    },
+    {
+      "key": "085",
+      "kind": "value",
+      "value": [487684800.0]
+    },
+    {
+      "key": "086",
+      "kind": "value",
+      "value": [519220800.0]
+    },
+    {
+      "key": "087",
+      "kind": "value",
+      "value": [550756800.0]
+    },
+    {
+      "key": "088",
+      "kind": "value",
+      "value": [582379200.0]
+    },
+    {
+      "key": "089",
+      "kind": "value",
+      "value": [613915200.0]
+    },
+    {
+      "key": "090",
+      "kind": "value",
+      "value": [645451200.0]
+    },
+    {
+      "key": "091",
+      "kind": "value",
+      "value": [676987200.0]
+    },
+    {
+      "key": "092",
+      "kind": "value",
+      "value": [708609600.0]
+    },
+    {
+      "key": "093",
+      "kind": "value",
+      "value": [740145600.0]
+    },
+    {
+      "key": "094",
+      "kind": "value",
+      "value": [771681600.0]
+    },
+    {
+      "key": "095",
+      "kind": "value",
+      "value": [803217600.0]
+    },
+    {
+      "key": "096",
+      "kind": "value",
+      "value": [834840000.0]
+    },
+    {
+      "key": "097",
+      "kind": "value",
+      "value": [866376000.0]
+    },
+    {
+      "key": "098",
+      "kind": "value",
+      "value": [897912000.0]
+    },
+    {
+      "key": "099",
+      "kind": "value",
+      "value": [929448000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "518f449fe37f462a33e3637c4519de6af894d473e49106732f603a739a9c9a65"
+}

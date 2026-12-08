@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_trailing_whitespace_zwsp",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [1709596800.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [1709596800.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [1709596800.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [1709596800.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": "dataCorrupted [Index 0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92b54eba7134baa192ed71cbe701cb50ae2ec0680369646a3567aedbff0acf47"
+}

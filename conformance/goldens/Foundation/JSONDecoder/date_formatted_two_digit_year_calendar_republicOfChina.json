@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_republicOfChina",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [316877616000.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [316909238400.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [318424003200.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [318455539200.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [318487075200.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [316846080000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd341b526c99c9db81cce98e3e5b0b10f7dac16c756b78ab4b99a3299dfde5f4"
+}

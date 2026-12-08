@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_persian",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [317200320000.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [317231856000.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [318746620800.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [318778156800.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [318809692800.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [317168784000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e454896a0dee09374907e24b69995388fcfd6c11ba773d4a69d542b1771237b"
+}

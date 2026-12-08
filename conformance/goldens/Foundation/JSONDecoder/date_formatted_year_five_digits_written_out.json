@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_year_five_digits_written_out",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [1709596800.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [316490112000.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [952214400.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [2498515200.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [-625708800.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [920592000.0]
+    },
+    {
+      "key": "006",
+      "kind": "value",
+      "value": [319677408000.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7bbfbc6be7a591f0249e955876bf14ea42be3984686818c0a4d5d4f951d5538"
+}

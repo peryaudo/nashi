@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/JSONDecoder/date_formatted_two_digit_year_calendar_islamicCivil",
+  "records": [
+    {
+      "key": "000",
+      "kind": "value",
+      "value": [318745670400.0]
+    },
+    {
+      "key": "001",
+      "kind": "value",
+      "value": [318776342400.0]
+    },
+    {
+      "key": "002",
+      "kind": "value",
+      "value": [317184249600.0]
+    },
+    {
+      "key": "003",
+      "kind": "value",
+      "value": [317214835200.0]
+    },
+    {
+      "key": "004",
+      "kind": "value",
+      "value": [317245420800.0]
+    },
+    {
+      "key": "005",
+      "kind": "value",
+      "value": [318715084800.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ce15e6221a3fa0a1fd32da3b3cdfd203aefa4354af3404a4b0e5ce61aaf4cb"
+}
