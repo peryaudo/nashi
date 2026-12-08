@@ -296,6 +296,13 @@ Text and encoded forms
   1..<8 (`codable_decode_overlapping`); ranges in descending order (10 length 2, then 1 length
   2) give 1..<3, 10..<12 (`codable_decode_unsorted`); neither throws. The key order without
   `.sortedKeys` has no golden: the oracle's three runs did not agree (`quarantine.txt`).
+- Without `.sortedKeys`, the encoding of 5, 6, 20 is 66 bytes long; decoded, its one top key is
+  `indexes`, holding two objects whose keys are `length` and `location`: length 2 location 5,
+  then length 1 location 20 (`codable_json_unsorted_contents`). The golden records no key
+  order; 66 is the length of the form with no whitespace, which the implementation writes.
+- `IndexSet` builds as `SetAlgebra`, `BidirectionalCollection`, `Hashable`, `Codable`,
+  `Sendable`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `CustomReflectable`
+  and `ExpressibleByArrayLiteral` together (`compile_conformances_IndexSet_unbridged`).
 - Decoding the JSON array `[1, 2, 3]` as an `IndexSet` throws (`codable_decode_wrong_shape`),
   and the error is `DecodingError.typeMismatch` (`codable_decode_wrong_shape_error`).
 - The mirror of `S` has one child labeled `ranges` (`mirror_children`); the empty set's mirror

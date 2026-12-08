@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/IndexSet/codable_json_unsorted_contents",
+  "records": [
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 66
+    },
+    {
+      "key": "topKeys",
+      "kind": "value",
+      "value": ["indexes"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        ["length=2", "location=5"],
+        ["length=1", "location=20"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aea7973b02842f343f5adc9554c9c7b8733f3c7daafd9d8db6143f5730ee3ae5"
+}
