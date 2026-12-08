@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/w10_mutable_array_root_binary_bytes",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14770a9efcb10c9adf6d742541004ee3f8110b6aa50a099338071d0c62e795c2"
+}
