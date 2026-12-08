@@ -119,7 +119,11 @@ O-G splits at the first colon; O-H reads undecodable path text as empty; O-I run
 remove_dot_segments of RFC 3986 section 5.2.4 as written. The probes
 `init_filePath_decomposition_*` call `decomposedStringWithCanonicalMapping`, which the target
 did not declare (build error on the target); `Sources/Foundation/String/StringNormalization.swift`
-declares it from the standard library's normalization form D.
+declares it: a scalar in the canonical-decomposable set of the copy's character bitmaps
+(`_FoundationCShims`) takes its decomposition by the standard library's normalization form D, any
+other scalar is kept, and combining marks are put in canonical order. The bitmap and the oracle
+agree on every scalar of the twelve goldens, where form D alone also changes U+105C9 and U+105E4
+(`init_filePath_decomposition_10000_13FFF`, whose `nfdChanged` lists neither).
 
 Where the exported type is read to differ from the oracle. [SF-U] fixes the implementation class
 outside the framework build to the one of [SF-I]. For each group of "Observed" this is what the
@@ -770,7 +774,10 @@ probes below on other input text.
 ## State on the target
 
 The area is not yet listed in `conformance/TARGET_AREAS.txt`; the unit that makes its probes
-pass on the target adds the line. Listing it now makes six probes of `PASSING.txt` fail on the
+pass on the target adds the line. With the line added for one run (`make conform
+FILTER=Foundation/URL`, 2026-12-08, after the changes of ADR-0068 and the bitmap-based
+decomposition above), 1432 of the 1438 public probes pass on the target, the 41 of "Observed" and
+the 72 of "Settled by the second run" among them; the six that fail are the six below. Listing it now makes six probes of `PASSING.txt` fail on the
 target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the five
 `codable_plist_shape_*` probes call `PropertyListSerialization` (BACKLOG
 `Foundation/PropertyListSources`) and `compile_URL_reference_type` needs `NSURL`
