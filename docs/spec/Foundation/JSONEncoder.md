@@ -556,7 +556,16 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   records `05.5|05.56|05.568`. The ties and the dates before 1970 are probed in
   `date_formatted_fraction_tie_after_1970` (1.0625 s, 1.9995 s), `date_formatted_fraction_tie_before_1970`
   (-1.0625 s, -1.9995 s) and `date_formatted_fraction_negative_rounds` (-1.9996 s, -1.2344 s), all under
-  `yyyy-MM-dd HH:mm:ss.SSS`; their goldens come from the oracle. Ties go away from zero (`rounded()`), the least assumption.
+  `yyyy-MM-dd HH:mm:ss.SSS`. Their goldens (iOS simulator) record `00:00:01.063` and
+  `00:00:02.000` after 1970, `23:59:58.938` for -1.0625 s and `23:59:58.000` for -1.9995 s
+  before it, and `23:59:58.000` and `23:59:58.766` for -1.9996 s and -1.2344 s. These match the
+  arithmetic of `CFDateFormatterCreateStringWithAbsoluteTime` in Apple's official OSS
+  (swift-corelibs-foundation, `CFDateFormatter.c`): the 1970 offset is added to the interval
+  since the reference date in seconds, the sum is scaled to milliseconds, half a millisecond is
+  added, and ICU floors the result. Nashi's `string(from:)` does the same. A tie therefore goes
+  up at 1.0625 s and -1.0625 s, whose doubles are exact. At -1.9995 s the rounding of the double
+  in seconds puts the instant just below the tie, so it becomes -2.000 s. Adding the offset in
+  milliseconds instead gives 58.001 there, which the golden contradicts.
 - `DateFormatter` declares no initializer of its own; it inherits `init()` and the required
   `init(coder:)` from `Formatter`.
 - The classes carry Apple's Objective-C names, `NSFormatter` and `NSDateFormatter`: the compiler

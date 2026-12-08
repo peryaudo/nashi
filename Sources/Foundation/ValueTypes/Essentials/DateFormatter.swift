@@ -66,10 +66,11 @@ open class DateFormatter: Formatter {
         swift_ucal_setAttribute(weeks, UCAL_FIRST_DAY_OF_WEEK, Int32(calendar.firstWeekday))
         swift_ucal_setAttribute(weeks, UCAL_MINIMAL_DAYS_IN_FIRST_WEEK, Int32(calendar.minimumDaysInFirstWeek))
         swift_udat_setCalendar(format, weeks)
-        // ICU drops a fraction of a millisecond; the simulator rounds it to the nearest one
-        // (goldens of Foundation/JSONEncoder/date_formatted_fraction_rounds and
-        // Foundation/DateFormatter/string_from_fraction_*), as ICUDateFormat.string(from:) does.
-        let instant = date.timeIntervalSinceReferenceDate * 1000 + 978_307_200_000 + 0.5
+        // ICU drops a fraction of a millisecond. As CFDateFormatterCreateStringWithAbsoluteTime
+        // (swift-corelibs-foundation, CFDateFormatter.c) does, the 1970 offset is added in seconds
+        // before scaling and half a millisecond after (goldens of Foundation/JSONEncoder
+        // date_formatted_fraction_* and Foundation/DateFormatter/string_from_fraction_*).
+        let instant = (date.timeIntervalSinceReferenceDate + 978_307_200) * 1000 + 0.5
         var buffer = [UChar](repeating: 0, count: 64)
         var length = swift_udat_format(format, instant, &buffer, Int32(buffer.count), nil, &status)
         if status == U_BUFFER_OVERFLOW_ERROR {
