@@ -2,7 +2,7 @@
 import Foundation
 import ProbeKit
 
-func probe_Foundation_JSONDecoder_date_formatted_date_formatted_japanese_era_past_end(_ r: Recorder) {
+func probe_Foundation_JSONDecoder_date_formatted_japanese_era_past_end(_ r: Recorder) {
     func attempt(_ body: () throws -> Any) -> Any {
         func path(_ context: DecodingError.Context) -> String {
             "[" + context.codingPath.map { $0.stringValue }.joined(separator: "/") + "]"

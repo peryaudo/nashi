@@ -270,8 +270,8 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   `..._era_year_zero` (year 0 of Heisei, Reiwa, Taisho, Meiji), `..._era_past_end` (years past an
   era's end) and `..._era_leap_day` (`02-29` in years 0, 1 and 4 of Heisei and 0, 1 and 2 of Reiwa,
   where year 0 and year 1 differ in being leap years). None of the four has a golden yet: each
-  declares `probe_Foundation_JSONDecoder_date_formatted_date_formatted_...`, not the function its
-  path names, so the behavior stays unrecorded until the probes are fixed and the oracle runs them. [CF]'s ambiguous-year strategy is a CoreFoundation
+  were first written with a wrong function name (fixed); the oracle has yet to record them.
+  [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
 - The Chinese calendar [CF] alone decides here; the public probes
