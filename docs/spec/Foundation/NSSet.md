@@ -1399,9 +1399,22 @@ What the goldens answer:
 - Removing members leaves the buckets as they are, and later additions grow the table by the live
   count (`a2_added*_removed_to*_then_to*_order`).
 
-The probes `a2_mset_objects_{7,12,13,21}_order` have no golden: the oracle run recorded none for
-them. What `NSMutableSet(objects:count:)` gives is unsettled; the build gives the order of
-`NSMutableSet(array:)` of the same objects. A golden of those probes settles it.
+The probes `a2_mset_objects_{7,12,13,21}_order` (and the holdout ones of the same kind) had no
+golden: they passed an `[NSNumber]` to the pointer parameter, which does not type-check. They now
+go through an `[AnyObject]` and `withUnsafeBufferPointer`, as the NSArray probes do. What
+`NSMutableSet(objects:count:)` gives is unsettled until the oracle records them; the build gives
+the order of `NSMutableSet(array:)` of the same objects.
+
+Cells of the construction-order domain with no golden yet (probes added, awaiting an oracle run;
+the build's answers for them are guesses, not recorded behavior):
+
+- `mutableCopy()` of a mutable set filled by `add(_:)` (`a2_mset_added_mutablecopy_*`), against
+  `copy()` of the same set, which is recorded to keep the source's table.
+- Removal from a counted set (`a2_counted_added*_removed_to*_order`, and `..._then_to*_order` for
+  later growth), against the same sequences on `NSMutableSet`.
+- `copy()` and `mutableCopy()` of a counted set after removals
+  (`a2_counted_added*_removed_to*_{copy,mutablecopy}_order`); the recorded counted copies cover
+  only a set that was added to.
 
 ## Ended the process
 

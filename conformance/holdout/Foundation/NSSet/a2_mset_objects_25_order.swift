@@ -7,7 +7,7 @@ import ProbeKit
 private func key(_ a: [Any]) -> [String] { a.map { ($0 as? NSNumber)?.stringValue ?? "?" } }
 
 func probe_Foundation_NSSet_a2_mset_objects_25_order(_ r: Recorder) {
-    let a = (1...25).map { NSNumber(value: $0) }
-    let s = NSMutableSet(objects: a, count: a.count)
+    let a: [AnyObject] = (1...25).map { NSNumber(value: $0) }
+    let s = a.withUnsafeBufferPointer { NSMutableSet(objects: $0.baseAddress!, count: $0.count) }
     r.record("order", key(s.allObjects))
 }
