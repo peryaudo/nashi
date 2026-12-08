@@ -46,7 +46,7 @@ public struct CharacterSet: Sendable {
         case .decimalDigits:
             return assignedScalar(scalar)?.properties.generalCategory == .decimalNumber
         case .letters:
-            return isLetterOrMark(scalar)
+            return isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
         }
     }
 }

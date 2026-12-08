@@ -35,3 +35,13 @@ func assignedScalar(_ value: UInt32) -> Unicode.Scalar? {
 func mappingOnTarget(_ mapped: String) -> String? {
     mapped.unicodeScalars.allSatisfy(isAssignedOnTarget) ? mapped : nil
 }
+
+/// The letters of the target's data stop short of the standard library's for the scalars of
+/// version 16.0: of the 5185 that version added, which the goldens of A38 record whole (O-Y),
+/// the Todhri letters U+105C0 to U+105F3 alone are in no set (`a38_age16_897_to_1378C`).
+private let lettersAddedIn16LeftOut: ClosedRange<UInt32> = 0x105C0...0x105F3
+
+/// Whether `letters` of the target leaves out a scalar the standard library holds a letter.
+func isLetterLeftOutOnTarget(_ scalar: UInt32) -> Bool {
+    lettersAddedIn16LeftOut.contains(scalar)
+}

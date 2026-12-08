@@ -1576,7 +1576,8 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   230). Open answers, each scalar on its own: (a) the 16.0 properties (a mark joins `"a"`
   and reorders by its class, digits are in `.decimalDigits`, letters in `.letters`, the cased
   letters have partners and fold); (b) the target predates 16.0 for it, as for 17.0 (O-V);
-  (c) a mix. The records over the 52 can be read against A32.
+  (c) a mix. The records over the 52 can be read against A32. Answered in O-Y: (a), but for
+  the Todhri letters in `letters` and the order of marks of class zero.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
@@ -2014,6 +2015,29 @@ the item names unless stated.
     (`a37_age16_changed_reorder_overlay`, `a37_age16_changed_reorder_acute`). Nashi's build
     gives all of these as it was.
 
+- O-Y. What A38 recorded (eighth run), over the 5185 scalars of age 16.0.
+  - Case and sets (`a38_age16_897_to_1378C` and the four other `a38_age16_<first>_to_<last>`).
+    The case members, case folding, `.decimalDigits` and `.whitespaces` are those of 16.0 for
+    every scalar, the 52 of A32 among them (the Garay capitals U+10D50 to U+10D65 lowercase to
+    U+10D70 to U+10D85; the Garay digits U+10D40 to U+10D49 are in `.decimalDigits`). `letters` holds every letter and mark of 16.0 except the Todhri letters
+    U+105C0 to U+105F3, which it leaves out though 16.0 makes them Lo; no other set holds them
+    and the case members leave them as they are. Nashi takes the standard library's 16.0
+    properties and leaves U+105C0 to U+105F3 out of `letters` (`StringUnicodeData.swift`).
+  - Composed sequences (`a38_age16_composed_at_0_after_a`, `..._at_1_after_a`,
+    `a38_age16_composed_sequences_c_then_a`). The marks of 16.0 join `"a"` and nothing else
+    does, as the standard library's Grapheme_Extend gives, the spacing vowel signs U+113B8,
+    U+113C2, U+113C5, U+113C7 to U+113C9 of Tulu-Tigalari and U+1611E to U+16129 of Gurung
+    Khema among them.
+  - Canonical order (`a38_age16_reorder_overlay`, `a38_age16_reorder_acute`). `"a"`, `c`, `m`
+    compares `orderedSame` with `"a"`, `m`, `c` for every mark `c` of class 0 that joins `"a"`
+    (U+10EFC, U+113B8, U+113BB to U+113C0, U+113D2, U+113E1, U+11F5A, U+1611E to U+16129 and
+    others), for U+0334 and U+0301 alike, and for a mark of another class as its class against
+    1 or 230 orders it. A mark of class 0 after a mark of a higher class moves before it, as
+    `CFUniCharPrioritySort` of `CFUnicodeDecomposition.c` (swiftlang/swift-corelibs-foundation)
+    sorts every character after the leading ones of class 0; Nashi's ordering does the same
+    (`StringComparison.swift`). Unicode's canonical ordering, which never moves a character
+    across one of class 0, is not what the target does.
+
 ## Ended the process
 
 Source: [Or47]. Recorded as RULEBOOK R64 and R66 require: the call, its receiver, the inputs,
@@ -2160,8 +2184,8 @@ R62).
   (A34): unassigned for case, the three sets and case folding, and for composed sequences and
   canonical order (A35, O-W). The scalars of age 16.0 or earlier whose properties 17.0
   changed keep those of 16.0 for case, the three sets and case folding (A37, O-X). Every
-  other scalar of age 16.0 is asked in A38 (case members, the three sets, case folding,
-  composed sequences, canonical order), and not yet answered by an oracle run. Still not
+  other scalar of age 16.0 is answered in O-Y (A38): the 16.0 properties, but the Todhri
+  letters U+105C0 to U+105F3 are not in `letters`. Still not
   probed: canonical decompositions (`decomposedStringWithCanonicalMapping` is not of this
   area; `compare(_:)` of a scalar against itself decides nothing), and, for scalars of age
   15.1 or earlier, any property other than those of A37 and the ranges of A11. Inputs:

@@ -206,21 +206,22 @@ private func foldCluster(_ first: UInt32, _ text: StringUnits, _ index: Int, _ f
     return out.isEmpty ? ([], 0) : (out, current - index)
 }
 
-/// Orders marks by their combining class, keeping the order of marks of one class and never
-/// moving a mark across a character of class zero.
+/// Orders the characters by their combining class after the leading ones of class zero,
+/// keeping the order of characters of one class, as CFUniCharPrioritySort of
+/// CFUnicodeDecomposition.c does: a character of class zero after a mark moves before it.
 private func canonicallyOrder(_ characters: inout [UInt32], from first: Int) {
-    var index = first + 1
-    while index < characters.count {
-        let moved = characters[index]
-        let rank = combiningClass(moved)
-        var slot = index
-        while rank != 0 && slot > first && combiningClass(characters[slot - 1]) > rank {
-            characters[slot] = characters[slot - 1]
-            slot -= 1
-        }
-        characters[slot] = moved
-        index += 1
+    var start = first
+    while start < characters.count && combiningClass(characters[start]) == 0 {
+        start += 1
     }
+    guard characters.count - start > 1 else {
+        return
+    }
+    let ranked = characters[start...].enumerated().sorted {
+        let rank0 = combiningClass($0.element), rank1 = combiningClass($1.element)
+        return rank0 != rank1 ? rank0 < rank1 : $0.offset < $1.offset
+    }
+    characters.replaceSubrange(start..., with: ranked.map { $0.element })
 }
 
 private func isASCIIDigit(_ unit: UInt32) -> Bool { unit >= 0x30 && unit <= 0x39 }
