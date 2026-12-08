@@ -213,12 +213,12 @@ extension Data: ReferenceConvertible {
     /// Holds a copy of the reference (its `copy()`), whose bytes the value reads until a change
     /// copies them.
     public init(referencing reference: __shared NSData) {
-        let length = reference.length
+        let held = reference.copy() as! NSData
+        let length = held.length
         guard length > 0 else {
             self.init()
             return
         }
-        let held = reference.copy() as! NSData
         self.init(_referencing: held.bytes, count: length, owner: held)
     }
 }
