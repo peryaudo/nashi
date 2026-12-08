@@ -1438,7 +1438,10 @@ used, makes its table again at the same size: the build does, by the hashes it k
 message, so that a search for an absent object stays bounded; `allObjects` of
 `NSMutableSet(capacity: 5)` (13 buckets) after adding 1 to 5, then repeatedly removing the oldest
 member and adding the next number up to 30, with counts of `hash` and `isEqual(_:)` calls on the
-members, would settle it.
+members, is asked by the public probes
+`a2_{mset,counted}_cap5_rolling_to30_{order,calls}` (the members' `hash` is their number; `calls`
+records the totals of `hash` and `isEqual(_:)` calls). They have no golden until the oracle runs;
+until then no answer is stated.
 
 ## Ended the process
 
