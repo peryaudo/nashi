@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f9_complete_file_protection_with_atomic",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a206c1109cd217c5577128971ecd254e44c8fb24b6c966617717e8d01481eb06"
+}

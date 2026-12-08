@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_en_us_600000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Monday, January 6, 2020 at 7:40:00 PM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92c97224808b4acfc5746a753c39c85c6f44d2e8f29b64fb646bbe6706dd790a"
+}

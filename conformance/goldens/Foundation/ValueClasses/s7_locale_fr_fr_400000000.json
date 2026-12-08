@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_fr_fr_400000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "jeudi 5 septembre 2013 à 00:06:40 heure normale du Japon"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3af6450599a82088dbff262586671b2fa0dcca490ab37b889191f21fe75f9401"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/f6_read_missing_file_options_always_mapped",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 260
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8157e4676b7749c49d9aa1dafc25859aee739d6f26153a603ad56bb81141b955"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/ValueClasses/g5_enumerate_mutable_appends",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 3]
+      ]
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b543ac639ab5a8f8f061329eba1dc7b493a99d687903a8ef4b7d7cc37da2d266"
+}

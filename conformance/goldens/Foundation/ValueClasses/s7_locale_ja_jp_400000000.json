@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_ja_jp_400000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2013年9月5日 木曜日 0時06分40秒 日本標準時"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be4f170f0875519d4b603824163b25665c8c21aea3205ac51852ee9fd623034"
+}

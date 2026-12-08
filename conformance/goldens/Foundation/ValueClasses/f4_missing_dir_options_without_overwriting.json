@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ValueClasses/f4_missing_dir_options_without_overwriting",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "underlying_domain",
+      "kind": "value",
+      "value": "NSPOSIXErrorDomain"
+    },
+    {
+      "key": "underlying_code",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e35ac2853982ce7b89c279bb61f065cbc3e36d05de518afddc0cbf2641270fe"
+}

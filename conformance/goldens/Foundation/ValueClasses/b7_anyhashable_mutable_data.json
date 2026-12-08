@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/ValueClasses/b7_anyhashable_mutable_data",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_data",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_nsdata",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_nsmutabledata",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19db4ad7e6838bec43e5e743f2042603602401f3cdd06babd4b918cbfe6ecb74"
+}

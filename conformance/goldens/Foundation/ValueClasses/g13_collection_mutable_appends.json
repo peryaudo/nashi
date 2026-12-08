@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/ValueClasses/g13_collection_mutable_appends",
+  "records": [
+    {
+      "key": "start_index",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "end_index",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "for_bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6524c2ea213324ff83291562184ba7d39821aa016f5594aab5ba17b503bdeb89"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_en_us_200000000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Saturday, May 5, 2007 at 4:33:20 AM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8891e575fdeb7f2c57c1ab9fa9922536fa3bda3c140ffb497c94c185a02bf0d"
+}

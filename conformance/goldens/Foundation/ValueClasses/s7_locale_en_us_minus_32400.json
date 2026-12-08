@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_en_us_minus_32400",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "Monday, January 1, 2001 at 12:00:00 AM Japan Standard Time"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87cb7d3680852423df47f8dcae9559c9fb9b4dbbae0ecc9794b310ef528a9e9"
+}

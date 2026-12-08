@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/s8_format_mutable_data",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{length = 4, bytes = 0x01020304}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c39e225e28556cf578450bc43930e9f9859eeb3f8564de3699b7f8e1fcb3639a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/s7_locale_ja_jp_18000",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "2001年1月1日 月曜日 14時00分00秒 日本標準時"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "208fc30d367f2d123e42536d4076f6aec84ab51e3c10b864576dd9310ba19f1e"
+}
