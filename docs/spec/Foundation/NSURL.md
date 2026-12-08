@@ -14,8 +14,9 @@ that code only. "Unspecified" marks what the sources do not say; each item state
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and the lines
 "Answer" added to items K1 to K6, C1, C8, F3, F8, F11, P1, P11, E3, G3, B9 and X2, all from the
-oracle's first run of this area (iOS 26.2) and, for the six probes that bound the ended cases,
-its second run, each naming the probe whose golden gives it; the
+oracle's first run of this area (iOS 26.2), for the six probes that bound the ended cases its
+second run, and for the A4 domain and bidirectional controls, the X2 host domain and
+delimiters and the B9 empty `Data` its third run, each naming the probe whose golden gives it; the
 goldens answer the rest. The goldens of `Foundation/URL` are observations of `URL`, cited only
 where an item compares the two types. Where a documented statement and a golden disagree, the
 golden decides, and the statement is then marked so.
@@ -651,6 +652,14 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   `t<c>xt`, one array of "nil or absoluteString" from `NSURL` and one from `URL`), and the
   other bidirectional controls (U+200E, U+061C, U+202A to U+202E, U+2066 to U+2069) each by a
   single probe `a4_b_bidi_<hex>` beside `a4_b_rlm`.
+  Answer (`a4_domain`, third run): from `NSURL` the result is `nil` for U+0020 and `/` only; the
+  other ASCII code points are kept as they are (`! $ & ' ( ) * + , - . : = @ _ ~`, digits
+  and letters) or percent-encoded (U+0001 to U+001F, `" # % ; < > ? [ \ ] ^ { | }`, U+0060,
+  U+007F).
+  `URL` differs at three points: U+0020 is encoded as `%20`, `/` gives the receiver unchanged
+  (`http://example.com/a/b`), and `;` is kept. Each bidirectional control of `a4_b_bidi_<hex>`
+  gives `nil` from `NSURL`, as U+200F does (`a4_b_rlm`), and is percent-encoded as UTF-8 by
+  `URL`.
 - A5. `deletingLastPathComponent`: `/a/b`, `/a/b/`, `/a`, the root (D29: a copy; equal to the
   receiver), no path, a single relative component `a` (D29 "the empty string": `nil`, an object
   with an empty relative string, `./`, or `../`), `..`, `a/..`, repeated until past the root, a
@@ -797,6 +806,10 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   an object made from the bytes of E3 that `URL(dataRepresentation:relativeTo:)` rejects.
   Answer: none ends the process (`b9_` probes); the objects of C1 and C8 bridge to a `URL` whose
   `relativeString` and `absoluteString` are `""`, and two such bridges are `==`.
+  The object of empty `Data` (third run): without a base its bridge has `relativeString` and
+  `absoluteString` `""` (`b9_empty_data_no_base_as_url`); with the base
+  `http://example.com/a/` its `relativeString` is `""` and its `absoluteString` the base's text
+  (`b9_empty_data_with_base_as_url`). Neither ends the process.
 - B10. The results the class declares as `URL` or `URL?` (K1): `NSURL.fileURL(withPath:
   "/nashi/a", isDirectory: false)` bridged back, `=== `-compared with a second call (two
   objects or one), and `n.absoluteURL`, `n.baseURL`, `n.standardized` each `as NSURL?` with
@@ -824,6 +837,11 @@ Unless an item says otherwise, "the standard readings" of a URL are `relativeStr
   for U+0001 to U+007F, one array of 127 entries; the delimiters `/ ? # @ : [ ] %` hold the
   entry "apart" there and are probed each alone (`x2_host_delimiter_<name>`), as a call that
   may end the process.
+  Answer (`x2_host_domain` and `x2_host_delimiter_<name>`, third run): no host of the domain
+  ends the process. U+0001 to U+0020, `" < > \ ^ { | }`, U+0060 and U+007F are
+  percent-encoded; the other code points outside the delimiters are kept. Of the delimiters, `:` gives `nil`
+  (`x2_host_delimiter_colon`); `/`, `?` and `@` are kept as they are, so the text reads
+  `http://a/b.example/p` and the like; `#`, `[`, `]` and `%` are percent-encoded.
   Answer for the paths that do not start with `/`: the empty path and `a` ended the process (see
   "Ended the process"). The path `/` gives `http://example.com/` (`x2_path_root`) and `/a` gives
   `http://example.com/a` (`x2_path_slash_a`), neither `nil`.
@@ -909,7 +927,8 @@ probe was removed; the precondition is stated as a property of the receiver and 
 the probes named bound the case. Of the other calls marked "May end the process" (C8, F8 with a
 NUL, F11 with bytes that are not UTF-8, E3, B9 with a space) none ended it. B9 with empty
 Data, without and with a base, is probed alone (`b9_empty_data_no_base_as_url`,
-`b9_empty_data_with_base_as_url`); their outcome is read from the goldens.
+`b9_empty_data_with_base_as_url`), and so is each host delimiter of X2
+(`x2_host_delimiter_<name>`); on the third run none ended it (B9 and X2 give the values).
 
 - F3. `NSURL.fileURL(withPath: "")`, the class method whose result is declared `URL` (probe
   `f3_class_empty`, removed). The host reported no exception text. Precondition: the path is not
@@ -944,7 +963,8 @@ behavior. The counts are the probe author's to add.
   The whole-domain arrays (C3, F8, A1, X2) are public; a holdout probe of those items uses
   another surrounding text than the public one.
 - No probe depends on time, locale, the network, an archiver or key-value coding.
-- Written: 592 public probes, the 68 compile probes and 524 others (9 of them the compile
+- Written: 615 public probes after the third run (the 23 of A4, X2 and B9 named in their
+  items added to the 592 below). Before it, 592 public probes, the 68 compile probes and 524 others (9 of them the compile
   questions of K4 to K6). After the first run the six compile probes of K2 and the four probes
   of "Ended the process" were removed, and six probes that bound the ended cases were added
   (`f3_init_empty`, `f3_class_dot`, `g3_property_file_nul_escape_path`,
