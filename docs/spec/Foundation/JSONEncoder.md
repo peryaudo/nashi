@@ -551,10 +551,12 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   `date_formatted_fraction_rounds` (iOS simulator) records `["02.000"]` for 1.9996 s and
   `["02.568"]` for 2.5678 s under `ss.SSS`, and `["03.12"]` for 3.1234 s under `ss.SS`. ICU
   drops a fraction of a millisecond, so `string(from:)` rounds the instant to the nearest
-  millisecond before ICU formats it. Not probed: a fraction of exactly half a millisecond, a
-  date before 1970, and whether a pattern of fewer than three `S` rounds to its own digits
-  (3.1234 s gives `03.12` either way); inputs such as 1.0005 s, -1.9996 s and 3.125 s under
-  `ss.SS` would settle them. Ties go away from zero (`rounded()`), the least assumption.
+  millisecond before ICU formats it. A pattern of fewer than three `S` rounds to its own
+  digits: the public golden of Foundation/DateFormatter/string_from_fraction_rounding_per_width
+  records `05.5|05.56|05.568`. The ties and the dates before 1970 are probed in
+  `date_formatted_fraction_tie_after_1970` (1.0625 s, 1.9995 s), `date_formatted_fraction_tie_before_1970`
+  (-1.0625 s, -1.9995 s) and `date_formatted_fraction_negative_rounds` (-1.9996 s, -1.2344 s), all under
+  `yyyy-MM-dd HH:mm:ss.SSS`; their goldens come from the oracle. Ties go away from zero (`rounded()`), the least assumption.
 - `DateFormatter` declares no initializer of its own; it inherits `init()` and the required
   `init(coder:)` from `Formatter`.
 - The classes carry Apple's Objective-C names, `NSFormatter` and `NSDateFormatter`: the compiler
