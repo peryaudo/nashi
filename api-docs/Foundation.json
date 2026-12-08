@@ -49482,6 +49482,121 @@
       "url": "https://developer.apple.com/documentation/foundation/nsurlfilescheme",
       "area": "Foundation/NSURL",
       "compileProbe": "Foundation/NSURL/compile_constant_NSURLFileScheme"
+    },
+    {
+      "name": "NSDate:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSDate : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdate",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "NSDate.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "NSTimeZone",
+      "kind": "class",
+      "declaration": "class NSTimeZone",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/Date",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSTimeZone.default",
+      "kind": "property",
+      "declaration": "class var `default`: TimeZone { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/default",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "Date:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension Date : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "Date._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSDate",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "Date._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ x: NSDate, result: inout Date?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "Date._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ x: NSDate, result: inout Date?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
+      "area": "Foundation/Date"
+    },
+    {
+      "name": "Date._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSDate?) -> Date",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift",
+      "area": "Foundation/Date"
     }
   ]
 }

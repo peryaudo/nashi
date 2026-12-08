@@ -8,7 +8,11 @@ such item names the public probes that ask the oracle. Probe names are relative 
 
 ## Sources
 
-Fetched 2026-11-24 from developer.apple.com, one page at a time.
+Fetched 2026-11-24 from developer.apple.com, one page at a time. On 2026-12-07, for the
+declarations of the target, [NSDate], [TZ] and [quick] were read again and [NSTZ] and [RC] for
+the first time, through `https://developer.apple.com/tutorials/data/documentation/<path>.json`,
+five requests more than a second apart. [OSS] is Apple's official open source, read in the copy
+under `ThirdParty/swift-foundation` (tag `swift-6.4.3-RELEASE`, `ThirdParty/swift-foundation/VERSION`).
 
 | Tag | Page |
 |---|---|
@@ -53,10 +57,17 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time.
 | [TZ] | https://developer.apple.com/documentation/foundation/nstimezone/default |
 | [enc] | https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/deferredtodate |
 | [dec] | https://developer.apple.com/documentation/foundation/jsondecoder/datedecodingstrategy-swift.enum/deferredtodate |
+| [NSTZ] | https://developer.apple.com/documentation/foundation/nstimezone |
+| [RC] | https://developer.apple.com/documentation/foundation/referenceconvertible |
+| [copy] | https://developer.apple.com/documentation/foundation/nscopying/copy(with:) (as `api-docs` already cites it for `NSCopying.copy(with:)`; not fetched again) |
+| [OSS] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Date.swift |
+| [OSS-L] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Date+Locale.swift |
+| [OSS-TZ] | https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift |
 
 ## Scope
 
-In this area, 46 entries of `api-docs/Foundation.json` with `"area": "Foundation/Date"`:
+In this area, 55 entries of `api-docs/Foundation.json` with `"area": "Foundation/Date"`: the 46
+of the baseline, listed first, and the nine the target needs (2026-12-07), listed last:
 
 - The struct, its five initializers, `now`, `distantFuture`, `distantPast`, the five comparison
   operators, `compare(_:)`, `distance(to:)`, `timeIntervalSince(_:)`, `timeIntervalSinceNow`, the
@@ -70,6 +81,19 @@ In this area, 46 entries of `api-docs/Foundation.json` with `"area": "Foundation
   `Sendable`, `ReferenceConvertible` (11 entries).
 - `TimeInterval` [TI], the type alias every signature here uses, and the class `NSDate` [NSDate],
   by type only (`membersTranscribed` is false): it is `Date.ReferenceType`.
+- Added for the target, none with a compile probe of its own (this item adds no probe):
+  - `NSDate:NSCopying` and its one requirement `NSDate.copy(with:)` [NSDate], [copy]. [RC]
+    constrains `ReferenceType` to a subclass of `NSObject` that is `NSCopying`, so the class
+    cannot be `Date.ReferenceType` without them.
+  - `NSTimeZone` [NSTZ], by type only, and `NSTimeZone.default` [TZ], a settable class property
+    of type `TimeZone`. Nine public probes of the area set it, and the target declared neither
+    (`docs/known-gaps.md`, "Foundation on the target").
+  - `Date:_ObjectiveCBridgeable` and its four requirements `_bridgeToObjectiveC()`,
+    `_forceBridgeFromObjectiveC(_:result:)`, `_conditionallyBridgeFromObjectiveC(_:result:)`,
+    `_unconditionallyBridgeFromObjectiveC(_:)`. They have no page; [RC] shows that the protocol
+    inherits `_ObjectiveCBridgeable`, and [OSS] gives their signatures and bodies whole in the
+    part it compiles for Apple's framework only (PROMPT §2.3a: all that is known of them is in
+    official OSS). No probe calls them.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -85,12 +109,12 @@ Not in this area, and absent from `api-docs` until their own areas add them:
   AppIntents, CloudKit, CoreVideo, and Charts.
 - `Copyable`, `Escapable`, `SendableMetatype` [D]: marker protocols every such struct has; no
   entry and no probe.
-- The members of `NSDate`, and bridging with `as`, which needs the Objective-C layer (M4).
+- The members of `NSDate` other than `copy(with:)`, and bridging with `as`.
   `ReferenceConvertible` is checked only for the conformance and for `ReferenceType` being
   `NSDate`.
+- The members of `NSTimeZone` other than `default`, and its conformances [NSTZ].
 - The members of the inputs the probes use: `ComparisonResult` [CR], `Locale`, `TimeZone`,
-  `NSTimeZone.default` [TZ], `JSONEncoder`, `JSONDecoder`. A difference in those shows up here
-  too.
+  `JSONEncoder`, `JSONDecoder`. A difference in those shows up here too.
 - `Hashable`, `Encodable`, `Decodable`, `CustomDebugStringConvertible`, and `CustomReflectable`
   have no member pages under [D]; only the conformance is documented. Their members are the
   requirements of those protocols, and all their behavior is "Unspecified" below.
@@ -179,7 +203,8 @@ oracle then sees three runs disagree and quarantines the probe (PROMPT.md §7.2)
 
 ## Unspecified: confirm with a probe
 
-Each item is followed by the public probes that record it.
+Each item is followed by the public probes that record it. What their goldens answered is under
+"Answered by the oracle run"; the list is kept as the questions were asked.
 
 Stored value
 - Whether the interval is stored as given, with no rounding, and against which of the two epochs
@@ -314,11 +339,188 @@ Coding (no member pages; [enc] and [dec] say only that the default strategy leav
   number is expected: `decode_json_object_mismatch`, `decode_json_array_mismatch`.
 - Whether a decoded date equals the encoded one, for fractions too: `decode_round_trip`.
 
+## Answered by the oracle run
+
+Each item states only what the named public golden (`conformance/goldens/Foundation/Date/<name>.json`)
+records; where a rule is drawn from several goldens, the rule is marked as a reading and the
+inputs that would refute it are under "Not probed". The 22 public probes the toolchain's
+Foundation fails (`docs/known-gaps.md`) are among those of A7 and A10 to A17, with the two
+compile probes of "Declarations".
+
+Stored value and constants
+- A1. The value is the `Double` relative to 2001, kept bit for bit: zero, the largest and
+  smallest magnitudes, negative zero with its sign, NaN and both infinities come back as given
+  (`init_reference_zero`, `init_reference_extremes`, `init_reference_negative_zero`,
+  `init_reference_nonfinite`). A value given relative to 1970 is stored as that value minus
+  978307200 in `Double` arithmetic and read back as the stored value plus 978307200, so it need
+  not come back exact (`init_1970_fraction_round_trip` records an error of 24 ns for its input;
+  `since_1970_precision`, `since_1970_equals_constant_sum`, `init_1970_extremes`,
+  `init_1970_nonfinite`, `since_1970_nonfinite`).
+- A2. `timeIntervalBetween1970AndReferenceDate` is 978307200.0, 11323 whole days
+  (`between_1970_value`, `between_1970_days`, `between_1970_matches_dates`).
+- A3. `distantFuture` is 63113904000.0 and `distantPast` is -63114076800.0 relative to 2001;
+  they are finite, equal on every read, 1460972 days apart, and a date can lie beyond either
+  (`distant_future_value`, `distant_past_value`, `distant_future_since_1970`, `distant_span`,
+  `distant_stable`, `distant_order`, `init_interval_since_distant`).
+- A4. The four instance properties are get-only (the four key-path compile probes).
+
+Arithmetic
+- A5. `init(timeInterval:since:)`, `addingTimeInterval(_:)`, `advanced(by:)`, `+`, `+=` and
+  `addTimeInterval(_:)` are one `Double` addition to the stored value, `-` and `-=` one
+  subtraction; `timeIntervalSince(_:)` is one subtraction, receiver minus argument, and
+  `distance(to:)` the same with the operands exchanged. Rounding, overflow to infinity, NaN and
+  the difference of two equal infinities are those of `Double`; the interval of a date to itself
+  is positive zero (`init_interval_since_matches_adding`, `adding_time_interval_precision`,
+  `adding_time_interval_overflow`, the `*_nonfinite` probes of each member, `plus_grouping`,
+  `minus_undoes_plus`, `interval_since_precision`, `interval_since_self`, `distance_self`,
+  `distance_matches_interval_since`). A mutation changes only the mutated copy (the four
+  `*_copy_independent` probes).
+- A6. A stride over dates gives start plus a multiple of the step, not a repeated sum: with a
+  step of 0.1 from 0 through 1 it has 11 elements, the last is 1 and the seventh is the product
+  (`stride_fractional_step`); a stride against the direction of its step is empty, `to` with
+  equal bounds is empty and `through` with equal bounds has one element (`stride_empty`); a
+  negative step from 10 gives 10, 2.5, -5 (`stride_negative_step`).
+
+Comparison
+- A7. `==`, `<` and `>` are those of the stored `Double`: every one is false with NaN on either
+  side, `!=` is true for NaN against itself, the two zeros are equal and neither is less, equal
+  infinities are equal, neighbouring `Double` values differ (`equal_nan`, `less_nan`,
+  `greater_nan`, `equal_negative_zero`, `less_negative_zero`, `equal_infinities`,
+  `less_infinities`, `equal_adjacent_doubles`). `<=` and `>=` are NOT those of the `Double`:
+  with NaN on the left, on the right, or on both sides each of them is true
+  (`less_or_equal_nan`, `greater_or_equal_nan`), which is what "not (right < left)" and
+  "not (left < right)" give and what the `Double` comparison does not. [OSS] declares the two
+  operators with the `Double` comparison, back-deployed, and says in a comment that a client
+  built against an SDK without them gets the default of `Comparable`; the goldens are that
+  default.
+- A8. `compare(_:)` gives raw values -1, 0, 1 for earlier, same, later; with NaN on either side
+  or both it gives 0, and it gives 0 between the two zeros (`compare_ascending`,
+  `compare_descending`, `compare_same`, `compare_nan`, `compare_infinities`,
+  `compare_negative_zero`, `compare_matches_operators`).
+
+Hashing, reflection, coding
+- A9. Dates that are equal hash alike, across initializers and for the two zeros, and
+  `hash(into:)` agrees with `Hasher.combine`; a NaN date hashes like itself, a set takes it
+  twice and does not contain it (`hash_equal_dates`, `hash_negative_zero`, `hash_into_matches`,
+  `hash_set_dedup`, `hash_dictionary_key`, `hash_nan_in_set`). The mirror has one child, labelled
+  `timeIntervalSinceReferenceDate`, a `Double`, and the display style of a struct
+  (`mirror_child_labels`, `mirror_child_values`, `mirror_display_style`). A date encodes as one
+  number, the stored value, and decodes from one number read the same way; JSON writes a whole
+  value without a fraction; NaN and infinity are refused with `invalidValue`; a string, a string
+  of digits, a boolean, an object and an array give `typeMismatch` and null gives `valueNotFound`
+  (the `encode_json_*` and `decode_json_*` probes, `decode_round_trip`).
+
+`description`
+- A10. The text is `<year>-MM-dd HH:mm:ss +0000`, always in UTC whatever the default time zone
+  is (`description_reference`, `description_1970`, `description_leap_day`,
+  `description_year_boundary`, `description_ignores_default_time_zone`). The second is the floor
+  of the value, on both sides of the reference date: 0.999 and 59.5 read :00 and :59, and -0.5
+  and -0.001 both read 23:59:59 of the day before (`description_fraction`); negative zero reads
+  as zero (`description_negative_zero`). String interpolation and `String(describing:)` give the
+  same text (`description_interpolation`).
+- A11. The calendar changes at 15 October 1582: the instant -13197600000 reads 1582-10-15
+  00:00:00 and the second before it reads 1582-10-04 23:59:59 (`description_gregorian_cutover`).
+  After it the text is Gregorian (`description_after_cutover`: 1700-03-01, 1752-09-03,
+  1900-03-01). Before it the text is the Julian calendar's: -15804979200, the first of March
+  1500 in the proleptic Gregorian calendar, reads 1500-02-20 (`description_before_gregorian`).
+- A12. `distantPast` reads 0001-01-01 00:00:00 and the day before it 0000-12-31
+  (`distant_past_description`, `description_beyond_distant`): there is a year 0, and the date
+  is the Julian one (the proleptic Gregorian reading would be 0000-12-30 and 0000-12-29).
+  Years before year 0 are written with a minus sign and the magnitude padded to four digits:
+  -63240134400 reads -0003-01-03 00:00:00, -70000000000 reads -0218-10-19 19:33:20,
+  -200000000000 reads -4337-05-08 04:26:40 (`description_negative_year`). Reading, computed
+  for every instant of A11 and A12 and equal to each golden: the Julian calendar with astronomical year
+  numbering before the change, which is what the pattern letters [OSS] quotes for the framework
+  (an extended year, not a year of an era) give in a Gregorian calendar with the usual change
+  date.
+- A13. A year of five digits is written with five: 252423993599 reads 9999-12-31 23:59:59 and
+  the next second 10000-01-01 00:00:00 (`description_five_digit_year`); `distantFuture` reads
+  4001-01-01 and the day after 4001-01-02 (`distant_future_description`,
+  `description_beyond_distant`).
+- A14. NaN, both infinities, 1e18 and -1e18 give the empty string (`description_nan`,
+  `description_infinite`, `description_huge`).
+- A15. `debugDescription` and `String(reflecting:)` are `description`, for a fraction and for
+  NaN (empty) too (`debug_description_basic`, `debug_description_reflecting`,
+  `debug_description_fraction_and_nan`).
+
+`description(with:)`
+- A16. With `nil` the text is `description`: in UTC with `+0000` under a default time zone nine
+  hours away, with the floor of a fraction, and empty for NaN
+  (`description_with_nil_default_time_zone`, `description_with_nil_reference`,
+  `description_with_nil_fraction`, `description_with_nil_nan`).
+- A17. With a locale the text is neither `description` nor the `nil` text
+  (`description_with_locale_differs_from_plain`), and it is in `NSTimeZone.default`: the same
+  date and locale give other texts under two defaults (`description_with_locale_zone_changes_text`).
+  The recorded texts, each for the default zone the probe sets:
+
+  | Probe | Locale, zone, seconds from 2001 | Text |
+  |---|---|---|
+  | `description_with_locale_en_us_utc` | en_US, UTC, 0 | Monday, January 1, 2001 at 12:00:00 AM Greenwich Mean Time |
+  | `description_with_locale_fraction` | en_US, UTC, 59.5 | Monday, January 1, 2001 at 12:00:59 AM Greenwich Mean Time |
+  | `description_with_locale_zone_changes_text` | en_US, Asia/Tokyo, 0 | Monday, January 1, 2001 at 9:00:00 AM Japan Standard Time |
+  | `description_with_locale_daylight_time` | en_US, America/New_York, 647107200 | Sunday, July 4, 2021 at 12:00:00 PM Eastern Daylight Time |
+  | `description_with_locale_daylight_time` | en_US, America/New_York, 632395800 | Friday, January 15, 2021 at 4:30:00 AM Eastern Standard Time |
+  | `description_with_locale_en_gb_1970` | en_GB, Europe/London, -978307200 | Thursday, 1 January 1970 at 01:00:00 GMT+01:00 |
+  | `description_with_locale_ja_tokyo` | ja_JP, Asia/Tokyo, 613917296 | 2020年6月15日 月曜日 21時34分56秒 日本標準時 |
+
+  Reading, not an oracle answer: every row is the locale's longest date form (weekday, day,
+  month by name, year) joined to its longest time form (hour, minute, second, the zone by its
+  long name for that instant, or an offset from GMT where the locale data has no name), as a
+  date formatter gives for the full date style and the full time style with that locale and
+  that zone. The six rows of three locales fit it; nothing else is known of the format. The
+  words, the order, the joining word, the hour cycle and the zone names are data of the locale
+  and the zone (CLDR, through ICU), one text per locale, zone and instant, which no rule in
+  this memo generates and which no set of probes can record whole (R68): an implementation
+  takes them from the locale data of its ICU and is judged on the rows above, and a row that
+  differs because the ICU release differs from the simulator's is a difference of that data,
+  to be listed in `docs/known-gaps.md`, not patched per locale.
+
+## Where the goldens contradict the pages
+
+- [descWith] says the `nil` text carries the offset of a time zone; A16 records `+0000` under a
+  default zone of +0900: the offset is the constant text, not a zone's.
+- [<=] and [>=] describe an order of points in time; A7 records both true for a NaN date on
+  either side, where `<`, `>` and `==` are all false.
+- [desc] names no calendar; A11 and A12 record two.
+
 ## Not probed
 
-- `customPlaygroundQuickLook` [quick] has only its compile probe: it is deprecated, counts for
-  nothing in the coverage of PROMPT.md §7.5 item 4, and its value is text formatted with the
-  defaults of the locale.
+- `customPlaygroundQuickLook` [quick] has only its compile probe: it is deprecated and counts
+  for nothing in the coverage of PROMPT.md §7.5 item 4. [OSS] gives its body for the framework:
+  the text case of `PlaygroundQuickLook` holding what a `DateFormatter` of medium date style and
+  short time style gives for the date, so in the defaults of locale and time zone, which no
+  probe may depend on (R20). Its declaration on the target is a trap.
+- The four bridging members of "Scope" and `NSDate.copy(with:)`: no probe calls them, and `as`
+  between `Date` and `NSDate` is not probed. What [OSS] states: to Objective-C makes an `NSDate`
+  of the same interval from 2001; the conditional conversion reads that interval back and always
+  succeeds; the forced and the unconditional ones go through it (the unconditional one with
+  `nil` ends the process). A probe of `Date(timeIntervalSinceReferenceDate: 12.5) as NSDate`
+  and back, and of `nil as NSDate?` through the unconditional member, would settle them once
+  `NSDate` has its interval members.
+- `NSTimeZone.default` itself: no probe of this area records what it reads before anything is
+  set (the system's zone, by [TZ], which R20 forbids recording) or whether a value set is the
+  value read. The probes of A17 only show that a value set changes the text and that the value
+  read first can be set again. Whether setting it changes `TimeZone.current`, `Calendar.current`
+  or a `DateFormatter` made later belongs to those areas; inputs: set a named zone, record
+  `TimeZone.current.identifier`, put the earlier value back.
+- Where `description` turns from text to the empty string (A13, A14): the largest probed value
+  with text is 252423993600 and the smallest probed empty one 1e18; below, -200000000000 has
+  text and -1e18 none. Open answers a probe can tell apart: a limit of the year's digits (probe
+  the first seconds of the years 100000 and 1000000 and their negatives), a limit of an integer
+  conversion (probe 2^53, 2^62, 2^63 seconds and the values next to each), or a limit of the
+  calendar (probe the powers of ten from 1e12 to 1e17, then halve the interval that holds the
+  change). Until then an implementation may give either answer between the bounds, and the
+  holdout may judge it.
+- `description` between 0000-12-31 and 1500 beyond the three instants of A12, and the leap day
+  of a Julian century year (29 February 1500, which the Gregorian calendar lacks): inputs
+  -15805065600 (one day before the instant of `description_before_gregorian`) and the instants
+  around year 0's leap day. The reading of A12 predicts 1500-02-19 for the first.
+- `description(with:)` with a locale for anything but the rows of A17: a date before 15 October
+  1582, a year before 1 (an era, or a signed year), a year of five digits, NaN and the
+  infinities (empty, as A14, or the formatter's own text), a locale with another calendar
+  (`ja_JP@calendar=japanese`, `th_TH`, `fa_IR`), another numbering system (`ar_EG`), an empty or
+  unknown identifier, and a zone without a long name in the locale's data other than the one
+  row. Each is one probe with the default zone set to UTC and the input named here.
 - `TimeInterval`, `NSDate`, and the conformances `Sendable` and `ReferenceConvertible` have only
   their compile probes; a type alias for `Double` has no behavior of its own, and the class has
   its own area.
@@ -329,7 +531,8 @@ Coding (no member pages; [enc] and [dec] say only that the default strategy leav
 ## Probes
 
 308 probes: 248 public and 60 holdout (19.5%). Every entry of `api-docs` has one compile probe
-(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`), 46 in all, each
+(`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`; the nine entries
+added for the target on 2026-12-07 have none yet, "Scope"), 46 in all, each
 public. Every member, operator, and conformance other than those under "Not probed" has at
 least three public behavior probes (normal, boundary, interaction with another API).
 
@@ -356,6 +559,49 @@ unless the goldens of `description_ignores_default_time_zone` and
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, and the probes judge the
-toolchain's Foundation on Linux.
+Since `M4/foundation-value-types` (ADR-0041) the target's `Foundation` exports swift-foundation,
+whose `Date` is [OSS] compiled without the framework parts. This item lists the area in
+`conformance/TARGET_AREAS.txt`; what [OSS] leaves to the framework build is declared under
+`Sources/Foundation/Date/`, every body a trap until the implementer writes it:
+
+| File | Declares | Needed by |
+|---|---|---|
+| `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
+| `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the nine public probes that set the default zone |
+| `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
+
+Not declared: the conformance of `Date` to the standard library's deprecated
+`_CustomPlaygroundQuickLookable`, which [OSS] states for the framework (`docs/known-gaps.md`);
+the other conformances and members of `NSDate` and `NSTimeZone`.
+
+## For the implementer
+
+What the public probes of the area need beyond the declarations, each from the item above it
+names. The first three change behavior of [OSS] as it is built for the target, whose own text
+says where it parts from the framework:
+
+- A7: `<=` and `>=` must answer as the default of `Comparable` does. [OSS] declares both with
+  the `Double` comparison.
+- A10 to A15: `description`. [OSS] says in a comment that the framework's text comes from a
+  fixed pattern of extended year, month, day, hour, minute and second with the literal `+0000`,
+  and outside the framework it formats with the C library instead, answers a fixed
+  placeholder text outside the two distant dates, and converts the interval to the C
+  library's integer time. The goldens ask for the Julian calendar before 15 October 1582
+  (A11, A12), a signed year padded to four digits (A12), text beyond both distant dates (A12,
+  A13), the floor of a negative fraction (A10) and the empty string for A14.
+  `debugDescription` follows `description` in [OSS] already.
+- A16, A17: `description(with:)`. [OSS-L] returns `description` for every argument outside the
+  framework; that is A16, and A17 asks for the locale's text in `NSTimeZone.default`.
+- `NSTimeZone.default`: [TZ] says a value set replaces any set before, and that with none set
+  it is the system's zone, or GMT when that cannot be found. [OSS-TZ] keeps a default time zone
+  for exactly this property (its own comment names the Objective-C setter) and offers it to a
+  sister library through an underscored SPI property; whether the target's build can reach it
+  is for the implementer to find, and the probes only need a value set to be the zone A17
+  formats in and the value read first to be settable again.
+- The two compile probes need only the declarations; the bridging members and
+  `customPlaygroundQuickLook` may stay traps (`customPlaygroundQuickLook` is deprecated and does
+  not count in the coverage; the bridging members wait for the members of `NSDate`).
+- Nothing may branch on the probed instants (§2.3.1): the calendar of A11 and A12 is one rule,
+  and the texts of A17 come from locale data.
+- A new directory under `Sources/Foundation/` may need naming where the framework's sources
+  are listed for the build; this memo's author ran no build.
