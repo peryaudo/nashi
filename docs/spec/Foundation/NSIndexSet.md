@@ -806,7 +806,10 @@ and ended the process for (`NSNotFound - 1`, 2), whose end does not pass the uns
 
 Built against the toolchain's Foundation (`make conform FILTER=Foundation/NSIndexSet` on the item
 branch after the oracle's second run): 254 of 282 public probes pass, 27 fail and one is
-quarantined. Of the 27, three ended the process with signal 4 (`e4_enumerate_in_7_1`,
+quarantined. After `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` was respelled (see "On
+the target"), the same run (2026-12-08) printed 253 of 282 PASS, 27 FAIL, 1 NO_GOLDEN (that
+probe: its golden records the earlier source, so it waits for the oracle's next run of the
+area) and 1 QUARANTINED; the 27 are the same. Of the 27, three ended the process with signal 4 (`e4_enumerate_in_7_1`,
 `s5_in_5_1`, `x4_count_equals_enumerated_7_1`: on `{1, 4, 6, 9}`, a one-index range that
 holds no index of the set and lies between two of its indexes); by the first
 letter of the memo item they are b 7, c 1, e 1, h 1, i 2, n 1, p 1, s 1, t 11, x 1 (`t` the
