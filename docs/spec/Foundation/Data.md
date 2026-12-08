@@ -280,8 +280,10 @@ it" says what each does since.
   (`NSCopying.copy(with:)`, `NSMutableCopying.mutableCopy(with:)`). `init(bytes:length:)` is
   a designated initializer, as [NSm] shows it (without `convenience`), beside the `init()`
   `NSData` overrides from `NSObject`; `NSMutableData` overrides both, so a subclass can chain
-  to `super.init(bytes:length:)`. No compile probe yet pins the initializer kind (a subclass
-  of `NSData` that calls `super.init(bytes:length:)` from a designated initializer would).
+  to `super.init(bytes:length:)`. `compile_NSData_init_bytes_length_designated` pins the
+  initializer kind: a final subclass of `NSData` whose designated initializer sets a stored
+  property and then calls `super.init(bytes:length:)`, with the `required init?(coder:)` that
+  Swift asks of such a subclass because `NSData` conforms to `NSCoding` ([NSm]).
 - The class `NSMutableData`, a subclass of `NSData`, with `replaceBytes(in:withBytes:)`
   (`replaceBytesInRange:withBytes:`) and `append(_:length:)` (`appendBytes:length:`).
 - `NSData.ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`, `Base64DecodingOptions`
@@ -805,7 +807,7 @@ probe was removed; the precondition is stated as a property, and the probes of N
 
 ## Probes
 
-685 probes: 554 public and 131 holdout (19.1%).
+686 probes: 555 public and 131 holdout (19.1%).
 
 - The probes added on 2026-12-08 for N13, N15 and N16: twelve public and three holdout. For N9
   and N17: eight public and one holdout.
@@ -818,7 +820,8 @@ probe was removed; the precondition is stated as a property, and the probes of N
   `compile_type_Iterator`; the two reference classes share `compile_reference_classes`.
 - The entries added on 2026-12-07: the five option sets below `NSData` name the
   `compile_typealias_*` probes, which bind both names of each type; the five members of the
-  reference classes have one compile probe each (`compile_NSData_*`, `compile_NSMutableData_*`);
+  reference classes have one compile probe each (`compile_NSData_*`, `compile_NSMutableData_*`),
+  and `compile_NSData_init_bytes_length_designated` adds a second one for the initializer kind;
   the two conformances of `NSData` share `compile_conformances_NSData`. The five bridging
   entries are not public API (their names begin with an underscore), so no probe calls them by
   name (PROMPT.md §2.3a); each compile probe uses the cast the member serves:
