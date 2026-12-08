@@ -1097,6 +1097,16 @@ re-read here.
   `true` reads `1`, `-0.0` reads `-0`, 2.5 reads `2.5`.
 - T2 (`t2_quoting_`): the tables of the four ASCII probes and `t2_quoting_beyond_ascii` are the
   answer, one per point; hold them as recorded.
+  The nine `t2_control_` probes put U+0000 (start, middle, end, two places, alone twice) and one
+  raw control unit (U+0001, U+001F, U+007F, U+001B beside a line break) inside strings of several
+  units; the one-character tables do not settle those positions, so hold only what these goldens
+  record and take no rule from the tables for longer strings. Their goldens record: the member is
+  quoted and every U+0000 is left out wherever it stands (`ab` with NUL at the start, middle or
+  end reads `"ab"`, `a`,NUL,`b`,NUL,`c` reads `"abc"`, two NULs alone read `""`:
+  `t2_control_nul_start`, `_middle`, `_end`, `_two_places`, `_only_two`); U+0001, U+001F and
+  U+007F stay as they are inside the quotation marks (`t2_control_raw_01_inside`, `_1f_end`,
+  `_7f_start`); U+001B stays as it is while the line break beside it reads `\n`
+  (`t2_control_raw_1b_with_escape`). Measured on the target build, the nine pass.
 - T3 (`t3_`): the members appear in the order of `allObjects`; the separator is a comma, a line
   break and four spaces.
 - T4 (`t4_`): the goldens hold the code units of each nested case; each level adds its own
@@ -1281,6 +1291,25 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N10. Toll-free bridging to `CFSet`, `CFMutableSet` and `CFNull`: Core Foundation.
 - N11. The order of members of a set bridged from a Swift `Set`: it follows Swift's per-process
   hashing and has no answer that holds between runs.
+- N12. A member whose `hash` or `isEqual(_:)` reads or changes the set that holds it, and how
+  often a set sends `hash` to a member (once when it goes in, or again whenever the table
+  grows). Nashi keeps each member's hash and sends `hash` once per search, never when the table
+  grows, and searches again when an `isEqual(_:)` it sent changed the table; no page says either.
+  The second case would be settled by a class whose `isEqual(_:)` removes another member of the
+  same set during `add(_:)`, with the count and the members after; the first, as below.
+  Probes `n12_hash_calls_per_insert` and `n12_isequal_removes_member` are those two.
+  The golden of `n12_hash_calls_per_insert` records, after 1, 13 and 30 distinct members were
+  added one by one: the count (1, 13, 30); the `hash` calls of the first member (1, 4, 5), of
+  the member just added (1, 2, 1), and of all members added so far (1, 38, 76). So the simulator
+  sends `hash` to members already held after they went in, and the member added thirteenth got
+  two calls. This contradicts Nashi's kept hashes: on the target the probe gives 1 call to each
+  member (first and last 1, totals 13 and 30). Three points do not decide after which inserts the
+  table sends `hash` again or to whom (a rule of growth fitted to them would fill the points
+  between, RULEBOOK R68), so Nashi keeps its hashes and the probe fails on the target. It would be
+  settled by the same class recording the `hash` calls of every member after each insert from 1
+  to at least 45. `n12_isequal_removes_member` has no golden yet, so the memo states no answer
+  for it. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
+  0 sets whose count is not 1 and 200 pairs of equal hash values, and the target gives the same.
 
 ## Ended the process
 
