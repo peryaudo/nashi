@@ -554,16 +554,16 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
   current one when a default is set is not probed. Nashi takes the default zone, which is the
   current one when none is set; input: set `NSTimeZone.default` to a named zone, then `nil`, and
   record the formatter's identifier.
-- `description` between 0000-12-31 and 1500 beyond the three instants of A12, and the leap day
-  of a Julian century year (29 February 1500, which the Gregorian calendar lacks): inputs
-  -15805065600 (one day before the instant of `description_before_gregorian`) and the instants
-  around year 0's leap day. The reading of A12 predicts 1500-02-19 for the first.
-- `description(with:)` with a locale for anything but the rows of A17: a date before 15 October
-  1582, a year before 1 (an era, or a signed year), a year of five digits, NaN and the
-  infinities (empty, as A14, or the formatter's own text), a locale with another calendar
-  (`ja_JP@calendar=japanese`, `th_TH`, `fa_IR`), another numbering system (`ar_EG`), an empty or
-  unknown identifier, and a zone without a long name in the locale's data other than the one
-  row. Each is one probe with the default zone set to UTC and the input named here.
+- `description` between 0000-12-31 and 1500 beyond the instants of A12 and A20 (the leap day
+  of 1500 is answered there): inputs -15805065600 (one day before the instant of
+  `description_before_gregorian`) and the instants around year 0's leap day. The reading of A12
+  predicts 1500-02-19 for the first.
+- `description(with:)` with a locale beyond the rows of A17 and A22 (which answer dates before
+  the cutover, years before 1, five-digit years, NaN and the infinities, and
+  `ja_JP@calendar=japanese`): another calendar (`th_TH`, `fa_IR`), another numbering system
+  (`ar_EG`), an empty or unknown identifier, a year before 1 in a locale other than `en_US`,
+  and a zone without a long name in the locale's data other than the one row. Each is one probe
+  with the default zone set to UTC and the input named here.
 - `TimeInterval`, `NSDate`, and the conformances `Sendable` and `ReferenceConvertible` have only
   their compile probes; a type alias for `Double` has no behavior of its own, and the class has
   its own area.
@@ -646,12 +646,13 @@ unless the goldens of `description_ignores_default_time_zone` and
 Since `M4/foundation-value-types` (ADR-0041) the target's `Foundation` exports swift-foundation,
 whose `Date` is [OSS] compiled without the framework parts. This item lists the area in
 `conformance/TARGET_AREAS.txt`; what [OSS] leaves to the framework build is declared under
-`Sources/Foundation/Date/`, every body a trap until the implementer writes it:
+`Sources/Foundation/Date/`; `NSDate.copy(with:)` and `NSTimeZone.default` are implemented
+(A18, A19), the bridging members and `customPlaygroundQuickLook` stay traps:
 
 | File | Declares | Needed by |
 |---|---|---|
 | `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
-| `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the nine public probes that set the default zone |
+| `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty public probes that set the default zone |
 | `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, whose value at creation is `NSTimeZone.default` (A18); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter` (the one cross-area probe; see "Probes") |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
