@@ -6,7 +6,8 @@ fix.js and area.js are run under node with stand-ins for agent(), parallel(), ph
 workflow() (which runs the named workflow of the same directory). The reviewer's stand-in returns
 the scenario's findings and, as the reviewer does (harness/review-findings.md), removes the findings
 file its prompt names and writes them (or the scenario's other text) there by its Write tool: it
-hands the Write event to the real hook on stdin and writes only what the hook lets through. The
+hands the Write event to the real hook on stdin and writes only what the hook lets through; a write
+that fails fails the test unless the scenario expects it to. The
 runner's stand-in runs harness/findings-holdout for real, as the runner runs it (in DIR, through
 bash), in a scratch root whose item worktree has a holdout probe, or reports the scenario's forged
 answer line instead. harness/item start is run on a scratch repository whose branches lack any
@@ -52,6 +53,7 @@ async function agent(prompt, opts) {
     events.push({ type, command, dir })
     if (command.includes('harness/findings-holdout')) {
       if ('forged' in scenario) return { exit: 0, json: JSON.stringify(scenario.forged), tail: '' }
+      if ('runner' in scenario) return scenario.runner
       const ran = spawnSync('bash', ['-c', 'cd "$0" && ' + command, path.join(scenario.root, dir)], { encoding: 'utf8' })
       const lines = (ran.stdout + ran.stderr).trim().split('\n')
       const json = [...ran.stdout.trim().split('\n')].reverse().find(l => l.startsWith('{')) || ''
@@ -69,6 +71,7 @@ async function agent(prompt, opts) {
     const target = path.join(scenario.root, file)
     const text = reviews === 1 && 'written' in scenario ? scenario.written : JSON.stringify(findings)
     fs.rmSync(target, { force: true })
+    if (reviews === 1 && scenario.unwritten) return { findings }
     const event = { tool_name: 'Write', tool_input: { file_path: target, content: text }, cwd: scenario.root,
       hook_event_name: 'PreToolUse', agent_id: 'r1', agent_type: 'nashi-reviewer' }
     const hook = spawnSync('python3', [scenario.hook], { input: JSON.stringify(event), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: scenario.root } })
@@ -113,9 +116,19 @@ def write(path, text):
         f.write(text)
 
 
+def in_utf16_order(value):
+    """value with the keys of every object ordered by their UTF-16 code units."""
+    if isinstance(value, list):
+        return [in_utf16_order(v) for v in value]
+    if isinstance(value, dict):
+        units = lambda key: [u for c in key for u in ([ord(c)] if ord(c) < 0x10000 else [0xD800 + ((ord(c) - 0x10000) >> 10), 0xDC00])]
+        return dict((k, in_utf16_order(value[k])) for k in sorted(value, key=units))
+    return value
+
+
 def digest_of(findings):
     """The digest of harness/review-findings.md, computed here on its own."""
-    text = json.dumps(findings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    text = json.dumps(in_utf16_order(findings), separators=(",", ":"), ensure_ascii=False)
     h = 0xCBF29CE484222325
     for char in text:
         for unit in ([ord(char)] if ord(char) < 0x10000 else [0xD800 + ((ord(char) - 0x10000) >> 10), 0xDC00 + ((ord(char) - 0x10000) & 0x3FF)]):
@@ -127,7 +140,7 @@ def contract_example():
     """The findings, canonical text and digest of the example of harness/review-findings.md."""
     with open(CONTRACT) as f:
         text = f.read()
-    m = re.search(r"The findings `([^`]+)` have the canonical text\s+`([^`]+)`.*?the digest `([0-9a-f]{16})`", text, re.S)
+    m = re.search(r"The findings `([^`]+)` have\s+the canonical text\s+`([^`]+)`.*?the digest `([0-9a-f]{16})`", text, re.S)
     if not m:
         raise AssertionError("harness/review-findings.md has no example")
     return json.loads(m.group(1)), m.group(2), m.group(3)
@@ -167,21 +180,29 @@ class Scratch(unittest.TestCase):
                 f.write(text.encode("utf-8") if isinstance(text, str) else text)
         return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
 
-    def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None):
+    def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None, unwritten=False, runner=False, write_fails=False):
+        """Runs the workflow; the reviewer's stand-in writes the findings file (unless unwritten), and
+        its write fails exactly when write_fails says so. runner, when given, is the runner's report of
+        the check (None: no answer)."""
         driver = os.path.join(self.root, "driver.js")
         write(driver, DRIVER)
-        scenario = {"root": self.root, "hook": HOOK, "findings": findings}
+        scenario = {"root": self.root, "hook": HOOK, "findings": findings, "unwritten": unwritten}
         if written is not None:
             scenario["written"] = written
         if forged is not None:
             scenario["forged"] = forged
+        if runner is not False:
+            scenario["runner"] = runner
         scenario_file = os.path.join(self.root, "scenario.json")
         write(scenario_file, json.dumps(scenario))
         ran = subprocess.run(["node", driver, path, scenario_file, json.dumps(args)],
                              capture_output=True, text=True, timeout=60)
         if ran.returncode != 0:
             raise AssertionError("node could not run %s (exit %d): %s" % (path, ran.returncode, ran.stderr[-2000:]))
-        return json.loads(ran.stdout.strip().splitlines()[-1])
+        out = json.loads(ran.stdout.strip().splitlines()[-1])
+        unwritten_events = [e for e in out["events"] if e["type"] == "unwritten"]
+        self.assertEqual(len(unwritten_events), 1 if write_fails else 0, unwritten_events)
+        return out
 
 
 def prompts(out, type):
@@ -251,8 +272,9 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         shutil.rmtree(os.path.join(self.wt, "conformance", "holdout"))
         for path, args in self.cases():
             with self.subTest(workflow=os.path.basename(path)):
-                out = self.run_workflow(path, args)
+                out = self.run_workflow(path, args, write_fails=True)
                 self.assertEqual(out["result"]["status"], "stuck")
+                self.assertIn("cannot read conformance/holdout", out["result"]["reason"])
                 self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
                 self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
@@ -341,10 +363,50 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
         self.assertEqual(out["result"]["status"], "stuck", out["result"])
 
     def test_the_workflow_digest_agrees_with_the_contract_example(self):
-        findings, _, _ = contract_example()
-        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, [dict(findings[0], file="a.swift", mustFix=True)])
+        findings, _, expected = contract_example()
+        self.assertTrue(any(f.get("mustFix") for f in findings), "the example must carry a must-fix finding, or fix.js runs no check")
+        out = self.run_workflow(os.path.join(WORKFLOWS, "fix.js"), FIX_ARGS, findings)
         self.assertEqual(out["result"]["status"], "landed", out["result"])
+        checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
+        self.assertEqual(checks, ["../../harness/findings-holdout " + expected])
         self.assertEqual(len([p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]), 1)
+
+    def test_hard_characters_and_keys_get_one_digest_in_the_workflow_and_the_script(self):
+        # A non-BMP character, control characters, non-ASCII keys, and two keys that UTF-16 code units
+        # and code points order differently (U+FF21 against U+1D11E).
+        hard = dict(FINDINGS[1], problem="a \U0001D11E clef, \u0001 and \u001f and \u007f, \u00e9\t\n",
+                    **{"\u043a\u043b\u044e\u0447": "\u0437\u043d\u0430\u0447\u0435\u043d\u0438\u0435", "\uff21": 1, "\U0001D11E": [{"\u00e9": "\U0001F600"}]})
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.run_workflow(path, args, [hard])
+                self.assertEqual(out["result"]["status"], "landed", out["result"])
+                checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
+                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of([hard])])
+                review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual(len(review), 1)
+                self.assertEqual(json.loads(review[0].split("\n")[1]), [hard])
+
+    def test_a_stuck_check_says_which_cause_ended_it(self):
+        causes = {
+            "missing file": (dict(unwritten=True), "exit 2: findings-holdout: cannot read %s" % FINDINGS_FILE),
+            "digest": (dict(written=json.dumps(FINDINGS[1:])), "exit 2: findings-holdout: the digest of the findings read is not the one given"),
+            "runner failed": (dict(runner={"exit": 126, "json": "", "tail": "bash: line 1: ../../harness/findings-holdout: Permission denied"}),
+                              "exit 126: bash: line 1: ../../harness/findings-holdout: Permission denied"),
+            "no answer": (dict(runner=None), "the runner gave no answer"),
+        }
+        for path, args in self.cases():
+            reasons = set()
+            for name, (scenario, words) in causes.items():
+                with self.subTest(workflow=os.path.basename(path), cause=name):
+                    out = self.run_workflow(path, args, FINDINGS, **scenario)
+                    self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    reason = out["result"]["reason"]
+                    self.assertTrue(reason.startswith("the check of the review findings for holdout probe names gave no valid answer: "), reason)
+                    self.assertIn(words, reason)
+                    self.assertNotIn(SECRET.lower(), reason.lower())
+                    self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
+                    reasons.add(reason)
+            self.assertEqual(len(reasons), len(causes))
 
     def test_a_workflow_that_hands_every_code_finding_to_the_implementer_is_caught(self):
         path = os.path.join(WORKFLOWS, "fix.js")
@@ -470,6 +532,36 @@ class FindingsHoldoutScriptTest(Scratch):
                 make()
                 self.refused(self.check_text(None), "%s is not a regular file" % FINDINGS_FILE)
                 (shutil.rmtree if kind == "directory" else os.remove)(target)
+
+    def test_a_symlink_to_the_callers_findings_is_not_followed(self):
+        target = os.path.join(self.wt, FINDINGS_FILE)
+        elsewhere = os.path.join(self.root, "elsewhere.json")
+        write(elsewhere, json.dumps(FINDINGS))
+        self.assertEqual(self.answer(self.check_text(json.dumps(FINDINGS), argv=[digest_of(FINDINGS)]))["count"], len(FINDINGS))
+        os.remove(target)
+        os.symlink(elsewhere, target)
+        self.refused(self.check_text(None, argv=[digest_of(FINDINGS)]), "%s is not a regular file" % FINDINGS_FILE)
+
+    MAX_BYTES = 8 * 1024 * 1024
+
+    def test_a_findings_file_of_more_than_8_mib_is_refused(self):
+        findings = [{"problem": "x"}]
+        body = json.dumps(findings)
+        at_limit = body + " " * (self.MAX_BYTES - len(body))
+        self.assertEqual(len(at_limit.encode()), self.MAX_BYTES)
+        self.assertEqual(self.answer(self.check_text(at_limit, argv=[digest_of(findings)])), {"count": 1, "holdout": []})
+        self.refused(self.check_text(at_limit + " ", argv=[digest_of(findings)]), "is larger than %d bytes" % self.MAX_BYTES)
+        self.refused(self.check_text(at_limit + " " * self.MAX_BYTES, argv=[digest_of(findings)]), "is larger than %d bytes" % self.MAX_BYTES)
+
+    def test_findings_nested_too_deeply_are_refused(self):
+        # 2000 levels load but outrun the recursion of the canonical text; 100000 outrun json.loads.
+        for depth in (2000, 100000):
+            with self.subTest(depth=depth):
+                ran = self.check_text('[{"a": %s%s}]' % ("[" * depth, "]" * depth))
+                self.refused(ran, "the findings nest too deeply to be read")
+                self.assertNotIn("Traceback", ran.stderr)
+        shallow = [{"a": json.loads("[" * 50 + "]" * 50)}]
+        self.assertEqual(self.answer(self.check(shallow)), {"count": 1, "holdout": []})
 
     def test_a_missing_or_odd_holdout_directory_is_refused(self):
         holdout = os.path.join(self.wt, "conformance", "holdout")
@@ -599,13 +691,23 @@ class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
 
 class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
     """The reviewer writes the findings file with its Write tool, which the hook lets write that one
-    file (the content travels in the event on stdin, with no command line), and nothing else."""
+    file of an existing item worktree (the content travels in the event on stdin, with no command
+    line), and nothing else. The hook runs on a scratch root whose worktree Foundation_NSURL has its
+    .git and whose directory Foundation_NSURLx, a mistyped slug, has none."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = os.path.realpath(tmp.name)
+        os.makedirs(os.path.join(self.root, ".worktrees", "Foundation_NSURL", "conformance", "holdout"))
+        write(os.path.join(self.root, ".worktrees", "Foundation_NSURL", ".git"), "gitdir: elsewhere\n")
+        os.makedirs(os.path.join(self.root, ".worktrees", "Foundation_NSURLx", "conformance", "holdout"))
 
     def hook(self, tool, **tool_input):
-        event = {"tool_name": tool, "tool_input": tool_input, "cwd": ROOT, "hook_event_name": "PreToolUse",
+        event = {"tool_name": tool, "tool_input": tool_input, "cwd": self.root, "hook_event_name": "PreToolUse",
                  "agent_id": "r1", "agent_type": "nashi-reviewer"}
         return subprocess.run([sys.executable, HOOK], input=json.dumps(event), capture_output=True, text=True,
-                              env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT), timeout=60)
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=self.root), timeout=60)
 
     def test_the_reviewer_may_use_the_write_tool(self):
         with open(REVIEWER) as f:
@@ -619,20 +721,22 @@ class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
     def test_the_hook_lets_the_reviewer_write_findings_of_more_than_200_kilobytes(self):
         content = json.dumps([dict(FINDINGS[1], line=i, problem="an off-by-one in the loop. " * 160) for i in range(60)])
         self.assertGreater(len(content), 200 * 1024)
-        target = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
+        target = os.path.join(self.root, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
         ran = self.hook("Write", file_path=target, content=content)
         self.assertEqual(ran.returncode, 0, ran.stderr)
-        ran = self.hook("Write", file_path=os.path.relpath(target, ROOT), content="[]")
+        ran = self.hook("Write", file_path=os.path.relpath(target, self.root), content="[]")
         self.assertEqual(ran.returncode, 0, ran.stderr)
 
     def test_the_hook_refuses_every_other_edit_of_the_reviewer(self):
-        target = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
+        target = os.path.join(self.root, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
         refusals = [
-            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "Sources", "A.swift"), content="x")),
-            ("Write", dict(file_path=os.path.join(ROOT, FINDINGS_FILE), content="[]")),
-            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "conformance", "holdout", "x.json"), content="[]")),
+            ("Write", dict(file_path=os.path.join(self.root, ".worktrees", "Foundation_NSURL", "Sources", "A.swift"), content="x")),
+            ("Write", dict(file_path=os.path.join(self.root, FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path=os.path.join(self.root, ".worktrees", "Foundation_NSURL", "conformance", "holdout", "x.json"), content="[]")),
             ("Write", dict(file_path=target + ".bak", content="[]")),
-            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "a", "b", FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path=os.path.join(self.root, ".worktrees", "a", "b", FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path=os.path.join(self.root, ".worktrees", "Foundation_NSURLx", FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path=os.path.join(self.root, ".worktrees", "Foundation_NSSet", FINDINGS_FILE), content="[]")),
             ("Write", dict(file_path="/tmp/" + os.path.basename(FINDINGS_FILE), content="[]")),
             ("Write", dict(file_path="", content="[]")),
             ("Edit", dict(file_path=target, old_string="[", new_string="[ ")),

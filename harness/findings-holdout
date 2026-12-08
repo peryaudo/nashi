@@ -6,7 +6,7 @@ The runner step of .claude/workflows/fix.js before it hands review findings to t
 the runner may read the holdout, the implementer may not. The findings are those the reviewer wrote
 to the findings file of the current directory's worktree; <digest> is the digest of the findings
 the caller holds, 16 lowercase hex digits, and the script answers only when it is the digest of the
-findings it read, as harness/review-findings.md (version 2), the contract this script and fix.js
+findings it read, as harness/review-findings.md (version 3), the contract this script and fix.js
 share, states.
 
 A finding names a holdout probe when one of its strings holds, case ignored and not inside a longer
@@ -18,11 +18,13 @@ digit or "_". The bare directory names are public and hold nothing back.
 Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>],
 "digest": <digest of the findings read>}, which names no probe, and exits 0. Exits 2, printing why
 to stderr, on a command line other than one digest, a findings file that is missing, not a regular
-file, not UTF-8, not JSON, with a key twice in one object, or not an array of objects, findings
-whose digest is not <digest>, a missing holdout or public probe directory, or an entry of either
+file (it is opened without following a symlink), larger than MAX_BYTES, nested too deeply to read,
+not UTF-8, not JSON, with a key twice in one object, or not an array of objects, findings whose
+digest is not <digest>, a missing holdout or public probe directory, or an entry of either
 with the .swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is
 hidden.
 """
+import errno
 import json
 import os
 import re
@@ -34,6 +36,7 @@ HOLDOUT = os.path.join("conformance", "holdout")
 PUBLIC = os.path.join("conformance", "probes")
 FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
 PART = r"/[A-Za-z0-9_][^/\s]*"
+MAX_BYTES = 8 * 1024 * 1024
 QUOTED_PATH = re.compile(r"(?:conformance/holdout|goldens/_holdout)" + PART * 3, re.I)
 
 
@@ -42,9 +45,18 @@ def fail(message):
     sys.exit(2)
 
 
+def utf16_order(value):
+    """value with the keys of every object in the order of their UTF-16 code units, as fix.js sorts them."""
+    if isinstance(value, list):
+        return [utf16_order(item) for item in value]
+    if isinstance(value, dict):
+        return {key: utf16_order(value[key]) for key in sorted(value, key=lambda k: k.encode("utf-16-be", "surrogatepass"))}
+    return value
+
+
 def canonical(findings):
-    """The canonical text of harness/review-findings.md: keys sorted, no spaces, no \\u escapes."""
-    return json.dumps(findings, sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    """The canonical text of harness/review-findings.md: keys in UTF-16 order, no spaces, no \\u escapes."""
+    return json.dumps(utf16_order(findings), separators=(",", ":"), ensure_ascii=False)
 
 
 def digest(text):
@@ -64,14 +76,25 @@ def unique_keys(pairs):
 
 
 def read_findings(top):
+    """The findings of the file, opened without following a link and read up to MAX_BYTES."""
     path = os.path.join(top, FINDINGS)
     try:
-        if not stat.S_ISREG(os.lstat(path).st_mode):
+        fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
+    except OSError as error:
+        if error.errno == errno.ELOOP:
             fail("%s is not a regular file" % FINDINGS)
-        with open(path, "rb") as f:
-            raw = f.read()
+        fail("cannot read %s: %s" % (FINDINGS, error.strerror))
+    try:
+        if not stat.S_ISREG(os.fstat(fd).st_mode):
+            fail("%s is not a regular file" % FINDINGS)
+        with os.fdopen(fd, "rb", closefd=False) as f:
+            raw = f.read(MAX_BYTES + 1)
     except OSError as error:
         fail("cannot read %s: %s" % (FINDINGS, error.strerror))
+    finally:
+        os.close(fd)
+    if len(raw) > MAX_BYTES:
+        fail("%s is larger than %d bytes" % (FINDINGS, MAX_BYTES))
     try:
         findings = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
     except (ValueError, UnicodeDecodeError) as error:
@@ -144,11 +167,14 @@ def main(argv):
         fail("not in a worktree: %s" % top.stderr.strip())
     top = top.stdout.strip()
     pattern = holdout_pattern(top)
-    findings = read_findings(top)
-    read = digest(canonical(findings))
-    if read != argv[0]:
-        fail("the digest of the findings read is not the one given: the file is not the caller's findings")
-    holdout = [i for i, finding in enumerate(findings) if names_one(finding, pattern)]
+    try:
+        findings = read_findings(top)
+        read = digest(canonical(findings))
+        if read != argv[0]:
+            fail("the digest of the findings read is not the one given: the file is not the caller's findings")
+        holdout = [i for i, finding in enumerate(findings) if names_one(finding, pattern)]
+    except RecursionError:
+        fail("the findings nest too deeply to be read")
     print(json.dumps({"count": len(findings), "holdout": holdout, "digest": read}))
 
 

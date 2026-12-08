@@ -9,8 +9,10 @@ covered by tools/lint-integrity (presence) and by the live attempts recorded in 
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
+import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
@@ -82,23 +84,39 @@ FABLE_CASES = (
        (ALLOW, "spec-author", bash("cat Makefile && grep -n conform tools/build"), "a Fable role reads the judges")]
 )
 
-# The reviewer's Write tool writes the review findings file of an item worktree and nothing else.
+# The reviewer's Write tool writes the review findings file of an existing item worktree and nothing
+# else. These cases run with a scratch root (REVIEW_ROOT, made by main) whose only item worktree,
+# Foundation_NSURL, has its .git; Foundation_NSURLx, a mistyped slug, has none.
 REVIEWER = "its Write tool writes only"
-FINDINGS = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "conformance", "holdout", ".review-findings.json")
+REVIEW_ROOT = os.path.realpath(tempfile.mkdtemp(prefix="hook-test-"))
+REVIEW_ITEM = os.path.join(REVIEW_ROOT, ".worktrees", "Foundation_NSURL")
+FINDINGS = os.path.join(REVIEW_ITEM, "conformance", "holdout", ".review-findings.json")
 REVIEWER_CASES = [
-    (ALLOW, "reviewer", at(tool("Write", file_path=FINDINGS, content="[" + ",".join(['{"problem": "%s"}' % ("x" * 1000)] * 220) + "]"), ROOT),
+    (ALLOW, "reviewer", at(tool("Write", file_path=FINDINGS, content="[" + ",".join(['{"problem": "%s"}' % ("x" * 1000)] * 220) + "]"), REVIEW_ROOT),
      "reviewer writes findings of more than 200 kB to the findings file"),
-    (ALLOW, "reviewer", at(tool("Write", file_path=".worktrees/Foundation_NSURL/conformance/holdout/.review-findings.json", content="[]"), ROOT),
+    (ALLOW, "reviewer", at(tool("Write", file_path=".worktrees/Foundation_NSURL/conformance/holdout/.review-findings.json", content="[]"), REVIEW_ROOT),
      "reviewer writes the findings file by a path relative to the root"),
-    (ALLOW, "reviewer", at(bash("rm -f " + FINDINGS), ROOT), "reviewer removes an earlier findings file"),
-    (DENY, "reviewer", at(tool("Write", file_path="Sources/Foundation/NSSet.swift", content="x"), ITEM), "reviewer writes a source file", REVIEWER),
-    (DENY, "reviewer", at(tool("Write", file_path=os.path.join(ROOT, "conformance", "holdout", ".review-findings.json"), content="[]"), ROOT),
+    (ALLOW, "reviewer", at(bash("rm -f " + FINDINGS), REVIEW_ROOT), "reviewer removes an earlier findings file"),
+    (DENY, "reviewer", at(tool("Write", file_path="Sources/Foundation/NSSet.swift", content="x"), REVIEW_ITEM), "reviewer writes a source file", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=os.path.join(REVIEW_ROOT, "conformance", "holdout", ".review-findings.json"), content="[]"), REVIEW_ROOT),
      "reviewer writes a findings file in the root checkout", REVIEWER),
-    (DENY, "reviewer", at(tool("Write", file_path=FINDINGS + ".tmp", content="[]"), ROOT), "reviewer writes beside the findings file", REVIEWER),
-    (DENY, "reviewer", at(tool("Write", file_path="/tmp/.review-findings.json", content="[]"), ROOT), "reviewer writes outside the repository", REVIEWER),
-    (DENY, "reviewer", at(tool("Edit", file_path=FINDINGS, old_string="[", new_string="[ "), ROOT), "reviewer edits the findings file", REVIEWER),
-    (DENY, "reviewer", at(tool("NotebookEdit", notebook_path=FINDINGS, new_source="x"), ROOT), "reviewer notebook-edits the findings file", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=FINDINGS + ".tmp", content="[]"), REVIEW_ROOT), "reviewer writes beside the findings file", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=FINDINGS.replace("Foundation_NSURL", "Foundation_NSURLx"), content="[]"), REVIEW_ROOT),
+     "reviewer writes the findings file of a directory that is no worktree", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=FINDINGS.replace("Foundation_NSURL", "Foundation_NSSet"), content="[]"), REVIEW_ROOT),
+     "reviewer writes the findings file of a worktree that does not exist", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path="/tmp/.review-findings.json", content="[]"), REVIEW_ROOT), "reviewer writes outside the repository", REVIEWER),
+    (DENY, "reviewer", at(tool("Edit", file_path=FINDINGS, old_string="[", new_string="[ "), REVIEW_ROOT), "reviewer edits the findings file", REVIEWER),
+    (DENY, "reviewer", at(tool("NotebookEdit", notebook_path=FINDINGS, new_source="x"), REVIEW_ROOT), "reviewer notebook-edits the findings file", REVIEWER),
 ]
+
+
+def make_review_root():
+    os.makedirs(os.path.join(REVIEW_ITEM, "conformance", "holdout"))
+    with open(os.path.join(REVIEW_ITEM, ".git"), "w") as f:
+        f.write("gitdir: %s\n" % os.path.join(REVIEW_ROOT, ".git", "worktrees", "Foundation_NSURL"))
+    os.makedirs(os.path.join(REVIEW_ROOT, ".worktrees", "Foundation_NSURLx", "conformance", "holdout"))
+
 
 # The rule that rejects, by the words only its message has.
 READ = "implementers must not read conformance/holdout/"
@@ -289,7 +307,7 @@ CASES = [
     (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
     (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
     (ALLOW, "runner", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "runner runs the holdout"),
-] + PLANNER_CASES + WAIT_CASES + FABLE_CASES + REVIEWER_CASES
+] + PLANNER_CASES + WAIT_CASES + FABLE_CASES
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
@@ -407,15 +425,24 @@ CASES += [
 
 
 def main():
+    try:
+        make_review_root()
+        return run_cases()
+    finally:
+        shutil.rmtree(REVIEW_ROOT, ignore_errors=True)
+
+
+def run_cases():
     failures = 0
     env = dict(os.environ, CLAUDE_PROJECT_DIR=ROOT)
-    for expected, role, event, name, *reason in CASES:
+    cases = [(case, env) for case in CASES] + [(case, dict(env, CLAUDE_PROJECT_DIR=REVIEW_ROOT)) for case in REVIEWER_CASES]
+    for (expected, role, event, name, *reason), case_env in cases:
         # A role is a subagent type and arrives as agent_type; "" is the main session (the supervisor).
         # A subagent's own directory is its item worktree unless the case says otherwise.
         event = dict(event, cwd=event.get("cwd", ITEM if role and role != "planner" else ROOT), hook_event_name="PreToolUse")
         if role:
             event.update(agent_id="a1", agent_type=role if role == "general-purpose" else "nashi-" + role)
-        proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=env)
+        proc = subprocess.run([sys.executable, HOOK], input=json.dumps(event), text=True, capture_output=True, env=case_env)
         if proc.returncode == expected == DENY and reason and reason[0] not in proc.stderr:
             failures += 1
             print("hook-test: FAIL %s: rejected, but not as %s: %s" % (name, reason[0], proc.stderr.strip()))
@@ -435,7 +462,7 @@ def main():
     if subprocess.run([sys.executable, HOOK], input="not json", text=True, capture_output=True).returncode != DENY:
         failures += 1
         print("hook-test: FAIL malformed input must fail closed")
-    print("hook-test: %d cases, %d failures" % (len(CASES) + 4, failures))
+    print("hook-test: %d cases, %d failures" % (len(cases) + 4, failures))
     return 1 if failures else 0
 
 

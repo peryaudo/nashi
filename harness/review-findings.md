@@ -1,11 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The review findings file, version 2
+# The review findings file, version 3
 
 The contract (RULEBOOK R51) between `.claude/workflows/fix.js`, the `nashi-reviewer` it starts,
 and `harness/findings-holdout`, which the runner runs before any must-fix finding is handed on
 (PROMPT.md §7.4, ADR-0076, ADR-0078). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
-unit of work as the code that follows it.
+unit of work as the code that follows it. Version 3 orders keys by UTF-16 code units (version 2
+left the order of keys unstated, and the two sides differed for keys above U+FFFF).
 
 ## The file
 
@@ -15,7 +16,11 @@ exclude file (`info/exclude` of the common git directory), which every worktree 
 branch holds, so `git status` shows it in none and no commit takes it. The reviewer, before it
 answers, removes what an earlier review left there (`rm -f` of that one path) and then writes the
 file in one call of its Write tool, never through a shell command, so no command line grows with
-the findings; the hook lets the reviewer's Write tool write this file and nothing else. The file
+the findings. The hook refuses every Write of the reviewer but one of this file in an item worktree
+that exists (`.worktrees/<slug>/.git` is there), and every Edit, MultiEdit and NotebookEdit of the reviewer;
+the reviewer's shell commands it holds only to the rules of every agent and every Fable role (no
+build, test or oracle request), so that the reviewer writes nothing else by them is a rule of its
+definition (`.claude/agents/nashi-reviewer.md`), not of the hook. The file
 is one JSON array, UTF-8, of exactly the finding objects of the reviewer's answer, in the same
 order, with the same keys and values.
 
@@ -30,25 +35,28 @@ digits, so the command has the same short length whatever the findings hold.
 The script prints one JSON line `{"count": <n>, "holdout": [<i>, ...], "digest": "<16 hex>"}`:
 the number of findings in the file, the index in the file of each that names a holdout probe, and
 the digest of the findings it read. It prints nothing on stdout and exits 2 on a command line
-other than one such digest, on any file it cannot read as such an array, and when the digest of
+other than one such digest, on any file it cannot read as such an array (a symlink is not followed,
+and a file of more than 8 MiB or nested too deeply is refused), and when the digest of
 the findings it read is not the one given, so no caller gets an answer for findings whose digest
 it did not give.
 
 ## The digest
 
-The canonical text of an array of findings is its JSON with the keys of every object sorted, no
-space between tokens, and no `\u` escape but those JSON requires (control characters below U+0020
-other than `\b \t \n \f \r`, written with lowercase hex digits). The digest is FNV-1a 64 (offset
+The canonical text of an array of findings is its JSON with the keys of every object sorted by
+their UTF-16 code units (as JavaScript's `sort()` orders strings), no space between tokens, and no
+`\u` escape but those JSON requires (control characters below U+0020 other than `\b \t \n \f \r`, written with lowercase hex digits). The digest is FNV-1a 64 (offset
 basis `cbf29ce484222325`, prime `100000001b3`) over the UTF-16 code units of that text, each unit
 taken whole, written as 16 lowercase hex digits.
 
 `fix.js` gives the script the digest of the reviewer's answer and takes its answer only when it
 exits 0, `count` is the number of findings of that answer, every index is one of them, and
-`digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run stuck. The indexes then mean the
-same findings on both sides, and the must-fix findings routed are among those checked.
+`digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run
+stuck, with a reason that carries the end of the script's stderr (which holds no finding text), so
+a missing file, a digest that differs and a failure of the runner read differently. The indexes
+then mean the same findings on both sides, and the must-fix findings routed are among those checked.
 
 ## Example
 
-The findings `[{"where":"code","problem":"é\n","line":3}]` have the canonical text
-`[{"line":3,"problem":"é\n","where":"code"}]` (with `\n` the two characters backslash and `n`)
-and the digest `d489dcbe95765522`.
+The findings `[{"where":"code","problem":"é\n","mustFix":true,"line":3,"file":"a.swift"}]` have
+the canonical text `[{"file":"a.swift","line":3,"mustFix":true,"problem":"é\n","where":"code"}]`
+(with `\n` the two characters backslash and `n`) and the digest `3abceabaa035ac80`.

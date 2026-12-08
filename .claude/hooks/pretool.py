@@ -77,10 +77,13 @@ PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
 PLANNER_DISCARD = {"/dev/null"}
 FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the runner does (PROMPT.md §4)."
-# The reviewer writes the review findings file of an item worktree (harness/review-findings.md) and nothing else.
+# The reviewer's Write tool writes the review findings file of an existing item worktree
+# (harness/review-findings.md) and nothing else; Edit, MultiEdit and NotebookEdit are refused it. Its
+# Bash is held only to the rules of every agent and every Fable role: that it writes nothing else by
+# a shell command is a rule of its definition (.claude/agents/nashi-reviewer.md), not of this hook.
 REVIEWER = "reviewer"
 REVIEW_FINDINGS = re.compile(r"\A\.worktrees/[^/]+/conformance/holdout/\.review-findings\.json\Z")
-REVIEWER_MESSAGE = "the reviewer edits nothing; its Write tool writes only .worktrees/<slug>/conformance/holdout/.review-findings.json (harness/review-findings.md)."
+REVIEWER_MESSAGE = "the reviewer edits nothing; its Write tool writes only .worktrees/<slug>/conformance/holdout/.review-findings.json of an existing item worktree (harness/review-findings.md)."
 PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT.md §4)."
 
 
@@ -593,7 +596,9 @@ def check_write(event, role, path):
     if role == REVIEWER:
         real = os.path.realpath(os.path.join(base, path)) if path else ""
         inside = real.startswith(ROOT + os.sep) and REVIEW_FINDINGS.match(os.path.relpath(real, ROOT))
-        if event.get("tool_name") != "Write" or not inside:
+        # Only in a worktree harness/item start made, so a mistyped slug makes no directory.
+        worktree = inside and os.path.exists(os.path.join(ROOT, *os.path.relpath(real, ROOT).split("/")[:2], ".git"))
+        if event.get("tool_name") != "Write" or not worktree:
             deny(REVIEWER_MESSAGE)
         return
     if os.path.isabs(r):

@@ -55,11 +55,13 @@ async function probes(findings, phase) {
   return null
 }
 
-// The indexes of the findings that name a holdout probe, or null when the check gave no answer. The
-// runner checks, since it may read the holdout; the root checkout's script runs in the worktree, as
-// commit-goldens does. The findings reach it in the file the reviewer wrote with the Write tool; the
-// command carries only their digest, which the script and then this check hold the findings read to
-// (harness/review-findings.md, version 2).
+// { held: the indexes of the findings that name a holdout probe } or, when the check gave no valid
+// answer, { reason } with the end of its output, which is the script's stderr (it prints nothing on
+// stdout then, and no finding text on stderr), so each cause reads differently. The runner checks,
+// since it may read the holdout; the root checkout's script runs in the worktree, as commit-goldens
+// does. The findings reach it in the file the reviewer wrote with the Write tool; the command
+// carries only their digest, which the script and then this check hold the findings read to
+// (harness/review-findings.md, version 3; sort() orders the keys by UTF-16 code units).
 const FINDINGS_FILE = `${wt}/conformance/holdout/.review-findings.json`
 const canonical = v => Array.isArray(v) ? '[' + v.map(canonical).join(',') + ']'
   : v !== null && typeof v === 'object' ? '{' + Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',') + '}'
@@ -72,10 +74,12 @@ const digest = text => {
 async function namingHoldout(findings, phase) {
   const expected = digest(canonical(findings))
   const ran = await run(wt, `../../harness/findings-holdout ${expected}`, phase)
-  const answer = ran && ran.exit === 0 ? parsed(ran) : null
+  if (!ran) return { reason: 'the runner gave no answer' }
+  if (ran.exit !== 0) return { reason: `exit ${ran.exit}: ${String(ran.tail).slice(-300)}` }
+  const answer = parsed(ran)
   const valid = answer && answer.count === findings.length && answer.digest === expected && Array.isArray(answer.holdout)
     && answer.holdout.every(i => Number.isInteger(i) && i >= 0 && i < findings.length)
-  return valid ? answer.holdout : null
+  return valid ? { held: answer.holdout } : { reason: 'exit 0 with an answer whose count, indexes or digest are not those of the findings given' }
 }
 
 async function implement(task, phase) {
@@ -113,8 +117,9 @@ for (let attempt = 1; attempt <= 2; attempt++) {
   const must = findings.filter(f => f.mustFix)
   // A finding that names a holdout probe goes to the probe author alone (§7.4); the script checks
   // every finding of the review, so each must-fix one keeps its index there.
-  const held = must.length ? await namingHoldout(findings, 'Review') : []
-  if (!held) return result('stuck', 'the check of the review findings for holdout probe names gave no valid answer', { forPlanner })
+  const checked = must.length ? await namingHoldout(findings, 'Review') : { held: [] }
+  if (!checked.held) return result('stuck', `the check of the review findings for holdout probe names gave no valid answer: ${checked.reason}`, { forPlanner })
+  const held = checked.held
   const named = must.flatMap((f, i) => held.includes(findings.indexOf(f)) ? [i] : [])
   const inProbes = must.filter((f, i) => f.where === 'probe' || named.includes(i))
   const inCode = must.filter((f, i) => f.where !== 'probe' && !named.includes(i))
