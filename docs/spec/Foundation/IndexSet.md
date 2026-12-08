@@ -167,13 +167,19 @@ What the public goldens answered for these items is under "Oracle answers"; the 
 listed here because the pages still do not say it.
 
 Text and encoded forms
-- The text of `description`: `description_basic`, `description_empty`, `string_interpolation`.
-- The text of `debugDescription`: a holdout probe.
+- The text of `description`: `description_basic`, `description_empty`, `string_interpolation`,
+  and for one member `description_single_member`.
+- The text of `debugDescription`: `debug_description_two_ranges`, `debug_description_empty`,
+  and holdout probes.
 - The text of `IndexSet.Index.description`: `start_index_description`,
-  `index_description_middle`.
+  `index_description_middle`; of `endIndex` `index_description_end_index`, of an empty set's
+  `startIndex` `index_description_empty_start`, in a set of one range
+  `index_description_single_range`; and holdout probes.
 - The encoded form (keys and layout) of `Encodable`: `codable_json_encoding`; that a decode of
   another shape fails: `codable_decode_wrong_shape`; with which kind of `DecodingError`:
-  `codable_decode_wrong_shape_error`.
+  `codable_decode_wrong_shape_error`; the order of the keys without `.sortedKeys`:
+  `codable_json_key_order`; decoding ranges that overlap or come in descending order:
+  `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe.
 - The children of the custom mirror: their labels `mirror_children`, the type and contents of
   the first child's value `mirror_child_value`, its text `mirror_child_text` and a holdout
   probe, the display style `mirror_display_style`, and the children for an empty set
@@ -189,13 +195,16 @@ Initializers
   `range_view_of_generic_partial_from`, `range_view_of_generic_partial_through`.
 - When `init?(integersIn: RangeSet<Int>)` returns `nil` (tried with negative integers), and what
   it holds otherwise: `init_rangeset_basic`, `init_rangeset_range_view`,
-  `init_rangeset_negative`, and a holdout probe.
+  `init_rangeset_negative`, and a holdout probe; of a `RangeSet` of empty ranges
+  `init_rangeset_empty_ranges`, and of one whose upper bound is `Int.max`
+  `init_rangeset_reaching_max`.
 - Whether `init(integersIn:)` with an empty range equals `init()`: `init_range_empty`.
 
 Results the pages do not describe
 - The two members of the result of `insert(_:)` for a new and for a present integer:
-  `insert_existing_member`, `insert_zero`.
-- What `update(with:)` returns for a new and for a present integer: `update_existing_member`.
+  `insert_existing_member`, `insert_zero`, `insert_absent_member_after_insert`.
+- What `update(with:)` returns for a new and for a present integer: `update_existing_member`,
+  `update_with_absent_member`, and a holdout probe.
 - What `remove(_:)` returns for a present and for an absent integer: `remove_existing_member`,
   `remove_missing_member`.
 - Which integer the four `integer...` searches return when several qualify (the nearest or
@@ -207,7 +216,8 @@ Results the pages do not describe
   `count_in_range_empty_range`.
 - `indexRange(in:)` when no member lies inside, for the generic form (only the Range form's page
   promises an empty result), and which empty range it is: `index_range_gap`,
-  `index_range_outside`, `index_range_generic_partial_up_to`.
+  `index_range_outside`, `index_range_generic_partial_up_to`, `index_range_on_empty_set`, and
+  the bounds compared with the indexes around the gap `index_range_gap_bounds`.
 
 Predicates
 - The order and the number of the predicate's calls in `filteredIndexSet`:
@@ -230,25 +240,28 @@ Ranges inside the set
 - The index values of a `RangeView`, of the whole set and of a later part (whether they start at
   zero): `range_view_indexes`, `range_view_of_indexes`, `range_view_of_later_first_element`.
 - Whether a `RangeView` taken before a mutation keeps the old contents: `range_view_snapshot`;
-  the same for an iterator: a holdout probe.
+  the same for an iterator: `iterator_before_remove` and a holdout probe.
 - When two `RangeView` values are equal: the view of a copy and of another set
   `range_view_equatable`; of an equal set built another way (contents or identity)
   `range_view_equal_separately_built`; a `rangeView(of:)` with the same ranges as a plain view
-  `range_view_of_whole_equals_plain` and a holdout probe.
+  `range_view_of_whole_equals_plain`; of a part, `range_view_of_front_equals_part_set` and a
+  holdout probe.
 
 Shifting
 - [shift] describes the hole and the deleted members with bracket ranges that do not read as
   ordinary intervals, so every case is asked: `shift_right_basic`, `shift_left_basic`,
   `shift_zero_delta`, `shift_start_past_last`, `shift_right_from_zero`,
   `shift_right_start_in_gap`, `shift_left_joins_ranges`, `shift_empty_set`, and, for the
-  documented deletion of the members just before the start, `shift_left_overwrites_members`.
+  documented deletion of the members just before the start, `shift_left_overwrites_members`;
+  a start inside a range with an amount reaching below that range's start,
+  `shift_left_inside_range` and a holdout probe.
 
 Other
 - That equal sets hash alike however they were built: `hashable_equal_sets` and
   `hashable_dictionary_key`. Hash values themselves are never recorded; they differ between
   processes.
 - The largest valid value, `Int.max - 1`, as a member: `element_largest_valid`; a range of about
-  4 * 10^12 integers held without enumerating it: a holdout probe.
+  3 * 10^12 integers held as one range: `init_range_large`, and a holdout probe.
 
 ## Oracle answers
 
@@ -398,28 +411,19 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - A `RangeView` subscript outside `startIndex..<endIndex`.
 - `shift(startingAt:by:)` with a negative amount larger than the start, which would move
   members below zero.
+- Decoding an object whose ranges have a negative `location` or `length`: [IS] calls a negative
+  integer an error, and a negative length cannot form a `Range`.
 
-Open without a public golden, and not a matter of a crash; the inputs that would settle each:
-
-- `description` of a set of one member ("1 indexes" or a singular form):
-  `IndexSet(integer: 5).description`.
-- `debugDescription`: of `S` and of the empty set. Only a holdout probe observes it.
-- `Index.description` of `endIndex`, of the `startIndex` of the empty set, and of an index of a
-  set with one range.
-- What `update(with:)` returns for an integer not yet present: `update(with: 5)` on the set of
-  1, 2.
-- `insert(_:)`'s `memberAfterInsert` for a new integer (`insert_zero` records only `inserted`).
-- The bounds of the empty range `indexRange(in:)` returns when no member lies inside: compare
-  `S.indexRange(in: 5..<7).lowerBound` with `S.startIndex`, `S.endIndex` and the index of 7.
-- `init?(integersIn:)` of an empty `RangeSet`, and of one that reaches `Int.max`.
-- The order of the keys of the encoded form without `.sortedKeys`, and decoding an object whose
-  ranges overlap, are unsorted, or have a negative `location` or `length`.
-- `shift(startingAt:by:)` with a start inside a range (other than its first member) and a
-  negative amount that reaches below that range's start: 1..<10 with start 5 by -2.
+Open until the oracle records the probes added for the item Foundation/IndexSet (each named under "Unspecified"):
+the singular `description`, `debugDescription`, `Index.description` of `endIndex`, of an empty
+set and in one range, what `insert(_:)` and `update(with:)` return for a new integer, the
+bounds of the empty `indexRange(in:)`, `init?(integersIn:)` of empty ranges and of a range
+reaching `Int.max`, the key order of the encoded form and the decoding of overlapping and
+unsorted ranges, and a negative shift from inside a range.
 
 ## Probes
 
-332 probes: 267 public and 65 holdout (19.6%).
+359 probes: 289 public and 70 holdout (19.5%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -452,12 +456,13 @@ Open without a public golden, and not a matter of a crash; the inputs that would
   another member. The nested type `Index`, the two aliases, and the structs themselves are
   covered through the members that produce and consume them.
 - The holdout is every fourth behavior probe in the order of the members, so each group of
-  members has probes in both sets.
+  members has probes in both sets. The probes added for the open points above follow the same split:
+  each behavior a new holdout probe observes has a new public probe with other inputs.
 - Sets are recorded as the array of their members and range views as arrays of
   `[lowerBound, upperBound]`. No probe depends on the locale, the time zone, the clock, or the
   file system. The JSON encoding probes set `.sortedKeys`.
 
-Against the toolchain's Foundation on Linux, 256 of the 267 public probes match their goldens
+Against the toolchain's Foundation on Linux, 256 of the 267 public probes with goldens match them
 (`conformance/PASSING.txt`). The other eleven (`docs/known-gaps.md`, "Foundation (baseline
 areas, before M4)") are part of the item's goal on the target:
 
