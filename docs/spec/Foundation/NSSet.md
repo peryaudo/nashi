@@ -1340,6 +1340,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
   member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
+- B14. Whether an `NSMutableDictionary` member, read through `as! Set<AnyHashable>`, is `base` of
+  the `[AnyHashable: Any]` of its contents or the `NSDictionary` itself, and what
+  `init(set:copyItems: true)` makes of it. No page and no golden says; the public probes
+  `b14_dictionary_member_base` and `b14_dictionary_member_copyitems` (and a holdout probe of
+  the area, in `conformance/holdout/`) ask it and the next oracle run settles it.
 - N13. Whether the capacity of `NSMutableSet.init(capacity:)` and `NSCountedSet.init(capacity:)`
   sizes the table the members go into, and so their order (D15, D16). For `NSMutableSet` the
   oracle answers that it does: `n13_capacity_20_order` records 0, 5, 2, 4, 1, 6, 3 for the
