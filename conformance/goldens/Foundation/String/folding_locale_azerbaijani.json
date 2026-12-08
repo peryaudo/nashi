@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/folding_locale_azerbaijani",
+  "records": [
+    {
+      "key": "plainI",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "dotted",
+      "kind": "value",
+      "value": ["69"]
+    },
+    {
+      "key": "language",
+      "kind": "value",
+      "value": ["131", "69"]
+    },
+    {
+      "key": "latinScript",
+      "kind": "value",
+      "value": ["131"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c796722bba8d30583295dc68c14ae16fd1404e45a417343f46a83a979f3d41b9"
+}

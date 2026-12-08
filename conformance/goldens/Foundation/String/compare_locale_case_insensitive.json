@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_case_insensitive",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "letters",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "sensitive",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0da2ad16f22b5dc7111b3a25d6a5643584bb91fbd4b474c8360084d4286e4a2d"
+}

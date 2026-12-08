@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/compare_locale_forced_ordering",
+  "records": [
+    {
+      "key": "caseEqual",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "caseForced",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "caseForcedReverse",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "diacriticForced",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "624a08bcb3b9b6719b0580ae29f49317d5a29bae8525479741b7c5084515a726"
+}

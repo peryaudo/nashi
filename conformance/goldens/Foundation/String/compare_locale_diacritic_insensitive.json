@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_diacritic_insensitive",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "swedish",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "swedishRing",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae743b3cb7182b10495407a5dcbe80ed337ce5b2df26faf2d3ed398e53316cf"
+}

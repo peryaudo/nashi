@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_hangul_syllable_trailing",
+  "records": [
+    {
+      "key": "withFinal",
+      "kind": "value",
+      "value": ["d55c", "11ab"]
+    },
+    {
+      "key": "noFinal",
+      "kind": "value",
+      "value": ["d55c", "11a8"]
+    },
+    {
+      "key": "jamoThenTrailing",
+      "kind": "value",
+      "value": ["d55c", "11a8"]
+    },
+    {
+      "key": "trailingAlone",
+      "kind": "value",
+      "value": ["11a8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c17e3ba7ec2a4a14eac9ee450604c86ade67bafa5077760631705dd4900a031"
+}

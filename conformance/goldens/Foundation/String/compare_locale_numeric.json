@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric",
+  "records": [
+    {
+      "key": "tenVsTwo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leadingZeros",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "german",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b212b6b60172113ed38f8654246c0cb2fa46991407c19865922331482a6d6bcd"
+}

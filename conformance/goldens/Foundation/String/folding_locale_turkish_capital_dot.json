@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_locale_turkish_capital_dot",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": ["69", "307", "7a", "6d", "69", "307", "72"]
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": ["69", "307", "7a", "6d", "69", "307", "72"]
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": ["69", "7a", "6d", "69", "72"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a99f1c95b842bd2aa4c27bbb8e909b3b4c1ba92798cb8e5b9d60cab4032db70c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_flags_mixed",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": "[    3,14][7     ][00 007][5,000000E-01][0,5]"
+    },
+    {
+      "key": "leftFloat",
+      "kind": "value",
+      "value": "[2,2      ]"
+    },
+    {
+      "key": "zeroFloat",
+      "kind": "value",
+      "value": "[-    2,25]"
+    },
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": "[    3.14][7     ][00007]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da4035e4726c5aa265b573b5e397d2a1e631b12f1d744418ad955e4f3f20d4f5"
+}

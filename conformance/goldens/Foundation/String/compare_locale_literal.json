@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_literal",
+  "records": [
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "sv_SE",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "composedVsDecomposed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "composedVsDecomposedNonLiteral",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44029bb875c6f0844735eaf5e40a520243a4362e03b929a572fd6df1e3d5dac"
+}

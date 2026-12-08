@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_mac_roman",
+  "records": [
+    {
+      "key": "accents",
+      "kind": "value",
+      "value": [99, 97, 102, 142, 32, 159, 150]
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": [219]
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d8640d0e07dc16400acae0155dcb6b67cfe5d2ddcb137a125c11e07889d0ba"
+}

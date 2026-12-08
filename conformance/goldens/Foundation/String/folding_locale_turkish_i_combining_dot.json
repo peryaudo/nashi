@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/folding_locale_turkish_i_combining_dot",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": ["69", "307"]
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": ["69", "307"]
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": ["69"]
+    },
+    {
+      "key": "inWord",
+      "kind": "value",
+      "value": ["64", "69", "7a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "653aa92a51868b835e38254f1fa5ab7feaef9a27adc9113715638d385be2c527"
+}

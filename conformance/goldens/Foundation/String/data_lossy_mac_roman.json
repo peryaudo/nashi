@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_mac_roman",
+  "records": [
+    {
+      "key": "cjk",
+      "kind": "value",
+      "value": [97, 63, 98]
+    },
+    {
+      "key": "emoji",
+      "kind": "value",
+      "value": [120, 63, 63, 121]
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": [219, 49]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "338afc7c6c063beedb13614e70bd24fa1d74a52b4fe34c52dd53f6801950faef"
+}

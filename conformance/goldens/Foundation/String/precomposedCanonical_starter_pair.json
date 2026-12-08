@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_starter_pair",
+  "records": [
+    {
+      "key": "bengali",
+      "kind": "value",
+      "value": ["9cb"]
+    },
+    {
+      "key": "oriya",
+      "kind": "value",
+      "value": ["b4b"]
+    },
+    {
+      "key": "tamil",
+      "kind": "value",
+      "value": ["bca"]
+    },
+    {
+      "key": "kana",
+      "kind": "value",
+      "value": ["304c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e3661e2d0597109e089e98ac088694e02873d62c34708a128b584249cde46cd"
+}

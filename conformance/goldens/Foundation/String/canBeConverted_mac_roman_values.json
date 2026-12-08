@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/canBeConverted_mac_roman_values",
+  "records": [
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "umlaut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cyrillic",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "euro",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6576293ae368c645b47876f821935d54fe79413b0726829925d8128427f30a16"
+}

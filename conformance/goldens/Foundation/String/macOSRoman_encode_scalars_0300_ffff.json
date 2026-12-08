@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/macOSRoman_encode_scalars_0300_ffff",
+  "records": [
+    {
+      "key": "encodable",
+      "kind": "value",
+      "value": ["3a9:bd", "3c0:b9", "2013:d0", "2014:d1", "2018:d4", "2019:d5", "201a:e2", "201c:d2", "201d:d3", "201e:e3", "2020:a0", "2021:e0", "2022:a5", "2026:c9", "2030:e4", "2039:dc", "203a:dd", "2044:da", "20ac:db", "2122:aa", "2126:bd", "2202:b6", "2206:c6", "220f:b8", "2211:b7", "221a:c3", "221e:b0", "222b:ba", "2248:c5", "2260:ad", "2264:b2", "2265:b3", "25ca:d7", "f8ff:f0", "fb01:de", "fb02:df"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20802ebd88c37b9fa7bb8c42ff7ec4886f0fc378cc5158d415e2298984ececfe"
+}

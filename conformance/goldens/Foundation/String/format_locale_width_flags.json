@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/format_locale_width_flags",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": "[1.234,50]"
+    },
+    {
+      "key": "leftInt",
+      "kind": "value",
+      "value": "[42    ]"
+    },
+    {
+      "key": "zeroInt",
+      "kind": "value",
+      "value": "[00.042]"
+    },
+    {
+      "key": "zeroNegative",
+      "kind": "value",
+      "value": "[-000.042]"
+    },
+    {
+      "key": "plus",
+      "kind": "value",
+      "value": "[+42]"
+    },
+    {
+      "key": "plusFloat",
+      "kind": "value",
+      "value": "[+2,5]"
+    },
+    {
+      "key": "widthGrouped",
+      "kind": "value",
+      "value": "[ 1.234.567]"
+    },
+    {
+      "key": "zeroGrouped",
+      "kind": "value",
+      "value": "[0.001.234.567]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7bd3d6aeaed3f48aee9409b7656cb63b15064e25a7af3f51e015b4987d56b44"
+}

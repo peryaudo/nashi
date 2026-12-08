@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_marks_before",
+  "records": [
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "sv_SE",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66d0b7b8d1dede39ee205242c3f84e2228c5f26c16ad4c8ecbb803d5fe684edd"
+}

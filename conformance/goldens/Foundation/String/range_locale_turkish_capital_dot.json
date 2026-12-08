@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/range_locale_turkish_capital_dot",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "azerbaijani",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffa96d77c00545a34488c4cc96c9a40efb4d23b67654b8b8f0b0f5d438099a93"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/data_mac_roman_precomposed",
+  "records": [
+    {
+      "key": "eAcute",
+      "kind": "value",
+      "value": [142]
+    },
+    {
+      "key": "aUmlaut",
+      "kind": "value",
+      "value": [138, 98]
+    },
+    {
+      "key": "nTilde",
+      "kind": "value",
+      "value": [150]
+    },
+    {
+      "key": "loneMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noPrecomposed",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac947115db2ef587532770ca3f4c7d8161f1f26ed8328ec265dca91485e2ce2a"
+}

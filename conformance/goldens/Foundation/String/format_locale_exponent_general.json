@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/format_locale_exponent_general",
+  "records": [
+    {
+      "key": "e",
+      "kind": "value",
+      "value": "1,234500E+03"
+    },
+    {
+      "key": "ePrecision",
+      "kind": "value",
+      "value": "1,23E-04"
+    },
+    {
+      "key": "eUpper",
+      "kind": "value",
+      "value": "1,234500E+03"
+    },
+    {
+      "key": "g",
+      "kind": "value",
+      "value": "1.234,5"
+    },
+    {
+      "key": "gLarge",
+      "kind": "value",
+      "value": "1,23457E+07"
+    },
+    {
+      "key": "gSmall",
+      "kind": "value",
+      "value": "1,23E-05"
+    },
+    {
+      "key": "gPrecision",
+      "kind": "value",
+      "value": "1,23E+03"
+    },
+    {
+      "key": "gUpper",
+      "kind": "value",
+      "value": "1,23E-05"
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": "1.234500E+03|1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6060fef6455c1f2b9563562fe368a1e780c9e5e263992e25340549d883e6c813"
+}

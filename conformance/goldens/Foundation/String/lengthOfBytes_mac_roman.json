@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_mac_roman",
+  "records": [
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unconvertible",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d61c6ee690da9c3bc0fb7f28efcfea3f06a06dbde85ca5e620a0bb63770c30fd"
+}

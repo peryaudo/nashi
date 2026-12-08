@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/range_locale_turkish_i_combining_dot",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": [0, 3]
+    },
+    {
+      "key": "turkishDotless",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57532a6d5d5a96ae073063e2d8c5d4acade16b433b64cdd5d5f5fc403a1fa04"
+}

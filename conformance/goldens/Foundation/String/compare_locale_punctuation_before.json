@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/compare_locale_punctuation_before",
+  "records": [
+    {
+      "key": "hyphen",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "hyphenReverse",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leadingMark",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ead356f65c21044cac40fad6f9bf1a099031be4c0bfe955e70635bf91b4c6b6c"
+}
