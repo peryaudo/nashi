@@ -297,9 +297,12 @@ FILTER=Foundation/JSONDecoder` reports which pass.
     (`date_from_day_past_month_end` of `Foundation/DateFormatter`: `2001-02-30` is 2 March).
     Nashi sets a parsed day from 1 to the most days a month of the calendar has to the first,
     has the strict calendar check the rest, and adds the days past the first to the instant,
-    under every calendar. Not probed in this area: a day past the month's end under the
-    Gregorian, Hebrew or Chinese calendar through `formatted(_:)` (for example `2001-02-30`,
-    `yyyy-MM-dd`), and day 32 or day 0 under any calendar.
+    under every calendar. Public probes through `formatted(_:)` ask it under other calendars:
+    `date_formatted_day_past_month_end_gregorian` (days 30 and 31 of 30-day months, 02-29 and
+    02-30 in leap and common years), `_day_32_gregorian`, `_day_zero_gregorian`,
+    `_day_past_month_end_hebrew`, `_day_past_month_end_chinese` and
+    `_day_past_month_end_two_digit_year` (`yy`, years 49, 50, 99); their goldens decide the
+    bounds.
   [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
@@ -861,6 +864,10 @@ answer. Those of the underlying error, of `Decimal` and of the empty string are 
   keys. `decode_invalid_json_underlying_error_nserror` bridges `context.underlyingError` with
   `as NSError` for `[1, 2` and records `domain`, `code`, and the sorted keys of `userInfo`.
   [SFS] gives what the framework build makes ("What Nashi declares", point 2).
+  `decode_invalid_json_underlying_error_position` (`[1 2]`, `[1, 2`, `}`, `{"a" 1}`, `[1,]`) and
+  `decode_empty_data_underlying_error_userinfo` record, per input, the domain, code, sorted
+  user-info keys and the values under `NSDebugDescription` and `NSJSONSerializationErrorIndex`
+  (or "none"), so the goldens settle whether the index key and the text appear.
 - Whether the underlying error is present for every input that is not valid JSON, or only where
   the scanner reports a position: `decode_empty_data_underlying_error` (no bytes),
   `decode_lone_close_brace_underlying_error` (`}`), and `decode_invalid_utf8_underlying_error`
