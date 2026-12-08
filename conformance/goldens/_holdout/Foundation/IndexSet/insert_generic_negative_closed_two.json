@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/IndexSet/insert_generic_negative_closed_two",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [62, 64]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 62
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, true, true]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [62, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ced770ba73728a456716a697f749b386f8364a33170d794a7b8843ab93736973"
+}

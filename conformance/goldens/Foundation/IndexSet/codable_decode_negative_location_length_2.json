@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_negative_location_length_2",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [63, 64]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 63
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, true]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "968d4582071ce2422b83095354a59fb9ed3fb7c8cd2206dc8e82dc312329f365"
+}
