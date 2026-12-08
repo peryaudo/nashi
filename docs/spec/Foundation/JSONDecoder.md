@@ -657,27 +657,37 @@ O-S: settings
 
 ## Not probed
 
-Open after "Observed", each with the inputs that would settle it:
+Open after "Observed"; each now has public probes that ask the oracle, and the goldens they get
+are the answer:
 
 - The underlying error of O-U1: whether it is an `NSError`, and its domain, code and user-info
-  keys. A probe that casts `context.underlyingError` with `as NSError` and records `domain`,
-  `code`, and the sorted keys of `userInfo` for `[1, 2` settles it. [SFS] gives what the
-  framework build makes ("What Nashi declares", point 2), and until a golden exists that is
-  what Nashi makes.
-- Whether the underlying error is present for every input that is not valid JSON: only the two
-  inputs of O-U1 are recorded. Empty data, a lone `}`, and bytes that are not UTF-8, each
-  recording `underlyingError != nil`, would tell "always" from "only where the scanner reports a
-  position". [SF] gives it to every error of the scanner.
-- Whether a `dataCorrupted` with a path (a Base64 string, an ISO 8601 string, a formatter's
-  mismatch) has an underlying error; a probe recording `underlyingError == nil` for
-  `["***"]` into `[Data]` settles it. [SF] builds those contexts without one.
-- O-D1: whether the type the error carries is `Decimal` itself. A probe that catches the error
-  and records `type == Decimal.self`, `String(describing: Decimal.self)` and
-  `String(reflecting: Decimal.self)` tells "the type is `Decimal`, and `Decimal` is named
-  `NSDecimal` everywhere" from "the decoder reports another type". Whether a JSON string that
-  is not one of the three names, null, or an array in place of a `Decimal` records the same
-  name is open in the same way (`["x"]`, `[null]`, `[[1]]` into `[Decimal]`).
-- `formatted(_:)` with an empty string (a holdout probe observes it; no public one).
+  keys. `decode_invalid_json_underlying_error_nserror` bridges `context.underlyingError` with
+  `as NSError` for `[1, 2` and records `domain`, `code`, and the sorted keys of `userInfo`.
+  [SFS] gives what the framework build makes ("What Nashi declares", point 2).
+- Whether the underlying error is present for every input that is not valid JSON, or only where
+  the scanner reports a position: `decode_empty_data_underlying_error` (no bytes),
+  `decode_lone_close_brace_underlying_error` (`}`), and `decode_invalid_utf8_underlying_error`
+  (`["` then the bytes FF FE then `"]`, into `[String]`) each record the case, the length of
+  the path, and `underlyingError != nil`. [SF] gives it to every error of the scanner.
+- Whether a `dataCorrupted` with a path has an underlying error: `data_base64_invalid_underlying_error`
+  (`["***"]` into `[Data]`) and `date_iso8601_invalid_underlying_error` (`["not a date"]` into
+  `[Date]` with `iso8601`) record the path and `underlyingError == nil`. [SF] builds those
+  contexts without one.
+- O-D1: whether the type the error carries is `Decimal` itself.
+  `float_convert_decimal_type_identity` (`["inf"]` into `[Decimal]` with `convertFromString`)
+  records `type == Decimal.self`, `String(describing: Decimal.self)` and
+  `String(reflecting: Decimal.self)`, which tells "the type is `Decimal`, and `Decimal` is named
+  `NSDecimal` everywhere" from "the decoder reports another type". Whether other inputs in place
+  of a `Decimal` record the same name: `decode_decimal_from_string` (`["x"]`),
+  `decode_decimal_null` (`[null]`), `decode_decimal_from_array` (`[[1]]`).
+- `formatted(_:)` with an empty string: `date_formatted_empty_string_in_struct` (pattern
+  `yyyyMMdd`, zone `Asia/Tokyo`, `{"day": ""}` into a structure with a `Date` member).
+- A moderate depth: `decode_nested_depth_300` (300 nested arrays read by a type that decodes
+  itself from its first element) records the depth or the error.
+- Changing a setting from inside a `custom` function while a decode is running:
+  `date_custom_changes_strategy_during_decode` (a date function that doubles the number and
+  sets `dateDecodingStrategy` to `secondsSince1970`; `[10, 20]` into `[Date]`) records whether
+  the second element is read with the function or the new strategy.
 
 These stay open; the implementation may do whatever the documentation permits (PROMPT.md §3).
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
@@ -689,33 +699,19 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 - The text of the underlying error of a `dataCorrupted` context; only whether there is one is
   recorded.
 
-Neither reason holds for these, which simply have no probe yet:
-
-- Whether a moderate depth (a few hundred nested arrays) decodes or gives an error.
-- Changing a setting from inside a `custom` function while a decode is running (for example a
-  date function that sets `dateDecodingStrategy` to `secondsSince1970`).
-
 ## Probes
 
-513 probes: 409 public and 104 holdout (20.3%). Each of the 35 entries has one compile probe
+533 probes: 429 public and 104 holdout (19.5%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
 and the five `Sendable` conformances have only their compile probe, since their behavior is
-that of their members. The holdout repeats the groups above with other inputs, but it also
-observes these behaviors that no public probe observes yet:
-
-- `superDecoder(forKey:)` with a key of its own (public probes use only the default key).
-- UTF-16 big-endian input (public probes use little-endian only).
-- With JSON5 off: a trailing decimal point, and a trailing comma in an object (public probes
-  cover the array only).
-- Underflow of a `Float` (public probes cover underflow of a `Double` and overflow of a
-  `Float`).
-- Two JSON keys that `convertFromSnakeCase` turns into the same key, read into a type whose
-  key is that converted name.
-- An empty string under `formatted(_:)`.
-- `nestedUnkeyedContainer` in a plain `decode(_:from:)` (public probes use it only through the
-  configuration overload).
+that of their members. The holdout repeats the groups above with other inputs; each behavior
+a holdout probe observes also has a public probe with other inputs, among them
+`container_super_decoder_named_key`, `decode_utf16_big_endian_bom_object`,
+`decode_trailing_decimal_point_in_object`, `decode_trailing_comma_object_nested`,
+`decode_float_underflow_negative`, `key_snake_collision_struct_camel_first`,
+`date_formatted_empty_string_in_struct`, and `container_nested_unkeyed_plain_decode`.
 
 How the probes are written:
 
