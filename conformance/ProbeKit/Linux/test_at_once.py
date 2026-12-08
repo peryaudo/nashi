@@ -43,7 +43,10 @@ def swapped(text, *pairs):
 # base.calls and fails as base.mode says. A build of a stage notes in slots.log when it begins and ends,
 # fails with a note in slots.violations when its slot is building already, sleeps as gateway.sleep
 # says, and in the mode `ended <slot>` is ended by a signal on the first call for that slot; in the
-# mode `garbage <slot>` it answers what is no answer for that slot.
+# mode `garbage <slot>` it answers what is no answer for that slot. With gateway.meet the first build
+# of a stage waits (at most 30 s) until what it names has been seen when a build began: `held <n>`,
+# n builds at once, or `kinds`, a build of each kind at once; so that whether builds overlap does not
+# rest on how soon a thread or a process of the runner is scheduled.
 PREAMBLE = r'''
 import fcntl, time
 argv, slot, kind, cpus = sys.argv[1:], None, None, None
@@ -92,11 +95,26 @@ def held(name):
         return True
     finally:
         os.close(other)
+os.ftruncate(mine, 0)
+os.pwrite(mine, (kind or "").encode(), 0)
+waits = False
 if kind is not None:
-    note("slots.log", json.dumps(["begin", slot, kind, sorted(name for name in os.listdir(running) if held(name)), cpus]))
+    now = sorted(name for name in os.listdir(running) if held(name))
+    note("slots.log", json.dumps(["begin", slot, kind, now, cpus]))
+    meet = open(os.path.join(root, "gateway.meet")).read().split() if os.path.exists(os.path.join(root, "gateway.meet")) else []
+    if meet:
+        kinds = {open(os.path.join(running, name)).read() for name in now}
+        if (meet[0] == "held" and len(now) >= int(meet[1])) or (meet[0] == "kinds" and kinds >= {"toolchain", "target"}):
+            open(os.path.join(root, "meet.met"), "w").close()
+        if not os.path.exists(os.path.join(root, "meet.first")):
+            open(os.path.join(root, "meet.first"), "w").close()
+            waits = True
 first = not os.path.exists(os.path.join(root, "slot-%s-%d.seen" % (kind, slot)))
 open(os.path.join(root, "slot-%s-%d.seen" % (kind, slot)), "w").close()
 fcntl.flock(lock, fcntl.LOCK_UN)
+meeting = time.monotonic() + 30
+while waits and not os.path.exists(os.path.join(root, "meet.met")) and time.monotonic() < meeting:
+    time.sleep(0.05)
 time.sleep(float(open(os.path.join(root, "gateway.sleep")).read()) if os.path.exists(os.path.join(root, "gateway.sleep")) else 0.05)
 def finish():
     fcntl.flock(lock, fcntl.LOCK_EX)
@@ -307,6 +325,7 @@ class AtOnce(unittest.TestCase):
         return found
 
     def test_parts_are_built_at_once_never_more_than_the_pool_and_never_two_in_one_slot(self):
+        self.tree.write("gateway.meet", "held 2")
         self.run_at_once(pool_size=2)
         log = lines(self.tree, "slots.log")
         begun = [line for line in log if line[0] == "begin"]
@@ -330,6 +349,7 @@ class AtOnce(unittest.TestCase):
 
     def test_a_part_that_stops_stops_the_others_and_no_result_is_written(self):
         self.tree.write("slot.mode", "garbage 2")
+        self.tree.write("gateway.meet", "held 2")
         message = self.stop_at_once(runner.FAILED)
         self.assertIn("the answer of harness/build-request is not", message)
         self.assertFalse(os.path.exists(self.tree.path(".build", "conform", "results", "A")))
@@ -456,6 +476,7 @@ class BothBuildsAtOnce(unittest.TestCase):
 
     def test_both_builds_run_at_once_in_one_pool_and_write_what_they_write_one_after_the_other(self):
         serial, at_once = self.make(), self.make()
+        at_once.write("gateway.meet", "kinds")
         one, other = self.run_areas(serial, False), self.run_areas(at_once, True)
         self.assertEqual((sorted(one.left_out), sorted(one.target_areas)), (sorted(other.left_out), sorted(other.target_areas)))
         for parts in ((".build", "conform", "conformance", "holdout", "results"), (".build", "conform", "results")):
