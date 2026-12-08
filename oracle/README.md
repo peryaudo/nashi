@@ -79,8 +79,10 @@ cached result is written into the worktree that asks exactly as a new one is.
 Before an entry that lists screenshots is used, `tools/r2 exists` is asked for each key. When one
 is no longer in the bucket (objects expire after 30 days, §7.8), the entry is not used: the probe
 runs again, its screenshots are captured and uploaded again, and the new outcome replaces the
-entry. When `tools/r2 exists` ends with a status other than 0 or 1, the cached outcome is used and
-the probe gets a `screenshot_error`, which makes the job's status 4.
+entry. `tools/r2 exists` ends with 1 only when the bucket answers HTTP 404, with 3 for any other answer
+than 200 or 404 and with 4 when no answer came, each with a diagnostic. On a status other than 0
+or 1 the cached outcome is used, the probe is not run again, and it gets a `screenshot_error` that
+carries the status and the diagnostic, which makes the job's status 4.
 
 An entry is `oracle/cache/results/<key>.json`, for a holdout probe
 `oracle/cache/conformance/goldens/_holdout/<key>.json`, where `<key>` is the SHA-256 of the JSON

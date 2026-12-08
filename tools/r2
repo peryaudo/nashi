@@ -3,7 +3,9 @@
 """Minimal client for the private screenshot bucket (PROMPT.md §7.8). Linux side only.
 
   tools/r2 lifecycle           print the bucket's lifecycle rules; exit 1 unless one expires objects in <= 30 days
-  tools/r2 exists <key>        exit 0 if the object exists, 1 otherwise
+  tools/r2 exists <key>        exit 0 if the bucket answers HEAD with HTTP 200, 1 only if with HTTP 404;
+                               3, with a diagnostic, for any other answer; 4, with a diagnostic, when
+                               no answer came (no credentials, no connection, a timeout)
   tools/r2 put <file> <key>    upload
   tools/r2 get <key> <file>    download
 Credentials come from R2_BUCKET, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY.
@@ -11,6 +13,7 @@ Credentials come from R2_BUCKET, R2_ENDPOINT, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS
 import datetime
 import hashlib
 import hmac
+import http.client
 import os
 import re
 import sys
@@ -18,12 +21,21 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+EXISTS_YES, EXISTS_NO, EXISTS_OTHER_ANSWER, EXISTS_NO_ANSWER = 0, 1, 3, 4
+
+
+class Failed(Exception):
+    """The request could not be made or got no answer."""
+
 
 def sign(key, message):
     return hmac.new(key, message.encode(), hashlib.sha256).digest()
 
 
 def request(method, key="", query="", body=b""):
+    missing = [name for name in ("R2_BUCKET", "R2_ENDPOINT", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY") if not os.environ.get(name)]
+    if missing:
+        raise Failed("%s not set" % ", ".join(missing))
     endpoint = os.environ["R2_ENDPOINT"].rstrip("/")
     if "://" not in endpoint:
         endpoint = "https://" + endpoint
@@ -46,7 +58,26 @@ def request(method, key="", query="", body=b""):
         with urllib.request.urlopen(req, timeout=60) as response:
             return response.status, response.read()
     except urllib.error.HTTPError as error:
-        return error.code, error.read()
+        try:
+            return error.code, error.read()
+        except (OSError, http.client.HTTPException):
+            return error.code, b""
+    except (urllib.error.URLError, OSError, http.client.HTTPException, ValueError) as error:
+        raise Failed("%s %s: %s" % (method, path, getattr(error, "reason", None) or error))
+
+
+def exists(key):
+    try:
+        status = request("HEAD", key=key)[0]
+    except Failed as error:
+        print("r2: exists could not ask the bucket: %s" % error, file=sys.stderr)
+        return EXISTS_NO_ANSWER
+    if status == 200:
+        return EXISTS_YES
+    if status == 404:
+        return EXISTS_NO
+    print("r2: exists got HTTP %d for %s, which says neither that it is there nor that it is not" % (status, key), file=sys.stderr)
+    return EXISTS_OTHER_ANSWER
 
 
 def main():
@@ -65,7 +96,7 @@ def main():
         print("r2: lifecycle expiration days=%s enabled=%s" % (days, enabled))
         return 0 if enabled and days and min(days) <= 30 else 1
     if len(args) == 2 and args[0] == "exists":
-        return 0 if request("HEAD", key=args[1])[0] == 200 else 1
+        return exists(args[1])
     if len(args) == 3 and args[0] == "put":
         # §7.8: nothing is captured unless the 30-day expiry rule is confirmed to be in effect.
         status, body = request("GET", query="lifecycle=")
@@ -95,4 +126,8 @@ def main():
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Failed as error:
+        print("r2: the request failed: %s" % error, file=sys.stderr)
+        sys.exit(1)
