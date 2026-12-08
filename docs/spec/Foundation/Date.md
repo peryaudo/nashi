@@ -535,9 +535,10 @@ Added 2026-12-08, from the goldens of the probes added 2026-12-07
 - `NSTimeZone.default` itself (until 2026-12-07; the probes added then are under "Probes"): no probe of this area records what it reads before anything is
   set (the system's zone, by [TZ], which R20 forbids recording) or whether a value set is the
   value read. The probes of A17 only show that a value set changes the text and that the value
-  read first can be set again. Whether setting it changes `TimeZone.current`, `Calendar.current`
-  or a `DateFormatter` made later belongs to those areas; inputs: set a named zone, record
-  `TimeZone.current.identifier`, put the earlier value back.
+  read first can be set again. Whether setting it changes `Calendar.current` belongs to the
+  Calendar area; inputs: set a named zone, record whether `Calendar.current.timeZone` has its
+  identifier, put the earlier value back. `TimeZone.current` and a `DateFormatter` made later
+  are probed here since 2026-12-07 (A18, and "Probes" for why the formatter probe stays here).
 - Where `description` turns from text to the empty string between 1e14 and 1e15 and between
   -1e14 and -1e15 (A21): the reading there is ICU's range; inputs that would refute it are the
   instants next to 1.8388e14 - 978307200 and -1.8430e14 - 978307200 seconds from 2001.
@@ -606,6 +607,16 @@ Added 2026-12-07, 23 public and 6 holdout:
   `nstimezone_default_followed_by_date_formatter`). The last two set two zones in turn and
   record only whether both were followed, which is false whatever the system zone is when they
   are not (R20).
+  `nstimezone_default_followed_by_date_formatter` is the one probe of this area that names a
+  class of another area (`Foundation/DateFormatter`, a later item of `BACKLOG.md`). It stays
+  here, not moved: the behavior it observes is what setting `NSTimeZone.default` does, the
+  setter this area declares, and the interaction probe its three public behavior probes need
+  besides the direct reads. It touches only `DateFormatter()` and the `timeZone` getter, so the
+  target needs no more of that class than the declaration under "Declarations"; everything else
+  of `Formatter` and `DateFormatter` waits for their area, whose probes
+  (`timeZone_default_is_current`, `timeZone_set_nil` and the rest) judge it. That area's item
+  must keep `DateFormatter.timeZone` at creation equal to `NSTimeZone.default` (A18) when it
+  replaces the partial declaration, or this probe regresses.
 - `NSDate.copy(with:)`, on an `NSDate()` whose value is never recorded: the copy is an `NSDate`
   (`nsdate_copy_is_nsdate`), whether it is the receiver itself (`nsdate_copy_same_object`),
   `copy()` against `copy(with: nil)` (`nsdate_copy_default_zone`), and through an `NSCopying`
@@ -641,7 +652,7 @@ whose `Date` is [OSS] compiled without the framework parts. This item lists the 
 |---|---|---|
 | `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the nine public probes that set the default zone |
-| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone`, whose value at creation is `NSTimeZone.default` (A18) | `nstimezone_default_followed_by_date_formatter` |
+| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone` only, whose value at creation is `NSTimeZone.default` (A18); the rest of both classes belongs to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter` (the one cross-area probe; see "Probes") |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated
