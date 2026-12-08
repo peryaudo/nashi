@@ -455,3 +455,18 @@ the page members they declare what the listed conformances require: `init?(coder
 the `isEqual(_:)` and `hash` overrides of `Unit` and `UnitConverterLinear` that equality and
 hashing of units rest on. The subclasses of `Unit` restate its `@unchecked Sendable`, which the
 compiler requires.
+
+## Probes added for the unit tables (review findings)
+
+Public probes; the oracle's goldens will settle them.
+- Symbol, coefficient and constant of every predefined unit, coefficients as the hex of their
+  `bitPattern` so the exact double is recorded: `units_table_length`, `units_table_mass`,
+  `units_table_duration`, `units_table_temperature`; the four subsecond durations:
+  `units_duration_subsecond`, `units_duration_milliseconds_convert`.
+- Whether two reads of a class property are one object: `units_class_property_identity`.
+- Whether `Dimension.isEqual` looks at the class, symbol and converter:
+  `equal_length_same_symbol_other_coefficient`, `equal_length_mass_same_symbol`.
+- `baseUnit()` on the unit classes and on a user subclass: `unit_base_unit_class` (one step short),
+  `unit_base_unit_subclass`, and `unit_subclass_convert` (a subclass instance converting). If the
+  oracle ends the process in `unit_base_unit_subclass`, that is recorded under "Ended the
+  process": the call `baseUnit()`, receiver a user subclass of `UnitLength`, no known precondition.
