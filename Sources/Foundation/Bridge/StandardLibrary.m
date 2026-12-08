@@ -13,12 +13,7 @@
 // stubs/SwiftNativeNSXXXBase.mm.gyb: the library makes the classes of these six names the
 // superclasses of its own string, array, dictionary, set and enumerator classes, the first
 // time a value is bridged, and bridges nothing unless all six exist. NSString, NSArray,
-// NSMutableArray, NSDictionary and NSEnumerator are declared in their headers. NSSet is only the
-// class: no header declares it and it adds no method to its superclass, until it is implemented.
-@interface NSSet : NSObject
-@end
-@implementation NSSet
-@end
+// NSMutableArray, NSDictionary, NSSet and NSEnumerator are declared in their headers.
 
 // core/StringBridge.swift (_StringSelectorHolder) and core/StringStorageBridge.swift.
 @implementation NSObject (NashiSwiftStandardLibrary)

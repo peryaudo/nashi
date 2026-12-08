@@ -88,7 +88,7 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   fetched on 2026-12-02, for the stored type, the conversion to an
   integer and the hash of NSNumber; Sources/CoreFoundation/CFBasicHash.c
   at tag swift-6.4.3-RELEASE, for the sizes and capacities of the hash
-  table of NSDictionary and when it grows and shrinks;
+  table of NSDictionary and the set classes and when it grows and shrinks;
   Sources/CoreFoundation/CFDateFormatter.c at tag swift-6.4.3-RELEASE,
   for the date pattern of the options of ISO8601DateFormatter and how
   its ICU date format is set up, formats and parses.

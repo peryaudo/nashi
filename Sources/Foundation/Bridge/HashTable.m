@@ -1,0 +1,194 @@
+// SPDX-License-Identifier: Apache-2.0
+// The hash table of the concrete dictionary and set classes (Collections.h). A key goes to the
+// bucket of its hash modulo the number of buckets, or the next free one after it, and the table
+// grows by the sizes below when it is full, so the keys come out in the order of their buckets,
+// which is the order the oracle lists for dictionaries and sets
+// (docs/spec/Foundation/NSDictionary.md, A2, A3, T3, T9; docs/spec/Foundation/NSSet.md, A2).
+// When the table grows, shrinks or is made again is adapted from CoreFoundation's hash tables
+// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashAddValue and __CFBasicHashRemoveValue).
+// The table neither retains nor releases: what it holds is the caller's.
+
+#import <Foundation/NSRange.h>
+#import "Collections.h"
+#include <stdint.h>
+#include <stdlib.h>
+
+// The number of buckets of a hash table and the number of entries it holds before it grows, by
+// the index of its size: adapted from the two tables of CoreFoundation's hash tables
+// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashTableSizes and
+// __CFBasicHashTableCapacities), as far as a table in memory can reach. The oracle's dictionaries
+// list their keys in the order of buckets of tables of 3, 7 and 13 buckets
+// (docs/spec/Foundation/NSDictionary.md, A2, A3, T3, T9).
+static const NSUInteger hashTableBuckets[] = {
+    0, 3, 7, 13, 23, 41, 71, 127, 191, 251, 383, 631, 1087, 1723, 2803, 4523, 7351, 11959, 19447,
+    31231, 50683, 81919, 132607, 214519, 346607, 561109, 907759, 1468927, 2376191, 3845119,
+    6221311, 10066421, 16287743, 26354171, 42641881, 68996069, 111638519, 180634607, 292272623,
+    472907251, 765180413UL, 1238087663UL, 2003267557UL, 3241355263UL, 5244622819UL,
+};
+static const NSUInteger hashTableCapacities[] = {
+    0, 3, 6, 11, 19, 32, 52, 85, 118, 155, 237, 390, 672, 1065, 1732, 2795, 4543, 7391, 12019,
+    19302, 31324, 50629, 81956, 132580, 214215, 346784, 561026, 907847, 1468567, 2376414,
+    3844982, 6221390, 10066379, 16287773, 26354132, 42641916, 68996399, 111638327, 180634415,
+    292272755, 472907503UL, 765180257UL, 1238087439UL, 2003267722UL, 3241355160UL,
+};
+enum { HashTableSizes = sizeof(hashTableBuckets) / sizeof(hashTableBuckets[0]) };
+
+NSUInteger _NashiHashTableIndexHolding(NSUInteger count) {
+    for (NSUInteger index = 0; index < HashTableSizes; index++) {
+        if (count <= hashTableCapacities[index]) {
+            return index;
+        }
+    }
+    return NSNotFound;
+}
+
+static char deletedMarker;
+#define Deleted ((id)(void *)&deletedMarker)
+
+BOOL _NashiTableLive(id key) {
+    return key != nil && key != Deleted;
+}
+
+NSUInteger _NashiTableBuckets(const NashiTable *table) {
+    return hashTableBuckets[table->size];
+}
+
+NSUInteger _NashiTableHolding(NSUInteger count) {
+    NSUInteger index = _NashiHashTableIndexHolding(count);
+    if (index == NSNotFound) {
+        abort();
+    }
+    return index;
+}
+
+static void *allocated(NSUInteger count, size_t size) {
+    if (count == 0) {
+        return NULL;
+    }
+    void *memory = calloc(count, size);
+    if (memory == NULL) {
+        abort();
+    }
+    return memory;
+}
+
+NSUInteger _NashiTableFind(const NashiTable *table, id key, NSUInteger *available) {
+    NSUInteger buckets = _NashiTableBuckets(table), free = NSNotFound;
+    if (buckets > 0) {
+        NSUInteger bucket = [key hash] % buckets;
+        for (NSUInteger probe = 0; probe < buckets; probe++) {
+            id stored = table->keys[bucket];
+            if (stored == nil) {
+                if (free == NSNotFound) {
+                    free = bucket;
+                }
+                break;
+            }
+            if (stored == Deleted) {
+                if (free == NSNotFound) {
+                    free = bucket;
+                }
+            } else if (stored == key || [stored isEqual:key]) {
+                if (available != NULL) {
+                    *available = free;
+                }
+                return bucket;
+            }
+            bucket = bucket + 1 == buckets ? 0 : bucket + 1;
+        }
+    }
+    if (available != NULL) {
+        *available = free;
+    }
+    return NSNotFound;
+}
+
+// The first bucket without an entry from the bucket of `key` on; the table has one.
+static NSUInteger emptyBucket(const NashiTable *table, id key) {
+    NSUInteger buckets = _NashiTableBuckets(table), bucket = [key hash] % buckets;
+    while (_NashiTableLive(table->keys[bucket])) {
+        bucket = bucket + 1 == buckets ? 0 : bucket + 1;
+    }
+    return bucket;
+}
+
+void _NashiTableResize(NashiTable *table, NSUInteger index) {
+    NSUInteger oldBuckets = _NashiTableBuckets(table), buckets = hashTableBuckets[index];
+    id *oldKeys = table->keys;
+    void **oldValues = table->values;
+    table->keys = allocated(buckets, sizeof(id));
+    table->values = allocated(buckets, sizeof(void *));
+    table->size = index;
+    table->deleted = 0;
+    for (NSUInteger old = 0; old < oldBuckets; old++) {
+        if (_NashiTableLive(oldKeys[old])) {
+            NSUInteger bucket = emptyBucket(table, oldKeys[old]);
+            table->keys[bucket] = oldKeys[old];
+            table->values[bucket] = oldValues[old];
+        }
+    }
+    free(oldKeys);
+    free(oldValues);
+}
+
+void _NashiTableInsert(NashiTable *table, NSUInteger available, id key, void *value) {
+    if (table->count + 1 > hashTableCapacities[table->size]) {
+        _NashiTableResize(table, _NashiTableHolding(table->count + 1));
+        available = emptyBucket(table, key);
+    } else if (available == NSNotFound) {
+        _NashiTableResize(table, table->size);
+        available = emptyBucket(table, key);
+    } else if (table->keys[available] == Deleted) {
+        table->deleted--;
+    }
+    table->keys[available] = key;
+    table->values[available] = value;
+    table->count++;
+}
+
+void _NashiTableRemove(NashiTable *table, NSUInteger bucket) {
+    table->keys[bucket] = Deleted;
+    table->values[bucket] = NULL;
+    table->count--;
+    table->deleted++;
+    NSUInteger buckets = _NashiTableBuckets(table);
+    if (table->size > 2 && table->count < hashTableCapacities[table->size - 2]) {
+        _NashiTableResize(table, _NashiTableHolding(table->count));
+    } else if (buckets >= 20 && table->deleted >= buckets / 4) {
+        _NashiTableResize(table, table->size);
+    }
+}
+
+void _NashiTableEmpty(NashiTable *table, void (*release)(id key, void *value)) {
+    NSUInteger buckets = _NashiTableBuckets(table);
+    id *keys = table->keys;
+    void **values = table->values;
+    *table = (NashiTable){0};
+    for (NSUInteger bucket = 0; bucket < buckets; bucket++) {
+        if (_NashiTableLive(keys[bucket])) {
+            release(keys[bucket], values[bucket]);
+        }
+    }
+    free(keys);
+    free(values);
+}
+
+NSUInteger _NashiTableRead(const NashiTable *table, NSUInteger *next, id *keys, void **values, NSUInteger length) {
+    NSUInteger buckets = _NashiTableBuckets(table), bucket = *next, written = 0;
+    while (written < length && bucket < buckets) {
+        if (_NashiTableLive(table->keys[bucket])) {
+            if (keys != NULL) {
+                keys[written] = table->keys[bucket];
+            }
+            if (values != NULL) {
+                values[written] = table->values[bucket];
+            }
+            written++;
+        }
+        bucket++;
+    }
+    *next = bucket;
+    return written;
+}

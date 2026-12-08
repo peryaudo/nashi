@@ -130,8 +130,7 @@ final class BridgeTests: XCTestCase {
                                     ("implicit-mutable-array", "let list: [Any] = NSMutableArray()", "error:"),
                                     ("mutable-from-array", "let list: NSMutableArray = NSArray()", "cannot convert value of type"),
                                     ("mutable-bridged", "func bridged<T: _ObjectiveCBridgeable>(_: T.Type) where T._ObjectiveCType == NSMutableArray {}\nbridged([Int].self)", "error:"),
-                                    // A class that exists only as a superclass for the standard library is not declared.
-                                    ("set", "_ = NSSet()", "cannot find 'NSSet' in scope")] {
+                                    ("mutable-from-set", "let set: NSMutableSet = NSSet()", "cannot convert value of type")] {
             let ended = try frameworks.typeCheck(preamble + wrong + "\n", name: "bridge-wrong-" + name)
             XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
             XCTAssertTrue(ended.errors.contains(said), "\(wrong)\n\(ended.errors)")
@@ -186,7 +185,7 @@ final class BridgeTests: XCTestCase {
                                         ("mutable-nil", "void f(NSMutableArray *array) { [array addObject:nil]; }", "error:"),
                                         ("dictionary-narrower", "void f(NSDictionary *dictionary) { NSMutableDictionary *made = dictionary; (void)made; }", "incompatible pointer types"),
                                         ("dictionary-key", "void f(NSDictionary<NSString *, NSArray *> *d, NSString *key) { NSString *value = [d objectForKey:key]; (void)value; }", "incompatible pointer types"),
-                                        ("undeclared-set", "void f(void) { (void)[NSSet class]; }", "error:")] {
+                                        ("set-narrower", "void f(NSSet *set) { NSMutableSet *made = set; (void)made; }", "incompatible pointer types")] {
                 let ended = try frameworks.checkObjectiveC(include + wrong + "\n", name: "bridge-headers-\(name)-\(mode)", counted: counted)
                 XCTAssertEqual(ended.status, 1, "\(wrong)\n\(ended.everything)")
                 XCTAssertTrue(ended.errors.contains(said), "\(wrong)\n\(ended.errors)")

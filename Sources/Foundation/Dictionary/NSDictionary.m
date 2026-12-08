@@ -7,12 +7,8 @@
 // Each class is the abstract head of a class cluster. Every member of the heads works through
 // the primitive members, so a subclass that overrides those has the rest. Allocating either
 // head itself gives an instance of its concrete class of this file, which keeps its entries in
-// a hash table: a key goes to the bucket of its hash modulo the number of buckets, or the next
-// free one after it, and the table grows by the sizes of NSArray.m when it is full. The keys
-// come out in the order of their buckets, which is the order the oracle lists (A2, A3, T3, T9).
-// When the table grows, shrinks or is made again is adapted from CoreFoundation's hash tables
-// (swiftlang/swift-corelibs-foundation at swift-6.4.3-RELEASE,
-// Sources/CoreFoundation/CFBasicHash.c, __CFBasicHashAddValue and __CFBasicHashRemoveValue).
+// the hash table of Sources/Foundation/Bridge/HashTable.m; the keys come out in the order of its
+// buckets, which is the order the oracle lists (A2, A3, T3, T9).
 //
 // The answers the oracle gave where the pages say nothing: of keys that are equal, the first
 // one given at creation stays, with its value (C1, C2); setting a value for a key that is there
@@ -28,6 +24,7 @@
 
 #import <Foundation/NSDictionary.h>
 #import <Foundation/NSEnumerator.h>
+#import <Foundation/NSSet.h>
 #import <Foundation/NSString.h>
 #import "../Bridge/Collections.h"
 #import "../Root/NashiUnimplemented.h"
@@ -39,36 +36,11 @@
 
 #pragma mark - The hash table
 
-typedef struct {
-    NSUInteger count;
-    // Buckets that held an entry since removed: a search goes on past them.
-    NSUInteger deleted;
-    // The index of the table's size (_NashiHashTableBuckets).
-    NSUInteger size;
-    // Per bucket: nil where no entry ever was, Deleted, or the key.
-    id *keys;
-    id *values;
-} Table;
+// The dictionary's table: the word of each bucket is the value of its key.
+typedef NashiTable Table;
 
-static char deletedMarker;
-#define Deleted ((id)(void *)&deletedMarker)
-
-static BOOL live(id key) {
-    return key != nil && key != Deleted;
-}
-
-static NSUInteger bucketsOf(const Table *table) {
-    return _NashiHashTableBuckets(table->size);
-}
-
-// The index of the smallest table that holds `count` entries; a count no table in memory can
-// hold ends the process.
-static NSUInteger holding(NSUInteger count) {
-    NSUInteger index = _NashiHashTableIndexHolding(count);
-    if (index == NSNotFound) {
-        abort();
-    }
-    return index;
+static id valueAt(const Table *table, NSUInteger bucket) {
+    return (id)table->values[bucket];
 }
 
 static void *allocated(NSUInteger count, size_t size) {
@@ -82,115 +54,21 @@ static void *allocated(NSUInteger count, size_t size) {
     return memory;
 }
 
-// The bucket that holds a key equal to `key`, or NSNotFound. `available` gets the bucket where
-// an entry for the key would go: the first that was deleted on the way, or the empty one that
-// ends the search, or NSNotFound when the search met neither.
-static NSUInteger find(const Table *table, id key, NSUInteger *available) {
-    NSUInteger buckets = bucketsOf(table), free = NSNotFound;
-    if (buckets > 0) {
-        NSUInteger bucket = [key hash] % buckets;
-        for (NSUInteger probe = 0; probe < buckets; probe++) {
-            id stored = table->keys[bucket];
-            if (stored == nil) {
-                if (free == NSNotFound) {
-                    free = bucket;
-                }
-                break;
-            }
-            if (stored == Deleted) {
-                if (free == NSNotFound) {
-                    free = bucket;
-                }
-            } else if (stored == key || [stored isEqual:key]) {
-                if (available != NULL) {
-                    *available = free;
-                }
-                return bucket;
-            }
-            bucket = bucket + 1 == buckets ? 0 : bucket + 1;
-        }
-    }
-    if (available != NULL) {
-        *available = free;
-    }
-    return NSNotFound;
-}
-
-// The first bucket without an entry from the bucket of `key` on; the table has one.
-static NSUInteger emptyBucket(const Table *table, id key) {
-    NSUInteger buckets = bucketsOf(table), bucket = [key hash] % buckets;
-    while (live(table->keys[bucket])) {
-        bucket = bucket + 1 == buckets ? 0 : bucket + 1;
-    }
-    return bucket;
-}
-
-// Moves the entries into a table of the size `index`, in the order of their buckets.
-static void resize(Table *table, NSUInteger index) {
-    NSUInteger oldBuckets = bucketsOf(table), buckets = _NashiHashTableBuckets(index);
-    id *oldKeys = table->keys, *oldValues = table->values;
-    table->keys = allocated(buckets, sizeof(id));
-    table->values = allocated(buckets, sizeof(id));
-    table->size = index;
-    table->deleted = 0;
-    for (NSUInteger old = 0; old < oldBuckets; old++) {
-        if (live(oldKeys[old])) {
-            NSUInteger bucket = emptyBucket(table, oldKeys[old]);
-            table->keys[bucket] = oldKeys[old];
-            table->values[bucket] = oldValues[old];
-        }
-    }
-    free(oldKeys);
-    free(oldValues);
-}
-
-// Puts an entry whose key is not in the table into it; the table takes both objects as they are
-// (the caller has retained them). `available` is what `find` gave for the key.
-static void insert(Table *table, NSUInteger available, id key, id value) {
-    if (table->count + 1 > _NashiHashTableCapacity(table->size)) {
-        resize(table, holding(table->count + 1));
-        available = emptyBucket(table, key);
-    } else if (available == NSNotFound) {
-        resize(table, table->size);
-        available = emptyBucket(table, key);
-    } else if (table->keys[available] == Deleted) {
-        table->deleted--;
-    }
-    table->keys[available] = key;
-    table->values[available] = value;
-    table->count++;
-}
-
-// Takes the entry of a bucket out; a table far larger than its entries need, or one with many
-// deleted buckets, is made again.
-static void removeBucket(Table *table, NSUInteger bucket) {
-    id key = table->keys[bucket], value = table->values[bucket];
-    table->keys[bucket] = Deleted;
-    table->values[bucket] = nil;
-    table->count--;
-    table->deleted++;
-    NSUInteger buckets = bucketsOf(table);
-    if (table->size > 2 && table->count < _NashiHashTableCapacity(table->size - 2)) {
-        resize(table, holding(table->count));
-    } else if (buckets >= 20 && table->deleted >= buckets / 4) {
-        resize(table, table->size);
-    }
+static void releaseEntry(id key, void *value) {
     [key release];
-    [value release];
+    [(id)value release];
 }
 
 static void emptyTable(Table *table) {
-    NSUInteger buckets = bucketsOf(table);
-    id *keys = table->keys, *values = table->values;
-    *table = (Table){0};
-    for (NSUInteger bucket = 0; bucket < buckets; bucket++) {
-        if (live(keys[bucket])) {
-            [keys[bucket] release];
-            [values[bucket] release];
-        }
-    }
-    free(keys);
-    free(values);
+    _NashiTableEmpty(table, releaseEntry);
+}
+
+// Takes the entry of a bucket out and lets its key and value go.
+static void removeBucket(Table *table, NSUInteger bucket) {
+    id key = table->keys[bucket], value = valueAt(table, bucket);
+    _NashiTableRemove(table, bucket);
+    [key release];
+    [value release];
 }
 
 // Adds an entry unless an equal key is there (the first of equal keys stays); the key is copied
@@ -200,21 +78,21 @@ static void addIfAbsent(Table *table, id key, id value, BOOL copyKey) {
         NASHI_UNIMPLEMENTED("NSDictionary.init(objects:forKeys:count:)");
     }
     NSUInteger available;
-    if (find(table, key, &available) == NSNotFound) {
-        insert(table, available, copyKey ? [key copyWithZone:NULL] : [key retain], [value retain]);
+    if (_NashiTableFind(table, key, &available) == NSNotFound) {
+        _NashiTableInsert(table, available, copyKey ? [key copyWithZone:NULL] : [key retain], [value retain]);
     }
 }
 
 // Sets the value of a key: an equal key that is there stays and gets the value, any other key
 // is copied in.
 static void setEntry(Table *table, id key, id value) {
-    NSUInteger available, bucket = find(table, key, &available);
+    NSUInteger available, bucket = _NashiTableFind(table, key, &available);
     if (bucket != NSNotFound) {
-        id old = table->values[bucket];
+        id old = valueAt(table, bucket);
         table->values[bucket] = [value retain];
         [old release];
     } else {
-        insert(table, available, [key copyWithZone:NULL], [value retain]);
+        _NashiTableInsert(table, available, [key copyWithZone:NULL], [value retain]);
     }
 }
 
@@ -222,38 +100,24 @@ static id lookUp(const Table *table, id key) {
     if (key == nil) {
         return nil;
     }
-    NSUInteger bucket = find(table, key, NULL);
-    return bucket == NSNotFound ? nil : table->values[bucket];
+    NSUInteger bucket = _NashiTableFind(table, key, NULL);
+    return bucket == NSNotFound ? nil : valueAt(table, bucket);
 }
 
 // Up to `length` keys and values from the bucket `*next` on, into either array that is given;
 // `*next` moves past the buckets read. The number written.
 static NSUInteger readEntries(const Table *table, NSUInteger *next, id *keys, id *values, NSUInteger length) {
-    NSUInteger buckets = bucketsOf(table), bucket = *next, written = 0;
-    while (written < length && bucket < buckets) {
-        if (live(table->keys[bucket])) {
-            if (keys != NULL) {
-                keys[written] = table->keys[bucket];
-            }
-            if (values != NULL) {
-                values[written] = table->values[bucket];
-            }
-            written++;
-        }
-        bucket++;
-    }
-    *next = bucket;
-    return written;
+    return _NashiTableRead(table, next, keys, (void **)values, length);
 }
 
 static void enumerateTable(const Table *table, void (^block)(id key, id object, BOOL *stop)) {
     BOOL stop = NO;
-    NSUInteger buckets = bucketsOf(table);
+    NSUInteger buckets = _NashiTableBuckets(table);
     for (NSUInteger bucket = 0; bucket < buckets && !stop; bucket++) {
         // The block may not change the dictionary (D20), but it may hold the entry no longer.
         id key = table->keys[bucket];
-        if (live(key)) {
-            id value = [[table->values[bucket] retain] autorelease];
+        if (_NashiTableLive(key)) {
+            id value = [[valueAt(table, bucket) retain] autorelease];
             block([[key retain] autorelease], value, &stop);
         }
     }
@@ -414,7 +278,7 @@ static id newImmutable(id *keys, id *values, NSUInteger count, BOOL copyKeys) {
         return [emptyDictionary retain];
     }
     _NashiDictionary *dictionary = (_NashiDictionary *)class_createInstance([_NashiDictionary class], 0);
-    resize(&dictionary->_table, holding(count));
+    _NashiTableResize(&dictionary->_table, _NashiTableHolding(count));
     for (NSUInteger index = 0; index < count; index++) {
         addIfAbsent(&dictionary->_table, keys[index], values[index], copyKeys);
     }
@@ -448,7 +312,7 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
         return [emptyDictionary retain];
     }
     self = [super init];
-    resize(&_table, holding(cnt));
+    _NashiTableResize(&_table, _NashiTableHolding(cnt));
     for (NSUInteger index = 0; index < cnt; index++) {
         addIfAbsent(&_table, keys[index], objects[index], YES);
     }
@@ -525,14 +389,14 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
         NASHI_UNIMPLEMENTED("NSMutableDictionary.init(capacity:)");
     }
     self = [super initWithCapacity:numItems];
-    resize(&_table, index);
+    _NashiTableResize(&_table, index);
     return self;
 }
 
 - (instancetype)initWithObjects:(const id *)objects forKeys:(const id<NSCopying> *)keys count:(NSUInteger)cnt {
     self = [super initWithCapacity:cnt];
     if (cnt > 0) {
-        resize(&_table, holding(cnt));
+        _NashiTableResize(&_table, _NashiTableHolding(cnt));
     }
     for (NSUInteger index = 0; index < cnt; index++) {
         addIfAbsent(&_table, keys[index], objects[index], YES);
@@ -585,7 +449,7 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
     if (aKey == nil) {
         NASHI_UNIMPLEMENTED("NSMutableDictionary.removeObject(forKey:)");
     }
-    NSUInteger bucket = find(&_table, aKey, NULL);
+    NSUInteger bucket = _NashiTableFind(&_table, aKey, NULL);
     if (bucket != NSNotFound) {
         _mutations++;
         removeBucket(&_table, bucket);
@@ -671,12 +535,23 @@ static BOOL plain(unichar unit) {
     return (unit >= 'a' && unit <= 'z') || (unit >= 'A' && unit <= 'Z') || (unit >= '0' && unit <= '9');
 }
 
+// A unit as \U and four lowercase hexadecimal digits.
+static void appendHexadecimal(Text *text, unichar unit) {
+    static const char hex[] = "0123456789abcdef";
+    appendASCII(text, "\\U");
+    for (int shift = 12; shift >= 0; shift -= 4) {
+        appendUnit(text, (unichar)hex[(unit >> shift) & 0xf]);
+    }
+}
+
+static void appendControl(Text *text, unichar unit, BOOL ofSet);
+
 // A string as the property-list form writes it: as it is when it is not empty and every unit
 // is a letter or digit of ASCII, and otherwise between quotation marks, with a
-// backslash before a quotation mark or a backslash, the control characters of C by their
-// escapes, and every other unit outside printable ASCII as \U and four lowercase hexadecimal
-// digits (T2, T6).
-static void appendQuoted(Text *text, NSString *string, BOOL always) {
+// backslash before a quotation mark or a backslash, the control characters as a dictionary or a
+// set writes them (appendControl), and every other unit outside printable ASCII as \U and four
+// lowercase hexadecimal digits (T2, T6).
+static void appendQuoted(Text *text, NSString *string, BOOL always, BOOL ofSet) {
     NSUInteger length = [string length];
     BOOL quoted = always || length == 0;
     for (NSUInteger index = 0; index < length && !quoted; index++) {
@@ -686,32 +561,47 @@ static void appendQuoted(Text *text, NSString *string, BOOL always) {
         appendString(text, string);
         return;
     }
-    static const char hex[] = "0123456789abcdef";
     appendUnit(text, '"');
     for (NSUInteger index = 0; index < length; index++) {
         unichar unit = [string characterAtIndex:index];
         switch (unit) {
         case '"': appendASCII(text, "\\\""); break;
         case '\\': appendASCII(text, "\\\\"); break;
-        case '\a': appendASCII(text, "\\a"); break;
-        case '\b': appendASCII(text, "\\b"); break;
-        case '\f': appendASCII(text, "\\f"); break;
-        case '\n': appendASCII(text, "\\n"); break;
-        case '\r': appendASCII(text, "\\r"); break;
-        case '\t': appendASCII(text, "\\t"); break;
-        case '\v': appendASCII(text, "\\v"); break;
         default:
             if (unit >= 0x20 && unit < 0x7f) {
                 appendUnit(text, unit);
+            } else if (unit < 0x80) {
+                appendControl(text, unit, ofSet);
             } else {
-                appendASCII(text, "\\U");
-                for (int shift = 12; shift >= 0; shift -= 4) {
-                    appendUnit(text, (unichar)hex[(unit >> shift) & 0xf]);
-                }
+                appendHexadecimal(text, unit);
             }
         }
     }
     appendUnit(text, '"');
+}
+
+// A control character of ASCII inside quotation marks. A dictionary or an array writes the
+// escapes of C, \r among them, and \U and four digits for the others; a set writes the escapes
+// for \a, \b, \t, \n, \v and \f, drops NUL and writes every other unit as it is
+// (docs/spec/Foundation/NSSet.md, T2, whose four tables hold every unit of ASCII).
+static void appendControl(Text *text, unichar unit, BOOL ofSet) {
+    switch (unit) {
+    case '\a': appendASCII(text, "\\a"); return;
+    case '\b': appendASCII(text, "\\b"); return;
+    case '\f': appendASCII(text, "\\f"); return;
+    case '\n': appendASCII(text, "\\n"); return;
+    case '\t': appendASCII(text, "\\t"); return;
+    case '\v': appendASCII(text, "\\v"); return;
+    }
+    if (ofSet) {
+        if (unit != 0) {
+            appendUnit(text, unit);
+        }
+    } else if (unit == '\r') {
+        appendASCII(text, "\\r");
+    } else {
+        appendHexadecimal(text, unit);
+    }
 }
 
 // A key, value or element of a description: a string quoted as needed; an array or a dictionary
@@ -721,11 +611,11 @@ static void appendQuoted(Text *text, NSString *string, BOOL always) {
 // locale (T5), so the locale goes only to the collections.
 static void appendElement(Text *text, id object, id locale, NSUInteger level) {
     if ([object isKindOfClass:[NSString class]]) {
-        appendQuoted(text, object, NO);
+        appendQuoted(text, object, NO, NO);
     } else if ([object isKindOfClass:[NSArray class]] || [object isKindOfClass:[NSDictionary class]]) {
         appendString(text, [object descriptionWithLocale:locale indent:level]);
     } else {
-        appendQuoted(text, [object description], NO);
+        appendQuoted(text, [object description], NO, NO);
     }
 }
 
@@ -747,6 +637,57 @@ NSString *_NashiDescriptionOfArray(NSArray *array, id locale, NSUInteger level) 
     }
     appendIndent(&text, level);
     appendUnit(&text, ')');
+    return finished(&text);
+}
+
+// What the root class's key-value coding answers for the key, which the target does not have
+// yet.
+id _NashiRootValueForKey(id object, NSString *key) {
+    Class root = objc_getClass("NSObject");
+    if (!class_respondsToSelector(root, @selector(valueForKey:))) {
+        NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
+    }
+    struct objc_super parent = {object, root};
+    return ((id (*)(struct objc_super *, SEL, id))(void *)objc_msgSendSuper)(&parent, @selector(valueForKey:), key);
+}
+
+// A member of a set's description: a string quoted as needed; an array, a dictionary or a set by
+// its description with the locale, one level in; anything else by its description with the
+// locale when it answers that, and otherwise by its `description`, as it is
+// (docs/spec/Foundation/NSSet.md, T1, T4, T5; Z5: the null object is bare here).
+static void appendMember(Text *text, id object, id locale, NSUInteger level) {
+    if ([object isKindOfClass:[NSString class]]) {
+        appendQuoted(text, object, NO, YES);
+    } else if ([object isKindOfClass:[NSArray class]] || [object isKindOfClass:[NSDictionary class]]) {
+        appendString(text, [object descriptionWithLocale:locale indent:level]);
+    } else if ([object isKindOfClass:[NSSet class]]) {
+        appendString(text, _NashiDescriptionOfSet(object, locale, level));
+    } else if ([object respondsToSelector:@selector(descriptionWithLocale:)]) {
+        appendString(text, [object descriptionWithLocale:locale]);
+    } else {
+        appendString(text, [object description]);
+    }
+}
+
+// The description of a set (T1, T3, T4, T6): its members in the order of `allObjects`, one to a
+// line, separated by commas, between `{(` and `)}`, with the indent and the limit of levels of
+// the other collections' descriptions.
+NSString *_NashiDescriptionOfSet(NSSet *set, id locale, NSUInteger level) {
+    if (level > 100) {
+        level = 100;
+    }
+    NSArray *members = [set allObjects];
+    NSUInteger count = [members count];
+    Text text = {0};
+    appendIndent(&text, level);
+    appendASCII(&text, "{(\n");
+    for (NSUInteger index = 0; index < count; index++) {
+        appendIndent(&text, level + 1);
+        appendMember(&text, [members objectAtIndex:index], locale, level + 1);
+        appendASCII(&text, index + 1 < count ? ",\n" : "\n");
+    }
+    appendIndent(&text, level);
+    appendASCII(&text, ")}");
     return finished(&text);
 }
 
@@ -889,20 +830,15 @@ static NSInteger compareUnits(NSString *one, NSString *other);
 }
 
 // D16: a key that starts with "@" is the key of the rest for the key-value coding of the root
-// class, which the target does not have yet.
+// class.
 - (id)valueForKey:(NSString *)key {
     NSUInteger length = [key length];
     if (length > 0 && [key characterAtIndex:0] == '@') {
-        Class root = class_getSuperclass([NSDictionary class]);
-        if (!class_respondsToSelector(root, @selector(valueForKey:))) {
-            NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
-        }
         unichar *units = allocated(length - 1, sizeof(unichar));
         [key getCharacters:units range:(NSRange){1, length - 1}];
         NSString *rest = [[NSString alloc] initWithCharacters:units length:length - 1];
         free(units);
-        struct objc_super parent = {self, root};
-        id value = ((id (*)(struct objc_super *, SEL, id))(void *)objc_msgSendSuper)(&parent, @selector(valueForKey:), rest);
+        id value = _NashiRootValueForKey(self, rest);
         [rest release];
         return value;
     }
@@ -1120,12 +1056,12 @@ static NSInteger compareUnits(NSString *one, NSString *other);
     Text text = {0};
     for (NSUInteger index = 0; index < count; index++) {
         id key = keys[index], value = values[index];
-        appendQuoted(&text, [key isKindOfClass:[NSString class]] ? key : [key description], YES);
+        appendQuoted(&text, [key isKindOfClass:[NSString class]] ? key : [key description], YES, NO);
         appendASCII(&text, " = ");
         if ([value isKindOfClass:[NSString class]]) {
-            appendQuoted(&text, value, YES);
+            appendQuoted(&text, value, YES, NO);
         } else {
-            appendQuoted(&text, [value description], NO);
+            appendQuoted(&text, [value description], NO, NO);
         }
         appendASCII(&text, ";\n");
     }

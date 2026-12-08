@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// The conversions between Swift's String and NSString, between Array and NSArray and between
-// Dictionary and NSDictionary, in both directions, and of AnyHashable to the object it holds:
+// The conversions between Swift's String and NSString, between Array and NSArray, between
+// Dictionary and NSDictionary and between Set and NSSet, in both directions, and of AnyHashable to the object it holds:
 // the conformances to _ObjectiveCBridgeable that the compiler and the runtime use for `as`,
 // `as?`, `as!` and for every Objective-C declaration that names one of the classes. The protocol and what each requirement must do are stated in the standard library's
 // sources (swiftlang/swift, stdlib/public/core/BridgeObjectiveC.swift); the standard library
 // also holds the objects a String, an Array and a Dictionary become, and reads a foreign
-// NSString, NSArray or NSDictionary through the primitive methods of the class (NSString.m,
-// NSArray.m, Sources/Foundation/Dictionary/NSDictionary.m).
+// NSString, NSArray, NSDictionary or NSSet through the primitive methods of the class (NSString.m,
+// NSArray.m, Sources/Foundation/Dictionary/NSDictionary.m, Sources/Foundation/Set/NSSet.m).
 
 @_spi(Foundation) import Swift
 
@@ -173,6 +173,80 @@ extension Dictionary: _ObjectiveCBridgeable {
             return Dictionary()
         }
         var result: Dictionary?
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return result!
+    }
+}
+
+/// https://developer.apple.com/documentation/swift/set, "Bridging Between Set and NSSet"
+/// (docs/spec/Foundation/NSSet.md, D42 to D45): a conversion from NSSet takes an immutable copy
+/// first, so later changes of a mutable source do not reach it (B4); the members of any other
+/// element type than an object are converted one by one, as the overlay does
+/// (stdlib/public/Darwin/Foundation/NSSet.swift of swiftlang/swift, release 5.4).
+extension Set: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSSet
+
+    public func _bridgeToObjectiveC() -> NSSet {
+        unsafeDowncast(_bridgeToObjectiveCImpl(), to: NSSet.self)
+    }
+
+    /// The members of an immutable copy of `source`, as objects, read through its primitive
+    /// methods when they are reached.
+    private static func members(of source: NSSet) -> Set<NSObject> {
+        Set<NSObject>(_immutableCocoaSet: source.copy(with: nil) as AnyObject)
+    }
+
+    /// Where the members are objects, leaves the check of each to the time it is read; of members
+    /// that convert to one element, the first read stays (D45: two strings that are different
+    /// as NSString and equal as String are one).
+    public static func _forceBridgeFromObjectiveC(_ source: NSSet, result: inout Set?) {
+        if let native = _bridgeFromObjectiveCAdoptingNativeStorageOf(source) {
+            result = native
+            return
+        }
+        let objects = members(of: source)
+        if _isBridgedVerbatimToObjectiveC(Element.self) {
+            result = _setDownCast(objects)
+            return
+        }
+        var converted = Set(minimumCapacity: objects.count)
+        for member in objects {
+            converted.insert(member as! Element)
+        }
+        result = converted
+    }
+
+    /// Checks every member now: nil unless each converts to `Element`.
+    @discardableResult
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSSet, result: inout Set?) -> Bool {
+        if let native = _bridgeFromObjectiveCAdoptingNativeStorageOf(source) {
+            result = native
+            return true
+        }
+        let objects = members(of: source)
+        if _isBridgedVerbatimToObjectiveC(Element.self) {
+            result = _setDownCastConditional(objects)
+            return result != nil
+        }
+        var converted = Set(minimumCapacity: objects.count)
+        for member in objects {
+            guard let element = member as? Element else {
+                result = nil
+                return false
+            }
+            converted.insert(element)
+        }
+        result = converted
+        return true
+    }
+
+    /// `source` is nil only where Objective-C returned nil against its declaration; the
+    /// requirement names the empty set as the value for it (D45).
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSSet?) -> Set {
+        guard let source else {
+            return Set()
+        }
+        var result: Set?
         _forceBridgeFromObjectiveC(source, result: &result)
         return result!
     }

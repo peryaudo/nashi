@@ -6,6 +6,7 @@
 #define NASHI_FOUNDATION_COLLECTIONS_H
 
 #import <Foundation/NSArray.h>
+#import <Foundation/NSSet.h>
 #include <stdint.h>
 
 // An immutable array of the first `count` objects at `objects`, each retained; the caller owns
@@ -19,16 +20,66 @@ NSArray *_Nonnull _NashiNewArray(const id _Nonnull *_Nullable objects, NSUIntege
 __attribute__((visibility("hidden")))
 NSString *_Nonnull _NashiDescriptionOfArray(NSArray *_Nonnull array, id _Nullable locale, NSUInteger level);
 
-// The sizes of the hash tables of the dictionary classes, by an index that grows with the table
-// (HashTables.m): how many buckets a table of that index has, and how many entries it holds before
-// it grows. The index 0 is the table without buckets.
+// The description of `set` with `locale`, `level` levels in; autoreleased (NSDictionary.m).
 __attribute__((visibility("hidden")))
-NSUInteger _NashiHashTableBuckets(NSUInteger index);
+NSString *_Nonnull _NashiDescriptionOfSet(NSSet *_Nonnull set, id _Nullable locale, NSUInteger level);
+
+// What the key-value coding of the root class answers to `valueForKey:` with `key`, sent to
+// `object` as an instance of the root class (NSDictionary.m); the target has none yet.
 __attribute__((visibility("hidden")))
-NSUInteger _NashiHashTableCapacity(NSUInteger index);
-// The smallest index whose table holds `count` entries, or NSNotFound when no table does.
+id _Nullable _NashiRootValueForKey(id _Nonnull object, NSString *_Nonnull key);
+
+// The smallest index of a table size (HashTable.m) whose table holds `count` entries, or
+// NSNotFound when no table does.
 __attribute__((visibility("hidden")))
 NSUInteger _NashiHashTableIndexHolding(NSUInteger count);
+
+// The hash table of the concrete dictionary and set classes (HashTable.m): per bucket a key, which
+// is nil where no entry ever was or a marker where one was removed, and a word the owner gives
+// its own meaning (the value of a dictionary, the counter of a counted set). The table neither
+// retains nor releases what it holds. The zero structure is the table without buckets.
+typedef struct {
+    NSUInteger count;
+    // Buckets that held an entry since removed: a search goes on past them.
+    NSUInteger deleted;
+    // The index of the table's size.
+    NSUInteger size;
+    id _Nullable *_Nullable keys;
+    void *_Nullable *_Nullable values;
+} NashiTable;
+
+// Whether a bucket's key is an entry: neither nil nor the marker of a removed one.
+__attribute__((visibility("hidden")))
+BOOL _NashiTableLive(id _Nullable key);
+__attribute__((visibility("hidden")))
+NSUInteger _NashiTableBuckets(const NashiTable *_Nonnull table);
+// The index of the smallest table that holds `count` entries; a count no table in memory can
+// hold ends the process.
+__attribute__((visibility("hidden")))
+NSUInteger _NashiTableHolding(NSUInteger count);
+// The bucket that holds a key equal to `key` (the stored key is sent isEqual:), or NSNotFound.
+// `available` gets the bucket where an entry for the key would go: the first that was deleted on
+// the way, or the empty one that ends the search, or NSNotFound when the search met neither.
+__attribute__((visibility("hidden")))
+NSUInteger _NashiTableFind(const NashiTable *_Nonnull table, id _Nonnull key, NSUInteger *_Nullable available);
+// Moves the entries into a table of the size `index`, in the order of their buckets.
+__attribute__((visibility("hidden")))
+void _NashiTableResize(NashiTable *_Nonnull table, NSUInteger index);
+// Puts an entry whose key is not in the table into it; `available` is what the search gave.
+__attribute__((visibility("hidden")))
+void _NashiTableInsert(NashiTable *_Nonnull table, NSUInteger available, id _Nonnull key, void *_Nullable value);
+// Takes the entry of a bucket out; a table far larger than its entries need, or one with many
+// deleted buckets, is made again. The caller reads the entry first.
+__attribute__((visibility("hidden")))
+void _NashiTableRemove(NashiTable *_Nonnull table, NSUInteger bucket);
+// Leaves the table without buckets, then hands each entry it had to `release`.
+__attribute__((visibility("hidden")))
+void _NashiTableEmpty(NashiTable *_Nonnull table, void (*_Nonnull release)(id _Nonnull key, void *_Nullable value));
+// Up to `length` keys and words from the bucket `*next` on, into either array that is given;
+// `*next` moves past the buckets read. The number written.
+__attribute__((visibility("hidden")))
+NSUInteger _NashiTableRead(const NashiTable *_Nonnull table, NSUInteger *_Nonnull next, id _Nullable *_Nullable keys,
+                           void *_Nullable *_Nullable values, NSUInteger length);
 
 // The hash of a string of `length` bytes of ASCII, the same number as `hash` of an NSString of
 // those characters (NSString.m).
