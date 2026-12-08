@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// R1: reversed of 1, 2, 3, 4 as numbers.
+// R1: reversed of 9, 8, 7, 6, 5 as numbers.
 import Foundation
 import ProbeKit
 
@@ -18,4 +18,4 @@ private func mem(_ s: NSOrderedSet) -> [String] { (0..<s.count).map { txt(s.obje
 /// An ordered set of numbers made with init(array:).
 private func onum(_ a: [Int]) -> NSOrderedSet { NSOrderedSet(array: a.map { NSNumber(value: $0) }) }
 
-func probe_Foundation_NSOrderedSet_r1_reversed_three_other(_ r: Recorder) { r.record("members", mem(onum([1, 2, 3, 4]).reversed)) }
+func probe_Foundation_NSOrderedSet_r1_reversed_three_other(_ r: Recorder) { r.record("members", mem(onum([9, 8, 7, 6, 5]).reversed)) }

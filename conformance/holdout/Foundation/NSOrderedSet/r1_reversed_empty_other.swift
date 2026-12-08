@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// R1: reversed of a one-member set.
+// R1: reversed of a two-member set.
 import Foundation
 import ProbeKit
 
@@ -16,4 +16,4 @@ private func mem(_ s: NSOrderedSet) -> [String] { (0..<s.count).map { txt(s.obje
 /// An ordered set of strings made with init(array:).
 private func oset(_ a: [String]) -> NSOrderedSet { NSOrderedSet(array: a) }
 
-func probe_Foundation_NSOrderedSet_r1_reversed_empty_other(_ r: Recorder) { r.record("members", mem(oset(["a"]).reversed)) }
+func probe_Foundation_NSOrderedSet_r1_reversed_empty_other(_ r: Recorder) { r.record("members", mem(oset(["m", "n"]).reversed)) }
