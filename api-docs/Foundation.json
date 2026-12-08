@@ -49638,6 +49638,265 @@
       "url": "https://developer.apple.com/documentation/swift/string/init(utf16codeunits:count:)",
       "area": "Foundation/String",
       "compileProbe": "Foundation/NSString/compile_String_init_utf16CodeUnits_count"
+    },
+    {
+      "name": "NSData.init(bytes:length:)",
+      "kind": "init",
+      "declaration": "init(bytes: UnsafeRawPointer?, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/init(bytes:length:)",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSData.length",
+      "kind": "property",
+      "declaration": "var length: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/length",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSData.bytes",
+      "kind": "property",
+      "declaration": "var bytes: UnsafeRawPointer { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/bytes",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSMutableData.replaceBytes(in:withBytes:)",
+      "kind": "method",
+      "declaration": "func replaceBytes(in range: NSRange, withBytes bytes: UnsafeRawPointer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutabledata/replacebytes(in:withbytes:)",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSMutableData.append(_:length:)",
+      "kind": "method",
+      "declaration": "func append(_ bytes: UnsafeRawPointer, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsmutabledata/append(_:length:)",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSData:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSData : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSData:NSMutableCopying",
+      "kind": "conformance",
+      "declaration": "extension NSData : NSMutableCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "NSData.ReadingOptions",
+      "kind": "struct",
+      "declaration": "struct ReadingOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/readingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_ReadingOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSData.WritingOptions",
+      "kind": "struct",
+      "declaration": "struct WritingOptions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/writingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_WritingOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSData.Base64EncodingOptions",
+      "kind": "struct",
+      "declaration": "struct Base64EncodingOptions",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/base64encodingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Base64EncodingOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSData.Base64DecodingOptions",
+      "kind": "struct",
+      "declaration": "struct Base64DecodingOptions",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/base64decodingoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_Base64DecodingOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "NSData.SearchOptions",
+      "kind": "struct",
+      "declaration": "struct SearchOptions",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdata/searchoptions",
+      "area": "Foundation/Data",
+      "compileProbe": "Foundation/Data/compile_typealias_SearchOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Data:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension Data : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "Data._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSData",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "Data._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ input: NSData, result: inout Data?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "Data._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ input: NSData, result: inout Data?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
+      "area": "Foundation/Data"
+    },
+    {
+      "name": "Data._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSData?) -> Data",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift",
+      "area": "Foundation/Data"
     }
   ]
 }

@@ -8,10 +8,15 @@ that asks the oracle. Probe names are relative to `conformance/probes/Foundation
 probes are counted but never named here (RULEBOOK R56), so an item may have more probes than it
 lists. The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`).
 
-`Foundation/Data` is a baseline area (PROMPT_AMENDMENTS item 24): `Package.swift` has no
-`Foundation` target, `import Foundation` in a probe is the toolchain's module, and this unit is
-the memo, the `api-docs` entries, the probes, and their goldens. Nothing is written under
-`Sources/` (RULEBOOK R61).
+`Foundation/Data` was written as a baseline area (PROMPT_AMENDMENTS item 24): a memo, `api-docs`
+entries, probes and goldens, judged against the toolchain's Foundation on Linux. Since 2026-12-07
+it is an area of the Nashi target. There the value type is the `Data` of Apple's swift-foundation,
+vendored under `ThirdParty/swift-foundation` (ADR-0041), built without the Objective-C layer, and
+what the area needs beyond it is declared under `Sources/Foundation/Data/`. "What Nashi declares"
+lists the declarations, "Observed" states what the public goldens answered where the vendored
+sources answer otherwise or not at all, and "N: asked with the declarations" lists the points of
+the newly declared members that no golden decides yet. The sections written for the baseline
+("Linux, before the oracle" among them) are kept as the record of that run.
 
 ## Sources
 
@@ -40,6 +45,9 @@ each symbol is in `api-docs/Foundation.json` under `url`.
 | [CB] | https://developer.apple.com/documentation/foundation/contiguousbytes and `contiguousbytes/withunsafebytes(_:)` |
 | [DP] | https://developer.apple.com/documentation/foundation/dataprotocol with `regions-swift.property`, `regions-swift.associatedtype`, `firstrange(of:)`, `firstrange(of:in:)`, `lastrange(of:)`, `copybytes(to:)-3mk27`; https://developer.apple.com/documentation/foundation/mutabledataprotocol with `resetbytes(in:)` |
 | [NS] | https://developer.apple.com/documentation/foundation/nsdata , https://developer.apple.com/documentation/foundation/nsmutabledata , and below `nsdata/`: `readingoptions`, `writingoptions` with `atomic` and `withoutoverwriting`, `base64encodingoptions` with its six constants, `base64decodingoptions` with `ignoreunknowncharacters`, `searchoptions` with `backwards` and `anchored` |
+| [NSm] | fetched 2026-12-07, one page at a time, 1.5 seconds apart, as the page data the site renders (`https://developer.apple.com/tutorials/data/documentation/foundation/<path>.json` for the page `https://developer.apple.com/documentation/foundation/<path>`): `nsdata`, `nsmutabledata`, `nsdata/init(bytes:length:)`, `nsdata/length`, `nsdata/bytes`, `nsmutabledata/replacebytes(in:withbytes:)`, `nsmutabledata/append(_:length:)`, `nsdata/readingoptions`, `nsdata/writingoptions`, `nsdata/base64encodingoptions`, `nsdata/base64decodingoptions`, `nsdata/searchoptions` |
+| [SF] | Apple's swift-foundation at the release `ThirdParty/swift-foundation/VERSION` names (https://github.com/swiftlang/swift-foundation, commit 5fa10afe2b806f979c8a888e8bdeef0b321bf33c), the files of `Sources/FoundationEssentials/Data/`: `Data.swift`, `Data+Bridging.swift`, `Data+Deprecated.swift`, `Data+Reading.swift`, `Data+Base64.swift`, `Data+Searching.swift`, `Data+WritingOptions.swift`, and `Representations/DataStorage.swift`, `Data+Inline.swift`, `Data+LargeSlice.swift`, `Data+Representation.swift`; read in the vendored copy |
+| [OV] | the Foundation overlay as Apple published it, https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/Data.swift , fetched 2026-12-07 |
 | [req] | https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype (fetched), and the requirement pages under https://developer.apple.com/documentation/swift/ that the earlier Foundation memos cite and whose declarations are the same for every type: `customreflectable/custommirror`, `encodable/encode(to:)`, `decodable/init(from:)`, `iteratorprotocol/next()` |
 
 Facts that come from the oracle and not from a page are marked "Oracle observation" where they
@@ -52,8 +60,9 @@ stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
   with five cases; the struct `Data.Iterator`; 17 initializers, 9 properties, 3 subscripts,
   28 methods, and `==`, which are the symbols [D] lists; the documented conformances; and the
   requirement members named below. `api-docs/Foundation.json` lists them under the area
-  `Foundation/Data`: 102 entries (73 symbols with a page under [D], 20 conformances,
-  7 requirement members without one, and the two reference classes).
+  `Foundation/Data`: 102 entries from the baseline (73 symbols with a page under [D],
+  20 conformances, 7 requirement members without one, and the two reference classes) and
+  17 added on 2026-12-07 at the end of the file, which "What Nashi declares" names.
 - Requirement members, recorded with `requirementOf`: `withUnsafeBytes(_:)` with a raw buffer
   pointer (`ContiguousBytes`, [CB]; [D] lists only the deprecated typed form under that name),
   `regions` (`DataProtocol`, [DP]), `customMirror`, `encode(to:)`, `init(from:)`,
@@ -70,11 +79,16 @@ stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
 - The declarations of `replaceSubrange(_:with:)` (collection) and `append(contentsOf:)`
   (sequence) carry an `@abi` attribute on their pages; `api-docs` keeps the declaration as the
   page shows it.
-- `NSData` and `NSMutableData` are in `api-docs` at type level only (`membersTranscribed: false`),
-  because `ReferenceType` and `init(referencing:)` name them. Their members, and the four option
-  sets and their constants, which are declared on `NSData` ([NS]), belong to an area of their own.
-  Probes here use the option constants and, to observe what `Data` did, `NSData(bytes:length:)`,
-  `length`, `bytes`, and of `NSMutableData` `replaceBytes(in:withBytes:)` and `append(_:length:)`.
+- `NSData` and `NSMutableData` are in `api-docs` as types whose members are not all transcribed
+  (`membersTranscribed: false`), because `ReferenceType` and `init(referencing:)` name them.
+  Since 2026-12-07 the five members the probes of this area call to observe what `Data` did are
+  entries of this area ([NSm]): `NSData.init(bytes:length:)`, `length`, `bytes`, and of
+  `NSMutableData` `replaceBytes(in:withBytes:)` and `append(_:length:)`; so are the conformances
+  of `NSData` to `NSCopying` and `NSMutableCopying`, which `ReferenceType` and the page of
+  `init(referencing:)` rest on, and the five option sets as names below `NSData` (type level
+  only). Every other member of the two classes, the conformances of `NSData` to `NSCoding`,
+  `NSSecureCoding`, `DataProtocol` and the collection protocols ([NSm]), and the constants of
+  the option sets as members of the `NSData` types belong to an area of their own.
 - Out: the members `Data` gets from default implementations of the protocols it conforms to and
   that [D] does not list (`first`, `filter`, `sort`, `removeFirst`, `firstRange(of:)`, the generic
   `resetBytes(in:)`, the other `copyBytes` forms of [DP], ...). Probes named `collection_*`,
@@ -229,6 +243,234 @@ Iterating [iter] [DP]
 Comparing [eq]
 - `==` is true when the two buffers are equal. `hash(into:)` feeds the hasher.
 
+## What the pages say of the reference members [NSm]
+
+- `NSData` is a fixed buffer of bytes as an object and `NSMutableData` its subclass that can
+  change; the class inherits from `NSObject` and conforms among others to `NSCopying`,
+  `NSMutableCopying`, `NSCoding` and `NSSecureCoding`. In Swift the buffer converts to `Data`.
+- `init(bytes:length:)` takes an optional raw pointer and a count and gives an object holding a
+  copy of that many bytes; the object returned need not be the receiver.
+- `length` is the number of bytes, read-only on `NSData`.
+- `bytes` is a pointer to the content, declared as a non-optional `UnsafeRawPointer`. The page
+  says it is nil when the length is 0, and that the pointer holds until the object goes away
+  or, for a mutable object, until its content changes. The declaration and the sentence about
+  nil do not fit together in Swift; see N1.
+- `replaceBytes(in:withBytes:)` replaces the bytes of an `NSRange` by bytes from a pointer. The
+  range must not go beyond the content; a location outside it raises an exception the page
+  names `NSRangeException`; the object is resized when needed. The page does not say how many
+  bytes are read from the pointer (N3).
+- `append(_:length:)` adds that many bytes from a pointer at the end.
+- The five option sets are structs nested in `NSData` with `init(rawValue:)` over `UInt`, and
+  conform to `OptionSet`, `Sendable` and `BitwiseCopyable`. The pages give no raw value (N9).
+  `NSData.WritingOptions` lists, beside `atomic` and `withoutOverwriting`, the file-protection
+  constants and `fileProtectionMask`; `NSData.ReadingOptions` lists three legacy names. Those
+  are not used by this area.
+
+## What Nashi declares
+
+`Sources/Foundation/Data/NSData.swift`, every body an unimplemented trap named as `api-docs`
+names the symbol. The 17 entries added to `api-docs` are these declarations.
+
+- The class `NSData` (`@objc(NSData)`, a subclass of `NSObject`) with `init(bytes:length:)`
+  (selector `initWithBytes:length:`), `length`, `bytes`, and the two requirements
+  `copy(with:)` and `mutableCopy(with:)` of its conformances to `NSCopying` and
+  `NSMutableCopying`, whose traps carry the names `api-docs` already has for the requirements
+  (`NSCopying.copy(with:)`, `NSMutableCopying.mutableCopy(with:)`). `init(bytes:length:)` is
+  declared as a convenience initializer, so that `NSData()` stays the inherited `init()` of
+  `NSObject` and `NSMutableData(bytes:length:)` is inherited; [NSm] shows the initializer
+  without that word, and nothing a probe of this area does tells the two apart.
+- The class `NSMutableData`, a subclass of `NSData`, with `replaceBytes(in:withBytes:)`
+  (`replaceBytesInRange:withBytes:`) and `append(_:length:)` (`appendBytes:length:`).
+- `NSData.ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`, `Base64DecodingOptions`
+  and `SearchOptions` as aliases of the structs of the same names that [SF] nests in `Data`
+  where the Objective-C layer is not built. On iOS the direction is the other one: the structs
+  belong to `NSData` and `Data` has the aliases ([D], [NSm]). A program cannot tell the
+  direction by using the types; what could show it is under N10.
+- `Data.Deallocator.virtualMemory` as a static member of the enum. [SF] declares the case only
+  where the Darwin C library can be imported, which is not the target, and an extension cannot
+  add a case. A `switch` over the deallocator that names every case is therefore not exhaustive
+  on iOS without `.virtualMemory` and is exhaustive on the target without it; no probe has such
+  a `switch`.
+- `Data: ReferenceConvertible` with `ReferenceType = NSData`, `Data.init(referencing:)`, and
+  `Data: _ObjectiveCBridgeable` with its four members, which make `as NSData`, `as Data`,
+  `as?` and `is` work. The bridging members have no page; their names and types are those of
+  [OV] (PROMPT.md §2.3a), recorded in `api-docs` with the URL of that file and an empty
+  availability.
+
+Not declared, because [SF] already gives it to the target: every other symbol of the area.
+
+## Observed
+
+What the public goldens (iOS 26.2, `conformance/goldens/Foundation/Data/`) record on the points
+where the sources the target builds answer otherwise, or where only a declaration of this unit
+can answer. Each line names its golden. These are the 14 probes of the area that
+`conformance/PASSING.txt` does not list, and the bridge probes that pass on Linux only because
+the toolchain's Foundation has the classes.
+
+O1. Memory given without copying, by count.
+- `init_bytes_no_copy_kept_counts`: of the counts 1 to 32, the custom deallocator has not run
+  while the value is alive for exactly 15 to 32; for 1 to 14 it has.
+- 8 bytes, `init_bytes_no_copy_custom_called`: one call while the value is alive, and the sizes
+  passed are `[8]` after the scope. 4 bytes: `init_bytes_no_copy_custom_copy_keeps_alive` one
+  call while a copy is alive, the copy still reads `[3, 3, 3, 3]`, one call in all;
+  `init_bytes_no_copy_mutation_deallocator_timing` one call after a write and one after the
+  scope; `init_bytes_no_copy_mutation_unique` the value reads `[9, 1, 1, 1]` and the given
+  memory still starts with 1; `init_bytes_no_copy_small_same_address` the value's bytes are not
+  at the given address.
+- 1000 bytes: `init_bytes_no_copy_large_same_address` the bytes are at the given address;
+  `init_bytes_no_copy_large_custom_called` no call while alive, then one with size 1000;
+  `init_bytes_no_copy_large_custom_copy_keeps_alive` no call while a copy lives, one after;
+  `init_bytes_no_copy_large_mutation_unique` a write to the only value writes the given memory;
+  `init_bytes_no_copy_large_mutation_deallocator_timing` no call after that write, one after
+  the scope; `init_bytes_no_copy_large_mutation_shared` a write to a copy leaves the given
+  memory and the first value alone and calls nothing while the first value lives.
+- A count of 0, `init_bytes_no_copy_zero_count`: the value is empty and the deallocator has run
+  once, with size 0.
+- Official OSS [SF] gives the rule these fit. The initializer calls the deallocator at once for
+  a count of 0; otherwise it makes a storage object around the given memory and hands it to the
+  representation. The sources hold two representations, chosen by the compilation condition
+  `DATA_LEGACY_ABI`. The one under that condition keeps a value of at most 14 bytes on a 64-bit
+  machine (6 on a 32-bit one) inside the value itself, so the storage object is released as
+  soon as the bytes are copied out of it and the deallocator runs then, with the given count;
+  above that the value holds the storage, the storage runs the deallocator when the last value
+  that holds it goes, and a write to a value that holds it alone writes in place. The other
+  representation has no such inline form. The goldens put the boundary between 14 and 15,
+  which is the first one's.
+
+O2. Hash of a long buffer. `hash_large_differ_in_tail`: two buffers of 200 bytes that differ in
+the last byte are unequal and have the same hash value. [OV] states a rule that gives this: a
+buffer that is not held inline feeds the hasher its count and at most the first 80 bytes from
+its start index, and an inline one its count and all its bytes. [SF] at the pinned commit
+feeds the count and every byte, which would make the two hash values differ. Only the one pair
+is on record; the number 80 rests on [OV] (N11).
+
+O3. Mirror. `mirror_children_labels_64`: 63 bytes give the children `count`, `pointer`,
+`bytes`; 64 bytes give `count`, `pointer`. `mirror_children_labels_large`: 200 bytes give
+`count`, `pointer`. `mirror_empty_labels`: an empty value has all three.
+`mirror_slice_labels`: for the slice `[2...]` of four bytes, `count` describes itself as `2`
+and `bytes` as `[9, 10]`. `mirror_display_style`: `struct`. [OV] gives the `bytes` child below
+64 bytes, which is what the goldens show; [SF] at the pinned commit gives it below 256.
+
+O4. `enumerateBytes(_:)` on a slice. `enumerate_bytes_slice_index`: for the slice `2..<5` of the
+six bytes 1 to 6 the closure is called once with the index 0 and the bytes `[1, 2, 3]`, the
+first three bytes of the buffer the slice was cut from and not the slice's own. The public
+method of [SF] passes the slice's own bytes; the storage-level routine of the same sources
+(`DataStorage.swift`) builds its buffer from the start of the storage with the smaller of the
+range's length and the storage's length, which is what the golden shows. One input is on
+record (N12). For values that are not slices: `enumerate_bytes_basic` one call, index 0, all
+bytes; `enumerate_bytes_large` one call with 5000 bytes; `enumerate_bytes_empty` one call with
+an empty buffer.
+
+O5. A mapped file that is written. `file_read_mapped_then_mutate`: three bytes read with
+`.alwaysMapped`, the first then set to 9: the value reads `[9, 2, 3]` and the file, read again,
+`[1, 2, 3]`. [SF] maps the file read-only and private for that option where it maps at all, so
+the value must have its own copy of the bytes before the write lands; with three bytes the
+inline form of O1 already is one. A file longer than 14 bytes is not on record in a public
+golden (N13).
+
+O6. Declarations Xcode accepted (each golden records `compiles: true`):
+`compile_conformances_Data` (the conformance to `ReferenceConvertible` among twelve),
+`compile_ReferenceType` (`Data.ReferenceType.self` is an `NSData.Type`),
+`compile_Deallocator_virtualMemory`, `compile_reference_classes` (`NSData` is a class and
+`NSMutableData` converts up to it), `compile_init_referencing`, and the five
+`compile_typealias_*` probes (a value of `Data.<Options>` is one of `NSData.<Options>` and
+back, without a conversion).
+
+O7. The bridge and `init(referencing:)`.
+- `bridge_as_nsdata_length`: four bytes `as NSData` have `length` 4 and the last byte reads 4
+  through `bytes`. `bridge_slice_as_nsdata`: the slice `1..<4` of 1 to 5 has `length` 3 and its
+  `bytes` start at the slice's first byte, 2. `bridge_from_nsdata`: `NSData(bytes:length:)` of
+  7, 8 `as Data` reads `[7, 8]`.
+- `init_referencing_basic`: the bytes of the reference, `startIndex` 0.
+  `init_referencing_empty`: `Data(referencing: NSData())` has a count of 0.
+  `init_referencing_mutation_leaves_reference`: after a write and an append to the value it
+  reads `[9, 2, 3, 4]` and the reference still has `length` 3 and first byte 1.
+  `init_referencing_mutable_source_later_change`: a value made from an `NSMutableData` still
+  reads `[1, 2, 3]` after `replaceBytes(in:withBytes:)` put 9 over the reference's first byte,
+  and the reference reads 9. That golden is also the one record of `replaceBytes`: a range of
+  length 1 at 0 with a pointer to one byte.
+- [OV] and [SF] (`Data+Bridging.swift`, the part built only with the Objective-C layer) say
+  how: `init(referencing:)` gives the empty value for a length of 0 and otherwise holds a
+  `copy()` of the reference; the three conversions from the class are `init(referencing:)`,
+  the unconditional one giving the empty value for `nil`; the conversion to the class gives
+  for an empty value a plain `NSData()`, and otherwise an object of a private subclass of
+  `NSData` over the value's storage and range whose `length` is the range's length, whose
+  `bytes` start at the range's lower bound, whose `copy()` is itself unless the storage was
+  made with the deallocator `.none`, in which case it is a new `NSData` with a copy of the
+  bytes, and whose `mutableCopy()` is an `NSMutableData` with a copy. Under the representation
+  of O1 an inline value converts to an `NSData` holding a copy of its bytes. Converting such an
+  object back takes its storage when its range starts at 0 and copies the bytes otherwise, so
+  that a converted value always starts at index 0. [OV] also makes an `NSData` inside
+  `AnyHashable` stand for the `Data` it converts to.
+
+## N: asked with the declarations
+
+Unspecified: confirm with a probe. No golden decides these; each names inputs that tell the
+open answers apart. An address is never recorded, only a comparison of two addresses or with
+zero as a Bool. Until a golden exists, [SF] and [OV] are the only statement of the behavior and
+an implementation follows them (PROMPT.md §3).
+
+- N1. `bytes` of an object of length 0, for `NSData()`, `NSData(bytes: nil, length: 0)`,
+  `NSMutableData()` and `Data() as NSData`: record whether `UInt(bitPattern: n.bytes)` is 0.
+  [NSm] says nil and declares a non-optional pointer; [SF] returns a fixed non-null placeholder
+  from the bridged subclass when the storage has no bytes.
+- N2. `init(bytes:length:)`: that it copies (overwrite the source after the call and read the
+  object: old or new bytes); a `nil` pointer with length 0 (`length` 0, or the process ends);
+  whether `NSData(bytes: p, length: 3) is NSMutableData`, and the same for
+  `NSMutableData(bytes: p, length: 3)`.
+- N3. `replaceBytes(in:withBytes:)`: a range inside the content (3 bytes, range `(1, 2)`, two
+  new bytes: the result and `length`); a range that starts inside and ends past the end
+  (3 bytes, `(2, 3)`: `length` 5 with the three new bytes, or 3); an empty range at the end
+  (`(3, 0)`: unchanged or not); a range whose location is past the end is the exception the
+  page names, which ends a process that does not catch it, so only its bounding inputs
+  (`(3, 0)`, `(2, 1)`) can be recorded.
+- N4. `append(_:length:)`: three bytes to an empty object and to one with content (`length`
+  and the bytes); a length of 0; whether `bytes` of the object compares equal before and after
+  an append of 4096 bytes is not asked, since both answers are permitted.
+- N5. Copies of the classes: whether `n.copy()` of an `NSData` made by `init(bytes:length:)` is
+  the same object (`===`); whether `copy()` of an `NSMutableData` answers `is NSMutableData`
+  with false and keeps its bytes when the original is changed afterwards; whether
+  `mutableCopy()` of an `NSData` is an `NSMutableData` whose change leaves the original alone.
+- N6. The object a value converts to: whether `(Data([1, 2, 3]) as NSData) is NSMutableData`,
+  for 3 bytes and for 100; whether two conversions of the same empty value give the same
+  object (`===`), and the same question for 100 bytes; whether `(d as NSData).copy()` is the
+  same object as `d as NSData`, for a 100-byte value made by `Data(repeating:count:)` and for
+  one made by `init(bytesNoCopy:count:deallocator:)` with `.none`, where [SF] says the two
+  differ.
+- N7. A round trip: `startIndex` and the bytes of `(d[10..<20] as NSData) as Data` for a
+  100-byte `d` ([SF]: 0 and the slice's bytes); whether the bytes of `(d as NSData) as Data`
+  are at the same address as those of `d` for 100 bytes (taken over or copied).
+- N8. What `init(referencing:)` holds: for a 1000-byte `NSData`, whether the value's bytes are
+  at the address of the reference's `bytes` (held or copied), and the same for `as Data`; for
+  an `NSMutableData` of 1000 bytes, the value's bytes after the reference is changed (the
+  3-byte case is on record in O7, where the inline form of O1 would copy in any case).
+- N9. The raw values of the constants this area uses. They are one number per constant and no
+  rule gives them, so the domain is recorded whole (RULEBOOK R68): `mappedIfSafe`, `uncached`,
+  `alwaysMapped`; `atomic`, `withoutOverwriting`; `lineLength64Characters`,
+  `lineLength76Characters`, `endLineWithCarriageReturn`, `endLineWithLineFeed`;
+  `ignoreUnknownCharacters`; `backwards`, `anchored`. [SF] states them for its own structs as
+  1, 2, 8; 1, 2; 1, 2, 16, 32; 1; 1, 2.
+- N10. Names of types as text: `String(reflecting: Data.self)`,
+  `String(reflecting: Data.ReadingOptions.self)` and the same for the other four option sets,
+  `String(reflecting: Data.Deallocator.self)`. On the target the value type and the structs
+  come from the module `FoundationEssentials` and describe themselves with it
+  (`docs/known-gaps.md`); what iOS prints is not on record.
+- N11. The limit of O2: two buffers of 100 bytes that differ only at index 79, and two that
+  differ only at index 80 (same hash or not, each); two buffers of 14 bytes that differ in the
+  last byte; a slice `10..<110` of a 200-byte buffer against the same slice with the byte at
+  index 89 changed and with the byte at index 90 changed (whether the 80 count from the
+  slice's start). A "same hash: true" is an answer; "false" for one pair is one too, since two
+  different inputs of the hasher collide with negligible chance.
+- N12. The buffer `enumerateBytes(_:)` passes for a slice that does not start at 0, beyond the
+  one input of O4: the slice `10..<20` of the 40 bytes 0 to 39 (the bytes 0 to 9, or 10 to 19);
+  the slice `0..<3` of six bytes; the slice `4..<6` of the slice `2..<6` of the bytes 1 to 6;
+  the slice `30..<40` of 40 bytes, where the buffer [SF] describes would end before the
+  slice's own bytes begin.
+- N13. O5 with a file of 100 bytes: the value after a write to its first byte and the file read
+  again, or the end of the process; the same with `.mappedIfSafe`.
+- N14. `AnyHashable(n) == AnyHashable(d)` and `(n as AnyObject) as? Data` for an `NSData` `n`
+  and a `Data` `d` with the same three bytes ([OV]: equal; the bytes).
+
 ## Unspecified: confirm with a probe
 
 Indexes of slices. No page says whether a `Data` taken from another keeps the other's indexes,
@@ -358,6 +600,10 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
   records one value. The 18 conformances of `Data` and three requirement members share
   `compile_conformances_Data`; `Data.Iterator`, its two conformances, and `next()` share
   `compile_type_Iterator`; the two reference classes share `compile_reference_classes`.
+- The entries added on 2026-12-07 are the exception until their probes are written: the five
+  option sets below `NSData` name the `compile_typealias_*` probes, which bind both names of
+  each type; the five members of the reference classes, the two conformances of `NSData` and
+  the five bridging entries have no compile probe yet, and the items of "N" have no probe.
 - What the compile probes cannot show: a call that fits a documented overload may also fit
   another declaration, so `compile_init_contiguous` builds as well against the sequence
   initializer of `RangeReplaceableCollection`, `compile_resetBytes` against the generic
@@ -426,9 +672,8 @@ The toolchain's Foundation differs from the goldens at 4 bytes in
 writes into the given memory and has not called the deallocator after the write); these stay
 failing, and no probe was changed for it.
 
-## Declarations: none
+## Declarations
 
-`Package.swift` has no `Foundation` target, so this baseline area has no declarations
-(PROMPT_AMENDMENTS item 24, RULEBOOK R61). The declarations with
-`nashiUnimplemented("Data.<member>")` bodies are due when `Sources/Foundation` becomes a target,
-and the area is then judged by the gate of item 14.
+`Sources/Foundation/Data/NSData.swift`, listed under "What Nashi declares". What the goldens of
+O1 to O5 ask of the value type itself is not a declaration: the type is the vendored one, and
+`ThirdParty/swift-foundation/README.md` records every change made to those sources.
