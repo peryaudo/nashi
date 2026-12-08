@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_two_marks",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        2,
+        6,
+        1,
+        [65279],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b8f20335d1aa1b4e32f40db98ede473c8c55783e191bb08a2e89f0012646085"
+}

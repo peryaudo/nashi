@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_e_acute",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "1470"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "1470"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1470"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db58f83ee207af6ccd2f039ef4f67e2c3bdfee244224983f90fde3ea5410f22d"
+}

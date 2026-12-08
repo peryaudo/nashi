@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_abc",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "516202353"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "516202353"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "516202353"
+    },
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": "516202353"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a8ff3fa8561f263223e2c26af958fe4fccb6f2aa3509e001452e7f5112f9d1f"
+}

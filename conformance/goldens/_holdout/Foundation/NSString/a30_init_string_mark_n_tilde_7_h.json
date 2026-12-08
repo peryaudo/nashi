@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_n_tilde_7_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        8,
+        17,
+        7,
+        [241, 241, 241, 241, 241, 241, 241],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebddca41b50395b74641690a86e211f51263ae9b3c783feb1c6282cc1e974bd0"
+}

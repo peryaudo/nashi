@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_two_marks",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        2,
+        6,
+        2,
+        [65279, 65279],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11149c6e7d5311a6a4399ad4459835d7f46f34c49fcc6e600c879bda4558f767"
+}

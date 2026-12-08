@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_grinning",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "72078395"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "72078395"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "72078395"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f1cf7a6b5db90bf1a0311c45368c1871334006cd60079def0966ec39a96ba94"
+}

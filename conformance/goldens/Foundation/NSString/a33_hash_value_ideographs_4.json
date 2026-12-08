@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_ideographs_4",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "41212569770"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "41212569770"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "41212569770"
+    },
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": "41212569770"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "104fdd91cd1ed2a5fdf6178a6ecbc1be75ab145781728461244a62d9a53226c2"
+}

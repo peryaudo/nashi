@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/NSString/a31_lossy_a_mark_b",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [97, 65279, 98]
+    },
+    {
+      "key": "conversions",
+      "kind": "value",
+      "value": [
+        [
+          1,
+          [97, 63, 98],
+          true,
+          false
+        ],
+        [
+          5,
+          [97, 63, 98],
+          true,
+          false
+        ],
+        [
+          30,
+          [97, 63, 98],
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c98e51a196e5562590986fcea5c274cd9e05993efda19ec3a04998be5779f0"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_a_reserved",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [
+        2,
+        4,
+        2,
+        [65279, 97],
+        true
+      ]
+    },
+    {
+      "key": "reserved",
+      "kind": "value",
+      "value": [
+        2,
+        4,
+        2,
+        [65279, 97],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0638da9c6aac60499b7b93cfd09d086c6b2b101a1407dc03e57d81463ccbe0de"
+}

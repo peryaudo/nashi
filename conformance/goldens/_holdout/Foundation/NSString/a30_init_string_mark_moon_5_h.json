@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_moon_5_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        6,
+        18,
+        5,
+        [26376, 26376, 26376, 26376, 26376],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ea59693c844ca8da0481269a32b58d2903d9e14b1069d4079fa8a78dceb1729"
+}

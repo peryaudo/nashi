@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_nichi_4",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        5,
+        15,
+        5,
+        [65279, 26085, 26085, 26085, 26085],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57f9a6d0171fb8af5f401d51791d7eb0b9f361820f0eaa611edabd041ee9e320"
+}

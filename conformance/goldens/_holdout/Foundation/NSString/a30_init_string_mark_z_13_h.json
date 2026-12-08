@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_z_13_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        14,
+        16,
+        13,
+        [122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d46cdbf49fb5695fd9a979d9e5f9dd59440782bb229336fa69ea8102a74b496f"
+}

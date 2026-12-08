@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_ideographs_moon_4_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "53578221513"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "53578221513"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "53578221513"
+    },
+    {
+      "key": "cast",
+      "kind": "value",
+      "value": "53578221513"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fd1ed7aa70415baabca2f0cb77704f518c39315e6cbab7263b824bcbf96bef9"
+}

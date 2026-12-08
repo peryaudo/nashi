@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_nichi_1",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        2,
+        6,
+        1,
+        [26085],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc6cd0d09a5df6641eb0684c8193f19f983f40ad75572bca394896d70a74544b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_thorn_xyz_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "5007330365"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "5007330365"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "5007330365"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5b6555a32816d5116f642430fe234ad3e13ceb39bcffbe07571d49cf6bb2742"
+}

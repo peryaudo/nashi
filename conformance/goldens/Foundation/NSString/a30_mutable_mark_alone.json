@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_alone",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        1,
+        3,
+        1,
+        [65279],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bd6ac6fe7c2b3ad7b07e9917ee29635762ffb79b72722a0583a627463522056"
+}

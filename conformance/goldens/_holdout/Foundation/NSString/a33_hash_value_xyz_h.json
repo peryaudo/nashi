@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_xyz_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "529927902"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "529927902"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "529927902"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "865cf6b05d49fa006e595a779b6a97515c5ef92eea60e510a3e3eb300424c962"
+}

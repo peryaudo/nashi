@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_crying_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        3,
+        7,
+        3,
+        [65279, 55357, 56866],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8c446bb85161aff624dce2415b2c5874158149cdee73deafd205bfb547ef63f"
+}

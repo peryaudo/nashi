@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_b_97_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "4341023549357715299"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "4341023549357715299"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "4341023549357715299"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8883521b973841946d2958200f8100459aa4271ad3754e8b24f38f73ace564b8"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_z_mark_y_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        3,
+        5,
+        3,
+        [122, 65279, 121],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc63b5c8f7107d929027ab7806cbb356fdcfa14d1287558c8bdcd830ed851b60"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_y_umlaut_xyz_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "5295898446"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "5295898446"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "5295898446"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dbeb37a3226f4da1b32180a837a24091581097ce1ae71f999644087c265d079"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_a_97",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "8143331812337057347"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "8143331812337057347"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8143331812337057347"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ebed4539960799fedd6b75ed9695210d534d8ecd6e9b2b79aaa02bf0eea0af0"
+}

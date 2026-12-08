@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_grinning",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        3,
+        7,
+        3,
+        [65279, 55357, 56832],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7cb05a93317cc77397b43ebc2f554524bb7dbba68b0c0e4985b265e2c368ba"
+}

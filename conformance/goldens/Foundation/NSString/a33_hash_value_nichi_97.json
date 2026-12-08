@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_nichi_97",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "-6963296265095548221"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "-6963296265095548221"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "-6963296265095548221"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f651cb9d9d9e4dc4ec7d9254a670e535fe06f0fa6ea49a621f094827a5b9af"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_e_grave_h",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "1467"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "1467"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1467"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "618d2836e33954dbd40413ed6072c2e6e81d77c3198ff9885c21967b9947fb3a"
+}

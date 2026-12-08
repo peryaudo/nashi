@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_z_reserved_h",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [
+        2,
+        4,
+        1,
+        [122],
+        false
+      ]
+    },
+    {
+      "key": "reserved",
+      "kind": "value",
+      "value": [
+        2,
+        4,
+        1,
+        [122],
+        false
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6c34ed66154b038972a9538b02293f180e3097d218e63e1d8b519a15a0011de"
+}

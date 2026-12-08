@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_mutable_mark_a_20",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        21,
+        23,
+        21,
+        [65279, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e3b51a0a254fb207dbc2219bcaaf407db9fe5b34b29f7f2c186cfaa863bac1"
+}

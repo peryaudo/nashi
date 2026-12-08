@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_cafe",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "33267815559"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "33267815559"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "33267815559"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd3047301979b4819e5d5e2126e227bca578168bd7c4b2c3f0fda21af31cf122"
+}

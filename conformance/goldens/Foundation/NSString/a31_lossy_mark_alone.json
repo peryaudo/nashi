@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/NSString/a31_lossy_mark_alone",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [65279]
+    },
+    {
+      "key": "conversions",
+      "kind": "value",
+      "value": [
+        [
+          1,
+          [63],
+          true,
+          false
+        ],
+        [
+          5,
+          [63],
+          true,
+          false
+        ],
+        [
+          30,
+          [63],
+          true,
+          false
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca35c89cdc2ed6293554e95436abbdd6f596381123992c10040b6015b715355c"
+}

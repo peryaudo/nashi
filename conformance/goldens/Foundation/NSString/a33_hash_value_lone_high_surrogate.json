@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_lone_high_surrogate",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "166659"
+    },
+    {
+      "key": "mutable_copy",
+      "kind": "value",
+      "value": "166659"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cbc01150ebb8284c108335dfe2476e6223f050ff8f945ddfda0374307526aac"
+}

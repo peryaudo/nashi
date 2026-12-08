@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_init_string_mark_e_acute_6",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        7,
+        15,
+        6,
+        [233, 233, 233, 233, 233, 233],
+        true
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b67fe1c19d2757d45bf422e7a2500fe61bbe4b0bd1aa3c347c5f97c6805fafac"
+}

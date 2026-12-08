@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/a30_cast_mark_z_12_h",
+  "records": [
+    {
+      "key": "row",
+      "kind": "value",
+      "value": [
+        13,
+        15,
+        13,
+        [65279, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122],
+        false
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77d2308a75e528fca10f6f351d0f857bf70a927afee6eb3a5b529a5a90881e8"
+}

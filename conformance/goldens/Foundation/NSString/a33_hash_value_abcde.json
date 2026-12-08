@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_abcde",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "16881849388404"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "16881849388404"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "16881849388404"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bde29220b5d91f5c2ca30dff2abbdcdab7a7de54e633bf4717fa6b9789524532"
+}

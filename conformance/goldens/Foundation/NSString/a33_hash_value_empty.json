@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_empty",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02f9514ced9bc104c21bd8a041e4d7036f510a2e3e0eb4be4d2cdbb4c280511"
+}

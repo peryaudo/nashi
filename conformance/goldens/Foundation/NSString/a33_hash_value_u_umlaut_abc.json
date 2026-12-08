@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_u_umlaut_abc",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "77418712198"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "77418712198"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "77418712198"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "654836bca86df30876fbbdc6920540c10d94b10ab06da3106cff03ae7c179873"
+}

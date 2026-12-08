@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSString/a33_hash_value_hello_world",
+  "records": [
+    {
+      "key": "characters",
+      "kind": "value",
+      "value": "8096414090637891943"
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": "8096414090637891943"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "8096414090637891943"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5fdc3a1d6971fd52387b80e3d17ec1e9ba472aba4092f49cfa000806d8d6c3a"
+}
