@@ -157,9 +157,11 @@ behavior only where a public probe observes it, as a listed change to the vendor
   running decode (`date_custom_changes_strategy_during_decode`). Nothing to add.
 - `userInfo` and `assumesTopLevelDictionary`. [SF] keeps `assumesTopLevelDictionary` as an entry
   of `userInfo` under its own key, so a decoder that sets it hands one more entry to the type
-  it decodes. The public probes never set both: `userInfo_count_seen_by_type` sets two entries
-  and records two, which [SF] gives as well. Whether the oracle shows that key in `userInfo` or
-  in `decoder.userInfo` is not recorded ("Not probed").
+  it decodes. `userInfo_count_seen_by_type` sets two entries and records two, which [SF] gives
+  as well; `userInfo_after_assumesTopLevelDictionary` sets only the flag and records
+  `decoder.userInfo.count` and its keys, then the count and sorted keys a decoding type sees.
+  The open answers are 0 and 0 (kept apart), or 1 and 1 with a key of the decoder's own, or
+  counts that differ between the two reads; the golden tells them apart.
 - The lock of the forwarding class around its settings, and any check of use from several
   threads: no public probe uses a decoder from more than one thread ("Not probed"), and [SF]
   guards its options with its own lock. Dropped.
@@ -198,7 +200,7 @@ neither declares nor extends.
 ## What Nashi implements
 
 Since 2026-12-08 (ADR-0089) the area is listed in `conformance/TARGET_AREAS.txt` and judged
-on the target. It has 457 public probes, each with a golden of the oracle; `make conform
+on the target. It has 462 public probes, each with a golden of the oracle except the new `userInfo_after_assumesTopLevelDictionary`, which waits for the oracle; `make conform
 FILTER=Foundation/JSONDecoder` reports which pass.
 
 - Since ADR-0091, `JSONDecoder` is [SF]'s class: the four strategies, `userInfo`, `allowsJSON5`
@@ -269,13 +271,26 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   (`yyyy-MM-dd`; 0000, 0001, 0002, 0031, 0032) record 2018-06-15, 2019, 2020, 2049 and
   2050-06-15 for both: year 0 is accepted with every year width and is the year before the
   era's first. Nashi resolves the era and year leniently to their Gregorian year and has the
-  strict calendar check that year with every other field, so a day the month lacks still fails.
+  strict calendar check that year with every other field, so a day the month lacks is not refused by the era form (see the leap-day golden below).
   Explicit eras (`G y-MM-dd`, `en_US_POSIX`, UTC) are recorded by the public probes
   `date_formatted_japanese_era_ordinary` (ordinary years of several eras),
   `..._era_year_zero` (year 0 of Heisei, Reiwa, Taisho, Meiji), `..._era_past_end` (years past an
   era's end) and `..._era_leap_day` (`02-29` in years 0, 1 and 4 of Heisei and 0, 1 and 2 of Reiwa,
-  where year 0 and year 1 differ in being leap years). None of the four has a golden yet: each
-  were first written with a wrong function name (fixed); the oracle has yet to record them.
+  where year 0 and year 1 differ in being leap years). The four goldens record:
+  - `_era_ordinary`: Heisei 1 06-15 is 1989-06-15 (613872000), Heisei 30 is 2018-06-15, Reiwa 1
+    is 2019-06-15, Reiwa 2 is 2020-06-15, Meiji 45 is 1912-06-15 (-1816041600); the sixth input
+    is `dataCorrupted` at `[Index 0]`.
+  - `_era_year_zero`: Heisei 0 is 1988-06-15 (582336000), Reiwa 0 is 2018-06-15 (1529020800),
+    Taisho 0 is `dataCorrupted` at `[Index 0]`, Meiji 0 is 1867-06-15 (-3236112000).
+  - `_era_past_end`: Heisei 32 is 2020-06-15 (1592179200), Heisei 40 is 2028-06-15
+    (1844640000), Taisho 20 is `dataCorrupted` at `[Index 0]`, Meiji 50 is 1917-06-15
+    (-1658275200). Years past an era's end are read as the Gregorian year they reach, except
+    where the golden shows a refusal.
+  - `_era_leap_day`: `02-29` of Heisei 0 (1988) and Heisei 4 (1992) and Reiwa 2 (2020) is 29
+    February (573091200, 699321600, 1582934400); of Heisei 1 (1989), Reiwa 0 (2018) and Reiwa 1
+    (2019), years without the day, it is 1 March (604713600, 1519862400, 1551398400). So the
+    era form is lenient about a day the month lacks, and the earlier statement that such a day
+    fails is withdrawn for `G y-MM-dd`.
   [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
@@ -657,7 +672,8 @@ What the `Decoder` handed to a type reports
 - Whether what was set is what a type's `init(from:)` sees through `Decoder.userInfo`, at any
   depth and inside a custom date function, and what an unset key gives:
   `userInfo_visible_to_type`, `userInfo_absent_key`, `userInfo_visible_in_nested_values`,
-  `userInfo_visible_in_date_custom`, `userInfo_count_seen_by_type`.
+  `userInfo_visible_in_date_custom`, `userInfo_count_seen_by_type`,
+  `userInfo_after_assumesTopLevelDictionary` (the flag alone).
 
 `allowsJSON5`
 - Each listed form, and the edges the list leaves open: an escaped quote inside a single-quoted
@@ -876,19 +892,13 @@ defaults of the machine (PROMPT.md §7.1), which rules out a probe of these:
 
 - The nesting depth at which decoding fails or the process ends.
 - Using one decoder from several threads at once, which `Sendable` permits.
-- `userInfo` after `assumesTopLevelDictionary` is set: a decoder with no entries set, then
-  `assumesTopLevelDictionary = true`; record `decoder.userInfo.count` and, in a type that
-  decodes itself, `decoder.userInfo.count` and the sorted raw values of its keys. The open
-  answers: 0 and 0 (the setting is kept apart from `userInfo`, as the documentation's two
-  properties suggest), or 1 and 1 with a key of the decoder's own (as [SF] keeps it), or a
-  count that differs between the two reads.
 - `formatted(_:)` with a formatter left at its default locale, calendar, or time zone.
 - The text of the underlying error of a `dataCorrupted` context; only whether there is one is
   recorded.
 
 ## Probes
 
-562 probes: 457 public and 105 holdout (18.7%). Each of the 35 entries has one compile probe
+567 probes: 462 public and 105 holdout (18.5%). Each of the 35 entries has one compile probe
 (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). `init()`, the
 three `decode` methods, the seven properties, and the fourteen cases each have at least three
 behavior probes (normal, boundary, interaction); the class entry, the four enumeration entries,
