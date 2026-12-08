@@ -152,12 +152,12 @@ removes a last component `.` (O-C); its hash takes the relative string alone and
 relative string and the base (O-D); its parser in [SF-P] splits at the first colon (O-G). Its
 standardizing uses the same RFC 1808 option as [SF-I], so O-I is not explained by it.
 
-What the implementer has to decide, since no rule here settles it: the goal names
-`Sources/Foundation/`, but the 39 behavior probes of "Observed" call members whose bodies are in
-`ThirdParty/swift-foundation`. That copy is Apache-2.0 and already carries recorded changes of
-three kinds (`ThirdParty/swift-foundation/README.md`); a change of behavior would be a fourth
-kind to record there and in an ADR. Whatever is chosen may rest on [SF] (official OSS) and on
-the goldens, and on nothing that depends on a probe's name or input (PROMPT.md §2.3.1).
+How the goal's `Sources/Foundation/` and these bodies in `ThirdParty/swift-foundation` were
+reconciled is decided by ADR-0068: the 39 behavior probes of "Observed" call members whose bodies
+are in that copy, so the changes of behavior are made there as its README's change 4, and only
+the members the exported structure lacks are declared under `Sources/Foundation/` (points 1 and
+the `decomposedStringWithCanonicalMapping` declaration above). Each change rests on [SF] (official
+OSS) or on the goldens, and none depends on a probe's name or input (PROMPT.md §2.3.1).
 
 ## Availability and deprecation
 
