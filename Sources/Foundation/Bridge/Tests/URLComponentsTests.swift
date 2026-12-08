@@ -16,15 +16,11 @@ final class URLComponentsTests: XCTestCase {
         try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
-    /// The copy of an object of a program's own subclass returns an object that is not the
-    /// receiver and of no class rooted in NSObject: not NSURLComponents, NSNull, nor NSCopying; as
-    /// Any it casts to AnyObject? and to none of Int, String, URLComponents, NSURLComponents (N9).
-    func testSubclassCopyIsAnObjectOfASwiftRootClass() throws {
+    /// The copy of an object of a program's own subclass is not implemented: no golden records
+    /// what it is (N9).
+    func testSubclassCopyIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        let ended = try execute([program.path, "subclass-copy"], seconds: 120)
-        XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
-        XCTAssertEqual(ended.output, "returned\nan object\n[false, false, false, false, false]\n[true, false, false, false, false]\n")
-        XCTAssertEqual(ended.errors, "")
+        try expectUnimplemented("NSURLComponents.copy(with:)", of: program, reaching: "subclass-copy")
     }
 
     /// NSNull, NSURL and NSData are declared by name only: making one is not implemented.

@@ -36,18 +36,12 @@ open class NSURLComponents: NSObject, NSCopying {
         }
     }
 
-    /// Reached only by an object of a program's own subclass. The oracle's copy is no object of a
-    /// class rooted in `NSObject` (`NSURLComponents_subclass_copy_is_object_kinds`) and, as `Any`,
-    /// casts to `AnyObject?` (`NSURLComponents_subclass_copy_any_kinds`); the target answers an
-    /// object of a Swift root class (docs/spec/Foundation/URLComponents.md, N9).
+    /// Reached only by an object of a program's own subclass: no golden records what that copy is
+    /// (docs/spec/Foundation/URLComponents.md, N9).
     open func copy(with zone: NSZone? = nil) -> Any {
-        _NSURLComponentsSubclassCopy()
+        nashiUnimplemented("NSURLComponents.copy(with:)")
     }
 }
-
-/// The class of the copy of an object of a program's own subclass of `NSURLComponents` (N9): a
-/// Swift root class, so no class rooted in `NSObject` and no protocol of Foundation.
-internal final class _NSURLComponentsSubclassCopy {}
 
 /// The class of the objects `NSURLComponents()`, a copy and a conversion make
 /// (`NSURLComponents_class_name`, `bridge_value_to_object_class`).

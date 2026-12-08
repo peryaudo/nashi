@@ -620,12 +620,12 @@ No public golden records these; each stays open until a probe with the stated in
   and is no `Int`, `String`, `URLComponents` or `NSURLComponents`
   (`NSURLComponents_subclass_copy_any_kinds`). No golden records what it is. A null reference
   in an `Any`, which the target answered before, ends the target's host by signal 11 in that
-  probe's casts, so it is not an answer the goldens allow on the target. Implemented, not
-  observed: the copy is a new object of `_NSURLComponentsSubclassCopy`, a Swift root class,
-  which is no class rooted in `NSObject` and conforms to no protocol, and so fits every record
-  of the four goldens. `NSURLComponents_subclass_copy_null_reference` (no golden) records
-  `copyIsNullReference` `false` on the target; a golden of `true` there, or a probe that reads
-  the class of the copy and completes on the oracle, would settle it. The two probes test `NSNull`,
+  probe's casts, so it is not an answer the goldens allow on the target. Not implemented: the
+  goldens say only what the copy is not, so `copy(with:)` of a program's own subclass is
+  `nashiUnimplemented("NSURLComponents.copy(with:)")` until a public golden records what it is.
+  A golden of `NSURLComponents_subclass_copy_null_reference`, or of a probe that reads the class
+  of the copy (receiver: `final class Sub: NSURLComponents {}` made by `Sub()`; input:
+  `copy(with: nil)`) and completes on the oracle, would settle it. The two probes test `NSNull`,
   `NSURL` and `NSData` by type, so the target declares the three classes by name, each
   `init()` `nashiUnimplemented` until its own area declares its members.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
@@ -814,7 +814,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
-    `NSURLComponents` is a new object of a Swift root class (N9); that of such a subclass of `NSURLQueryItem`
+    `NSURLComponents` is not implemented (N9); that of such a subclass of `NSURLQueryItem`
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).

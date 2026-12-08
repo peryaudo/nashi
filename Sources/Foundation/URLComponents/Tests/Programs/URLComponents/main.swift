@@ -3,7 +3,7 @@
 // two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8). It prints one line for
 // every check that fails and, last, the number of checks made, which the test states. With the
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
-// `subclass-copy` it copies an object of its own subclass and prints what the copy is; with
+// `subclass-copy` it copies an object of its own subclass, which is not implemented; with
 // `subclass-convert`, `tagged-convert`, `subclass-force` or `subclass-conditional` it converts
 // such an object to URLComponents, and with `null-init`, `url-init` or `data-init` it makes an
 // NSNull, NSURL or NSData, which are not implemented.
@@ -58,13 +58,8 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "nil-item" {
 }
 
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-copy" {
-    let receiver = OwnComponents()
-    let value: Any = receiver.copy(with: nil)
-    let copied = receiver.copy(with: nil) as AnyObject
+    _ = OwnComponents().copy(with: nil)
     print("returned")
-    print(unsafeBitCast(copied, to: UInt.self) == 0 ? "null" : "an object")
-    print([copied is NSObject, copied is NSURLComponents, copied is NSCopying, copied is NSNull, copied === receiver])
-    print([value is AnyObject?, value is Int, value is String, value is URLComponents, value is NSURLComponents])
     exit(0)
 }
 
