@@ -249,8 +249,11 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   2050-06-15 for both: year 0 is accepted with every year width and is the year before the
   era's first. Nashi resolves the era and year leniently to their Gregorian year and has the
   strict calendar check that year with every other field, so a day the month lacks still fails.
-  Not probed: year 0 of an era other than the current one (a `G` pattern), whose Gregorian year
-  differs from year 1's in being a leap year or not (Heisei 0 is 1988), with `02-29`. [CF]'s ambiguous-year strategy is a CoreFoundation
+  Explicit eras (`G y-MM-dd`, `en_US_POSIX`, UTC) are recorded by the public probes
+  `date_formatted_japanese_era_ordinary` (ordinary years of several eras),
+  `..._era_year_zero` (year 0 of Heisei, Reiwa, Taisho, Meiji), `..._era_past_end` (years past an
+  era's end) and `..._era_leap_day` (`02-29` in years 0, 1 and 4 of Heisei and 0, 1 and 2 of Reiwa,
+  where year 0 and year 1 differ in being leap years); the goldens are the oracle's. [CF]'s ambiguous-year strategy is a CoreFoundation
   property `DateFormatter` does not expose; its default leaves the parse as it is, which is all
   Nashi does.
 - The Chinese calendar [CF] alone decides here; the public probes
