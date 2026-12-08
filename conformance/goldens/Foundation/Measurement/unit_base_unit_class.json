@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_base_unit_class",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "mass",
+      "kind": "value",
+      "value": "kg"
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "temperature",
+      "kind": "value",
+      "value": "K"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aceeff0316e4bce7eb9525b4ba93900e4150cb3e50224d98c186704a8c7b908d"
+}

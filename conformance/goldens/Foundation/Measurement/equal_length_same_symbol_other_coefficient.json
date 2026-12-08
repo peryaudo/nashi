@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/equal_length_same_symbol_other_coefficient",
+  "records": [
+    {
+      "key": "differentCoefficient",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameCoefficient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentConstant",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentSymbol",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "measurementsEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee27a3bfbe36a07b01d4194fc0a36c0ab64dbdf96e070f85a25be1486e5654cc"
+}

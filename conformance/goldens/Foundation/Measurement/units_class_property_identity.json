@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/units_class_property_identity",
+  "records": [
+    {
+      "key": "lengthSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "massSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "temperatureSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "durationSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lengthEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "874e95cc038127db1d59ad3f0f0b34ad81454acc0ae0f4e109abd24c9da0bdba"
+}

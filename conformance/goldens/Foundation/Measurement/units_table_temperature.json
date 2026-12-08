@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/units_table_temperature",
+  "records": [
+    {
+      "key": "kelvin.symbol",
+      "kind": "value",
+      "value": "K"
+    },
+    {
+      "key": "kelvin.coefficientBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "kelvin.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "celsius.symbol",
+      "kind": "value",
+      "value": "°C"
+    },
+    {
+      "key": "celsius.coefficientBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "celsius.constantBits",
+      "kind": "value",
+      "value": "4071126666666666"
+    },
+    {
+      "key": "fahrenheit.symbol",
+      "kind": "value",
+      "value": "°F"
+    },
+    {
+      "key": "fahrenheit.coefficientBits",
+      "kind": "value",
+      "value": "3fe1c71c71c71c9a"
+    },
+    {
+      "key": "fahrenheit.constantBits",
+      "kind": "value",
+      "value": "406febe93e93e987"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94bb198cb144bb644fa8819798d034922f1768c1361bd97af041512b651bd398"
+}

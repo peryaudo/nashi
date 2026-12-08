@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/units_duration_milliseconds_convert",
+  "records": [
+    {
+      "key": "seconds",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "microseconds",
+      "kind": "value",
+      "value": 2000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08c64426020989d6f144438294bb5865469feb9aa710cf43a6e83cf3fefd2fea"
+}

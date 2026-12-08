@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/units_table_duration",
+  "records": [
+    {
+      "key": "seconds.symbol",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "seconds.coefficientBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "seconds.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "minutes.symbol",
+      "kind": "value",
+      "value": "min"
+    },
+    {
+      "key": "minutes.coefficientBits",
+      "kind": "value",
+      "value": "404e000000000000"
+    },
+    {
+      "key": "minutes.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "hours.symbol",
+      "kind": "value",
+      "value": "hr"
+    },
+    {
+      "key": "hours.coefficientBits",
+      "kind": "value",
+      "value": "40ac200000000000"
+    },
+    {
+      "key": "hours.constantBits",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14351e715e8d99e6ca96035f4c0bfbdd93adb0ddba08f9432a54955a01e03afc"
+}

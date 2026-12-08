@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_base_unit_subclass",
+  "records": [
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "isMeters",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ded0972bfca6c1cf0341ee5bbd781aa384e99b6cb1064adad73982b2c99ae9a"
+}

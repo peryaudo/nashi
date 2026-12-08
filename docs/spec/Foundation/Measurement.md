@@ -171,7 +171,7 @@ with the coefficient given and a constant of 0 unless one is given):
   cg 0.00001, milligrams mg 1e-6, micrograms µg 1e-9, nanograms ng 1e-12, picograms pg 1e-15,
   ounces oz 0.0283495, pounds lb 0.453592, stones st 0.157473, metricTons t 1000, shortTons ton
   907.185, carats ct 0.0002, ouncesTroy "oz t" 0.03110348, slugs slug 14.5939.
-- `UnitDuration`, base `seconds`: seconds sec 1, minutes min 60, hours hr 3600. The table has
+- `UnitDuration`, base `seconds`: seconds sec 1 (the oracle records `s`, see below), minutes min 60, hours hr 3600. The table has
   no row for `milliseconds`, `microseconds`, `nanoseconds`, `picoseconds` (iOS 13.0 per their
   pages).
 - `UnitTemperature`, base `kelvin`: kelvin K (1, 0), celsius °C (1, 273.15), fahrenheit °F
@@ -190,6 +190,30 @@ Oracle answers about the units (goldens under `conformance/goldens/Foundation/Me
 - A `UnitLength` decoded from symbol `km`, coefficient 1000, constant 0 is `isEqual` to
   `UnitLength.kilometers`: `decode_unit_equality`, so a dimension's equality does not need the
   same object.
+- Every predefined unit's symbol, and its coefficient and constant to the bit
+  (`units_table_length`, `units_table_mass`, `units_table_duration`,
+  `units_table_temperature`, `units_duration_subsecond`). Where the tables above say otherwise
+  the simulator contradicts them: miles 1609.344 (not 1609.34), lightyears 9460730472580800
+  (not 9.461e15), astronomicalUnits symbol `ua` and 149597870700 (not `au`, 1.496e11), parsecs
+  3.085677581491367e16 (not 3.086e16), stones 6.35029 (not 0.157473), seconds symbol `s` (not
+  `sec`). The subsecond durations are milliseconds `ms` 0.001, microseconds `µs` 1e-6,
+  nanoseconds `ns` 1e-9, picoseconds `ps` 1e-12. Every other coefficient, `fahrenheit`'s
+  0.55555555555556 and 255.37222222222427 included, is the nearest double of the table's text,
+  and every constant but those of `celsius` and `fahrenheit` is +0.0. 1500 ms is 1.5 s and 2 s is
+  2000000 µs (`units_duration_milliseconds_convert`).
+- Two reads of one class property are one object (`===`), for each of the four classes
+  (`units_class_property_identity`).
+- `isEqual` needs the same class: a `UnitLength` and a `UnitMass` of one symbol and converter
+  are unequal both ways, and so are a `UnitLength` and a `Dimension` of one symbol and converter,
+  while their two converters are equal (`equal_length_mass_same_symbol`). Two `UnitLength`s of
+  one symbol are equal only with equal coefficient and constant, two of one converter only with
+  one symbol (`equal_length_same_symbol_other_coefficient`).
+- `baseUnit()` gives `m`, `kg`, `s`, `K` (`unit_base_unit_class`). On a user subclass of
+  `UnitLength` with no members of its own it returns, typed as the subclass, a unit of symbol `m`
+  that is `isEqual` to `UnitLength.meters` (`unit_base_unit_subclass`); since `isEqual` needs the
+  same class, that object is of class `UnitLength`, not the subclass. A unit of such a subclass
+  converts like a `UnitLength` (10 of coefficient 0.2286 is 2.286 m) and is a `UnitLength`
+  (`unit_subclass_convert`).
 
 Apple's official OSS: the Swift overlay of Measurement (swiftlang/swift, swift-5.4-RELEASE,
 stdlib/public/Darwin/Foundation/Measurement.swift,
@@ -229,20 +253,16 @@ Bridging
 
 Unspecified about the units: confirm with a probe
 - The symbols and coefficients of `milliseconds`, `microseconds`, `nanoseconds`,
-  `picoseconds`: a probe recording `symbol`, `coefficient` and `constant` of each tells "sec
-  scaled by 1e-3, 1e-6, 1e-9, 1e-12 with symbols ms, µs, ns, ps" from any other answer. Until
-  then they trap as unimplemented.
-- Whether each tabled symbol other than `km`, `mi`, `m`, `K`, `°C` is as the table writes it,
-  and whether each coefficient is exactly the double of its decimal text (`fahrenheit` above
-  all): a probe recording `symbol`, `coefficient`, `constant` of every predefined unit settles
-  it; the domain has no rule, so it must be recorded whole.
-- Whether a predefined class property gives the same object on every read: `===` of two reads
-  of `UnitLength.meters` is true or false.
-- Whether `Dimension.isEqual` compares the class, the symbol, the converter, or some of
-  these: two `UnitLength` objects with one symbol and different coefficients, a `UnitLength`
-  and a `UnitMass` with one symbol and one converter.
-- Whether `UnitConverterLinear` overrides `isEqual` (two converters with one coefficient and
-  constant).
+  `picoseconds`: answered above (`units_duration_subsecond`).
+- Whether each tabled symbol and coefficient is as the table writes it: answered above, the
+  whole domain recorded (`units_table_length`, `units_table_mass`, `units_table_duration`,
+  `units_table_temperature`).
+- Whether a predefined class property gives the same object on every read: yes
+  (`units_class_property_identity`).
+- Whether `Dimension.isEqual` compares the class, the symbol, the converter: all three
+  (`equal_length_mass_same_symbol`, `equal_length_same_symbol_other_coefficient`).
+- Whether `UnitConverterLinear` overrides `isEqual`: two converters with one coefficient and
+  constant are equal (`equal_length_mass_same_symbol`).
 - `UnitLength(symbol:)` with no converter: whether it compiles (a diagnostic) and, if so, what
   `converter` it has.
 - `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original is
@@ -252,24 +272,20 @@ Unspecified about the units: confirm with a probe
   recorded.
 
 
-What the implementation takes where the units are still open (none of it is recorded by a golden):
-- The coefficients are the doubles of the tables' decimal text, `fahrenheit` included, as
-  swift-corelibs-foundation (Apple's official OSS, Sources/Foundation/Unit.swift) also writes
-  them; the probe above would settle it.
-- Every read of a predefined class property makes a new object, as corelibs does.
-- `Unit.isEqual` is true for the same object or an equal symbol; `Dimension.isEqual` also needs a
-  `Dimension` on the other side and an equal converter; `UnitConverterLinear.isEqual` compares
-  `coefficient` and `constant` (corelibs, as above). The hash of a unit is that of its symbol and
-  that of a linear converter is that of its coefficient and constant, so equal objects hash
-  alike. `decode_unit_equality` and `hash_non_dimension` agree with this; the other pairs of the
-  list above are not recorded.
-- `Unit.copy(with:)` and `NSMeasurement.copy(with:)` return the receiver (corelibs).
-- `milliseconds`, `microseconds`, `nanoseconds`, `picoseconds` trap as unimplemented, since no
-  cited table gives them.
+What the implementation takes for the units:
+- The predefined units are the oracle's table above, each one object made on first read.
+- `Unit.isEqual` is true for the same object, or for an object of the same class (`type(of:)`)
+  and an equal symbol; `Dimension.isEqual` also needs an equal converter;
+  `UnitConverterLinear.isEqual` compares `coefficient` and `constant` (the goldens above). The
+  same-class test is in `Unit.isEqual`, so it also holds for plain units, which no golden
+  records across classes (see "Not probed"). The hash of a unit is that of its symbol and that of
+  a linear converter is that of its coefficient and constant, so equal objects hash alike.
+- `Unit.copy(with:)` and `NSMeasurement.copy(with:)` return the receiver (swift-corelibs-foundation,
+  Apple's official OSS, Sources/Foundation/Unit.swift; not recorded by a golden).
+- `baseUnit()` of a unit class or any subclass of it returns the unit class's own base unit
+  object (`unit_base_unit_subclass`).
 - `Dimension.baseUnit()` and the two methods of `UnitConverter` itself stop the process: their
-  pages require a subclass to override them. `baseUnit()` of a subclass of one of the four unit
-  classes stops it too, since the base unit is not of that subclass; a measurement of such a
-  unit still converts, through the base unit of the unit class.
+  pages require a subclass to override them.
 - The decoder makes its unit by sending `initWithSymbol:converter:` (or `initWithSymbol:`) to
   the class of `UnitType`, so `init(symbol:)` and `init(symbol:converter:)` stay non-`required`
   as the pages declare them.
@@ -420,10 +436,13 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
-- The cases of "What the implementation takes" under "The units": each names the inputs that
-  settle it. `baseUnit()` of a subclass of `UnitLength` (and of the other three classes) ends
-  the process here; a probe of a subclass with no members of its own, recording the symbol of
-  its `baseUnit()`, would show whether iOS returns the class's base unit instead.
+- Equality of plain units of different classes, and of a plain unit and a dimension, with one
+  symbol: `Unit(symbol: "m").isEqual(UnitLength.meters)` and the reverse, and two distinct
+  direct subclasses of `Unit` of one symbol, would settle whether the same-class test the
+  dimension goldens show also holds there.
+- `Unit.copy(with:)` and `NSMeasurement.copy(with:)`: `===` of the copy and the original.
+- `baseUnit()` of a subclass of `UnitMass`, `UnitDuration` or `UnitTemperature`: a probe like
+  `unit_base_unit_subclass` for each would show whether they do as `UnitLength` does.
 
 ## Probes
 
@@ -446,8 +465,7 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 `Sources/Foundation/Measurement/`: `Measurement.swift` (the struct, its operators and
 conformances, and the `_ObjectiveCBridgeable` requirements), `Units.swift` (`Unit`,
 `Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Everything is
-implemented except `init?(coder:)` of every class and the four `UnitDuration` units below a
-second, which are `nashiUnimplemented`. The classes carry the Objective-C names of the pages'
+implemented except `init?(coder:)` of every class, which is `nashiUnimplemented`. The classes carry the Objective-C names of the pages'
 Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,
 `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`, `NSMeasurement`). Beyond
 the page members they declare what the listed conformances require: `init?(coder:)` (also on
@@ -458,7 +476,8 @@ compiler requires.
 
 ## Probes added for the unit tables (review findings)
 
-Public probes; the oracle's goldens will settle them.
+Public probes; the oracle's goldens (run of 2026-12-08) answer them as "Oracle answers about
+the units" states. No probe ended the process.
 - Symbol, coefficient and constant of every predefined unit, coefficients as the hex of their
   `bitPattern` so the exact double is recorded: `units_table_length`, `units_table_mass`,
   `units_table_duration`, `units_table_temperature`; the four subsecond durations:
@@ -467,6 +486,4 @@ Public probes; the oracle's goldens will settle them.
 - Whether `Dimension.isEqual` looks at the class, symbol and converter:
   `equal_length_same_symbol_other_coefficient`, `equal_length_mass_same_symbol`.
 - `baseUnit()` on the unit classes and on a user subclass: `unit_base_unit_class` (one step short),
-  `unit_base_unit_subclass`, and `unit_subclass_convert` (a subclass instance converting). If the
-  oracle ends the process in `unit_base_unit_subclass`, that is recorded under "Ended the
-  process": the call `baseUnit()`, receiver a user subclass of `UnitLength`, no known precondition.
+  `unit_base_unit_subclass`, and `unit_subclass_convert` (a subclass instance converting).

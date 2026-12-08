@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/unit_subclass_convert",
+  "records": [
+    {
+      "key": "meters",
+      "kind": "value",
+      "value": 2.286
+    },
+    {
+      "key": "unitIsLength",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c698e1bc761ebee555da8dcd2d5bf8f1f9cc0989dcbe1553e75c0a9e79557d7e"
+}

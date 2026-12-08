@@ -1,0 +1,338 @@
+{
+  "probe": "Foundation/Measurement/units_table_length",
+  "records": [
+    {
+      "key": "megameters.symbol",
+      "kind": "value",
+      "value": "Mm"
+    },
+    {
+      "key": "megameters.coefficientBits",
+      "kind": "value",
+      "value": "412e848000000000"
+    },
+    {
+      "key": "megameters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "kilometers.symbol",
+      "kind": "value",
+      "value": "km"
+    },
+    {
+      "key": "kilometers.coefficientBits",
+      "kind": "value",
+      "value": "408f400000000000"
+    },
+    {
+      "key": "kilometers.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "hectometers.symbol",
+      "kind": "value",
+      "value": "hm"
+    },
+    {
+      "key": "hectometers.coefficientBits",
+      "kind": "value",
+      "value": "4059000000000000"
+    },
+    {
+      "key": "hectometers.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "decameters.symbol",
+      "kind": "value",
+      "value": "dam"
+    },
+    {
+      "key": "decameters.coefficientBits",
+      "kind": "value",
+      "value": "4024000000000000"
+    },
+    {
+      "key": "decameters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "meters.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "meters.coefficientBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "meters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "decimeters.symbol",
+      "kind": "value",
+      "value": "dm"
+    },
+    {
+      "key": "decimeters.coefficientBits",
+      "kind": "value",
+      "value": "3fb999999999999a"
+    },
+    {
+      "key": "decimeters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "centimeters.symbol",
+      "kind": "value",
+      "value": "cm"
+    },
+    {
+      "key": "centimeters.coefficientBits",
+      "kind": "value",
+      "value": "3f847ae147ae147b"
+    },
+    {
+      "key": "centimeters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "millimeters.symbol",
+      "kind": "value",
+      "value": "mm"
+    },
+    {
+      "key": "millimeters.coefficientBits",
+      "kind": "value",
+      "value": "3f50624dd2f1a9fc"
+    },
+    {
+      "key": "millimeters.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "micrometers.symbol",
+      "kind": "value",
+      "value": "µm"
+    },
+    {
+      "key": "micrometers.coefficientBits",
+      "kind": "value",
+      "value": "3eb0c6f7a0b5ed8d"
+    },
+    {
+      "key": "micrometers.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nanometers.symbol",
+      "kind": "value",
+      "value": "nm"
+    },
+    {
+      "key": "nanometers.coefficientBits",
+      "kind": "value",
+      "value": "3e112e0be826d695"
+    },
+    {
+      "key": "nanometers.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "picometers.symbol",
+      "kind": "value",
+      "value": "pm"
+    },
+    {
+      "key": "picometers.coefficientBits",
+      "kind": "value",
+      "value": "3d719799812dea11"
+    },
+    {
+      "key": "picometers.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "inches.symbol",
+      "kind": "value",
+      "value": "in"
+    },
+    {
+      "key": "inches.coefficientBits",
+      "kind": "value",
+      "value": "3f9a027525460aa6"
+    },
+    {
+      "key": "inches.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "feet.symbol",
+      "kind": "value",
+      "value": "ft"
+    },
+    {
+      "key": "feet.coefficientBits",
+      "kind": "value",
+      "value": "3fd381d7dbf487fd"
+    },
+    {
+      "key": "feet.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "yards.symbol",
+      "kind": "value",
+      "value": "yd"
+    },
+    {
+      "key": "yards.coefficientBits",
+      "kind": "value",
+      "value": "3fed42c3c9eecbfb"
+    },
+    {
+      "key": "yards.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "miles.symbol",
+      "kind": "value",
+      "value": "mi"
+    },
+    {
+      "key": "miles.coefficientBits",
+      "kind": "value",
+      "value": "409925604189374c"
+    },
+    {
+      "key": "miles.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "scandinavianMiles.symbol",
+      "kind": "value",
+      "value": "smi"
+    },
+    {
+      "key": "scandinavianMiles.coefficientBits",
+      "kind": "value",
+      "value": "40c3880000000000"
+    },
+    {
+      "key": "scandinavianMiles.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "lightyears.symbol",
+      "kind": "value",
+      "value": "ly"
+    },
+    {
+      "key": "lightyears.coefficientBits",
+      "kind": "value",
+      "value": "4340ce3dfb912360"
+    },
+    {
+      "key": "lightyears.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nauticalMiles.symbol",
+      "kind": "value",
+      "value": "NM"
+    },
+    {
+      "key": "nauticalMiles.coefficientBits",
+      "kind": "value",
+      "value": "409cf00000000000"
+    },
+    {
+      "key": "nauticalMiles.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "fathoms.symbol",
+      "kind": "value",
+      "value": "ftm"
+    },
+    {
+      "key": "fathoms.coefficientBits",
+      "kind": "value",
+      "value": "3ffd42c3c9eecbfb"
+    },
+    {
+      "key": "fathoms.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "furlongs.symbol",
+      "kind": "value",
+      "value": "fur"
+    },
+    {
+      "key": "furlongs.coefficientBits",
+      "kind": "value",
+      "value": "406925604189374c"
+    },
+    {
+      "key": "furlongs.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "astronomicalUnits.symbol",
+      "kind": "value",
+      "value": "ua"
+    },
+    {
+      "key": "astronomicalUnits.coefficientBits",
+      "kind": "value",
+      "value": "42416a5d2d360000"
+    },
+    {
+      "key": "astronomicalUnits.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "parsecs.symbol",
+      "kind": "value",
+      "value": "pc"
+    },
+    {
+      "key": "parsecs.coefficientBits",
+      "kind": "value",
+      "value": "435b6804be5727a2"
+    },
+    {
+      "key": "parsecs.constantBits",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "061b220d09105b21886e0f0a9d9efe6106b03031701c2559520ce0561bad593b"
+}

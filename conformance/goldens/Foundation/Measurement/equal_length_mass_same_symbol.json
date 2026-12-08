@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Measurement/equal_length_mass_same_symbol",
+  "records": [
+    {
+      "key": "lengthIsEqualMass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "massIsEqualLength",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lengthIsEqualDimension",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dimensionIsEqualLength",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "converterEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953606165bcfec6ecd1eb96b5fd38af34d2071e188694cf5f9de52b6c97e1953"
+}

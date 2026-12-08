@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/units_duration_subsecond",
+  "records": [
+    {
+      "key": "milliseconds.symbol",
+      "kind": "value",
+      "value": "ms"
+    },
+    {
+      "key": "milliseconds.coefficientBits",
+      "kind": "value",
+      "value": "3f50624dd2f1a9fc"
+    },
+    {
+      "key": "milliseconds.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "microseconds.symbol",
+      "kind": "value",
+      "value": "µs"
+    },
+    {
+      "key": "microseconds.coefficientBits",
+      "kind": "value",
+      "value": "3eb0c6f7a0b5ed8d"
+    },
+    {
+      "key": "microseconds.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "nanoseconds.symbol",
+      "kind": "value",
+      "value": "ns"
+    },
+    {
+      "key": "nanoseconds.coefficientBits",
+      "kind": "value",
+      "value": "3e112e0be826d695"
+    },
+    {
+      "key": "nanoseconds.constantBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "picoseconds.symbol",
+      "kind": "value",
+      "value": "ps"
+    },
+    {
+      "key": "picoseconds.coefficientBits",
+      "kind": "value",
+      "value": "3d719799812dea11"
+    },
+    {
+      "key": "picoseconds.constantBits",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f426930c164ebaa2e1f1c1cdc420fbcfc6aa6e5d0bcce26a2ee4ed47974a526b"
+}
