@@ -234,7 +234,7 @@ private final class StandIn {
             (essentials, StandIn.imports + "public func essential() -> Int { Int(shim_three()) + 3 + collected() }\n"),
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
             // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
-            // Sources/Foundation/String, Sources/Foundation/Dictionary).
+            // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
              + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
@@ -243,6 +243,7 @@ private final class StandIn {
              + "    public static var distantPast: Date { Date(timeIntervalSinceReferenceDate: -63_114_076_800) }\n    public var timeIntervalSinceNow: TimeInterval { timeIntervalSinceReferenceDate }\n}\n"
              + "public enum ComparisonResult: Int, Sendable {\n    case orderedAscending = -1\n    case orderedSame\n    case orderedDescending\n}\n"
              + "public struct Locale: Sendable {\n    public init(identifier: String) {}\n}\n"
+             + "public struct TimeZone: Sendable {\n    public let identifier: String\n    public init?(identifier: String) { self.identifier = identifier }\n}\n"
              + "public struct Decimal: Sendable {\n    public init(_ value: Int64) {}\n    public init(_ value: UInt64) {}\n"
              + "    public init?(string: String, locale: Locale? = nil) { return nil }\n    public static var nan: Decimal { Decimal(0 as Int64) }\n}\n"
              + "public protocol LocalizedError: Error {\n    var errorDescription: String? { get }\n    var failureReason: String? { get }\n"
