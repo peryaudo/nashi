@@ -538,17 +538,26 @@ the checked addition, and throws no `DecodingError` for them.
   `[lowerBound, upperBound]`. No probe depends on the locale, the time zone, the clock, or the
   file system. The JSON encoding probes set `.sortedKeys`.
 
-Against the toolchain's Foundation on Linux, 256 of the 267 public probes with goldens match them
-(`conformance/PASSING.txt`). The other eleven (`docs/known-gaps.md`, "Foundation (baseline
-areas, before M4)") are part of the item's goal on the target:
+Against the toolchain's Foundation on Linux (`make conform FILTER=Foundation/IndexSet` as the
+area is listed today), 276 of the 291 public probes with goldens match them; the other fifteen
+(`docs/known-gaps.md`, "Foundation (baseline areas, before M4)") are part of the item's goal on
+the target:
 
 - `compile_init_integersIn_rangeSet`, `init_rangeset_basic`, `init_rangeset_negative`,
-  `init_rangeset_range_view`: the toolchain's `IndexSet` has no `RangeSet` initializer.
-- `range_view_of_empty`, `range_view_of_generic_partial_from`, `range_view_of_indexes`,
+  `init_rangeset_range_view`, `init_rangeset_empty_ranges`, `init_rangeset_reaching_max`: the
+  toolchain's `IndexSet` has no `RangeSet` initializer.
+- `range_view_of_empty`, `range_view_of_front_equals_part_set`,
+  `range_view_of_generic_partial_from`, `range_view_of_indexes`,
   `range_view_of_lower_bound_in_gap`, `range_view_of_whole`,
   `range_view_of_whole_equals_plain`, `filtered_in_range_gap`: the oracle recorded values for
   each (see "Oracle answers": `rangeView(of:)` with a bound in a gap or past the last member,
   and a filter over a gap), so the difference is on the toolchain's side.
+- `codable_decode_negative_location`: see "Not probed".
+
+Built for the target (the line `Foundation/IndexSet` added to `TARGET_AREAS.txt` in the
+worktree only, run of 2026-12-08), 289 of the 291 match; the two others are
+`compile_conformances_IndexSet` (no `NSIndexSet`, see "Declarations") and
+`codable_decode_negative_location` (see "Not probed").
 
 ## Declarations
 
