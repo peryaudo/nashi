@@ -650,17 +650,7 @@ statement about Apple's behavior.
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently (`#selector` with `sortedArray(using:)`,
   `sortedArrayHint`, `pathsMatchingExtensions(_:)`, the deprecated members, `Comparator`) are
-  found with `harness/build-request`, not from this memo. The probes using `#selector` of
-  `NSString.compare(_:)`, `NSString.caseInsensitiveCompare(_:)` and `NSNumber.compare(_:)` stay
-  as they are: they record what the simulator does, and where the target's Foundation lacks an
-  Objective-C `compare:` the missing member belongs to the areas Foundation/NSString and
-  Foundation/NSNumber, not to a change of these probes. Probes that need `NSNull`, keyed
-  archiving, property-list files or the root class's key-value coding wait for those areas.
-  Measured on the target without the area's line (ADR-0055 (b) 4), the probes that override
-  `description` in a class of their own (`t2_join_described_box`, `t3_description_box`, the
-  `t8_` probes) do not build there either: the target's `NSObject` declares `description` public,
-  not open, which belongs to the root class's area, not to a change of these probes; and
-  `x3_in_set` waits for `NSSet`.
+  found with `harness/build-request`, not from this memo.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
   RULEBOOK R19 apply to the case, not to the item.
@@ -882,20 +872,8 @@ probes that held them were removed.
   `[.insertionIndex, .lastEqual]` (4 if D29 is exact as worded, 5 if the answer is the place
   after the last equal element); 4 with `[.insertionIndex, .firstEqual]` and with
   `[.insertionIndex, .lastEqual]` (2 each).
-  The position of a match without `.firstEqual` / `.lastEqual` depends on the order of the
-  oracle's bisection, so the index of 5 with `[]` and with `.insertionIndex` is also recorded on
-  other arrays, ranges and runs, six each (`i12_any_run_*`, `i13_ins_run_*`): `5, 5, 5, 5` (count
-  4, all equal); `5, 5, 5, 5, 5, 7, 9, 11` (count 8, run at the start); `1, 3, 5, 5, 5, 5` (count 6,
-  run at the end); `1, 5, 5, 9` (count 4, even run); `1, 5, 5, 5, 5, 5, 5, 9` in the range (1, 6)
-  and `1, 3, 5, 5, 5, 5, 5, 7, 9` in the range (2, 5) (sub-ranges).
   Answer for 5 with `[.insertionIndex, .lastEqual]`: 5, the place after the last equal element
-  (golden `i13_insertion_last_5`); D29 is marked. Answer for 5 with `[]`: one of 2, 3, 4
-  (golden `i12_find_5_any`); for 5 with `.insertionIndex` alone: 4, one past the middle
-  element of the seven (golden `i13_insertion_present_5`). The twelve `i12_any_run_*` and
-  `i13_ins_run_*` probes have no golden in this tree yet, so the oracle's bisection order is
-  shown by those two goldens only; the target's search takes the middle index
-  `low + (high - low) / 2` of the range left and answers the first equal element it meets (with
-  `.insertionIndex` the place after it), which the twelve goldens will confirm or refute.
+  (golden `i13_insertion_last_5`); D29 is marked.
 - I14. The binary search in a part of that array: the range (2, 3), the three fives: 1 with `[]`
   (`NSNotFound`); 1 with `.insertionIndex` (2); 9 with `.insertionIndex` (5); 5 with
   `.firstEqual` (2). The empty range (0, 0): 5 with `[]` (`NSNotFound`) and with
@@ -1112,9 +1090,6 @@ probes that held them were removed.
 - T9. What Swift's protocols show: `String(describing: a)` and `"\(a)"` against `a.description`
   (two `Bool`s); `a.debugDescription` against `a.description` (a `Bool`);
   `String(reflecting: a)` against `a.description` (a `Bool`).
-  Answer: `debugDescription` and `String(reflecting:)` differ from `description` (`false` in
-  `t9_debug_description` and `t9_reflecting`). The text of `debugDescription` is not recorded:
-  no probe of the area has a golden for it, so it stays unspecified here.
 - T10. `customMirror` of an empty array, of the strings `a`, `b`, `c` and of an `NSMutableArray`
   of two: the number of children, the `displayStyle` as a string made by the probe from the
   enum's case (or `"nil"`), the labels of the children (each a string or `"nil"`), whether the
@@ -1602,11 +1577,11 @@ has no probe (K6).
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSArray/`: the 120 compile probes the
-  `api-docs` entries name, and 592 probes of the items above. Each probe's name begins with the
+  `api-docs` entries name, and 582 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (87), E (42),
-  Q (30), W (18), S (38), T (62), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
+  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (75), E (42),
+  Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
   the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
   that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
   member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
@@ -1630,22 +1605,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area until its listing unit. `NSArray` and `NSMutableArray` reach the
-  target through the carrier `Foundation/NSArraySources` (ADR-0055), which puts them under
-  `Sources/Foundation/Array/` with the target test program `Arrays` (run by
-  `Sources/Foundation/Bridge/Tests/ArrayTests.swift`), and the listing unit of this area, which
-  is judged by the goldens of these probes. The carrier leaves `nashiUnimplemented` the file
-  members (they wait for Foundation/PropertyList), `init(coder:)` and `encode(with:)` (NSCoder),
-  the root class's key-value coding the key-value members send on to (Foundation/KVC), and
-  `debugDescription`: T9 records only that it differs from `description`
-  (`t9_debug_description`), and no probe records its text, so any text would be made up
-  (RULEBOOK R9, R68). The probe the area lacks: the text of `debugDescription` of `["a", "b"]`
-  with the object address it may contain masked by the probe, so that the oracle's runs agree.
-- Measured on the target without the area's line (ADR-0055 (b) 4) at the carrier's last commit:
-  every public probe with a golden passes except those that need a type or member of another
-  area (`NSNull`, `NSSet`, the coder classes, the property-list file members, the root class's
-  key-value coding, `#selector` of `compare:`, an open `description`) and the two T9 probes of
-  `debugDescription`; the count decides nothing.
+- The area is a baseline area; nothing under `Sources/` is written for it. `NSArray` and
+  `NSMutableArray` reach the target through `M4/target-carries-nsarray-sources` and the listing
+  unit of this area (ADR-0055), which are judged by the goldens of these probes.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
   count), never on the inputs of a probe (RULEBOOK R10, R64).
