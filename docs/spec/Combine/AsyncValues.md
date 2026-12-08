@@ -23,8 +23,9 @@ which the record `requests` of `replace_error` took a fourth entry, and holds th
 before its third `next()` until the probe's `send(completion:)` has returned. "The gate" under
 "Means of observation" now also covers one call of the probe that delivers an element and then a
 completion. The answer of X8 under "Answers of the oracle run" is the golden of the source before
-this revision; the revised source has no golden until the oracle runs it. No documented behavior,
-no entry of `api-docs/Combine.json`, and no declaration changed.
+this revision; the oracle has since run the revised source, and its golden records the same
+values (see X8). No documented behavior, no entry of `api-docs/Combine.json`, and no declaration
+changed.
 
 The pages say very little: that the elements of the publisher arrive through `for await`, that
 the sequence ends when the publisher finishes, and that a failure is thrown. When the upstream is
@@ -563,8 +564,8 @@ each step.
   either way, since the end answers that call with `nil`. Which thread runs first is decided by
   the host's scheduling, so under machine load one tree gives both records (ADR-0093); no code
   can close the window, because the element must resume the waiter before the end is delivered.
-  Unspecified: confirm with a probe (the revised source): whether a `next()` made after the end
-  that `replaceError` delivered requests anything (three entries in `requests`; four).
+  Answer of the oracle (the golden of the revised source, `replace_error`): a `next()` made after
+  the end that `replaceError` delivered requests nothing; `requests` has three entries.
 - X9. `handleEvents(receiveCancel:)` on a subject in front of `values`, the task cancelled with a
   `next()` pending: whether the closure ran (as C1, through a public publisher, the probe
   waiting for the `cancel` entry itself and the task held after the outcome) and the outcome.
@@ -632,9 +633,9 @@ is named in parentheses. The implementation follows every answer below.
 - X1 to X9: `filter_example`, `future_success`, `future_failure`, `deferred_count` (0, 1, 1),
   `published_property`, `buffer_in_front`, `reduce`, `map_loop`, `contains`, `erased`,
   `erased_throwing`, `replace_error`, `handle_events_cancel`. The golden of `replace_error` is of
-  the source before the revision of 2026-12-08 (third `next()` not held): `outcomes` `7`, `-1`,
-  `nil`, `done`; `requests` `subscription`, `request max(1)`, `request max(1)`. The revised
-  source of X8 is under "Not probed" until the oracle gives it a golden.
+  the source revised on 2026-12-08 (third `next()` held at the gate): `outcomes` `7`, `-1`,
+  `nil`, `done`; `requests` `subscription`, `request max(1)`, `request max(1)`, the same values
+  as the golden of the source before the revision.
 
 ## Boundaries and interactions of each symbol
 
@@ -733,6 +734,4 @@ settle the case are named.
 - A `next()` taken while the sending thread is between an element and the completion that
   follows it (X8 before its revision): whether it requests depends on which thread ran first, so
   no golden can hold it (R65). Every item in which one call of the probe delivers an element and
-  then a completion holds the task after that element. Until the oracle runs the revised X8,
-  its record `requests` is not probed either; the inputs that settle it are the revised source
-  of X8: three agreeing oracle runs of it.
+  then a completion holds the task after that element.
