@@ -463,6 +463,10 @@
   "fails": 0,
   "moved": 0
  },
+ "M3/retrospective": {
+  "fails": 0,
+  "moved": 0
+ },
  "M3/subjects-memo": {
   "fails": 0,
   "moved": 0
@@ -544,7 +548,7 @@
   "moved": 0
  },
  "M4/probe-parts-build-at-once": {
-  "fails": 1,
+  "fails": 2,
   "moved": 0
  },
  "M4/probe-run-in-parallel": {
