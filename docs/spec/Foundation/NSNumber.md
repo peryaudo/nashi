@@ -674,8 +674,10 @@ For every item, record each named accessor of the one number; values per "Means 
   `double` "value plus 2^64" converted to an unsigned integer. That sum is rounded to a
   `double` first, and next to 2^64 a `double` is a multiple of 2048 (ties to the even one): a
   magnitude up to 1024 rounds to 2^64 itself, which the unsigned type does not hold and which
-  A5 shows as `UInt.max`; a larger magnitude gives a multiple of 2048 or, from 2^53 on, of the
-  value's own spacing;
+  A5 shows as `UInt.max`; any larger magnitude, up to 2^63, gives a multiple of 2048, since
+  the sum then lies in [2^63, 2^64), where every `double` is a multiple of 2048 whatever the
+  spacing of the value itself. So (a) and (b) part for every magnitude in the domain that is no
+  multiple of 2048, from 2^53 to 2^63 as below it;
   (c) anything else (0, a clamp, the bits of the `double`).
   Record `uint64Value`, `uintValue`, and beside them `int64Value` and `stringValue`, each as a
   string, one number per probe. The inputs and what (a) and (b) give for each:
@@ -689,12 +691,18 @@ For every item, record each named accessor of the one number; values per "Means 
   | `NSNumber(value: Double(-1025.0))` | 18446744073709550591 | 18446744073709549568 |
   | `NSNumber(value: Double(-3072.0))` | 18446744073709548544 | 18446744073709547520 |
   | `NSNumber(value: Double(-9007199254740991.0))` | 18437736874454810625 | 18437736874454810624 |
+  | `NSNumber(value: Double(-9007199254740994.0))` | 18437736874454810622 | 18437736874454810624 |
+  | `NSNumber(value: Double(-4611686018427388928.0))` | 13835058055282162688 | 13835058055282163712 |
   | `NSNumber(value: Double(-2048.0))` | 18446744073709549568 | 18446744073709549568 |
   | `NSNumber(value: Float(-65536))` | 18446744073709486080 | 18446744073709486080 |
   | `NSNumber(value: -Double(sign: .plus, exponent: 63, significand: 1))` | 9223372036854775808 | 9223372036854775808 |
 
-  The first seven rows part (a) from (b); -1024.0, -1025.0, and -3072.0 also show where and
-  how (b) rounds (a tie at 1024 and at 3072, the first value past the tie at 1025). The last
+  The first nine rows part (a) from (b); -1024.0, -1025.0, and -3072.0 also show where and
+  how (b) rounds (a tie at 1024 and at 3072, the first value past the tie at 1025). The eighth
+  and ninth rows, -(2^53+2) and -(2^62+1024), lie between 2^53 and 2^63, where the `double`
+  spacing of the value is 2 and 1024 but (b) still rounds to a multiple of 2048; they show
+  which answer holds over the top of the domain (R68), where the spacing of the value alone
+  does not part (a) from (b). The last
   three rows are controls where (a) and (b) agree and only (c) differs; the last is -2^63, the
   least value `Int64` holds. A `Float` number is expected to answer as the `double` of the
   same value does; the two `Float` rows show whether it does. Whether `uintValue` equals
@@ -709,6 +717,8 @@ For every item, record each named accessor of the one number; values per "Means 
   `stringValue` its decimal form (`-9.223372036854776e+18` for -2^63, as S3 has it). The
   simulator contradicts the arithmetic [CFN] publishes, answer (b), for the seven rows where
   (a) and (b) differ: no row shows the rounding of "value plus 2^64" to a multiple of 2048.
+  The rows -(2^53+2) and -(2^62+1024) were added after that run (review of 2026-12-07) and
+  await the oracle; the answer above covers magnitudes up to 2^53 and -2^63 only.
 
 ### S: strings
 
@@ -1316,7 +1326,7 @@ case bound it (RULEBOOK R64).
 
 ## Probes
 
-567 probes: 445 public and 122 holdout (21.5%). Of the probes first written, those that call a
+571 probes: 447 public and 124 holdout (21.7%). Of the probes first written, those that call a
 labelled initializer did not build in the oracle's first run (K3) and were removed: in the
 public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
 `c1_compare_labelled_and_init_value`, and in the holdout the probes that called them. The two
@@ -1360,15 +1370,17 @@ public set the 13 `compile_init_<label>`, the 13 `t3_labelled_*`, and
   `bitPattern`. The 13 holdout probes repeat A13, B12, B13, B15, B16, and V14 to V19 with
   other inputs, each beside a public probe of the same item (and, for B, of the same type)
   that observes the same behavior; B14 and B17 have none in the holdout.
-- A14 (cycle of 2026-12-07; 10 public and 4 holdout probes, counted in the totals above): one
+- A14 (cycle of 2026-12-07; 12 public and 6 holdout probes, counted in the totals above): one
   public probe per row of its table, `a14_unsigned_of_negative_<input>` with `<input>` one of
   `minus_2`, `minus_5`, `float_minus_1000`, `minus_1024`, `minus_1025`, `minus_3072`,
-  `minus_two_pow53_minus_1`, `minus_2048`, `float_minus_65536`, and `minus_two_pow63`, each
+  `minus_two_pow53_minus_1`, `minus_two_pow53_plus_2`, `minus_two_pow62_plus_1024`,
+  `minus_2048`, `float_minus_65536`, and `minus_two_pow63`, each
   recording `uint64Value`, `uintValue`, `int64Value`, and `stringValue` as strings. The holdout
   repeats the item with other numbers, each beside a public probe that observes the same
   behavior: another magnitude up to 1024 (beside -5.0), another magnitude between 1024 and
   2^53 that is no multiple of 2048 (beside -1025.0), another `Float` below 1024 (beside
-  `Float(-1000)`), and another multiple of 2048 (beside -2048.0). No probe of A14 passes a
+  `Float(-1000)`), another multiple of 2048 (beside -2048.0), and two other magnitudes
+  between 2^53 and 2^63 that are no multiple of 2048 (beside -(2^53+2) and -(2^62+1024)). No probe of A14 passes a
   value with a fraction (A5) or one beyond `Int64` (A7).
 - Means of observation as applied: every number passed to `init(value:)` has its Swift type
   written out (`Double(3.99)` for the `3.99` of A5), except in K1, which asks about untyped
