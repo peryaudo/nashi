@@ -14,15 +14,17 @@ conflict. This driver merges the lines of the three files as git does, and settl
 The changes of each side are the hunks of a diff of the base with it. Hunks of the two sides that
 overlap, or touch at a line boundary, form one region, and a region is merged so:
   only one side changed it, or both changed it alike     that text;
-  both sides only inserted lines there, at one place,    ours' lines, then theirs': in a rebase
-  and the two insertions hold no line in common but      ours is main and theirs the commit
-  blank ones                                             replayed on it, so what landed first
+  both sides only inserted lines there, at one place     ours' lines, then theirs': in a rebase
+                                                         ours is main and theirs the commit
+                                                         replayed on it, so what landed first
                                                          stays first;
   anything else                                          a conflict.
-An insertion that holds a line of the other one may be the same entry made twice, so it is a
-conflict too. Then each entry with a name must be held once: in the result no name of KEYS is
-held more than once that ours held at most once (an ADR number twice is a conflict, not two
-ADRs).
+Two entries may share lines of their bodies (two README changes that end with the same file, two
+NOTICE entries under one license), so a shared line is no conflict. The same entry made twice is:
+in a file of KEYS, no name of KEYS may be held more than once in the result that ours held at most
+once (an ADR number twice is a conflict, not two ADRs); in a file without names, the two insertions
+at one place may not begin with the same line that is not blank, the line that names an entry
+there.
 
 When ours and theirs are the same, or one of them is the base, the result is the other one. An
 empty <base> is how git says that both sides added the file: every line is then an insertion.
@@ -125,6 +127,11 @@ def applied(base, start, end, side_hunks):
     return result + base[at:end]
 
 
+def head(lines):
+    """The first line of an insertion that is not blank, or None."""
+    return next((line for line in lines if line.strip()), None)
+
+
 def merge(base, ours, theirs, keys):
     """Returns (the merged lines, the conflicts). The lines are None when there is a conflict."""
     if ours == theirs or theirs == base:
@@ -141,9 +148,8 @@ def merge(base, ours, theirs, keys):
         elif yours == was:
             result += mine
         elif start == end:
-            shared = [line for line in mine if line.strip() and line in yours]
-            if shared:
-                conflicts.append("both sides inserted lines after line %d of the base, and both insertions hold the line %s" % (start, shown_line(shared[0])))
+            if keys is None and head(mine) == head(yours):
+                conflicts.append("both sides inserted lines after line %d of the base that begin with the line %s" % (start, shown_line(head(mine))))
             result += mine + yours
         else:
             conflicts.append("both sides changed lines %d to %d of the base" % (start + 1, end))

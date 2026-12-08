@@ -151,6 +151,28 @@ class DriverTest(unittest.TestCase):
                     both = after_first_paragraph_of_notice(text, [notice_line("fixture-ours"), notice_line("fixture-theirs")])
                 self.assertEqual(after, both)
 
+    def test_two_readme_changes_that_end_with_one_file_line_keep_both(self):
+        text = current(README)
+        last = "`FoundationInternationalization/Calendar/Calendar_ICU.swift`."
+        self.assertIn("\n" + last + "\n", text)
+        one = lines("", "### `fixture-one`", "", "The change one.", last)
+        two = lines("", "### `fixture-two`", "", "The change two.", last)
+        self.assertMerged(text, text + one, text + two, text + one + two, README)
+
+    def test_two_adrs_that_share_a_body_line_keep_both(self):
+        base = lines("# D") + adr(1, "one")
+        body = "- Shared: the same sentence in both."
+        ours, theirs = adr(2, "two") + lines(body), adr(3, "three") + lines(body)
+        self.assertMerged(base, base + ours, base + theirs, base + ours + theirs)
+
+    def test_two_notice_entries_that_share_a_license_line_keep_both(self):
+        text = current(NOTICE)
+        license = "  SIL Open Font License 1.1, a fixture of tools/appends-merge."
+        one = [lines("  fixture-one, Copyright the One authors.", license)]
+        two = [lines("  fixture-two, Copyright the Two authors.", license)]
+        self.assertMerged(text, after_first_paragraph_of_notice(text, one), after_first_paragraph_of_notice(text, two),
+                          after_first_paragraph_of_notice(text, one + two), NOTICE)
+
     # Conflicts
 
     def test_both_sides_changing_the_same_line_is_a_conflict(self):
@@ -179,10 +201,10 @@ class DriverTest(unittest.TestCase):
         base = lines("# R")
         self.assertConflict(base, base + change("x"), base + change("x").replace("The change", "A change"), 'the entry "### `x`" would be held 2 times', README)
 
-    def test_insertions_at_one_place_that_share_a_line_are_a_conflict(self):
+    def test_insertions_at_one_place_of_a_file_without_names_that_begin_with_one_line_are_a_conflict(self):
         base = lines("a")
         self.assertConflict(base, lines("a", "", "same", "b"), lines("a", "", "same", "c"),
-                            'both sides inserted lines after line 1 of the base, and both insertions hold the line "same"', NOTICE)
+                            'both sides inserted lines after line 1 of the base that begin with the line "same"', NOTICE)
 
     def test_a_name_ours_already_held_twice_is_not_taken_for_a_new_conflict(self):
         base = lines("# D") + adr(1, "one") + adr(1, "uno")
