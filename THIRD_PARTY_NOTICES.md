@@ -29,7 +29,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and when the table of `NSDictionary` grows and shrinks by them, from `CFBasicHash.c` (ADR-0052) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052) |
-| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift` (ADR-0052) |
+| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052) |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The characters a path extension may not hold, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0052) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0052) |
@@ -90,6 +90,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
+- `Sources/Foundation/Bridge/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
 - `Sources/Foundation/String/StringWidthTable.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
@@ -162,6 +163,10 @@ then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
   to `_ObjectiveCBridgeable` and what a number is inside `AnyHashable`.
 * `Sources/Foundation/Number/NSNumber.swift`, the members `exact(_:_:)` and `exactDouble`:
   whether a type holds the value of a number exactly.
+* `Sources/Foundation/Bridge/StringCodeUnits.swift`, from
+  `stdlib/public/Darwin/Foundation/NSStringAPI.swift` of the same tag: the initializer
+  `String(utf16CodeUnits:count:)` as the String of the NSString that
+  `init(characters:length:)` makes of the same units.
 
 swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
 of characters a path extension may not hold from

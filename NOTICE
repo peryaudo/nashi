@@ -99,7 +99,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   swift-5.4-RELEASE, the Foundation overlay, for the bridging of the
   Swift numeric types to NSNumber;
   stdlib/public/Darwin/Foundation/Notification.swift of the same tag,
-  for the equality, hash, description and bridging of Notification.
+  for the equality, hash, description and bridging of Notification;
+  stdlib/public/Darwin/Foundation/NSStringAPI.swift of the same tag,
+  for the String that String(utf16CodeUnits:count:) makes.
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
