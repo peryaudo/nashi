@@ -524,7 +524,7 @@ Pattern letters in `string(from:)` (the standard [DFG] refers to is not a source
   `twoDigitStartDate_four_digit_pattern_unaffected`,
   `twoDigitStartDate_two_digit_pattern_four_digit_text`,
   `twoDigitStartDate_single_y_pattern_two_digit_text`.
-- Assigning `nil`: `twoDigitStartDate_set_nil`.
+- Assigning `nil`: `twoDigitStartDate_set_nil`, and `twoDigitStartDate_set_nil_then_year_50`, which parses `50-02-14` after assigning 1976-01-06 and then `nil`: 1950 means the default came back, 2050 means the assigned start was kept.
 - That it plays no part in formatting: `twoDigitStartDate_not_used_for_formatting`.
 
 `gregorianStartDate`
@@ -812,7 +812,7 @@ Oracle answers the implementation uses, each with the public probe that records 
   (`doesRelativeDateFormatting_distant_date_with_dateFormat`,
   `doesRelativeDateFormatting_set_before_dateFormat`). This contradicts CFDateFormatter.c,
   where a format assigned after the flag is used.
-- Assigning `nil` to `twoDigitStartDate` gives the default again (`twoDigitStartDate_set_nil`).
+- Assigning `nil` to `twoDigitStartDate`: the golden of `twoDigitStartDate_set_nil_then_year_50` tells whether the default (1950) applies again; `twoDigitStartDate_set_nil` records only the read-back and a parse of `76-02-14`, which does not separate the two readings.
 - Answers of the goldens of `Foundation/JSONEncoder` and `Foundation/JSONDecoder`, whose
   `formatted(_:)` strategies call this class: `string(from:)` rounds to the nearest
   millisecond with a tie toward +infinity after adding the 1970 offset in seconds, so that
