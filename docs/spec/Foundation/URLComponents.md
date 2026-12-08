@@ -247,8 +247,40 @@ holdout set.
   `NSURLQueryItem_init_keeps_text_unencoded`, `NSURLQueryItem_fields_in_components`,
   `NSURLQueryItem_copy_fields`, `NSURLQueryItem_copy_nil_value`, `NSURLQueryItem_copy_identity`.
   The bridging members of the two structures are not public API and no probe calls them (R29);
-  the `as` conversion between a structure and its class does not compile without Objective-C
-  interoperability, so the Linux run could not build such a probe, and none is written.
+  the conversions are probed through `as` (U27), which the M1 Linux toolchain could not build and
+  the target's build does.
+- U27 (was N6). The `as` conversions between each structure and its class [D-ref; OSS-pin]: a
+  value through its object and back (full components with escapes and a port, empty components,
+  components built by setters with a port beyond 16 bits and a `nil` item value), the class of the
+  object a value converts to, `NSURLComponents()` converted to a value, the copy of a converted
+  object converted back, the casts `Any as? NSURLComponents` and `Any as? URLComponents`; a query
+  item to its object (name and value read through the object), an object with a `nil` value to a
+  query item, and empty strings through the object and back. Probes: `bridge_value_round_trip`,
+  `bridge_value_round_trip_empty`, `bridge_value_round_trip_after_setters`,
+  `bridge_value_to_object_class`, `bridge_object_init_to_value`, `bridge_object_copy_to_value`,
+  `bridge_any_dynamic_cast`, `URLQueryItem_bridge_to_object`,
+  `URLQueryItem_bridge_from_object_nil_value`, `URLQueryItem_bridge_round_trip_empty_strings`.
+- U28 (was N7). The class of the objects the two classes make, by `NSStringFromClass`
+  [D-ref, `https://developer.apple.com/documentation/foundation/nsstringfromclass(_:)`]:
+  `NSURLComponents()` (A26 shows only that it is not exactly `NSURLComponents`; the candidates are
+  [OSS-pin]'s `_NSSwiftURLComponents` or another name), the object a value converts to, and
+  `NSURLQueryItem(name:value:)`. A program's own subclass of `NSURLComponents`: the inherited
+  `init()` (the object's class and its value), a designated initializer of its own that calls
+  `super.init()` (whether it builds, the stored property, the value), and the class of its copy
+  (the subclass, another `NSURLComponents`, or the receiver). Probes:
+  `NSURLComponents_class_name`, `bridge_value_to_object_class`, `NSURLQueryItem_init_class_name`,
+  `NSURLComponents_subclass_inherited_init`, `NSURLComponents_subclass_designated_init`,
+  `NSURLComponents_subclass_copy_type`.
+- U29 (was N8). Whether the parser takes an unescaped `:` in a password, as A24 shows the
+  percent-encoded setters do: `http://u:a:b@h` through `init(string:)` (the encoded user,
+  password and `string`), through `init(string:encodingInvalidCharacters: false)`, and through
+  `URL(string:)` (`user`, `password`, `absoluteString`, or `nil`); one step short of it, the
+  escaped `http://u:a%3Ab@h` through `init(string:)` and `URL(string:)`. The answers that differ:
+  the URL is rejected (`parsed: false`), the colon is kept, or it is escaped to `%3A`. Probes:
+  `init_string_password_unescaped_colon`, `init_encoding_false_password_unescaped_colon`,
+  `url_password_unescaped_colon`, `init_string_password_escaped_colon`,
+  `url_password_escaped_colon` (`password_with_colons` already shows the decoded password
+  `a:b:c` through `init(string:)`, A5).
 
 ## Answered by the oracle run
 
@@ -417,21 +449,8 @@ No public golden records these; each stays open until a probe with the stated in
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
-- N6. The two classes beyond what U26 probes: the conversions between a value and its object,
-  and every member `api-docs` does not transcribe (see "On the target"). Nashi converts as T1
-  says [OSS-pin]; a probe of `as` between each structure and its class on the target (a value
-  through an object and back, and the class of the object) would settle it.
-- N7. The name of the class of `NSURLComponents()` (A26 shows only that it is a subclass): Nashi
-  takes [OSS-pin]'s `_NSSwiftURLComponents`, which no golden records; a probe of
-  `NSStringFromClass(type(of: NSURLComponents()))` would settle it. The class of an object
-  `NSURLQueryItem(name:value:)` makes is not probed; Nashi answers `NSURLQueryItem` itself. The
-  copy of an object of a program's own subclass of `NSURLComponents` is not probed; Nashi answers
-  an object of the class `NSURLComponents()` answers with.
-- N8. Whether the parser's validation of a user or password in `init(string:)` and `URL` takes
-  `:` as A24 shows the percent-encoded setters do: Nashi uses one table for all of them
-  (`ThirdParty/swift-foundation/README.md`, change 7), so `http://u:a:b@h` keeps the password
-  `a:b` unescaped. A probe of `percentEncodedPassword` after `init(string:)` of that text, and after
-  `init(string:encodingInvalidCharacters: false)`, would settle it.
+- N6 to N8 are now the items U27 to U29, which wait for the oracle run. The members of the two
+  classes `api-docs` does not transcribe stay unprobed (see "On the target").
 
 ## Probes
 
@@ -450,7 +469,10 @@ No public golden records these; each stays open until a probe with the stated in
   `u:v` written out and parsed again; a password `%3A%3A` set through `percentEncodedPassword`;
   two copies of one `NSURLComponents` compared with each other; an `NSURLQueryItem` with non-ASCII
   name and value; the copy of an `NSURLQueryItem` with empty strings. U25 is covered from the
-  holdout by a `nil` and an empty value under another name.
+  holdout by a `nil` and an empty value under another name. Holdout probes of U27 and U29: an
+  IPv6 host with an escaped non-ASCII path and query through `NSURLComponents` and back; a query
+  item with non-ASCII name and value through `NSURLQueryItem` and back; `URL(string:)` of a
+  password with three colons.
 - No probe depends on time, locale, the network, or the file system. The one `file:` URL is
   built from a string and never opened.
 
@@ -516,7 +538,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     they do: a value converts to an object that carries it, an object converts back by its
     encoded components (scheme, encoded user, password, host, path, query, fragment, and the
     port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
-    and value. None of it is observed by a golden (N6).
+    and value. None of it is observed by a golden yet (U27).
   - Implemented (cycle of the item `Foundation/URLComponents`): an `NSURLComponents` holds a
     `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
     so an object always converts back to the value it was made from. Ended the process: the
@@ -540,7 +562,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   (A23, A24): the setters keep `:`, the percent-encoded setters accept it, and the parser splits
   the user information at the first `:`. Implemented by adding `:` to the vendored table of the
   user and the password (`ThirdParty/swift-foundation/README.md`, change 7); what the parser's own
-  validation does with it is N8.
+  validation does with it is U29.
 - T3. Every other public golden of the area is listed in `conformance/PASSING.txt` at the
   baseline, where the judge ran the Linux toolchain's Foundation, not the target's build. The
   area is listed in `conformance/TARGET_AREAS.txt` since the item `Foundation/URLComponents`, so

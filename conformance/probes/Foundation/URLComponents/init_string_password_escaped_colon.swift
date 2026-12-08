@@ -1,0 +1,13 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URLComponents_init_string_password_escaped_colon(_ r: Recorder) {
+    guard let c = URLComponents(string: "http://u:a%3Ab@h") else {
+        r.record("parsed", false)
+        return
+    }
+    r.record("percentEncodedPassword", c.percentEncodedPassword)
+    r.record("password", c.password)
+    r.record("string", c.string)
+}
