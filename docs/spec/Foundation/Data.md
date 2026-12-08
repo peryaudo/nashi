@@ -534,8 +534,9 @@ an implementation follows them (PROMPT.md §3).
 - N10. Names of types as text: `String(reflecting: Data.self)`,
   `String(reflecting: Data.ReadingOptions.self)` and the same for the other four option sets,
   `String(reflecting: Data.Deallocator.self)`. On the target the value type and the structs
-  come from the module `FoundationEssentials` and describe themselves with it
-  (`docs/known-gaps.md`); what iOS prints is not on record.
+  come from the module `FoundationEssentials`, which described them with its own name until it
+  was compiled with the ABI name `Foundation` (2026-12-08); what iOS prints is recorded under
+  "Answered by the oracle run".
   Probes: `type_name_data`, `type_name_option_sets`, `type_name_deallocator`.
 - N11. The limit of O2: two buffers of 100 bytes that differ only at index 79, and two that
   differ only at index 80 (same hash or not, each); two buffers of 14 bytes that differ in the
@@ -629,11 +630,11 @@ records, except where noted.
   `Foundation.Data.Deallocator` (`type_name_deallocator`), and the option sets as the imported
   C types `__C.NSDataReadingOptions`, `__C.NSDataWritingOptions`,
   `__C.NSDataBase64EncodingOptions`, `__C.NSDataBase64DecodingOptions`,
-  `__C.NSDataSearchOptions` (`type_name_option_sets`). Nashi gives the option sets. It does not
-  give the first two: they describe themselves with their module, `FoundationEssentials`
-  (`docs/known-gaps.md`). Compiling that module with the ABI name `Foundation` was tried on
-  2026-12-08 and dropped: its `NotificationCenter` and `NSDebugDescriptionErrorKey` then have
-  the same symbols as those of Nashi's module Foundation.
+  `__C.NSDataSearchOptions` (`type_name_option_sets`). Nashi gives all three: FoundationEssentials
+  is compiled with the ABI name `Foundation` (2026-12-08), its `NotificationCenter` directory is
+  left out and its `NSDebugDescriptionErrorKey` is the module's one public constant, so that no
+  symbol is both its and Nashi's module Foundation's (`ThirdParty/swift-foundation/README.md`,
+  item 8).
 - N11: of 100 bytes, a difference at index 79 changes the hash and one at 80 does not
   (`hash_100_differ_at_79`, `hash_100_differ_at_80`); 14 bytes hash all their bytes
   (`hash_14_differ_last`); the 80 count from a slice's start (`hash_slice_differ_at_89`: differs,

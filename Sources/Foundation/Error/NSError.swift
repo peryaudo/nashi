@@ -33,7 +33,6 @@ public let NSLocalizedRecoveryOptionsErrorKey: String = "NSLocalizedRecoveryOpti
 public let NSRecoveryAttempterErrorKey: String = "NSRecoveryAttempter"
 public let NSHelpAnchorErrorKey: String = "NSHelpAnchor"
 public let NSLocalizedFailureErrorKey: String = "NSLocalizedFailure"
-public let NSDebugDescriptionErrorKey: String = "NSDebugDescription"
 public let NSUnderlyingErrorKey: String = "NSUnderlyingError"
 public let NSMultipleUnderlyingErrorsKey: String = "NSMultipleUnderlyingErrorsKey"
 public let NSStringEncodingErrorKey: String = "NSStringEncoding"

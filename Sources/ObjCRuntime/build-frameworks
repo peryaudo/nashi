@@ -136,7 +136,9 @@ FOUNDATION_UPCOMING = ("InferSendableFromCaptures", "MemberImportVisibility")
 # Upstream's Package.swift defines DATA_LEGACY_ABI for FoundationEssentials on Apple's platforms,
 # iOS among them: Data takes the representation of the iOS framework (an inline form of up to 14
 # bytes, slices, and a large form; Data+LegacyRepresentation.swift).
-FOUNDATION_OPTIONS = {"FoundationEssentials": ["-DDATA_LEGACY_ABI"]}
+# On iOS the value types are symbols of the module Foundation and describe themselves with it
+# (`String(reflecting: Data.self)` is "Foundation.Data"): FoundationEssentials takes that ABI name.
+FOUNDATION_OPTIONS = {"FoundationEssentials": ["-DDATA_LEGACY_ABI", "-module-abi-name", "Foundation"]}
 # The memory a compiler thread is given room for. A file of Foundation takes about 220 MiB in its
 # frontend, FoundationEssentials compiled whole about 1.4 GiB with one thread, and the tests of the
 # package build the frameworks in three of their targets at once, in the limits of one command.
