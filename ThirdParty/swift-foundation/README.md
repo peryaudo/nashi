@@ -25,7 +25,9 @@ tests, benchmarks and proposals.
 The target answers `os(iOS)` with true and `os(Linux)` with false, and its availability platform
 is iOS, on glibc and the Linux kernel (`toolchain/README.md`). Three kinds of change follow from
 that, a fourth from the ICU library the target uses, and a fifth from the calendars that ICU
-lacks; they are in the eleven files below, and every other file is as upstream has it.
+lacks, in the eleven files below; a sixth, in two files and one added file, makes `Date` behave
+as the simulator does (`docs/spec/Foundation/Date.md`, "For the implementer"). Every other file
+is as upstream has it.
 
 1. Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(Glibc)))`, the
    condition the standard library of the target uses for the same question (patch 0020 of
@@ -65,6 +67,16 @@ lacks; they are in the eleven files below, and every other file is as upstream h
    `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
    creations, and the UCalendar handed to the daylight-saving search change.
    `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+6. `Date`: the operators `<=` and `>=` are taken out of `FoundationEssentials/Date.swift`, so
+   that the defaults of `Comparable` answer, which give true with NaN on either side as the
+   simulator does (A7 of the memo); the comparisons of the C-library text of `description` with
+   the distant dates compare the intervals instead. `description` and `description(with:)`
+   (`FoundationEssentials/Calendar/Date+Locale.swift`) call `_dateDescription(_:locale:)`, a
+   `dynamic package` function whose body is upstream's C-library text, and the added file
+   `FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as
+   upstream's other hooks of that module are replaced, with ICU's date formatter: the constant
+   pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
+   and time styles of the locale in the default time zone, neither lenient (A10 to A17).
 
 Conditions that ask `targetEnvironment(simulator)` or `os(macOS) || os(iOS)` are as upstream has
 them and take the branch of the iOS simulator on the target.

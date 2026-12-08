@@ -196,19 +196,6 @@ public struct Date : Comparable, Hashable, Equatable, Sendable {
         return lhs.timeIntervalSinceReferenceDate > rhs.timeIntervalSinceReferenceDate
     }
   
-    // These two symbols are backDeployed; when building with an older SDK users still get the default implementation from Comparable, which isn't quite right (because of NaN), but this lets us make it do the right thing when they recompile with an up-to-date SDK.
-    /// Returns true if the left hand `Date` is earlier in time than or equal to the right hand `Date`.
-    @backDeployed(before: FoundationPreview 6.4.2)
-    public static func <=(lhs: Date, rhs: Date) -> Bool {
-        return lhs.timeIntervalSinceReferenceDate <= rhs.timeIntervalSinceReferenceDate
-    }
-
-    /// Returns true if the left hand `Date` is later in time than or equal to the right hand `Date`.
-    @backDeployed(before: FoundationPreview 6.4.2)
-    public static func >=(lhs: Date, rhs: Date) -> Bool {
-        return lhs.timeIntervalSinceReferenceDate >= rhs.timeIntervalSinceReferenceDate
-    }
-
     /// Returns a date with a specified amount of time added to it.
     ///
     /// - Parameters:
@@ -266,6 +253,15 @@ extension Date {
     }
 }
 
+#if !FOUNDATION_FRAMEWORK
+/// The text of `description` (`locale` nil) and of `description(with:)`; the internationalization
+/// module replaces it with one that formats through its date formatter.
+@available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
+dynamic package func _dateDescription(_ date: Date, locale: Locale?) -> String {
+    date._descriptionWithoutFormatter
+}
+#endif // !FOUNDATION_FRAMEWORK
+
 @available(macOS 10.10, iOS 8.0, watchOS 2.0, tvOS 9.0, *)
 extension Date : CustomDebugStringConvertible, CustomStringConvertible, CustomReflectable {
 // For backwards compatibility, the Darwin version of this method is left alone
@@ -278,6 +274,12 @@ extension Date : CustomDebugStringConvertible, CustomStringConvertible, CustomRe
     /// [Data Formatting Guide](//apple_ref/doc/uid/10000029i)), and the `Date`
     /// function `description(locale:)`.
     public var description: String {
+        _dateDescription(self, locale: nil)
+    }
+
+    /// The text of `description` without the internationalization module, which replaces
+    /// `_dateDescription(_:locale:)` with its formatter.
+    internal var _descriptionWithoutFormatter: String {
         // NSDate uses the constant format `uuuu-MM-dd HH:mm:ss '+0000'`
 
         // Glibc needs a non-standard format option to pad %Y to 4 digits
@@ -288,10 +290,10 @@ extension Date : CustomDebugStringConvertible, CustomStringConvertible, CustomRe
 #endif
         let unavailable = "<description unavailable>"
 
-        guard self >= Date.distantPast else {
+        guard timeIntervalSinceReferenceDate >= Date.distantPast.timeIntervalSinceReferenceDate else {
             return unavailable
         }
-        guard self <= Date.distantFuture else {
+        guard timeIntervalSinceReferenceDate <= Date.distantFuture.timeIntervalSinceReferenceDate else {
             return unavailable
         }
 

@@ -476,6 +476,40 @@ Hashing, reflection, coding
   differs because the ICU release differs from the simulator's is a difference of that data,
   to be listed in `docs/known-gaps.md`, not patched per locale.
 
+Added 2026-12-08, from the goldens of the probes added 2026-12-07
+- A18. `NSTimeZone.default`: a zone set is the zone read, the last of several sets wins, a
+  fixed-offset zone is kept, and the value read first can be set again and then compares equal
+  to it (`nstimezone_default_set_then_read`, `nstimezone_default_last_set_wins`,
+  `nstimezone_default_fixed_offset`, `nstimezone_default_restore`). `TimeZone.current` does not
+  follow it (`nstimezone_default_followed_by_time_zone_current` records false); a
+  `DateFormatter` made after a set has the zone set (`nstimezone_default_followed_by_date_formatter`
+  records true).
+- A19. `NSDate.copy(with:)`, `copy()` and the copy through an `NSCopying` existential give the
+  receiver itself (`nsdate_copy_is_nsdate`, `nsdate_copy_same_object`, `nsdate_copy_default_zone`,
+  `nsdate_copy_through_nscopying`).
+- A20. `description` in the Julian calendar has the leap day of 1500: -15804288000,
+  -15804201600 and -15804115200 read 1500-02-28, 1500-02-29 and 1500-03-01
+  (`description_julian_leap_day`).
+- A21. Where the text turns empty: the first seconds of the years 100000 and 1000000 and of
+  -10000, -100000 and -1000000, and the seconds before them, have text with the year's digits
+  unpadded beyond four (`description_year_digit_limit`); 1e12, 1e13, 1e14 and their negatives
+  have text and 1e15, 1e16, 1e17 and their negatives are empty (`description_powers_of_ten`);
+  every value next to 2^53, 2^62 and 2^63 is empty (`description_integer_limit`). Reading, not an
+  oracle answer: the range of ICU's calendar, whose limits (`MIN_MILLIS`, `MAX_MILLIS` of ICU's
+  `gregoimp.h`, about -1.843e14 and 1.839e14 seconds from 1970) lie between 1e14 and 1e15, and a
+  formatter that is not lenient, which writes nothing for an instant outside them; Nashi formats
+  through ICU that way (`ThirdParty/swift-foundation/README.md`, item 4) and so takes the limits
+  from ICU, not from a table.
+- A22. `description(with:)` with `en_US` under a UTC default: NaN and both infinities give the
+  empty string (`description_with_locale_nonfinite`); 1500-02-20, 1582-10-04 23:59:59 and
+  1582-10-15 are Julian then Gregorian with the zone written "GMT"
+  (`description_with_locale_before_gregorian`); distantPast reads "Saturday, January 1, 1", the
+  day before it "Friday, December 31, 1" and -63240134400 "Wednesday, January 3, 4", years of an
+  era without the era's name (`description_with_locale_before_year_one`); 9999-12-31 and
+  10000-01-01 read with their years (`description_with_locale_five_digit_year`); with
+  `ja_JP@calendar=japanese` 30 April 2019 reads 平成31年 and 1 May 2019 令和元年
+  (`description_with_locale_japanese_calendar`).
+
 ## Where the goldens contradict the pages
 
 - [descWith] says the `nil` text carries the offset of a time zone; A16 records `+0000` under a
@@ -504,14 +538,21 @@ Hashing, reflection, coding
   read first can be set again. Whether setting it changes `TimeZone.current`, `Calendar.current`
   or a `DateFormatter` made later belongs to those areas; inputs: set a named zone, record
   `TimeZone.current.identifier`, put the earlier value back.
-- Where `description` turns from text to the empty string (A13, A14): the largest probed value
-  with text is 252423993600 and the smallest probed empty one 1e18; below, -200000000000 has
-  text and -1e18 none. Open answers a probe can tell apart: a limit of the year's digits (probe
-  the first seconds of the years 100000 and 1000000 and their negatives), a limit of an integer
-  conversion (probe 2^53, 2^62, 2^63 seconds and the values next to each), or a limit of the
-  calendar (probe the powers of ten from 1e12 to 1e17, then halve the interval that holds the
-  change). Until then an implementation may give either answer between the bounds, and the
-  holdout may judge it.
+- Where `description` turns from text to the empty string between 1e14 and 1e15 and between
+  -1e14 and -1e15 (A21): the reading there is ICU's range; inputs that would refute it are the
+  instants next to 1.8388e14 - 978307200 and -1.8430e14 - 978307200 seconds from 2001.
+- Whether the framework rounds an instant to the nearest millisecond before it formats it or
+  floors it: no golden lies within a millisecond of a second's end. Nashi gives ICU the exact
+  milliseconds, which assumes no rounding; inputs: -0.0004 and 59.9996 seconds from 2001 through
+  `description`.
+- A locale whose identifier carries more than language, region and calendar (`@rg=`,
+  `@numbers=`, `@hours=`): Nashi hands `Locale.identifier` to ICU as it is; one probe per keyword
+  under a UTC default would settle what the simulator does with each.
+- `DateFormatter.timeZone` set to `nil` reads a zone equal to `TimeZone.current` when no default
+  is set (the DateFormatter memo's `timeZone_set_nil`); whether it is the default zone or the
+  current one when a default is set is not probed. Nashi takes the default zone, which is the
+  current one when none is set; input: set `NSTimeZone.default` to a named zone, then `nil`, and
+  record the formatter's identifier.
 - `description` between 0000-12-31 and 1500 beyond the three instants of A12, and the leap day
   of a Julian century year (29 February 1500, which the Gregorian calendar lacks): inputs
   -15805065600 (one day before the instant of `description_before_gregorian`) and the instants
@@ -600,6 +641,7 @@ whose `Date` is [OSS] compiled without the framework parts. This item lists the 
 |---|---|---|
 | `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)` | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the nine public probes that set the default zone |
+| `../Formatter/DateFormatter.swift` | `Formatter` and `DateFormatter` by type, with `DateFormatter.timeZone`, whose value at creation is `NSTimeZone.default` (A18) | `nstimezone_default_followed_by_date_formatter` |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated
