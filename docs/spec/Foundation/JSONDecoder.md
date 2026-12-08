@@ -204,8 +204,8 @@ FILTER=Foundation/JSONDecoder` reports which pass.
   bytes, a lone closing brace, and bytes that are not UTF-8 (`decode_empty_data_underlying_error`,
   `decode_lone_close_brace_underlying_error`, `decode_invalid_utf8_underlying_error`).
 - Point 3: `Decimal` is the C structure `NSDecimal` (`ThirdParty/swift-foundation/README.md`,
-  change 7), so `String(describing:)` and `String(reflecting:)` give `NSDecimal` and
-  `__C.NSDecimal`, and the type the error carries is `Decimal.self`
+  change `jsondecoder-framework-build`), so `String(describing:)` and `String(reflecting:)`
+  give `NSDecimal` and `__C.NSDecimal`, and the type the error carries is `Decimal.self`
   (`float_convert_decimal_type_identity`). A string, null, and an array in place of a `Decimal`
   give `typeMismatch NSDecimal`, `valueNotFound NSDecimal` and `typeMismatch NSDecimal` at the
   first element (`decode_decimal_from_string`, `decode_decimal_null`, `decode_decimal_from_array`).

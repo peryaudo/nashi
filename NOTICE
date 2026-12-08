@@ -95,7 +95,7 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   Sources/CoreFoundation/CFDateFormatter.c and
   Sources/Foundation/DateFormatter.swift at tag swift-6.4.3-RELEASE, for
   how DateFormatter.date(from:) parses a string and reads a two-digit
-  year (Sources/Foundation/JSON/DateFormatterName.swift).
+  year (Sources/Foundation/Formatter/DateFormatter.swift).
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).

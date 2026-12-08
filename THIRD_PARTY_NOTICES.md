@@ -88,7 +88,7 @@ says it holds an adaptation, or names this file, needs a line of the first form.
 - `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `Sources/Foundation/Formatter/ICUDateFormat.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
-- `Sources/Foundation/JSON/DateFormatterName.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift`
+- `Sources/Foundation/Formatter/DateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`, `Sources/Foundation/DateFormatter.swift`
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
@@ -167,7 +167,7 @@ state; https://github.com/swiftlang/swift-corelibs-foundation, the files
 `Sources/CoreFoundation/CFDateFormatter.c` and `Sources/Foundation/DateFormatter.swift`.
 Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
 
-* `Sources/Foundation/JSON/DateFormatterName.swift`, the method `date(from:)`: how a string is
+* `Sources/Foundation/Formatter/DateFormatter.swift`, the method `date(from:)`: how a string is
   parsed with ICU into a cleared calendar (its year or era, the two-digit start counted from
   it) and the default two-digit start, from `CFDateFormatterGetAbsoluteTimeFromString`; the
   reading of an ambiguous year, from `__CFDateFormatterHandleAmbiguousYear`; and that only
