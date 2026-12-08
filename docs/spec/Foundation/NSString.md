@@ -23,7 +23,8 @@ under `Sources/Foundation/`: "What Nashi declares" lists the declarations, "Obse
 answers of [Or], and "A: asked after the run" the items that those answers leave open or that
 RULEBOOK R68 asks to be recorded whole before the implementation can hold them. A30 to A33
 were added after the third run for four points that "Not probed" had held (N26 to N28); the
-fourth run answered them (O-U), and the fifth answered A34, every scalar Unicode 17.0 added (O-V).
+fourth run answered them (O-U), the fifth answered A34, every scalar Unicode 17.0 added (O-V),
+and the sixth A35 and A36 (O-W).
 
 The reference pages are uneven. The path members come with tables of examples; the searching and
 comparing members name their options and say which shorter member forwards to which longer one;
@@ -1536,7 +1537,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   than 0 compare `orderedSame`, with U+0301 only the five of class 220 or 234; (c) a mix, e.g.
   the sequences of 17.0 but the classes not. Holdout: two probes, one the canonical order
   against U+0323 (class 220) after `"z"`, the other the composed sequences of `c` between two
-  `"z"`.
+  `"z"`. Answered in O-W: (a) for all 4803.
 - A36. `String.init(utf16CodeUnits:count:)`, the overlay initializer that A34 uses
   only with well-formed units of 17.0 scalars. The page says it makes a string of the first `count` units of
   the buffer; it says nothing of a text that starts with a mark, a lone surrogate, or a
@@ -1556,6 +1557,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   (c) a leading mark or U+FEFF dropped or changed, as a decoding with a byte-order mark would;
   the equality probes tell apart whether the two ways agree. Holdout: two probes, U+0300 first
   before `"zy"`, and a lone low surrogate first before `"x"` with a count of 2 of three units.
+  Answered in O-W: (b), and the two ways agree.
 
 
 ## Boundaries and interactions of each symbol
@@ -1931,6 +1933,27 @@ the item names unless stated.
   the Beria Erfe capitals and smalls among them (`a34_age17_16EA0_to_16FF6`; the other nine
   probes of A34 the same). The target's data predates Unicode 17.0 for every scalar that
   version added, which is what Nashi's cut at version 16.0 (O-U, A32) gives.
+- O-W. What A35 and A36 recorded (sixth run).
+  - A35. Each of the 4803 scalars is answer (a). After `"a"`, `c` stands alone: the sequence
+    at 0 is (0, 1) and the one at 1 is (1, 1) for the 14 ranges below U+10000 and (1, 2) for
+    the 33 above (`a35_age17_composed_at_0_after_a`, `a35_age17_composed_at_1_after_a`); the
+    sequences of the first unit of `c` before `"a"` are (0, length of `c`)
+    (`a35_age17_composed_sequences_c_then_a`); and `"a"`, `c`, `m` compares
+    `orderedDescending` (raw value 1) against `"a"`, `m`, `c` for U+0334 and for U+0301 alike
+    (`a35_age17_reorder_overlay`, `a35_age17_reorder_acute`). The 42 marks of 17.0 neither
+    join the sequence before them nor take a combining class other than 0 on the target: its
+    data predates 17.0 here as in O-V, which Nashi's cut at 16.0 gives.
+  - A36. Answer (b). The units are kept as given (`a36_utf16_units_abc`, `a36_utf16_units_pair`),
+    a leading U+0301 and a leading U+FEFF among them (`a36_utf16_units_mark_first`,
+    `a36_utf16_units_mark_alone`, `a36_utf16_units_bom_first`), unlike `init(string:)` of O-S
+    and A30; a lone surrogate, first, last, or the high half of a pair cut by the count, becomes
+    U+FFFD (`a36_utf16_units_lone_high`, `a36_utf16_units_lone_low_last`,
+    `a36_utf16_units_count_splits_pair`); only the first `count` units are read, none for 0
+    (`a36_utf16_units_count_short`, `a36_utf16_units_count_zero`). The result equals, unit for
+    unit, the `String` of `init(characters:length:)` of the same units
+    (`a36_utf16_units_mark_first_equals_characters`,
+    `a36_utf16_units_lone_high_equals_characters`), as Nashi's declaration makes it; the
+    compile probe builds (`compile_String_init_utf16CodeUnits_count`).
 
 ## Ended the process
 
@@ -2075,7 +2098,8 @@ R62).
 - N28. The case mappings and the membership in `letters` of the 52 scalars of Unicode 16.0
   that the recorded case sets (O-S) hold are answered in O-U (A32), and with U+A7CE the
   version of the target's data. Every other scalar Unicode 17.0 added is answered in O-V
-  (A34): unassigned for case, the three sets and case folding. Still not
+  (A34): unassigned for case, the three sets and case folding, and for composed sequences and
+  canonical order (A35, O-W). Still not
   probed for the 52: case folding (`compare(_:options:)` with
   `caseInsensitive` of each scalar against each result A32 records for it), canonical
   decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`
