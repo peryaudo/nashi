@@ -7,6 +7,11 @@ Last updated: 2026-12-07 (cycle 64 stopped by the human's order; the port is on 
 
 ## In progress
 
+- NO IDLE SHARD (item 46, the human's instruction of 2026-12-08): `Foundation/Threading` is launched at once in
+  shard-0 (synced with main first; the run continues from the shard's commits: review, fixer, holdout, its own full
+  `make check`), beside `M4/conform-rediscovery-converges`. Its request to the queue waits for that repair to merge;
+  the work does not. If the cycle's 12 hours end first, its commits stay in shard-0 and the next cycle launches it
+  again at once. An idle shard takes the next open line whose paths meet no unit in flight.
 - CYCLE 65 ENDED AT THE SUPERVISOR'S 12-HOUR LIMIT (2026-12-07T20:08Z, no marker, written by the supervising
   session) with three units in flight; none is lost. Read this before launching anything.
   (1) `M4/notification-timing-check`: reviewed, its request `000006` was at the queue when the cycle died and the
