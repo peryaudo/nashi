@@ -20,6 +20,7 @@ func probe_Foundation_JSONDecoder_date_formatted_two_digit_year_calendar_chinese
         } catch {
             return "other error " + String(describing: type(of: error))
         }
+    }
     let decoder = JSONDecoder()
     let formatter = DateFormatter()
     formatter.calendar = Calendar(identifier: .chinese)
