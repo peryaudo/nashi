@@ -17,7 +17,8 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, C8, G12, M3, E8, F5, T4, T13, S3 and S9); everything
+"Answer" or names a golden (in K1 to K5, C8, G5, G12, G13, M3, E8, F4, F5, F6, F9, T4,
+T13, S3, S7, S8, S9 and B7); everything
 else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
 case apart, not an answer. Where a documented statement and a golden disagree, the golden
@@ -624,6 +625,8 @@ are in "What the oracle's build refused".
   read through the pointer. On an empty object: open: no call, or one call with an empty
   range. Setting the stop flag in the first call: no later call. On a `Data` of 100 bytes
   bridged with `as`: the number of calls and the ranges.
+  Answer for an `NSMutableData` built by three appends of the bytes 1, 2 and 3: one call with
+  the range (0, 3) and the bytes 1, 2, 3 (golden `g5_enumerate_mutable_appends`).
 - G6. `subdata(with:)`: a range inside; the whole range; the empty range at 0 and in the
   middle (count 0). The empty range at the end and on an empty object: open: an empty `Data`,
   or the process ends. May end the process.
@@ -668,6 +671,10 @@ are in "What the oracle's build refused".
   and at the last index, `Array(data)`, the bytes of `for` over the object, `regions.count`
   and the bytes of each region, for objects of 0 and of 5 bytes; `first` and `last`; the
   subscript at `endIndex` is not made (N1).
+  Answer for an `NSMutableData` built by three appends of the bytes 1, 2 and 3: `startIndex` 0,
+  `endIndex` 3, `count` 3, `Array`, `for`, `first` and `last` give 1, 2, 3, 1 and 3 (golden
+  `g13_collection_mutable_appends`), and `regions` holds one region of the bytes 1, 2, 3
+  (golden `g13_regions_mutable_appends`).
 
 ### Q: equality and copying of data
 
@@ -789,6 +796,9 @@ said.
 - F4. A destination whose directory does not exist: `write(toFile:atomically:)` answers
   `false` for both flags; `write(toFile:options:)` throws: domain and code, and those of the
   underlying error. A destination that is an existing directory: the same readings.
+  Answer for `.withoutOverwriting` into a missing directory: it throws `NSCocoaErrorDomain` 4
+  with the underlying `NSPOSIXErrorDomain` 2, and the path reads back as `nil` (golden
+  `f4_missing_dir_options_without_overwriting`).
 - F5. `.withoutOverwriting`: onto a missing file (written); onto an existing file: throws,
   domain and code, and the file keeps its old bytes. `[.atomic, .withoutOverwriting]` onto a
   missing file: open: written, throws (domain and code), or the process ends. May end the
@@ -804,6 +814,12 @@ said.
   the forms with `options` throw: domain and code, and those of the underlying error.
   Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
   the throwing form throws.
+  Answer for the throwing form on a missing file in a missing directory, with no option and
+  with `.alwaysMapped`, and on a missing file with `.alwaysMapped` and with `.mappedIfSafe`:
+  each throws `NSCocoaErrorDomain` 260 with the underlying `NSPOSIXErrorDomain` 2 (goldens
+  `f6_read_missing_dir_file`, `f6_read_missing_dir_file_options_mapped`,
+  `f6_read_missing_file_options_always_mapped`,
+  `f6_read_missing_file_options_mapped_if_safe`).
 - F7. The reading options: `.mappedIfSafe`, `.alwaysMapped`, `.uncached`, and the first two
   together, on a file of 5 bytes and on a file of 100000 bytes: the bytes equal those
   written (length, first and last byte, sum).
@@ -814,6 +830,10 @@ said.
   `completeFileProtectionUntilFirstUserAuthentication`,
   `completeFileProtectionWhenUserInactive`: the write succeeds and reads back, or throws
   (domain and code).
+  Answer for `completeFileProtection` with `.atomic` onto a missing file: written, the bytes
+  1, 2, 3 read back (golden `f9_complete_file_protection_with_atomic`); into a missing
+  directory: it throws `NSCocoaErrorDomain` 4 with the underlying `NSPOSIXErrorDomain` 2 and
+  the path reads back as `nil` (golden `f9_complete_file_protection_missing_dir`).
 - F10. An `NSMutableData` written, then changed: the file keeps the bytes written.
 - F11. The deprecated mapped-file members (K5): both read a file of 5 bytes; both answer
   `nil` for a missing file.
@@ -923,8 +943,12 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   second is ruled out (0.6 and 0.75 print 0). The goldens fit one rule: the interval is first
   rounded to a unit finer than the second, then cut toward the earlier second. 0.999999 and
   -0.000001 reaching the whole second bound the unit below by 2 microseconds; 0.9994 staying
-  in second 0 bounds it above by 1.2 milliseconds. Which unit in between is open ("Not
-  probed", N12).
+  in second 0 bounds it above by 1.2 milliseconds.
+  Answer for the unit (the oracle's third run): 0.9996, 0.99996 and 0.999996 each print the
+  second 1 (`2001-01-01 00:00:01 +0000`, goldens `s3_fraction_0_9996`, `s3_fraction_0_99996`
+  and `s3_fraction_0_999996`). 0.9996 reaching the whole second bounds the unit below by 0.8
+  milliseconds, so the unit is at least 0.8 and below 1.2 milliseconds; the millisecond is the
+  one decimal unit in that bracket. Which unit within the bracket is not probed (N12).
 - S4. Far dates: -63114076800 (year 1), -63145612800 (a year before it), -1e11 (before year
   0), 253402300800 (year 10000), 1e12, `distantPast`, `distantFuture`: the text. Open: the
   width and sign of the year, the calendar used before 1582.
@@ -935,8 +959,21 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
 - S7. `description(with:)` with `Locale(identifier: "en_US")`, `"fr_FR"` and `"ja_JP"` for
   the intervals 0 and 700000000: the text. Open: everything but that it is localized; it also
   shows which zone is used.
+  Answer (the `s7_` goldens): the text is the date and the time in the default zone
+  (`Asia/Tokyo`), with the weekday, the month spelled out and the long name of the zone, in
+  the locale's own order: en_US `Monday, January 1, 2001 at 9:00:00 AM Japan Standard Time`
+  for 0 (a narrow no-break space before `AM`/`PM`, the hour in 12-hour form, 12 for noon and
+  midnight: goldens `s7_locale_en_us_10800`, `s7_locale_en_us_minus_32400`); fr_FR
+  `lundi 1 janvier 2001 à 09:00:00 heure normale du Japon` (24-hour form, two-digit hour);
+  ja_JP `2001年1月1日 月曜日 9時00分00秒 日本標準時` (24-hour form, the hour without a leading
+  zero: golden `s7_locale_ja_jp_400000000`). The other times, months and weekdays follow the
+  same forms (goldens `s7_locale_en_us_18000`, `_200000000`, `_400000000`, `_600000000`,
+  `_700000000`, `s7_locale_fr_fr_18000`, `_400000000`, `_700000000`,
+  `s7_locale_ja_jp_18000`, `_700000000`).
 - S8. `String(format: "%@", d)` and of an `NSData` of 4 bytes: equal to `description`
   (`CVarArg`).
+  Answer for an `NSMutableData` of the 4 bytes 1 to 4: `String(format: "%@", m)` equals its
+  `description`, `{length = 4, bytes = 0x01020304}` (golden `s8_format_mutable_data`).
 - S9. The legacy members, if K5 builds them: `NSDate(string:)` of
   `2001-03-24 10:45:32 +0600` and of `2001-01-01 00:00:00 +0000`: the interval; of a text
   without the offset and of `""`: `nil`, or not.
@@ -974,6 +1011,9 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
 - B7. `AnyHashable`: `AnyHashable(ns) == AnyHashable(d)` for equal bytes and
   `AnyHashable(nsdate) == AnyHashable(date)` for the same interval (true by D50, or not);
   `AnyHashable(ns).base is Data`, `is NSData`; a `Set<AnyHashable>` of both forms: count 1.
+  Answer for an `NSMutableData`: `AnyHashable(m) == AnyHashable(d)` for equal bytes, its
+  `base` is `Data` and `NSData` but not `NSMutableData`, and the set of both forms has count
+  1 (golden `b7_anyhashable_mutable_data`).
 - B8. Inside collections: `[d] as NSArray` holds an element that `is NSData`;
   `NSArray(object: ns) as? [Data]` is non-`nil` with the bytes; `[date] as NSArray` and
   `NSArray(object: nsdate) as? [Date]` the same; a `[String: Any]` holding a `Data` and a
@@ -1104,11 +1144,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (D39's undefined case): neither can be written in a Swift probe without ending the process
   or leaving the public API.
 - N11. The compression members and SensorKit members ("Not in this area").
-- N12. The unit to which `NSDate.description` rounds before it cuts to the second (S3) is
-  settled by the public probes `s3_fraction_0_9996`, `s3_fraction_0_99996` and
-  `s3_fraction_0_999996`, each alone: the second each prints tells whether the unit is at
-  least 0.8 milliseconds, 80 microseconds and 8 microseconds. Their goldens come from the
-  oracle's next run; the unit is read from them, and until then it is not stated here.
+- N12. The unit to which `NSDate.description` rounds before it cuts to the second (S3) within
+  the bracket the goldens leave, at least 0.8 and below 1.2 milliseconds: a unit of exactly
+  one millisecond against another in that bracket (for example 1.024 milliseconds). Inputs
+  that would settle it: the intervals 0.99955 and 0.99945, each alone; 0.99955 prints the
+  second 1 when the unit is at least 0.9 milliseconds, 0.99945 prints the second 0 when it is
+  below 1.1 milliseconds.
 
 ## Ended the process
 
@@ -1147,19 +1188,24 @@ S5, B6) did not end it and have goldens.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 182 compile probes the
-  `api-docs` entries name, and 521 probes of the items above (703 in all). The oracle's first
+  `api-docs` entries name, and 546 probes of the items above (728 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
   fractions of S3, `f5_atomic_missing` and `t13_subclass_declared`, and the nine T13 probes
-  took the form of "Ended the process"; the oracle's second run answered all of them. Each probe's name begins with the
+  took the form of "Ended the process"; the oracle's second run answered all of them. After the
+  second run the area gained the fractions 0.9996, 0.99996 and 0.999996 of S3, ten times and
+  locales of S7, `.withoutOverwriting` into a missing directory (F4), four throwing reads of a
+  missing file (F6), `completeFileProtection` with `.atomic` and into a missing directory (F9),
+  and the `NSMutableData` receivers of G5, G13 (two), B7 and S8; the oracle's third run
+  answered all 25. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
   inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
   section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
-  of K8), C (25), G (72), Q (21), H (21), M (43), E (53), F (49), O (32), T (84), S (43),
-  B (50), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
+  of K8), C (25), G (75), Q (21), H (21), M (43), E (53), F (56), O (32), T (84), S (57),
+  B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
   constants of O3 for the same reason. Every call marked "May end the process" is alone in a
@@ -1203,7 +1249,8 @@ Not a statement about Apple's behavior.
   length), never on the inputs of a probe (PROMPT.md §2.3 item 1).
 - The goldens of the area answer the items of "Unspecified" their probes observe; the items
   above that say "Answer" restate the ones this memo needed to settle, T13, the cut of G12 at
-  25 bytes and the rule of S3 among them; the unit of S3's rounding is open (N12). The statements that rest on the open source alone (D15, D44, D47 to
+  25 bytes and the rule of S3 among them; the unit of S3's rounding is at least 0.8 and below
+  1.2 milliseconds, and which unit in that bracket is open (N12). The statements that rest on the open source alone (D15, D44, D47 to
   D50) are checked by the goldens of B, G12 and S10; where a source and a golden disagree the
   golden decides.
 - The bridge entries (`_ObjectiveCBridgeable` on `Data` and `Date`, the custom `AnyHashable`
