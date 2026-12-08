@@ -22,8 +22,8 @@ The area was a baseline unit (PROMPT_AMENDMENTS item 24) until this run. It is n
 under `Sources/Foundation/`: "What Nashi declares" lists the declarations, "Observed" the
 answers of [Or], and "A: asked after the run" the items that those answers leave open or that
 RULEBOOK R68 asks to be recorded whole before the implementation can hold them. A30 to A33
-were added after the third run for four points that "Not probed" had held (N26 to N28): no
-golden answers them yet, and nothing in this memo states an answer for them.
+were added after the third run for four points that "Not probed" had held (N26 to N28); the
+fourth run answered them (O-U), and the fifth answered A34, every scalar Unicode 17.0 added (O-V).
 
 The reference pages are uneven. The path members come with tables of examples; the searching and
 comparing members name their options and say which shorter member forwards to which longer one;
@@ -293,7 +293,11 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   members of D74; a set is a set of scalar values or one of the four named sets.
 - `Sources/Foundation/Bridge/Bridging.swift`: the bridge of `Substring`, by way of `String`
   (D71, K11); `Sources/Foundation/Bridge/StringMembers.swift`: `init(stringLiteral:)` with the
-  three literal conformances.
+  three literal conformances; `Sources/Foundation/Bridge/StringCodeUnits.swift`:
+  `String.init(utf16CodeUnits:count:)`, which the probes of A34 write the second text of a
+  comparison with, as the `String` of the object `init(characters:length:)` makes of the same
+  units (the overlay of swiftlang/swift, release 5.4,
+  `stdlib/public/Darwin/Foundation/NSStringAPI.swift`).
 - `NSRange` with `init()`, `init(location:length:)`, its two fields and `NSNotFound`
   (`Sources/Foundation/Bridge/include/Foundation/NSRange.h`); `BitwiseCopyable`, `Sendable`
   and `SendableMetatype` come with a C structure of two integers.
@@ -1509,6 +1513,7 @@ stated here is a way to choose inputs, not a statement about Apple's behavior.
   known but case not, or the other way around. Holdout: two probes put 17.0 scalars inside
   longer texts. One applies the case members and `caseInsensitive` to a word of five 17.0
   letters, the other applies the three sets to a 17.0 scalar between two hyphens.
+  Answered in O-V: (a) for all 4803.
 
 
 ## Boundaries and interactions of each symbol
@@ -1875,6 +1880,13 @@ the item names unless stated.
     arithmetic, and the ways of making each text agree (`a33_hash_value_abc`,
     `a33_hash_value_ideographs_4`, `a33_hash_value_y_acute_abc`,
     `a33_hash_value_lone_high_surrogate` and the others of A33).
+- O-V. What A34 recorded (fifth run). Each of the 4803 scalars of age 17.0 is answer (a):
+  the three case members leave it as it is, alone and in the second place of a word; none of
+  `.letters`, `.decimalDigits` and `.whitespaces` holds it; it compares equal with
+  `caseInsensitive` to its own case results; and no two scalars of one range compare equal,
+  the Beria Erfe capitals and smalls among them (`a34_age17_16EA0_to_16FF6`; the other nine
+  probes of A34 the same). The target's data predates Unicode 17.0 for every scalar that
+  version added, which is what Nashi's cut at version 16.0 (O-U, A32) gives.
 
 ## Ended the process
 
@@ -2018,8 +2030,8 @@ R62).
   would show it), and of texts of thousands of units beyond the three lengths of A33.
 - N28. The case mappings and the membership in `letters` of the 52 scalars of Unicode 16.0
   that the recorded case sets (O-S) hold are answered in O-U (A32), and with U+A7CE the
-  version of the target's data. Every other scalar Unicode 17.0 added is now asked in A34
-  (no golden yet). Still not
+  version of the target's data. Every other scalar Unicode 17.0 added is answered in O-V
+  (A34): unassigned for case, the three sets and case folding. Still not
   probed for the 52: case folding (`compare(_:options:)` with
   `caseInsensitive` of each scalar against each result A32 records for it), canonical
   decompositions (`decomposedStringWithCanonicalMapping` is not of this area; `compare(_:)`

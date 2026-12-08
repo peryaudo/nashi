@@ -191,6 +191,12 @@ for rest in ["a", "5", "Σ", "abcdefgh", "日本語", mark + "a", String(repeati
     check(units((mark + rest) as NSString) == content, "the bridge keeps the mark: \(rest)")
 }
 check(ns(mark + "Σ").lowercased == "σ" && ns("Α" + mark + "Σ").lowercased == "α" + mark + "ς" && ns(mark + "5").integerValue == 5, "members after the mark was dropped")
+// String(utf16CodeUnits:count:) is the String of init(characters:length:): a leading mark stays,
+// and only the first count units are read.
+for content: [UInt16] in [[], [0xFEFF], [0xFEFF, 0x61], [0x61, 0xFEFF], [0xD83D, 0xDE00, 0x3A3]] {
+    check(Array(String(utf16CodeUnits: content, count: content.count).utf16) == content, "String(utf16CodeUnits:count:) of \(content)")
+}
+check(String(utf16CodeUnits: [0x61, 0x62, 0x63], count: 2) == "ab", "String(utf16CodeUnits:count:) reads count units")
 check(String(ns("héllo")) == "héllo" && ("substring" as Substring).dropFirst(3) as NSString == ns("string"), "String.init and the bridge of Substring")
 check(AnyHashable(NSMutableString(string: "key")) == AnyHashable("key") && Set([AnyHashable(ns("k")), AnyHashable("k")]).count == 1, "AnyHashable")
 
