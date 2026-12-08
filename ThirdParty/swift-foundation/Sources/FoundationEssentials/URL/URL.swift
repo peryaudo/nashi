@@ -1548,7 +1548,8 @@ public struct URL: Equatable, Sendable, Hashable {
 
 #endif // FOUNDATION_FRAMEWORK
 
-    // Nashi: the relative string alone, as the hash of iOS and of CF/NSURL (README, change 7).
+    // Nashi: the relative string alone, as the hash of iOS and of CF/NSURL (README,
+    // `url-oracle-behavior`).
     public func hash(into hasher: inout Hasher) {
         hasher.combine(relativeString)
     }

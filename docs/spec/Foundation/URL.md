@@ -109,7 +109,7 @@ second declaration of a member of a structure of another module would not replac
 client of `import Foundation`.
 
 Where the behavior is changed (ADR-0087). The groups O-A to O-I and N-A to N-I are changed in
-the copy itself, `ThirdParty/swift-foundation` (its README, change 7): O-A and O-C take the rules
+the copy itself, `ThirdParty/swift-foundation` (its README, `url-oracle-behavior`): O-A and O-C take the rules
 of [SF-S]; O-B keeps the appended text's slashes under a not-directory hint; O-D hashes the
 relative string alone; O-E and N-E decompose file system text with the HFS Plus set of the copy's
 character bitmaps and the standard library's canonical decomposition on the target, and repair a
@@ -154,7 +154,7 @@ standardizing uses the same RFC 1808 option as [SF-I], so O-I is not explained b
 
 How the goal's `Sources/Foundation/` and these bodies in `ThirdParty/swift-foundation` were
 reconciled is decided by ADR-0087: the 39 behavior probes of "Observed" call members whose bodies
-are in that copy, so the changes of behavior are made there as its README's change 7, and only
+are in that copy, so the changes of behavior are made there as its README's change `url-oracle-behavior`, and only
 the members the exported structure lacks are declared under `Sources/Foundation/` (points 1 and
 the `decomposedStringWithCanonicalMapping` declaration above). Each change rests on [SF] (official
 OSS) or on the goldens, and none depends on a probe's name or input (PROMPT.md §2.3.1).
@@ -753,7 +753,7 @@ probes below on other input text.
   agree). A standardized path that starts with two slashes and has no authority is written as it
   is, with no `/.` before it: `a/..//b` and `/a/..//b` give `//b`, and `file:/a/..//b` gives
   `file:////b` (`standardized_relative_double_slash_after_dot_dot`, `_absolute_path_`,
-  `_file_no_authority_`), so upstream's guard that writes `/.` there is removed (README, change 7).
+  `_file_no_authority_`), so upstream's guard that writes `/.` there is removed (README, `url-oracle-behavior`).
 
 ## Not probed
 
@@ -800,7 +800,7 @@ target (`make conform FILTER=Foundation/URL` with the line, 2026-12-08): the fiv
 (`Foundation/NSURLImplementation`), so the line waits for those two items. Until then the probes are built with the official toolchain,
 and neither the 41 probes of "Observed" nor the 72 of "Settled by the second run" are listed in
 `conformance/PASSING.txt` (`docs/known-gaps.md`). Meanwhile `make check` holds each rule of
-README change 7 and the declaration of `decomposedStringWithCanonicalMapping` through the unit
+README `url-oracle-behavior` and the declaration of `decomposedStringWithCanonicalMapping` through the unit
 test `URLTests.testTheChangedRulesHold` (`Sources/Foundation/Bridge/Tests/URLTests.swift`), which
 builds and runs the program `Sources/Foundation/URL/Tests/Programs/URLs` on the target: 153 checks
 of the rules of O-A to O-I and N-A to N-I on input text of its own. No process-stopping call

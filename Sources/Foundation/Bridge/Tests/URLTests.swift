@@ -2,7 +2,8 @@
 
 // Tests of URL on the Nashi target: the rules by which the copy of swift-foundation differs
 // from upstream outside Apple's framework build (ThirdParty/swift-foundation/README.md,
-// change 7) and the declaration of Sources/Foundation/String/StringNormalization.swift, on input
+// `url-oracle-behavior`) and the declaration of
+// Sources/Foundation/String/StringNormalization.swift, on input
 // text of their own. They lie in this target because it is the one of Foundation that the
 // package holds; they share its one build of the modules (FrameworkBuild.swift).
 

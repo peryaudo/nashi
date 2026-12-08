@@ -70,7 +70,7 @@ extension _URL: _URLProtocol {}
 #endif
 
 /// Nashi: the length of decoded path text, or zero where it is not UTF-8, which iOS reads as
-/// empty text (README, change 7).
+/// empty text (README, `url-oracle-behavior`).
 private func validUTF8Length(_ buffer: UnsafeMutableBufferPointer<UInt8>, _ length: Int) -> Int {
     var iterator = UnsafeBufferPointer(rebasing: buffer[..<length]).makeIterator()
     var parser = Unicode.UTF8.ForwardParser()
@@ -1105,7 +1105,8 @@ extension _URL {
     }
 
     /// `isDirectory` true appends a trailing slash; false keeps the slashes the appended text
-    /// ends in, as iOS does (README, change 7); nil, the file system still to be checked,
+    /// ends in, as iOS does (README, `url-oracle-behavior`); nil, the file system still to be
+    /// checked,
     /// strips them.
     private func appending(
         span: borrowing Span<UInt8>,
@@ -1268,7 +1269,8 @@ extension _URL {
     }
     #endif // !NO_FILESYSTEM
 
-    // Nashi: the rules of `_SwiftURL` in URL_Swift.swift, which iOS follows (README, change 7).
+    // Nashi: the rules of `_SwiftURL` in URL_Swift.swift, which iOS follows (README,
+    // `url-oracle-behavior`).
     func deletingLastPathComponent() -> URL? {
         let path = String(_info.path)
         let resolvesAgainstBase = !_info.hasScheme && !hasAuthority && path.utf8.first != ._slash
@@ -1292,7 +1294,7 @@ extension _URL {
     }
 
     // Nashi: the extension is encoded, and decomposed in a file URL, before it is tested, and
-    // a path of slashes takes it, as `_SwiftURL` does and iOS (README, change 7).
+    // a path of slashes takes it, as `_SwiftURL` does and iOS (README, `url-oracle-behavior`).
     func appendingPathExtension(_ pathExtension: String) -> URL? {
         guard !pathExtension.isEmpty && !pathIsEmpty else {
             return nil
@@ -1393,7 +1395,7 @@ extension _URL {
             assert(path.count == info.pathRange.count)
             // Nashi: remove_dot_segments of RFC 3986 section 5.2.4 as it stands, on the
             // receiver's own path, with no "/." written before a leading "//", as iOS does
-            // (README, change 7).
+            // (README, `url-oracle-behavior`).
             let resolved = removingDotSegments(path)
             // + 2 reserves room to prepend "./" if needed
             let newInfo = info.replacingPath(unsafeUninitializedCapacity: resolved.count + 2) { buffer in
