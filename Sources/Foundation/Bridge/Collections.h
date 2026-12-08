@@ -20,7 +20,7 @@ __attribute__((visibility("hidden")))
 NSString *_Nonnull _NashiDescriptionOfArray(NSArray *_Nonnull array, id _Nullable locale, NSUInteger level);
 
 // The sizes of the hash tables of the dictionary classes, by an index that grows with the table
-// (NSArray.m): how many buckets a table of that index has, and how many entries it holds before
+// (HashTables.m): how many buckets a table of that index has, and how many entries it holds before
 // it grows. The index 0 is the table without buckets.
 __attribute__((visibility("hidden")))
 NSUInteger _NashiHashTableBuckets(NSUInteger index);
