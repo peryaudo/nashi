@@ -555,16 +555,24 @@ Conformances of `Calendar` (no member pages)
   the same component answers nil (`date_byAdding_value_calendar_unit`).
 - How far a `.strict` search goes before it gives up, beyond the two cases above.
 - `TimeZone(secondsFromGMT:)` with an offset other than zero, and `TimeZone(identifier: "GMT+8")`:
-  now probed, no golden yet (`description_nonzero_gmt_offset_timeZone` records identifier,
-  description, and offset of four such zones; `description_nonzero_gmt_offset_calendar` the
-  calendar's description with two of them).
-- `isRepeatedDay` of ICU calendars other than `.chinese`: now probed, no golden yet
-  (`component_isRepeatedDay_other_icu_calendars` at one instant for nine identifiers,
-  `component_isRepeatedDay_other_icu_calendars_scan` over 400 days for `.hebrew`, `.islamic`,
-  `.dangi`).
-- `.vietnamese` beyond the two instants probed: now probed, no golden yet
-  (`identifier_vietnamese_symbols` in en_US and vi_VN against `.chinese`,
-  `identifier_vietnamese_lunar_new_years` for 1968 to 1985, `identifier_vietnamese_date_from_components`).
+  settled by the oracle (`description_nonzero_gmt_offset_timeZone`, `..._calendar`). The identifier
+  of a zone made from an offset is `GMT+0100` / `GMT-0200`, and its description is
+  `GMT (3600)` / `GMT (-7200)`; a zone made from the identifier `GMT+8` or `GMT-0330` has the
+  identifier and the description `GMT+0800` / `GMT-0330` (so description is not always the
+  identifier). The calendar's description embeds the zone's description.
+- `isRepeatedDay` of ICU calendars other than `.chinese`: settled for the nine identifiers of
+  `component_isRepeatedDay_other_icu_calendars` (false for all but `.gregorian`, nil) and for
+  `.hebrew`, `.islamic`, `.dangi` over 400 days (never true, never nil)
+  (`..._other_icu_calendars_scan`). The thirteen other identifiers (coptic, both ethiopic, indian,
+  buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
+  are probed at one instant in `component_isRepeatedDay_more_icu_calendars`, no golden yet.
+- `.vietnamese` beyond the two instants probed: symbols, lunar new years 1968 to 1985 and
+  `date(from:)` have goldens from the oracle run (`identifier_vietnamese_symbols`,
+  `identifier_vietnamese_lunar_new_years`, `identifier_vietnamese_date_from_components`).
+- Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
+  `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
+  from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
+  round trip of each; no golden yet.
 - Bridging to and from `NSCalendar`: no golden. Inputs that would settle it: a Gregorian
   calendar (UTC, en_US, `firstWeekday` 2) through `as NSCalendar` and back with `as Calendar`,
   recording equality with the original and the three settings; the same calendar as
