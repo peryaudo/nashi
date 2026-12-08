@@ -348,8 +348,11 @@ the documentation permits (PROMPT.md §3):
 - `.formatted` with a formatter whose calendar the target's ICU date format does not hold
   (on the toolchain checked, any identifier whose opened calendar type differs from the one
   asked for). The simulator gives text in that calendar; Nashi traps with
-  `nashiUnimplemented("DateFormatter.string(from:)")`. A probe that formats a date under each
-  `Calendar.Identifier` would settle which identifiers the target must serve.
+  `nashiUnimplemented("DateFormatter.string(from:)")`. Public probes
+  `date_formatted_calendar_*` (buddhist, japanese, republicOfChina, iso8601, islamicCivil,
+  hebrew, chinese, persian, coptic) format one date (1_000_000_000 s, UTC, pattern `G y-MM-dd`,
+  `en_US_POSIX`) under each of those identifiers; their goldens settle which the target must
+  serve and what text the simulator writes. Identifiers not listed stay unprobed.
 - The order of keys without `.sortedKeys`, of a struct or of a dictionary with several keys.
   Oracle observation: the three oracle runs of `encode_struct_key_order_unsorted` did not agree
   and it is quarantined (`conformance/quarantine.txt`), so the order varies per run. Every other
