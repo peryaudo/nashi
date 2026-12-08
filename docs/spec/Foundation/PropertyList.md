@@ -780,6 +780,15 @@ case (`x3_`, `p14_`), the compile probes are the 48 that `api-docs` names (prefi
 and each case of an item has a probe of its own where the item lists several inputs whose
 answers are independent. Holdout probes are counted here once they exist and never named.
 
+No two probe file names of the area, public and holdout together, may differ only in letter
+case: the oracle's checkout is on a case-insensitive file system, keeps one file of such a pair,
+and the request for the area is refused. An input that differs from another only in case is
+named by a descriptor in lower case, never by its own spelling: of P4, `1e3` and `1E3` become
+`p4_real_exp_lower` and `p4_real_exp_upper`, `nan` and `NaN` become `p4_real_nan_lower` and
+`p4_real_nan_mixed`; the same holds for P5's `<TRUE/>`, P10's `<String>` and `<DICT>`, the
+upper-case hexadecimal digits of P7 and O-items, and any other pair. A check before the oracle
+request lowers every name of the area and finds no repeat.
+
 874 probes: 697 public and 177 holdout (20.3%).
 
 | Group | Public | Holdout | Items |
