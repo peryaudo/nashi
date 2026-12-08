@@ -605,6 +605,12 @@ def directory_named(path, option):
     raise Failed("%s %s is not a directory" % (option, path))
 
 
+def within(path, directory):
+    """Whether `path` is `directory` or lies below it, once the links of both are followed."""
+    path, directory = os.path.realpath(path), os.path.realpath(directory)
+    return os.path.commonpath([path, directory]) == directory
+
+
 def compiler_weight(command, threads):
     """The threads a compiler command holds: those it is given with -j or -num-threads, otherwise one."""
     for flag in ("-j", "-num-threads"):
@@ -625,6 +631,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         earlier = directory_named(earlier, "--value-types")
         if not entry_files(earlier):
             raise Failed("--value-types %s holds no build of the value types" % earlier)
+        if within(out, earlier) or within(earlier, out):
+            raise Failed("--out %s and --value-types %s are one directory or one holds the other" % (out, earlier))
     unicode = None if earlier is not None else official_unicode(official)
     threads = allowed_threads()
     empty(out)

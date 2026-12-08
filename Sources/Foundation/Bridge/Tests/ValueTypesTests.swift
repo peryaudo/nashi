@@ -230,6 +230,37 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(ended.output, "", "\(arguments)")
             XCTAssertFalse(FileManager.default.fileExists(atPath: out.path), "\(arguments)")
         }
+
+        // --out may not be the directory of --value-types, lie below it, or hold it, since
+        // emptying --out would remove the earlier build: it is refused and that build stays whole.
+        let earlier = top.appendingPathComponent("earlier")
+        let holding = top.appendingPathComponent("holding")
+        let held = holding.appendingPathComponent("obj/earlier")
+        try FileManager.default.createDirectory(at: held.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try "made by Sources/ObjCRuntime/build-frameworks\n".write(to: holding.appendingPathComponent(".nashi-frameworks"), atomically: true, encoding: .utf8)
+        for directory in [earlier, held] {
+            try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+            for name in ["include", "lib"] {
+                try FileManager.default.copyItem(at: frameworks.built.appendingPathComponent(name), to: directory.appendingPathComponent(name))
+            }
+        }
+        let overlapping: [(out: URL, earlier: URL)] = [
+            (earlier, earlier), (earlier.appendingPathComponent("lib"), earlier), (earlier.appendingPathComponent("include/inner"), earlier),
+            (holding, held), (top.appendingPathComponent("linked-earlier"), earlier),
+        ]
+        try FileManager.default.createSymbolicLink(at: top.appendingPathComponent("linked-earlier"), withDestinationURL: earlier)
+        for (out, earlier) in overlapping {
+            let before = try files(below: earlier)
+            XCTAssertFalse(before.isEmpty, earlier.path)
+            let ended = try execute([buildFrameworks, "--out", out.path, "--foundation", foundation, "--value-types", earlier.path])
+            XCTAssertEqual(ended.status, 1, "\(out.path): \(ended.everything)")
+            XCTAssertTrue(ended.errors.contains("--out \(out.path) and --value-types \(earlier.path) are one directory or one holds the other"),
+                          "\(out.path): \(ended.errors)")
+            XCTAssertEqual(ended.output, "", out.path)
+            XCTAssertEqual(try files(below: earlier), before, out.path)
+        }
+        XCTAssertFalse(FileManager.default.fileExists(atPath: earlier.appendingPathComponent("include/inner").path))
+        XCTAssertFalse(FileManager.default.fileExists(atPath: holding.appendingPathComponent("include").path))
     }
 
     /// What is no regular file among the sources, and a module without sources, fail the build
@@ -276,6 +307,21 @@ final class ValueTypesTests: XCTestCase {
         }
     }
 
+}
+
+/// The relative paths and sizes of the regular files below `directory`.
+private func files(below directory: URL) throws -> [String: Int] {
+    var found: [String: Int] = [:]
+    guard let walk = FileManager.default.enumerator(at: directory, includingPropertiesForKeys: [.isRegularFileKey, .fileSizeKey]) else {
+        throw CocoaError(.fileReadUnknown)
+    }
+    for case let url as URL in walk {
+        let values = try url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey])
+        if values.isRegularFile == true {
+            found[String(url.path.dropFirst(directory.path.count))] = values.fileSize
+        }
+    }
+    return found
 }
 
 /// Compiles a client of the module Foundation that `out`, an output directory of build-frameworks,
