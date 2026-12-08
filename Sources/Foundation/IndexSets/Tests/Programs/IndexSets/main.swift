@@ -64,7 +64,7 @@ if CommandLine.arguments.count > 1 {
     case "encode-with": set.encode(with: NSCoder())
     case "indexset-insert-ending-below-zero":
         var value = IndexSet()
-        value.insert(integersIn: -3..<-1)
+        value.insert(integersIn: -3 ..< -1)
     case "indexset-decode-ending-below-zero":
         _ = try? JSONDecoder().decode(IndexSet.self, from: Data(#"{"indexes":[{"location":-5,"length":2}]}"#.utf8))
     default: break
