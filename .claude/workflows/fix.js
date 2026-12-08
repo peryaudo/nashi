@@ -44,7 +44,7 @@ const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null 
 // Probe findings go to a fresh probe author, then the oracle answers, then a fresh implementer (who may not edit probes).
 // Returns a result to end the run with, or null to go on.
 async function probes(findings, phase) {
-  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${QUARANTINED}\n${JSON.stringify(findings)}`, phase)
+  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}\n${QUARANTINED}`, phase)
   for (const area of (authored && authored.areas) || []) {
     // A probe this request quarantines is not repaired in place afterwards (QUARANTINED): the daemon would refuse its golden.
     const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase)
