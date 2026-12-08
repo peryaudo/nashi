@@ -851,14 +851,18 @@ assumes least, and the probe that would settle it:
   (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
   probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
   first.
-- X4. With a locale, a width, the flags `-` and `0`, `%e` and `%g` follow
-  `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Probes
-  recording `String(format: "[%8.2f][%-6d][%05d][%e][%g]", locale: Locale(identifier: "de_DE"), ...)`
-  settle them.
+- X4. With a locale, a width, the flags `-`, `0` and `+`, an integer precision, `%e` and `%g` follow
+  `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Public
+  probes settle them: `format_locale_width_flags`, `format_locale_integer_precision`,
+  `format_locale_exponent_general` and `format_locale_flags_mixed`. Their goldens are the
+  oracle's; until the runner's oracle run records them Nashi keeps the Core Foundation reading.
 - X5. A comparison with a locale starts the collator one character before the difference and
   over the marks and punctuation before it (`__extendLocationBackward`), and with `literal` adds
-  `__CompareSpecials`; probes comparing `"a\u{E4}b"` with `"az"` under `de_DE` and `sv_SE`, with
-  and without `literal`, settle it.
+  `__CompareSpecials`. Public probes settle it: `compare_locale_marks_before`,
+  `compare_locale_literal`, `compare_locale_punctuation_before`, and the options
+  `caseInsensitive`, `diacriticInsensitive`, `numeric` and `forcedOrdering` with a locale in
+  `compare_locale_case_insensitive`, `compare_locale_diacritic_insensitive`,
+  `compare_locale_numeric` and `compare_locale_forced_ordering`.
 - X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
@@ -891,8 +895,9 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
 - Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
   Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
-  Probe: `stringTransform_raw_values` records only the eight constants the target declares
-  (nine others it once named are not declared and were removed).
+  Probe: `stringTransform_raw_values` records all seventeen documented constants, the
+  nine beyond the eight included, so the domain is recorded whole (R68); the oracle's run
+  of it decides the names.
   Oracle answer: each `rawValue` is the Core Foundation constant name with its leading `)`:
   `")kCFStringTransformFullwidthHalfwidth"`, `")kCFStringTransformHiraganaKatakana"`,
   `")kCFStringTransformLatinKatakana"`, `")kCFStringTransformStripCombiningMarks"`,
@@ -926,3 +931,14 @@ existing probes pass; `inverted` of a set other than `decimalDigits`; equality a
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
+
+Added in answer to review (public probes beside the holdout ones; goldens are the oracle's):
+Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_02ff`,
+`macOSRoman_encode_scalars_0300_ffff`, `macOSRoman_decode_single_bytes`, `data_mac_roman`,
+`data_mac_roman_precomposed`, `data_lossy_mac_roman`, `canBeConverted_mac_roman_values`,
+`lengthOfBytes_mac_roman`); Turkic capital I with dot above and I plus U+0307, and `az`
+(`folding_locale_turkish_capital_dot`, `folding_locale_turkish_i_combining_dot`,
+`folding_locale_azerbaijani`, `range_locale_turkish_capital_dot`,
+`range_locale_turkish_i_combining_dot`); a precomposed Hangul syllable plus trailing jamo and
+canonical pairs of two starters (`precomposedCanonical_hangul_syllable_trailing`,
+`precomposedCanonical_starter_pair`).
