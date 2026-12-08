@@ -19,3 +19,4 @@ Foundation/NSNumber
 Foundation/NSError
 Foundation/NSString
 Foundation/Threading
+Foundation/IndexSet

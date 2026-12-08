@@ -507,8 +507,8 @@ the checked addition, and throws no `DecodingError` for them.
   compile probe, except `RangeView: Equatable`, which has its own. `IndexSet` has a second
   one, `compile_conformances_IndexSet_unbridged`, which asks for every conformance but
   `ReferenceConvertible`, so that the target can show those build while the class
-  `NSIndexSet` is missing; `compile_conformances_IndexSet` still asks for all of them. No compile probe binds
-  `ReferenceType` to `NSIndexSet` yet. All 67 compile probes are public, since `api-docs`
+  `NSIndexSet` was missing; `compile_conformances_IndexSet` asks for all of them. No compile probe binds
+  `ReferenceType` to `NSIndexSet` (`Foundation/NSIndexSet` has `k7_referencetype`). All 67 compile probes are public, since `api-docs`
   names them.
 - What the compile probes cannot show, since both are invisible to a source that must build
   on the Mac and on Linux alike: a call with a `Range<Int>` also type-checks against the
@@ -554,10 +554,12 @@ the target:
   and a filter over a gap), so the difference is on the toolchain's side.
 - `codable_decode_negative_location`: see "Not probed".
 
-Built for the target (the line `Foundation/IndexSet` added to `TARGET_AREAS.txt` in the
-worktree only, run of 2026-12-08), 289 of the 291 match; the two others are
-`compile_conformances_IndexSet` (no `NSIndexSet`, see "Declarations") and
-`codable_decode_negative_location` (see "Not probed").
+Built for the target (the area listed in `TARGET_AREAS.txt`, `make conform
+FILTER=Foundation/IndexSet` on the item branch of `Foundation/NSIndexSet`, 2026-12-08), 290 of
+the 294 public probes pass: every one `conformance/PASSING.txt` lists, `compile_conformances_IndexSet`
+among them. Of the four others, `codable_decode_negative_location` fails (see "Not probed"; not
+listed), `codable_decode_negative_length` and `codable_decode_overflowing_end` have no golden, and
+`codable_json_key_order` is quarantined.
 
 ## Declarations
 
@@ -570,23 +572,10 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
   their pages declare them; the type has no public initializer.
 - The `RangeSet` initializer carries the availability of its page (iOS 18.0); the target checks
   availability as iOS does (`toolchain/README.md`).
-- Not declared: `IndexSet: ReferenceConvertible` and `IndexSet.ReferenceType`. The protocol of
-  the target requires a `ReferenceType` that is an `NSObject` subclass adopting `NSCopying`, and
-  the bridging protocol; both need the class `NSIndexSet`, which the target does not have and
-  which is the area `Foundation/NSIndexSet` (the item's goal excludes the bridge), and
-  `api-docs` holds no entry for that class, so it cannot be declared here either. Until then
-  `compile_conformances_IndexSet`, which asks for `ReferenceConvertible` together with the
-  other protocols, cannot build on the target (`docs/known-gaps.md`). It stays as it is (a probe
-  is never loosened), and since `conformance/PASSING.txt` lists it, judging the area on the
-  target would make a passing probe fail (PROMPT.md §2.3.4). The area is therefore not listed in
-  `conformance/TARGET_AREAS.txt`: its probes are still built with the official toolchain, and
-  the line is added with the conformance, once `Foundation/NSIndexSet` gives the class.
-  No probe of this area can change that: the compile probes already state both symbols as
-  `api-docs` has them, and the missing piece is a class outside the area. The order of work
-  decides it: the baseline `Foundation/NSIndexSet` (its `api-docs` entries and probes) has to
-  land before this area, then `IndexSet` declares `ReferenceConvertible` and `ReferenceType`
-  and its line goes back into `TARGET_AREAS.txt`. While `BACKLOG.md` puts that baseline
-  `after=Foundation/IndexSet`, the part of this item's goal that lists the area on the target
-  cannot be met; the rest of the goal does not depend on it.
+- `IndexSet: ReferenceConvertible` with `ReferenceType` `NSIndexSet`, and the bridge both ways,
+  are declared with the class in `Sources/Foundation/IndexSets/` (`Foundation/NSIndexSet`,
+  `docs/spec/Foundation/NSIndexSet.md`, "On the target"). The set's ranges are held in an
+  immutable `NSIndexSet`, the object it bridges to; a change makes a new one. The area is listed
+  in `conformance/TARGET_AREAS.txt` again, and `compile_conformances_IndexSet` builds there.
 - Every declared member is implemented, written from this memo and the goldens; nothing is
   adapted from swift-corelibs-foundation. The set is held as its maximal ranges, ascending.

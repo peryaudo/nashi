@@ -18,11 +18,14 @@ the memo names what the oracle found for `Foundation/NSSet` or `Foundation/Index
 and that is a fact about that area only; here it is a reason to keep a case apart, not an
 answer.
 
-This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The BACKLOG line
-`Foundation/NSIndexSetImplementation` implements the classes, their coding members and the
-bridge from this memo and the public probes, and lists the area.
+The area was written as a baseline area (PROMPT.md §7.6, "Baseline areas"). The classes, the
+iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/` from this memo
+and the public probes (see "On the target"), so that `Foundation/IndexSet` can declare
+`ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
+not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
+and six of them cannot build on the target until members of other areas exist ("On the
+target"). `init(coder:)` waits for `NSCoder` (`Foundation/NSCoding`); the BACKLOG line
+`Foundation/NSIndexSetImplementation` adds the coding members and lists the area.
 
 The reference pages say that an index set holds distinct non-negative integers below
 `NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
@@ -126,11 +129,11 @@ pages were not fetched again.
 Every other entry names a compile probe under `compileProbe`
 (`Foundation/NSIndexSet/compile_<Type>_<member>`, a second overload with `_2`, a conformance as
 `compile_<Type>_conforms_<protocol>`); the probes themselves are the probe author's stage.
-Nothing is declared under `Sources/`: the area is a baseline area.
 
 `IndexSet:ReferenceConvertible` and `IndexSet.ReferenceType` stay entries of
-`Foundation/IndexSet`; that area waits for the class (`docs/known-gaps.md`, 2026-12-07). The
-probes here that bridge settle what they do; no entry moves.
+`Foundation/IndexSet`; they are declared beside the bridge
+(`Sources/Foundation/IndexSets/IndexSetBridging.swift`). The probes here that bridge settle what
+they do; no entry moves.
 
 ### Decisions taken from the pages
 
@@ -620,6 +623,36 @@ statement about Apple's behavior.
 - No member of this area answers one datum per point of a domain that no rule generates; nothing
   here has to be recorded whole.
 
+The implementation takes these choices where no golden and no page decides; each names the
+inputs that would settle it, and `Sources/Foundation/IndexSets/Tests/Programs/IndexSets` holds
+them as checks:
+
+- A range argument of negative length holds no index: `NSIndexSet(indexesIn: (5, -1))` is
+  empty, and `add(in:)`, `remove(in:)` and the queries with such a range change and find
+  nothing. The pages give the length as unsigned, which would make it an overflow; the inputs
+  are `NSIndexSet(indexesIn: NSRange(location: 5, length: -1))` and `countOfIndexes(in:
+  (0, -4))` on `{2, 3}`.
+- A query range whose end does not fit in `Int` reaches the largest integer
+  (`countOfIndexes(in: (1, Int.max))` on `{2, 3}` is 2); `add(in:)` with such a range ends the
+  process with the precondition of `init(indexesIn:)` under "Ended the process", which no
+  golden of `add(in:)` shows; the inputs are `add(in: (NSNotFound - 1, 2))` and
+  `countOfIndexes(in: (1, Int.max))`.
+- `indexGreaterThanIndex(Int.max)` wraps as `indexLessThanIndex(Int.min)` does
+  (`n2_less_than_index_intmin`) and answers the first index; the input is
+  `indexGreaterThanIndex(NSNotFound)` on `{2, 3}`.
+- A left shift drops an index it would move below 0, the only rule `h3_left_past_zero` (empty
+  after `{2, 3}` at 2 by -5) is one datum of; the inputs that settle it are `{1, 6, 9}` at 6
+  by -7 (dropped: `{2}`; clamped: `{0, 2}`) and `{1, 4, 5}` at 4 by -6.
+- A negative start index moves nothing for a negative delta either, as for a positive one
+  (`h6_negative_argument`); the input is `{1, 2}` at -3 by -1.
+- `getIndexes` with a negative `maxCount` copies nothing and leaves the range; the input is
+  `maxCount: -1` on `{1, 2}` with the range (0, 10).
+- Every empty `IndexSet`, however it became empty, bridges to one object, as two `IndexSet()`
+  do (`b9_empty_identity`); the input is an `IndexSet` emptied by `remove(_:)`, bridged and
+  compared with `===` to `IndexSet() as NSIndexSet`.
+- `.concurrent` never runs a block on another thread, which the pages permit; the goldens
+  record only counts and sorted contents (S6, E2).
+
 ## What the oracle's build refused
 
 The oracle's first run left no golden for these probes, which the build did not accept (RULEBOOK
@@ -704,6 +737,70 @@ Each answer below is what the named golden records, for those inputs only.
   holds only passing indexes and at most 34 of them (`s6_concurrent_indexes_subset`); its exact
   content is not stable ("Not stable").
 
+The implementation also uses these answers of the goldens, each for the inputs its probe has:
+
+- C1. `NSIndexSet()` and `NSMutableIndexSet()` are empty, `firstIndex` and `lastIndex` are
+  `NSNotFound`, and only the second is mutable (`c1_empty_immutable`, `c1_empty_mutable`).
+- C2, C3, M1. A negative index is stored as given: `NSIndexSet(index: -1)` has count 1 and first
+  -1 (`c2_index_negative`), `(indexesIn: (-2, 3))` has count 3, first -2, last 0
+  (`c3_range_negative_location`), `add(-1)` gives count 1, first -1 (`m1_add_negative`); a
+  zero-length range is empty and `(NSNotFound - 1, 1)` holds `NSNotFound - 1`
+  (`c3_range_values`).
+- C5, P3. `copy()` of an `NSIndexSet` is the receiver; of an `NSMutableIndexSet` another,
+  immutable object; `mutableCopy()` is a new mutable object (`c5_copy_range_immutable`,
+  `c5_copy_range_mutable`, `p3_copy_mutable`, `p3_mutablecopy_immutable`).
+- C6, K2. The initializers reached through `NSMutableIndexSet` answer a mutable set
+  (`c6_mutable_index_class_and_add` and its two neighbours).
+- Q3, Q4. `contains(in:)` and `intersects(in:)` with a zero-length range answer `false`
+  (`q3_contains_in`, `q3_contains_in_empty_set`, `q4_intersects_in`).
+- N2. `indexLessThanIndex(Int.min)` on `{2, 3}` answers 3 (`n2_less_than_index_intmin`); the
+  other neighbours of -1 and `Int.min` answer as signed comparison gives
+  (`n2_greater_or_equal_intmin` and the six others).
+- S1. A search that finds nothing answers `NSNotFound`, and on the empty set the block is not
+  called (`s1_index_none_pass`, `s1_index_empty`).
+- S3. The index that passes in the call that sets the stop flag is the answer and is in the
+  result (`s3_stop_answers_true_index`, `s3_stop_answers_true_indexes`).
+- E5, M2. Adjacent and overlapping ranges merge into one (`e5_ranges_adjacent`,
+  `m2_add_in_bridging`, `m2_add_in_overlap`).
+- E7. `enumerateRanges(in:)` hands the block the intersections (`e7_ranges_in_2_5`,
+  `e7_ranges_in_6_1`).
+- G1, G3 to G6. After a call that copied indexes, the range is the part of the given one above
+  the last index copied, even when nothing of the set is left in it (`g4_range_overshoots`:
+  (21, 29)); a call that copied nothing leaves it (`g3_max_zero`, `g5_range_no_index`,
+  `g6_empty_set`, the last step of `g1_page_chain`).
+- H1 to H6. A shift at an absent index moves the indexes above it (`h1_shift_at_absent`); a left
+  shift first deletes the stretch below the start (`h2_left_deletes`, `h2_left_wide`);
+  `{2, 3}` at 2 by -5 is empty (`h3_left_past_zero`); `{NSNotFound - 2}` at 0 by 1 ends at
+  `NSNotFound - 1` (`h4_right_to_notfound_by1`); `{1, 2}` at -1 by 1 is unchanged
+  (`h6_negative_argument`).
+- I3, I4. The iterator reads the live set (`i3_iterator_live`: 1, 3, 9); `underestimatedCount`
+  is the count (`i4_underestimated_one`, `i4_underestimated_three`).
+- M4. `remove(-1)` and `remove(NSNotFound)` change nothing (`m4_remove_negative`,
+  `m4_remove_notfound`).
+- P4. Equal sets have equal hashes, `{1}` and `{2}` differ, `{}` and `{0}` differ, and the hash
+  of a mutable set changes with `add` (`p4_hash_equal_sets`, `p4_hash_different`,
+  `p4_hash_after_add`).
+- T1 to T4. The text is `<` the public class name `: 0x` the address `>` and then `(no indexes)`
+  for the empty set, or `[number of indexes: N (in R ranges), indexes: (...)]` with each range
+  written as its index or as `first-last`, separated by spaces (the eight `t1_description_*`,
+  `t3_description_top`); `debugDescription`, `String(describing:)` and interpolation give the
+  same text (`t2_debug_description`, `t2_describing`).
+- X3. A set changed while `enumerate(_:)` runs over it: the block sees the indexes as they were
+  when the walk began (`x3_mutate_during_enumerate`: 1, 2).
+- B1 to B11. Bridging answers an immutable object (`b1_bridge_contents`,
+  `b3_bridge_inserted_mutable_kind`, `b11_indexes_result_bridged`), the same object for the
+  same unchanged `IndexSet` (`b2_bridge_twice`) and for two empty ones (`b9_empty_identity`),
+  another after a change (`b2_bridge_after_mutation`); an `NSIndexSet` comes back as itself
+  (`b4_roundtrip_identity`), an `NSMutableIndexSet` as a copy (`b5_mutable_then_add`); an
+  `NSIndexSet` in an `AnyHashable` is the `IndexSet` (`b7_anyhashable_base`,
+  `b7_anyhashable_equal`, `b7_anyhashable_mutable`).
+
+Where the oracle goes past what the documentation states: [ISm] says `init(indexesIn:)`
+raises only when the range passes the largest unsigned value, and [IS], [MIS] give valid
+indexes as non-negative; the oracle stored -2 to 0 for (-2, 3) (`c3_range_negative_location`)
+and ended the process for (`NSNotFound - 1`, 2), whose end does not pass the unsigned range
+("Ended the process").
+
 ## On Linux
 
 Built against the toolchain's Foundation (`make conform FILTER=Foundation/NSIndexSet` on the item
@@ -717,6 +814,26 @@ class of the bridged object). They are listed in `docs/known-gaps.md`. The five 
 after the first run (`s5_in_reverse_*`, `e3_enumerate_stop_reverse*`,
 `s6_concurrent_indexes_subset`) pass on Linux.
 
+## On the target
+
+`Sources/Foundation/IndexSets/` declares `NSIndexSet`, `NSMutableIndexSet`, `NSIndexSetIterator`
+and the bridge; `IndexSet` (`Sources/Foundation/ValueTypes/IndexSet.swift`) holds its ranges in
+an immutable `NSIndexSet`, which is the object it bridges to. Declared from `api-docs` except:
+
+- `init(coder:)`: its parameter type `NSCoder` is not declared on the target
+  (`Foundation/NSCoding`), as for `NSDictionary`.
+- `getIndexes(_:maxCount:inIndexRange:)` spells its third parameter
+  `UnsafeMutablePointer<NSRange>?`: `api-docs` holds no entry for the alias `NSRangePointer`
+  the page uses, so the target does not declare it.
+
+With the line `Foundation/NSIndexSet` added to `TARGET_AREAS.txt` in the worktree only
+(`make conform FILTER=Foundation/NSIndexSet`, 2026-12-08), 275 of the 282 public probes pass,
+one is quarantined, and six do not build on the target: `compile_NSIndexSet_init_coder`
+(`NSCoder`), `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` (`NSRangePointer`), and
+`b6_any_array_to_indexset`, `b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`
+(`NSArray(array:)` and `NSArray.firstObject`, entries of `Foundation/NSArray` the target does
+not declare yet). The line is therefore not kept.
+
 ## For the implementer
 
 - `NSIndexSet` and `NSMutableIndexSet` are `NSObject` subclasses holding sorted, disjoint
@@ -725,5 +842,5 @@ after the first run (`s5_in_reverse_*`, `e3_enumerate_stop_reverse*`,
 - `NSIndexSetIterator` reads the live set ([OvN], I3).
 - The bridge follows [OvI] (D29, D30) as far as the goldens of B1–B11 agree with it; where a
   golden disagrees, the golden decides.
-- When the classes exist, `Foundation/IndexSet` can declare `ReferenceConvertible` and
-  `ReferenceType` (`docs/spec/Foundation/IndexSet.md`, "Declarations").
+- `Foundation/IndexSet` declares `ReferenceConvertible` and `ReferenceType`
+  (`docs/spec/Foundation/IndexSet.md`, "Declarations").

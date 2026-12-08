@@ -4,14 +4,16 @@
 // the oracle answers of docs/spec/Foundation/IndexSet.md (each symbol's page is in
 // api-docs/Foundation.json). swift-foundation does not hold this type, so the module
 // Foundation declares it itself.
-// Not declared here: the conformance to ReferenceConvertible and the alias ReferenceType, which
-// need the class NSIndexSet (the area Foundation/NSIndexSet).
+// The conformance to ReferenceConvertible and the bridge are in IndexSets/IndexSetBridging.swift.
 //
 // The set is held as its maximal ranges, ascending, neither overlapping nor adjacent; the
-// range view and every index reflect that form (memo, "Ranges inside the set").
+// range view and every index reflect that form (memo, "Ranges inside the set"). The ranges are
+// those of an immutable NSIndexSet that no one changes, the object the set bridges to; a change
+// of the set makes a new one, and every empty set holds the same one
+// (docs/spec/Foundation/NSIndexSet.md, B2, B9).
 
 public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, ExpressibleByArrayLiteral,
-                        CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable, Sendable {
+                        CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable, @unchecked Sendable {
     public typealias Element = Int
     public typealias ArrayLiteralElement = Int
 
@@ -86,24 +88,36 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         }
     }
 
-    private var ranges: [Range<Int>]
+    internal let storage: NSIndexSet
 
-    private init(normalizedRanges: [Range<Int>]) {
-        ranges = normalizedRanges
+    /// The one empty set, which is never changed.
+    nonisolated(unsafe) private static let none = NSIndexSet()
+
+    internal var ranges: [Range<Int>] {
+        get { storage.ranges }
+        set { self = IndexSet(normalizedRanges: newValue) }
+    }
+
+    internal init(storage: NSIndexSet) {
+        self.storage = storage
+    }
+
+    internal init(normalizedRanges: [Range<Int>]) {
+        storage = normalizedRanges.isEmpty ? IndexSet.none : NSIndexSet(normalizedRanges: normalizedRanges)
     }
 
     // Creating
 
     public init() {
-        ranges = []
+        self.init(normalizedRanges: [])
     }
 
     public init(integer: IndexSet.Element) {
-        ranges = [integer..<(integer + 1)]
+        self.init(normalizedRanges: [integer..<(integer + 1)])
     }
 
     public init(integersIn range: Range<IndexSet.Element>) {
-        ranges = range.isEmpty ? [] : [range]
+        self.init(normalizedRanges: range.isEmpty ? [] : [range])
     }
 
     public init<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
@@ -169,7 +183,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     public func count(in range: Range<IndexSet.Element>) -> Int {
         var total = 0
-        for i in firstRange(endingAfter: range.lowerBound)..<ranges.count {
+        for i in ranges.firstRange(endingAfter: range.lowerBound)..<ranges.count {
             let r = ranges[i]
             if r.lowerBound >= range.upperBound { break }
             total += r.clamped(to: range).count
@@ -302,20 +316,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     public mutating func insert(integersIn range: Range<IndexSet.Element>) {
         if range.isEmpty { return }
-        // The ranges that overlap or touch the new one merge with it.
-        var first = firstRange(endingAfter: range.lowerBound)
-        if first > 0 && ranges[first - 1].upperBound == range.lowerBound {
-            first -= 1
-        }
-        var end = first
-        var lower = range.lowerBound
-        var upper = range.upperBound
-        while end < ranges.count && ranges[end].lowerBound <= range.upperBound {
-            lower = Swift.min(lower, ranges[end].lowerBound)
-            upper = Swift.max(upper, ranges[end].upperBound)
-            end += 1
-        }
-        ranges.replaceSubrange(first..<end, with: [lower..<upper])
+        ranges.insertRange(range)
     }
 
     public mutating func insert<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
@@ -338,20 +339,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     public mutating func remove(integersIn range: Range<IndexSet.Element>) {
         if range.isEmpty { return }
-        let first = firstRange(endingAfter: range.lowerBound)
-        var end = first
-        var kept: [Range<Int>] = []
-        while end < ranges.count && ranges[end].lowerBound < range.upperBound {
-            let r = ranges[end]
-            if r.lowerBound < range.lowerBound {
-                kept.append(r.lowerBound..<range.lowerBound)
-            }
-            if r.upperBound > range.upperBound {
-                kept.append(range.upperBound..<r.upperBound)
-            }
-            end += 1
-        }
-        ranges.replaceSubrange(first..<end, with: kept)
+        ranges.removeRange(range)
     }
 
     public mutating func remove(integersIn range: ClosedRange<IndexSet.Element>) {
@@ -365,7 +353,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     // Membership
 
     public func contains(_ integer: IndexSet.Element) -> Bool {
-        let i = firstRange(endingAfter: integer)
+        let i = ranges.firstRange(endingAfter: integer)
         return i < ranges.count && ranges[i].contains(integer)
     }
 
@@ -376,7 +364,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     /// An empty range is not contained (memo, `contains_range_empty`).
     public func contains(integersIn range: Range<IndexSet.Element>) -> Bool {
         if range.isEmpty { return false }
-        let i = firstRange(endingAfter: range.lowerBound)
+        let i = ranges.firstRange(endingAfter: range.lowerBound)
         return i < ranges.count && ranges[i].lowerBound <= range.lowerBound && range.upperBound <= ranges[i].upperBound
     }
 
@@ -386,7 +374,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     public func intersects(integersIn range: Range<IndexSet.Element>) -> Bool {
         if range.isEmpty { return false }
-        let i = firstRange(endingAfter: range.lowerBound)
+        let i = ranges.firstRange(endingAfter: range.lowerBound)
         return i < ranges.count && ranges[i].lowerBound < range.upperBound
     }
 
@@ -401,7 +389,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     public func integerGreaterThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        let i = firstRange(endingAfter: integer)
+        let i = ranges.firstRange(endingAfter: integer)
         return i < ranges.count ? Swift.max(integer, ranges[i].lowerBound) : nil
     }
 
@@ -410,7 +398,7 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     public func integerLessThanOrEqualTo(_ integer: IndexSet.Element) -> IndexSet.Element? {
-        let i = firstRange(endingAfter: integer)
+        let i = ranges.firstRange(endingAfter: integer)
         if i < ranges.count && ranges[i].lowerBound <= integer {
             return integer
         }
@@ -523,24 +511,9 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         range.relative(to: 0..<Int.max)
     }
 
-    /// The position of the first range whose upper bound lies above `value`.
-    private func firstRange(endingAfter value: Int) -> Int {
-        var low = 0
-        var high = ranges.count
-        while low < high {
-            let mid = (low + high) / 2
-            if ranges[mid].upperBound > value {
-                high = mid
-            } else {
-                low = mid + 1
-            }
-        }
-        return low
-    }
-
     /// The index of the first member at or above `value`, or `endIndex`.
     private func index(atOrAfter value: Int) -> Index {
-        let i = firstRange(endingAfter: value)
+        let i = ranges.firstRange(endingAfter: value)
         guard i < ranges.count else { return endIndex }
         let r = ranges[i]
         return Index(value: Swift.max(value, r.lowerBound), extent: r, rangeIndex: i, rangeCount: ranges.count)
