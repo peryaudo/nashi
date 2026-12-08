@@ -250,7 +250,7 @@ Bridging to `NSDate` ([D] says only that it bridges; [OSS] gives the conversions
   `Date?`: `bridge_nsdate_optional_nil`; an array `[Date]` to `[NSDate]` and back:
   `bridge_nsdate_array`. The unconditional member with `nil` has no Swift spelling a probe
   may write (it is reached when Objective-C hands Swift a `nil` it declared non-optional), so
-  no probe reaches it; `bridge_nsdate_optional_nil` is the nearest input.
+  no probe reaches it; `bridge_nsdate_optional_nil` is the nearest input. Answered: A28.
 
 Comparison
 - NaN on either side of each operator, and `!=`: `equal_nan`, `less_nan`, `greater_nan`,
@@ -269,7 +269,7 @@ Comparison
   `closed_range_nan_upper_bound` (0 to NaN: `contains` of 5 and of -1). Both are one step past
   the readings `less_or_equal_nan_generic` records true, which say the check passes on the
   oracle; `closed_range_contains_nan` and `range_contains_nan` are the same ranges with finite
-  bounds.
+  bounds. Answered: A29.
 - Negative zero against zero, the infinities, and neighbouring `Double` values (whether equality
   is exact or has a tolerance): `equal_negative_zero`, `less_negative_zero`,
   `less_or_equal_equal_values`, `greater_or_equal_equal_values`, `equal_infinities`,
@@ -586,6 +586,23 @@ Added 2026-12-08, from the goldens of the 11 probes added the same day
   `timeZone = nil` it reads the default as it is then
   (`nstimezone_default_followed_by_date_formatter_nil_zone` records true): the formatter holds
   no zone until one is set and reads the default at each read while it holds none.
+
+Added 2026-12-08, from the goldens of the 9 public probes on bridging and NaN bounds
+- A28. `as NSDate` then `as Date` keeps the interval: 12.5 comes back 12.5
+  (`bridge_nsdate_round_trip`); the result is `==` to the original and hashes alike
+  (`bridge_nsdate_equal_after_round_trip`); negative zero keeps its minus sign, infinity comes
+  back `+Infinity`, the largest finite and the least nonzero `Double` come back equal, and
+  `distantPast` comes back equal (`bridge_nsdate_round_trip_extremes`); NaN comes back NaN
+  (`bridge_nsdate_round_trip_nan`). An `Any` holding an `NSDate` of -3.75 converts with
+  `as? Date`, which succeeds and reads -3.75 (`bridge_nsdate_conditional_from_any`); `nil`
+  through `NSDate?` gives a `nil` `Date?` and 7.0 comes back 7.0 (`bridge_nsdate_optional_nil`);
+  `[Date]` of 1.0 and -2.5 to `[NSDate]` and back has 2 elements reading 1.0 and -2.5
+  (`bridge_nsdate_array`).
+- A29. A range the client makes with a NaN bound does not end the process: NaN..<10 is not
+  empty and contains 5 (`range_nan_lower_bound`); 0...NaN contains 5 and does not contain -1
+  (`closed_range_nan_upper_bound`). Reading, not an oracle answer: these are the values the
+  witness of A23 gives, true for `<=` with NaN on either side, in the standard library's bound
+  check and `contains`.
 
 ## Where the goldens contradict the pages
 
