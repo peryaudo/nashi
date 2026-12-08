@@ -100,7 +100,7 @@ open class JSONEncoder {
         @available(macOS 10.12, iOS 10.0, watchOS 3.0, tvOS 10.0, *)
         case iso8601
 
-#if FOUNDATION_FRAMEWORK && !NO_FORMATTERS
+#if (FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER
         /// The strategy that defers formatting settings to a supplied date formatter.
         case formatted(DateFormatter)
 #endif // FOUNDATION_FRAMEWORK
@@ -1207,7 +1207,7 @@ private extension __JSONEncoder {
         case .iso8601:
             return self.wrap(date.formatted(.iso8601))
 
-#if FOUNDATION_FRAMEWORK && !NO_FORMATTERS
+#if (FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER
         case .formatted(let formatter):
             return self.wrap(formatter.string(from: date))
 #endif

@@ -518,3 +518,24 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   the new directory `Sources/Foundation/Formatting/`, and that the four properties, whose
   types are value types without a bridge on the target, are accepted in a class with an
   Objective-C name without an attribute.
+
+## Implementation on the target (2026-12-07, in progress)
+
+- T1 is settled by compiling Nashi's `Formatter` and `DateFormatter`
+  (`Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`) into FoundationEssentials,
+  where the enumeration is declared, and by enabling the upstream case and its branch under the
+  build flag `NASHI_DATE_FORMATTER` (`ThirdParty/swift-foundation/README.md`, change 4).
+  FoundationEssentials is now built after the module ObjectiveC, which it imports for `NSObject`.
+  The case of `JSONDecoder.DateDecodingStrategy` stays out.
+- `string(from:)` hands the pattern, the locale with the calendar's identifier as ICU's keyword
+  `calendar`, the time zone's identifier, and the calendar's first weekday and minimum days in
+  the first week to ICU's date format (UTS #35 [DFG]); a change made to the formatter after the
+  assignment shows in the output, as `date_formatted_formatter_changed_later` records ("01").
+  When ICU refuses the settings the call is a trap.
+- The classes carry no explicit Objective-C name: the compiler refuses `@objc(NSDateFormatter)`
+  in a module that does not import Foundation, so their runtime names are the Swift ones.
+- Not probed in this area: the getters before an assignment and after assigning `nil`. They give
+  the documented defaults (the user's locale, the system's time zone [loc], [tz]) and the
+  locale's calendar; `Foundation/DateFormatter` holds the probes that settle them.
+- Still missing on the target: `CGFloat`, which `float_cgfloat_infinity` names (T3 missed it);
+  nothing under `Sources/` declares it yet.

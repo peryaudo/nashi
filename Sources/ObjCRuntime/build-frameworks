@@ -70,7 +70,9 @@ of its own. The steps that need nothing of each other may run at once: the value
 sources and _FoundationCollections, then each module after the one it imports, then each file or
 directory of them renamed into place whole), NashiRuntime and the
 Objective-C sources of ObjectiveC (then ObjectiveC, which imports NashiRuntime), and the
-Objective-C sources of Foundation; Foundation is built last, against all of them. With one thread
+Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
+Sources/Foundation/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
+ObjectiveC; Foundation is built last, against all of them. With one thread
 nothing runs at once and no compiler is given a number: that is the serial build, which
 NASHI_COMPILER_THREADS=1 asks for. After any step fails none is started, those running are waited
 for, and of the steps that failed the first in the order of the serial build is the one the
@@ -127,6 +129,9 @@ VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 # directories below <foundation>.
 NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Internationalization")}
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
+# Nashi's sources that are compiled into FoundationEssentials (value_type_steps), as directories
+# below <foundation>.
+ESSENTIALS_SOURCES = ("ValueTypes", "Essentials")
 # The options of swift-foundation's CMakeLists.txt files (the top one, Sources/FoundationEssentials
 # and Sources/FoundationInternationalization) for a build on Linux.
 # Not upstream's: the iOS version that introduces the declarations of each `FoundationPreview`
@@ -452,7 +457,7 @@ def official_unicode(official):
     return headers, library
 
 
-def value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads):
+def value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads, out):
     """The commands that build the modules of the value types into `work`: a list of stages, in
     order, each a list of commands that need nothing of each other. A module is compiled whole and
     linked by one command, with `threads` threads."""
@@ -488,7 +493,13 @@ def value_type_steps(third_party, foundation_sources, work, swiftc, clang, tripl
     for version, introduced in FOUNDATION_AVAILABILITY:
         previews += ["-Xfrontend", "-enable-experimental-feature", "-Xfrontend", "AvailabilityMacro=FoundationPreview %s:%s" % (version, introduced)]
     # The objects of the C module go to the linker alone: a compiler with -num-threads takes its inputs for sources.
-    for name, linked in (("FoundationEssentials", [word for path in shim_objects for word in ("-Xlinker", path)] + ["-l_FoundationCollections"]),
+    # FoundationEssentials also holds Nashi's own sources of ESSENTIALS_SOURCES, the classes its
+    # declarations name that swift-foundation leaves to Apple's framework build (the payload of
+    # JSONEncoder.DateEncodingStrategy.formatted(_:)); they import ObjectiveC from `out`.
+    nashi_sources = regular_files(os.path.join(foundation_sources, *ESSENTIALS_SOURCES), ".swift")
+    for name, linked in (("FoundationEssentials", [word for path in shim_objects for word in ("-Xlinker", path)]
+                          + ["-l_FoundationCollections", "-l_FoundationICU", "-I", os.path.join(out, "include"), "-L", os.path.join(out, "lib"),
+                             "-D", "NASHI_DATE_FORMATTER", *nashi_sources]),
                          ("FoundationInternationalization", ["-lFoundationEssentials", "-l_FoundationCollections", "-l_FoundationICU"])):
         # The sources use their own newer declarations without a guard, as a build of the
         # framework for its own OS may; the declarations keep their versions for the clients.
@@ -542,9 +553,10 @@ def put(entry, out):
     shutil.rmtree(staging)
 
 
-def value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads):
+def value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads, objective_c):
     """The steps that build the modules and the libraries of the value types below `out`/obj and
-    then put them into `out`/include and `out`/lib."""
+    then put them into `out`/include and `out`/lib; FoundationEssentials after the step
+    `objective_c`, which puts the module ObjectiveC into `out`."""
     headers, library = unicode
     third_party = os.path.abspath(third_party)
     shims = os.path.join(third_party, "swift-foundation", "Sources", "_FoundationCShims", "include")
@@ -558,8 +570,8 @@ def value_types(out, third_party, foundation_sources, swiftc, clang, triple, uni
             shutil.copyfile(os.path.join(source, name), os.path.join(work, "include", directory, name))
     shutil.copyfile(library, os.path.join(work, "lib", "lib_FoundationICU.so"))
     steps, before = [], []
-    for stage in value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads):
-        made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before) for step in stage]
+    for stage in value_type_steps(third_party, foundation_sources, work, swiftc, clang, triple, threads, out):
+        made = [Step(lambda step=step: run(step, timeout), compiler_weight(step, threads), before + ([objective_c] if before else [])) for step in stage]
         steps += made
         before = made
 
@@ -680,14 +692,14 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
     # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
     # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
-    if earlier is not None:
-        steps = taken_value_types(out, earlier)
-    else:
-        steps = value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads)
     runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
     objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
                               threads, runtime)
-    steps += runtime + [objective_c_module]
+    steps = runtime + [objective_c_module]
+    if earlier is not None:
+        steps += taken_value_types(out, earlier)
+    else:
+        steps += value_types(out, third_party, foundation_sources, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
     steps += compiling(foundation_commands)
     # Foundation's Swift classes take closures from Objective-C as blocks (RunLoop, Timer), and the
     # driver does not name the Blocks runtime itself (toolchain/README.md, "Left open"). The

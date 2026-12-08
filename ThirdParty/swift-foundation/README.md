@@ -159,3 +159,12 @@ Foundation: the directory `FoundationEssentials/NotificationCenter` (upstream's 
 left out, removed on 2026-12-08, since Nashi's module declares the class and shadows this one;
 `NSDebugDescriptionErrorKey` is `public` instead of `package` (`Error/CocoaError.swift`) and
 Nashi's module declares it no more.
+
+### `json-date-formatter`
+
+The case `formatted(_:)` of `JSONEncoder.DateEncodingStrategy` and its branch in the encoder
+are compiled under `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`; the
+build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compiles Nashi's
+`DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of the case
+(ADR-0086).
+`FoundationEssentials/JSON/JSONEncoder.swift`.
