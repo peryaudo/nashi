@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_intersect_overlapping",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bca3a1400bc714e68883f29d6bc5c5fe1526c305e735309e2119648f3c06335"
+}

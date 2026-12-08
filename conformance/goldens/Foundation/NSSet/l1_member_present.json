@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/l1_member_present",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcbff1bbb669e656a5e0c02aa85108593c77345aaf80b148806ad901dfa1c14d"
+}

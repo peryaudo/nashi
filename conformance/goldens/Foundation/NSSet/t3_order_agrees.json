@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/t3_order_agrees",
+  "records": [
+    {
+      "key": "agrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d6f760ea992dea10e85c05d37ca9196bb4d8ad615d23562ab12326bdc5fc2df"
+}

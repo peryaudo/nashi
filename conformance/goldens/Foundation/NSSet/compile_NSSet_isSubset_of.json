@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_isSubset_of",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a0e9b380ceb64b33613079c668f7c121ed675564c27beb3252272c4a3893290"
+}

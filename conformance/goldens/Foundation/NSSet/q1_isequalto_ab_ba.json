@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q1_isequalto_ab_ba",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c8d27f975767175036ff10c785bcb46dba65396805072d046300bd017ff43d1"
+}

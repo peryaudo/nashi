@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z5_debug_description",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<null>"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [60, 110, 117, 108, 108, 62]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2b5c5981d344686bc92944e705cb34c5c2fb2f9e7551c64eb36406d0d1c921"
+}

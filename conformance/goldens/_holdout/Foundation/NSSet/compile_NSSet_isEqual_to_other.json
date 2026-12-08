@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_isEqual_to_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "461e9a8c3c0afa20c41ef775dfa1c3fd38fba461e28fa1ac0de4db5279376ebd"
+}

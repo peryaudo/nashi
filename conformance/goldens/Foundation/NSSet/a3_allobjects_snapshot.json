@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/a3_allobjects_snapshot",
+  "records": [
+    {
+      "key": "kept_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3d4251ef610cf3397b3697a78fe7952cd95bf569cc4d30d66de3baada4ca488"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a1_strings_for_in",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "645cbae81d6dadf87fd76c6ae1d87517f1118d23a2a7373ca10bdf4dd3120e8d"
+}

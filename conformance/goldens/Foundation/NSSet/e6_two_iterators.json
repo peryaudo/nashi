@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e6_two_iterators",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8223bd0dc7614e07b8172086b98b97d650e6602f47baf46ce1148992ec64a3"
+}

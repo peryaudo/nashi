@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k6_mutableset_set_copyitems",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e51069e3e87e74af63527d02448ded1f8ffc972b4c63ddd617735fba930c5c00"
+}

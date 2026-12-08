@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_numbers_ascending_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "8", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a9e982c82472bbac553e96d326205c57aa9ea43a34194dcb8e320682e3e6565"
+}

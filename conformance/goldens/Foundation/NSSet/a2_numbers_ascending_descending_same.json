@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_numbers_ascending_descending_same",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d437f7190555fe6eef45feae260d6fd969f5b3e311b616788478049de7ab36"
+}

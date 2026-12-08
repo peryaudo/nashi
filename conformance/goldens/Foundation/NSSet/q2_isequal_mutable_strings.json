@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q2_isequal_mutable_strings",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6de559092e7da8d2218f4842414b7076383dfd94dbd7a65dfe28a5fcbf39ee1c"
+}

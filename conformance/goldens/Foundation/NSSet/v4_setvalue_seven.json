@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/v4_setvalue_seven",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [7, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66b3139792f2ad9b2ce8942af598b958cb849397eb2493d2bbffe102b78a37bc"
+}

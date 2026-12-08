@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q5_copy_immutable_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd8a2de0994775116d2ecb3619fdde09d6cb2a02df9f1cea2489878d4947ae9d"
+}

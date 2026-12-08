@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSMutableSet_setSet_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6781a0cd17d66fff80b2acc6d997093093934b9715221aaf76dea6185d91be7c"
+}

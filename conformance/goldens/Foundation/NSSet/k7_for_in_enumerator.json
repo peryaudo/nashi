@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k7_for_in_enumerator",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d85eb6819f1c1d71c7d6997f087318b31ec930ded83eb3003c1288455fc9a5"
+}

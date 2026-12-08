@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c8_objects_three_strings",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "766849d4c8f101958e243d62faf8b623f1c096780a2147d6fa2006783d0c5c01"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b11_anyhashable_vs_anyhashable_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "deed625cd3dee672f235e2caf88ebfe0d6ed2ebd42586e7f1d470c8abc4924f1"
+}

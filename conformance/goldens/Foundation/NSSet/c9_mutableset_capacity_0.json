@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c9_mutableset_capacity_0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f484532e5f705eefa3ccc3e14e8b80be0fdf41de85dae30de0d4d8a575997ea"
+}

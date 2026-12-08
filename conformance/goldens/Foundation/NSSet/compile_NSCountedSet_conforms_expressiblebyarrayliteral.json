@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSCountedSet_conforms_expressiblebyarrayliteral",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60fbd2b213d7abb3c598314568eef16a671571bcd2edba2bc93965fd25b92dab"
+}

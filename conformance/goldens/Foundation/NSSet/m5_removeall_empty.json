@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m5_removeall_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "342230a70083b5b121849b91f919ef0afed42060e6e1ebdbe1c1c1e9b15eb6b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k6_countedset_objects_counter",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d7133ceb8842e0c663535caa7f37cc353e270f242c38e2985389148b4abd260"
+}

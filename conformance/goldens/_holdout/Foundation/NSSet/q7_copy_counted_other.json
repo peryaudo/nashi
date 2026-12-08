@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/q7_copy_counted_other",
+  "records": [
+    {
+      "key": "is_nscountedset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_for_b_after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e4e0528bbf9cd8d5683234b51291a6a9b25f0c58080489a52e16f3abfb6f267"
+}

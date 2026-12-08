@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_allObjects_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d228376aece816b2ddd70ac62cdaab39ac88856a004b1c409028f950e5b01849"
+}

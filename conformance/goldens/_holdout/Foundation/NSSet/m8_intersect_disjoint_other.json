@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_intersect_disjoint_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b471074e2aea6968c3e8293af974581c88039053f17d7cdb85ef0abf2c72330f"
+}

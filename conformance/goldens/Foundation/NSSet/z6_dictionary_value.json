@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z6_dictionary_value",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa07c14f5a6af0411831a0a0c6b6993b4de082bca31ea5b3b1cafa41b8612799"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m6_addobjects_empty_array",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d7fa20e3fa2aaadce7eb3dbd5d5ee557d944883f99c490870705fbe26fdcd7"
+}

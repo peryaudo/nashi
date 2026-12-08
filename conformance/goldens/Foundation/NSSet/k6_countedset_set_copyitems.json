@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k6_countedset_set_copyitems",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bea82bdbb4149ee581448c3f59ba2ab99917c276df5a938e0fcc082f92e57235"
+}

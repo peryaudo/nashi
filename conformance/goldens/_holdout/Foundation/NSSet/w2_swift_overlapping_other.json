@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_swift_overlapping_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["p", "q", "r", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "512691c8ddcebdbe6a55f07b54151226ee21bdd56ddb512d5569350bd2b32494"
+}

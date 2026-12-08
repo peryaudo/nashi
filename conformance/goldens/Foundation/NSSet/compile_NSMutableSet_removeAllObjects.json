@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSMutableSet_removeAllObjects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3caceefef073ce5789304f6173ac54def7050b63d649f15ca5a2ff19ae289e53"
+}

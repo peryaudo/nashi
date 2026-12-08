@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l7_double_after_int",
+  "records": [
+    {
+      "key": "count_for_double",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a7fcc4a83eebcc154f06c06714343346ab1e4b7b69a47242dcb93169f3863f6"
+}

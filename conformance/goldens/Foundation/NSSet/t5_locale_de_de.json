@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/t5_locale_de_de",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    1.234,5\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 49, 46, 50, 51, 52, 44, 53, 10, 41, 125]
+    },
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b09c912aa6de9c8f4dddb331fc753232c5b2194c3ea156f9f3a2e151168fd4b"
+}

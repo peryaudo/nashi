@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c10_two_empty_nsmutableset",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8748deec3bf63d081b116faaf0fe026bc49162c2051613218f771553bf91360e"
+}

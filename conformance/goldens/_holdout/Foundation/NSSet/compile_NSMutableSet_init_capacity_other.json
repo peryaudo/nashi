@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSMutableSet_init_capacity_other",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b64d753632be827d22167aa0cb3ed4e788058fcb5ecc629dcbab571da42b075"
+}

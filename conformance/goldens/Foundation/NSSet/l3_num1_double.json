@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_num1_double",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dee6cda347eb3ed658fb4a65ebdc1233499431c5018bf89c8a97f81f9c4fcd87"
+}

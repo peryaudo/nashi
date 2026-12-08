@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k10_union_nsset_forced",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c917017eb6fad68da6c389f3fb48648086be953ca7a2324e095602c8d9b3a1a9"
+}

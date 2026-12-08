@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k2_literal_mutable",
+  "records": [
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf0843a0eda9cb4c22dbb61ecbecc1bbb831fc630dc863376a554dc083727ccb"
+}

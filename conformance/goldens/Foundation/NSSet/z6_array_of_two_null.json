@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z6_array_of_two_null",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57525bdeea17e1f7f839b8332d6333404ce339ade7c0f27700514a88b3a6993b"
+}

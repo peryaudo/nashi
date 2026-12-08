@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e8_passing_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed8526e8b5734b9585a88788b8ed1f233a92f8468744c560c869f945e4fbbdf9"
+}

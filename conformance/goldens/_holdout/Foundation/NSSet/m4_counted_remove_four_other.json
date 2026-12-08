@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/m4_counted_remove_four_other",
+  "records": [
+    {
+      "key": "count_for_k",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c4ad041e5a50983385256a604a436f8330683a59fd65b3671842612c9aaa67e"
+}

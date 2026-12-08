@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q4_hash_counted_vs_set_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961d57126e2d40bc232aa39722f64fb635505545c784c1a4b0e649bfcc02be14"
+}

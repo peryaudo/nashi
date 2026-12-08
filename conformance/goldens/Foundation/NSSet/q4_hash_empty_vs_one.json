@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q4_hash_empty_vs_one",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e3922cf6a85a387d42f227266d20a5a9900e3bb71e58add5bf6d1f61076f9b"
+}

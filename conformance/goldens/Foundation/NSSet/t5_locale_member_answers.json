@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t5_locale_member_answers",
+  "records": [
+    {
+      "key": "shows_locale_text",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shows_plain_text",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdc485cec4de4439ae66906d3431d19b6a107c79b4241db410d3efdac4406d43"
+}

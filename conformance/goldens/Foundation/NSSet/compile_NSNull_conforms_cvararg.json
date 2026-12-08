@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSNull_conforms_cvararg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74664146902e51e59018606c43a7d2aa9b5682e5be5d8e44c15a3f886bf4ff52"
+}

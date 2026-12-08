@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e6_for_in_counted_other",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9bdc632b1d167d4f4686dd1021570d684ff625fbd82633a224ae92ded46450"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e4_enumerator_counted",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b9dbc9a822b10fe2142f21e43fab2b4da3ef6860d48f007ee2e7afe4a0eb65"
+}

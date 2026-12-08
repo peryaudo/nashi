@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c2_object_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7db76cc45f9dc7e5a26d267f485abb543d5109eb79c83c67216e2302168ba7a"
+}

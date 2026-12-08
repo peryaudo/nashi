@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k2_literal_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5abf822761cea225d1473fcf89d756180f2141e6f01d8656b2ad96e1d203c68b"
+}

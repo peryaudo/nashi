@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/x3_counting_words",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "the",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "and",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cat",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dog",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71de6a77a4fb32407d8526927ba7c2ded7810ec33bc7582c240b4d7a4fd87bf4"
+}

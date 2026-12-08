@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w3_adding_mutable_receiver_changes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e14d3a9495e010f116edb051a76d8cde618b367fa194e04351aba65e854af156"
+}

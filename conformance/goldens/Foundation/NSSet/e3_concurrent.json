@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e3_concurrent",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b75fb7cfde780e023ff2aba56470bf4dd1e3d0b1768f5a124c54fe6376f5ad3"
+}

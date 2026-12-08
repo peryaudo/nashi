@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q1_isequalto_empty_empty",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c84973544064988a989e0d538dff62b0c22ae57ac70f16e0e3f50358ebf882e2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_conforms_nsfastenumeration",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f79a3d133b642b965302fed73b557da62dbaed487a5b71b96a65840156e0a2c"
+}

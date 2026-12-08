@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSCountedSet_init_array",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf87e7576541ca083270f05794c7e731d224e0c001544ffa26dc8e13ef41d09"
+}

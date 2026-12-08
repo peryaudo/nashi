@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k8_contains_where",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f28accf7d1c291538554e11a6a6dcc314ba66011775996a35c9aba4dddc5138a"
+}

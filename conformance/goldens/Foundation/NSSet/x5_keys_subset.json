@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x5_keys_subset",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c25fedc4c9f8db80d69f42eb6eee15c0604dab01192addbe6a3fe659ca90ffec"
+}

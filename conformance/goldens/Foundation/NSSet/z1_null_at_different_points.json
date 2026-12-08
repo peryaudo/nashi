@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z1_null_at_different_points",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56bc650e22a454b12e269432ce51852b64145b49829f682f0ba6d80b69dd9e2f"
+}

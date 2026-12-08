@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k9_adding_type",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ab66f30fe4dbd2402bebcf637b25501a7db228d5bb0178cc980ee317897f7c"
+}

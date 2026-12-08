@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z5_interpolation",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "<null>"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [60, 110, 117, 108, 108, 62]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "652956c3f176ab4d51ca433fe4751f5137cd6211421df0f03855e84b953c42c4"
+}

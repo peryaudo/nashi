@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c2_object_mutable_string_identity",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "any_is_object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c86f538d62593c0d0ef0322eea8cdb272fef65751f124693008f5e0952d530f"
+}

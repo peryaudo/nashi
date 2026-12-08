@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q1_isequalto_one_string",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "658a0e7b8e4a38c72a2b2c90a76a2da1f1ef6e2518692a8c0b12077f5897e1f4"
+}

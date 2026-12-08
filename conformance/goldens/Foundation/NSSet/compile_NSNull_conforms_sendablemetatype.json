@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSNull_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fdc3a7d22f42c819b43549462df8f8e12f4c1c0b6ff705f61a0325ccabce5e9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/v1_value_forkey_three_other",
+  "records": [
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63683104435b50f9e560b82367512b08f314ebf1bc04ed8b764bfc0fcb81289e"
+}

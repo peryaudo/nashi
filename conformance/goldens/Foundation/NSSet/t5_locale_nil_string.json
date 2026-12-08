@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/t5_locale_nil_string",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8434f2ccec0d0c0b340a4c2f1eeea83b555a73150e8f876cc147773ee27c59c"
+}

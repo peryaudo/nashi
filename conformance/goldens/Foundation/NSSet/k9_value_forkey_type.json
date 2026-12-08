@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k9_value_forkey_type",
+  "records": [
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e54f7d1388c736414a1155a087c08a9c2820a0d9c2766988a338d5127cf59229"
+}

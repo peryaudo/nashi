@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_num1_swift_bool",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1a6e5802af4a0e00c6e4beeb62365c5e69cae1612d89394f02d4649ef7686d3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z7_any_is_null",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98988af527b11e4148c64aa3ec66fb01e94cede16d3f7d704e75eafa156a30cd"
+}

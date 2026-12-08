@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c5_buffer_count_0",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c865285313b8bada42b6596a46d67bd2d24c7e5751a29a78507860f2af83a5ff"
+}

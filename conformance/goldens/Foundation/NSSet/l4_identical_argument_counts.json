@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/l4_identical_argument_counts",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal_calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f9cc66c779fd81fe84618daace555a264f159b26c1440469a171f2076b9ea47"
+}

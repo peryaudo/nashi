@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSNull_conforms_nssecurecoding",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0780050d59aa995e725b80eb6da2699e43e6bc4ea6aa08d7582eeca62964414"
+}

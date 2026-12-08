@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m3_remove_absent",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a7bece9108932c8e3f923e69442b6e7b58ccfa8526a766768243e6aaafa4a1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x1_sorted_allobjects",
+  "records": [
+    {
+      "key": "texts",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acac0f18c7679a83c160ffb698ccf6eafb785ff4c28bad6a0bf5284f652ff794"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c5_same_object_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f770d04d7c6b03a186946ca4bde6002c452d3227248ce5840103c871d1e9b89a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b3_double_as_int",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "691f1d7b241490d957402b37f136d6a2ab4df1773174f1e7eac21b4afedae30f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l1_contains_present_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "314a95562e687cb9f749ab3b085a15125f89b1f267fba1b92c3045847da1ca07"
+}

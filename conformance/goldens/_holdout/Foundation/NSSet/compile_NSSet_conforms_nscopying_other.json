@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_conforms_nscopying_other",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1642b9a3b3f66ad45bd040d3e2413ce4bb94082c98f964d233e343981f6f7564"
+}

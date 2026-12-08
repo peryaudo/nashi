@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c13_struct_not_hashable",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7792bf51f40b9a156f0081f508b90199b027d4cfff61d01ee44bfe8c575e93ab"
+}

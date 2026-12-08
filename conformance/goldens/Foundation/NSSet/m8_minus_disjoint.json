@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_minus_disjoint",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a949d049c513a25eeae007ba31628de4b2f33d819b9b9a0be94e6e9de3b8775b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z3_hash_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2d597d1907cc0c46717294c85a277973c641ed16bd9580e7c527e0dda8548dc"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_space_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    \"hello world\"\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 104, 101, 108, 108, 111, 32, 119, 111, 114, 108, 100, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b92bc4a5a02592c3e7520b9096e3ed161a6d5582f6a833beb7a82c7cc71bc2a0"
+}

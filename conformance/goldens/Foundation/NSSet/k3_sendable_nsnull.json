@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k3_sendable_nsnull",
+  "records": [
+    {
+      "key": "sendable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f01e7e1af0ff541f411d59f3989b9709c07fb5ac6ed62a2235c70a62b17cc14"
+}

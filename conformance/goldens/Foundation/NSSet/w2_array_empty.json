@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_array_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e7cd7935a33cbf70d7ed9fc7325c75cd7d1013606d988147faf86e719772ba4"
+}

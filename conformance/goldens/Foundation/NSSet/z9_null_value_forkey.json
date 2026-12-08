@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/z9_null_value_forkey",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b686733bae5ceb91d22ceccc66a454a19f8838c3988c3b965576094ffd3eb3ea"
+}

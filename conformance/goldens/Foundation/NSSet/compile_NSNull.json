@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSNull",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5a9d1e373da7f42b92ec7fa6b819f8e4fc790a0b0e481bb3995e9bd26b48faa"
+}

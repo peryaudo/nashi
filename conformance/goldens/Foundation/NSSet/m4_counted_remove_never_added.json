@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m4_counted_remove_never_added",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49d2847342b42350b48a7b3440228827327a4ce4668ee6a304bec70b088aa8a4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_e_acute",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    \"\\U00e9\"\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 92, 85, 48, 48, 101, 57, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acbaf01ab678e0d021cd674703aa110563524303bc0be4fa97e460a7bcd1d4df"
+}

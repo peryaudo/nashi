@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/l1_member_empty_string",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41b4f8ecd3250490b532e5e4a77bd98419799b5f6acef7f7ea2f4d3cb48dfb1a"
+}

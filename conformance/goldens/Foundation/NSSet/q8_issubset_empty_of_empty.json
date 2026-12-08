@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q8_issubset_empty_of_empty",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cabbb50ec48188b54d539b2391c6f2fcf4addd19523da0edd38b42a3baabc1b2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q1_isequalto_one_bool_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81fb6524b249a4ed3922a9cce905aab6d155067b11d6fe6677c8340f0e75f68e"
+}

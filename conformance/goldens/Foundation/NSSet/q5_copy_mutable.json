@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/q5_copy_mutable",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "member_is_original",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "776e8f1bb49d9d2df2be13d8991490a76f8d12a5025f4042f578afcd82f118d4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m3_remove_double_for_int_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14830f363e9daa378bfb54e8571b2f429d21d56f871e1a9d3ab1f0994942e3d5"
+}

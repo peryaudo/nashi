@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b7_contains_double_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "422be7ea8e2f421c93730d5f2b73517c1ad041067bc755c776f7806e57ffde33"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w1_adding_null",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "contains_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc5aea1e33a0a0f6d9934df22319f8e6971ad8445ba020ac97ccadacd906cc2"
+}

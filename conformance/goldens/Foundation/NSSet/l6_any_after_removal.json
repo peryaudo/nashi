@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/l6_any_after_removal",
+  "records": [
+    {
+      "key": "had_any",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "next_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "next_is_member",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "next_is_removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f58acfb75a35911f20f5d3d5007691ae8299136c3cd1f2f7880a52917092fc1"
+}

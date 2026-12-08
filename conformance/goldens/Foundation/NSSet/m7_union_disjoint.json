@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m7_union_disjoint",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d41653dd6ff64951e03cfb702079d205bfda952afcf665e940a32e5cee093ad7"
+}

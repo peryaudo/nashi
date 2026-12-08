@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c7_copyitems_false_other",
+  "records": [
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "member_is_original",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d57a68e1d09ca729ef9110defc389c53f0eb238631ac860311aa492400fbd80"
+}

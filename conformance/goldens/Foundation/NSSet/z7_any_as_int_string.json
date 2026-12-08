@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z7_any_as_int_string",
+  "records": [
+    {
+      "key": "int_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba4caf0f4840e09befecfbf82ea8837b3dfaee105da7ae9c87f2b561b571f50"
+}

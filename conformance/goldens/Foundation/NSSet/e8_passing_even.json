@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_passing_even",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffa16a71759402bc6c2fd07ee6e90448f00880e70cfe65698be8f1309d978672"
+}

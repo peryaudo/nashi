@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l5_equal_integers",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e4f9f43cba5b95b44c84595bdda45178c53ae2812982fc85739986595f09b61"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m3_remove_present_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf823017652da7988e3331550862e9e5072b943911a6ee323cbd3efe6e0f8f23"
+}

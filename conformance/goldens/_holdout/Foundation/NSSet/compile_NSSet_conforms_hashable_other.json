@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_conforms_hashable_other",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d97f2b120dfb3d5d06ed8e766f66638aabda459e3c5a6c56c2f05a890a642184"
+}

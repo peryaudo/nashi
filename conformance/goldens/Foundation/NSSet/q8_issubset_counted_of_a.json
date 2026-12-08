@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q8_issubset_counted_of_a",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b301277b2a1dd852ac62452438b060d8ce31bd20b53016821e5e7622d49de8d5"
+}

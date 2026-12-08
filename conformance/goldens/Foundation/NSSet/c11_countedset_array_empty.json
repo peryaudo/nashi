@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c11_countedset_array_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ab2e6775aa189a046764c77d7144a7a8add853ad6505c14a343b40864b8177"
+}

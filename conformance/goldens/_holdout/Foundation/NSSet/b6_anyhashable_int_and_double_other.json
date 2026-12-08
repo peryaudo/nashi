@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b6_anyhashable_int_and_double_other",
+  "records": [
+    {
+      "key": "swift_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cea83d7d925296661dda2a9b6fb905c988f9a11aada618babf4c6d427b64394"
+}

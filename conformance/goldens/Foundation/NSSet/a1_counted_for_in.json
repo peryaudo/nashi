@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a1_counted_for_in",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d7c429fa44b8ed98fc58fd0c845fd7c6e82fbd6677280167236df2c556ca120"
+}

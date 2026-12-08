@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_minus_overlapping",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fca3d8d0b29c5dd256eabfa545ae97bb3dbf5b0608ef43ac0f06ee18b84aeb5f"
+}

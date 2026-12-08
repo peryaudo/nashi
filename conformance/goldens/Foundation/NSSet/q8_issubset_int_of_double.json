@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q8_issubset_int_of_double",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e2f5f8f0db42b17b3d9da8757c4906727ca99ab583b5e43f8dc57fbdcbf6d13"
+}

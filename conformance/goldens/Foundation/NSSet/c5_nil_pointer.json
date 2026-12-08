@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c5_nil_pointer",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83d42a23d1df1f5b5cd96b3ada6c6a6606b88278520d621facee7c389584d08"
+}

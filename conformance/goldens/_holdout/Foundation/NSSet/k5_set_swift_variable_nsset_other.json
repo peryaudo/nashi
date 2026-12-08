@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k5_set_swift_variable_nsset_other",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de31ba9bf54ffda1a116a2e4b0e99202b19c2fd89e0ea6e03f2315a0db2504b"
+}

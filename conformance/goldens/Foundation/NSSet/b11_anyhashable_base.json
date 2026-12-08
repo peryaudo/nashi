@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b11_anyhashable_base",
+  "records": [
+    {
+      "key": "base_is_nsset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_is_swift_set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50fb9edcacf4ea170ac24aa677bbe72630c57d64b07cd4dacacaf318b9d9c84f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c3_literal_equal_boxes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "holds_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holds_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4a1ea22146af07da033a1be6e3f6cfb86e8dd538107b0abdf76ad9470259b05"
+}

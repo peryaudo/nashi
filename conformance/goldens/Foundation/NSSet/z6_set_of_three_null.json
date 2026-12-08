@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z6_set_of_three_null",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c8cdefaeb313a7432313ce943fce25088c90c714fac2eeb363d47fb95eb5e12"
+}

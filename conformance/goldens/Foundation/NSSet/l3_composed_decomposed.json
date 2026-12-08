@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_composed_decomposed",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961fd8254bb50ddc899e136aebc07eda4b601f03c0c2181878ff52b940c33bd1"
+}

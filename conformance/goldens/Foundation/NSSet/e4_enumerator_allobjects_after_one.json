@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e4_enumerator_allobjects_after_one",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "next_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41eec063fadb21a7ca7c6ebfddd121d17350e27abf809c333ed9675c5d053263"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k6_mutableset_array",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be51ba813c4487d7490393422f9a31a21839aa31da2f33048adb78ae76b2773b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b3_int_as_int8",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58f3473da749530a11768f5f8fd61497c1fa44542896d55b7788b5a5856432af"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/compile_NSSet_enumerateObjects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4521ee7dc52f4c54760a5bb2ad313381fea1fab7c56ecf00ee05949b1d61ad43"
+}

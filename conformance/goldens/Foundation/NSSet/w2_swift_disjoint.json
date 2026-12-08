@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_swift_disjoint",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c", "d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63a4e23a278c7304682577f30e8c12d19154d1e18e9fe7ba9b656b9b55a4b3a5"
+}

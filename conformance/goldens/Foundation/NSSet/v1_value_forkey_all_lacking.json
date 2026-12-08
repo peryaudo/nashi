@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/v1_value_forkey_all_lacking",
+  "records": [
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5c8ac634db55906ab95479e4c048c0c2aaf2d97f9350d7a0613235434587d92"
+}

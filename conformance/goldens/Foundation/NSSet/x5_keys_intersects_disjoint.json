@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x5_keys_intersects_disjoint",
+  "records": [
+    {
+      "key": "intersects",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4f0e72e38daf29fb388e65be2fedcade9daf96f75573688d7e7ab802d9fb6a5"
+}

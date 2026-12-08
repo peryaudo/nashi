@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/m12_member_hash_changed_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains_changed_object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_old_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_new_value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c60c3c16f4323894289bd257baa16a1b6f6b304bd5d566a4d1d59be84aae006"
+}

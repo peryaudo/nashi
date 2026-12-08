@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e9_passing_counted",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aaca7459bec83163aeb712f95ebf6db178f1e161ed540c60315599fb0fd8a84"
+}

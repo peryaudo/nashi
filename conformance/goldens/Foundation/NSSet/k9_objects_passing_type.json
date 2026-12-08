@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k9_objects_passing_type",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9aecaa4615f79ce90b87b1b3f3d7e7a8650b157463b669c43636aa50272dbe6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l6_any_twice_same",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fee3eeb75ccc83831b9630def9716fd44f5f186284591108b80c53fc122ac6af"
+}

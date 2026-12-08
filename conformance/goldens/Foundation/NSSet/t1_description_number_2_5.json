@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_number_2_5",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    2.5\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 50, 46, 53, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a805dbc055414a1586251018ef4ccca0fda9fdfdd75eec6fdd8568a4e072e1bc"
+}

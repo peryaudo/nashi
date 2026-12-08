@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/l4_colliding_argument_counts",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "member_hash",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "member_equal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "argument_hash",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "argument_equal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be5a0cae4a33b5d4d468e8d76cd194e6bfca7ecf68743348b6ec826fbba54f84"
+}

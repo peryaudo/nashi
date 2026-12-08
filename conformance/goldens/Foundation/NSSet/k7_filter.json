@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k7_filter",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6be0859e2a5f53dfe3d94954a63973b5cc9dd4d5808775bf648dea3e55c06274"
+}

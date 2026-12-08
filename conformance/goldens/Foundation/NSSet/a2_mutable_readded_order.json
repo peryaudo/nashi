@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_mutable_readded_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["5", "1", "6", "2", "7", "3", "8", "4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "460e74c281507379946a13d482e9c446a695ac8d88bb8e8838b50af0b82f9cf0"
+}

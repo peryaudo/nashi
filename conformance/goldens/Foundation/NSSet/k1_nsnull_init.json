@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k1_nsnull_init",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c9489e986b060b54dbbeaab333f6b9505a37628513d34189dfee27c848a1c4d"
+}

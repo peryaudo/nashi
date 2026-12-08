@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a3_allobjects_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bbbd2d57d7b9d2dcd4a19f78f2543f0eec0ad613263594d8052142fb08cccca"
+}

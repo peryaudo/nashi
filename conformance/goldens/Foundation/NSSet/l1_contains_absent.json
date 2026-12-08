@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l1_contains_absent",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4bfbd058998e274cad36c7425a578fbfc8dd032e1cbe16da164eaf791ab56e3"
+}

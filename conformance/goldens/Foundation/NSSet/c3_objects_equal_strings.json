@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c3_objects_equal_strings",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "holds_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holds_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17bdcbd9d877f34b92cbf85e4611d8947a0be43568b591207ee43d77e5709581"
+}

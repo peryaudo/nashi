@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c4_string_mutable_string",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "390add4c922cd2438a2c35a19a8cd8f5769644b04d532e7a334c8f416e352188"
+}

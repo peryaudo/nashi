@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l7_equal_not_identical",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04486f35c2dfdb90ea44d92c0d9d501562f43810c01f2915ca253b4bf8b222aa"
+}

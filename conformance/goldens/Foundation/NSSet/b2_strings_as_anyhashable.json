@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b2_strings_as_anyhashable",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f5567fcba0d87d483c18c647a26533eeb742f4b9a4bb67870fb7e1402ad086b"
+}

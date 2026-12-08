@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k11_supports_secure_coding_nsset",
+  "records": [
+    {
+      "key": "supports",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e96a7804968096d06cb5d5bd9b5cb96309e4d25546c3270df04d181b5529244"
+}

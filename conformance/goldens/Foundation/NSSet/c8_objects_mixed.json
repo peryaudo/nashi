@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c8_objects_mixed",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e62bd1366a3aedc7c588619645cbf265025a75a7df34939d43b41a98aa01ae7a"
+}

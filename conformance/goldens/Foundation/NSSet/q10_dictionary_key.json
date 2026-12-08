@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q10_dictionary_key",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "053221be4df6862dab643bdcf528f5457ce239eb30d99a43ed4dac9b5672b9be"
+}

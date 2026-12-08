@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/t8_mirror_mutable",
+  "records": [
+    {
+      "key": "display_style",
+      "kind": "value",
+      "value": "set"
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5370f99db70431cc21b13c758ba943acfd6cf5540884441d6292c89cf33c7b5d"
+}

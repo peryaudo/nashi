@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k4_objects_count_pointer_nsset",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1d55f31600bf84059f51fa9c5ba55d0be956abfb1a7dc24569dfaf59fe182f9"
+}

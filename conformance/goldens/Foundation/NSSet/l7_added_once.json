@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l7_added_once",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33a2631fc3d3db717a97822c6d6aaaadb206a6f3fae758ff7405ecdf8484425a"
+}

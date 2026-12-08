@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b10_isequalto_swift",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b24548f796f5e0c61c627b871d14544ef1dbbe4edcc23e22e73e14374693e2fe"
+}

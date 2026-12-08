@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/v4_setvalue_nil",
+  "records": [
+    {
+      "key": "lacks",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae45ba43a45f1968d4684355e62c4997fc837e35407f71f47d115a46cf5efbb"
+}

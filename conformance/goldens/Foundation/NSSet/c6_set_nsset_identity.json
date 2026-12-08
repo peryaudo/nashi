@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c6_set_nsset_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e057bf3f679c5dcd2ce8bebcb605c8370db854c80513470246234b8c0953c0c3"
+}

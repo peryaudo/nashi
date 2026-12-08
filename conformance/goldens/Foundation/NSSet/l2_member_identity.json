@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/l2_member_identity",
+  "records": [
+    {
+      "key": "is_held",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_argument",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6eb5688be066d5a7a0b7ebdf8926e99d4bdcfe866c62a00857397cbbd9fbca1"
+}

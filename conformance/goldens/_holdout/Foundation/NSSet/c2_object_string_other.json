@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c2_object_string_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": "zebra"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57bef6953f317cb6f9d3c721a63ee37c4d4892a76a34cae8146d56325a9cb420"
+}

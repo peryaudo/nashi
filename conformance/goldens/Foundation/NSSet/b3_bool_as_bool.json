@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b3_bool_as_bool",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15fe0b97ef5e663dca5ec2db647cfd6dbfa6e241ed226e21a9b09746ce996925"
+}

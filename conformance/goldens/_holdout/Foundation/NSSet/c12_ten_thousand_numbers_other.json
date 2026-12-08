@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c12_ten_thousand_numbers_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 10000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5925a27af30f307b7be692da7fe10380f3c9b552cfa109b72f8c3676d447383a"
+}

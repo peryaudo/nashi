@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q2_isequal_array_same_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aca4bebaaff49e2a04347e06a6d2631dcf51a42cb637f7ab85c22bd454dadb8"
+}

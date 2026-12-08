@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c11_countedset_set_swift",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f1670a3daa76b0da617dd37af75cb77e45e3fbaa157b97d6df5343066d68960"
+}

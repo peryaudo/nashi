@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/w4_adding_double_to_int_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "as_int",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "as_double",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce3ee9481ee8bff7fcf230e018e1fb57d367c3b6e5954b79a662d67f8fe24a24"
+}

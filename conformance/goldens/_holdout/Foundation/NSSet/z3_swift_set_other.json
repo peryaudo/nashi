@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z3_swift_set_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7582f581edc60a882f58169179612d5361a2b0bc71b624fa0c7dfcd748c46bc3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e1_enumerate_five_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [20, 21, 22, 23]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffa3e2200dd2665c2fb2b84408f01ad33908bbf64672613066781ce0f6f51a2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c11_countedset_set_counted_source",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31a36fb6f34a20fecb2ded5a1fb08c2d21db5e200379583455377bfe0fe3143"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x4_array_element_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75d0be2f47132c22497d3141b6f496c90f69b21543675b0fc321b56ed9702a10"
+}

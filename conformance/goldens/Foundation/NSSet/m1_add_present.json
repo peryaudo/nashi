@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m1_add_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b71ad31b04ca17ff132cae15e05a75cfb22c63db2454ad59e1dbdc85c303d45"
+}

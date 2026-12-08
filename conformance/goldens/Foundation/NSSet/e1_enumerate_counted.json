@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e1_enumerate_counted",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bf5cfa86c6203847a64db0d6a615b3f282db44bde5aa02e627ab371f9ef3a85"
+}

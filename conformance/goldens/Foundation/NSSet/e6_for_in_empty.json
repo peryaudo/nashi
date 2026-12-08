@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e6_for_in_empty",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6deeb73964af2ae242a247b248b99462d89b04b5233b9f0f02bc1ba12d1dc02"
+}

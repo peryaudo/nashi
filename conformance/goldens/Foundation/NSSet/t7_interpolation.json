@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t7_interpolation",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e2043aaa4daad3c70bf8d4d32d4f839d59bdde5a19225970b153429d45d44d"
+}

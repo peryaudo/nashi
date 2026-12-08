@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b13_counted_as_string_set_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7a284d7482c937c868b3301cc3c3901351823661220fb447e5d077d9370fbca"
+}

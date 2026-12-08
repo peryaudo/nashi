@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z8_json_null_other",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dd8c2eb5bc764a7921b6b0d7b030ea1a0a951ab43c3ee9c1e84bac195d0de34"
+}

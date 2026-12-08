@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c7_copyitems_true_two_levels",
+  "records": [
+    {
+      "key": "first_is_nsmutablearray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_is_original",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d096dbf6e3733f52dc0293740d8926a960804ee35b8075af0e378103698c8515"
+}

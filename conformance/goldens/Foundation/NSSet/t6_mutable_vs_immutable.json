@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t6_mutable_vs_immutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    a\n)}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f56f66c5d4d27035494e0915a104fed7fd5d90748b9098a908a5e1b971adc31"
+}

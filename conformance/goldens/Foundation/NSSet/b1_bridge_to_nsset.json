@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/b1_bridge_to_nsset",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "any_is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb21e89c2e1620e9b2eb9b45e10ef42fe363f8189549c736808dba3136f3f60c"
+}

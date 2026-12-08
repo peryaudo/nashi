@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b7_contains_int",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6a1ce107608b01f3380b193c88dbf6bb8e09ecde88802fa5a0d78c43a9ac26c"
+}

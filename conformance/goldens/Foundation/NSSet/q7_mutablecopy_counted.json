@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/q7_mutablecopy_counted",
+  "records": [
+    {
+      "key": "is_nscountedset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count_for_a_after",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df29dd7bec6a80da83e8eb1b7ef26ec3906430eaa6992f15f84d768c3762806"
+}

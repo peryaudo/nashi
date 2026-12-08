@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c2_object_array_identity",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "any_is_object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8177ab55c04e3848aed84382e67a96125e139a93bcd0de2183901d721d36713b"
+}

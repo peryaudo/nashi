@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b7_contains_int8",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3628c33a9fbb4b1a40c1a3f513756a85d1d6282a00a3963a7183c5e8e35eafde"
+}

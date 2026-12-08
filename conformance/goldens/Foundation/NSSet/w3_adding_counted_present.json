@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/w3_adding_counted_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67f306f757532ebb81ce77912c28053fa263ade722b5020ffdb017d22d875787"
+}

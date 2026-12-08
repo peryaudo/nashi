@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/r5_unarchive_of_class_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["u", "v", "w"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f544e7a213ae29732b5e080f5d225b02c06f96821975f6c16adc5406d2756253"
+}

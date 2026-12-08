@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k4_objects_count_nil_nscountedset",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cda7c391d5c1f6f7affc9022080b2555587d9d84f6dd28e6c7b8fdea19d05ebf"
+}

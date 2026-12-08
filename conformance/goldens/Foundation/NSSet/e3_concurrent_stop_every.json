@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e3_concurrent_stop_every",
+  "records": [
+    {
+      "key": "between_1_and_5",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9571418a303744dcea98306b98f8bf37f3f4f17b095244413d6118bf1dd65765"
+}

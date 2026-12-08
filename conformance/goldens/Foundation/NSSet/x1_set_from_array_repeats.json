@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x1_set_from_array_repeats",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5997d49f2b43f1bdc1cb5725303e1435896ba4b363a86e210208c3d90b7bbb75"
+}

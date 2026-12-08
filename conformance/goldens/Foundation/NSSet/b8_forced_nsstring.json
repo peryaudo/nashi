@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b8_forced_nsstring",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41a8e9107f448d4176975886d927de5e9621a3cfe9dc9dd00b0cc3cdb452e6e0"
+}

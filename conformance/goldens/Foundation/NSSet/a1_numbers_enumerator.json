@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a1_numbers_enumerator",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f11b0477292ec39ed17ba1930a1cbac45aa61f09c8e045e5100171f1009932"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/r4_numbers_not_allowed",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54d67729c0e832cc445c5ad1872c9e91b03fb9addf38f78db7b0ea2e60690697"
+}

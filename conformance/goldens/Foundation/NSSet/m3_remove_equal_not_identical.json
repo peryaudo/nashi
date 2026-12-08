@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m3_remove_equal_not_identical",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07384b6e14b144e023661e31decf86496b393435baf9916cebade57f400d4a67"
+}

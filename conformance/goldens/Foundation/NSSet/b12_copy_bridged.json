@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b12_copy_bridged",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77dc7ae117444cfb3010e9d6339b47f20e7442f4e7a96a1415fb675f87e57c2b"
+}

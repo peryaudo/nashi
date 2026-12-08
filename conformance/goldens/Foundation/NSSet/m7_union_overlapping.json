@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m7_union_overlapping",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10af9c33f2c3d73cbfbe1ae806bc3c170197118ddd8c3effadcd48bdad47fe0c"
+}

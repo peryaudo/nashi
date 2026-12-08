@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/v2_value_forkey_counted",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "is_nscountedset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count_for_5",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86cc90ea2085877e51e4d39586d8c85cf4ae101bd2ad4047e81efd1b49926c29"
+}

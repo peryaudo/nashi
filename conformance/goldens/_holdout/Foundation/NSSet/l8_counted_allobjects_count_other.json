@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l8_counted_allobjects_count_other",
+  "records": [
+    {
+      "key": "all_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e35c490234ca83993fbc100b80f27e216822c4f6f6ca768d20ee2a33172fe6cb"
+}

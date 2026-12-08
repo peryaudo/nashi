@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m5_removeall_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ba3906c984c687190e40f8902cd77fe4bfc4464997d975f3c08621b51b89756"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_options_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb7fd4ae68afde6986b69958702c28894a9e663998a6adf2c97af47ee75def2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c13_struct_hashable_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "any_is_p",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "427c23027b1e5be3b3050e0d11589bfb9b196456e4335248f74784fcc249857e"
+}

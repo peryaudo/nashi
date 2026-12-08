@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a1_mutable_second_read",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40e871d3638bb1e510f90a32f95f03b7439cdca16efdb3dfacf9506a0c8a1954"
+}

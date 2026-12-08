@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_options_reverse",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "407fd3a4be012f7f20cfae1a96ddb011818bfeb0246e75a45c02d722e93d696a"
+}

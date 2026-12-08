@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c6_set_swift_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c4444202f5e730d318b54fbadf66716c202b552d75b965b001676e64d7c419"
+}

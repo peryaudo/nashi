@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l7_never_added",
+  "records": [
+    {
+      "key": "count_for_z",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315240d8d8df180991d12d3ea11a0ed538406f555a8a8595f73e0bc0acc01733"
+}

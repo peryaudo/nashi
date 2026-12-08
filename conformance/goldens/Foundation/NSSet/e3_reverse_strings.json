@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/e3_reverse_strings",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "is_reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c082b2a78c589d31e670049fbbebddb9d6f374a565297f4fff896df5f13c9770"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b10_hash_bridged_native",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d82e6cefa2be20f89258f99e1f21c13a92ead16ecfc3074b67763bb549730a02"
+}

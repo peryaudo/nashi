@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z5_in_array_other",
+  "records": [
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [40, 10, 32, 32, 32, 32, 118, 44, 10, 32, 32, 32, 32, 34, 60, 110, 117, 108, 108, 62, 34, 10, 41]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c3aa9b31adedb55b3362c801c6069574a27abc4229b068baab97df74f0967ef"
+}

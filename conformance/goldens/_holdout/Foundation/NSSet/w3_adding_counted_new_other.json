@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/w3_adding_counted_new_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a54582715e2ac3a3c6568e327e43a67c8278d10ab565b3a4dbadf8c951e0e801"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b4_mutable_source_change",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44923ef7429d8f63b36d2c5f8b37d278eb4533df79f2be17b162a39d4d9d4994"
+}

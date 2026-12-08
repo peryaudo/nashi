@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c9_countedset_capacity_1000",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3206832a937672ff75c20e735d3134f78acf7ce4509b36dd1c92fc3f632ce544"
+}

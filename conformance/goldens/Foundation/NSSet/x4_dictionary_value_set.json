@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x4_dictionary_value_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eeef9cd0e92b1f5f9be244af8743a84554a25df0683779d6d21541360b583db"
+}

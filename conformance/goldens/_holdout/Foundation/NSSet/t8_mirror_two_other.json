@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/t8_mirror_two_other",
+  "records": [
+    {
+      "key": "display_style",
+      "kind": "value",
+      "value": "set"
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["x", "y", "z"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbfd36274cac1d2b439114c999ac59b1f58c43e73b0baeed0cc5ba977e6f8d10"
+}

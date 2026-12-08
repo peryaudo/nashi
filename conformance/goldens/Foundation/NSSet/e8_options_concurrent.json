@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_options_concurrent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23129c343c13dd44dc798fbf912a6e7f2b4281bda6d3943e6c8d62a592ab4825"
+}

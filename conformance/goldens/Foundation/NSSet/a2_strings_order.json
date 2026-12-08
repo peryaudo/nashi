@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_strings_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["g", "c", "h", "d", "e", "a", "f", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5014315f58c99df34a179bb05c437efa0989fda25fd5cbcefe0a7e48689b38ba"
+}

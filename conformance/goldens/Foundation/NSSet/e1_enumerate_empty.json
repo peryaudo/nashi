@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e1_enumerate_empty",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b90a8dcc80a1436ac07812592c085c2fc6f91d0c026ceeb16a447fe19a470f"
+}

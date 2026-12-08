@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_nan_other_nan",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "527acf4021b462cc27bde194ea468920e010684d58584279efd25c3f9f133a1d"
+}

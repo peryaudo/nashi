@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/r1_round_trip_empty",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "916204629ad0a5d30f01bafdc4b52b39e1d603be4567552c8c8087356765537d"
+}

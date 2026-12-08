@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_null_null",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5cf6655a01e0e7813cd908ca356d0cdb9920f6d9891141558c821ffd7b591ce"
+}

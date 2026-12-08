@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_hyphen",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    \"a-b\"\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 34, 97, 45, 98, 34, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9444be3eb53e6e77e7d32bfe4b9864ee8f4f1d74aca10dd5d6829fb9ee67d4a4"
+}

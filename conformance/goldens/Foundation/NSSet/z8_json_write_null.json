@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z8_json_write_null",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "[null]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4e836e025faba28eeec145a1fd5ed458cc9e1e2ea96709cb480b1b457056ab0"
+}

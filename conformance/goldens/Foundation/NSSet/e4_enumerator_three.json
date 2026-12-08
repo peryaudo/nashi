@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/e4_enumerator_three",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "after_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_again_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96d14d6e1e88444c5bf6a0a3fc3e12796e8a856677584b47c8c057fde6600077"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q9_intersects_ab_bc_other",
+  "records": [
+    {
+      "key": "intersects",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56e6d873bb503d6328845bce5d2b4634e867aa12061dcdb565d5e11dac809c2c"
+}

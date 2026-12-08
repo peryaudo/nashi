@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l6_any_single",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b6a82033c950bc8d03d183c5b2b9cd5d8289edf5372676a62aa794b230564c9"
+}

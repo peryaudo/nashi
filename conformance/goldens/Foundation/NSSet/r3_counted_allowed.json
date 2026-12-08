@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/r3_counted_allowed",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nscountedset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4157c87a1d31a26f8f54331984bb36495fb4c209447c6bee6625b8605d90d4dc"
+}

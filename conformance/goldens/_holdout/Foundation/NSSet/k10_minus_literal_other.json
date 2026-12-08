@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k10_minus_literal_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["q"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b722625372b09cd1a06268ad9793d6b6b22bf6adbefd55b7fc952ac83ca9d74"
+}

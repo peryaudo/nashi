@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_array_repeats",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5f9b831e43a7d1cbe7c95e372d0d00be71a25cac9869777b42952f7738a40aa"
+}

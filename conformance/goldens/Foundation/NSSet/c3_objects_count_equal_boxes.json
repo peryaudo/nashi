@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c3_objects_count_equal_boxes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "holds_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holds_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abde5af83f8a6499d5f52d45b7e13a861ddf51fe682f7ea99307f999ed90fd65"
+}

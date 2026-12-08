@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z1_two_null_identical",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bc6299267dc42532ff7af64a3dd0f2ae059fb6546696d52e2309ba9b5c966b0"
+}

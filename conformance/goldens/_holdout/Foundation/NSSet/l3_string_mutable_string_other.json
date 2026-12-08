@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_string_mutable_string_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfdea8a613208ce77bd0a8e9563890e7c713f26dfa4bdf6bf3606ef13ffb7d75"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b5_round_trip_string",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2262b5120a82cd0627ad8a82f2435fee9256a5edc358cc693882e2e9e05c979b"
+}

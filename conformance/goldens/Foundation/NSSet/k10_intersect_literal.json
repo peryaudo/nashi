@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k10_intersect_literal",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e8379f090e15871bba9d17d44d158e8f4324a3fdbc05ffe4fd3a1a1b959e9c"
+}

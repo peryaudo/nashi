@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m9_setset_counted_other",
+  "records": [
+    {
+      "key": "count_for_y",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84d7d0fb629882b09b426f15c093d402db7bcf9c67a1847598c329cb0f4f0148"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/w1_adding_to_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04608296f75564d5f15c545d7e80f21c66978fbd320363b78b24c65f1addebcf"
+}

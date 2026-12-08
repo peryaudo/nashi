@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/e3_reverse_calls",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "key": "is_reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db617a45a7e0c11806ad1481ebdc0ebaa242357612aa6ca3b4e65a94a1964568"
+}

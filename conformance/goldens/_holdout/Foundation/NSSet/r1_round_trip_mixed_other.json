@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/r1_round_trip_mixed_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "450ef4d21c7ee88a56c94b745fea662ac33137aca478bcb9230e482afc9943fa"
+}

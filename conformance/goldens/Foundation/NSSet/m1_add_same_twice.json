@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m1_add_same_twice",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057402accddcabd06c3420c19aac483fa65a89632531635871d8f03f736a2928"
+}

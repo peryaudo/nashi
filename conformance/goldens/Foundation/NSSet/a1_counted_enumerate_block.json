@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a1_counted_enumerate_block",
+  "records": [
+    {
+      "key": "agree",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a7258b252a90b395d8d7a8143ea0a90a2de18baacb49b6baf9165f7ce15055"
+}

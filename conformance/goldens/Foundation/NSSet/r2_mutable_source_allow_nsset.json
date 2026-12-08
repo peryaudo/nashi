@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/r2_mutable_source_allow_nsset",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ff3af4af82a948241a9ea37fa6081c1252dcc63e96fe0f68075f7d2034cfb50"
+}

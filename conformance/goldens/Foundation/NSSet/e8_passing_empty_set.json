@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_passing_empty_set",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f8a51225646bee37c7fbad46b118fc496f674c10c23e4c16376e2a3b36f1cb"
+}

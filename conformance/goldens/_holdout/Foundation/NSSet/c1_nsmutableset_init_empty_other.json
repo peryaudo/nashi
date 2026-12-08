@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c1_nsmutableset_init_empty_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "all_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "any_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d54b783669e9157d1066d092d00b872d90c027b50d7a1ca353adcae3ac46c9a0"
+}

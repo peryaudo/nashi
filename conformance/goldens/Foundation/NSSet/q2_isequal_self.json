@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/q2_isequal_self",
+  "records": [
+    {
+      "key": "isequal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42d85ce2cf426f90a6d03e53b741d0bcc8d1341528516f155df5dd86e6fa838f"
+}

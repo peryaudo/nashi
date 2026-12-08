@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k5_set_nsset_variable_nscountedset",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e17bae04b84c021d247bc6a079b9c5ee9daaf18391c3098d9424bd6a1202b618"
+}

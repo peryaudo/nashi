@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/l1_member_absent_other",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe47ea2e9b9a2f00193fca7fab3279c124327328b614853e5e14a673ab1d35c"
+}

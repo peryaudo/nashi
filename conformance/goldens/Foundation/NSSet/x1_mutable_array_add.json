@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x1_mutable_array_add",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3785bfe00a26b023e13a6aa3534ebe9b1d928af944be05e1995be470da55e712"
+}

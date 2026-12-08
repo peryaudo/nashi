@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/w1_adding_new",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "receiver_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c54890360130eb3151cebcb1a213ec50a7c9222c28d6f282d4f1ead6fa7cae83"
+}

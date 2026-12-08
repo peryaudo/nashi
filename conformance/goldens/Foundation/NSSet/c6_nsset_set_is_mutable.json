@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c6_nsset_set_is_mutable",
+  "records": [
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa0b9a4491ab01275fa8f44d08d64fd308672a1e3fe0ff9fc6e973866bec6205"
+}

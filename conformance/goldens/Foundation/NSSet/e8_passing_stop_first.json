@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/e8_passing_stop_first",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65939daeb03acab83ff9279d3a0d7f69a891228810a1f12c7f4a4b49ba2d7b35"
+}

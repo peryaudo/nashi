@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/l8_counted_contains_member",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "190db93d430add3b08b865365016032affb6e156b357f0cb7b299b8b1a33406a"
+}

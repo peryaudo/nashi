@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c7_copyitems_true_mutable_string",
+  "records": [
+    {
+      "key": "is_nsmutablestring",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d707bbca8ca5a62badbb482821d38acd9de168ee22fff371b8ccd565cdf5ae6"
+}

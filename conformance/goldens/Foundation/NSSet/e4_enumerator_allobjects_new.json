@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e4_enumerator_allobjects_new",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28efe62c004e617f8bc24af6e6bc78c594a7378cbf7ee7bb52da7b7c54cc9428"
+}

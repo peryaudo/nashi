@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/z2_eq",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7acb176731d9d12312c6b03967e0f47f2c8c40633d5ece23c89c698272dfb3a"
+}

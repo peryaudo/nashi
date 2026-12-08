@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/t3_separator",
+  "records": [
+    {
+      "key": "separator",
+      "kind": "value",
+      "value": [44, 10, 32, 32, 32, 32]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a81ff9c6d6fa2ca140f33b297192c9029890baf6ce2b9e6b314bfe50c4c9a51"
+}

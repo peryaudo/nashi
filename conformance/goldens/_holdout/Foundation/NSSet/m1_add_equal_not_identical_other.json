@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/m1_add_equal_not_identical_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "holds_first",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "holds_second",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40cc497696b7d66f51a485fac12ab51597b9253bc55b9934981329ebead06333"
+}

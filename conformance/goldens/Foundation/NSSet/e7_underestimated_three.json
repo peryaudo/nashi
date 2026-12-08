@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e7_underestimated_three",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262415d48996b0d30b49501bc7ac7f20448942312e70d1ec35ae09729a1e600d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/q10_swift_set_of_nssets",
+  "records": [
+    {
+      "key": "distinct_objects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1835e51e754f96e567c86b5b8f70764f62187a9ec8d1be0a477a53353389ba59"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z7_optional_none_bridged_other",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa86c37e06e9d949dd0f20805095e38fd6d028ef7f20afb3178ddc45fa2f99f4"
+}

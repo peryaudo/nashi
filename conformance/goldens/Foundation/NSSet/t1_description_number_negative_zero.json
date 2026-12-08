@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_number_negative_zero",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    -0\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 45, 48, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "348d0f24369759611588287850a4a9578708bc1f0c13ca06b01974de416f4563"
+}

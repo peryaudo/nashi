@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t1_description_described_box",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    BOX\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 66, 79, 88, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9da7946b02655c1106ba526c4da013ba8d053e7748858c39f5f02cf74ab73fce"
+}

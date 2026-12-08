@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e6_fast_iterator_direct",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d352a65cf2dcfcae9fd8726de197ec368827a4519ee6bfc0c76af9d42ef66ac6"
+}

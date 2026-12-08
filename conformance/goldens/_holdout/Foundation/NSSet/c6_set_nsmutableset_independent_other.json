@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c6_set_nsmutableset_independent_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03b40759a11f4c02d1b361de019b950cbc4163bd13e8b955e639c9c628768152"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q4_hash_equal_sets",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "514b1b43901b6fb590b5c916a59117a0f9c5fe3cf33b7ba7fe44f2f25b7a1338"
+}

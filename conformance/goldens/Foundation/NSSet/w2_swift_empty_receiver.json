@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_swift_empty_receiver",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "207bfbdd2c24a253fe5811199ffa77fcf83cd0d92ed799c674e507fabf50efa0"
+}

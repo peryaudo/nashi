@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l6_any_is_member",
+  "records": [
+    {
+      "key": "is_member",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fdcc119c68fc4fa31a7569491d31811c3fad7b4dab7cb188c718957a019f700"
+}

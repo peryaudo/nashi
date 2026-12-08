@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z4_copy_with_nil",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a55daf04d91c740a958b3f949c04b52d14b612b29d6e36d25673ecda30ce494"
+}

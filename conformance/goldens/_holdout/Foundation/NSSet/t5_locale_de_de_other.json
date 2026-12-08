@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/t5_locale_de_de_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n    9 876,25\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 32, 32, 32, 32, 57, 8239, 56, 55, 54, 44, 50, 53, 10, 41, 125]
+    },
+    {
+      "key": "equals_description",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7283d2ad3a085fcb58559323b1888a46518805ff4c7b4353813e83d2917ff603"
+}

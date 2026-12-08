@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t7_string_describing",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d603f427583c31f80ad6430f6585bb3ee8c4aa4867c4c0bdde5b53b1dffa836"
+}

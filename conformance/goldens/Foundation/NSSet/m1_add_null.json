@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m1_add_null",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ff3a79e28cea4cd3b21eca11e39b5e8a99e776c0d040186c97f934b9f559c80"
+}

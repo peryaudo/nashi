@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/m8_intersect_counted",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fad351c924256a93d91959fc982e2dc491db0db638f4ab2c7fdef0602dcf27b"
+}

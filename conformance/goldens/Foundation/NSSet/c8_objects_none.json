@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c8_objects_none",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec09d24e922e0655932bdb6de8a0a6624020ae18d6422fad6f3a47cd0c243279"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b13_swift_set_as_counted",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "284eed63c4b41806058bf2f7dbcd59799df52455c6db00520827019fc3bb047c"
+}

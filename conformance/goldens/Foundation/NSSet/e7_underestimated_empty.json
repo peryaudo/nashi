@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e7_underestimated_empty",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33b0da76d52b7ee5d33460ec3ea6eed8b2c6c5cb5d0f61d4eddd73e8bc75a066"
+}

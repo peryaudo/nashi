@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e6_for_in_three",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b89cc6b027e707a53b5a153829644759a8e873b542ca68cae6b55bafd6556f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/w2_swift_equal",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ceaa085b7f1b8e225a71ec2720776e9d17ccd7759453ed91a157523bbf18a4"
+}

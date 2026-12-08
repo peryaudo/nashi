@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/w1_adding_present",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1610246721a8d133aa62ac2537c73865f94e1864a58bf53822384d5e0f1fa453"
+}

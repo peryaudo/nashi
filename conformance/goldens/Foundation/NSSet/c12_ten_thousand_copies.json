@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c12_ten_thousand_copies",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2897ad1c11134ba1a54887cc6659288ccd4dc8954b84317b16d0504109182685"
+}

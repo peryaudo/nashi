@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_intersect_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6a3c02764d66b338b597f086dd2f00b6cbd278e176137b97b746ffc4a8e6180"
+}

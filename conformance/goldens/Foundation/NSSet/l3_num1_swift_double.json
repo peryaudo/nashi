@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_num1_swift_double",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "080ad71fbec2baf168aad3f13733bb3578234329d42cf21d95aa13c8f6a6bc49"
+}

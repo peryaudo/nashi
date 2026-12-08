@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c7_copyitems_true_calls_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "copies",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "member_is_original",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5bb9c3150652d3841949397c5b92545f06f0c7a7c65ef0838f15859c3c459d0"
+}

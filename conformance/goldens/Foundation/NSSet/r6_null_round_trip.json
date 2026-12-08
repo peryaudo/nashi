@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/r6_null_round_trip",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "241f598030475b6ae503158705897172e8c7b53fe297c42024dc03ff97f0269f"
+}

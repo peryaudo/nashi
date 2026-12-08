@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c4_two_nan",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d101562c99c5cc0eac2531128579cd03aab65f16f2cae21f89df793beee16769"
+}

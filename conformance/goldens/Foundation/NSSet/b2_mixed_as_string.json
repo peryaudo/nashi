@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b2_mixed_as_string",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "830b74063a91760b18e2d5b9def693c5780ad772c153f6b53c09e76c32df2ea7"
+}

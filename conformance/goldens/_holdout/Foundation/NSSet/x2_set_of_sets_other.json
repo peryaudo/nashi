@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/x2_set_of_sets_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b23d0f929b689bc7f0393523d09ca68cfed658ad81d74f5c589359d030e2cf3a"
+}

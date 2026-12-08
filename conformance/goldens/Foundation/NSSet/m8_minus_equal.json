@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_minus_equal",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2611e1cd4f15ced81bf45e71ba69301e595078f1db1baaf6090660fc8c2a2a"
+}

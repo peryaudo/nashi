@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/v1_value_forkey_one_lacking",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "has_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29b403366001f6faf066f4fe5842036e18361eedc3cbb090ec128a41883251fb"
+}

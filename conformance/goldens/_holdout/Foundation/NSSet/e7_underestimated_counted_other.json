@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e7_underestimated_counted_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82b915248af7545a4b23f68c31c8128e43ec6d2002042c616c11cf921ff01850"
+}

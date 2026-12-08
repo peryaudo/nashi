@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q4_hash_mutable_changes",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f8336f62e80407ce8d4863dfc6db253daa5f48dff11f9b25cffd0d2f015a81a"
+}

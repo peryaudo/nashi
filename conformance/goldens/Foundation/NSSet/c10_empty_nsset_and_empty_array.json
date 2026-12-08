@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c10_empty_nsset_and_empty_array",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2823ac1c2bea1b51bf0342d5a2fd8d3c82213bcca1e0979283588d57260736de"
+}

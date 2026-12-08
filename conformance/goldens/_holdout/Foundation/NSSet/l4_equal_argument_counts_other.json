@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/l4_equal_argument_counts_other",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_hash",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "member_equal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "argument_hash",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "argument_equal",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eebf9c5362db7fe321fa409f1df904013e90976a6f3dda61a30168db8d2fd6e3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m11_immutable_as_mutable",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87164f6d0822b092a8313da71f49eebda8805233226dcdddbd545ff4a9d4048"
+}

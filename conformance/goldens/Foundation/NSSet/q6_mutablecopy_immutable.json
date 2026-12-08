@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/q6_mutablecopy_immutable",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "original_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy_count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd15975277c69a6d9c47fb4d1ac77c53409d87e3ad9e643f9a403a7d269165bf"
+}

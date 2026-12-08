@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q3_counted_aa_vs_set",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45a9eb61ae05fc59c09dae6ee2491a1783b71e43d30ce87c1e9f24508e2192f9"
+}

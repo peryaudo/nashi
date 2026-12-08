@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSSet/x3_counting_words_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "z",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b775a2ddd1decd766c1672bb32002691b894068f0395cd4faeaa3b1017f62ba1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/r6_set_with_null",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fcd1016a2480beb1c81bdda5ebb0853be717a040fbd4596afa366c55c2f705f"
+}

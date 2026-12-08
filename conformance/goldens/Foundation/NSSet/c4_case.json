@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c4_case",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0df11333b5652796bc6311d84b838afab7c14a84adcfd42381318ad306b13e4"
+}

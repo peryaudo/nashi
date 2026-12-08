@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/b8_nsset_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c1946af68e7c946a23067fa61c1a2747238f87435647b640796ed0a69ad3baa"
+}

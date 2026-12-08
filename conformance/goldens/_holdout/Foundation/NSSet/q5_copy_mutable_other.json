@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/q5_copy_mutable_other",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ff7e2f66c298b02a10abe004dcf9b7a171d127a8a6a5d1553749445dffd6e2"
+}

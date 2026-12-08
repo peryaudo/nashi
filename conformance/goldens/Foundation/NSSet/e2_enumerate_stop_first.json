@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e2_enumerate_stop_first",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459b35aa098bf2358c140daaa710aea04a590d10988fe3fce774ae757cced4c6"
+}

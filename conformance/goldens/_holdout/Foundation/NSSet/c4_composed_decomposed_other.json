@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c4_composed_decomposed_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30663feba7ca227de9dd5906075babaa1fa7208353a7b1d2bd4899c3d6afe16"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/c11_countedset_array_repeats",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f4a4a01bbe5c284f41e4ab8dac4f8f2829ba7734021cadeae2f5a11b58d7817"
+}

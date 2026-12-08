@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k6_countedset_object",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9757b39495bb55e7f5ede701aa2a14fa3f82f1cbe29a0a63ec9e1b2d038471f0"
+}

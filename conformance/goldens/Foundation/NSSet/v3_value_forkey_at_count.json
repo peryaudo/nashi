@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/v3_value_forkey_at_count",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9738535bcf908844054f33ff56d54eebe6bb5b63c87e9a2653be64162538e147"
+}

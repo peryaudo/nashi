@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m7_union_counted_source",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1062fe2c7cfaa4a6dc74fd1b3c0062c7d21be2fd4bc51d44a584f125e072003c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/z1_null_kind",
+  "records": [
+    {
+      "key": "is_nsnull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsobject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905fba577f68e4cccb1c2460a1a1c370052101e08331d0696188e284a69b5ef9"
+}

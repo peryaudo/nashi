@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/t6_counted_empty",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "{(\n)}"
+    },
+    {
+      "key": "units",
+      "kind": "value",
+      "value": [123, 40, 10, 41, 125]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9f1236449ce5b4db49957b5ccaf710a98ef2c6362bd0d2e70fa0208fb2deab"
+}

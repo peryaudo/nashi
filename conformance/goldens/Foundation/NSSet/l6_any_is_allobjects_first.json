@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l6_any_is_allobjects_first",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae6bb95293699c525f151de27333d06f11966457ac25835299b5196ae87edbc"
+}

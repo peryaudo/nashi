@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e5_enumerator_outlives_set",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951be6856d3de259f812d3c96183a2429f28dbad139d0c7498ac43327aadc99b"
+}

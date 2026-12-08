@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q2_eq_mutable_same",
+  "records": [
+    {
+      "key": "eq",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e9abd4b515d14856cf35ef071b5f080b2d523ab077dc20c7679696af6ad98a8"
+}

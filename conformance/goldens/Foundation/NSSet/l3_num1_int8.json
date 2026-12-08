@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l3_num1_int8",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "162b66a01f98c3665879461892a019c7995d652742d53d5a43af765908072b50"
+}

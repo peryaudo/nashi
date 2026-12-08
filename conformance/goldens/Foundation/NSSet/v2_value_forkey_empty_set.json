@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/v2_value_forkey_empty_set",
+  "records": [
+    {
+      "key": "is_nsset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d4576317cd3cd9f516768627d62cf53a59b158e97c4d32b8d27dabaee94771"
+}

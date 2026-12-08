@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l5_same_hash_unequal_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "285052f42ebdb52e7e831a9bd6861a6ba5e8d606743c7c3fadf8d7489eaa939e"
+}

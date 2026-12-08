@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m6_addobjects_counted",
+  "records": [
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count_for_b",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ee56ea0729ef316602f7f5f6158455cde1d49e2ef62ce682f0360e012006467"
+}

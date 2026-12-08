@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m5_removeall_counted",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4485bbad3e7c2c848e6a0f1e7c2d5ed1b7dc5833695b31e0009beedca9b362"
+}

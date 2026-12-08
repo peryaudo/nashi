@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/k7_for_in",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48b51e4a82edbf347d1ade905c5c4ea90e1bdb62ff06d74c3ddaacf2bf9f209e"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/b9_struct_set_bridge",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "any_is_p",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "back_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c543ee06f65cab6f4dd188110f3b4e659c07d83a1e34967b805719b6f25c0b7d"
+}

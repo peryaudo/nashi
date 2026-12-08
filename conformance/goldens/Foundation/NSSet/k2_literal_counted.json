@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/k2_literal_counted",
+  "records": [
+    {
+      "key": "is_nscountedset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c4c6af8c4fd6e47e44c1db85d78a1c6ec6501eada6013e155406c0218d4f79"
+}

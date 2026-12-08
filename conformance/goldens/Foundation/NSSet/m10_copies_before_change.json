@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/m10_copies_before_change",
+  "records": [
+    {
+      "key": "copy_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "allobjects_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "swift_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "173f776ab23aa79923f3819734fd91b5b181e77722e33910160dca4815644fc3"
+}

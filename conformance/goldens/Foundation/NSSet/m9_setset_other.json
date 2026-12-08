@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m9_setset_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9548795071a1f1c4f9aaf0a0f3fc14eeac7f8479862744d4a1ab210506193ca"
+}

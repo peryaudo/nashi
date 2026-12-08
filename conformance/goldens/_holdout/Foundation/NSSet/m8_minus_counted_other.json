@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m8_minus_counted_other",
+  "records": [
+    {
+      "key": "count_for_m",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de9da4076ed0c895a1c27be9dc83ac98024f6b790f21e6eeadc7e7c13c56cf29"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b10_isequal_bridged_native",
+  "records": [
+    {
+      "key": "bridged_equals_native",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "native_equals_bridged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc5b6c60ffe51952e133c5e26dcc5f9c21aaa30fccbfb30cad656b5408670324"
+}

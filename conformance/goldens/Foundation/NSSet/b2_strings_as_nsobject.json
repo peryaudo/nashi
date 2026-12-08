@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/b2_strings_as_nsobject",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4549146cc99778d3beba1abcab73b08b9e20b2f9579d2610f97333e460f396a"
+}

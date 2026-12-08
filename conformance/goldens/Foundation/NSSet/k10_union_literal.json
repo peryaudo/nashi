@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k10_union_literal",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c4e8f4b9f9cd9a49bc083f0f005a0feaa683708aa8814724465c61476c0d025"
+}

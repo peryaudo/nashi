@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSSet/b12_mutablecopy_bridged",
+  "records": [
+    {
+      "key": "is_nsmutableset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "source_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbec98064742d3315dc9013c31a75c78bfe57db4ef16a4a5c00cdc36d97f716b"
+}

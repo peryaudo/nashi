@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q2_isequal_nil",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432067598f924283b0df7603c4810aa68858bf3a7d21c5f2ae58b7a0852dc1fc"
+}

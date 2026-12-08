@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/c4_int_bool",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133c22225d723e152b1af36becd99621236d11f1a81eb6a3529118b2149f6069"
+}

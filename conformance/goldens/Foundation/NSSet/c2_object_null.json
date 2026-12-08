@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/c2_object_null",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "any_is_nsnull",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a1c72702484cc7ac57947f02f9f7aaceb0622c0d707320a10224e4a305cc24"
+}

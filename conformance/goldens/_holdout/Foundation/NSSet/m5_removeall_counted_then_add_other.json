@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m5_removeall_counted_then_add_other",
+  "records": [
+    {
+      "key": "count_for_z",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3f41a38bc850f671f78fbfc9f90741fca484688331210dd114d12720897126a"
+}

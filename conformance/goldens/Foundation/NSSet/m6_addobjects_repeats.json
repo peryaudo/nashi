@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m6_addobjects_repeats",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18cf23056b26ec043660de476c5257274b71d22fdc095b57a115b7a7cfb5b3ae"
+}

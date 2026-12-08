@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m7_union_own_contents",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c77f8ec953adef885cfcc9e407691879bcca7455092b5e01abab361b4e66da2"
+}

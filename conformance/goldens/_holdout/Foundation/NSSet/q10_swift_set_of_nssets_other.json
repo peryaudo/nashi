@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q10_swift_set_of_nssets_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561bc7860557705c7ce6670056754a218575e93aed88ae9d2ddcc221386707ed"
+}

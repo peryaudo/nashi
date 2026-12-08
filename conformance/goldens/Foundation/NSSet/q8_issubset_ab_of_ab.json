@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/q8_issubset_ab_of_ab",
+  "records": [
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8810796021d2e135463928383b989306f07a7bfac7d30bd8d648f4cc3051c826"
+}

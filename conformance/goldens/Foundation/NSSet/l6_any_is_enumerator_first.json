@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/l6_any_is_enumerator_first",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3cba8c73205e80b3f0f0e14cb224dca35201e535dbf615ae99761cd52b44dbf"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/k5_set_literal_nsmutableset",
+  "records": [
+    {
+      "key": "is_class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f6252d78bb863a33987890474ca3bd6bdcd14e996c0804bb456b02f5090ca0e"
+}

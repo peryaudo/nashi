@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/e4_enumerator_empty",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "786e273b85f5d2943783f98aa5a23c47471ee6263a5f1873726567638ba6bd2b"
+}

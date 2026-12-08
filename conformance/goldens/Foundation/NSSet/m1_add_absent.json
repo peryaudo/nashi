@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/m1_add_absent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b7efcf8be490fe160cd698deff27d237f533d6c98255d0330493de20f271f80"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSSet/m2_counted_add_three",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_for_a",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b260c899c79a0dd0495b9f870a2c38b18b1f23134c08381fd42fbc646e2a4cc"
+}
