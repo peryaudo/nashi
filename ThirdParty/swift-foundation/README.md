@@ -193,12 +193,12 @@ What the framework build makes for three things the `Foundation/JSONDecoder` are
 (ADR-0089, `docs/spec/Foundation/JSONDecoder.md`, "What Nashi implements"):
 
 - `Decimal` is the C structure `NSDecimal`, declared in the new header
-  `_FoundationCShims/include/decimal_shims.h` with the fields and widths upstream's
+  `_FoundationCShims/include/decimal_shims.h` (Nashi's, Apache-2.0) with the fields and widths upstream's
   `Decimal.swift` gives its storage, so that the type describes itself as `NSDecimal`
   (`__C.NSDecimal`) as on iOS. `Decimal.swift` makes the name a type alias of it, imported
   publicly; `Decimal+Conformances.swift` compares the fields as the framework build does; the
   files that use the members import `_FoundationCShims` publicly, which `MemberImportVisibility`
-  asks for. `_FoundationCShims.h` includes the header.
+  asks for (`Decimal+Math.swift`). `_FoundationCShims.h` includes the header.
 - The `dataCorrupted` error for data that is not valid JSON carries as its underlying error a
   `CocoaError` with the code and user info of the framework build's `NSError`
   (`JSON/JSONScanner.swift`, `JSON/JSONDecoder.swift`).

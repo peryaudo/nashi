@@ -118,7 +118,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   characters a path extension may not hold (Sources/Foundation/String/
   StringPaths.swift); Sources/FoundationEssentials/Data/Data+Bridging.swift,
   for the conversion between Data and NSData (Sources/Foundation/Data/
-  NSData.swift).
+  NSData.swift); Sources/FoundationEssentials/JSON/JSONDecoder.swift, for
+  how the date strategy formatted(_:) decodes and the error it throws
+  (Sources/Foundation/JSON/JSONDecoder.swift).
 
 Data adapted into Nashi's own files under Sources/:
   Unicode Character Database (UnicodeData.txt,

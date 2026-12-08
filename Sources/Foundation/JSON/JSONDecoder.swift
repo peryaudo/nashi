@@ -7,7 +7,9 @@
 // whose payload is a class of this module. The decoder hands every setting and every decode to a
 // decoder of swift-foundation, and keeps the date strategy as it was set: `formatted(_:)` reaches
 // that decoder as a `custom` function that does what swift-foundation's framework build does for
-// the case.
+// the case: `parsed(by:)` is adapted from the case `formatted` of
+// Sources/FoundationEssentials/JSON/JSONDecoder.swift of swiftlang/swift-foundation, the vendored
+// release (THIRD_PARTY_NOTICES.md).
 
 import FoundationEssentials
 
