@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// An ICU date format set up as Apple's swift-corelibs-foundation sets up the one behind an
-// ISO 8601 formatter (Sources/CoreFoundation/CFDateFormatter.c: `__CreateCFDateFormatter`,
+// An ICU date format set up as Apple's swiftlang/swift-corelibs-foundation sets up the one
+// behind an ISO 8601 formatter (at tag swift-6.4.3-RELEASE, commit 8ddfb630bbb5, the pin of
+// toolchain/PINS.json; THIRD_PARTY_NOTICES.md, row CFDateFormatter;
+// Sources/CoreFoundation/CFDateFormatter.c: `__CreateCFDateFormatter`,
 // `__ResetUDateFormat`, `__SetCalendarProperties`, `CFDateFormatterCreateStringWithAbsoluteTime`,
 // `CFDateFormatterGetAbsoluteTimeFromString`, `__CFDateFormatterHandleAmbiguousYear`): the
 // locale en_US_POSIX, a Gregorian calendar whose weeks start on Monday and need four days, a

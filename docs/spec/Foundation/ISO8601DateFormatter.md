@@ -591,8 +591,10 @@ Foundation/ISO8601DateFormatter declares both under `Sources/Foundation/Formatte
 implements them.
 
 How the target writes and reads the text: an ICU date format set up as Apple's
-swift-corelibs-foundation sets up the one behind its ISO 8601 formatter
-(`Sources/CoreFoundation/CFDateFormatter.c`: `__createISO8601FormatString` for the pattern of
+swift-corelibs-foundation sets up the one behind its ISO 8601 formatter (read at tag
+swift-6.4.3-RELEASE, commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of
+`toolchain/PINS.json`; recorded as the row swift-corelibs-foundation (CFDateFormatter) of
+`THIRD_PARTY_NOTICES.md`) (`Sources/CoreFoundation/CFDateFormatter.c`: `__createISO8601FormatString` for the pattern of
 the options, `__CreateCFDateFormatter` and `__SetCalendarProperties` for the locale
 en_US_POSIX, a Gregorian calendar whose weeks start on Monday and need four days and a strict
 parse, `CFDateFormatterGetAbsoluteTimeFromString` and `__CFDateFormatterHandleAmbiguousYear`

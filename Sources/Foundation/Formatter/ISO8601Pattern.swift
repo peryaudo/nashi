@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // The ICU date pattern an ISO8601DateFormatter stands for, after the function that makes it in
-// Apple's swift-corelibs-foundation (Sources/CoreFoundation/CFDateFormatter.c,
-// `__createISO8601FormatString`), checked against the oracle's answers of
-// docs/spec/Foundation/ISO8601DateFormatter.md (U1 to U12).
+// Apple's swiftlang/swift-corelibs-foundation at tag swift-6.4.3-RELEASE (commit 8ddfb630bbb5,
+// the pin of toolchain/PINS.json; Sources/CoreFoundation/CFDateFormatter.c,
+// `__createISO8601FormatString`; THIRD_PARTY_NOTICES.md, row CFDateFormatter), checked against
+// the oracle's answers of docs/spec/Foundation/ISO8601DateFormatter.md (U1 to U12).
 //
 // The fields are visited from the lowest bit up while the bit is below the whole option value,
 // so a component whose bit is the highest one set is never written: one option alone is the
