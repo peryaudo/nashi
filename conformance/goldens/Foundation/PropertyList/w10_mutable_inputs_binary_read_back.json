@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/w10_mutable_inputs_binary_read_back",
+  "records": [
+    {
+      "key": "both_ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lengths_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read_back_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["a", "s", "x"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "text"
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd367ba3b07fe0698c39d9fbb1c57f5e99a106a7993af73e385ba91fac96b98f"
+}
