@@ -191,6 +191,7 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | `nashi-reviewer` | Fable 5.2 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
 | `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
 | `nashi-implementer` | Sonnet 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
+| `nashi-harness-implementer` | Opus 5.5 | The implementer of items whose id is under `harness/`, under every rule of the implementer |
 | `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |
 | `nashi-runner` | Haiku 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
 

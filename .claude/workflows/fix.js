@@ -34,6 +34,8 @@ const REVIEW = {
 let step = 0
 const run = (dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${++step}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
   { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
+// An item under harness/ is implemented by the harness implementer (ADR-0070).
+const implementer = id.startsWith('harness/') ? 'nashi-harness-implementer' : 'nashi-implementer'
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
 
@@ -47,12 +49,12 @@ async function probes(findings, phase) {
     if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
     if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
   }
-  await worker('nashi-implementer', `Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase)
+  await worker(implementer, `Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase)
   return null
 }
 
 async function implement(task, phase) {
-  const done = await worker('nashi-implementer', task, phase)
+  const done = await worker(implementer, task, phase)
   if (done && done.cappedCommand) await run(wt, done.cappedCommand, phase)
   if (done && done.probeFindings && done.probeFindings.length) return probes(done.probeFindings, phase)
   return null
