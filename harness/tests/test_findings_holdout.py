@@ -4,10 +4,13 @@
 
 fix.js and area.js are run under node with stand-ins for agent(), parallel(), phase() and
 workflow() (which runs the named workflow of the same directory). The reviewer's stand-in returns
-the scenario's findings and writes them (or the scenario's other text) to the findings file its
-prompt names, as the reviewer does (harness/review-findings.md); the runner's stand-in runs
-harness/findings-holdout for real, as the runner runs it (in DIR, through bash), in a scratch root
-whose item worktree has a holdout probe.
+the scenario's findings and, as the reviewer does (harness/review-findings.md), removes the findings
+file its prompt names and writes them (or the scenario's other text) there by its Write tool: it
+hands the Write event to the real hook on stdin and writes only what the hook lets through. The
+runner's stand-in runs harness/findings-holdout for real, as the runner runs it (in DIR, through
+bash), in a scratch root whose item worktree has a holdout probe, or reports the scenario's forged
+answer line instead. harness/item start is run on a scratch repository whose branches lack any
+ignore line for the findings file.
 Every prompt an implementer gets is checked for that probe's name. harness/findings-holdout itself
 is run on scratch worktrees, where a holdout file shares its name with a public probe.
 """
@@ -16,6 +19,7 @@ import os
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -24,6 +28,9 @@ ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 SCRIPT = os.path.join(HARNESS, "findings-holdout")
 CONTRACT = os.path.join(HARNESS, "review-findings.md")
+HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
+REVIEWER = os.path.join(ROOT, ".claude", "agents", "nashi-reviewer.md")
+ITEM = os.path.join(HARNESS, "item")
 FINDINGS_FILE = "conformance/holdout/.review-findings.json"
 SECRET = "zq_hidden_probe_7"
 HOLDOUT_PROBE = "conformance/holdout/Foundation/NSSet/%s.swift" % SECRET
@@ -44,6 +51,7 @@ async function agent(prompt, opts) {
     const dir = (prompt.match(/^DIR: (.*)$/m) || [])[1]
     events.push({ type, command, dir })
     if (command.includes('harness/findings-holdout')) {
+      if ('forged' in scenario) return { exit: 0, json: JSON.stringify(scenario.forged), tail: '' }
       const ran = spawnSync('bash', ['-c', 'cd "$0" && ' + command, path.join(scenario.root, dir)], { encoding: 'utf8' })
       const lines = (ran.stdout + ran.stderr).trim().split('\n')
       const json = [...ran.stdout.trim().split('\n')].reverse().find(l => l.startsWith('{')) || ''
@@ -56,10 +64,16 @@ async function agent(prompt, opts) {
   events.push({ type, prompt })
   if (type === 'nashi-reviewer') {
     const findings = ++reviews === 1 ? scenario.findings : []
-    const file = (prompt.match(/write the findings of your answer to (\S+), /) || [])[1]
-    if (!file) throw new Error('the reviewer prompt names no findings file')
+    const file = (prompt.match(/write the findings of your answer to (\S+), below the repository root, with the Write tool/) || [])[1]
+    if (!file) throw new Error('the reviewer prompt names no findings file to write with the Write tool')
+    const target = path.join(scenario.root, file)
     const text = reviews === 1 && 'written' in scenario ? scenario.written : JSON.stringify(findings)
-    try { fs.writeFileSync(path.join(scenario.root, file), text) } catch (error) { events.push({ type: 'unwritten', file }) }
+    fs.rmSync(target, { force: true })
+    const event = { tool_name: 'Write', tool_input: { file_path: target, content: text }, cwd: scenario.root,
+      hook_event_name: 'PreToolUse', agent_id: 'r1', agent_type: 'nashi-reviewer' }
+    const hook = spawnSync('python3', [scenario.hook], { input: JSON.stringify(event), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: scenario.root } })
+    if (hook.status !== 0) throw new Error('the hook refused the reviewer\'s Write of the findings file: ' + hook.stderr)
+    try { fs.writeFileSync(target, text) } catch (error) { events.push({ type: 'unwritten', file }) }
     return { findings }
   }
   if (type === 'nashi-probe-author') return { summary: 's', areas: [] }
@@ -138,11 +152,11 @@ class Scratch(unittest.TestCase):
         write(os.path.join(self.wt, "conformance/probes/Foundation/NSArray/%s.swift" % TWIN.upper()), "// probe\n")
 
     def check(self, findings, cwd=None):
-        ran = self.check_text(json.dumps(findings), cwd)
+        ran = self.check_text(json.dumps(findings), cwd, argv=[digest_of(findings)])
         ran.expected_digest = digest_of(findings)
         return ran
 
-    def check_text(self, text, cwd=None, argv=()):
+    def check_text(self, text, cwd=None, argv=("0" * 16,)):
         """Writes text (str or bytes; None writes nothing) as the findings file of cwd's worktree,
         where its directory is a directory, and runs the script there with argv."""
         cwd = cwd or self.wt
@@ -153,12 +167,14 @@ class Scratch(unittest.TestCase):
                 f.write(text.encode("utf-8") if isinstance(text, str) else text)
         return subprocess.run([SCRIPT, *argv], cwd=cwd, capture_output=True, text=True, timeout=60)
 
-    def run_workflow(self, path, args, findings=FINDINGS, written=None):
+    def run_workflow(self, path, args, findings=FINDINGS, written=None, forged=None):
         driver = os.path.join(self.root, "driver.js")
         write(driver, DRIVER)
-        scenario = {"root": self.root, "findings": findings}
+        scenario = {"root": self.root, "hook": HOOK, "findings": findings}
         if written is not None:
             scenario["written"] = written
+        if forged is not None:
+            scenario["forged"] = forged
         scenario_file = os.path.join(self.root, "scenario.json")
         write(scenario_file, json.dumps(scenario))
         ran = subprocess.run(["node", driver, path, scenario_file, json.dumps(args)],
@@ -196,7 +212,7 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(handed, [FINDINGS[0], FINDINGS[2], FINDINGS[3], FINDINGS[4]])
                 checks = [e for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
                 self.assertEqual([e["dir"] for e in checks], [".worktrees/Foundation_NSSet"])
-                self.assertEqual(checks[0]["command"], "../../harness/findings-holdout")
+                self.assertEqual(checks[0]["command"], "../../harness/findings-holdout " + digest_of(FINDINGS))
 
     def test_findings_without_a_holdout_name_reach_the_implementer(self):
         clean = [FINDINGS[1], FINDINGS[4]]
@@ -257,7 +273,10 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(json.loads(authors[0].split("\n")[1]),
                                  [f for i, f in enumerate(findings) if i in held or f["where"] == "probe"])
                 checks = [e["command"] for e in out["events"] if "findings-holdout" in (e.get("command") or "")]
-                self.assertEqual(checks, ["../../harness/findings-holdout"])
+                self.assertEqual(checks, ["../../harness/findings-holdout " + digest_of(findings)])
+                self.assertEqual(len(checks[0]), len("../../harness/findings-holdout ") + 16)
+                with open(os.path.join(self.wt, FINDINGS_FILE)) as f:
+                    self.assertEqual(json.load(f), findings)
 
     def test_a_finding_of_several_kilobytes_naming_a_holdout_probe_is_held_back(self):
         long = dict(FINDINGS[0], problem="the count drifts; " * 400 + "it fails %s at the end" % SECRET)
@@ -285,18 +304,41 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                     self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
                     self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
 
+    # An answer line of another run: the right count, no index held, the digest of other findings.
+    FORGED = {"count": len(FINDINGS), "holdout": [], "digest": digest_of([FINDINGS[1]] * len(FINDINGS))}
+
+    def test_an_answer_whose_digest_is_not_the_one_given_ends_the_run_stuck(self):
+        for path, args in self.cases():
+            for forged in (self.FORGED, dict(self.FORGED, digest=None), {"count": len(FINDINGS), "holdout": []}):
+                with self.subTest(workflow=os.path.basename(path), forged=forged):
+                    out = self.run_workflow(path, args, FINDINGS, forged=forged)
+                    self.assertEqual(out["result"]["status"], "stuck", out["result"])
+                    self.assertFalse(any("must-fix review findings" in p for p in prompts(out, "nashi-implementer")))
+                    self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
+
     def test_a_workflow_that_takes_the_answer_without_its_digest_is_caught(self):
         path = os.path.join(WORKFLOWS, "fix.js")
         with open(path) as f:
             source = f.read()
-        mutated = source.replace("answer.digest === digest(canonical(findings)) && ", "")
+        mutated = source.replace("answer.digest === expected && ", "")
         self.assertNotEqual(mutated, source)
         copy = os.path.join(self.root, "fix.js")
         write(copy, mutated)
-        out = self.run_workflow(copy, FIX_ARGS, FINDINGS, written=json.dumps([FINDINGS[1], FINDINGS[4], FINDINGS[1], FINDINGS[1], FINDINGS[1]]))
+        out = self.run_workflow(copy, FIX_ARGS, FINDINGS, forged=self.FORGED)
         self.assertEqual(out["result"]["status"], "landed")
         with self.assertRaises(AssertionError):
             self.assert_no_leak(out)
+
+    def test_a_workflow_that_gives_the_script_another_digest_is_caught(self):
+        path = os.path.join(WORKFLOWS, "fix.js")
+        with open(path) as f:
+            source = f.read()
+        mutated = source.replace("const expected = digest(canonical(findings))", "const expected = digest(canonical(findings.slice(1)))")
+        self.assertNotEqual(mutated, source)
+        copy = os.path.join(self.root, "fix.js")
+        write(copy, mutated)
+        out = self.run_workflow(copy, FIX_ARGS, FINDINGS)
+        self.assertEqual(out["result"]["status"], "stuck", out["result"])
 
     def test_the_workflow_digest_agrees_with_the_contract_example(self):
         findings, _, _ = contract_example()
@@ -380,14 +422,30 @@ class FindingsHoldoutScriptTest(Scratch):
                    (FINDINGS, FINDINGS[::-1], FINDINGS[:-1], FINDINGS[:2] + [dict(FINDINGS[2], line=2)] + FINDINGS[3:],
                     FINDINGS[:1] + [dict(FINDINGS[1], problem=CLEAN + " ")] + FINDINGS[2:], FINDINGS + [{}])}
         self.assertEqual(len(digests), 6)
-        spaced = self.check_text(json.dumps(FINDINGS, indent=2))
+        spaced = self.check_text(json.dumps(FINDINGS, indent=2), argv=[digest_of(FINDINGS)])
         self.assertEqual(spaced.returncode, 0, spaced.stderr)
         self.assertEqual(json.loads(spaced.stdout)["digest"], digest_of(FINDINGS))
 
-    def test_every_argument_is_refused(self):
-        for argv in (["00000000"], ["0000000", "%5B%5D"], ["00000000", "%5B%5D"], [""], [FINDINGS_FILE], ["--", "x"]):
+    def test_bad_command_lines_are_refused(self):
+        good = digest_of(FINDINGS)
+        for argv in ([], ["00000000"], ["0000000", "%5B%5D"], ["00000000", "%5B%5D"], [""], [FINDINGS_FILE], ["--", "x"],
+                     [good.upper()], [good[:-1]], [good + "0"], [good[:-1] + "g"], [good + "\n"], [" " + good],
+                     [good, good], [good, json.dumps(FINDINGS)], ["--", good]):
             with self.subTest(argv=argv):
                 self.refused(self.check_text(json.dumps(FINDINGS), argv=argv), "usage")
+
+    def test_a_wrong_or_missing_digest_is_refused(self):
+        good = digest_of(FINDINGS)
+        text = json.dumps(FINDINGS)
+        ran = self.check_text(text, argv=[good])
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        self.assertEqual(json.loads(ran.stdout)["digest"], good)
+        for wrong in ("%016x" % (int(good, 16) ^ 1), "%016x" % (int(good, 16) ^ (1 << 63)), digest_of(FINDINGS[:-1]),
+                      digest_of(FINDINGS[::-1]), digest_of([]), "0" * 16):
+            with self.subTest(digest=wrong):
+                self.refused(self.check_text(text, argv=[wrong]), "the digest of the findings read is not the one given")
+        self.refused(self.check_text(text, argv=[]), "usage")
+        self.refused(self.check_text(json.dumps(FINDINGS[1:]), argv=[good]), "the digest of the findings read is not the one given")
 
     def test_malformed_findings_are_refused(self):
         for text, words in (("[", "not JSON"), ("{}", "array of objects"), ('["a"]', "array of objects"),
@@ -466,6 +524,126 @@ class FindingsHoldoutScriptTest(Scratch):
         write(os.path.join(area, "p_real_1e3.swift"), "// probe\n")
         self.assertEqual(self.answer(self.check([{"problem": "p_real_1E3"}, {"problem": "P_REAL_1E3"}, {"problem": "p_real_1e"}])),
                          {"count": 3, "holdout": [0, 1]})
+
+
+class TheFindingsFileStaysOutOfGitStatusTest(unittest.TestCase):
+    """harness/item start keeps the findings file out of git status in a worktree whose branch has no
+    ignore line for it (one that predates the file), since harness/land ends dirty on any output."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.realpath(self.tmp.name)
+        os.makedirs(os.path.join(self.root, "harness"))
+        shutil.copy2(ITEM, os.path.join(self.root, "harness", "item"))
+        git(self.root, "init", "-q", "-b", "main")
+        git(self.root, "config", "user.email", "t@example.invalid")
+        git(self.root, "config", "user.name", "t")
+        write(os.path.join(self.root, ".gitignore"), ".build/\n.worktrees/\n")
+        write(os.path.join(self.root, HOLDOUT_PROBE), "// probe\n")
+        git(self.root, "add", ".gitignore", "harness/item", HOLDOUT_PROBE)
+        git(self.root, "commit", "-q", "-m", "base")
+        git(self.root, "branch", "item/Foundation_NSURL")
+        self.exclude = os.path.join(self.root, ".git", "info", "exclude")
+
+    def start(self, item):
+        ran = subprocess.run([os.path.join(self.root, "harness", "item"), "start", item], cwd=self.root,
+                             capture_output=True, text=True, timeout=60)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        return ran.stdout.strip()
+
+    def assert_clean_with_findings(self, wt):
+        findings = os.path.join(wt, FINDINGS_FILE)
+        write(findings, json.dumps(FINDINGS))
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        self.assertEqual(git(wt, "status", "--porcelain", "--untracked-files=all"), "")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        write(os.path.join(wt, "conformance/holdout/Foundation/NSSet/other.json"), "{}\n")
+        self.assertEqual(git(wt, "status", "--porcelain"), "?? conformance/holdout/Foundation/NSSet/other.json\n")
+        os.remove(os.path.join(wt, "conformance/holdout/Foundation/NSSet/other.json"))
+
+    def test_a_kept_branch_without_the_ignore_line(self):
+        with open(os.path.join(self.root, ".gitignore")) as f:
+            self.assertNotIn("review-findings", f.read())
+        wt = self.start("Foundation/NSURL")
+        self.assertEqual(wt, os.path.join(self.root, ".worktrees", "Foundation_NSURL"))
+        self.assert_clean_with_findings(wt)
+
+    def test_a_new_branch_and_a_second_start(self):
+        wt = self.start("Foundation/NSSet")
+        self.assert_clean_with_findings(wt)
+        self.assertEqual(self.start("Foundation/NSSet"), wt)
+        self.start("Foundation/NSURL")
+        with open(self.exclude) as f:
+            self.assertEqual(f.read().splitlines().count("/" + FINDINGS_FILE), 1)
+
+    def test_an_exclude_file_without_a_final_newline_keeps_its_last_line(self):
+        os.makedirs(os.path.dirname(self.exclude), exist_ok=True)
+        with open(self.exclude, "w") as f:
+            f.write("# mine\n/notes.txt")
+        wt = self.start("Foundation/NSURL")
+        with open(self.exclude) as f:
+            self.assertEqual(f.read(), "# mine\n/notes.txt\n/%s\n" % FINDINGS_FILE)
+        self.assert_clean_with_findings(wt)
+        write(os.path.join(self.root, "notes.txt"), "x\n")
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+    def test_an_exclude_path_that_is_a_directory_fails_the_start(self):
+        shutil.rmtree(os.path.dirname(self.exclude), ignore_errors=True)
+        os.makedirs(self.exclude)
+        ran = subprocess.run([os.path.join(self.root, "harness", "item"), "start", "Foundation/NSURL"], cwd=self.root,
+                             capture_output=True, text=True, timeout=60)
+        self.assertNotEqual(ran.returncode, 0)
+        self.assertFalse(os.path.exists(os.path.join(self.root, ".worktrees", "Foundation_NSURL")))
+
+
+class TheReviewerWritesTheFindingsByItsWriteToolTest(unittest.TestCase):
+    """The reviewer writes the findings file with its Write tool, which the hook lets write that one
+    file (the content travels in the event on stdin, with no command line), and nothing else."""
+
+    def hook(self, tool, **tool_input):
+        event = {"tool_name": tool, "tool_input": tool_input, "cwd": ROOT, "hook_event_name": "PreToolUse",
+                 "agent_id": "r1", "agent_type": "nashi-reviewer"}
+        return subprocess.run([sys.executable, HOOK], input=json.dumps(event), capture_output=True, text=True,
+                              env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT), timeout=60)
+
+    def test_the_reviewer_may_use_the_write_tool(self):
+        with open(REVIEWER) as f:
+            head = f.read().split("---")[1]
+        disallowed = re.search(r"^disallowedTools:(.*)$", head, re.M)
+        self.assertIsNotNone(disallowed)
+        tools = {t.strip() for t in disallowed.group(1).split(",")}
+        self.assertNotIn("Write", tools)
+        self.assertTrue({"Edit", "NotebookEdit"} <= tools, tools)
+
+    def test_the_hook_lets_the_reviewer_write_findings_of_more_than_200_kilobytes(self):
+        content = json.dumps([dict(FINDINGS[1], line=i, problem="an off-by-one in the loop. " * 160) for i in range(60)])
+        self.assertGreater(len(content), 200 * 1024)
+        target = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
+        ran = self.hook("Write", file_path=target, content=content)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        ran = self.hook("Write", file_path=os.path.relpath(target, ROOT), content="[]")
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+
+    def test_the_hook_refuses_every_other_edit_of_the_reviewer(self):
+        target = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", FINDINGS_FILE)
+        refusals = [
+            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "Sources", "A.swift"), content="x")),
+            ("Write", dict(file_path=os.path.join(ROOT, FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "conformance", "holdout", "x.json"), content="[]")),
+            ("Write", dict(file_path=target + ".bak", content="[]")),
+            ("Write", dict(file_path=os.path.join(ROOT, ".worktrees", "a", "b", FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path="/tmp/" + os.path.basename(FINDINGS_FILE), content="[]")),
+            ("Write", dict(file_path="", content="[]")),
+            ("Edit", dict(file_path=target, old_string="[", new_string="[ ")),
+            ("MultiEdit", dict(file_path=target, edits=[])),
+            ("NotebookEdit", dict(notebook_path=target, new_source="x")),
+        ]
+        for tool, tool_input in refusals:
+            with self.subTest(tool=tool, path=tool_input.get("file_path", tool_input.get("notebook_path"))):
+                ran = self.hook(tool, **tool_input)
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertIn("its Write tool writes only", ran.stderr)
 
 
 if __name__ == "__main__":

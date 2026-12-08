@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# The review findings file, version 1
+# The review findings file, version 2
 
 The contract (RULEBOOK R51) between `.claude/workflows/fix.js`, the `nashi-reviewer` it starts,
 and `harness/findings-holdout`, which the runner runs before any must-fix finding is handed on
@@ -10,17 +10,29 @@ unit of work as the code that follows it.
 ## The file
 
 `conformance/holdout/.review-findings.json` of the item worktree. It lies below the holdout, so
-the hook keeps it from implementers, and `.gitignore` keeps it from every commit. The reviewer
-writes it, replacing what an earlier review left, before it answers: one JSON array, UTF-8, of
-exactly the finding objects of its answer, in the same order, with the same keys and values. The
-runner's command is fixed and carries no findings: `../../harness/findings-holdout`, run in the
-item worktree.
+the hook keeps it from implementers, and `harness/item start` lists it in the repository's own
+exclude file (`info/exclude` of the common git directory), which every worktree reads whatever its
+branch holds, so `git status` shows it in none and no commit takes it. The reviewer, before it
+answers, removes what an earlier review left there (`rm -f` of that one path) and then writes the
+file in one call of its Write tool, never through a shell command, so no command line grows with
+the findings; the hook lets the reviewer's Write tool write this file and nothing else. The file
+is one JSON array, UTF-8, of exactly the finding objects of the reviewer's answer, in the same
+order, with the same keys and values.
+
+## The command
+
+`../../harness/findings-holdout <digest>`, run by the runner in the item worktree, where
+`<digest>` is the digest (below) of the findings of the reviewer's answer: 16 lowercase hex
+digits, so the command has the same short length whatever the findings hold.
 
 ## The answer
 
 The script prints one JSON line `{"count": <n>, "holdout": [<i>, ...], "digest": "<16 hex>"}`:
 the number of findings in the file, the index in the file of each that names a holdout probe, and
-the digest of the findings it read. It exits 2 on any file it cannot read as such an array.
+the digest of the findings it read. It prints nothing on stdout and exits 2 on a command line
+other than one such digest, on any file it cannot read as such an array, and when the digest of
+the findings it read is not the one given, so no caller gets an answer for findings whose digest
+it did not give.
 
 ## The digest
 
@@ -30,9 +42,9 @@ other than `\b \t \n \f \r`, written with lowercase hex digits). The digest is F
 basis `cbf29ce484222325`, prime `100000001b3`) over the UTF-16 code units of that text, each unit
 taken whole, written as 16 lowercase hex digits.
 
-`fix.js` takes the script's answer only when `count` is the number of findings of the reviewer's
-answer, every index is one of them, and `digest` is the digest it computes of that answer; any
-other outcome, a stale or rewritten file among them, ends the run stuck. The indexes then mean the
+`fix.js` gives the script the digest of the reviewer's answer and takes its answer only when it
+exits 0, `count` is the number of findings of that answer, every index is one of them, and
+`digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run stuck. The indexes then mean the
 same findings on both sides, and the must-fix findings routed are among those checked.
 
 ## Example

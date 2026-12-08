@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/findings-holdout: which review findings name a holdout probe (§7.4).
+"""harness/findings-holdout <digest>: which review findings name a holdout probe (§7.4).
 
 The runner step of .claude/workflows/fix.js before it hands review findings to the implementer;
-the runner may read the holdout, the implementer may not. It takes no argument: the findings are
-those the reviewer wrote to the findings file of the current directory's worktree, in the form
-harness/review-findings.md (version 1) states, the contract this script and fix.js share.
+the runner may read the holdout, the implementer may not. The findings are those the reviewer wrote
+to the findings file of the current directory's worktree; <digest> is the digest of the findings
+the caller holds, 16 lowercase hex digits, and the script answers only when it is the digest of the
+findings it read, as harness/review-findings.md (version 2), the contract this script and fix.js
+share, states.
 
 A finding names a holdout probe when one of its strings holds, case ignored and not inside a longer
 identifier, the name of a probe of conformance/holdout/ of the worktree (the <name> of
@@ -15,10 +17,11 @@ goldens/_holdout/ down to an entry, <Module>/<Area>/<name> with each part starti
 digit or "_". The bare directory names are public and hold nothing back.
 Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>],
 "digest": <digest of the findings read>}, which names no probe, and exits 0. Exits 2, printing why
-to stderr, on an argument, a findings file that is missing, not a regular file, not UTF-8, not JSON,
-with a key twice in one object, or not an array of objects, a missing holdout or public probe
-directory, or an entry of either with the .swift suffix that is not a regular file (a symlink,
-directory, FIFO) or whose name is hidden.
+to stderr, on a command line other than one digest, a findings file that is missing, not a regular
+file, not UTF-8, not JSON, with a key twice in one object, or not an array of objects, findings
+whose digest is not <digest>, a missing holdout or public probe directory, or an entry of either
+with the .swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is
+hidden.
 """
 import json
 import os
@@ -77,6 +80,7 @@ def read_findings(top):
         fail("the findings are not a JSON array of objects")
     return findings
 
+
 def probe_names(top, below):
     """The lowercased <name> of every <name>.swift below <top>/<below>, which must be a directory."""
     root = os.path.join(top, below)
@@ -133,16 +137,19 @@ def names_one(finding, pattern):
 
 
 def main(argv):
-    if argv:
-        fail("usage: harness/findings-holdout (no argument; the findings are read from %s)" % FINDINGS)
+    if len(argv) != 1 or not re.fullmatch(r"[0-9a-f]{16}", argv[0]):
+        fail("usage: harness/findings-holdout <16 lowercase hex digits: the digest of the findings of %s>" % FINDINGS)
     top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     if top.returncode != 0:
         fail("not in a worktree: %s" % top.stderr.strip())
     top = top.stdout.strip()
     pattern = holdout_pattern(top)
     findings = read_findings(top)
+    read = digest(canonical(findings))
+    if read != argv[0]:
+        fail("the digest of the findings read is not the one given: the file is not the caller's findings")
     holdout = [i for i, finding in enumerate(findings) if names_one(finding, pattern)]
-    print(json.dumps({"count": len(findings), "holdout": holdout, "digest": digest(canonical(findings))}))
+    print(json.dumps({"count": len(findings), "holdout": holdout, "digest": read}))
 
 
 if __name__ == "__main__":

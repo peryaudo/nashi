@@ -77,6 +77,10 @@ PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
 PLANNER_DISCARD = {"/dev/null"}
 FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the runner does (PROMPT.md §4)."
+# The reviewer writes the review findings file of an item worktree (harness/review-findings.md) and nothing else.
+REVIEWER = "reviewer"
+REVIEW_FINDINGS = re.compile(r"\A\.worktrees/[^/]+/conformance/holdout/\.review-findings\.json\Z")
+REVIEWER_MESSAGE = "the reviewer edits nothing; its Write tool writes only .worktrees/<slug>/conformance/holdout/.review-findings.json (harness/review-findings.md)."
 PLANNER_MESSAGE = "the planner writes only BACKLOG.md and DECISIONS.md, and nothing else anywhere (PROMPT.md §4)."
 
 
@@ -585,6 +589,12 @@ def check_write(event, role, path):
         # Its two files in the root worktree; never a worktree's copy or a file outside the repository.
         if not path or not planner_may_write(os.path.join(base, path)):
             deny(PLANNER_MESSAGE)
+        return
+    if role == REVIEWER:
+        real = os.path.realpath(os.path.join(base, path)) if path else ""
+        inside = real.startswith(ROOT + os.sep) and REVIEW_FINDINGS.match(os.path.relpath(real, ROOT))
+        if event.get("tool_name") != "Write" or not inside:
+            deny(REVIEWER_MESSAGE)
         return
     if os.path.isabs(r):
         return  # outside the repository

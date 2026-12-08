@@ -22,5 +22,3 @@ docs/**/*.webp
 !conformance/fixtures/**
 oracle/queue/*.json
 oracle/queue/*.tmp
-# The review findings file of an item worktree (harness/review-findings.md): never committed.
-conformance/holdout/.review-findings.json

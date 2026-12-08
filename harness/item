@@ -3,7 +3,10 @@
 # One item = one branch item/<slug> = one fresh worktree .worktrees/<slug>; <slug> is the id with
 # "/" replaced by "_".
 #   harness/item start <id>     make the worktree (on the item's branch if a parked one exists,
-#                               otherwise on a new branch from main) and print its path
+#                               otherwise on a new branch from main) and print its path; first make
+#                               the repository's own exclude file (info/exclude of the common git
+#                               directory, read in every worktree whatever its branch holds) keep
+#                               the review findings file out of git status (harness/review-findings.md)
 #   harness/item park <id>      remove the worktree, keep the branch (a stuck item)
 #   harness/item abandon <id>   remove the worktree and delete the branch
 set -euo pipefail
@@ -13,6 +16,13 @@ root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 slug="${id//\//_}"; wt="$root/.worktrees/$slug"; branch="item/$slug"
 case "$cmd" in
   start)
+    exclude="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
+    findings="/conformance/holdout/.review-findings.json"
+    mkdir -p "$(dirname "$exclude")"
+    if ! { [ -f "$exclude" ] && grep -qxF -- "$findings" "$exclude"; }; then
+      if [ -s "$exclude" ] && [ -n "$(tail -c 1 "$exclude")" ]; then echo >> "$exclude"; fi
+      printf '%s\n' "$findings" >> "$exclude"
+    fi
     if [ ! -d "$wt" ]; then
       git -C "$root" worktree prune
       if git -C "$root" show-ref --verify -q "refs/heads/$branch"; then

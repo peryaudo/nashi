@@ -82,6 +82,24 @@ FABLE_CASES = (
        (ALLOW, "spec-author", bash("cat Makefile && grep -n conform tools/build"), "a Fable role reads the judges")]
 )
 
+# The reviewer's Write tool writes the review findings file of an item worktree and nothing else.
+REVIEWER = "its Write tool writes only"
+FINDINGS = os.path.join(ROOT, ".worktrees", "Foundation_NSURL", "conformance", "holdout", ".review-findings.json")
+REVIEWER_CASES = [
+    (ALLOW, "reviewer", at(tool("Write", file_path=FINDINGS, content="[" + ",".join(['{"problem": "%s"}' % ("x" * 1000)] * 220) + "]"), ROOT),
+     "reviewer writes findings of more than 200 kB to the findings file"),
+    (ALLOW, "reviewer", at(tool("Write", file_path=".worktrees/Foundation_NSURL/conformance/holdout/.review-findings.json", content="[]"), ROOT),
+     "reviewer writes the findings file by a path relative to the root"),
+    (ALLOW, "reviewer", at(bash("rm -f " + FINDINGS), ROOT), "reviewer removes an earlier findings file"),
+    (DENY, "reviewer", at(tool("Write", file_path="Sources/Foundation/NSSet.swift", content="x"), ITEM), "reviewer writes a source file", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=os.path.join(ROOT, "conformance", "holdout", ".review-findings.json"), content="[]"), ROOT),
+     "reviewer writes a findings file in the root checkout", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path=FINDINGS + ".tmp", content="[]"), ROOT), "reviewer writes beside the findings file", REVIEWER),
+    (DENY, "reviewer", at(tool("Write", file_path="/tmp/.review-findings.json", content="[]"), ROOT), "reviewer writes outside the repository", REVIEWER),
+    (DENY, "reviewer", at(tool("Edit", file_path=FINDINGS, old_string="[", new_string="[ "), ROOT), "reviewer edits the findings file", REVIEWER),
+    (DENY, "reviewer", at(tool("NotebookEdit", notebook_path=FINDINGS, new_source="x"), ROOT), "reviewer notebook-edits the findings file", REVIEWER),
+]
+
 # The rule that rejects, by the words only its message has.
 READ = "implementers must not read conformance/holdout/"
 SEARCH = "implementers must give searches a path"
@@ -271,7 +289,7 @@ CASES = [
     (ALLOW, "implementer", bash("make conform FILTER=Combine/Operators"), "implementer runs the public probes"),
     (ALLOW, "reviewer", tool("Read", file_path="conformance/holdout/Combine/Operators/map_x.swift"), "reviewer reads the holdout"),
     (ALLOW, "runner", bash("make conform HOLDOUT=1 FILTER=Combine/Operators"), "runner runs the holdout"),
-] + PLANNER_CASES + WAIT_CASES + FABLE_CASES
+] + PLANNER_CASES + WAIT_CASES + FABLE_CASES + REVIEWER_CASES
 
 # The oracle daemon keeps the results and cache entries of holdout probes below holdout-named
 # directories under oracle/ (harness/oracle-daemon); a recursive search rooted at any ancestor of
