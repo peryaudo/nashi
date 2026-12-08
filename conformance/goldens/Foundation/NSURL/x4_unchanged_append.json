@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/x4_unchanged_append",
+  "records": [
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c/x?d#e"
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6702be6a481e81b3969332cd12f406a8fca295d2fb351a3e0d46d35291324d70"
+}

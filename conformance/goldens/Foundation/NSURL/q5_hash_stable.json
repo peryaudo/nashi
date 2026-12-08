@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_stable",
+  "records": [
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f5f5caa3abba8db47d329db47f42329b0714320a37f8df4d08f278a4667ef6"
+}

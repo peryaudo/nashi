@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a7_above_root_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "http://example.org/z"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/z"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a46812d8589a1d37e99ef4ac60a19f9c72a9e3ca3daa5be7639855e3773129"
+}

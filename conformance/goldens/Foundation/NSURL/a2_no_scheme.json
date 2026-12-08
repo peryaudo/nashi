@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/a2_no_scheme",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "a/b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b/c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00793c10dfb9b66506381fdd9a8f7176c367bad3b57fcf228c4e8026547edc0c"
+}

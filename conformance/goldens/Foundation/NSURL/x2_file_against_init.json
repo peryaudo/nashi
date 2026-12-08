@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/x2_file_against_init",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "file_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b27ffd6d3d5279f6023a78075a3410551b17bf37b833be22f24a610753238f66"
+}

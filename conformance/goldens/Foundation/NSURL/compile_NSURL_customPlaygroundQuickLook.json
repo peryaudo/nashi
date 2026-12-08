@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_customPlaygroundQuickLook",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5398cd2662eab73ab935e188c59ca65553634645a03773e35f907b8793732ab1"
+}

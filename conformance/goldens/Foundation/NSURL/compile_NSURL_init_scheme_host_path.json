@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_init_scheme_host_path",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517398d575155902edeb18b51a64f834a1a827b42e421cdc2230508e443f8acc"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/f1_class_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "844935268607df150aa8eacbe00a049f2a4d792c8baba9f03ba204d972001482"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_relativeString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14904654d616ec85edd7c25d38343b7804c66cd84ee2571d45403da4c2cbf4ea"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/t4_data_upper_129",
+  "records": [
+    {
+      "key": "absoluteString_count",
+      "kind": "value",
+      "value": 129
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "DATA:,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ... xxxxxxxx"
+    },
+    {
+      "key": "description_count",
+      "kind": "value",
+      "value": 133
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c4076a8a4284a44751268781007cd71f2ccc061fba02c2b0c511e98f1d496df"
+}

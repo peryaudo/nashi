@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/a5_a_b_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "http://example.org/x/y/"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/x/y/"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "http://example.org/x/y/"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/x/y/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d27da0ea144f150049c81aa5887639adc6e7437b7b356d9981a916f0554dfff8"
+}

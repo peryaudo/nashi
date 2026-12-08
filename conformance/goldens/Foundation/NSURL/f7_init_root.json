@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f7_init_root",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d12bbe12aa2ffe9f7f83b5b9742939d06909436151ff0971fb64029679be27b8"
+}

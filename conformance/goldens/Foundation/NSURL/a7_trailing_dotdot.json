@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a7_trailing_dotdot",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f307f261953f1e869a408d1ec55f3a1360375a3635d4addff733818392aca1c"
+}

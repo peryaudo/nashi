@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_base_vs_none",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17f7efe890587f027bba46753dbadb5a3be9dd796e451e8475fa6d1eb012757c"
+}

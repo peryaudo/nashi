@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c3_host_string_domain",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "http://a!b.example/", null, "http://a#b.example/", "http://a$b.example/", null, "http://a&b.example/", "http://a'b.example/", "http://a(b.example/", "http://a)b.example/", "http://a*b.example/", "http://a+b.example/", "http://a,b.example/", "http://a-b.example/", "http://a.b.example/", "http://a/b.example/", "http://a0b.example/", "http://a1b.example/", "http://a2b.example/", "http://a3b.example/", "http://a4b.example/", "http://a5b.example/", "http://a6b.example/", "http://a7b.example/", "http://a8b.example/", "http://a9b.example/", null, "http://a;b.example/", null, "http://a=b.example/", null, "http://a?b.example/", "http://a@b.example/", "http://aAb.example/", "http://aBb.example/", "http://aCb.example/", "http://aDb.example/", "http://aEb.example/", "http://aFb.example/", "http://aGb.example/", "http://aHb.example/", "http://aIb.example/", "http://aJb.example/", "http://aKb.example/", "http://aLb.example/", "http://aMb.example/", "http://aNb.example/", "http://aOb.example/", "http://aPb.example/", "http://aQb.example/", "http://aRb.example/", "http://aSb.example/", "http://aTb.example/", "http://aUb.example/", "http://aVb.example/", "http://aWb.example/", "http://aXb.example/", "http://aYb.example/", "http://aZb.example/", null, null, null, null, "http://a_b.example/", null, "http://aab.example/", "http://abb.example/", "http://acb.example/", "http://adb.example/", "http://aeb.example/", "http://afb.example/", "http://agb.example/", "http://ahb.example/", "http://aib.example/", "http://ajb.example/", "http://akb.example/", "http://alb.example/", "http://amb.example/", "http://anb.example/", "http://aob.example/", "http://apb.example/", "http://aqb.example/", "http://arb.example/", "http://asb.example/", "http://atb.example/", "http://aub.example/", "http://avb.example/", "http://awb.example/", "http://axb.example/", "http://ayb.example/", "http://azb.example/", null, null, null, "http://a~b.example/", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caaf1fd33d10317bef4fe6051a1a29bc7f56524aa5f9c15cf3f15e06a7f38139"
+}

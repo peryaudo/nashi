@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_appendingPathComponent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4663d9c48c4c96a7242899f729be675719528c2370c686e2698b323f67f5994"
+}

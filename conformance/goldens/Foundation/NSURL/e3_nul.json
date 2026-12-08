@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/e3_nul",
+  "records": [
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "a%00b"
+    },
+    {
+      "key": "absoluteString_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a%00b"
+    },
+    {
+      "key": "path_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [97, 0, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c4a5c9bc3f359949a0fe6ea5c6f83e789a24f86b292cdf65b496ac5f00db5b"
+}

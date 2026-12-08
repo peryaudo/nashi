@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/t2_description_nested_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "d -- http://example.com/a/c/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "523fd0d5567200193355eb83610b182c03b93f7ca0028d37f6b50635d6ae28c4"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_escaped_unreserved",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%41"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/A"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e0ceac58d38c0970947e0c1ee0edd9de328f3a4e254735985b046ec0a25dd2c"
+}

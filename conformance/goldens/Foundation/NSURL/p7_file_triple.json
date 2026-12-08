@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p7_file_triple",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "/file.txt"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///file.txt"
+    },
+    {
+      "key": "schemeColonSpecifierIsAbsolute",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850de79552694706f454ef8d9cdb35c82881c35faef3f4905ed6c19b5322e103"
+}

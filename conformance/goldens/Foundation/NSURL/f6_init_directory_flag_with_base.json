@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f6_init_directory_flag_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "b/c/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b/c/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5ae2458d744a6bc113472c15d7e857c5a7e7d293736dbec27410eda3eb6274b"
+}

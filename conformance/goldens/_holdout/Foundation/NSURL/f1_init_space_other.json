@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/f1_init_space_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x%20y"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/x y"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cde2f7e525f186cbe26de044bf3899a00e3f7230c17761cc7f66367a716a9dde"
+}

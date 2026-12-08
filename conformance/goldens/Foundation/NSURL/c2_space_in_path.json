@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_space_in_path",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697d62a061ade0a4aedd306891472d42e7fc31aedf9fd5750e00f8e145893b25"
+}

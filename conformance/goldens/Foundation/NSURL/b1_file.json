@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/b1_file",
+  "records": [
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_relativeString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dataEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c77b4f8d04e759c24558a192e3d2a8ca1a0fa3c88edaeb6e48f84482cd2b1ea"
+}

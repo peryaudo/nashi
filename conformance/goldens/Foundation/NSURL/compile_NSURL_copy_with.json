@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_copy_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "887ae281ba6ee46d2bfd3aaf03999db7dd585d50b26f356fdde6e68c8688e64d"
+}

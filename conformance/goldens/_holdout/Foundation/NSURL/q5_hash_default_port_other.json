@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_default_port_other",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b3dbb914894edb30c3ed13fdb45a28230a914ed17f3dc053e79bff127144b97"
+}

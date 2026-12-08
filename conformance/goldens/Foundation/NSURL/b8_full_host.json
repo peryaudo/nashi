@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_host",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "www.example.com"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "www.example.com"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "www.example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c10612725ad006f7d76673fee0ce52f5ad6fa2444dd991acf7c2c02716a2c950"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/f2_false_trailing_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/e"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21a98929665446b3ae7d7dfd276e99d565d0a05c0fd59ef7805483a6eb3e4098"
+}

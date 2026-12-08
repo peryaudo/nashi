@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b2_separate",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae1364e219d029ec7c1485cafa94db363e61e40d6e088b9476064050dfa1fc3"
+}

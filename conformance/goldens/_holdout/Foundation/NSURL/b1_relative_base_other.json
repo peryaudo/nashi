@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/b1_relative_base_other",
+  "records": [
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "q/r"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q/r"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/p/q/r"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "q/r"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q/r"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/p/q/r"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_relativeString",
+      "kind": "value",
+      "value": "https://example.org/p/"
+    },
+    {
+      "key": "nsurl_base_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/"
+    },
+    {
+      "key": "dataEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4491c85089d5d9595a332087b475f0b185d9bf9d7ac3a84997c04ca61acd9949"
+}

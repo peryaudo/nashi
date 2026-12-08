@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_relative_no_scheme",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [97, 47, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8607c5cdef04367ec049fd76583cc66bef67a90d39be28b0c3bb35d2ce29a90"
+}

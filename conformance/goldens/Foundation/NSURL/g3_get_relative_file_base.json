@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_relative_file_base",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "/nashi/a/b"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 47, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3868a37f7efab6a80af70d7e4cf987b5b1f6a8ee67dddeff39b7225b2666e55"
+}

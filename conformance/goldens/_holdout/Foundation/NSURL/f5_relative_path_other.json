@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSURL/f5_relative_path_other",
+  "records": [
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "x/y/z"
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "x/y/z"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base_isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85549e5260fa47071800c633e02f4078dcf41d117539857047e62d8cb1b9b8bc"
+}

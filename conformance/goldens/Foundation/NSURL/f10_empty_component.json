@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_empty_component",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///a"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22215f8e15498c5c53a9c8991424841a964b58014b35207e9f750a7b9fbb17c1"
+}

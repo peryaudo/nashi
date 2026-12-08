@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/t2_description_empty_object",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e6a5e38f0d8a76573c30ad2eafe22a4d799b876908c5717ea52c79aa270daf"
+}

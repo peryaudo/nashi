@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p4_absolute",
+  "records": [
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/a b/c"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4381ec0096b7212ee76f726d934b151138a23d55a33e9a419eea3da55850151f"
+}

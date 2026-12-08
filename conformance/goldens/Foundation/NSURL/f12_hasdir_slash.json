@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_hasdir_slash",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa6cf17d2d58dc1159593e241b19f39aa48509cf77373758323f1fbade8f3770"
+}

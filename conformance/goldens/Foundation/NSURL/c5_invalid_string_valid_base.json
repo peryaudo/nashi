@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c5_invalid_string_valid_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c928dab769d4fac451853026dd3bd35fe630186514989d65eab3d8ed3a631d1e"
+}

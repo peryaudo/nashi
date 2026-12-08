@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p3_root",
+  "records": [
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "url_path_unencoded",
+      "kind": "value",
+      "value": "/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c5bf311d2a9047d39b3af38cf3137d02e1f4582bb8f1daba2b165f53783759"
+}

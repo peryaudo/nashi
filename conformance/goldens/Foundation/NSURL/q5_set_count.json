@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/q5_set_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a92fc7bee3fa7a7f9af9a9322fafa19383c2a1c43d743d61eb9ef3c9293dec6"
+}

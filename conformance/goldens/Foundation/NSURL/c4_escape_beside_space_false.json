@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c4_escape_beside_space_false",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce99124cd200c9dbad9e257bd48514370b370c07413776fe95b8872fe68d556"
+}

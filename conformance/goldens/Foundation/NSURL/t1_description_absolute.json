@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/t1_description_absolute",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e07b9baa51da113fe474b6495db9fd72f2913866fc83208d4ef9b9ee1d81ca"
+}

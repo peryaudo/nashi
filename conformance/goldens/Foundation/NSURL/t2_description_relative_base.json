@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/t2_description_relative_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6c89af71ca105b64bdccb899c5683df18fdae08eb09c7d9f08ce9f42c37f1e8"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b10_baseURL_bridged",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0df27cf28ff9d07a04bd36d4a9ba3462ee4367ff3b223089986a6c69c1be53ce"
+}

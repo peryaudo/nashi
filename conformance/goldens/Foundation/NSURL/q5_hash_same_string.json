@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_same_string",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a838a298ab8196647717732186918ea881948c1998975518229ce773712952"
+}

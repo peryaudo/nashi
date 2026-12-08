@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_empty_query",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c398a625b5c59f1205d00750870367928f95109e8b6278a6c29c4ac58d10349f"
+}

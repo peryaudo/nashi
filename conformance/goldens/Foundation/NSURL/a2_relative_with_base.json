@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a2_relative_with_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6737573aaf9c48ab483e2a56db61b7e8fb57da53baa87a70a946db98aaea1e"
+}

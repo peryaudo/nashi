@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/b3_string_relative_other",
+  "records": [
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "q#r"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q#r"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/p/q"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": "r"
+    },
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "q#r"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q#r"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/p/q"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": "r"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62347cd3edd732b4d9ca6a57baa55450eb0aa384a6b62073bf4d3fcd3bf586e3"
+}

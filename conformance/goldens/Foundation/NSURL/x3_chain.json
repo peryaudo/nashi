@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x3_chain",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": ["file:///nashi/a/", "file:///nashi/a/b%20c", "file:///nashi/a/b%20c.txt", "file:///nashi/a/b%20c", "file:///nashi/a/"]
+    },
+    {
+      "key": "endIsEqualToStart",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21717d3a51f566c5cd061e07a4c34ffa41dbb948199a6d10a716cc104aa4a658"
+}

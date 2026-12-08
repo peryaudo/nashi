@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/f10_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d13a02150feeac1f80956d0d9603c15f077be6f69bc45f2ebbf79c9a6f9c09a"
+}

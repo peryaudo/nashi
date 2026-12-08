@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/q1_different_initializers",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd37494f90ee925fe518694e35822ada37f8930556f032918e531a0093b7d49b"
+}

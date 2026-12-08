@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_same_separate",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba7fd11baf66bfc8d94d0b1ef5b730aeef1fd9e8a3380a95664baea5ce153e38"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/f2_true_double_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/d//"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/d/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5989f7ebc1571c34356b4e299a8d68df44d006764ac64ec0e2e98f0b86868e0a"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSURL/e1_ascii_with_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "q?r"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q?r"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/p/q"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "r"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b0f57c094b12664b5a0625ccf67534e4e45fabada297737fba85e10d22e2230"
+}

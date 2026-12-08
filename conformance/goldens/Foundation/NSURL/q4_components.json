@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/q4_components",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5773040dbdf4505d4099d219d81aa74714c37575bc9c10bfab82b4d60467aa4"
+}

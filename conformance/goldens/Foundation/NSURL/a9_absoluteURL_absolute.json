@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a9_absoluteURL_absolute",
+  "records": [
+    {
+      "key": "equalToReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "receiver_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40cf4773569b3e0684d49eca358b770dd8f7db5f9afe215d0cc0eb75dc294f8c"
+}

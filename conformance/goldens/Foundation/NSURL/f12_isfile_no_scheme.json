@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_isfile_no_scheme",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2bccf0bc908db55977df81329b8a599f62895ea0d8bde31ab36de0118a91e88"
+}

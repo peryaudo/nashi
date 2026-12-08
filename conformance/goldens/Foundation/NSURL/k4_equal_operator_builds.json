@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k4_equal_operator_builds",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753c56bf64ef747e15022ec1ab75c4fcbfb02322d797a5ef9be14fc307ff0ecb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/q5_dictionary_lookup",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0209ae375e2edf2e05d6fc58d12c55f14b3bd343cf9fac54ef1ce35f16c1e690"
+}

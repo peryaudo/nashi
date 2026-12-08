@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_trailing_slash_other",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": "y.z"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "x", "y.z"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": "y.z"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "x", "y.z"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629cbf67f4081cda6c259eb8dda8c86f077ce43781619a2bac36f3134c1199e1"
+}

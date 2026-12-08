@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a9_standardizingPath_http",
+  "records": [
+    {
+      "key": "equalToReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./b"
+    },
+    {
+      "key": "receiver_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dff938b4fc98c449f9d142aa5e4ca5c0d1a9a0945e9f263a589cf85199a5370"
+}

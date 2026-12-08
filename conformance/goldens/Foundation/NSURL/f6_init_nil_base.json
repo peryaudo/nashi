@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f6_init_nil_base",
+  "records": [
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4da3a8940a4a2a2ccea1898301d258d33dd42935b4492a5a37d8f24717bd61ed"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p3_trailing_slash_other",
+  "records": [
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/x/y/z"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/x/y/z"
+    },
+    {
+      "key": "url_path_unencoded",
+      "kind": "value",
+      "value": "/x/y/z/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b2ce6dbc07a3c7406a9263501f0912c4ae0e67ba3dc5d3ffd86cf89e4e97c2a"
+}

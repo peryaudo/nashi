@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_deletingLastPathComponent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb6a0cce2731277e1f6c63b61d9eb149995fcd9d953b90d4340e5e1f30340b30"
+}

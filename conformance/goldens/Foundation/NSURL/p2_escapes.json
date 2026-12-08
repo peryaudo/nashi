@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/p2_escapes",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "user"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p%61ss"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "host.example"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/path/last.txt"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "q%75ery"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "fr%61g"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/path/last.txt"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://us%65r:p%61ss@h%6Fst.example/p%61th/l%61st.t%78t?q%75ery#fr%61g"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "last.txt"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "txt"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "path", "last.txt"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//us%65r:p%61ss@h%6Fst.example/p%61th/l%61st.t%78t?q%75ery#fr%61g"
+    },
+    {
+      "key": "user_utf16",
+      "kind": "value",
+      "value": [117, 115, 101, 114]
+    },
+    {
+      "key": "host_utf16",
+      "kind": "value",
+      "value": [104, 111, 115, 116, 46, 101, 120, 97, 109, 112, 108, 101]
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 112, 97, 116, 104, 47, 108, 97, 115, 116, 46, 116, 120, 116]
+    },
+    {
+      "key": "lastPathComponent_utf16",
+      "kind": "value",
+      "value": [108, 97, 115, 116, 46, 116, 120, 116]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7c8c67707a9171bf63869d08833ab41a9368f9eb625fec1f75c3b13c916ee56"
+}

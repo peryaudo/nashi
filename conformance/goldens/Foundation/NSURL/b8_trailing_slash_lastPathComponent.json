@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_trailing_slash_lastPathComponent",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e683ab4df98beddaf589091e609ed807477dcb917e09fef8e2a604e2246bb6f2"
+}

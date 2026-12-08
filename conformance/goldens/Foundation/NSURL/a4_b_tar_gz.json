@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_b_tar_gz",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar.gz"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar.gz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a67b13a878d4de8062e475853404091b5e375cea97b388edd8282ead456a3b1a"
+}

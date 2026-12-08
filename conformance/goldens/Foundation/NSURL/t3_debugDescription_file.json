@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/t3_debugDescription_file",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a67a0719671512f76b58ada3898908ca1d3d8c84b8ef5ab5ba1b4de65b7e85"
+}

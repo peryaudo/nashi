@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_hex_case",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%7e"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%7E"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfd0d648f7031986212bafbaf9a3ff186615188d1a9499d7089c9bbbd03e3e7c"
+}

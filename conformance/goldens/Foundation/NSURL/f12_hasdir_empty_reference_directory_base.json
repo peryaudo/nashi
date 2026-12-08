@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_hasdir_empty_reference_directory_base",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f52b5bdf5c481903e133295a696f1679d06a2d68664a6c85ccdcb4685cdf529e"
+}

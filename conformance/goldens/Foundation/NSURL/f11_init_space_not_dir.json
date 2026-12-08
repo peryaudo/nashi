@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_init_space_not_dir",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85c66a881bcc34618fbbafc792aa6d06febfb7616077de3002716ef0e5983a2b"
+}

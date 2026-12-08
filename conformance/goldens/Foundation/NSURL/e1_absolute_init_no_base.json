@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSURL/e1_absolute_init_no_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "306e3fe328678eb94a72c8307c3ea13ae86874de3bb1e96f5123cdef28a93847"
+}

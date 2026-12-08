@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f8_existing_escape",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%2520b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a%20b"
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 48, 98]
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "nashi", "a%20b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1046eb429c42dd929c915ea00246baae7619b56c090c96dbf88b43a66fb9c8af"
+}

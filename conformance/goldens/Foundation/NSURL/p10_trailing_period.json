@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_trailing_period",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": "b."
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b."]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": "b."
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b."]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4a078a97be6a6a7e1bb888ae6dd6b30d25f9da8379dcc0d91cf7c15a1d74ec1"
+}

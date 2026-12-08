@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b11_invalid_string_optional",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99c88bad6188bb9a45122b138c9158e8ac4054d10bf6afdf33af3de66621a195"
+}

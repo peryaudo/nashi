@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_isfile_upper_scheme",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6675527b912d3ae6303834d13f4d609ce81db3beec151df307ce75653c59a7b9"
+}

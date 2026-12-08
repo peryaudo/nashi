@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f7_init_absent_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x/"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af3a6be05989e41d66646f3205dda30941f92aad04b21f5b769bfb8422cd4c3e"
+}

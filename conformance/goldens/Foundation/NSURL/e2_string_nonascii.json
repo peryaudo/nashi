@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/e2_string_nonascii",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109, 47, 37, 67, 51, 37, 65, 57]
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "621bdd7ef69ef598913b981b59aab7fd84d10b094adaa1b74f0f5d6cd1b09130"
+}

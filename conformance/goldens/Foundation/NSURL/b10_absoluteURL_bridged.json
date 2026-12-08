@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b10_absoluteURL_bridged",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d0da4bd64a15a8e41c993caa4ea459767a36d3978373fbb9c83d3ead66cbbd"
+}

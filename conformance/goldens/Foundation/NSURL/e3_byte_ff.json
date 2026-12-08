@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/e3_byte_ff",
+  "records": [
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "%C3%BF"
+    },
+    {
+      "key": "absoluteString_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "%C3%BF"
+    },
+    {
+      "key": "path_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1fbafe0f8b4cf9c59f3e5641459202234ff336feedc3dffaa5e40ee70fac27"
+}

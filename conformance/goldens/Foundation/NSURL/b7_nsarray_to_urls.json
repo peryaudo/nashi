@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b7_nsarray_to_urls",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": ["http://example.com/a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d699341aaa061c10f8f17d9d043c2a53f9d08bc39ec5d2962e0d09861361c19"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c8_init_path",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45c2f17b3e047567c4e5b9c802f1eb83b5e907b65de8120e356d1d2b36f3e5fe"
+}

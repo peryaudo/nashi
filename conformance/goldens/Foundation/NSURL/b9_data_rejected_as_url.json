@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b9_data_rejected_as_url",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "%20"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "%20"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3eec1da10c3a9c08ec8036b0c303b48aecc0b710aea86706e36629c02a80a7d"
+}

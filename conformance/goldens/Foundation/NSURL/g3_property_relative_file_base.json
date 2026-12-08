@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/g3_property_relative_file_base",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 47, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040807f1d0632d2d333f5f4865b5f7919a87b676ec04ece1ee304066f20621b2"
+}

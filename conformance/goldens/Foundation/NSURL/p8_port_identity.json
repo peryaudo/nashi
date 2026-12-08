@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p8_port_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6e9bee909c010e5cb72ec5167dad63bef5a492da82681d3f8e7399959cd10ee"
+}

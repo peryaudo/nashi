@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c3_path_encoding_false_domain",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "http://example.com/a!b", null, "http://example.com/a#b", "http://example.com/a$b", null, "http://example.com/a&b", "http://example.com/a'b", "http://example.com/a(b", "http://example.com/a)b", "http://example.com/a*b", "http://example.com/a+b", "http://example.com/a,b", "http://example.com/a-b", "http://example.com/a.b", "http://example.com/a/b", "http://example.com/a0b", "http://example.com/a1b", "http://example.com/a2b", "http://example.com/a3b", "http://example.com/a4b", "http://example.com/a5b", "http://example.com/a6b", "http://example.com/a7b", "http://example.com/a8b", "http://example.com/a9b", "http://example.com/a:b", "http://example.com/a;b", null, "http://example.com/a=b", null, "http://example.com/a?b", "http://example.com/a@b", "http://example.com/aAb", "http://example.com/aBb", "http://example.com/aCb", "http://example.com/aDb", "http://example.com/aEb", "http://example.com/aFb", "http://example.com/aGb", "http://example.com/aHb", "http://example.com/aIb", "http://example.com/aJb", "http://example.com/aKb", "http://example.com/aLb", "http://example.com/aMb", "http://example.com/aNb", "http://example.com/aOb", "http://example.com/aPb", "http://example.com/aQb", "http://example.com/aRb", "http://example.com/aSb", "http://example.com/aTb", "http://example.com/aUb", "http://example.com/aVb", "http://example.com/aWb", "http://example.com/aXb", "http://example.com/aYb", "http://example.com/aZb", null, null, null, null, "http://example.com/a_b", null, "http://example.com/aab", "http://example.com/abb", "http://example.com/acb", "http://example.com/adb", "http://example.com/aeb", "http://example.com/afb", "http://example.com/agb", "http://example.com/ahb", "http://example.com/aib", "http://example.com/ajb", "http://example.com/akb", "http://example.com/alb", "http://example.com/amb", "http://example.com/anb", "http://example.com/aob", "http://example.com/apb", "http://example.com/aqb", "http://example.com/arb", "http://example.com/asb", "http://example.com/atb", "http://example.com/aub", "http://example.com/avb", "http://example.com/awb", "http://example.com/axb", "http://example.com/ayb", "http://example.com/azb", null, null, null, "http://example.com/a~b", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21fff6ac08ea19f571f8e73cd4c8943de04ff1189f94f02dc9613f95d09e2ac3"
+}

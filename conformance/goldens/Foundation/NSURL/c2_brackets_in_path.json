@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_brackets_in_path",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%5Ba%5D"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%5Ba%5D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64e15bbf28d3ab8a2005078b5e327804dfd3eabb11dfcfa45a324909f7843ad3"
+}

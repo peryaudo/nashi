@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/q7_copy_with_relative_base",
+  "records": [
+    {
+      "key": "isNSURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e04a99fd7e99205c750c3ba4f0f2db4f1961f1cc29bc61b44ef323a95ceeb2c0"
+}

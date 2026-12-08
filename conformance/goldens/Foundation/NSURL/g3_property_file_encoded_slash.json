@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/g3_property_file_encoded_slash",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 70, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71bb22581f2ea31b70ebd48397d1de55738a1692c4692e86b4a556c96104bef9"
+}

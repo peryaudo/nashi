@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b7_array_bridge",
+  "records": [
+    {
+      "key": "isNSURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6f7ee8cd8c08519ae43f220a10d0d1b7f5f6ce1437cb1527d40c707d12ec36f"
+}

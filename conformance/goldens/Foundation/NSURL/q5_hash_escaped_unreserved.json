@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_escaped_unreserved",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9719f17f6452c45e60c8daefdf09ffa1869c41cab03145d5899ee3c4c8456d8"
+}

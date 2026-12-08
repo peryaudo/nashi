@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_escapes_lower",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%7e%2f"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%7e%2f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e592ac8666213c24b985ec2f23f20240e35357642f62218414a73a05f02edcd5"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_bad_ipv6",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://[::g]/"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://[::g]/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3773159649b0d0e0a4efdcfd6db99b60540cd0d64499fc7faef572e893906dd8"
+}

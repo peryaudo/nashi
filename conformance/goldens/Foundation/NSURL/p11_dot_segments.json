@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p11_dot_segments",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://a/b/g"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://a/b/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4afda29dc1d59bb5545e0b1e9ae8054e3e4f36883cc3e966d5f2ddc01b71a732"
+}

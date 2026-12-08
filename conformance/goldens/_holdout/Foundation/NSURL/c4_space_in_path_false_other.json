@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c4_space_in_path_false_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eeb08462699f2212103e81a0804f8638450e6ae6a538bfe27de3050582bb3151"
+}

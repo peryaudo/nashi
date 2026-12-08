@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_hasdir_dot",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9b69b4058eccd8f462f87d4bd7cbec569bf758dfb95ff3e22ee8ade2f4e0113"
+}

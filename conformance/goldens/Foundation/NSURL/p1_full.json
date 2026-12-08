@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p1_full",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "johnny"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p4ssw0rd"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "www.example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "query=value"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "ref"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://johnny:p4ssw0rd@www.example.com:443/script.ext;param=value?query=value#ref"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "script.ext;param=value"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "ext;param=value"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "script.ext;param=value"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//johnny:p4ssw0rd@www.example.com:443/script.ext;param=value?query=value#ref"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f713833d38daf2fcb60735b51806cc0f260b5e6ac9d45a9623c1f2acb5afde04"
+}

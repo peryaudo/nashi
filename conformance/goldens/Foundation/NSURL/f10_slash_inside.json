@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_slash_inside",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///a/b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99979afadd31f4e013ce93ec549cac1867caaf9acebfe1f2f42a5dd3a8a1b26"
+}

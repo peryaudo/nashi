@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b2_same_value_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a43b3c64d08ca225fe2f028a97ab70cb7584620cd5453259a5c4385bad9910b1"
+}

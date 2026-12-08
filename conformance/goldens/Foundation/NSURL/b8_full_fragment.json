@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_fragment",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "ref"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "ref"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "ref"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "333701e7f34feb295f5bc1f4c27346182202cec707afc687ef00dcacead97fe5"
+}

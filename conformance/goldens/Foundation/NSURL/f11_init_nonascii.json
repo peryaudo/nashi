@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_init_nonascii",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/%C3%A9"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/%C3%A9"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/é"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbda77cf1acce3e76321ac43dd91bc87f66961fc7341185110c5915ee12d6587"
+}

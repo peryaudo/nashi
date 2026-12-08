@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/f2_true_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/d/"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09bc4d835a45785dc605b54236c7c1d3ba930ea8ccfd3ec949cd7b1fe5ec76bb"
+}

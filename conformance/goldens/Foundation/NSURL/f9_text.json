@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/f9_text",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56392004cd04e6a815b36aae73f12bad9c1bc0f527c2cf531de14fadd49519b6"
+}

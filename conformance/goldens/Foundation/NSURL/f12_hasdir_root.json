@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_hasdir_root",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c866933e8890a61bb86b7bdb98b77623ddf5eb1e7d4d0c26351f9fdfdaf7b809"
+}

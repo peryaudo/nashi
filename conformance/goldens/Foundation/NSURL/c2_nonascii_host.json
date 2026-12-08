@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_nonascii_host",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://xn--xample-9ua.com/"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://xn--xample-9ua.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed9a8780aa4994b92b73e933edda98106b046f891ca2896e6fd7c3ae1ff4872"
+}

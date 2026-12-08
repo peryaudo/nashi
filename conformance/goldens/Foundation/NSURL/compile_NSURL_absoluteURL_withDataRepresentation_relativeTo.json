@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_absoluteURL_withDataRepresentation_relativeTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9ce20880a112ed3ceeb3b51768e453129b3df3229436e29b29f0aff4f8b5074"
+}

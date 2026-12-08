@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p3_semicolon",
+  "records": [
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/a;p/b;q"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/a;p/b;q"
+    },
+    {
+      "key": "url_path_unencoded",
+      "kind": "value",
+      "value": "/a;p/b;q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0773f43d50f7e131d9c89c665942198bb752c4a5b96245014d28fcb2bdf28a46"
+}

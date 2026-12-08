@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/e3_space",
+  "records": [
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "%20"
+    },
+    {
+      "key": "absoluteString_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "%20"
+    },
+    {
+      "key": "path_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [32]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e75911d3659be93cd8613765d59dc9d20540a0c9ac9ff312d0fb28f569f20dc"
+}

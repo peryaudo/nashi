@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/p8_scheme_relative_ref",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f00f2e7ed9e43f24b17cc27220c5d122e1a8eaee15b1d336cf773e3fab78bce"
+}

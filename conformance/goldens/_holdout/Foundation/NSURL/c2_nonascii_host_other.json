@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_nonascii_host_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://xn--ber-goa.example/"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://xn--ber-goa.example/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73eb2923d3c8ced057e35dd50f679d3a91f6f078c4b3ab70d43c1cdc692e16d2"
+}

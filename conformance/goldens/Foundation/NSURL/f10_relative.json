@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/f10_relative",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "nashi/a"
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "nashi/a"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6498b8df7b535b1f75366aaccf9b1128a00aa53fc7da15bcb2b79db2bec48a9e"
+}

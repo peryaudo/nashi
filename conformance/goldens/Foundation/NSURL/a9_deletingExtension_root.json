@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a9_deletingExtension_root",
+  "records": [
+    {
+      "key": "equalToReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/"
+    },
+    {
+      "key": "receiver_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a7a83baa5f46f4603bda6e5c32d12e569d67e842db3049897b6d05960d56c15"
+}

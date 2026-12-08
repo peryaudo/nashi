@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSURL/c5_nil_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "x/y/z?k"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "x/y/z?k"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "x/y/z"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592ebe25f497219671dd3efa1a2037fdba30757fade7004838eafd5c3a97dc4e"
+}

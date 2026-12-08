@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a9_deletingLast_root",
+  "records": [
+    {
+      "key": "equalToReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/../"
+    },
+    {
+      "key": "receiver_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c67cb32b3cd1b48e2ba3440fc06311867e9f6fee79a2e6439144f708b7d0cdee"
+}

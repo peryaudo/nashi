@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_root_nashi_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "nashi", "a b"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3964bf091af1e701b77a48884b02b1d26b18da843b6f5e991998e453078247a0"
+}

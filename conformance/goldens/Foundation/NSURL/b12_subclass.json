@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSURL/b12_subclass",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c?d"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c?d"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/c"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "520e7e2631c8b512277c5d26bba492a2351c35ae6143ea985105d35775e5a7cc"
+}

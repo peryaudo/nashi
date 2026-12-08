@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p5_fragment_only",
+  "records": [
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbdc86e9469941adb89485ffc52657609d85131d47477b3e1086bd51852f6d3a"
+}

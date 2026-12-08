@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b9_init_object_as_url",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf834f2f562f477810244c1706d25f8ae29795622445f0388c20eba9d80a9fa6"
+}

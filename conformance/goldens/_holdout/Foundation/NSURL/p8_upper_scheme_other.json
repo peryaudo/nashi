@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/p8_upper_scheme_other",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "FtP"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e912b9673e4e592f9ade4ae047757f6fcd60f38f6f7601cefa7ae5c8f584586b"
+}

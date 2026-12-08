@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/a3_http_b_slash",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e498c0954bf0a415517eba9b2ec9fa307075e1ad56cc299f1117fdfb967ebebc"
+}

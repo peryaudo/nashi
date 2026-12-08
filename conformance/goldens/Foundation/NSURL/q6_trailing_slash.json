@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_trailing_slash",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5091a5c8127cd5fa1a5d298c16ec63f335f3a2d136b5938a030a3e9ced55cf9a"
+}

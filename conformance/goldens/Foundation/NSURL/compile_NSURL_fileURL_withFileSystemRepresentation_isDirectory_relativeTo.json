@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_fileURL_withFileSystemRepresentation_isDirectory_relativeTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dd6215dbcddab8a92104743ff3e1546267ebead83163261a76e284f69cf834b"
+}

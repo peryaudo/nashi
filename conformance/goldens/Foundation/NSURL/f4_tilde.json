@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f4_tilde",
+  "records": [
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "~"
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "~"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f47cf167b637dbfd8300549d31f008ff015d35fcd906b2139cd27108222f2ef9"
+}

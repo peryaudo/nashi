@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_file_encoded_slash",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "/nashi/a%2Fb"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 37, 50, 70, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "643da0eeb77cf3bff34b28f61f30760b78bc506543855667b792a5dc708c0be8"
+}

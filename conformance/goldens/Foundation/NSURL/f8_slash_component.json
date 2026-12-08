@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f8_slash_component",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a/b"
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 47, 98]
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "nashi", "a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "614053f4498bbdc9438719c0d144c82987e63f2ac063e9090ab065b0323e1f0e"
+}

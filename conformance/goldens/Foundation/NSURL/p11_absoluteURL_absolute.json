@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p11_absoluteURL_absolute",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b?c#d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2660d70f05e5d2ec16c45bed7e2567126713f77ec9bf3446216d3cd4bbc0f252"
+}

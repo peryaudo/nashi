@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a6_b_tar_gz",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.tar"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94ea557fc36a7eb3168e1bd2ccd60662498f9f785b6b21ba53289ce26fca6863"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/c7_tel",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "tel"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "tel:+1-555-0100"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "+1-555-0100"
+    },
+    {
+      "key": "standardized_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardized_absoluteString",
+      "kind": "value",
+      "value": "tel:+1-555-0100"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efdb1e8059de746f53082f79782c9da55d742f1a6cbd0feda027e82c0a9493f8"
+}

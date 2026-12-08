@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_b_dot_txt",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b..txt"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b..txt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9b3ba8afe4ba6deb58ef25881470270208a1dfaf87b250c8ac4aa7d797da7f2"
+}

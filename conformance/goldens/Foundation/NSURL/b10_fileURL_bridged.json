@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b10_fileURL_bridged",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e57d43a3bc5c4bfc0ae7e06560b8ccdb7728cdc8ad52f511341a7d1721a015f4"
+}

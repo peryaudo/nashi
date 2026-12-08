@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f4_tilde_slash_x",
+  "records": [
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "~/x"
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "~/x"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3caa9f5a9223a0a62f0bb1203030863d6af51c29780732ea742447105f684474"
+}

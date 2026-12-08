@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x2_path_percent",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%25b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c5009627dd79138a892309c2831259ffd4a0f3549cf3fd7406e27467495f009"
+}

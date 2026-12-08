@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_b_space",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%20xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8b9f1c3eaf8a9eeb265d2af1fef206921dbf9ee94498d6d65d64cc3660ea8d4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b6_anyhashable_equal_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fe7744d89bba78f64053dcaba764dd14ec4d0ae06fc6da09369bdbb3c7ec111"
+}

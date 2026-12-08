@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/a3_file_absent_slash",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "083ec34f18b9ebbc9b4401526b287f705051bff733fb55480c68ca9d34db42bb"
+}

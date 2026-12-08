@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/f2_true_double_slash_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/e//"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/e/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f6f611c701bf59ffe0c348d0e4766ba97cf3a9e2508e87c81a2ca243f9b657f"
+}

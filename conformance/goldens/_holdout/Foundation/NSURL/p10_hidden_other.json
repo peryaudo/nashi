@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_hidden_other",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": ".bashrc"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "probe", ".bashrc"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": ".bashrc"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "probe", ".bashrc"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1135075146e4a11f20aae8595b6f29c89e59972ca6a76caee4df49da3161cc13"
+}

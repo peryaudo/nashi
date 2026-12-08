@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_init_fileURLWithPath_isDirectory_relativeTo",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "684416aaf886ec57afb2cf39b57d1f6a5e4cc968e74a409ff4e104401486c006"
+}

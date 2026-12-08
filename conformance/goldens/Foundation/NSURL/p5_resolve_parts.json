@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p5_resolve_parts",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "user"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "pw"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8080
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/c"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://user:pw@example.com:8080/a/c?x#y"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "c"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "c?x#y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7770f55863712530c623d3d62ada5bbe96e93c399a18b784b18d8de2461af255"
+}

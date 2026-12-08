@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a8_sp_absent_reductions",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/b/c"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/b/c"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e15ef1b8cc166a8a6cb5a9981392304e83fd790b37b738d717dc2ed0229aba"
+}

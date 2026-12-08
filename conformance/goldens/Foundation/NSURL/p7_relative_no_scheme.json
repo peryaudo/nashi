@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p7_relative_no_scheme",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "a/b?q"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b?q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d0183a585690502f471c7c66a260c64416f77824d32a9853662674d87bbe310"
+}

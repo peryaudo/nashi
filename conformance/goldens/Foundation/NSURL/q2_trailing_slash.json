@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_trailing_slash",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "335b246b236f862158669bbbf5510f474ed7142e8b3eec77ca92dc4e9c73379b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_host_case_other",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a94338af79f70739416897e744b8bd5d0b94dff84b4b92ac5ecb11cf501c387"
+}

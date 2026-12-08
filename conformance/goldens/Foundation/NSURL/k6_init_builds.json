@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k6_init_builds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d249d8a202ea7fe30d3b9ff4cc86d8be315f56e2e33cf021aefb7f8686e0b6ec"
+}

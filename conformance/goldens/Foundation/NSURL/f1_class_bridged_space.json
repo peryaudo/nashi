@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/f1_class_bridged_space",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de5ff22d83f938cf3fa4c377c228506c340d9fb322f991ec976b3626b68f008a"
+}

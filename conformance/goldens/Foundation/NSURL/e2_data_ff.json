@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/e2_data_ff",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109, 47, 97, 255]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfd16a95a19e34078da57f9604e62f480c6220fde7b0adbb64808ceee0097d68"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a7_mailto",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "mailto:user@example.com"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "mailto:user@example.com"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "mailto:user@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffe1a8a9cac9120fdc14681342fe4e072b33410f82704d706375e59d80d7d4f"
+}

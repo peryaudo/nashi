@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k4_dictionary_key_builds",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ca0bc4fbd22f661176feee1c9a564870a79eba432dc3b040d908c3dfd18e48"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/x1_every_creator",
+  "records": [
+    {
+      "key": "pairwiseEqual",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a b/c"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "e"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/a b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b/c?d#e"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a b", "c"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//example.com/a%20b/c?d#e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bef879b18a126dc92d445271ebf88dc262e69e387a44f8b0214ec460a29a76f"
+}

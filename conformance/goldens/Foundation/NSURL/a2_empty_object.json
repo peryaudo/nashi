@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a2_empty_object",
+  "records": [
+    {
+      "key": "receiver_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5695d305b37ca97c9db215f0e28800da90706a42cc173aead771924aef504849"
+}

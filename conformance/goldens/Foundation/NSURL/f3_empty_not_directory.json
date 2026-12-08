@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f3_empty_not_directory",
+  "records": [
+    {
+      "key": "relativeString_absoluteForm",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "relativePath_absoluteForm",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedbb354c7b01c480741d93e4208adc5b4f831e63d01f8edbd88e57693290d76"
+}

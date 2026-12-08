@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/e2_string_relative_with_base",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [99, 47, 100, 63, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d023b6ba425e8219ffef3c7ef39c7997f8a00c941284a85570c77579a4c983f"
+}

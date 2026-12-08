@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p7_relative_with_base",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "c?d"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c?d"
+    },
+    {
+      "key": "schemeColonSpecifierIsAbsolute",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dc8ac85522769ff4722c87227c271c0061251350d60fa8c5c5e8b5221985d44"
+}

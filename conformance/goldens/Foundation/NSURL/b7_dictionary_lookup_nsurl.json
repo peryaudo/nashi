@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b7_dictionary_lookup_nsurl",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe3023a15a56ece0e5d313ffb5c03c40e417c0b0d2a07eb1621493b63e7274f"
+}

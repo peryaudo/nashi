@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f8_nonascii_composed",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/e%CC%81"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/é"
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 101, 769]
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "nashi", "é"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a5edb3fb7951ab315e46b66a60e164fe437cae3f5d5ad2fe897ae470858d67d"
+}

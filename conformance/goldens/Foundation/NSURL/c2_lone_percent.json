@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_lone_percent",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%25"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9e5f1c4cf1f82ec1c1719acc1065be8bcb6650efcf8afa1eeb2591de4df9cb"
+}

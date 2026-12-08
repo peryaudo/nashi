@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p12_absolute_with_base_other",
+  "records": [
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272b36fd1b868b8743198b935b040fff87456e3f8e0a092d37ae79149f4efdee"
+}

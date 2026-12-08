@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p6_full",
+  "records": [
+    {
+      "key": "parameterString_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parameterString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "ext;param=value"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "script.ext;param=value"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "script.ext;param=value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c35436320f336ab5950b043f34a4acd2bf958766454d53295fd0c34a48825131"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p3_double_slash",
+  "records": [
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/a//b"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/a//b"
+    },
+    {
+      "key": "url_path_unencoded",
+      "kind": "value",
+      "value": "/a//b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f10f54af19004146751e69274c85c36353de5decba8fdb836b47b9bd253d0144"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c4_nonascii_host_false",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3651f0f98cc384432d0604c3ac94335909a66812f42f2ccdb324a07a4a38e3e"
+}

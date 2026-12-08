@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b4_nsurl_round_trip_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ad6122043fc90645614e8de6891b544c1c35e852e49c5f51a50d7fd4ba23d5"
+}

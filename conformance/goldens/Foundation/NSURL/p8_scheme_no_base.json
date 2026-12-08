@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/p8_scheme_no_base",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a41be375ad1217e7e1bd45c348fc0220e8107810c9297e374ca0f45ab6bcf3b4"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSURL/t5_absolute",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "stringDescribing",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "stringReflecting",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "describingIsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolationIsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reflectingIsDebugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_description",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2103d4d8ea7d05550f146b734b7dfcea888a588cd553aaea1278e747030c167f"
+}

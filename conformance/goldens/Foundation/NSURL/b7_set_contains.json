@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b7_set_contains",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b97ef2d639babe12cc7c5eb1ebeb994c6899287efd1c783e327e240377383c6"
+}

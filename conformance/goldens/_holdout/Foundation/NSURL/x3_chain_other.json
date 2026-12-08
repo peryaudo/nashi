@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x3_chain_other",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": ["file:///probe/x/", "file:///probe/x/y", "file:///probe/x/y.txt", "file:///probe/x/y", "file:///probe/x/"]
+    },
+    {
+      "key": "endIsEqualToStart",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b0606da80fbfe55e3a24d9812a786116fa3e2385b42cfcd2ac0953cc2b847e5"
+}

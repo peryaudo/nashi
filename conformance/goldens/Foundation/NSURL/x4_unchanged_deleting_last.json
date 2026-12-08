@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/x4_unchanged_deleting_last",
+  "records": [
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./?d#e"
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03f7b18775662b6caac00cf5565801964184d625b283b2d48407ed212703c5c7"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_root_only",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89b4637a3164c3ad4d4977bd6c0a122e472eb1a7b88827b5c3ca1ea2415ed351"
+}

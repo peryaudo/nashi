@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_root",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74672e2fc2c115038bc238e209fb3f27709b55f7f06f97c70fb4083e1395a0d4"
+}

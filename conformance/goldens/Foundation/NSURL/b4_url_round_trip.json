@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b4_url_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29cd74d600b34220accc99a9cc451555cc36cc58733b6f34140f9ca3ba400573"
+}

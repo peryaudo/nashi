@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f6_init_directory_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "q/r"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/p/q/r"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": "file:///probe/p/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac492be0093e0ecd975f878b0b2f7eb2a790f737e8fe6d73ff0eebbe8915b985"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/g2_plus_one",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 98, 0, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6255718549f0ad6bd15b285e9c91b994b7908b9701bad0143057d4f2c479704"
+}

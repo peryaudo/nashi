@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p1_relative_no_base",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70b3fcb8ba1a07cadec2f16d77f4ef5ca676863a4328b225c17bd3f6fc248132"
+}

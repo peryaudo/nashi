@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/b1_data",
+  "records": [
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "http://example.com/x?y"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/x?y"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/x"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "http://example.com/x?y"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/x?y"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/x"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": "y"
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_relativeString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dataEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c93f5a9a5d0703b32dd65ec38ac583a7ba8aa5c60c89e6d17f590ab49d6e4614"
+}

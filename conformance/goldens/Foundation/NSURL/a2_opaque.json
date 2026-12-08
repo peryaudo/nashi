@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/a2_opaque",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "803f28796b17b39f1271929e48d5a2e554bd00f472f2bb6ab36844eb7d4df08b"
+}

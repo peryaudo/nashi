@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_two_splits",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd17b6b204c502639bd3324730313be899c5bd1dedc3795750903b99ab5a55f1"
+}

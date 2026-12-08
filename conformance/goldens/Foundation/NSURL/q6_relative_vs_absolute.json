@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_relative_vs_absolute",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cdaf9b6e76948c82253b2eb0c4af09a89b3dcf9981193c13ad58c21f72e973b"
+}

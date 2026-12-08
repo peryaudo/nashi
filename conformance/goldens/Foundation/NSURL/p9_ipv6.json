@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p9_ipv6",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "::1"
+    },
+    {
+      "key": "nsurl_host_utf16",
+      "kind": "value",
+      "value": [58, 58, 49]
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "::1"
+    },
+    {
+      "key": "url_host_unencoded",
+      "kind": "value",
+      "value": "::1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db661fe087508089d8177609d7a742340c90d635e64276f332b47156c66ab4ba"
+}

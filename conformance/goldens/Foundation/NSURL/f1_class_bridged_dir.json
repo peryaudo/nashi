@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/f1_class_bridged_dir",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/dir/"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/dir"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6499ca8e445ba7c5e11ff8308fb1f4f4f453a1d5746a600072633500ba07166"
+}

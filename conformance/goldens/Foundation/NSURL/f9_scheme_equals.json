@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f9_scheme_equals",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac7282154a713be696e11b973f6c04e5e629dc84b5263990b35d623ccfc91b7d"
+}

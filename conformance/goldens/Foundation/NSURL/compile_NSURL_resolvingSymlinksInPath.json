@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_NSURL_resolvingSymlinksInPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d653e6114a018806b7c1d5e035fa66d6bd31201c2afd1a8afa1194294fde2cd1"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSURL/t5_relative_base",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "stringDescribing",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "stringReflecting",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "describingIsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolationIsDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reflectingIsDebugDescription",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_description",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "523b7f43f2aa026008e3111183450acf72bf31fb3d8256c1dfa33794529fb5b1"
+}

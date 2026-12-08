@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b5_any_is_nsobject",
+  "records": [
+    {
+      "key": "isNSObject",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c1af2058c87968a623cb1155fc8ed275bda9c7c30e9098c635b77284644015"
+}

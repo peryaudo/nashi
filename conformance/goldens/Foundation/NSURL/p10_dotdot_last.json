@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_dotdot_last",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": ".."
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", ".."]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": ".."
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", ".."]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "590ff2cc8f3e21f738b455134a96ddb95a9ad9c3e4489bf86d0b367dd8e24229"
+}

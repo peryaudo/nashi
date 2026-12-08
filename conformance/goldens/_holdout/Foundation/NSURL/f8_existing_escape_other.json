@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f8_existing_escape_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/%2541"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/%41"
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 112, 114, 111, 98, 101, 47, 37, 52, 49]
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "probe", "%41"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9989d42bc900cef86fcc41887b1ad83b7a8546ee20eb347795cde4e0126869c3"
+}

@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/c7_data",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "data"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "data:,hello"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": ",hello"
+    },
+    {
+      "key": "standardized_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardized_absoluteString",
+      "kind": "value",
+      "value": "data:,hello"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b092d3bea3716a43407f593cfd03f547ea43a4d68c2a2c9d09a553db44d26e"
+}

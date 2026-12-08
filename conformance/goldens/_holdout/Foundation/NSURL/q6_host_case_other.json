@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_host_case_other",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc3cae52269bb44610eba60f3a21537df8dfedc311015130f3e9aa504c825643"
+}

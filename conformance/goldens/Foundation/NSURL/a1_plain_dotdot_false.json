@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/a1_plain_dotdot_false",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/.."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3310b2b8814f61d373aa865a36de3b160ad37bfb3fee5396c5695fa9423bec2"
+}

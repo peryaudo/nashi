@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f12_isfile_filex",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8dab1ef371da6bbbdcd43d840d30c25b86a22b1da24d6764d98a39a9b799d0f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p8_port_leading_zeros_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_intValue",
+      "kind": "value",
+      "value": 443
+    },
+    {
+      "key": "port_stringValue",
+      "kind": "value",
+      "value": "443"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e4c64572fe2a7055ae40f299330ebca99a55424b88a13d379a627148cbd6d16"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c3_user_encoding_false_domain",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "http://a!b@example.com/", null, "http://a#b@example.com/", "http://a$b@example.com/", null, "http://a&b@example.com/", "http://a'b@example.com/", "http://a(b@example.com/", "http://a)b@example.com/", "http://a*b@example.com/", "http://a+b@example.com/", "http://a,b@example.com/", "http://a-b@example.com/", "http://a.b@example.com/", "http://a/b@example.com/", "http://a0b@example.com/", "http://a1b@example.com/", "http://a2b@example.com/", "http://a3b@example.com/", "http://a4b@example.com/", "http://a5b@example.com/", "http://a6b@example.com/", "http://a7b@example.com/", "http://a8b@example.com/", "http://a9b@example.com/", "http://a:b@example.com/", "http://a;b@example.com/", null, "http://a=b@example.com/", null, "http://a?b@example.com/", null, "http://aAb@example.com/", "http://aBb@example.com/", "http://aCb@example.com/", "http://aDb@example.com/", "http://aEb@example.com/", "http://aFb@example.com/", "http://aGb@example.com/", "http://aHb@example.com/", "http://aIb@example.com/", "http://aJb@example.com/", "http://aKb@example.com/", "http://aLb@example.com/", "http://aMb@example.com/", "http://aNb@example.com/", "http://aOb@example.com/", "http://aPb@example.com/", "http://aQb@example.com/", "http://aRb@example.com/", "http://aSb@example.com/", "http://aTb@example.com/", "http://aUb@example.com/", "http://aVb@example.com/", "http://aWb@example.com/", "http://aXb@example.com/", "http://aYb@example.com/", "http://aZb@example.com/", null, null, null, null, "http://a_b@example.com/", null, "http://aab@example.com/", "http://abb@example.com/", "http://acb@example.com/", "http://adb@example.com/", "http://aeb@example.com/", "http://afb@example.com/", "http://agb@example.com/", "http://ahb@example.com/", "http://aib@example.com/", "http://ajb@example.com/", "http://akb@example.com/", "http://alb@example.com/", "http://amb@example.com/", "http://anb@example.com/", "http://aob@example.com/", "http://apb@example.com/", "http://aqb@example.com/", "http://arb@example.com/", "http://asb@example.com/", "http://atb@example.com/", "http://aub@example.com/", "http://avb@example.com/", "http://awb@example.com/", "http://axb@example.com/", "http://ayb@example.com/", "http://azb@example.com/", null, null, null, "http://a~b@example.com/", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14695b7d797a66e0c93c6705deac2430ceaa04538bf38a8cd46be4c4d6c2ddc1"
+}

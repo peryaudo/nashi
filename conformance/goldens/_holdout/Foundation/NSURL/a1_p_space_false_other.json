@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/a1_p_space_false_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.org/p/x%20y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e68d629916a9f35da8322543e4cad2f199b4cbbe26baafcc84b5023aee5d639"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p1_mailto",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "mailto"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:user@example.com"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "user@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a9dab97f75cdc59aef5a66d90ad3674e49fbb283cd4e22582bc4fa51453123"
+}

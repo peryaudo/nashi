@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b7_nsdictionary_to_dictionary",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "978eb40c5d63f2c726b037f9e44335f066f21584d1279192921694a78bb58438"
+}

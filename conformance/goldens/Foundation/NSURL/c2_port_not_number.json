@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_port_not_number",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23524b837bc534898ef335b7076980a64f763063a806e8ddca64f43ee3ce4dc2"
+}

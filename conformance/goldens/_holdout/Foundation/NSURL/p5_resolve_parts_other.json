@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p5_resolve_parts_other",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "u2"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "p2"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 8443
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/m/k"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "l"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://u2:p2@example.org:8443/m/k?l#m"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "k"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "m", "k"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "k?l#m"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9175bafd48d00d6d1c0bb90e57d6d7e6de077bcf5ae130771adb0ed65181f783"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_space_in_host",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f83ca0cb8e0b6b67da60c40ff23fb1479f862109df6fe4d07772fb9de9d9ad3"
+}

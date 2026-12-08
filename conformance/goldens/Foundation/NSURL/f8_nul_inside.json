@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/f8_nul_inside",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "155b8dbeae40b2dbdf35b298c0059a1b8059bfc87c1372615edc93cdc04e19ce"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_hex_case",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "545e0c0791dd91add4bd712f1285d4d0bd1fa38d1ac63f29b3fe448e6a16b46b"
+}

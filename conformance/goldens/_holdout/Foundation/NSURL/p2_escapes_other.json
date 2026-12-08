@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/p2_escapes_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "admin"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "s%65cret"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/~x/file.md"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "k%3Dv"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "s%65c"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/~x/file.md"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://%61dmin:s%65cret@ex%61mple.org/%7Ex/f%69le.m%64?k%3Dv#s%65c"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "file.md"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "md"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "~x", "file.md"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//%61dmin:s%65cret@ex%61mple.org/%7Ex/f%69le.m%64?k%3Dv#s%65c"
+    },
+    {
+      "key": "user_utf16",
+      "kind": "value",
+      "value": [97, 100, 109, 105, 110]
+    },
+    {
+      "key": "host_utf16",
+      "kind": "value",
+      "value": [101, 120, 97, 109, 112, 108, 101, 46, 111, 114, 103]
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 126, 120, 47, 102, 105, 108, 101, 46, 109, 100]
+    },
+    {
+      "key": "lastPathComponent_utf16",
+      "kind": "value",
+      "value": [102, 105, 108, 101, 46, 109, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fb25da29ff47db863e0b64b49350a9eccba54cdf78949de5bb9c7d3cc172f00"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p4_empty_with_base",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53e3433d22782eab3d1a8f40b60fd1603fe20f7b29986e3dbdd0c3809a879a26"
+}

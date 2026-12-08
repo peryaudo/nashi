@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p11_above_root_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/../../x"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e82e9828a106ea77d6df673cbf4e38f1fcda97dd278351b482ec749e833d8b2c"
+}

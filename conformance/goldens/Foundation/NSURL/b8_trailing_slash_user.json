@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_trailing_slash_user",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ea084437e979451dd98c546464f9e0de06105636239e62a2ec927c0f1efc5cc"
+}

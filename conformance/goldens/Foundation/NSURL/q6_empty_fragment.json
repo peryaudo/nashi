@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_empty_fragment",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cc283542289c9eb644db5904c93eb357a68570fa4d2e4bd52db857460cef492"
+}

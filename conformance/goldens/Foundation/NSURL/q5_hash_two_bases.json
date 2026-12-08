@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_two_bases",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22e5e2097e7678525ade107d5dcc45c5b52ed8f7ca09f7f902c271a43763e36c"
+}

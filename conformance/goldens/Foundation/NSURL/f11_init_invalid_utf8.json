@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f11_init_invalid_utf8",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///n%FF"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///n%FF"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02f2d524faed493ca318af2cb69ede28b9a6190c172f95c974b1dcd531de1bcb"
+}

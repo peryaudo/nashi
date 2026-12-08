@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_unclosed_bracket",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c0d5c6f4197f4dff2a4c0fb435af00fe7256054003522e8c24845cc91c80edd"
+}

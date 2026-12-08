@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_class_absolute_with_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///x/y"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///x/y"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9516d8c1abe30d188cdfc7b950e2e870a53b8b076542393866ef68c38d3a2d10"
+}

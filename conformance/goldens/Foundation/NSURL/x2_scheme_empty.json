@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x2_scheme_empty",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ba614c14640747f4b19373326e0139ff8044e6d2546fce1596f81b1b40e88a"
+}

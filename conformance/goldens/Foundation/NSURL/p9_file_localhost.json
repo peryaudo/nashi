@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p9_file_localhost",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "localhost"
+    },
+    {
+      "key": "nsurl_host_utf16",
+      "kind": "value",
+      "value": [108, 111, 99, 97, 108, 104, 111, 115, 116]
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "localhost"
+    },
+    {
+      "key": "url_host_unencoded",
+      "kind": "value",
+      "value": "localhost"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bedbb82b2eb3a0f40f901d4169bdc7a87bea6282ae7ff0ea82043da2121566e"
+}

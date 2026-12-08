@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_escaped_unreserved",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e794ab819de0774b18105683344ec3a62f6575f8cebf510b898b863c5df3721"
+}

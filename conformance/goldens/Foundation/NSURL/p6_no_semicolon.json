@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p6_no_semicolon",
+  "records": [
+    {
+      "key": "parameterString_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parameterString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b.c"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "b.c"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b.c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfdfc91a014d638fc9735fe482e31a8fa10515f35be0c126ed2e91e6ab4e1c2e"
+}

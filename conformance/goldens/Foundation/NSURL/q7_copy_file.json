@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/q7_copy_file",
+  "records": [
+    {
+      "key": "isNSURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a"
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd1e726c237ec62b2bce98903d8070407d0436e30b8438e2cebdb04e89d5ba33"
+}

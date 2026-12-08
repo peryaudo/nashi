@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p4_relative_encoded_slash",
+  "records": [
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "a b/c"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c30d47d43ed8a886472086f1d6b162270e16ef8807ce4cce616d38060b9630fa"
+}

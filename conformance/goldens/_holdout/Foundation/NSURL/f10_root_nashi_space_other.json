@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_root_nashi_space_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///probe/x%20y"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/x y"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "probe", "x y"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829dee4275e5d8213dabc36c4114ec87101d8dfb8cd4aa8342d21567246bddaa"
+}

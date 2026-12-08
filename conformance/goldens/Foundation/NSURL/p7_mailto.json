@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p7_mailto",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "user@example.com"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "mailto"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:user@example.com"
+    },
+    {
+      "key": "schemeColonSpecifierIsAbsolute",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c152c5fd209282b5b17d9c85d457c63364c66da39a85d666970d0a0f04f22b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x5_format_absolute",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "http://example.com/a?b#c"
+    },
+    {
+      "key": "isDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "452bc02817f73b3c3234c4eca52563a558d5a82c8550e874e1dde60c7419f747"
+}

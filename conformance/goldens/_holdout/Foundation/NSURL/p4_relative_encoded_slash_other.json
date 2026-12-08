@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p4_relative_encoded_slash_other",
+  "records": [
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "xAy/z"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "xAy/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e776c5a717910865f80256412f3c6b64230074b7d5789b5a9ff63ddcd05872c"
+}

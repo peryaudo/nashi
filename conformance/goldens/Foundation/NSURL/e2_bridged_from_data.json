@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/e2_bridged_from_data",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109, 47, 37, 55, 101]
+    },
+    {
+      "key": "url_bytes",
+      "kind": "value",
+      "value": [104, 116, 116, 112, 58, 47, 47, 101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109, 47, 37, 55, 101]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "545f8de49faad1a74980def70eaa469d8f903ba33f67721ce20c0a2093fc6c98"
+}

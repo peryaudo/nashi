@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSURL/g4_agreement",
+  "records": [
+    {
+      "key": "property",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "get_result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "get_string",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "get_byteCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "get_bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 32, 98]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "url_withUnsafe",
+      "kind": "value",
+      "value": "/nashi/a b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9439a430cf86c0d097db03fc61d878ec124360bbed75a4642481ff424f0625a0"
+}

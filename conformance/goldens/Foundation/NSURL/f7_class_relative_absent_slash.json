@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f7_class_relative_absent_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi-probe-absent/x/"
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c8704393610140bf1edb920e66d630ecf3b6d9c6dbea24ec6a4d5b21212deb3"
+}

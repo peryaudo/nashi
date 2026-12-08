@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p9_percent_encoded",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "nsurl_host_utf16",
+      "kind": "value",
+      "value": [101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109]
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "url_host_unencoded",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42ad82d9c23211d4d6da8b7b9d4ddb252741eef6fee1e077792d2b215a24b42a"
+}

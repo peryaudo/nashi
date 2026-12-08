@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b6_hash_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec6e37be559d06a18e3d9ff92932780ce272965ca98fdc7f35ba8408ac38ed55"
+}

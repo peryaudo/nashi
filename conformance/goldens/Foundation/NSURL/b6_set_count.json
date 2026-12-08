@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b6_set_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "354068f554049d21aabbfb7c39c6a3ff5bac3937287df31b4f596ce249fea0ed"
+}

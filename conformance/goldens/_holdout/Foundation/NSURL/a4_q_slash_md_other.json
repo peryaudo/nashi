@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_q_slash_md_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q.md/"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q.md/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5fa6f303088dde1a394e12a14a6b6f172bd9000e6b32af68399b96aade8ac96"
+}

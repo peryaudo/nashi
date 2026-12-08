@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b4_nsurl_round_trip_equal",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "717f171c35cfe3719ab0f20609e9face2d5ecddfa6d102e1784c86f144e33c1e"
+}

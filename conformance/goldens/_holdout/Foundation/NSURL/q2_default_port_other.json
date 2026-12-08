@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_default_port_other",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "https://example.org:443/"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c7b3f0d5d16e4677f44ea641cf2f1e2dc6573425ee18d3744bb021ef5328fd0"
+}

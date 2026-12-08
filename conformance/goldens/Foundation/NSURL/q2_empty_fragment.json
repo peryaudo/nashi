@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_empty_fragment",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a#"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78c87fa18a618fdeeaa680a2adfeabeb455b3f908217c0e2b6715883e6f1e265"
+}

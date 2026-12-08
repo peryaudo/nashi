@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/a1_dir_space_false",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b%20c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f666e5cb1ee888994b0f269533fc9d9008921eed2ceb9629c1f5889580e4c91"
+}

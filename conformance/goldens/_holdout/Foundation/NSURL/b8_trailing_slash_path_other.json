@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_trailing_slash_path_other",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "/p/q"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "/p/q"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "/p/q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "250842d161b0bba86a7bbc05e7755377cbffae7c1c2adf370fd969df09eaf8ec"
+}

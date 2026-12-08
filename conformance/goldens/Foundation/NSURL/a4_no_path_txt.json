@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_no_path_txt",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com.txt"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd11ea40be359dd2352f6430e3aaf756a66154cf80f575f1864c9078a1fb209d"
+}

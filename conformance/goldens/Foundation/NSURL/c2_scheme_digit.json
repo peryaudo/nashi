@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_scheme_digit",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f4340e40fc1210c388858cc8deadf1da5f9e119553970fd6a08ce24a5362d6"
+}

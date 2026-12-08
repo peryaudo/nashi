@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_newline",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%0Ab"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%0Ab"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96cb56f0a353527ec093c39ba4600c66bec88992e30b5d278712784b29f01704"
+}

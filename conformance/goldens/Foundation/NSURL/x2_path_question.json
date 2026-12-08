@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x2_path_question",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a?b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c66cde26122b934d072ca7e3cb8b84236ec91c61e5f8f006a5e9daee2fc533d8"
+}

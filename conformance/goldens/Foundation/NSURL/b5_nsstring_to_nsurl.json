@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b5_nsstring_to_nsurl",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a50502482df2dafafe9fbf8b746422145fc624bf342a842f4a3a5a54755a223"
+}

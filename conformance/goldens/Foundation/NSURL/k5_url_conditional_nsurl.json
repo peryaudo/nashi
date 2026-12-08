@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k5_url_conditional_nsurl",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf17bf71a9aff9583c87accc9f48c8d6f2898438023fdb40dc28b139031ef30f"
+}

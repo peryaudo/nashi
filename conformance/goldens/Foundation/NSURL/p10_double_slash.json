@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_double_slash",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "413856a5dbf75edfdc8efbbe7475584f5085e27470c281bffcc9ca19cd6e1c5a"
+}

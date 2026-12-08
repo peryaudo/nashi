@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/g1_space_other",
+  "records": [
+    {
+      "key": "get_result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "get_string",
+      "kind": "value",
+      "value": "/probe/x y"
+    },
+    {
+      "key": "get_byteCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "get_bytes",
+      "kind": "value",
+      "value": [47, 112, 114, 111, 98, 101, 47, 120, 32, 121]
+    },
+    {
+      "key": "property_bytes",
+      "kind": "value",
+      "value": [47, 112, 114, 111, 98, 101, 47, 120, 32, 121]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa169b0dafa6ee68974237ee1c68038e2d25121bedc85c03a29e3f2d815ed701"
+}

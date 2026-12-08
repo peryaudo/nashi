@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/c7_news_other",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "news"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "news:comp.lang.swift"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "comp.lang.swift"
+    },
+    {
+      "key": "standardized_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardized_absoluteString",
+      "kind": "value",
+      "value": "news:comp.lang.swift"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa92315cb108226e4be767d770d6736ecd8f5ddb73548e9325340a9c420c3a62"
+}

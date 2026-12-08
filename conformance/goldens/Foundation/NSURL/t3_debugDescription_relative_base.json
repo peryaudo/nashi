@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/t3_debugDescription_relative_base",
+  "records": [
+    {
+      "key": "debugDescription",
+      "kind": "value",
+      "value": "c?d -- http://example.com/a/"
+    },
+    {
+      "key": "sameAsDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66234872185e16751873003f6eb66ccaf11f3f7b683174b6a03fdb83449dfd36"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p11_base_without_path",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/g"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df8611693d69424244454517a9f3cbb705d2354c36f5b5c657bc9d5b7a1a3e73"
+}

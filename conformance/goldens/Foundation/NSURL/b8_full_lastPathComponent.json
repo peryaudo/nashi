@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_lastPathComponent",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "script.ext;param=value"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "script.ext;param=value"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "script.ext;param=value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67733184228e6c657f0ce9529d96f4af5c9f2a13fba45d6c52e8f2e77ffdcad2"
+}

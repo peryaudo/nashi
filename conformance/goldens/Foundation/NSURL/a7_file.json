@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/a7_file",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "file:///nashi/b"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/b"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63773b55c9dc9cd340d85270e8d29d695cc0fd3f90a3e84892ba01258b1f4db5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b2_copy",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad6b05f6bc157ad1fe17e980876562ecd9b4e61800afed2aecd6ca87ab60be06"
+}

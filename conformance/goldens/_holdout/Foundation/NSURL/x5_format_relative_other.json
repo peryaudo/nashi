@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/x5_format_relative_other",
+  "records": [
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": "q -- https://example.org/p/"
+    },
+    {
+      "key": "isDescription",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22e0fe968ecf8747e03ff24d22c178321b973ea4fcd1d0b6324dca05878726b2"
+}

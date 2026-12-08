@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/compile_constant_NSURLFileScheme",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00230dedb5ad218995519d3df00e0dfaf383fc50a5f9e9aa768771b91c0761f1"
+}

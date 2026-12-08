@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_nonascii_fragment",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/#%C3%A9"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/#%C3%A9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "277a53130ef5f8b583c2cdff9019f43b6b8afffd72e23b144475b727403d9de7"
+}

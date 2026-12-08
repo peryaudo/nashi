@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_relative_vs_absolute",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dde9574f9a75f59a0177c7ceb305c586550a4a07c0824923c0de415b8af9e9a2"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f6_init_directory_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b/c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b09d914c404f4d6b4ba5b8e56a5d5219ddc76190aa13df4ef7e481207b22acdc"
+}

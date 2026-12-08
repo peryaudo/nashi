@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c8_init_isEqual_empty",
+  "records": [
+    {
+      "key": "empty_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3086d4b9db0b391dbc0a177c4095f5a86eedae43918536ec2f7fff82ac1e392b"
+}

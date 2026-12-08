@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_no_path",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9492f206b2069881839740cc706d57acb6eb1d3073c599b327dc7eae6a6c8879"
+}

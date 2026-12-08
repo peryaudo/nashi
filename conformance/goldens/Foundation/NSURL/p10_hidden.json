@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_hidden",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": ".profile"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", ".profile"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": ".profile"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", ".profile"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc6f7c756af9a78c2d8bd1ce4a3f9065f27b81cbaf6d02ca924072b1ca540ab9"
+}

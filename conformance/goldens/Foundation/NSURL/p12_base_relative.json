@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/p12_base_relative",
+  "records": [
+    {
+      "key": "base_relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/"
+    },
+    {
+      "key": "base_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b4a105b6e087120e45fa2abd3bc4bb9e44e9053138d4383b1566a4bd1ce68b"
+}

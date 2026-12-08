@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p10_extension_space",
+  "records": [
+    {
+      "key": "nsurl_lastPathComponent",
+      "kind": "value",
+      "value": "b.t xt"
+    },
+    {
+      "key": "nsurl_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b.t xt"]
+    },
+    {
+      "key": "nsurl_pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "url_lastPathComponent",
+      "kind": "value",
+      "value": "b.t xt"
+    },
+    {
+      "key": "url_pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b.t xt"]
+    },
+    {
+      "key": "url_pathExtension",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "826a5905314a0834f05474a1f8d1f5621cc9f51e36010602da2bfebb9341b635"
+}

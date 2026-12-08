@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSURL/b3_file",
+  "records": [
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "file"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/nashi/a b"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2781f4d87b97d7a235bd922173dcbe7e65f22181d5d37daa692add20de0d65b3"
+}

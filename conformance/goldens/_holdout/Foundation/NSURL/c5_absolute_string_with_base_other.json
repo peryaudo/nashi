@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSURL/c5_absolute_string_with_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "ftp://files.example/r"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "ftp://files.example/r"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "ftp"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "files.example"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/r"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "base_absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d41d002fcf58f9609c2847e2a33b3daf97372b2d8fbcf61b2f010f69ee78fc8"
+}

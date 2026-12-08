@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/f12_isfile_inherited_scheme",
+  "records": [
+    {
+      "key": "nsurl_isFileURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url_isFileURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "760fd873d67f4dc47d90527a622fec21ca9da0015585f8dc2850fb34d43e64b3"
+}

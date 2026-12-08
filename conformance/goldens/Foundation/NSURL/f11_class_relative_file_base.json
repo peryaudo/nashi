@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_class_relative_file_base",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b/c"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/nashi/a/b/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aaa7e5fe1722896c7774f7f2c82089192fdc7bd80628591d8e2a882efec533e"
+}

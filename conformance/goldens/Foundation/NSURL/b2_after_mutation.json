@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b2_after_mutation",
+  "records": [
+    {
+      "key": "earlier_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a"
+    },
+    {
+      "key": "later_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd15b283bac2387483744360b9cfe3d9b6180739f1217797020672336c183d35"
+}

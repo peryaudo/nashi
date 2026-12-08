@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/p4_with_base",
+  "records": [
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "c d/e"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/c d/e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432c0c92cde634d42d7c1d1ad7ed9f90d825f53fa0ce383a79c8ed274f39ab4e"
+}

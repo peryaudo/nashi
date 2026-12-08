@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p8_port_https_none",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "port_intValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port_stringValue",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7d47b400efd9d6875893636fd7c6d30cb43c134432aa03ac5e6230d023e0610"
+}

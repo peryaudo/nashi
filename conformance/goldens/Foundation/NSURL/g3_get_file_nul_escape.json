@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_file_nul_escape",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "/nashi/a"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "136b130354d4881d3dd8c61ee515ea23bd6b40afd0f4b5833e47deba9d999b57"
+}

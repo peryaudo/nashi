@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/b6_base_type",
+  "records": [
+    {
+      "key": "baseIsURL",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseIsNSURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a393bb9a923220ad36e76d30ccdc837600fcb74e41fd6d772158b4154ce37b5"
+}

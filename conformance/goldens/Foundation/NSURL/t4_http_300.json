@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/t4_http_300",
+  "records": [
+    {
+      "key": "absoluteString_count",
+      "kind": "value",
+      "value": 300
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.com/xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "key": "description_count",
+      "kind": "value",
+      "value": 300
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed9607b6a36518a2e9d010e5d11d22dde476f6f3b34cf37adde524b58cf8e1dc"
+}

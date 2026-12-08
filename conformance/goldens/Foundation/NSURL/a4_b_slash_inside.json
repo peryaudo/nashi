@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_b_slash_inside",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3ed0650647e1fb2c25fb0467bed244d0222d905434099ada578ad60f0a94124"
+}

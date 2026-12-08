@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSURL/p6_file_semicolon",
+  "records": [
+    {
+      "key": "parameterString_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parameterString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/path/to/file;foo"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "file;foo"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "path", "to", "file;foo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e9d7617766b8f2501b49d9fc9f48e2df8a33bf1a5f7bfd29d77eaa28e075bb8"
+}

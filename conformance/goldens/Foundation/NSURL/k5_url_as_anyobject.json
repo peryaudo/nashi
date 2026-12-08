@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k5_url_as_anyobject",
+  "records": [
+    {
+      "key": "isNSURL",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43240940b97fe922c529a48bf4419b488df42d0e3233ef09054470065367148a"
+}

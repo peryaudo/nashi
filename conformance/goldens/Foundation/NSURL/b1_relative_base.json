@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/b1_relative_base",
+  "records": [
+    {
+      "key": "url_relativeString",
+      "kind": "value",
+      "value": "c?d"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c?d"
+    },
+    {
+      "key": "url_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "url_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "url_path",
+      "kind": "value",
+      "value": "/a/c"
+    },
+    {
+      "key": "url_query",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "url_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_relativeString",
+      "kind": "value",
+      "value": "c?d"
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c?d"
+    },
+    {
+      "key": "nsurl_baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "nsurl_host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "nsurl_path",
+      "kind": "value",
+      "value": "/a/c"
+    },
+    {
+      "key": "nsurl_query",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "nsurl_fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nsurl_base_relativeString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    },
+    {
+      "key": "nsurl_base_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/"
+    },
+    {
+      "key": "dataEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07dab1b4085369e7a9366a4a06d5c47228e1121e3334153a0fec4d9951ac9375"
+}

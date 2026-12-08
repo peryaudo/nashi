@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/x4_unchanged_deleting_extension",
+  "records": [
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/./b?d#e"
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "http://example.com/a/./b.c?d#e"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5e586f89d37655c9ecfa99b1adcebdac820d7b7a0d4940ed74eb5e0d6261d04"
+}

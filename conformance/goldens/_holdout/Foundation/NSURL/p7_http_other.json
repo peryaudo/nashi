@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p7_http_other",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//example.org:8443/x?y#z"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org:8443/x?y#z"
+    },
+    {
+      "key": "schemeColonSpecifierIsAbsolute",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f3943dd4a4683972724420d1360f7a7468094d6c6d87c1900fc05b1e564151"
+}

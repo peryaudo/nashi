@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/q6_different_initializers",
+  "records": [
+    {
+      "key": "equalOperator",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqualOperator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5979d50d84b7d7bca4045ebd9230c8d70cfeaf8d15c0dac0280e2960b1b6ace2"
+}

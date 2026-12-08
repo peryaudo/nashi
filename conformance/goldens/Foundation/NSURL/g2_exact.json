@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/g2_exact",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 97, 0, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb9cb9bf7cc8fb5cdbc25c34e516328d9fc700679061ee489a3c5fe81855328b"
+}

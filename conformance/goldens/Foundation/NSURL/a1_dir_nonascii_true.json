@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/a1_dir_nonascii_true",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/%C3%A9/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43523ca29a7c08311cd6d4992cef7a47190293085de12e7c512320c878632ff0"
+}

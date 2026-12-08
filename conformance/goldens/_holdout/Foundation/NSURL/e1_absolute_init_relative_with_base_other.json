@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSURL/e1_absolute_init_relative_with_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "https://example.org/r?s"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/r?s"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "https"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.org"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/r"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bffd201fa08acd794d63324dcf04536731ddb201500d28eb1790b79da492162d"
+}

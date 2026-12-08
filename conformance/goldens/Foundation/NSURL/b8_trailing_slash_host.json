@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_trailing_slash_host",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ebcf57d195a63bfda22e76bcf07484533625cc5208b9af55ca65794021c15cc"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_path",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "/script.ext;param=value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b4055ed1a53a7f7471878087d62fe8b61dec4fed4f2e0c289a4b3ce5ca2b466"
+}

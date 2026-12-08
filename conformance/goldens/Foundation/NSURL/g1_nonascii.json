@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/g1_nonascii",
+  "records": [
+    {
+      "key": "get_result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "get_string",
+      "kind": "value",
+      "value": "/nashi/é"
+    },
+    {
+      "key": "get_byteCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "get_bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 101, 204, 129]
+    },
+    {
+      "key": "property_bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 101, 204, 129]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5311f4239d463d11e47147d9dcc0a788eff58772cecaf8bf739040fc03e685f9"
+}

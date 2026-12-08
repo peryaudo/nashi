@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/q5_hashValue_vs_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d726201abc9fb21314bc933d3e859de1844b9e781bcbe670f9d01bf413e0a7"
+}

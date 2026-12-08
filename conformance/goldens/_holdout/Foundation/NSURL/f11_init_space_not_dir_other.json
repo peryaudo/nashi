@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_init_space_not_dir_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///probe/x%20y"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x%20y"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/x y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c5fe41759facf651a6144f91fe0e73d1c39590d93a586e2365af44373dcb7a9"
+}

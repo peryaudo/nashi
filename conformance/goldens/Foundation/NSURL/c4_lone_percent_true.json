@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/c4_lone_percent_true",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a726ad66256e07ebe38f2e29a27a28dafd5ee701836f5331a4988511d72d02"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/f11_init_relative_file_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/p/q"
+    },
+    {
+      "key": "baseURL_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/probe/p/q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4806ea7800c1d77bc49d4fdd8657e24173a2b06a56f76a4c899a91bc6be9d72"
+}

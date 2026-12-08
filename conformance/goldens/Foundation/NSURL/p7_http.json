@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p7_http",
+  "records": [
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//www.example.com/index.html?key1=value1#jumplink"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://www.example.com/index.html?key1=value1#jumplink"
+    },
+    {
+      "key": "schemeColonSpecifierIsAbsolute",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d73f1f9539bf8064c1deecf87f531648a54a7d7069b0ec8ff2f9fa56774f1cc6"
+}

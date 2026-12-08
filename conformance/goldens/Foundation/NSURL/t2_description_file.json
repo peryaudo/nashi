@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/t2_description_file",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "file:///nashi/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b1ec85fd2dbe78c378b74448f8756baf162b04018a04f91bb9317b7d95b9409"
+}

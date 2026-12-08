@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/p2_encoded_slash",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "example.com"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b/c"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/a/b/c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%2Fb/c"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b", "c"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//example.com/a%2Fb/c"
+    },
+    {
+      "key": "user_utf16",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host_utf16",
+      "kind": "value",
+      "value": [101, 120, 97, 109, 112, 108, 101, 46, 99, 111, 109]
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47, 97, 47, 98, 47, 99]
+    },
+    {
+      "key": "lastPathComponent_utf16",
+      "kind": "value",
+      "value": [99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6311e69f56f828f8319fe62acd9f2cc906d8b8a36917760f7a9cb0d119256505"
+}

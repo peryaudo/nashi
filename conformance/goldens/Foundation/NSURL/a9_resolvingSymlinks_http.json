@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a9_resolvingSymlinks_http",
+  "records": [
+    {
+      "key": "equalToReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/../b"
+    },
+    {
+      "key": "receiver_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/../b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e577b0db6f9280acb532c0e1bee3079aa81f5b16d2654113d68328788c7df4"
+}

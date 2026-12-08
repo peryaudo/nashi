@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p8_port_huge",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_intValue",
+      "kind": "value",
+      "value": 2147483647
+    },
+    {
+      "key": "port_stringValue",
+      "kind": "value",
+      "value": "2147483647"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4114852dd8a0dd9b922da10fa8d5baf15be54aef9882cfccd7d864a2905dd478"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/a1_p_slash_inner_slash_true_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.org/p/x/y/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c3c1c2487500df602c7249bf0c90ae042127c11c794cd4c0bc0e9639f0aaf3b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/b11_nil_optional",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95dda8d00f4d2f36a62e36ab05b375af5064f17903381b4dd71fb373b6f24512"
+}

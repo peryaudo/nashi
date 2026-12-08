@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/NSURL/p2_ff_host",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://%FF.example/"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//%FF.example/"
+    },
+    {
+      "key": "user_utf16",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "host_utf16",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path_utf16",
+      "kind": "value",
+      "value": [47]
+    },
+    {
+      "key": "lastPathComponent_utf16",
+      "kind": "value",
+      "value": [47]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "441ab72723c496c4e54b8301a1dded4035b489e389796590889c83a48ee704f1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p8_port_65536_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_intValue",
+      "kind": "value",
+      "value": 70000
+    },
+    {
+      "key": "port_stringValue",
+      "kind": "value",
+      "value": "70000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2816b6ff95d4837d0db625a342f312968f9c851e26f6344e548213a46d36dbd6"
+}

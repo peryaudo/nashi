@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/a4_q_zip_bz2_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/p/q.zip.bz2"
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/p/q.zip.bz2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b583e205175e6b5109e13202107b6c56811fe45df7314cf1778c55935ed6375"
+}

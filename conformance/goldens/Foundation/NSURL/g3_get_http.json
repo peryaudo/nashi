@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/g3_get_http",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "byteCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [47, 97, 47, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd15de255aa662218511988e4b72a6f93ebe946a66c9c86bfb1304e5e160aaf1"
+}

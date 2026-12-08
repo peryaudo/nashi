@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p8_port_zero",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "port_intValue",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "port_stringValue",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e3c1564b72ea03f7189b2dbc13d1d734f2a03f8319e6191c0bebc16a05179f0"
+}

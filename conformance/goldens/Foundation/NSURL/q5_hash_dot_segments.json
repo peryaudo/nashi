@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_dot_segments",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b789b11df30790377a25e9af238a74596fb0802116be914df7d12c678f3c109"
+}

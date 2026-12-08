@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/p11_opaque_base",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "mailto://g"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "mailto:g"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0044213ad0747bc3de490a6d65329c422fc4e16be9b8885e0cf46a7628e5d0e"
+}

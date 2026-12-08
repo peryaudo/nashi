@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/q5_hash_trailing_slash",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f33d15c86e28d04fdb788d1a0859981ce429f2ec73f8c251589f84638bcc820"
+}

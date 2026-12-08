@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/g1_directory",
+  "records": [
+    {
+      "key": "get_result",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "get_string",
+      "kind": "value",
+      "value": "/nashi/d"
+    },
+    {
+      "key": "get_byteCount",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "get_bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 100]
+    },
+    {
+      "key": "property_bytes",
+      "kind": "value",
+      "value": [47, 110, 97, 115, 104, 105, 47, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0840ce2e87b705d862faddcc45dd5c0c96d9762018b835ac5aaf09de8a97db7e"
+}

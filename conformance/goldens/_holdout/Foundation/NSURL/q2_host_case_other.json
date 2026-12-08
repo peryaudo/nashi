@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/q2_host_case_other",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "https://EXAMPLE.org/p"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p"
+    },
+    {
+      "key": "url_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9141fa60ff9c578d19a7d1c7900b672540192db627d9f8a366b50850ca692b"
+}

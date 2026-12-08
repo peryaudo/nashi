@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c3_host_string_domain_other",
+  "records": [
+    {
+      "key": "absoluteStrings",
+      "kind": "value",
+      "value": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, "http://x!y.example/", null, "http://x#y.example/", "http://x$y.example/", null, "http://x&y.example/", "http://x'y.example/", "http://x(y.example/", "http://x)y.example/", "http://x*y.example/", "http://x+y.example/", "http://x,y.example/", "http://x-y.example/", "http://x.y.example/", "http://x/y.example/", "http://x0y.example/", "http://x1y.example/", "http://x2y.example/", "http://x3y.example/", "http://x4y.example/", "http://x5y.example/", "http://x6y.example/", "http://x7y.example/", "http://x8y.example/", "http://x9y.example/", null, "http://x;y.example/", null, "http://x=y.example/", null, "http://x?y.example/", "http://x@y.example/", "http://xAy.example/", "http://xBy.example/", "http://xCy.example/", "http://xDy.example/", "http://xEy.example/", "http://xFy.example/", "http://xGy.example/", "http://xHy.example/", "http://xIy.example/", "http://xJy.example/", "http://xKy.example/", "http://xLy.example/", "http://xMy.example/", "http://xNy.example/", "http://xOy.example/", "http://xPy.example/", "http://xQy.example/", "http://xRy.example/", "http://xSy.example/", "http://xTy.example/", "http://xUy.example/", "http://xVy.example/", "http://xWy.example/", "http://xXy.example/", "http://xYy.example/", "http://xZy.example/", null, null, null, null, "http://x_y.example/", null, "http://xay.example/", "http://xby.example/", "http://xcy.example/", "http://xdy.example/", "http://xey.example/", "http://xfy.example/", "http://xgy.example/", "http://xhy.example/", "http://xiy.example/", "http://xjy.example/", "http://xky.example/", "http://xly.example/", "http://xmy.example/", "http://xny.example/", "http://xoy.example/", "http://xpy.example/", "http://xqy.example/", "http://xry.example/", "http://xsy.example/", "http://xty.example/", "http://xuy.example/", "http://xvy.example/", "http://xwy.example/", "http://xxy.example/", "http://xyy.example/", "http://xzy.example/", null, null, null, "http://x~y.example/", null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c7f4cdf35090532554d87ce35f1d65fad3a8108e360ac37ba3b0a16ea232f4"
+}

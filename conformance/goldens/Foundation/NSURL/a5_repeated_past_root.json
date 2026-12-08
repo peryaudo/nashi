@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/a5_repeated_past_root",
+  "records": [
+    {
+      "key": "steps",
+      "kind": "value",
+      "value": ["http://example.com/a/", "http://example.com/", "http://example.com/../", "http://example.com/../../"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b40ceeadc008f46f6c1da5764b5e9041a89ef619a446408df732f163e06a3c91"
+}

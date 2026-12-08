@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/q3_relative_vs_absolute_other",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q?r"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p/q?r"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5078e6004847b6a0d0040554adfa28fb15bbcf00d26d93366a1b5a498b221aa8"
+}

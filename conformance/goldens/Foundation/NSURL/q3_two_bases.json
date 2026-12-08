@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/q3_two_bases",
+  "records": [
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual_reversed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "a_absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/c"
+    },
+    {
+      "key": "b_absoluteString",
+      "kind": "value",
+      "value": "http://other.example/a/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "850c051f914bcc93d7f1c90ef3e572973657a8465f7b3151a23b0f3c4f134653"
+}

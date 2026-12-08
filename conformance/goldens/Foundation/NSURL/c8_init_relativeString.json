@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/c8_init_relativeString",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed2b1f2c0323485af1bed57c26e903df8cafd68dba0020b3a7cc68e78683c613"
+}

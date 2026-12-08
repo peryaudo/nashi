@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/NSURL/p1_full_other",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "ftp"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "ann"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "s3cret"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "ftp.example.org"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 2121
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/dir/file.tar.gz"
+    },
+    {
+      "key": "query",
+      "kind": "value",
+      "value": "type=i"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "top"
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "/dir/file.tar.gz"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "ftp://ann:s3cret@ftp.example.org:2121/dir/file.tar.gz?type=i#top"
+    },
+    {
+      "key": "lastPathComponent",
+      "kind": "value",
+      "value": "file.tar.gz"
+    },
+    {
+      "key": "pathExtension",
+      "kind": "value",
+      "value": "gz"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "dir", "file.tar.gz"]
+    },
+    {
+      "key": "resourceSpecifier",
+      "kind": "value",
+      "value": "//ann:s3cret@ftp.example.org:2121/dir/file.tar.gz?type=i#top"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b8083714f18551ef471752830ce56cea08eaaf7f75c6d73bee487818a7c4677"
+}

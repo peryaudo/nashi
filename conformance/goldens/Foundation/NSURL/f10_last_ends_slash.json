@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSURL/f10_last_ends_slash",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///a/b"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/a/b"
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["/", "a", "b"]
+    },
+    {
+      "key": "hasDirectoryPath",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73455ca5f8e6b4ea492a5c6beaa9bd2672bde2b4e43af0849564afa354288dec"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_query",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "query=value"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "query=value"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "query=value"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b27f2f8d279bf94486ff433de1562ad89af55f8eb9635bc3d4f159d3a9c4b30"
+}

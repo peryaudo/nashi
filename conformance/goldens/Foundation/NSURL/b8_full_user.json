@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSURL/b8_full_user",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "johnny"
+    },
+    {
+      "key": "nsurl",
+      "kind": "value",
+      "value": "johnny"
+    },
+    {
+      "key": "back",
+      "kind": "value",
+      "value": "johnny"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d69114dcbfead21082239ea0d961a6c0b797f648aa0d438b0f0b72c93f414978"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_percent_zz_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/a%25G1b"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "http://example.org/a%25G1b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9dad05bd70965c8376b28d8c7cd72cac3fedd84ccacc2fae7dc707461f5baeb"
+}

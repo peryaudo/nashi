@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSURL/g2_zero",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20779a74fe5c5de99ed89f5d53b3c51378884fa5c9e5fd02375f64ce2366883b"
+}

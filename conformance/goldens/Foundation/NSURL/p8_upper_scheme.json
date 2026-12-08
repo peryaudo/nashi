@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/p8_upper_scheme",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "HTTP"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f74d23a1e82d1982a41fbb760098b85b22fbccb9f46176f330f368ebc41e4ee"
+}

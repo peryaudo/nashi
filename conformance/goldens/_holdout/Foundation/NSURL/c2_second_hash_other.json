@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/c2_second_hash_other",
+  "records": [
+    {
+      "key": "nsurl_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nsurl_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p#q%23r"
+    },
+    {
+      "key": "url_isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_absoluteString",
+      "kind": "value",
+      "value": "https://example.org/p#q%23r"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b333a092c84eb272c9b90bfd71c785d886905954c205719d3f7430c73fc47e61"
+}

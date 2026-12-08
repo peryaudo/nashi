@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSURL/k4_set_element_builds",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6672e4d54b0bba3c6a476fb793fb5bd9cf0de20b0f99cb3eb07ea0c633c39e1"
+}
