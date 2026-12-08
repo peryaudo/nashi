@@ -5,8 +5,9 @@
 Each workflow of .claude/workflows/ that runs `harness/oracle-request --area` is run under node with
 stand-ins for agent(), parallel(), phase() and workflow(), and the commands its runner steps get are
 recorded. A request that ends with 0 or 1 must be followed, before any other agent starts, by
-`harness/commit-goldens <milestone> <area>`, the one definition of that step; a failed commit ends
-the run stuck. harness/commit-goldens itself is run in a scratch repository.
+`../../harness/commit-goldens <milestone> <area>` in the worktree, the one definition of that step; a failed commit ends
+the run stuck. The command is run as the runner runs it, in a worktree whose item branch predates
+the script. harness/commit-goldens itself is run in a scratch repository.
 """
 import json
 import os
@@ -21,10 +22,10 @@ ROOT = os.path.dirname(HARNESS)
 WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 COMMIT_GOLDENS = os.path.join(HARNESS, "commit-goldens")
 ORACLE = "harness/oracle-request --area "
-COMMIT = "harness/commit-goldens "
+COMMIT = "../../harness/commit-goldens "
 
 # Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
-# SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command.
+# SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
 DRIVER = r"""
 const fs = require('fs')
 const [path, scenarioText, argsText] = process.argv.slice(2)
@@ -37,9 +38,10 @@ async function agent(prompt, opts) {
   const type = (opts && opts.agentType) || 'default'
   if (type === 'nashi-runner') {
     const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
-    events.push({ type, command })
+    const dir = (prompt.match(/^DIR: (.*)$/m) || [])[1]
+    events.push({ type, command, dir })
     if (command.startsWith('harness/oracle-request')) return { exit: scenario.oracleExit, tail: 'oracle' }
-    if (command.startsWith('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
+    if (command.includes('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }
@@ -146,6 +148,53 @@ class WorkflowsCommitGoldensTest(unittest.TestCase):
                         f.write(stripped)
                     out = run_workflow(copy, {"oracleExit": 0, "commitExit": 0, "areas": ["Foundation/NSSet"]})
                 self.assertNotEqual(missing_commits(out["events"], 4), [])
+
+
+class CommitStepInAnOldWorktreeTest(unittest.TestCase):
+    """The commit command of each workflow, run in its DIR as the runner runs it, where the item branch
+    was made before main had harness/commit-goldens."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.realpath(self.tmp.name)
+        self.git(self.root, "init", "-q", "-b", "main")
+        self.git(self.root, "config", "user.email", "t@example.invalid")
+        self.git(self.root, "config", "user.name", "t")
+        with open(os.path.join(self.root, "README"), "w") as f:
+            f.write("r\n")
+        self.git(self.root, "add", "README")
+        self.git(self.root, "commit", "-q", "-m", "first")
+        self.git(self.root, "branch", "item/Foundation_NSSet")
+        os.makedirs(os.path.join(self.root, "harness"))
+        shutil.copy2(COMMIT_GOLDENS, os.path.join(self.root, "harness", "commit-goldens"))
+        self.git(self.root, "add", "harness/commit-goldens")
+        self.git(self.root, "commit", "-q", "-m", "add the script")
+        self.wt = os.path.join(self.root, ".worktrees", "Foundation_NSSet")
+        self.git(self.root, "worktree", "add", "-q", self.wt, "item/Foundation_NSSet")
+
+    def git(self, where, *argv):
+        return subprocess.run(["git", "-C", where, *argv], check=True, capture_output=True, text=True).stdout
+
+    def test_the_commit_step_commits_in_a_worktree_whose_branch_lacks_the_script(self):
+        self.assertEqual(self.git(self.wt, "ls-tree", "HEAD", "harness/"), "")
+        for path in workflows_with_oracle_requests():
+            name = os.path.basename(path)
+            with self.subTest(workflow=name):
+                out = run_workflow(path, {"oracleExit": 0, "commitExit": 0, "areas": ["Foundation/NSSet"]})
+                steps = [e for e in out["events"] if (e.get("command") or "").startswith(COMMIT)]
+                self.assertEqual(len(steps), 1, out["events"])
+                self.assertEqual(steps[0]["dir"], ".worktrees/Foundation_NSSet")
+                golden = os.path.join(self.wt, "conformance", "goldens", "Foundation", "NSSet", name + ".json")
+                os.makedirs(os.path.dirname(golden), exist_ok=True)
+                with open(golden, "w") as f:
+                    f.write("{}\n")
+                ran = subprocess.run(["bash", "-c", 'cd "$0" && $1', steps[0]["dir"], steps[0]["command"]],
+                                     cwd=self.root, capture_output=True, text=True, timeout=60)
+                self.assertEqual(ran.returncode, 0, ran.stderr)
+                self.assertEqual(self.git(self.wt, "show", "--name-only", "--format=", "HEAD"),
+                                 "conformance/goldens/Foundation/NSSet/%s.json\n" % name)
+                self.assertEqual(self.git(self.wt, "status", "--porcelain"), "")
 
 
 class CommitGoldensScriptTest(unittest.TestCase):

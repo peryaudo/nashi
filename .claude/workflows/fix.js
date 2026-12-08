@@ -46,8 +46,9 @@ async function probes(findings, phase) {
     if (!oracle) return result('stuck', 'the oracle run gave no answer')
     if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
     if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
-    // The commit step of every oracle request with 0 or 1, the same command as in area.js.
-    const committed = await run(wt, `harness/commit-goldens ${milestone} ${area}`, phase)
+    // The commit step of every oracle request with 0 or 1, the same command as in area.js: the root
+    // checkout's script run in the worktree, since a parked item branch may predate the script.
+    const committed = await run(wt, `../../harness/commit-goldens ${milestone} ${area}`, phase)
     if (!committed || committed.exit !== 0) return result('stuck', `the goldens of ${area} could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
   }
   await worker('nashi-implementer', `Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase)

@@ -36,8 +36,9 @@ const oracle = await run('oracle', wt, `harness/oracle-request --area ${id}`, 'O
 if (!oracle) return result('stuck', 'the oracle run gave no answer')
 if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
 if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
-// The commit step of every oracle request with 0 or 1, the same command as in fix.js.
-const committed = await run('goldens', wt, `harness/commit-goldens ${milestone} ${id}`, 'Oracle')
+// The commit step of every oracle request with 0 or 1, the same command as in fix.js: the root
+// checkout's script run in the worktree, since a parked item branch may predate the script.
+const committed = await run('goldens', wt, `../../harness/commit-goldens ${milestone} ${id}`, 'Oracle')
 if (!committed || committed.exit !== 0) return result('stuck', `the goldens could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
 
 return await workflow('fix', { id, kind, goal, milestone, started: true, baseline })
