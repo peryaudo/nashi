@@ -4,7 +4,8 @@
 // (https://developer.apple.com/documentation/foundation/jsonencoder/dateencodingstrategy-swift.enum/formatted(_:)),
 // with the members of `DateFormatter` the public probes of `Foundation/JSONEncoder` name and the
 // one the strategy calls. Its other members are not declared
-// (docs/spec/Foundation/JSONEncoder.md, "On the target").
+// (docs/spec/Foundation/JSONEncoder.md, "On the target"). The one class of the target: the probes
+// of `Foundation/Date` use its `timeZone` too (docs/spec/Foundation/Date.md, A27).
 //
 // Compiled into FoundationEssentials, where the enumeration is declared
 // (Sources/ObjCRuntime/build-frameworks, ESSENTIALS_SOURCES). A format string is UTS #35's
@@ -32,8 +33,9 @@ open class DateFormatter: Formatter {
         set { settings.withLock { $0.dateFormat = newValue ?? "" } }
     }
 
-    // Unset (or set to nil), the locale is the user's and the time zone the system's [loc], [tz];
-    // the calendar is the locale's.
+    // Unset (or set to nil), the locale is the user's [loc] and the calendar the locale's; the time
+    // zone is `NSTimeZone.default` as it is at each read (docs/spec/Foundation/Date.md, A27;
+    // docs/spec/Foundation/DateFormatter.md, `timeZone_set_nil`).
     open var locale: Locale! {
         get { settings.withLock { $0.locale } ?? Locale.current }
         set { settings.withLock { $0.locale = newValue } }
@@ -45,7 +47,7 @@ open class DateFormatter: Formatter {
     }
 
     open var timeZone: TimeZone! {
-        get { settings.withLock { $0.timeZone } ?? TimeZone.current }
+        get { settings.withLock { $0.timeZone } ?? TimeZone.default }
         set { settings.withLock { $0.timeZone = newValue } }
     }
 
