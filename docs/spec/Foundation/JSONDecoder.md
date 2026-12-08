@@ -788,9 +788,15 @@ answer. Those of the underlying error, of `Decimal` and of the empty string are 
   `decode_decimal_null` (`[null]`), `decode_decimal_from_array` (`[[1]]`).
 - `formatted(_:)` with an empty string: `date_formatted_empty_string_in_struct` (pattern
   `yyyyMMdd`, zone `Asia/Tokyo`, `{"day": ""}` into a structure with a `Date` member).
-- Not probed: whitespace other than a space after the parsed text (a tab, U+00A0, U+200B,
-  U+3000 after `yyyy-MM-dd` text), which the implementation accepts as [CFD] does; and a year of
-  12000 to 12099 written out under `yyyyy`, which [CF] reads like a two-digit year.
+- Trailing whitespace other than a space, and a written-out year under `yyyyy`: the four
+  `date_formatted_trailing_whitespace_*` probes (tab, U+00A0, U+200B, U+3000 after `yyyy-MM-dd`
+  text: once, twice, after a space, before an `x`) and `date_formatted_year_five_digits_written_out`
+  (`yyyyy-MM-dd` with 02024, 11999, 12000, 12049, 12050, 12099, 12100). The goldens are the answer.
+- The two-digit year in the whole domain: `date_formatted_two_digit_year_all_years_utc` (00 to 99,
+  pattern `yy-MM-dd HH:mm`, UTC), `_turn_west` (UTC-5) and `_turn_east` (UTC+9) at 99-12-31 and
+  00-01-01 on both sides of the zone's midnight, and `date_formatted_two_digit_year_calendar_*`
+  under the buddhist, japanese, republicOfChina, hebrew, islamicCivil and persian calendars (years
+  00, 01, 49, 50, 51, 99).
 - A moderate depth: `decode_nested_depth_300` (300 nested arrays read by a type that decodes
   itself from its first element) records the depth or the error.
 - Changing a setting from inside a `custom` function while a decode is running:
