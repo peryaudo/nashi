@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
+# harness/commit-goldens <milestone> <Module>/<Area>: the runner step that follows every
+# `harness/oracle-request --area` of .claude/workflows/area.js and fix.js which ended with 0 or 1.
+# Run in an item worktree, it commits what the oracle daemon wrote there, conformance/goldens and
+# conformance/quarantine.txt, and nothing else; it commits nothing when they did not change.
+# Exits 0 when committed or unchanged, 2 on a bad command line, 1 when anything else fails.
+set -euo pipefail
+[ $# -eq 2 ] && [[ "$1" =~ ^[0-9]+$ ]] && [[ "$2" =~ ^[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*$ ]] \
+  || { echo "usage: harness/commit-goldens <milestone number> <Module>/<Area>" >&2; exit 2; }
+cd "$(git rev-parse --show-toplevel)"
+branch="$(git symbolic-ref --short HEAD)"
+[[ "$branch" == item/* ]] || { echo "commit-goldens: $(pwd) is on $branch, not an item branch" >&2; exit 1; }
+paths=()
+for p in conformance/goldens conformance/quarantine.txt; do
+  if [ -e "$p" ] || [ -n "$(git ls-files -- "$p")" ]; then paths+=("$p"); fi
+done
+[ ${#paths[@]} -gt 0 ] || exit 0
+git add -A -- "${paths[@]}"
+git diff --cached --quiet -- "${paths[@]}" && exit 0
+git commit -q -m "[M$1][conformance] Record the goldens of $2" -m "The oracle answered the probes of the area." -- "${paths[@]}"
