@@ -17778,8 +17778,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
       "area": "Foundation/DateFormatter",
-      "compileProbe": "Foundation/DateFormatter/compile_type_Formatter_Context",
-      "membersTranscribed": false
+      "compileProbe": "Foundation/DateFormatter/compile_type_Formatter_Context"
     },
     {
       "name": "NSObject",
@@ -51830,6 +51829,228 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSDictionary.swift",
       "area": "Foundation/NSDictionary"
+    },
+    {
+      "name": "Formatter.Context.unknown",
+      "kind": "case",
+      "declaration": "case unknown",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/unknown",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.dynamic",
+      "kind": "case",
+      "declaration": "case dynamic",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/dynamic",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.standalone",
+      "kind": "case",
+      "declaration": "case standalone",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/standalone",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.listItem",
+      "kind": "case",
+      "declaration": "case listItem",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/listitem",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.beginningOfSentence",
+      "kind": "case",
+      "declaration": "case beginningOfSentence",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/beginningofsentence",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.middleOfSentence",
+      "kind": "case",
+      "declaration": "case middleOfSentence",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/middleofsentence",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context/init(rawvalue:)",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension Formatter.Context : BitwiseCopyable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Formatter.Context : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Formatter.Context : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension Formatter.Context : RawRepresentable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context",
+      "area": "Foundation/DateFormatter"
+    },
+    {
+      "name": "Formatter.Context:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Formatter.Context : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/formatter/context",
+      "area": "Foundation/DateFormatter"
     }
   ]
 }

@@ -39,13 +39,14 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 | [St] | B/style, its 5 case pages B/style/`<case>`, and B/style/init(rawvalue:) |
 | [Be] | B/behavior, its 3 case pages B/behavior/`<case>`, and B/behavior/init(rawvalue:) |
 | [F] | https://developer.apple.com/documentation/foundation/formatter (declaration, superclass, member list) |
-| [FC] | https://developer.apple.com/documentation/foundation/formatter/context (declaration and case list) |
+| [FC] | https://developer.apple.com/documentation/foundation/formatter/context (declaration and case list; fetched again 2026-12-08 for its conformances and availability) |
+| [FCc] | the six case pages https://developer.apple.com/documentation/foundation/formatter/context/`<case>` (unknown, dynamic, standalone, listitem, beginningofsentence, middleofsentence) and https://developer.apple.com/documentation/foundation/formatter/context/init(rawvalue:), fetched 2026-12-08 |
 | [raw] | https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property |
 | [DFG] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/Articles/dfDateFormatting10_4.html (the archived guide [df] and [DF] point to) |
 
 ## Scope
 
-In this area, 76 entries of `api-docs/Foundation.json` with `"area": "Foundation/DateFormatter"`:
+In this area, 90 entries of `api-docs/Foundation.json` with `"area": "Foundation/DateFormatter"`:
 
 - the class `DateFormatter` [DF] and the 41 members its page lists apart from the two
   enumerations: 4 instance methods, 2 type methods, 1 type property, and 34 instance properties;
@@ -56,8 +57,13 @@ In this area, 76 entries of `api-docs/Foundation.json` with `"area": "Foundation
   conformances `BitwiseCopyable`, `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`;
 - `DateFormatter.Behavior` [Be] with the 2 cases that exist on iOS, `init(rawValue:)`, `rawValue`
   [raw], and the same five conformances;
-- `Formatter` [F] as kind `class` and `Formatter.Context` [FC] as kind `enum`, by type only
-  (`membersTranscribed: false`): the superclass, and the type of `formattingContext`. The
+- `Formatter` [F] as kind `class`, by type only (`membersTranscribed: false`), with its
+  initializer `init(coder:)` (added by Foundation/ISO8601DateFormatter): the superclass;
+- `Formatter.Context` [FC] as kind `enum`, the type of `formattingContext`, with its 6 cases,
+  `init(rawValue:)` [FCc], `rawValue` [raw], and the conformances `BitwiseCopyable`,
+  `Equatable`, `Hashable`, `RawRepresentable`, `Sendable` [FC] (added 2026-12-08, when the
+  target got a declaration of the enumeration; the 13 new entries name no compile probe, since
+  the only compile probe of the type is `compile_type_Formatter_Context`). The
   oracle host takes the classes that have a documentation page from `api-docs`.
 
 Not in this area, and absent from `api-docs`:
@@ -76,9 +82,7 @@ Not in this area, and absent from `api-docs`:
   `getObjectValue(_:for:errorDescription:)`, the two `isPartialStringValid` methods, and
   `init(coder:)` from `Formatter` [F]. They belong to the areas of those classes. The probes use
   `DateFormatter()` and nothing else of them.
-- The cases of `Formatter.Context` [FC] (`unknown`, `dynamic`, `standalone`, `listItem`,
-  `beginningOfSentence`, `middleOfSentence`): the `formattingContext` probes use them as inputs;
-  the enumeration is the Formatter area's.
+- `SendableMetatype` on `Formatter.Context`, which [FC] lists, for the same reason as above.
 - `allowsNaturalLanguage` and `init(dateFormat:allowNaturalLanguage:)`, which [DF]'s data marks
   as deprecated Objective-C members of `NSDateFormatter` and which have no Swift declaration on
   the page.
@@ -233,6 +237,18 @@ Symbols [sym]
   form of each), and eras (`eraSymbols`, `longEraSymbols`).
 - The only values given: era symbols such as "B.C.E." and "C.E.", and long era symbols such as
   "Before Common Era" and "Common Era", both as examples.
+
+`Formatter.Context` [FC], [FCc]
+- An enumeration with `init?(rawValue: Int)`, from iOS 8.0 like each of its six cases. The case
+  pages say only what each case names: a context nobody knows (`unknown`), one the system works
+  out when the text is made (`dynamic`), text standing on its own (`standalone`), an entry of a
+  list or menu (`listItem`), and the start and the middle of a sentence. No page gives a raw
+  value.
+- Oracle answer (golden `formattingContext_default`): a new formatter's context is `unknown`
+  and its raw value is 0. The raw values of the other five cases are recorded by no golden.
+  Unspecified: confirm with a probe. A probe that records `rawValue` of each case and
+  `init(rawValue:)` of 0 through 6 and of -1 tells apart whether the cases count up from 0 in
+  the order of [FC], take some other numbers, and which numbers give `nil`.
 
 `Style`, `Behavior` [St], [Be], [raw]
 - Enumerations with `init?(rawValue: UInt)`; `rawValue` is the requirement of
@@ -705,7 +721,46 @@ given as seconds since the reference date and recorded the same way.
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
-toolchain's Foundation on Linux, and the oracle's build decides whether the names and types in
-`api-docs` are right.
+This section was a baseline note until 2026-12-08, when the probes judged the toolchain's
+Foundation on Linux. The item Foundation/DateFormatter declares the API for the target, every
+body `nashiUnimplemented("<Type.member>")`, for the implementer to fill in:
+
+- `Sources/Foundation/Formatter/DateFormatter.swift`: `DateFormatter` (Objective-C name
+  `NSDateFormatter` [DF]) as an open subclass of `Formatter` that is `@unchecked Sendable`
+  ([DF] lists `Sendable` for a class with mutable state), with every member of "Scope", the
+  enumerations `Style` and `Behavior` nested in it, and the overrides `init()`, `init?(coder:)`,
+  `encode(with:)` and `copy(with:)` of the inherited `Formatter` members, which the coding and
+  copy probes reach.
+- `Sources/Foundation/Formatter/FormatterContext.swift`: `Formatter.Context` in an extension of
+  `Formatter`, since `NumberFormatter` uses it too.
+- No page gives the raw value of any case of the three enumerations, so each is declared
+  without a raw type, with a hand-written `RawRepresentable` conformance whose `init(rawValue:)`
+  and `rawValue` are unimplemented; the raw values come from the goldens named under
+  "Unspecified" (`Style_raw_values`, `Behavior_raw_values`, `formattingContext_default`). With
+  no payload the enumerations get `Equatable` and `Hashable` from the compiler; whether hashing
+  goes through `rawValue` is left to the implementer, who may add a raw type once the numbers
+  are known.
+- Only `initWithCoder:` and `encodeWithCoder:` carry a selector: `Date`, `Locale`, `TimeZone`
+  and `Calendar` are swift-foundation value types that convert to no Objective-C object on the
+  target, as in the ISO8601DateFormatter memo.
+- `Behavior.behavior10_0` is not declared (macOS only, see "Scope").
+
+What the public probes need beside this area's API on the target (a probe whose input type the
+target lacks cannot pass until that type is there):
+
+- `NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)` and
+  `NSKeyedUnarchiver` (BACKLOG item Foundation/NSCodingSources): `coding_round_trip_styles`,
+  `coding_round_trip_non_gregorian_calendar`, `coding_round_trip_custom_symbols`,
+  `coding_round_trip_dateFormat`, `coding_round_trip_output`,
+  `coding_round_trip_locale_and_zone`.
+- `NSDate` and the bridge `Date as NSDate` (BACKLOG item Foundation/ValueClassesSources): the
+  `getObjectValue` probes that cast the object out of the pointer,
+  `getObjectValue_parses_whole_string`, `getObjectValue_range_with_trailing_text`,
+  `getObjectValue_subrange_cuts_field`, `getObjectValue_agrees_with_date_from`,
+  `getObjectValue_object_is_a_date`, `getObjectValue_nil_range_pointer`,
+  `getObjectValue_subrange_in`. The `generatesCalendarDates` probes name no calendar-date class.
+- `NSString` (`(text as NSString).length`), `NSRange`, and the cast of a thrown error to
+  `NSError` for `domain` and `code`: the getObjectValue probes.
+- `NSObject`'s `isEqual(_:)`, `hash`, `description`, `debugDescription` and `copy()`, reached
+  through the class's `copy(with:)`, for the `equal_*`, `hash_*`, `copy_*` and description
+  probes; `CVarArg` and `NSObjectProtocol` come from `NSObject` on the target.
