@@ -1114,7 +1114,12 @@ re-read here.
   gives 1 member and the result is not an `NSCountedSet`.
 - V3 (`v3_`): `"count"` gives an empty `NSSet` (D30); `"@count"` gives the number 2, not a set.
 - V4 (`v4_`): 7 in each member; after `nil` each lacks the key; the call on an empty set returns.
-- V5: both calls ended the process ("Ended the process").
+- V5: both calls ended the process ("Ended the process"). The second run answered the five
+  `v5_` probes that bound them: one step short, the set holds its one member (`count` 1, `a`;
+  `count` 1 and `contains` the number); the same receiver with `intValue`, a key its member
+  answers, gives an `NSSet` of 1 (`v5_value_forkey_number_answered`); on an empty set
+  `value(forKey: "zzz")` gives an empty `NSSet` (`v5_value_forkey_unknown_empty`) and
+  `setValue(7, forKey: "zzz")` returns (`v5_setvalue_unknown_empty`).
 - M1 (`m1_`): 3 after an absent object, 2 after a present one, 2 with the null object among
   them, 1 after the same object twice; with an equal object the set keeps the first.
 - M2 (`m2_`): `count` 1, `count(for: "a")` 3; with equal objects `member(_:)` answers the first
@@ -1321,7 +1326,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `before` record: `m3_remove_absent`, `m3_remove_on_empty`, `v3_value_forkey_at_count`,
   `z9_null_value_forkey`.
 - The five `v5_` probes bound the V5 calls that ended the process; they were added after the
-  first run and have no golden until the oracle's next run of the area.
+  first run and have the goldens of the oracle's second run of the area.
 - The holdout, `conformance/holdout/Foundation/NSSet/`, holds 162 files (21.1% of the 767): 37
   compile probes that reach a declaration by a direct call with a typed result, or require a
   conformance of a value, and 125 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
