@@ -74,13 +74,16 @@ open class NSData: NSObject, NSCopying, NSMutableCopying {
         return other.length == length && (length == 0 || memcmp(bytes, other.bytes, length) == 0)
     }
 
-    /// Made of the bytes alone, so that two equal objects have one hash.
+    /// The ELF hash of at most the first 80 bytes, without the length (memo, N17).
     open override var hash: Int {
-        var hash: UInt = 14_695_981_039_346_656_037
-        for byte in UnsafeRawBufferPointer(start: length == 0 ? nil : bytes, count: length) {
-            hash = (hash ^ UInt(byte)) &* 1_099_511_628_211
+        var hash: UInt32 = 0
+        for byte in UnsafeRawBufferPointer(start: length == 0 ? nil : bytes, count: Swift.min(length, 80)) {
+            hash = (hash << 4) &+ UInt32(byte)
+            let high = hash & 0xF000_0000
+            hash ^= high >> 24
+            hash &= ~high
         }
-        return Int(bitPattern: hash)
+        return Int(hash)
     }
 
     /// Puts `newCount` bytes from `source` in place of the `removed` bytes at `location`, which

@@ -342,9 +342,9 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (items 4 t
   `NSCocoaErrorDomain` and the code of the value, which the `file_*` goldens record (for example
   `file_read_missing`: 260).
 - `isEqual(_:)` of `NSData` takes any `NSData`, of either class, and any `Data` (which casts to
-  `NSData`), and compares length and bytes; `hash` is made of the bytes, so equal objects have
-  one hash (N16). Neither rests on a golden yet (N16 and N17 are not answered), and the value
-  and extent of `hash` are owed to N17's goldens.
+  `NSData`), and compares length and bytes (N16); `hash` is the ELF hash (each step shifts the
+  sum four bits left, adds the byte, and folds the top nibble back in) of at most the first 80
+  bytes, without the length, which gives every value N17's goldens record.
 
 ## Observed
 
@@ -630,12 +630,38 @@ records, except where noted.
   (`enumerate_bytes_slice_of_slice`), and `150..<350` of 400 gives 200 bytes starting with 0
   (`enumerate_bytes_slice_150_350_of_400`).
 - N13: the first run's probes of a write to a mapped 100-byte file ended the process and were
-  removed ("Ended the process"). The answers of the probes that bound it are not on the branch:
-  their goldens await the oracle run that the harness commits.
+  removed ("Ended the process"). The probes that bound it: a mapped 100-byte file only read has
+  count 100, head `[0, 1, 2]`, last 99, by either option (`file_read_mapped_100_read_only`,
+  `file_read_mapped_if_safe_100_read_only`); written while a second value holds the bytes, the
+  written value starts `[200, 1, 2]`, the other and the file keep `[0, 1, 2]`, the file 100 bytes
+  (`file_read_mapped_100_shared_then_mutate`,
+  `file_read_mapped_if_safe_100_shared_then_mutate`); a 14-byte file written in place gives the
+  value `[200, 2, ..., 14]` and leaves the file `[1, ..., 14]`
+  (`file_read_mapped_14_then_mutate`).
 - N14: `anyhashable_nsdata_equals_data` equal; `nsdata_cast_to_data_from_anyobject` the bytes
   `[1, 2, 3]`.
-- N15, N16, N17: not answered yet. Their goldens are not on the branch and await the oracle run
-  that the harness commits; until then no answer is stated here and nothing rests on one.
+- N15: of 1000 bytes the write through the closure reaches the reference: value and reference
+  both have first 9 and last 7, the reference 1000 bytes long
+  (`init_referencing_large_with_unsafe_mutable_bytes`,
+  `bridge_from_nsdata_large_with_unsafe_mutable_bytes`); of 3 bytes it does not: value
+  `[9, 2, 3]`, reference `[1, 2, 3]` (`init_referencing_small_with_unsafe_mutable_bytes`).
+- N16: by the bytes. Two objects made apart are not identical and are equal both ways
+  (`nsdata_is_equal_same_bytes`) with one hash (`nsdata_hash_same_bytes`); a differing last byte
+  or length is unequal, two empty objects equal (`nsdata_is_equal_different_bytes`); an
+  `NSMutableData` and an `NSData` are equal both ways with one hash, and an `NSData` equals a
+  `Data` of the same bytes (`nsmutabledata_is_equal_nsdata`).
+- N17: empty 0, `[1, 2, 3]` 291, the bytes 1 to 14 179235518 (`nsdata_hash_value_small`); the
+  bytes 0 to 99 192585359 for both classes (`nsdata_hash_value_100`). Of 100 bytes a difference
+  at 79 changes the hash and one at 80 does not (`nsdata_hash_100_differ_at_79`,
+  `nsdata_hash_100_differ_at_80`); 14 bytes differing last differ
+  (`nsdata_hash_14_differ_last`); 1000 bytes differing last share it
+  (`nsdata_hash_1000_differ_last`), and so do 100 and 101 bytes of 1
+  (`nsdata_hash_differ_length`). The ELF hash of the first 80 bytes, without the length, gives
+  all of these, and Nashi computes it.
+- The raw values of the file-protection options of `Data.WritingOptions`: `noFileProtection`
+  268435456, `completeFileProtection` 536870912, `completeFileProtectionUnlessOpen` 805306368,
+  `completeFileProtectionUntilFirstUserAuthentication` 1073741824, `fileProtectionMask`
+  4026531840 (`option_raw_values_writing_file_protection`).
 
 ## Unspecified: confirm with a probe
 
