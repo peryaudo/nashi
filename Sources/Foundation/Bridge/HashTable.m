@@ -182,10 +182,14 @@ BOOL _NashiTableReserve(NashiTable *table, NSUInteger count) {
     return YES;
 }
 
-void _NashiTableCopy(NashiTable *copy, const NashiTable *table) {
+void _NashiTableCopyAtSize(NashiTable *copy, const NashiTable *table, NSUInteger index) {
     *copy = (NashiTable){.count = table->count};
-    makeBuckets(copy, _NashiTableHolding(table->count));
+    makeBuckets(copy, index);
     placeEntries(copy, table->keys, table->values, table->hashes, _NashiTableBuckets(table));
+}
+
+void _NashiTableCopy(NashiTable *copy, const NashiTable *table) {
+    _NashiTableCopyAtSize(copy, table, _NashiTableHolding(table->count));
 }
 
 // Puts the entry into the bucket `available`, which is free.
@@ -246,12 +250,13 @@ static BOOL rehash(NashiTable *table, NSUInteger index, id key, NSUInteger *keyH
     return YES;
 }
 
-BOOL _NashiSetTableInsert(NashiTable *table, const NashiTablePlace *place, id key, void *value) {
+BOOL _NashiSetTableInsert(NashiTable *table, const NashiTablePlace *place, id key, void *value, BOOL fillsBuckets) {
     if (place->changes != table->changes) {
         return NO;
     }
-    NSUInteger available = place->available, hash = place->hash;
-    BOOL grows = table->count == _NashiTableBuckets(table) || table->count > hashTableCapacities[table->size];
+    NSUInteger available = place->available, hash = place->hash, capacity = hashTableCapacities[table->size];
+    BOOL grows = fillsBuckets ? table->count == _NashiTableBuckets(table) || table->count > capacity
+                              : table->count + 1 > capacity;
     if (_NashiTableBuckets(table) == 0) {
         _NashiTableResize(table, _NashiTableHolding(1));
         available = emptyBucket(table, hash);

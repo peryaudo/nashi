@@ -1359,27 +1359,49 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   or more (D15: the number sizes the first allocation); one point is recorded, so other capacities follow that reading of D15 and are not separately
   observed. A capacity no table in memory holds leaves the set without a table, to grow as any
   set does; no page or golden says what such a capacity does, and a probe would have to ask for
-  more memory than a device has. Still unsettled: whether `NSCountedSet.init(capacity:)` sizes its
-  table (the build sizes none); settled by `allObjects` of `NSCountedSet(capacity: 20)` after the
-  integers 0 to 6 are added, beside that of `NSCountedSet()` given the same members. The public
-  probes `n13_counted_capacity_20_added0_order` to `..._added7_order` and
-  `n13_counted_default_added7_order` ask it for 0 to 7 members, and `n13_capacity_{3,4,6,7,11,12,19}_order`
-  record the order of `NSMutableSet(capacity: c)` after 0 to 6 on both sides of the table-size
-  boundaries; no rule is fitted to the one point above until their goldens are recorded.
-  Holdout probes ask both at other capacities.
+  more memory than a device has. The goldens of `n13_capacity_{3,4,6,7,11,12,19}_order` record
+  0, 3, 6, 2, 5, 1, 4 for capacities 3, 4 and 6 (a table of 7 buckets), 0, 5, 1, 6, 2, 3, 4 for 7
+  and 11 (13 buckets), and 0, 5, 3, 1, 6, 4, 2 for 12 and 19 (23 buckets), which that reading
+  gives. `NSCountedSet.init(capacity:)` sizes no table (settled): the goldens of
+  `n13_counted_capacity_20_added0_order` to `..._added7_order` record for 0 to 7 members the
+  order of tables of 3, 7 and 13 buckets, the one of 13 from the seventh member on, and
+  `n13_counted_default_added7_order` records the same order as `..._added7_order`. A counted set
+  so grows when one more member would be beyond its size's capacity (the seventh into 7
+  buckets), not, as a mutable set does, only once every bucket is full (`n13_default_order`: 7
+  members in 7 buckets). Holdout probes ask both at other capacities.
 
 ## Construction orders of the mutable and counted classes (A2 beyond `add(_:)`)
 
-No golden yet says the order after these constructions; the public probes
+The public probes
 `a2_{mset_array,mset_objects,mset_mutablecopy,mset_copy,counted_array,counted_array_repeats,counted_copy,counted_mutablecopy,set_array_repeats}_{7,12,13,21}_order`
 record `allObjects` of the numbers 1 to n built by `NSMutableSet(array:)`,
 `NSMutableSet(objects:count:)`, `mutableCopy()` of `NSSet(array:)`, `copy()` of a mutable set filled
 by `add(_:)`, `NSCountedSet(array:)` (distinct, and each number twice), `copy()` and
 `mutableCopy()` of a counted set, and `NSSet(array:)` of each number twice. The probes
 `a2_added{12,6,13,20}_removed_to*_then_to*_order` record a mutable set that had members removed and
-others added across a growth point. Holdout probes of the area ask the same at other counts. The
-open questions are whether presizing by the count, by the count with repeats, or growth by the live
-count alone decides the table; the build's rules for them rest on no recorded value.
+others added across a growth point. Holdout probes of the area ask the same at other counts.
+What the goldens answer:
+
+- `NSMutableSet(array:)` and `mutableCopy()` of `NSSet(array:)` give the order of `NSSet(array:)`
+  of the same numbers (`a2_size*_immutable_order`), a table first sized by the count.
+- `NSSet(array:)` of each number twice is first sized by the count with the repeats: its order for
+  n is that of a table of the size holding 2n (`a2_set_array_repeats_7_order`: 7, 5, 3, 1, 6, 4,
+  2, the order of 1 to 7 in 23 buckets, where `NSSet(array:)` of 1 to 7 alone gives that of 13,
+  `a2_size7_immutable_order`).
+- `NSCountedSet(array:)` is sized by no count given beforehand: with or without repeats the order
+  is that of a counted set filled by `add(_:)`, which grows as N13 states
+  (`a2_counted_array_7_order` and `a2_counted_array_repeats_7_order`: 5, 1, 6, 2, 7, 3, 4 alike).
+- `copy()` and `mutableCopy()` of a counted set filled by `add(_:)` give its order
+  (`a2_counted_copy_*`, `a2_counted_mutablecopy_*`).
+- `copy()` of a mutable set filled by `add(_:)` keeps its table's size: `a2_mset_copy_7_order`
+  and `..._12_order` record the orders of `a2_size7_added_order` and `a2_size12_added_order`, not
+  those of `NSSet(array:)` of the same numbers.
+- Removing members leaves the buckets as they are, and later additions grow the table by the live
+  count (`a2_added*_removed_to*_then_to*_order`).
+
+The probes `a2_mset_objects_{7,12,13,21}_order` have no golden: the oracle run recorded none for
+them. What `NSMutableSet(objects:count:)` gives is unsettled; the build gives the order of
+`NSMutableSet(array:)` of the same objects. A golden of those probes settles it.
 
 ## Ended the process
 

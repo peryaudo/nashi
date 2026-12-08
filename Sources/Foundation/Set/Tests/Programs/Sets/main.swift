@@ -189,6 +189,15 @@ do {
     let sized = NSMutableSet(capacity: 20), unsized = NSMutableSet()
     for i in 0...6 { sized.add(num(i)); unsized.add(num(i)) }
     check(ints(sized.allObjects) == [0, 5, 2, 4, 1, 6, 3] && ints(unsized.allObjects) == [0, 3, 6, 2, 5, 1, 4], "a capacity sizes the first table of a mutable set (N13)")
+    let countedSized = NSCountedSet(capacity: 20), countedUnsized = NSCountedSet()
+    for i in 0...6 { countedSized.add(num(i)); countedUnsized.add(num(i)) }
+    check(ints(countedSized.allObjects) == [0, 5, 1, 6, 2, 3, 4] && ints(countedUnsized.allObjects) == [0, 5, 1, 6, 2, 3, 4], "a counted set grows past six members and its capacity sizes no table (N13)")
+    let twice = (1...7).flatMap { [num($0), num($0)] }
+    check(ints(NSCountedSet(array: twice).allObjects) == [5, 1, 6, 2, 7, 3, 4], "a counted set made of repeats grows by its members alone (A2)")
+    let filled = NSMutableSet()
+    for i in 1...7 { filled.add(num(i)) }
+    let frozenCopy = filled.copy() as! NSSet
+    check(ints(frozenCopy.allObjects) == [7, 3, 6, 2, 5, 1, 4] && !(frozenCopy is NSMutableSet), "the copy of a mutable set keeps its buckets and is immutable (A2, Q6)")
     let hinted = NSMutableSet(capacity: Int.max), hintedCounted = NSCountedSet(capacity: Int.max)
     hinted.add(num(1)); hintedCounted.add(num(1))
     check(hinted.count == 1 && hintedCounted.count == 1 && hintedCounted.count(for: num(1)) == 1, "a capacity beyond any table is a hint that sizes none")

@@ -109,7 +109,7 @@ static BOOL addAbsent(NashiTable *table, id object) {
             return NO;
         }
         [object retain];
-        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1, YES)) {
             return YES;
         }
         [object release];
@@ -125,7 +125,8 @@ static BOOL addMember(NashiTable *table, id object, const char *api) {
 }
 
 // Raises the counter of an equal member, or adds the object with the counter 1, searching again
-// when retaining the object changed the table.
+// when retaining the object changed the table. The table grows as a counted set's does (A2
+// construction orders, N13).
 static void addCounted(NashiTable *table, id object, const char *api) {
     if (object == nil) {
         NASHI_UNIMPLEMENTED(api);
@@ -138,7 +139,7 @@ static void addCounted(NashiTable *table, id object, const char *api) {
             return;
         }
         [object retain];
-        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1)) {
+        if (_NashiSetTableInsert(table, &place, object, (void *)(uintptr_t)1, NO)) {
             return;
         }
         [object release];
@@ -150,6 +151,15 @@ static void removeBucket(NashiTable *table, NSUInteger bucket) {
     id member = table->keys[bucket];
     _NashiSetTableRemove(table, bucket);
     [member release];
+}
+
+// Retains every key of a table that was copied from another.
+static void retainKeys(const NashiTable *table) {
+    NSUInteger next = 0;
+    id key;
+    while (_NashiTableRead(table, &next, &key, NULL, 1) == 1) {
+        [key retain];
+    }
 }
 
 static id lookUp(const NashiTable *table, id object) {
@@ -317,6 +327,14 @@ static id immutableCopy(NSSet *set) {
     NSUInteger count = membersOf(set, &members);
     id copy = newImmutable(members, count);
     releaseMembers(members, count);
+    return copy;
+}
+
+// A new immutable set of the members of a table, in buckets of its size.
+static id immutableCopyAtSize(const NashiTable *table) {
+    _NashiSet *copy = (_NashiSet *)class_createInstance([_NashiSet class], 0);
+    _NashiTableCopyAtSize(&copy->_table, table, table->size);
+    retainKeys(&copy->_table);
     return copy;
 }
 
@@ -808,6 +826,15 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
     _NashiTableEmpty(&_table, releaseKey);
 }
 
+// Q6: an immutable set; one of two or more members keeps the buckets of this table, as the
+// oracle's order shows (A2 construction orders).
+- (id)copyWithZone:(NSZone *)zone {
+    if (_table.count < 2) {
+        return immutableCopy(self);
+    }
+    return immutableCopyAtSize(&_table);
+}
+
 - (void)dealloc {
     _NashiTableEmpty(&_table, releaseKey);
     [super dealloc];
@@ -920,11 +947,7 @@ static NSSet *adding(NSSet *set, const id *others, NSUInteger otherCount) {
 static NSCountedSet *countedCopy(const NashiTable *table) {
     NSCountedSet *copy = [[NSCountedSet alloc] initWithCapacity:0];
     _NashiTableCopy(&copy->_table, table);
-    NSUInteger next = 0;
-    id member;
-    while (_NashiTableRead(&copy->_table, &next, &member, NULL, 1) == 1) {
-        [member retain];
-    }
+    retainKeys(&copy->_table);
     return copy;
 }
 
@@ -934,8 +957,8 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     return [self initWithCapacity:0];
 }
 
-// D16: the capacity is a hint that sizes no table, as for NSMutableSet; the oracle's process
-// ended for a negative one (C9).
+// D16: the capacity sizes no table, unlike NSMutableSet's, as the oracle's order shows (N13); the
+// oracle's process ended for a negative one (C9).
 - (instancetype)initWithCapacity:(NSUInteger)numItems {
     if ((NSInteger)numItems < 0) {
         NASHI_UNIMPLEMENTED("NSCountedSet.init(capacity:)");
@@ -943,12 +966,12 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     return [super initWithCapacity:numItems];
 }
 
-// C11, K6: each object of the C array is counted, repeats included.
+// C11, K6: each object of the C array is counted, repeats included; the table grows as they are
+// added, sized by no count given beforehand (A2 construction orders).
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wobjc-designated-initializers"
 - (instancetype)initWithObjects:(const id *)objects count:(NSUInteger)cnt {
     self = [self initWithCapacity:cnt];
-    _NashiTableResize(&_table, _NashiTableHolding(cnt));
     for (NSUInteger index = 0; index < cnt; index++) {
         addCounted(&_table, objects[index], "NSSet.init(objects:count:)");
     }

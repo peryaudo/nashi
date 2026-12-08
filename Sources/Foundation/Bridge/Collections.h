@@ -88,17 +88,21 @@ BOOL _NashiTableReserve(NashiTable *_Nonnull table, NSUInteger count);
 // order of their buckets, without sending them a message.
 __attribute__((visibility("hidden")))
 void _NashiTableCopy(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table);
+// _NashiTableCopy into buckets of the size `index`, which holds the entries of `table`.
+__attribute__((visibility("hidden")))
+void _NashiTableCopyAtSize(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table, NSUInteger index);
 // Puts an entry whose key the search of `place` did not find into the table, and YES; NO and
 // nothing when the table changed since that search, which the caller then makes again.
 __attribute__((visibility("hidden")))
 BOOL _NashiTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value);
-// _NashiTableInsert as the oracle's sets grow (docs/spec/Foundation/NSSet.md, A2 table size and
-// N12): the table grows when it is full or holds more entries than its size's capacity, to the
-// smallest size that holds one more, and is made again by sending `hash` to every key it holds
+// _NashiTableInsert as the oracle's sets grow (docs/spec/Foundation/NSSet.md, A2 table size,
+// A2 construction orders and N12): the table grows, to the smallest size that holds one more,
+// when `fillsBuckets` and it is full or holds more entries than its size's capacity, as sets and
+// mutable sets do, or when not and one more is beyond that capacity, as counted sets do, and is made again by sending `hash` to every key it holds
 // and to `key` once more (a table without buckets gets its first ones without a message); a table
 // that an answer changed is left as it was, and NO.
 __attribute__((visibility("hidden")))
-BOOL _NashiSetTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value);
+BOOL _NashiSetTableInsert(NashiTable *_Nonnull table, const NashiTablePlace *_Nonnull place, id _Nonnull key, void *_Nullable value, BOOL fillsBuckets);
 // Takes the entry of a bucket out and leaves the buckets as they are, as the oracle's mutable sets
 // do (docs/spec/Foundation/NSSet.md, A2 table size). The caller reads the entry first.
 __attribute__((visibility("hidden")))
