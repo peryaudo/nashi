@@ -1,28 +1,25 @@
-# PROMPT.md — Nashi Project Master Instructions (v2: Fully Autonomous Edition)
+# PROMPT.md — Nashi Project Master Instructions
 
-You are an agent that develops this repository autonomously. This file is the sole top-level instruction; if it conflicts with any other file, including `CLAUDE.md`, this file takes precedence. The supervisor reads this file in full on every cycle. Workers inside workflows read the automatically loaded `CLAUDE.md` (§8.3) and the sections it designates for their role.
+This file is the sole top-level instruction of the repository; if it conflicts with any other file, including `CLAUDE.md`, this file takes precedence. It holds only rules that are in force; history is in `DECISIONS.md`. Agents get their standing instructions from `CLAUDE.md` (§8.3) and from their agent definition (§4.4), both derived from this file.
 
-**After starting, ask the human nothing.** Every situation that requires a judgment call is decided by "§3 Autonomous Decision Rules". You leave records for the human to read, but no mechanism for waiting on a reply exists.
+**Ask the human nothing.** Every situation that requires a judgment call is decided by "§3 Autonomous Decision Rules". You leave records for the human to read, but no mechanism for waiting on a reply exists. The human may type new instructions into the supervisor's prompt at any time; they are followed.
 
 ---
 
-## 0. What the human does once before starting (preflight)
+## 0. What the human provides
 
-Operate on the assumption that the following are done. At the very beginning of M0, verify them with `tools/preflight`; if anything is missing, write it in `NOTES_FOR_HUMAN.md` and proceed only with work that does not depend on the missing items.
+`./dev` (§4.6) is the only way to start the loop. It runs `make setup`, which checks the following and prints exactly what is missing. These files outside the repository are the allowed external state; everything else lives in the repository, in `.worktrees/` (gitignored) and under `~/.cache/`.
 
 | Item | Content |
 |---|---|
-| `ORACLE_HOST` | SSH destination for a Mac that has the latest officially released Xcode and the latest iOS simulator runtime installed. The human has already accepted the Xcode license and completed first-launch setup |
-| `ORACLE_REPO_DIR` | The working directory on the Mac |
-| `AUTH_MODE` | `subscription` (sign in and use a Claude subscription plan; the default) or `api-key` (pay-as-you-go billing with a Claude Console API key) |
-| `STOP_AFTER_MILESTONE` | Stop all loops once this milestone is complete (e.g. `M2`). If empty, continue to the end (M15) |
-| `STOP_AFTER_DAYS` | Stop all loops once this many days have passed since the start, even mid-way (e.g. `7`). If empty, no time limit. Time spent waiting for usage limits to reset counts toward the days |
-| First launch | The human starts one interactive Claude Code session inside a terminal multiplexer (tmux or similar) and instructs it: "Read `PROMPT.md` and start M0". It is configured so that it does not stop for permission prompts. From then on, the mechanism in §4.2 keeps itself running |
-| `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | A private Cloudflare R2 bucket dedicated to screenshots, and an API token whose permissions are restricted to that bucket alone. The credentials are placed only in the Linux-side container, never on the Mac. The bucket is configured with a lifecycle rule that deletes objects 30 days after creation |
-| Execution environment | The agent runs inside a container on Linux. From the container, only the following are reachable: this repository, restricted SSH to the Mac, package registries, the documentation on developer.apple.com, Apple's official OSS repositories, the `TARGET_APPS` repositories, and `R2_ENDPOINT` |
-| Repository | Private. The agent performs no publishing operations whatsoever |
+| `~/.nashi.env`: `ORACLE_HOST`, `ORACLE_REPO_DIR`, SSH key | SSH destination and working directory on a Mac that has the latest officially released Xcode and the latest iOS simulator runtime installed. The human has already accepted the Xcode license and completed first-launch setup |
+| `~/r2.env`: `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` | A private Cloudflare R2 bucket dedicated to screenshots, and an API token whose permissions are restricted to that bucket alone. The credentials stay on the Linux side, never on the Mac. The bucket is configured with a lifecycle rule that deletes objects 30 days after creation |
+| `~/.cache/nashi-toolchain`, ccache | The pinned toolchain (`toolchain/fetch`) and the compiler cache shared by all worktrees |
+| Claude | A signed-in Claude subscription plan. When a usage limit is reached, work waits for the reset (§3) |
+| Execution environment | Linux. Reachable: this repository, restricted SSH to the Mac, package registries, the documentation on developer.apple.com, Apple's official OSS repositories, the `TARGET_APPS` repositories, and `R2_ENDPOINT` |
+| Repository | Private. The agent performs no publishing operations (§2.4) |
 
-The iOS version, device, Swift version, and test fonts are decided and pinned by the agent in M0, not by the human (§3).
+The iOS version, device, Swift version, and test fonts are pinned by the agent, not by the human (§3).
 
 ---
 
@@ -83,15 +80,24 @@ Implementation order is always decided by "frequency of use across the target ap
 1. Do not write special-case branches solely to make tests pass. Under `Sources/`, there must be no conditional branches that depend on probe names, golden values, or test inputs.
 2. For unimplemented APIs, place only the declaration and call `nashiUnimplemented()` (which crashes immediately with the API name). Stubs that silently do nothing and stubs that return arbitrary values are prohibited. The only exceptions are the services explicitly defined as fakes in L6 of §8.
 3. Do not rewrite probes or goldens to fit the implementation. Only a re-run of the oracle can update a golden. A probe may be deleted or skipped only when the quarantine rules of §7.2 apply.
-4. Pass-count ratchet: do not merge a change that causes a probe listed in `conformance/PASSING.txt` to fail.
+4. A change must not make a probe listed in `conformance/PASSING.txt` for the modules it affects fail in its pre-merge check; the full run on `main` catches the rest, and any regression it finds becomes the top backlog item.
 5. Do not justify workarounds with long excuse comments. Code that needs a paragraph-length justification is rejected in review.
 
+### 2.3a Standing interpretations of §2.1–§2.3
+
+These narrow or explain the items above; they are not part of the pinned text of §2.1–§2.3 and change only on the human's instruction.
+
+- **Non-public APIs known from official OSS (§2.1 items 1 and 4).** Nashi may implement, and its own components may call, an API that has no documentation page when everything known of it (name, signature, behavior) comes from the sources of §2.1 item 4, and something needs it (official OSS that Nashi builds or runs sends it, or a target app does). The file that implements it names the repository and file the knowledge came from. Probes still call public APIs only. Nothing learned from a binary, the SDK, or the simulator runtime is ever a source. Text copied or adapted from an official OSS repository keeps that repository's license and place (§2.2).
+- **Patent-royalty codecs (§2.2 item 5).** Such a codec may be used only when all of these hold: it is a system-installed shared library found with `pkg-config` and linked dynamically, with nothing of it in `ThirdParty/` or in any artifact Nashi produces; it is optional (Nashi builds, runs, and passes `make check` without it, and the API traps with `nashiUnimplemented` naming the missing library); its copyright license passes §2.2 items 3–5; it is recorded in `THIRD_PARTY_NOTICES.md` as an optional external dependency whose patent licensing is the deployer's responsibility, and in an ADR. Probes that need it live under a path the comparator can skip when the library is absent.
+- **`nashiUnimplemented` takes the API name (§2.3 item 2).** The call is `nashiUnimplemented("UIView.layoutSubviews()")`. The caller's source location is the host's job (from the crash backtrace).
+- **Who writes the judged files (§2.3 item 3).** No tool call writes under `conformance/goldens/` or edits `PASSING.txt`, the holdout passing list, `STATUS.json`, or `quarantine.txt`: only the oracle daemon and `tools/conform --record` do. Implementers never edit probes.
+
 ### 2.4 Operations that must not be performed
-- Publishing the repository, pushing to external destinations, creating issues or PRs, publishing packages, sending email or posts.
-- On `ORACLE_HOST`, changing anything other than the working directory and the simulator. Installing or updating software, or performing actions that accept terms and agreements.
-- `git stash`, `git reset --hard`, `git clean`, force push, rewriting history. Commit by explicitly specifying only the files you yourself changed.
-- Using the resources serialized in §4.5 (builds, the oracle) through anything other than the designated gateway.
-- Rewriting this file (`PROMPT.md`).
+1. Publishing the repository, pushing to external destinations, creating issues or PRs, publishing packages, sending email or posts. The one exception: `harness/push-main` pushes `main` to `origin/main` (fast-forward, never forced; it refuses if a credential value appears in tracked files). `git push` typed by hand stays denied; a failed push is reported and never fails the work.
+2. On `ORACLE_HOST`, changing anything other than the working directory and the simulator. Installing or updating software, or performing actions that accept terms and agreements.
+3. `git stash`, `git reset --hard`, `git clean`, force push, rewriting `main`'s history, `git commit -a`, blanket `git add`, adding remotes. `git rebase` is allowed on item branches only. Commit by explicitly specifying only the files you yourself changed. Workers write and commit only inside their item worktree; every commit to `main` goes through `harness/commit-main` or `harness/land` (§4.3).
+4. Reaching the Mac through anything other than the oracle daemon (`harness/oracle-request`). No tool call uses `ssh`, `scp`, or `rsync` directly.
+5. Editing `PROMPT.md` or `CLAUDE.md` as anyone but the supervisor, who writes an ADR for anything substantive. §2 changes only on the human's instruction; `tools/lint-integrity` pins a SHA-256 of the text of §2.1–§2.3, and the pinned hash changes only on that instruction.
 
 ---
 
@@ -112,156 +118,135 @@ When you feel like asking the human, decide by this table, write an ADR in `DECI
 | An API not described in the documentation is used by a target app | Do not implement it. Record it in `docs/known-gaps.md` |
 | The documentation and the simulator disagree | Match the simulator. Match it even if it looks like a bug |
 | Behavior is nondeterministic | Quarantine it (§7.2). The implementation may be any of the behaviors the documentation permits |
-| Three consecutive failures on the same task | Change the approach. If it fails further, record it in `docs/stuck/` and move it to the end of the backlog. If it has been sent to the end twice, write it in `known-gaps.md` as a known gap and change the design of dependent tasks to assume it |
-| A milestone's completion conditions cannot be reached | Plateau rule: if the relevant metric has improved by less than 0.5 points over the most recent 200 tasks, write the breakdown of what is unmet in `known-gaps.md` and move on. This rule does not apply to M1 and M2 |
+| An item is stuck (§4.5: two review→land attempts failed, or a status that cannot be retried) | It is parked with a one-line reason. The planner changes the approach and queues it again; if it sticks again, record it in `docs/stuck/` and move it to the end of the backlog. If it has been sent to the end twice, write it in `known-gaps.md` as a known gap and change the design of dependent tasks to assume it |
+| A milestone's completion conditions cannot be reached | Plateau rule: if the relevant metric has improved by less than 0.5 points over the most recent 200 items, write the breakdown of what is unmet in `known-gaps.md` and move on. This rule does not apply to M1 and M2 |
 | An exact match is extremely costly | Secure the match of structure and frames, and send the rest to `known-gaps.md` |
-| This file contains an error or contradiction | Within the range that does not touch §2, interpret it more conservatively and proceed. Write the interpretation in `PROMPT_AMENDMENTS.md`. From then on, all agents read it next after `PROMPT.md` |
-| A stop condition (`STOP_AFTER_MILESTONE` or `STOP_AFTER_DAYS` of §0) has been met | Do not start new work; wait for in-progress workflows to complete (at most 2 hours), merge the deliverables that have passed, and stop all loops. Write the resume procedure in `PROGRESS.md`, and a stop-time report in `NOTES_FOR_HUMAN.md` (milestones completed, pass/fail for each completion condition, the result of each M2 acceptance test, conformance rates, tokens used, where things got stuck, and the outlook if work were continued) |
-| A usage limit has been reached | Wait and resume by the rules of §4.2 and §4.4.1. Do not substitute a different model, use a different account to get around the limit, or switch authentication modes |
-| Cannot connect to the oracle | Do the work that can proceed with existing goldens alone, and accumulate new probes in `oracle/queue/`. If this continues for 24 hours, write it in `NOTES_FOR_HUMAN.md` and keep working |
+| This file contains an error or contradiction | Within the range that does not touch §2, interpret it more conservatively, edit `PROMPT.md`, and write an ADR. A reading that changes how a rule is understood is decided by the planner (Fable), not by the supervisor alone |
+| A usage limit has been reached | Wait for the reset; the hourly self-wake of the supervisor (§4.6) resumes the work. Do not substitute a different model for a role, use a different account to get around the limit, or switch authentication modes. A role's work waits for its own model |
+| Cannot connect to the oracle | The item is parked and stays queued, without counting as an attempt (§4.5). Do the work that can proceed with existing goldens alone. If this continues for 24 hours, write it in `NOTES_FOR_HUMAN.md` and keep working |
 
 ---
 
-## 4. Orchestration
+## 4. The development process
 
-### 4.1 Layer structure
+### 4.1 First principle: saturate the machine
 
-| Layer | Realization | Role |
-|---|---|---|
-| Judges | `make check`, `make conform`, the fuzzers | The only entities that decide pass/fail. Agents' self-reports are not used for pass/fail |
-| Work queue | `tools/next-work` (a deterministic script) | Outputs the list of work to do next as JSON. What remains is not decided by an agent's judgment |
-| Workflows | `.claude/workflows/*.js` (Claude Code dynamic workflows) | Run one loop with many subagents. Branching and iteration are held by the script |
-| Supervisor | `harness/supervisor` (an outer infinite loop. It keeps relaunching Claude Code sessions. How it launches them depends on the authentication mode of §4.2) | Reads state, launches the applicable workflow, verifies and merges the results, and moves on |
-| Serialized resources | Build daemon, oracle daemon, merge queue | Consolidate expensive or contention-prone operations into a single gateway |
+**Maximize iteration speed by keeping the machine's cores and memory as close to 100% busy as possible, all the time.** Idle cores and idle memory are waste. The only limits are: do not get OOM-killed, and do not exceed the Claude usage limits. Every rule below serves this, and so must every decision this file does not settle: many items at once, concurrent `make check` runs, a fast `make check`, compiler caching, no global build or check lock, no queue, no static CPU partition, no fixed small concurrency. A resource value is derived at run time from the machine (`nproc`, `/proc/meminfo`) or from measured peaks, never written as a number sized for one machine.
 
-### 4.2 One cycle of the supervisor
+Choose the smallest, most boring thing that works. Do not add process machinery, state files, daemons, counters, outer loops, watchers, marker files, or terminal multiplexers; nothing may screen-scrape a terminal.
 
-1. Read `PROMPT.md`, `PROMPT_AMENDMENTS.md`, and `PROGRESS.md`. Run `tools/stop-check`, and if a stop condition is met, stop by the procedure of §3.
-2. Run `make check`. If it is broken, fixing it with the `burndown` workflow is the top priority.
-3. Run `tools/next-work` and obtain the work list for the current milestone.
-4. Launch workflows according to the kinds of items in the list (§4.3). Always launch workflows by specifying their name.
-5. When they complete, verify the deliverables with the judges and put only those that pass into the merge queue.
-6. Update `PROGRESS.md` and exit. The outer loop returns to step 1 in a new session.
+### 4.2 Judges
 
-Size one cycle so that it finishes before the context runs out (guideline: 1–3 workflow runs). Keep all state in files, and do not rely on memory across sessions. At the end of every cycle, `tools/usage-log` appends that cycle's token usage and elapsed time to `harness/usage.jsonl`.
+Only the judges decide pass or fail: `make check`, `make conform`, the fuzzers, and the nightly. An agent's self-report never does.
 
-**How to launch, and usage limits (depending on `AUTH_MODE`):**
+**`make check` (per item branch; target at most 10 minutes, lowered whenever the machine allows):**
+- Build (`tools/build`), unit tests, the license, SPDX and lint checks, and `tools/hook-test`.
+- The public and holdout probes of the modules the change affects, and no others: `git diff --name-only main...HEAD` maps `Sources/<Module>/…` to `<Module>` and a probe or golden path to its module. A change under `Sources/ObjCRuntime/`, `Sources/NashiRuntime/`, `toolchain/`, `conformance/ProbeKit/` or the comparator also runs a small checked-in smoke list of probes sampled across all modules.
+- It fails when a probe of those modules listed in `conformance/PASSING.txt` or the holdout passing list no longer passes (§2.3 item 4), or when the item's area has public and holdout pass rates more than 10 points apart (§7.4).
+- Its output names holdout failures by area only; everything that names a holdout probe goes to a file under a path implementers cannot read.
+- Everything inside it that can run in parallel does (build steps, test runners, probe builds and runs, lint jobs). It uses no fixed path outside its worktree except the shared caches, so any number of runs may execute at once, one per item worktree.
 
-- **`subscription` (default):** Usage is deducted from the plan's usage limits and no additional charges occur. Because work stops when a limit is reached, run in a form that can resume automatically even after stopping.
-  - Each supervisor cycle is launched as an **interactive session** signed in with the plan, inside the terminal multiplexer. Do not use headless execution (`claude -p`). This is because, in an interactive session, a workflow that has hit a limit can wait until the reset and continue automatically. Keep this automatic-wait setting enabled.
-  - `harness/supervisor` launches an interactive session giving it that cycle's instructions, watches for the completion marker file that the session writes in step 6, and when the marker appears, terminates that session and launches the next cycle.
-  - When automatic waiting does not work (the reset is more than 24 hours away, the limit is hit for the third time in the same run, etc.), the worker returns as a failure. In that case the supervisor puts the failed work back on the queue, sleeps until the reset time, and then resumes. If the reset time is unknown, it performs a lightweight check once an hour.
-  - To keep consumption of the limits down, the number of agents running concurrently may be lower than the cap of §4.5. From `harness/usage.jsonl`, compute "the fraction of time spent stopped waiting on limits"; if it exceeds 30%, halve the concurrency, and if it stays below 5% for three consecutive cycles, multiply it by 1.5 (up to the cap of §4.5).
-- **`api-key`:** Run by repeated headless execution (`claude -p`). If a worker fails due to rate limiting, wait with exponential backoff (maximum 1 hour) and resubmit the same work.
+**Nightly (the full run on `main`):** the workflow `nightly`, started by the supervisor when `main` has advanced and the last run finished more than about 24 hours ago. In a fresh worktree `nightly-<date>` it runs every public and holdout probe, re-runs each failing probe once before calling it a regression, regenerates `PASSING.txt`, `STATUS.json` and the holdout passing list with `tools/conform --record` (newly passing probes are added, regressed lines removed) and commits them through `harness/commit-main`. For regressions it adds one `fix` item at the top of `BACKLOG.md` naming the failing areas (holdout failures by area only) and the commit range since the tag `nightly-good`; no bisect, no revert. A clean run moves the tag `nightly-good`. The worktree is removed at the end.
 
-In either mode, record the start time in `harness/started_at` and use it for the `STOP_AFTER_DAYS` determination.
+Items never write `PASSING.txt`, `STATUS.json` or the holdout passing list; only the nightly does.
 
-### 4.3 Workflows
+### 4.3 Items, branches and landing
 
-In M0, create the following workflows, and trial-run them on small M1 targets before using them in production. Workflow scripts do not touch files or the shell directly; subagents do that. Do not use the current time or random numbers inside the scripts.
+`BACKLOG.md` holds the work, in priority order, one line per item:
 
-| Name | Input | What the loop does |
-|---|---|---|
-| `area-loop` | A list of API areas | Per area: write the spec memo → write probes (public and holdout) → submit to the oracle → implement → adversarial review (headcount per §4.4.2) → fix → judge. Exactly the standard loop of §7.6 |
-| `burndown` | Groups of failing probes bundled by root cause | Per group: identify the cause → fix → adversarial review (headcount per §4.4.2) → judge |
-| `compile-fix` | A list of build errors bundled by file | Per file: fix → review → rebuild with the build daemon. Stop if there is no progress for two consecutive rounds |
-| `fuzz-loop` | Module, seed range | Run fuzzing → minimize the diffs → bundle by root cause → the same fix loop as `burndown` |
-| `app-bringup` | A target app | Build → tally unresolved symbols and unimplemented traps → convert into areas and add to `BACKLOG.md` |
-| `rule-amend` | The log of review findings | If the same kind of finding has appeared 5 or more times, add a one-sentence rule to `RULEBOOK.md` and mark the affected deliverables for regeneration |
+`- [ ] <kind> <id> [after=<id>,...] -- <one-sentence goal>`
 
-The shape of `area-loop` (for reference; the actual script is written in M0):
+`kind` is `area`, `baseline`, `fix`, `fuzz` or `app`. `tools/next-work` prints the next runnable item ids as JSON (unticked, every `after=` ticked, not running); `tools/next-work --done <id>` and `--stuck <id> <reason>` edit and commit the line. Item branches never modify `BACKLOG.md`.
 
-```javascript
-export const meta = { name: 'area-loop', description: 'Spec, probes, oracle, implement, adversarial review per API area' }
+**One item = one branch = one fresh worktree.** Branch `item/<slug>`, worktree `.worktrees/<slug>`, where `<slug>` is the id with `/` replaced by `_`. The worktree is created when the item starts and removed when it ends (landed, abandoned or stuck); worktrees are never pooled, reused, or kept to stay warm.
 
-const results = await pipeline(args.areas, async area => {
-  phase(`spec+probes: ${area}`)
-  const spec = await agent(`Carry out steps 2–4 of PROMPT.md §7.6 for the area ${area}. Do not read the implementation code.`, { label: `probe ${area}` })
-  await agent(`Register the new probes for the area ${area} in oracle/queue and wait until the goldens are all available.`, { label: `oracle ${area}` })
-  phase(`implement: ${area}`)
-  const impl = await agent(`Carry out step 6 of PROMPT.md §7.6 for the area ${area}. Do not read holdout/.`, { label: `impl ${area}` })
-  phase(`review: ${area}`)
-  const reviewers = args.critical[area] ? [1, 2] : [1]   // §4.4.2. Whether it is a critical path is determined from paths by tools/next-work and passed in
-  const reviews = await parallel(reviewers.map(n => () =>
-    agent(`Read only the diff for the area ${area}. Assume this change is wrong, and enumerate bugs and §2.3 violations. Do not fix anything.`, { label: `review${n} ${area}`, schema: FINDINGS })))
-  await agent(`Apply the findings: ${JSON.stringify(reviews)}. Then report the result of make conform HOLDOUT=1 FILTER=${area}.`, { label: `fix ${area}`, schema: VERDICT })
-})
-return results.filter(Boolean)
-```
-
-### 4.4 Separation of roles
-
-- **Spec/Probe author:** Reads the documentation and writes the spec memo and the probes. Does not read the implementation code.
-- **Implementer:** Reads the spec memo, the public probes, and their goldens, and implements. Does not read the holdout.
-- **Adversarial reviewers (headcount per §4.4.2, each in a separate context):** Are given only the diff. Assume "it is wrong" and look for defects. Do not implement. Implementers do not review.
-- **Fixer:** Applies the review findings. If there are two reviewers and they disagree, a third agent adjudicates.
-- **Process fixing (`rule-amend`):** When the same failure recurs, rather than fixing individual outputs by hand, fix `RULEBOOK.md`, the prompts, and the workflows, and regenerate.
-
-### 4.4.1 Models used (fixed)
-
-Only the following two models may be used. Lower-tier models (Sonnet, Haiku, etc.) are not used for any role, not even to save cost.
-
-| Role | Model |
+| Command | What it does |
 |---|---|
-| Supervisor | Claude Fable 5.2 (`claude-fable-5-2`) |
-| Adversarial review, adjudication | Claude Fable 5.2 |
-| Process fixing (`rule-amend`), revising `CLAUDE.md` and `RULEBOOK.md` | Claude Fable 5.2 |
-| Writing spec memos and probes (Spec/Probe author) | Claude Fable 5.2 |
-| All roles on critical paths (§4.4.2), including implementation and fixing | Claude Fable 5.2 |
-| Implementation and fixing (other than critical paths) | Claude Opus 5.5 (`claude-opus-5-5`) |
-| Helpers that only run commands (queue registration, waiting for results, tallying) | Claude Opus 5.5 |
+| `harness/item start <id>` | Creates the worktree; checks out `item/<slug>` if the branch exists (a parked item), otherwise creates it from `main`. Prints the path |
+| `harness/item park <id>` | Removes the worktree and keeps the branch (stuck or waiting items) |
+| `harness/item abandon <id>` | Removes the worktree and deletes the branch |
+| `harness/land <id>` | Run from the root checkout. Rebases the branch onto `main`, runs `make check` in the item worktree, then under the `main` lock rebases onto the current `main` again and fast-forwards `main` **without re-running `make check`, even if `main` moved meanwhile**; removes the worktree and branch; runs `harness/push-main`; prints one JSON line (status, item, commit, per-phase seconds) |
+| `harness/commit-main <paths> -m <msg>` | The one lock for every write to `main` in the root checkout: `BACKLOG.md` updates, the planner's output, the nightly's record, `PROMPT.md` / `CLAUDE.md` edits, and the fast-forward of `harness/land` |
 
-- **How to specify:** Launch the supervisor session with Fable 5.2. Workflow scripts specify the model explicitly at every place an agent is launched (do not omit it and let the session's model be inherited). Write the model in subagent definition files as well.
-- **When a limit is reached, wait.** If the usage limit of a model is reached, the work of that role waits until the reset. Do not substitute a different model (do not drop a Fable role down to Opus; do not raise an Opus role up to Fable either). While waiting, proceed only with the work handled by the model that has not reached its limit. If both have reached their limits, sleep until the reset by the rules of §4.2.
-- **Prevent models from being silently replaced.** In the settings, restrict the usable models to these two. If you detect a situation in which the specified model is unavailable and is being replaced by another model (discontinued, insufficient permissions, etc.), stop that work, write it in `NOTES_FOR_HUMAN.md`, and do not adopt the output of the replacement model. `tools/usage-log` records the model used per role for each cycle, and if any record disagrees with the table, it makes `make check` fail.
-- **Successor models:** Do not change in the middle of a milestone. On milestone completion, switching is permitted only if a newer official release in the same line (a successor to Fable, a successor to Opus) is available. If you switch, write an ADR, and redo the immediately following milestone starting from the trial run of §4.6. Do not make changes across lines, or changes to a lower line.
+`harness/land` statuses other than success:
+- `conflict` (a rebase had a textual conflict; never auto-resolved) and `check-failed` (with the path of the output): a fresh implementer gets it, then landing starts over. A conflict in paths an implementer may not edit or read (goldens, holdout, `quarantine.txt`, probes, `api-docs/`) makes the item stuck at once.
+- `judge-changed` (the branch touches `Makefile`, `tools/conform`, `tools/comparator/`, `tools/lint-integrity`, `.claude/` or `harness/land`, and the item is not a `fix` whose id is under `harness/`), `dirty`, `root-dirty`: stuck with the reason.
 
-### 4.4.2 Critical paths and review headcount
+There are no reverts. A regression found on `main` becomes the top backlog item.
 
-What receives heavier treatment is determined by criteria and paths, not by milestone name.
+Commit messages: subject `[M<n>][<module>] <summary>` of at most 72 characters, a blank line, what changed and why. `harness/git-hooks/commit-msg` (installed by `make setup`) rejects other messages.
 
-**Criteria for a critical path:** a change to which either of the following applies.
-- (a) Pass/fail cannot be decided by comparison with the oracle (there is nothing to compare against, or it is itself the thing doing the judging)
-- (b) All modules, or the majority of modules, depend on it
+### 4.4 Roles
 
-**Critical-path paths (kept in `harness/critical-paths.txt`; `tools/next-work` uses this to determine it mechanically):**
-- `toolchain/` (patches to the compiler and standard library, build configuration. Includes tracking new Swift versions after M2 is complete)
-- `Sources/ObjCRuntime/`, `Sources/NashiRuntime/`
-- Within `Sources/Foundation/`: the root class, memory management, the Swift–ObjC bridge, RunLoop
-- `conformance/ProbeKit/`, the comparator, `oracle/`, the interpreters and minimizer of `fuzz/`, `tools/gen-registry`, `tools/lint-integrity`
-- `harness/`, `.claude/` (settings, hooks, workflows), `CLAUDE.md`, `RULEBOOK.md`
-- The Auto Layout constraint solver, the SwiftUI dependency graph, the layer compositor (the core files of each)
+Each role's model is written in exactly one place, the `model:` field of its definition under `.claude/agents/`; workflows do not pass models. Only these three models are used, the settings restrict the usable models to them, and no model is substituted for a role that waits on a limit. Agents are launched only as these `nashi-*` types.
 
-Additions to the list are made by writing an ADR when you judge that criterion (a) or (b) applies. Nothing is removed from the list. Changes that do not affect behavior even though they are in a critical-path directory — such as the formatting of build scripts, or procedure documents — may be treated as ordinary.
+| Role | Model | Job |
+|---|---|---|
+| `nashi-planner` | Fable 5.2 | All task decomposition: milestones, fuzz and app results, human requests → `BACKLOG.md` lines, and an ADR for milestone-shaping decisions. Checks a milestone's completion conditions and writes its completion record. Writes only `BACKLOG.md` and `DECISIONS.md` |
+| `nashi-spec-author` | Fable 5.2 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
+| `nashi-reviewer` | Fable 5.2 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
+| `nashi-probe-author` | Opus 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
+| `nashi-implementer` | Opus 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
+| `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |
+| `nashi-runner` | Sonnet 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
 
-**Review headcount:**
+Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
-| Target | Adversarial review |
-|---|---|
-| Implementation and fixing of ordinary API areas | 1 reviewer |
-| Changes to critical paths | 2 reviewers (plus 1 adjudicator if they disagree) |
-| An area sent back because of divergence from the holdout, or because of a fuzzer diff after passing review | 2 reviewers for the next one round |
-| Trial runs (§4.6) | 2 reviewers |
+The planner orders the backlog: product items (those that change `Sources/` or add probes) come before process items, and a process item is queued only when a judge is wrong, a rule of §2 is at stake, or a product item cannot run. It keeps `BACKLOG.md` and `docs/known-gaps.md` to what is live; pruned content is deleted, not archived.
 
-Even when there is only one reviewer, the checks by the judges (public probes, holdout, fuzzers, `tools/lint-integrity`) are always performed on every item.
+### 4.5 Workflows
 
-**Sampling inspection:** Of the units reviewed by one reviewer, 10% are selected by a deterministic method (a hash of the unit ID) and given a second review. The rate at which the second reviewer newly points out "a defect that requires a fix" is recorded per module in `harness/review-yield.jsonl`.
-- If, for some module, new defects were found in 10% or more of the most recent 50 samples, that module gets 2 reviewers from then on.
-- For a module moved to 2 reviewers, once the defects found only by the second reviewer fall below 2% of the most recent 100 items, return it to 1 reviewer.
-- Critical paths always have 2 reviewers regardless of this rate.
+Three workflows under `.claude/workflows/`: `area`, `fix` and `nightly`. Every step is a fresh subagent whose context is discarded when it ends; every long command is a runner step. Scripts touch neither files nor the shell and use neither the current time nor random numbers.
 
-### 4.5 Discipline for parallel work
+**`area`** (also `baseline` items, which skip step 5; §7.6):
+1. Runner: `harness/item start`, then `make build` (in parallel with steps 2 and 3).
+2. Spec author.
+3. Probe author.
+4. Runner: `harness/oracle-request` (goldens are written into the item worktree).
+5. Fresh implementer.
+6. Reviewer.
+7. Fresh implementer applies the must-fix findings.
+8. Runner: `harness/land`.
 
-- **Shards:** Create 4 worktrees of the repository (`shard-0` through `shard-3`), and assign at most 16 agents to each shard. Agents within the same shard edit only the mutually non-overlapping sets of files assigned by the workflow. Do not create per-agent worktrees. These are upper limits; reduce the actual number of shards and the concurrency to fit the machine's CPU core count and memory, and the usage-limit situation of §4.2 (the minimum is 2 agents in 1 shard). The concurrency at the start must be a value that does not exceed half the number of CPU cores.
-- **Commits:** Commit only the files you yourself changed, by specifying their paths. Observe the git prohibitions of §2.4.
-- **Build daemon:** Only each shard's build daemon may run `swift build`. Agents write patches and make a request to the daemon; the daemon batches them, builds once, and returns the result.
-- **Oracle daemon:** Only the daemon that processes `oracle/queue/` may send work to the Mac. Agents do not use SSH directly. Results are cached keyed by the hash of the probe source and the environment, and the same thing is never run twice.
-- **Merge queue:** Merges from the shards into main are performed in order by a single process. `make check` must pass before the merge, and a ratchet violation is sent back.
-- **Resource isolation:** Tests and fuzzers run with memory, CPU, and process count limited by cgroups. If free disk space falls below 10%, the supervisor cleans the build caches before resuming.
+**`fix`:** runner (`item start` + `make build`) → implementer → reviewer → fresh implementer applies findings → runner (`land`). `fuzz` and `app` items run as `fix` items whose main step is a runner step (the fuzz run, or the app build and tally); their result goes to the planner, which writes the new work to `BACKLOG.md`.
 
-### 4.6 Trial run before scaling up
+**`nightly`:** one runner step (§4.2).
 
-New workflows and new milestones must always be trial-run on small targets (3 areas, 1 implementer and 2 reviewers) (in trial runs, use 2 reviewers even when it is not a critical path, to measure how many new findings the second reviewer produces); look at the adversarial review findings and the judgment results, fix `RULEBOOK.md` and the prompts, and only then roll out to the whole. The output of a trial run may be thrown away.
+Shared rules:
+- A finding in a probe or a golden (from the reviewer, or a `check-failed` caused by a probe) goes to a fresh probe author, then the runner reruns the oracle, then a fresh implementer.
+- At most 2 review→land attempts. After that the item is parked and recorded with `tools/next-work --stuck` and a one-line reason.
+- Oracle: Mac unreachable (`waiting-for-oracle`) parks the item, which stays queued and does not count as an attempt; a refused request (`oracle-refused`) makes it stuck with the reason.
+- A workflow returns one short JSON line to the supervisor: status, item, branch, short reason.
+
+### 4.6 The supervisor and `./dev`
+
+`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only localhost page over Claude Code's transcripts) as a child process, and runs Claude Code in the foreground as `nashi-supervisor` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards.
+
+The supervisor is a dispatcher. It never decomposes work, never reads implementation details, and never reads `BACKLOG.md` whole.
+- **On start:** for every leftover item worktree in `git worktree list`, `harness/item park` if its branch has commits, otherwise `abandon`; the item stays in the backlog. It schedules an hourly in-session self-wake.
+- **Loop:** it starts each runnable item of `tools/next-work` as a background workflow and ends its turn. Each completion notification wakes it: it records the one-line result with `tools/next-work --done` or `--stuck`, starts the next item, and ends its turn again.
+- **How many run at once** is driven by utilization, not a fixed number: on every wake it starts another runnable item while `tools/load` shows CPU below about 90% and enough free memory for one more item's measured peak. The only other caps are the Claude usage limits and one setting for the absolute maximum (default 12).
+- **Every wake**, the hourly one included, re-dispatches idle slots, checks the nightly schedule, and notices finished-but-unrecorded runs.
+- **When there is no runnable item, or the human asks for new work,** it runs `nashi-planner` in a fresh context. When nothing is runnable or running and the planner finds nothing, it says so and stops.
+- It maintains `PROMPT.md` and `CLAUDE.md` (§2.4 item 5).
+
+### 4.7 No agent waits on a long command
+
+A prompt cache must never expire while an agent waits.
+- Every command over about 4 minutes goes through `harness/long-run`: `start` runs it detached, each `wait` returns within 240 s, repeated until `state=exited`.
+- Only the runner runs long commands: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds.
+- Workers never wait across a long command: a worker commits and ends before any long step, and a fresh worker starts after it. Implementers iterate with narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). If a command of theirs hits the cap they do not retry it; they end with a note and the workflow hands that command to the runner.
+- For every subagent the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s.
+- The Fable roles (planner, spec author, reviewer) run no builds, tests or oracle requests at all (hook-enforced).
+
+### 4.8 Builds, caching and resources
+
+- Builds run directly in each worktree through `tools/build` (`make build`): the package, the Nashi-target modules, ProbeKit with the probe host, and the staged probes. There is no build daemon and no build queue.
+- Caching uses existing tools only: ccache for C and Objective-C (one cache under `~/.cache` shared by all worktrees), and the Swift compiler's own compilation caching where it works on the pinned toolchain. Never invent a build cache, copy `.build` between worktrees, or write a hash-keyed artifact store.
+- Every build and check uses all cores; the kernel shares the CPU among concurrent runs (cgroup `cpu.weight` if needed, never a CPU quota).
+- Memory is the real limit. Each run gets a cgroup `MemoryMax` through `harness/limited`, sized from measured peaks, so one runaway test is killed alone; all runs together stay under a ceiling of about 90% of RAM.
+- If free disk space falls below 10%, the supervisor has the build caches cleaned before resuming.
+- The oracle daemon is the single gateway to the Mac: it processes `oracle/queue/`, caches results keyed by the hash of the probe source and the environment, and never runs the same thing twice.
 
 ---
 
@@ -269,17 +254,14 @@ New workflows and new milestones must always be trial-run on small targets (3 ar
 
 | File | Content |
 |---|---|
-| `PROGRESS.md` | The current milestone, in-progress workflows, the next three things to do, and recently completed items. Written with the concreteness needed to resume |
-| `BACKLOG.md` | The list of areas for the current milestone (in priority order). The input to `tools/next-work` |
-| `CLAUDE.md` | Short instructions automatically loaded into every session (§8.3). A summary of the constraints and a guide to the reading for each role |
-| `RULEBOOK.md` | The collection of rules for implementation and probe writing (one sentence per rule). Every worker reads it before working |
-| `DECISIONS.md` | ADRs |
-| `PROMPT_AMENDMENTS.md` | Supplementary interpretations of this file (§3) |
-| `NOTES_FOR_HUMAN.md` | Reports for the human (no reply is awaited) |
-| `conformance/STATUS.json`, `PASSING.txt` | Automatically generated by the judges |
-| `docs/known-gaps.md` | Known gaps and their reasons |
+| `BACKLOG.md` | The work, in priority order, in the line format of §4.3, with a heading that names the completed milestones. The input to `tools/next-work`; lines that are not items are ignored |
+| `CLAUDE.md` | Short instructions automatically loaded into every session (§8.3) |
+| `DECISIONS.md` | ADRs (number, date, situation, decision, rationale, rejected alternatives) |
+| `NOTES_FOR_HUMAN.md` | Reports for the human (no reply is awaited), kept to what is still live |
+| `conformance/STATUS.json`, `PASSING.txt`, the holdout passing list | Generated by the nightly |
+| `docs/known-gaps.md`, `docs/stuck/` | Known gaps and their reasons; records of stuck items |
 
-Commit messages are `[M<number>][<module>] <description>`.
+All state is in git and these files; nothing relies on memory across sessions.
 
 ---
 
@@ -289,6 +271,7 @@ Commit messages are `[M<number>][<module>] <description>`.
 - Port objc4 (Apple's official OSS) to Linux (ELF, glibc).
 - Rebuild swiftc and the standard library for a custom target with ObjC interop enabled. On this target, `#if os(iOS)` and `canImport(UIKit)` must evaluate to true. The fork is kept in `toolchain/` as a patch series so that tracking upstream can be done mechanically.
 - On top of the ObjC runtime, implement `Foundation` (`NSObject`, `NSString`, collections, KVC/KVO, `NSCoding`, `NSNotificationCenter`, `NSRunLoop`, and others), and make the Swift-side bridging (`String`⇔`NSString`, etc.) work. CoreFoundation may be based on the official OSS sources. For value types (`Date`, `URL`, `Data`, etc.), reuse swift-foundation as much as possible.
+- Both aarch64 and x86_64 build and run. Every judge runs natively for the architecture of its machine; nothing is judged under emulation or cross-compiled. The goldens are the arm64 simulator's, and no golden, probe, tolerance, timeout, quarantine line or list changes for the architecture: where Nashi's code computes a value, a probe that passes on one architecture and fails on the other is a defect in the code. On a host new to the project, the nightly runs on `main` before anything lands.
 - Each framework has the same module name as Apple's and matches the shape of the public API (class names, selectors, inheritance relationships, protocols). The implementation language is basically Swift (with `@objc`).
 
 ### 6.2 Changes of means of realization permitted within this approach
@@ -296,21 +279,22 @@ The approach itself does not change, but the means of realization may be switche
 - If the objc4 port proves difficult: while using the objc4 sources partially, rewrite the parts that depend on Mach-O and dyld (image registration, section scanning) for ELF. If even that is difficult, implement yourself — referring to the definitions in the official OSS — a runtime that can interpret, as-is, the Apple-format ObjC metadata the compiler emits.
 - If the toolchain patches grow too large: shift the changes away from the compiler proper toward the target definition, the standard library's build configuration, and linker scripts.
 
-### 6.3 Rules for code written before the toolchain is complete
-Code written before the completion of M2 (the M1 foundations) is written in pure Swift that also builds with the official, unmodified toolchain. After M2 is complete, all modules are built with Nashi's toolchain.
+### 6.3 Which toolchain builds what
+Everything under `Sources/` is built with Nashi's toolchain for `<arch>-nashi-linux-gnu`. Probes move to the target area by area: `conformance/TARGET_AREAS.txt` lists the areas whose probes are built for the target and judged against that build; every other area's probes are built and judged with the official toolchain. Only the item that implements an area under `Sources/` adds its line, and no line is ever removed. A listed area's probe that does not compile for the target is `FAIL`; nothing is skipped. An area that is not listed is a baseline area (§7.6). M4's completion needs every Foundation area listed.
 
 ### 6.4 Repository layout
 
 ```
-PROMPT.md  CLAUDE.md  PROMPT_AMENDMENTS.md  PROGRESS.md  BACKLOG.md  RULEBOOK.md
-DECISIONS.md  NOTES_FOR_HUMAN.md
+PROMPT.md  CLAUDE.md  BACKLOG.md  DECISIONS.md  NOTES_FOR_HUMAN.md
 LICENSE  NOTICE  THIRD_PARTY_NOTICES.md
 ThirdParty/           External sources incorporated with pinned versions (with original license files)
-Package.swift  Makefile
+Package.swift  Makefile  dev
 .claude/settings.json Deny rules and hook configuration (§8.3)
-.claude/hooks/        Pre-tool-use hooks
-.claude/workflows/    area-loop.js and others (§4.3)
-harness/              supervisor, build daemon, merge queue, monitoring of stop conditions and usage limits
+.claude/hooks/        Pre-tool-use hook
+.claude/agents/       Role definitions (§4.4)
+.claude/workflows/    area, fix, nightly (§4.5)
+.worktrees/<slug>/    Item worktrees (gitignored, §4.3)
+harness/              item, land, commit-main, push-main, long-run, limited, oracle-request, oracle-daemon
 toolchain/            Patch series for the swiftc fork, and build scripts
 Sources/
   NashiRuntime/  ObjCRuntime/  Foundation/  Combine/
@@ -321,13 +305,14 @@ conformance/
   ProbeKit/
   probes/<Module>/<Area>/<name>.swift
   holdout/<Module>/<Area>/<name>.swift
-  goldens/<Module>/<Area>/<name>.json      Numbers and text only. Images are not kept in git (§7.8)
-  regressions/  fonts/  quarantine.txt  STATUS.json  PASSING.txt
+  goldens/<Module>/<Area>/<name>.json            Numbers and text only. Images are not kept in git (§7.8)
+  goldens/_holdout/<Module>/<Area>/<name>.json   Goldens of holdout probes (§7.4)
+  regressions/  fonts/  quarantine.txt  STATUS.json  PASSING.txt  TARGET_AREAS.txt
 oracle/
   OracleHost/  run.sh  queue/  cache/  ORACLE_ENV.json
 fuzz/<Module>/Generator.swift, Interpreter.swift   fuzz/minimize/
 api-docs/<Module>.json    Public API list transcribed from the official documentation (§7.5)
-tools/                    preflight, next-work, stop-check, usage-log, gen-registry, api-usage, lint-integrity
+tools/                    build, conform, next-work, load, profiler, gen-registry, api-usage, lint-integrity, …
 docs/spec/  docs/known-gaps.md  docs/stuck/
 apps/                     Clones of TARGET_APPS (gitignored) and scenario definitions
 ```
@@ -368,7 +353,7 @@ func probe_Combine_Operators_map_basic(_ r: Recorder) {
 1. Regenerate the registration table and build `OracleHost.app` for the simulator. A build error is evidence that the name or type of an API used by that probe is wrong, so return the diagnostic messages to the probe's author.
 2. Create (if absent) and boot a dedicated simulator device, and install the app.
 3. Run the target probes 3 times and retrieve the result JSON from the app's data container.
-4. Only probes for which all 3 runs matched exactly are made into goldens. Those that did not match are appended to `quarantine.txt`.
+4. Only probes for which all 3 runs matched exactly are made into goldens. Those that did not match are appended to `quarantine.txt`. A run that gives a public probe its golden removes a holdout golden of the same id; the opposite direction is refused.
 5. For probes that crashed or timed out, do not create a golden; return the logs. The author fixes it as an error on the probe side.
 6. If `ORACLE_ENV.json` and the actual environment disagree, stop the run and handle it by the rules of §3.
 
@@ -390,26 +375,29 @@ Results are `PASS` / `FAIL` / `NO_GOLDEN` / `QUARANTINED` / `TRAP`. A change tha
 Screenshots — neither the Mac-side ones nor the Linux-side ones — are not used for pass/fail determination. The judges look only at the numbers in the table above. For the Linux-side `nashi screenshot`, only sanity checks (it is not pure white; elements are drawn at the positions their frames say) are performed, in unit tests.
 
 ### 7.4 Holdout
-- About 20% of the probes are placed in `conformance/holdout/`. Implementers do not read them.
-- The fixer runs `make conform HOLDOUT=1`. If the difference between the public and holdout pass rates exceeds 10 points, it is deemed overfitting and that area is sent back. On send-back, the only thing conveyed to the implementer is the names of the failed areas.
+- About 20% of the probes are placed in `conformance/holdout/`, their goldens in `conformance/goldens/_holdout/`. Implementers read neither.
+- The holdout is run only by `make check` (inside `harness/land`, by the runner) and the nightly, never by an implementer. If the difference between the public and holdout pass rates of the item's area exceeds 10 points, it is deemed overfitting and the check fails. The only thing conveyed to the implementer is the names of the failed areas; everything that names or quotes a holdout probe is written only under a path the hook keeps implementers from reading.
 
 ### 7.5 Understanding the public API (without using the SDK)
 1. **Transcribe from the documentation:** Read the official documentation pages of the target module and, for each symbol, record the name, kind, declaration signature, availability, and whether it is deprecated in `api-docs/<Module>.json`. Do not record the descriptive text.
 2. **Verify with compile probes:** For each symbol, generate a probe that merely references that API with its types (e.g. assigning a method to a variable of the expected function type). If the build passes on the Mac, the understanding of the signature is correct. If it does not pass, fix `api-docs` based on the diagnostic messages. If the same probe builds on Linux, Nashi's declaration matches.
-3. **Supplement with builds of the target apps:** Of the unresolved symbols produced by `app-bringup`, add to `api-docs` only those whose corresponding page could be confirmed in the documentation.
+3. **Supplement with builds of the target apps:** Of the unresolved symbols produced by `app` items, add to `api-docs` only those whose corresponding page could be confirmed in the documentation.
 4. API coverage = (the number of symbols whose compile probe passes on Linux and that are not unimplemented traps) ÷ (the number of symbols in `api-docs` that are available in current iOS and not deprecated).
 5. Nashi's modules must not have public symbols that are not in `api-docs` (checked by `tools/lint-integrity`).
 
-### 7.6 The standard loop for finishing one API area (the contents of `area-loop`)
-1. **Select:** An area returned by `tools/next-work`. The granularity is "a unit that one agent finishes in a few hours" (e.g. `UIStackView`, `Combine/Subjects`).
+### 7.6 The standard loop for finishing one API area (the `area` workflow, §4.5)
+1. **Select:** An `area` item returned by `tools/next-work`. The granularity is "a unit that one agent finishes in a few hours" (e.g. `UIStackView`, `Combine/Subjects`).
 2. **Spec memo:** Read all of the relevant documentation and write, in `docs/spec/<Module>/<API>.md`, a bulleted list of behaviors and the URLs. Enumerate points that are not described as "Unspecified: confirm with a probe".
-3. **API declarations:** Update `api-docs`, write the public declarations, and make the bodies `nashiUnimplemented()`. Generate the compile probes.
-4. **Probes:** At least 3 per public symbol (normal, boundary, interaction with other APIs). At least 1 for each "unspecified" item. About 20% go to the holdout.
+3. **API declarations (spec author):** Update `api-docs`, write the public declarations, and make the bodies `nashiUnimplemented("<Type.member>")`.
+4. **Probes (probe author):** The compile probes, and at least 3 per public symbol (normal, boundary, interaction with other APIs). At least 1 for each "unspecified" item. About 20% go to the holdout.
 5. **Oracle:** Register in the queue. Fix or discard probes that produced build errors, crashes, or quarantine.
 6. **Implement:** Until all public probes are `PASS`.
-7. **Adversarial review and fixing:** §4.4.
-8. **Fuzzing:** If a corresponding fuzzer exists, 10,000 cases, until zero diffs.
-9. **Finalize:** Judge including the holdout, and send to the merge queue.
+7. **Adversarial review and fixing:** one reviewer; a fresh implementer applies the must-fix findings.
+8. **Land:** `harness/land` judges with `make check`, the holdout included.
+
+Fuzzing is not a step of the loop: the planner queues `fuzz` items per module (§7.7).
+
+**Baseline areas.** An area not listed in `conformance/TARGET_AREAS.txt` (§6.3) cannot be changed by anything under `Sources/`, so its item is of kind `baseline`: the unit is the spec memo, the `api-docs` entries, the probes and their goldens, with nothing under `Sources/`; no implementer runs and the reviewer reads the probes and the memo. Every non-quarantined probe must have a golden and a Linux result (`PASS`, `FAIL` or `TRAP`, never `NO_GOLDEN`). `FAIL` and `TRAP` results stay out of `PASSING.txt`, are listed in `docs/known-gaps.md`, and are owed by the later `area` item that implements and lists the area.
 
 ### 7.7 Differential fuzzers
 - **Generator (Linux):** From a seed value, deterministically generates JSON representing a sequence of operations. 80% valid inputs, 20% boundary and invalid inputs (zero size, negative values, NaN, contradictory constraints, empty arrays, huge values).
@@ -435,8 +423,8 @@ Fuzzers to build at a minimum:
 - **Capture:** Unrestricted. From probes, `r.screenshot(key, view)` (a PNG of the view rendered offscreen) can be used. The whole screen is captured by the oracle daemon with `xcrun simctl io <device> screenshot`. In the M14 scenarios, capturing at every step is allowed. On the Linux side, capture the same scene with `nashi screenshot` and compare them side by side.
 - **Route:** The Mac merely returns the PNGs to Linux by the same route as the oracle results, and does not access R2 directly. The Linux-side oracle daemon uploads to R2 and, after the upload, deletes the local copies on the Mac and on Linux.
 - **Storage location:** `R2_BUCKET` only. The key is `shots/<mac|linux>/<hash of ORACLE_ENV>/<probe ID or scenario ID>/<hash of the source>/<key>.png`. If the same key already exists, do not re-capture.
-- **Retention period:** 30 days. Deleted automatically by the bucket's lifecycle rule. `tools/preflight` and the daily supervisor cycle confirm that the rule is in effect. If it is not in effect: if the credentials' permissions allow setting it, set it again; if not, stop capturing and write it in `NOTES_FOR_HUMAN.md`. If an expired image becomes necessary, re-capture it.
-- **Relationship with git:** Do not commit image bodies to git (`.gitignore` and `tools/lint-integrity` exclude images such as `*.png` from `conformance/` and `docs/`. Self-made input images for tests may be placed only in `conformance/fixtures/`). R2 keys may be written in spec memos, ADRs, and `docs/stuck/`.
+- **Retention period:** 30 days. Deleted automatically by the bucket's lifecycle rule. `tools/r2 put` checks the rule before uploading: a rule that can be read and does not expire objects within 30 days refuses the upload; when the token may not read the lifecycle configuration (HTTP 403), the upload is allowed by the human's instruction while `NASHI_R2_UPLOAD_ALLOWED` is set. If an expired image becomes necessary, re-capture it.
+- **Relationship with git:** Do not commit image bodies to git (`.gitignore` and `tools/lint-integrity` exclude images such as `*.png` from `conformance/` and `docs/`. Self-made input images for tests may be placed only in `conformance/fixtures/`; `README.md` has no images). R2 keys may be written in spec memos, ADRs, and `docs/stuck/`.
 - **How to use them:** They may be looked at freely wherever useful — root-cause investigation, review, checking the placement of our own rendering of system UI, checking scenario screens, and so on. Even when what was read from an image is reflected in the implementation, pass/fail is decided by the numbers of §7.3.
 - **Keeping them private:** Do not make the bucket public. Do not hand signed URLs to anyone outside. Do not put images of the simulator or of the apps in `README.md` or other documents intended for publication.
 
@@ -580,53 +568,49 @@ As the document a human reads first, place `README.md` at the repository root. T
   4. The procedure for running an existing iOS project (`nashi build` and `nashi test`)
   5. How to use it from an agent (2–3 lines pointing to `docs/agent-guide.md` and `nashi mcp`)
   6. How a human can see the screen (`nashi view`)
-  7. Current status: milestone progress and a small table of per-module conformance rates. Generated automatically from `conformance/STATUS.json` by `tools/readme-status`
+  7. Current status: milestone progress and a small table of per-module conformance rates. Generated automatically from `conformance/STATUS.json` and the completed-milestones heading of `BACKLOG.md` by `tools/readme-status`
   8. An overview of how it works in 5 lines or fewer (that it is a reimplementation based on official documentation and oracle observation), and links into `docs/`
   9. License (Apache-2.0. Bundled third-party code is in `THIRD_PARTY_NOTICES.md`), and one sentence stating that the project is unaffiliated with Apple
-- **Accuracy:** Every command written in it must be one that has actually been run and confirmed in a clean container (`tools/readme-check` extracts the code blocks and runs them, and is included in `make check`). Do not write unimplemented features as though they work. Do not hide known limitations; link to `docs/known-gaps.md`.
-- **What not to write:** Internal development procedures (explanations of this file or of the workflows), exaggerated promotional language, rows of badges, images of the simulator or of other people's apps. If images are included, they are limited to a self-made sample created with `nashi new`, rendered by Nashi itself.
+- **Accuracy:** Every command written in it must be one that has actually been run and confirmed in a clean container (`tools/readme-check` extracts the code blocks and runs them in a fresh export of `HEAD` in a temporary directory, and is included in `make check`). Do not write unimplemented features as though they work. Do not hide known limitations; link to `docs/known-gaps.md`.
+- **What not to write:** Internal development procedures (explanations of this file or of the workflows), exaggerated promotional language, rows of badges, images of any kind.
 - **When to update:** In M0, place a first version with only the summary, status, and license. On completion of each milestone, update the status table and the descriptions of the commands that work as of that point. Finish the whole thing in M15.
 
 ### 8.3 `CLAUDE.md` and mechanical enforcement
 
-`CLAUDE.md` is the file that Claude Code automatically loads at the start of every session. Because it is the only document every worker is guaranteed to see, keep it short and write only the things that must be obeyed. Do not rename this `PROMPT.md` into it or incorporate it wholesale.
+`CLAUDE.md` is the file that Claude Code automatically loads at the start of every session, so it is part of every agent's prefix: keep it short, stable, and limited to what must be obeyed. Do not rename this `PROMPT.md` into it or incorporate it wholesale.
 
-- **When to create it:** The very first task of M0. Before any other work, create `CLAUDE.md` and the enforcement settings below and commit them. Until then, follow §2 of this `PROMPT.md`, read at startup, directly.
-- **Length:** Within 100 lines. Do not use file inclusion via `@` (because inclusion causes the full text to be loaded every time).
 - **Structure (in this order):**
   1. What this repository is, in 2 sentences
-  2. The constraints that must absolutely be observed: each item of §2.1–2.4 as a one-line imperative per item. Do not write reasons; attach the `PROMPT.md` section number
-  3. The discipline for parallel work (§4.5): the range of files that may be edited, how to commit, and that builds and the oracle are used only through the designated gateways
-  4. Reading per role: the supervisor reads the full text of `PROMPT.md` and `PROMPT_AMENDMENTS.md`. Spec/Probe authors read §7.1 and §7.5–7.6. Implementers read §2.3 and §7.6. Reviewers read §2.3 and §4.4. Everyone reads `RULEBOOK.md`
-  5. Frequently used commands (`make check`, `make conform FILTER=…`, how to make requests to the oracle and the build) in 10 lines or fewer
-  6. When in doubt, follow the decision table of §3, and do not ask the human
-- **What not to write:** Milestone details, progress, design history, long explanations. These are in `PROMPT.md`, `PROGRESS.md`, and `DECISIONS.md`.
-- **Updates:** Only the supervisor and the `rule-amend` workflow may change it. Workers do not edit it. The constraint items (item 2 above) must not be made looser than §2, and must not be trimmed either. `tools/claudemd-check` checks the line-count limit, that there is a line corresponding to every item of §2, and that there is no inclusion syntax, and is included in `make check`. Countermeasures for recurring failures are written first in `RULEBOOK.md`; only those that are common to all roles and critical are promoted to `CLAUDE.md`.
-- **Do not create `AGENTS.md`.** The only agent used is Claude, and when there are two, there are cases where only one of them is read.
-- **Reinforcement for subagents:** At the top of the prompt a workflow passes to each agent, put "First read `CLAUDE.md`, then read the designated sections". This is so that the constraints are conveyed even if there is an execution path in which it is not loaded automatically.
+  2. The constraints that must absolutely be observed: each item of §2.1–2.4 as a one-line imperative per item, without reasons, with the `PROMPT.md` section number
+  3. Rules common to all roles, and how to start an item, land, build, check and queue the oracle
+  4. When in doubt, follow the decision table of §3, write an ADR, and do not ask the human
+- **What not to write:** dates, progress, counters, milestone details, design history, long explanations.
+- **Updates:** only the supervisor changes it. The constraint items must not be made looser than §2, and must not be trimmed. `tools/claudemd-check`, part of `make check`, makes three checks: at most 100 lines, no `@` includes, one line per §2 item.
+- **Do not create `AGENTS.md`.**
+- Role-specific rules live in the role's agent definition (§4.4), not here.
 
-**Mechanical enforcement (`.claude/settings.json` and hooks):** `CLAUDE.md` is merely read as context and has no enforcing power. The prohibitions are also stopped by settings and hooks, within the same M0 task.
-- A setting that restricts the usable models to the two of §4.4.1.
-- Deny rules: `git stash`, `git reset --hard`, `git clean`, `git push`, git operations that rewrite history. Direct execution of `ssh`, `scp`, and `rsync` (other than by the oracle daemon). Direct execution of `swift build` (other than by the build daemon). Writes to `PROMPT.md`.
-- Pre-tool-use hooks: detection and rejection of extraction-type commands targeting the SDK (§2.1 item 2). Rejection of writes of image files into `conformance/` and `docs/`. Rejection of reads, by implementers, of `conformance/holdout/` and the corresponding goldens (the role is passed via an environment variable).
-- Attach to the hooks and deny rules themselves an integration test per prohibited operation (actually attempt it and confirm that it is rejected). Changes that weaken the settings are detected by `tools/lint-integrity`, which makes `make check` fail.
+**Mechanical enforcement (`.claude/settings.json` and `.claude/hooks/pretool.py`):** `CLAUDE.md` is merely read as context and has no enforcing power. The prohibitions are also stopped by settings and the pre-tool-use hook. A subagent's role is its agent type (`nashi-implementer` is role `implementer`); an unknown agent type has no privileges; a main session is the supervisor.
+- Settings: the usable models are restricted to the three of §4.4, and the Bash timeout is capped at 240 s.
+- Denied for everyone: extraction-type commands targeting the SDK and Apple places (§2.1 item 2); reading third-party reimplementation sources (§2.2 item 1); image files written into `conformance/` or `docs/`; hand edits of goldens, the passing lists, `STATUS.json` or `quarantine.txt`; publishers and external sends; `git push` (only `harness/push-main`), `git reset --hard`, `git clean`, `git stash`, filter-branch and filter-repo, reflog deletion; `ssh`, `scp`, `rsync` (only the oracle daemon, an ordinary process started by `harness/oracle-request`; no tool call is exempt).
+- Denied by role: implementers reading `conformance/holdout/`, `conformance/goldens/_holdout/` or `oracle/queue/`, and editing probes; workers editing `.claude/`, `tools/`, `Makefile` or `harness/`, and writing or committing outside their item worktree; every subagent running Bash in the background or with a timeout above 240000 ms; the Fable roles running builds, tests or oracle requests.
+- The hook and the deny rules have an integration test per prohibited operation (`tools/hook-test`: actually attempt it and confirm that it is rejected). Changes that weaken the settings are detected by `tools/lint-integrity`, which also pins the SHA-256 of §2.1–§2.3 of this file; both are part of `make check`.
 
 ---
 
 ## 9. Milestones
 
-For each milestone, once all completion conditions are satisfied or the plateau rule of §3 holds, write a completion record (date, an excerpt of `STATUS.json`, the breakdown of what is unmet) in `DECISIONS.md`, update `README.md` (§8.2), and move on to the next. At the start, decompose the scope into areas of the granularity of §7.6 and write them in `BACKLOG.md`. The order is basically descending by "number of references in `TARGET_APPS`" as output by `tools/api-usage`.
+For each milestone, once all completion conditions are satisfied or the plateau rule of §3 holds, the planner writes a completion record (date, an excerpt of `STATUS.json`, the breakdown of what is unmet) in `DECISIONS.md` and updates the completed-milestones heading of `BACKLOG.md`; `README.md` is updated (§8.2), and work moves on to the next. At the start, the planner decomposes the scope into items of the granularity of §7.6 and writes them in `BACKLOG.md`, with an ADR that explains the decomposition. A later milestone's items may run beside the current one's where they do not depend on it. The order is basically descending by "number of references in `TARGET_APPS`" as output by `tools/api-usage`.
 
 ### 9.1 List
 
 **M0 Bootstrap**
-- Work: **First, create `CLAUDE.md`, `.claude/settings.json`, and the hooks, and commit them (§8.3).** Then repository initialization. `tools/claudemd-check`. `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `tools/license-check` (§2.2). The first version of `README.md`, and `tools/readme-status` and `tools/readme-check` (§8.2). `tools/preflight`, `tools/stop-check`, `tools/usage-log`, `tools/lint-integrity` (the static checks of §2.3 and of §7.5 item 5). `nashiUnimplemented()`. Pin the environment in accordance with §3. The first versions of `harness/` and the full set of workflows of §4. The first version of `RULEBOOK.md` (extract rules from §2 and §7.1). ADR-0001 (the execution approach is fixed by §6.1).
-- Completion conditions: `make build` and `make check` succeed. The supervisor completes one full cycle. All of the prohibited operations of §8.3 are actually rejected by the settings and hooks.
+- Work: `CLAUDE.md`, `.claude/settings.json`, and the hook (§8.3). Repository initialization. `tools/claudemd-check`. `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `tools/license-check` (§2.2). The first version of `README.md`, and `tools/readme-status` and `tools/readme-check` (§8.2). `tools/lint-integrity` (the static checks of §2.3 and of §7.5 item 5). `nashiUnimplemented()`. Pin the environment in accordance with §3. `harness/`, the agent definitions and the workflows of §4. ADR-0001 (the execution approach is fixed by §6.1).
+- Completion conditions: `make build` and `make check` succeed. One item lands through the loop of §4. All of the prohibited operations of §8.3 are actually rejected by the settings and the hook.
 
 **M1 Judges and oracle infrastructure**
 - Work: `ProbeKit`, `gen-registry`, `OracleHost`, `oracle/run.sh`, the oracle daemon and cache, the comparator, the ratchet. 300 probes for value-type Foundation (`String`, `Data`, `Date`, `Calendar`, the various Formatters, `JSONEncoder`, `URL`, `IndexSet`, etc.). Clones of `TARGET_APPS` and `tools/api-usage` (tallying imports and member references with swift-syntax). Tally per app the occurrence counts of `@objc`, `#selector`, `#if os(iOS)`, and ObjC sources, and write them in `docs/api-usage.md` (used for prioritizing M2 and M4).
 - Verification of the judges: (a) all probes match across 3 runs on the Mac, (b) 10 kinds of deliberately broken implementations are all detected as `FAIL`, (c) a deliberately broken probe is detected as a ratchet violation.
-- Completion conditions: All of the verifications above hold. `area-loop` has been trial-run on 3 areas. The plateau rule does not apply.
+- Completion conditions: All of the verifications above hold. The `area` workflow has landed 3 areas. The plateau rule does not apply.
 
 **M2 Bringing up the toolchain and the ObjC runtime**
 - Work: (1) Build swiftc and the standard library with ObjC interop enabled on Linux. (2) Port objc4 to ELF. (3) Run the following acceptance tests on Linux.
@@ -642,7 +626,7 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 
 **M3 Combine**
 - Scope: The protocols, Subjects, `AnyCancellable`, each Publisher, all operators, Schedulers, `@Published`, `ObservableObject`, Foundation integration.
-- Completion conditions: 100% API coverage, zero unimplemented traps. 1,200 or more probes, with a 100% pass rate on both public and holdout. Zero diffs over 100,000 fuzzer cases. At the end, write a retrospective of the loop in an ADR, and revise `RULEBOOK.md` and the workflows.
+- Completion conditions: 100% API coverage, zero unimplemented traps. 1,200 or more probes, with a 100% pass rate on both public and holdout. Zero diffs over 100,000 fuzzer cases. At the end, write a retrospective of the loop in an ADR, and revise the agent definitions and the workflows. The Foundation integration stays required, under the ordinary judges, in the milestone that brings the Foundation types it rests on (`Timer`, `NotificationCenter`, `URLSession`, `RunLoop` and the like; it may be cut into one area per type); M3's completion does not wait for it, and its completion record names it as unmet scope.
 
 **M4 The ObjC-layer Foundation**
 - Scope: The Foundation core of §6.1. The root class and protocols, strings, collections, numbers, `NSCoding` and archivers, KVC/KVO, notifications, RunLoop and timers, errors, `NSPredicate` and `NSSortDescriptor`, bridging.
@@ -685,7 +669,7 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 - Completion conditions: `nashi build` succeeds with no additional configuration for all target apps except those excluded in §9.2. Each app's unit tests can be run with `nashi test`, and the breakdown of successes and failures matches the result of running them on the Mac. Every command and every option of §8.1 has an integration test, and the content of `nashi help --json` matches §8.1. All tests pass in an environment without GTK, and in an environment with GTK it is confirmed by automated tests (on a virtual display) that `nashi view` can attach, display, and forward input.
 
 **M14 Scenario matching for the target apps**
-- Work: For each app, define `apps/<name>/scenario.json` (launch → 10–30 interaction steps, recording the tree after each step). On the Mac, run it as an XCUITest and record; on Linux, run it with `nashi` and compare. For a mismatch, identify the API area that is the cause, reduce it to a minimal probe, and send it back to `area-loop`. Do not make app-specific accommodations.
+- Work: For each app, define `apps/<name>/scenario.json` (launch → 10–30 interaction steps, recording the tree after each step). On the Mac, run it as an XCUITest and record; on Linux, run it with `nashi` and compare. For a mismatch, identify the API area that is the cause, reduce it to a minimal probe, and queue it as an `area` or `fix` item. Do not make app-specific accommodations.
 - Completion conditions: For 15 or more apps, the trees of all steps match structurally.
 
 **M15 Finishing**
