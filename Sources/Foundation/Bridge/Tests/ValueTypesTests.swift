@@ -235,16 +235,19 @@ private final class StandIn {
             // With what Foundation's own sources name of the two modules (Sources/Foundation/RunLoop,
             // Sources/Foundation/Number, Sources/Foundation/Error, Sources/Foundation/Bridge,
             // Sources/Foundation/String, Sources/Foundation/Dictionary, Sources/Foundation/Formatter,
-            // Sources/Foundation/Calendar).
+            // Sources/Foundation/Calendar, Sources/Foundation/Date).
             (foundation.appendingPathComponent("FoundationEssentials/Other.swift"),
              "public func other() -> Int { essential() }\npublic typealias TimeInterval = Double\n"
-             + "public struct Date: Sendable {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
+             + "public struct Date: Hashable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {\n    public var timeIntervalSinceReferenceDate: TimeInterval\n"
              + "    public init(timeIntervalSinceReferenceDate: TimeInterval) { self.timeIntervalSinceReferenceDate = timeIntervalSinceReferenceDate }\n"
+             + "    public init() { self.init(timeIntervalSinceReferenceDate: 0) }\n"
+             + "    public var description: String { \"\" }\n    public var debugDescription: String { \"\" }\n"
              + "    public static var distantFuture: Date { Date(timeIntervalSinceReferenceDate: 63_113_904_000) }\n"
              + "    public static var distantPast: Date { Date(timeIntervalSinceReferenceDate: -63_114_076_800) }\n    public var timeIntervalSinceNow: TimeInterval { timeIntervalSinceReferenceDate }\n}\n"
              + "public enum ComparisonResult: Int, Sendable {\n    case orderedAscending = -1\n    case orderedSame\n    case orderedDescending\n}\n"
              + "public struct Locale: Sendable {\n    public init(identifier: String) {}\n}\n"
-             + "public struct TimeZone: Sendable {\n    public let identifier: String\n    public init?(identifier: String) { self.identifier = identifier }\n}\n"
+             + "public struct TimeZone: Sendable {\n    public let identifier: String\n    public init?(identifier: String) { self.identifier = identifier }\n"
+             + "    @_spi(SwiftCorelibsFoundation) public static var _default: TimeZone {\n        get { TimeZone(identifier: \"GMT\")! }\n        set {}\n    }\n}\n"
              + "public struct Decimal: Sendable {\n    public init(_ value: Int64) {}\n    public init(_ value: UInt64) {}\n"
              + "    public init?(string: String, locale: Locale? = nil) { return nil }\n    public static var nan: Decimal { Decimal(0 as Int64) }\n}\n"
              + "public protocol LocalizedError: Error {\n    var errorDescription: String? { get }\n    var failureReason: String? { get }\n"
