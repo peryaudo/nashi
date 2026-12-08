@@ -82,6 +82,22 @@ public struct StringTransform: Hashable, RawRepresentable, Sendable {
 
     public static var fullwidthToHalfwidth: StringTransform { StringTransform(")kCFStringTransformFullwidthHalfwidth") }
 
+    public static var latinToArabic: StringTransform { StringTransform(")kCFStringTransformLatinArabic") }
+
+    public static var latinToCyrillic: StringTransform { StringTransform(")kCFStringTransformLatinCyrillic") }
+
+    public static var latinToGreek: StringTransform { StringTransform(")kCFStringTransformLatinGreek") }
+
+    public static var latinToHangul: StringTransform { StringTransform(")kCFStringTransformLatinHangul") }
+
+    public static var latinToHebrew: StringTransform { StringTransform(")kCFStringTransformLatinHebrew") }
+
+    public static var latinToHiragana: StringTransform { StringTransform(")kCFStringTransformLatinHiragana") }
+
+    public static var latinToThai: StringTransform { StringTransform(")kCFStringTransformLatinThai") }
+
+    public static var mandarinToLatin: StringTransform { StringTransform(")kCFStringTransformMandarinLatin") }
+
     /// The ICU transliterator a value names: the one of a constant, else the raw value itself.
     var icuIdentifier: String {
         switch rawValue {
@@ -90,6 +106,14 @@ public struct StringTransform: Hashable, RawRepresentable, Sendable {
         case ")kCFStringTransformFullwidthHalfwidth": return "Fullwidth-Halfwidth"
         case ")kCFStringTransformLatinKatakana": return "Latin-Katakana"
         case ")kCFStringTransformHiraganaKatakana": return "Hiragana-Katakana"
+        case ")kCFStringTransformLatinHiragana": return "Latin-Hiragana"
+        case ")kCFStringTransformMandarinLatin": return "Han-Latin"
+        case ")kCFStringTransformLatinHangul": return "Latin-Hangul"
+        case ")kCFStringTransformLatinArabic": return "Latin-Arabic"
+        case ")kCFStringTransformLatinHebrew": return "Latin-Hebrew"
+        case ")kCFStringTransformLatinThai": return "Latin-Thai"
+        case ")kCFStringTransformLatinCyrillic": return "Latin-Cyrillic"
+        case ")kCFStringTransformLatinGreek": return "Latin-Greek"
         case ")kCFStringTransformToXMLHex": return "[^[:ASCII:]-[:C:]]; Any-Hex/XML"
         case ")kCFStringTransformToUnicodeName": return "[^[:ASCII:]-[:C:]]; Any-Name"
         case ")kCFStringTransformStripDiacritics": return "NFD; [[[:Mn:]&[:Diacritic:]]-[:Grapheme_Link:]-[:ccc=0:]-[:ccc=8:]-[\\u0338]] Remove; NFC"

@@ -110572,6 +110572,142 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/characterset/inverted",
       "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToArabic",
+      "kind": "property",
+      "declaration": "static let latinToArabic: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintoarabic",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToCyrillic",
+      "kind": "property",
+      "declaration": "static let latinToCyrillic: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintocyrillic",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToGreek",
+      "kind": "property",
+      "declaration": "static let latinToGreek: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintogreek",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToHangul",
+      "kind": "property",
+      "declaration": "static let latinToHangul: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohangul",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToHebrew",
+      "kind": "property",
+      "declaration": "static let latinToHebrew: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohebrew",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToHiragana",
+      "kind": "property",
+      "declaration": "static let latinToHiragana: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintohiragana",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.latinToThai",
+      "kind": "property",
+      "declaration": "static let latinToThai: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/latintothai",
+      "area": "Foundation/String"
+    },
+    {
+      "name": "StringTransform.mandarinToLatin",
+      "kind": "property",
+      "declaration": "static let mandarinToLatin: StringTransform",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stringtransform/mandarintolatin",
+      "area": "Foundation/String"
     }
   ]
 }

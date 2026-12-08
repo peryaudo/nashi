@@ -685,8 +685,14 @@ resolves to there:
     transform constant it equals, and those of `toXMLHex`, `latinToKatakana`,
     `hiraganaToKatakana` and `fullwidthToHalfwidth` say the transform can be reversed). The
     pages declare the constants as `static let`; Nashi declares them as read-only static
-    properties, which a client uses the same way. The other nine constants of [ST] are not
-    declared.
+    properties, which a client uses the same way. The other eight constants of [ST]
+    (`latinToArabic`, `latinToCyrillic`, `latinToGreek`, `latinToHangul`, `latinToHebrew`,
+    `latinToHiragana`, `latinToThai`, `mandarinToLatin`; iOS 9.0, each page at
+    `https://developer.apple.com/documentation/foundation/stringtransform/<name in lowercase>`,
+    fetched 2026-12-08) are declared the same way, with the raw value and ICU identifier of
+    their Core Foundation constant in `__CFStringTransformNameMap`. [ST], fetched 2026-12-08,
+    lists sixteen constants; it has no `toNumericName`, and its page
+    `.../stringtransform/tonumericname` does not exist, so Nashi does not declare it.
   - on `CharacterSet`: `urlQueryAllowed`, `urlPathAllowed`, `urlUserAllowed`,
     `urlPasswordAllowed`, `urlHostAllowed`, `urlFragmentAllowed`, `alphanumerics`, `newlines`
     (static), `inverted` and `contains(_:)` (iOS 8.0). Pages, fetched 2026-12-08, each at
@@ -932,9 +938,15 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
 - Y2. The `rawValue` of each of the eight `StringTransform` constants: Nashi takes the Core
   Foundation constant names of `CFStringTransform.c` (`")kCFStringTransformToLatin"` and the
   like). A probe recording `StringTransform.<name>.rawValue` for each settles it.
-  Probe: `stringTransform_raw_values` records all seventeen documented constants, the
-  nine beyond the eight included, so the domain is recorded whole (R68); the oracle's run
-  of it decides the names.
+  Probe: `stringTransform_raw_values` records the constants, the ones beyond the eight
+  included, so the domain is recorded whole (R68); the oracle's run of it decides the names.
+  The probe also names `toNumericName`, which [ST] (fetched 2026-12-08) does not list, so it
+  cannot build until that line goes; the golden recorded so far holds only the eight below.
+  Not probed yet: the raw values of `latinToArabic`, `latinToCyrillic`, `latinToGreek`,
+  `latinToHangul`, `latinToHebrew`, `latinToHiragana`, `latinToThai` and `mandarinToLatin`;
+  Nashi takes the Core Foundation names of `CFStringTransform.c`
+  (`")kCFStringTransformLatinArabic"` and the like, `")kCFStringTransformMandarinLatin"`), as
+  the oracle showed for the eight; an oracle run of the probe settles them.
   Oracle answer: each `rawValue` is the Core Foundation constant name with its leading `)`:
   `")kCFStringTransformFullwidthHalfwidth"`, `")kCFStringTransformHiraganaKatakana"`,
   `")kCFStringTransformLatinKatakana"`, `")kCFStringTransformStripCombiningMarks"`,
