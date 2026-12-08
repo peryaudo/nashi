@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_file_no_authority",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "file:///nashi/b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/b"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f6b8df4ce7bbf9ce40fe9cbe7290827a5dfaf02af47e030af972c420cac428f"
+}

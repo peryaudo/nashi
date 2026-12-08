@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_scheme_with_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76f4c164aa89305afdd76eb83c54b3814e36b38254f8917b33e5f9d7f8215c62"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appending_path_hint_not_directory_trailing_slash_file",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/c/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f00cbb60de66e73224ac4b305d119c11e1b0615fe27319a5b9d5484408f26cb4"
+}

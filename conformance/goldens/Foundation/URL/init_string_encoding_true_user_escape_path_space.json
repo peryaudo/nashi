@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_user_escape_path_space",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://u%20v@example.com/a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3fa37932fbd7aec78cc3cc4e55157654924a1442d03f5d12bd51c8b5df8ac4c"
+}

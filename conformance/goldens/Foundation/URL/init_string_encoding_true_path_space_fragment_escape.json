@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_path_space_fragment_escape",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%20b#c%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0acd0b96ea77d473e967c2be3783828603beb0e9bb4020c6c044f6e126ddf608"
+}

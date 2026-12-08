@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_arabic_letter_mark",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.t%D8%9Cxt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad61441dfc670609f63091887f37e025c3536416e41bfdf21779e26aeb56d3f"
+}

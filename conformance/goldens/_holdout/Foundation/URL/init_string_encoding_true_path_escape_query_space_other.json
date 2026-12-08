@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_true_path_escape_query_space_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x%20y?k=m%20n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cc58189819ec27ac50c31b207cd578432667b22373b0a0c5a78b7e763d094a3"
+}

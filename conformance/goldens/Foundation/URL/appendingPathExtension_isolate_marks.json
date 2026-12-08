@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_isolate_marks",
+  "records": [
+    {
+      "key": "absoluteStringByMark",
+      "kind": "value",
+      "value": {
+        "2066": "http://example.com/a/b.t%E2%81%A6xt",
+        "2067": "http://example.com/a/b.t%E2%81%A7xt",
+        "2068": "http://example.com/a/b.t%E2%81%A8xt",
+        "2069": "http://example.com/a/b.t%E2%81%A9xt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db2a87b99b1e79894f07c040c9dfd97e8845930b78ab1b53f749a9f4031444e5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_two_invalid_bytes",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/%EF%BF%BD%EF%BF%BDa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f74d363cc9341246cc6b51085d809f23cfc744732c552c9ad0bfbfb5bb382d39"
+}

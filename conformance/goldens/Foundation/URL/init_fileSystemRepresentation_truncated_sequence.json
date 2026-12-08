@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_truncated_sequence",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/%EF%BF%BDa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "593cc1da6031afd305ac2bdc6c32eacd6e7683139ab4e33205fd62a48fe990d9"
+}

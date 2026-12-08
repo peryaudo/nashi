@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_encoding_false_scheme_starting_with_minus",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c43077117b1dc81458ada226eb21f660d30ab1e93392ca9b058115e614915992"
+}

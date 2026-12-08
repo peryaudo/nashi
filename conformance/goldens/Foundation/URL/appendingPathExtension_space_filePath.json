@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_space_filePath",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b.t%20xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d67d70269f993620a835b3caf4a08492c0c3488fa10ebb79aa83b8cd36a4e74c"
+}

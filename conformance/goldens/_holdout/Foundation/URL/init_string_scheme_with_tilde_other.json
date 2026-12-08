@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_scheme_with_tilde_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b7f6058d7dc0d275f13dac40bb10622fa087d0e554ea47158e4c291806bcc1"
+}

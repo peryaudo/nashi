@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_right_to_left_mark_filePath",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b.t%E2%80%8Fxt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dcdb933a40be323942c2185cbe4385f46cf282d3f0c0834e36db0d7e4b18933"
+}

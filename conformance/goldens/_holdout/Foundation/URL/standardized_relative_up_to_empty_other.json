@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_up_to_empty_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0340b71711acf2dc7dab5811aafbbad897584b4a232322011155fcd01e035c2"
+}

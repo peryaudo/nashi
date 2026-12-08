@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_embedding_and_override_marks",
+  "records": [
+    {
+      "key": "absoluteStringByMark",
+      "kind": "value",
+      "value": {
+        "202A": "http://example.com/a/b.t%E2%80%AAxt",
+        "202B": "http://example.com/a/b.t%E2%80%ABxt",
+        "202C": "http://example.com/a/b.t%E2%80%ACxt",
+        "202D": "http://example.com/a/b.t%E2%80%ADxt",
+        "202E": "http://example.com/a/b.t%E2%80%AExt"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c26dc1e72d31b647221b82692610fd2dda38c7f2ed14b5bcda61c6019d0ebff6"
+}

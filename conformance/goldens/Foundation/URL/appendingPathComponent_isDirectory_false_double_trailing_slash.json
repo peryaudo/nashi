@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathComponent_isDirectory_false_double_trailing_slash",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b/c//"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9277d90b7551a7c018a439e1ec09183c1b2b3b396c03113032531da024fdc25"
+}

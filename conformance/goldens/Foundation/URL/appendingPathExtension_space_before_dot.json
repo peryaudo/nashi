@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_space_before_dot",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a/b.a%20b.c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f930cfb778860fd73dd3381731af58535853351978058e6cc251b899b791320"
+}

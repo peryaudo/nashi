@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_non_ascii_file_string",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a/b.te%CC%81xt"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdce46e6817698bad6c77d314a2212f73edaa6455e279833a207671dc44aa7d9"
+}

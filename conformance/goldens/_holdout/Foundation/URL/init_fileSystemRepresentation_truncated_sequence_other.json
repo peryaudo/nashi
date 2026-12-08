@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_fileSystemRepresentation_truncated_sequence_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x%EF%BF%BDyz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca283caff9b161c92d7325d60de322b29091531d324762e33d1034c9dce09c6"
+}

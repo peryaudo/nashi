@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/lastPathComponent_file_encoded_non_ascii_other",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [114, 233, 115, 117, 109, 233]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76bf43899963a5302e33eb671f5956cbfc2bd6d915ed5d33c4a4f8f11ec500c4"
+}

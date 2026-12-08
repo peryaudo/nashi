@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_underscore_before_slash_then_colon",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a_b/c:d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "312848fc90d36d3eecf60340e5e93a80b33bbdbd14f78f5a83c87c740f304ede"
+}

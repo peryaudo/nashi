@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URL/init_string_digit_start_colon_opaque_other",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77274c072dfda1c78fa329524694b7a52a2e522612fba6ca8e43f1abfc684725"
+}

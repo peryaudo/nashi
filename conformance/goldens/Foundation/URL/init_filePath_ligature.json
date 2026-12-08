@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_ligature",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%EF%AC%81b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe20e4ea7ab3a026f3de27a040be05d047289c53e7a154053c2e3cb5b8074d48"
+}

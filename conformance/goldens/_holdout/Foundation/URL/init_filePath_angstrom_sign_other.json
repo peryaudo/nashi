@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_angstrom_sign_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/%E2%84%ABx"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b15556056f8f189b8c05f340ab1a5bd6bfbfd61f84582458869c7d3a42bcd4"
+}

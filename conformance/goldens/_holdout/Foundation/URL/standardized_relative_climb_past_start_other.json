@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_climb_past_start_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "/y"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "/y"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5850012e7a36ad7c8158e30721c162696e224396ad8362836092bcf2f4c25603"
+}

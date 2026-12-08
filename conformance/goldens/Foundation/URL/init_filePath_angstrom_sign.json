@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/init_filePath_angstrom_sign",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///nashi/a%E2%84%ABb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af5418cd9552bfd9e33dffc7418b181a3c1421938877abc2e83b61827927dbe"
+}

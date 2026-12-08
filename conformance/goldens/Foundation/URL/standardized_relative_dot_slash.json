@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_dot_slash",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cd2bec5ae23bd2cfb04582b8e5c6b2f3e92e36919fa7c94c3b4d5607759bf76"
+}

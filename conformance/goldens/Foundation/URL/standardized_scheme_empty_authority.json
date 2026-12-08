@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_scheme_empty_authority",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "nashi:///"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "nashi:///"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "325c134e936749502dda16b28a7ba9e12e5b3fdaf5cfa659aabe9ac89fa87a7f"
+}

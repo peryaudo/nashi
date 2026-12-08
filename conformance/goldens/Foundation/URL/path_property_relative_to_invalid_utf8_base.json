@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/path_property_relative_to_invalid_utf8_base",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "relativePath",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "http://example.com/a%FFb/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8199f1a55129b49bf08058891a3b35e7123589948cae9b7708fcaf9e88d01bd"
+}

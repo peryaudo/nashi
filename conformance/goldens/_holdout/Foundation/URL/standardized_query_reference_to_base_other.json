@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_query_reference_to_base_other",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "?k"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "https://example.org/x/./y?k"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": "https://example.org/x/./y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2f86da9b5bd348c57bbcfcb72fd7746133d24ad44f2442fa289548d77fdc54"
+}

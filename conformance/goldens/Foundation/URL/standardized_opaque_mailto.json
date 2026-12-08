@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_opaque_mailto",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": "mailto:a/../b"
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "mailto:a/../b"
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f26d5cc2b64647bdf0968cbe360e88dbc366c09a7a0ee2630cc26e6e6d2ea630"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_space_filePath_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///probe/x/y.m%20d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fe6a2513f0442f5d64fc451e3b899893f1c7ef8fcf1e2818e3f339e117bed5f"
+}

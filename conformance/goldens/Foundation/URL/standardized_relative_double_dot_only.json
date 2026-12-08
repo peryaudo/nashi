@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URL/standardized_relative_double_dot_only",
+  "records": [
+    {
+      "key": "relativeString",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "baseString",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42ed0dd8b1a00d543187b34378950688b0464c5358a5bc47a5ee9495c4bb27b7"
+}

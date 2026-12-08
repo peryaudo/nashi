@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/URL/pathComponents_file_encoded_non_ascii",
+  "records": [
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [
+        [47],
+        [110, 97, 115, 104, 105],
+        [99, 97, 102, 233]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f938bf1b25e66e8cad360ab22194322e125e58911ad98372484e55f7c61215a8"
+}

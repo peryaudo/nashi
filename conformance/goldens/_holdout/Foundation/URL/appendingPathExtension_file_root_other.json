@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URL/appendingPathExtension_file_root_other",
+  "records": [
+    {
+      "key": "absoluteString",
+      "kind": "value",
+      "value": "file:///.md"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a87ae54487a1ebce2b04723e2d8c48682a9aed59ff1afda2e3c27811983c6cf"
+}
