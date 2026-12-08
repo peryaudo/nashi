@@ -7,7 +7,7 @@ workflow() (which runs the named workflow of the same directory). The reviewer's
 the scenario's findings; the runner's stand-in runs harness/findings-holdout for real, as the
 runner runs it (in DIR, through bash), in a scratch root whose item worktree has a holdout probe.
 Every prompt an implementer gets is checked for that probe's name. harness/findings-holdout itself
-is run on scratch worktrees.
+is run on scratch worktrees, where a holdout file shares its name with a public probe.
 """
 import json
 import os
@@ -22,6 +22,7 @@ WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
 SCRIPT = os.path.join(HARNESS, "findings-holdout")
 SECRET = "zq_hidden_probe_7"
 HOLDOUT_PROBE = "conformance/holdout/Foundation/NSSet/%s.swift" % SECRET
+TWIN = "p_twin_count"
 
 DRIVER = r"""
 const fs = require('fs')
@@ -114,6 +115,8 @@ class Scratch(unittest.TestCase):
         write(os.path.join(self.wt, HOLDOUT_PROBE), "// probe\n")
         write(os.path.join(self.wt, "conformance/holdout/Foundation/NSSet/README.md"), "notes\n")
         write(os.path.join(self.wt, "conformance/probes/Foundation/NSSet/public_one.swift"), "// probe\n")
+        write(os.path.join(self.wt, "conformance/holdout/Foundation/NSSet/%s.swift" % TWIN), "// probe\n")
+        write(os.path.join(self.wt, "conformance/probes/Foundation/NSArray/%s.swift" % TWIN.upper()), "// probe\n")
 
     def check(self, findings, cwd=None, checksum=None):
         encoded = encode(findings)
@@ -170,6 +173,17 @@ class WorkflowsKeepHoldoutNamesFromTheImplementerTest(Scratch):
                 self.assertEqual(len(review), 1)
                 self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1]])
 
+    def test_a_code_finding_naming_a_public_probe_a_holdout_file_shares_its_name_with_reaches_the_implementer(self):
+        twin = {"file": "Sources/Foundation/NSSet.swift", "line": 4, "problem": "fails the public probe %s" % TWIN, "mustFix": True, "where": "code"}
+        for path, args in self.cases():
+            with self.subTest(workflow=os.path.basename(path)):
+                out = self.run_workflow(path, args, [FINDINGS[1], twin])
+                self.assertEqual(out["result"]["status"], "landed")
+                review = [p for p in prompts(out, "nashi-implementer") if "must-fix review findings" in p]
+                self.assertEqual(len(review), 1)
+                self.assertEqual(json.loads(review[0].split("\n")[1]), [FINDINGS[1], twin])
+                self.assertFalse(any("Answer these findings" in p for p in prompts(out, "nashi-probe-author")))
+
     def test_a_failed_check_ends_the_run_stuck_before_any_finding_is_handed_on(self):
         shutil.rmtree(os.path.join(self.wt, "conformance", "holdout"))
         for path, args in self.cases():
@@ -203,9 +217,11 @@ class FindingsHoldoutScriptTest(Scratch):
             {"problem": "%sx is not it" % SECRET}, {"problem": "nor is x%s" % SECRET}, {"problem": "public_one fails"},
             {"problem": "Foundation/NSSet/%s fails" % SECRET}, {"problem": "line one\n%s" % SECRET},
             {"problem": "goldens/_holdout/Foundation/NSSet/a.json"}, {"notes": ["x", {"deep": SECRET}]}, {SECRET: 1},
+            {"problem": "%s fails" % TWIN}, {"problem": "%s fails" % TWIN.upper()},
+            {"problem": "conformance/holdout/Foundation/NSSet/%s.swift" % TWIN},
         ]
         out = self.answer(self.check(findings))
-        self.assertEqual(out, {"count": len(findings), "holdout": [0, 2, 3, 8, 9, 10, 11, 12]})
+        self.assertEqual(out, {"count": len(findings), "holdout": [0, 2, 3, 8, 9, 10, 11, 12, 15]})
 
     def test_the_output_names_no_probe(self):
         ran = self.check(FINDINGS)
@@ -224,6 +240,7 @@ class FindingsHoldoutScriptTest(Scratch):
     def test_the_holdout_of_the_current_worktree_is_read(self):
         other = os.path.join(self.root, "other")
         os.makedirs(os.path.join(other, "conformance", "holdout"))
+        os.makedirs(os.path.join(other, "conformance", "probes"))
         git(other, "init", "-q")
         self.assertEqual(self.answer(self.check(FINDINGS[:2], cwd=other)), {"count": 2, "holdout": []})
         self.assertEqual(self.answer(self.check(FINDINGS[:2], cwd=os.path.join(self.wt, "conformance"))), {"count": 2, "holdout": [0]})
@@ -274,23 +291,36 @@ class FindingsHoldoutScriptTest(Scratch):
         os.makedirs(outside)
         self.refused(self.check(FINDINGS, cwd=outside), "not in a worktree")
 
+    def test_a_missing_or_odd_public_probe_directory_is_refused(self):
+        probes = os.path.join(self.wt, "conformance", "probes")
+        moved = os.path.join(self.root, "probes-moved")
+        os.rename(probes, moved)
+        self.refused(self.check(FINDINGS), "cannot read conformance/probes")
+        write(probes, "a file\n")
+        self.refused(self.check(FINDINGS), "conformance/probes is not a directory")
+        os.remove(probes)
+        os.symlink(moved, probes)
+        self.refused(self.check(FINDINGS), "conformance/probes is not a directory")
+
     def test_odd_entries_with_the_swift_suffix_are_refused(self):
+        for below in ("holdout", "probes"):
+            area = os.path.join(self.wt, "conformance", below, "Foundation", "NSSet")
+            makers = {
+                "symlink": lambda p: os.symlink(os.path.join(self.wt, HOLDOUT_PROBE), p),
+                "directory": lambda p: os.makedirs(p),
+                "fifo": lambda p: os.mkfifo(p),
+            }
+            for kind, make in makers.items():
+                with self.subTest(below=below, kind=kind):
+                    entry = os.path.join(area, "odd.swift")
+                    make(entry)
+                    self.refused(self.check(FINDINGS), "below conformance/%s is not a regular file" % below)
+                    (shutil.rmtree if kind == "directory" else os.remove)(entry)
+            hidden = os.path.join(area, ".odd.swift")
+            write(hidden, "// probe\n")
+            self.refused(self.check(FINDINGS), "hidden name with the .swift suffix is below conformance/%s" % below)
+            os.remove(hidden)
         area = os.path.join(self.wt, "conformance", "holdout", "Foundation", "NSSet")
-        makers = {
-            "symlink": lambda p: os.symlink(os.path.join(self.wt, HOLDOUT_PROBE), p),
-            "directory": lambda p: os.makedirs(p),
-            "fifo": lambda p: os.mkfifo(p),
-        }
-        for kind, make in makers.items():
-            with self.subTest(kind=kind):
-                entry = os.path.join(area, "odd.swift")
-                make(entry)
-                self.refused(self.check(FINDINGS), "not a regular file")
-                (shutil.rmtree if kind == "directory" else os.remove)(entry)
-        hidden = os.path.join(area, ".odd.swift")
-        write(hidden, "// probe\n")
-        self.refused(self.check(FINDINGS), "hidden name")
-        os.remove(hidden)
         write(os.path.join(area, "Upper.SWIFT"), "// probe\n")
         self.assertEqual(self.answer(self.check([{"problem": "upper fails"}])), {"count": 1, "holdout": [0]})
 

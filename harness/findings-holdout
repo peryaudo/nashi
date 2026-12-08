@@ -9,11 +9,13 @@ of the bytes of <findings>, as 8 lowercase hex digits, so that a command copied 
 
 A finding names a holdout probe when one of its strings holds, case ignored and not inside a longer
 identifier, the name of a probe of conformance/holdout/ of the current directory's worktree (the
-<name> of conformance/holdout/<Module>/<Area>/<name>.swift), or quotes one of the holdout paths.
+<name> of conformance/holdout/<Module>/<Area>/<name>.swift) that no public probe of
+conformance/probes/ also has (case ignored; a public name is no secret), or quotes one of the
+holdout paths.
 Prints one JSON line, {"count": <findings>, "holdout": [<index of each finding that names one>]},
 which names no probe, and exits 0. Exits 2, printing why to stderr, on a malformed command line,
-a wrong checksum, a missing holdout directory, or an entry of it with the .swift suffix that is
-not a regular file (a symlink, directory, FIFO) or whose name is hidden.
+a wrong checksum, a missing holdout or public probe directory, or an entry of either with the
+.swift suffix that is not a regular file (a symlink, directory, FIFO) or whose name is hidden.
 """
 import json
 import os
@@ -24,6 +26,7 @@ import sys
 import urllib.parse
 
 HOLDOUT = os.path.join("conformance", "holdout")
+PUBLIC = os.path.join("conformance", "probes")
 QUOTED_PATH = re.compile(r"conformance/holdout|goldens/_holdout", re.I)
 ENCODED = re.compile(r"[A-Za-z0-9%._~-]+")
 
@@ -40,17 +43,18 @@ def fnv1a(data):
     return "%08x" % h
 
 
-def holdout_pattern(top):
-    root = os.path.join(top, HOLDOUT)
+def probe_names(top, below):
+    """The lowercased <name> of every <name>.swift below <top>/<below>, which must be a directory."""
+    root = os.path.join(top, below)
     try:
         if not stat.S_ISDIR(os.lstat(root).st_mode):
-            fail("%s is not a directory" % HOLDOUT)
+            fail("%s is not a directory" % below)
     except OSError as error:
-        fail("cannot read %s: %s" % (HOLDOUT, error.strerror))
+        fail("cannot read %s: %s" % (below, error.strerror))
     names = set()
 
     def unreadable(error):
-        fail("cannot read below %s: %s" % (HOLDOUT, error.strerror))
+        fail("cannot read below %s: %s" % (below, error.strerror))
 
     for directory, dirs, files in os.walk(root, onerror=unreadable):
         for entry in dirs + files:
@@ -58,10 +62,15 @@ def holdout_pattern(top):
                 continue
             mode = os.lstat(os.path.join(directory, entry)).st_mode
             if entry.startswith("."):
-                fail("a hidden name with the .swift suffix is below %s" % HOLDOUT)
+                fail("a hidden name with the .swift suffix is below %s" % below)
             if not stat.S_ISREG(mode):
-                fail("an entry with the .swift suffix below %s is not a regular file" % HOLDOUT)
-            names.add(entry[: -len(".swift")])
+                fail("an entry with the .swift suffix below %s is not a regular file" % below)
+            names.add(entry[: -len(".swift")].lower())
+    return names
+
+
+def holdout_pattern(top):
+    names = probe_names(top, HOLDOUT) - probe_names(top, PUBLIC)
     words = "|".join(re.escape(name) for name in sorted(names, key=len, reverse=True))
     return re.compile(r"(?<![A-Za-z0-9_])(?:%s)(?![A-Za-z0-9_])" % words, re.I) if names else None
 
