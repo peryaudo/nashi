@@ -51845,7 +51845,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/unknown",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_unknown"
     },
     {
       "name": "Formatter.Context.dynamic",
@@ -51862,7 +51863,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/dynamic",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_dynamic"
     },
     {
       "name": "Formatter.Context.standalone",
@@ -51879,7 +51881,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/standalone",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_standalone"
     },
     {
       "name": "Formatter.Context.listItem",
@@ -51896,7 +51899,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/listitem",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_listItem"
     },
     {
       "name": "Formatter.Context.beginningOfSentence",
@@ -51913,7 +51917,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/beginningofsentence",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_beginningOfSentence"
     },
     {
       "name": "Formatter.Context.middleOfSentence",
@@ -51930,7 +51935,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/middleofsentence",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_case_Formatter_Context_middleOfSentence"
     },
     {
       "name": "Formatter.Context.init(rawValue:)",
@@ -51947,7 +51953,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context/init(rawvalue:)",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_Formatter_Context_init_rawValue"
     },
     {
       "name": "Formatter.Context.rawValue",
@@ -51965,7 +51972,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_Formatter_Context_rawValue"
     },
     {
       "name": "Formatter.Context:BitwiseCopyable",
@@ -51982,7 +51990,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_conformances_Formatter_Context"
     },
     {
       "name": "Formatter.Context:Equatable",
@@ -51999,7 +52008,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_conformances_Formatter_Context"
     },
     {
       "name": "Formatter.Context:Hashable",
@@ -52016,7 +52026,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_conformances_Formatter_Context"
     },
     {
       "name": "Formatter.Context:RawRepresentable",
@@ -52033,7 +52044,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_conformances_Formatter_Context"
     },
     {
       "name": "Formatter.Context:Sendable",
@@ -52050,7 +52062,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/formatter/context",
-      "area": "Foundation/DateFormatter"
+      "area": "Foundation/DateFormatter",
+      "compileProbe": "Foundation/DateFormatter/compile_conformances_Formatter_Context"
     }
   ]
 }

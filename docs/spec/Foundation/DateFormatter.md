@@ -62,8 +62,9 @@ In this area, 90 entries of `api-docs/Foundation.json` with `"area": "Foundation
 - `Formatter.Context` [FC] as kind `enum`, the type of `formattingContext`, with its 6 cases,
   `init(rawValue:)` [FCc], `rawValue` [raw], and the conformances `BitwiseCopyable`,
   `Equatable`, `Hashable`, `RawRepresentable`, `Sendable` [FC] (added 2026-12-08, when the
-  target got a declaration of the enumeration; the 13 new entries name no compile probe, since
-  the only compile probe of the type is `compile_type_Formatter_Context`). The
+  target got a declaration of the enumeration; the 13 new entries name 9 compile probes: one per case, one for
+  `init(rawValue:)`, one for `rawValue`, and `compile_conformances_Formatter_Context` for the five
+  conformances). The
   oracle host takes the classes that have a documentation page from `api-docs`.
 
 Not in this area, and absent from `api-docs`:
@@ -662,8 +663,8 @@ Conformances of the class (no member pages under [DF])
 
 ## Probes
 
-567 probes: 463 public and 104 holdout (18.3%). Every entry of `api-docs` for the area names one
-of the 68 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
+589 probes: 485 public and 104 holdout (17.7%). Every entry of `api-docs` for the area names one
+of the 77 public compile probes (`compile_*`, PROMPT.md §7.5 item 2) under `compileProbe`: one
 per member, case, type, and class conformance, and one per enumeration for its conformances. A
 property's compile probe binds a `ReferenceWritableKeyPath` of the documented value type, which
 checks both the type and that the property can be assigned. An implicitly unwrapped optional
