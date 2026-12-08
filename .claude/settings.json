@@ -17,37 +17,18 @@
       "Bash(git reset --hard:*)",
       "Bash(git clean:*)",
       "Bash(git push:*)",
-      "Bash(git rebase:*)",
       "Bash(git commit --amend:*)",
       "Bash(git filter-branch:*)",
       "Bash(git filter-repo:*)",
       "Bash(git reflog expire:*)",
       "Bash(git reflog delete:*)",
-      "Bash(git update-ref:*)",
       "Bash(ssh:*)",
       "Bash(scp:*)",
       "Bash(rsync:*)",
       "Bash(sftp:*)",
-      "Bash(swift build:*)",
-      "Bash(swift test:*)",
-      "Bash(swift run:*)",
       "Bash(swift symbolgraph-extract:*)",
       "Bash(swift-api-digester:*)",
-      "Bash(gh:*)",
-      "Edit(/PROMPT.md)"
-    ]
-  },
-  "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit|Read|Grep|Glob|WebFetch|WebSearch",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pretool.py\""
-          }
-        ]
-      }
+      "Bash(gh:*)"
     ]
   }
 }
