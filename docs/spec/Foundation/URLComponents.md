@@ -42,7 +42,9 @@ probe. The fifth run, after `NSURLQueryItem_subclass_copy_class_name` was change
 module, rewrote that probe's golden and again left none for the six `NSURLComponents_subclass_*`
 probes without one (N9, N10). A later run answered
 `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
-and left no golden for `NSURLComponents_subclass_copy_null_reference` (N9). The
+and left no golden for `NSURLComponents_subclass_copy_null_reference` (N9). The run after it
+answered `NSURLComponents_subclass_copy_any_kinds` (N9) and `NSObject_description_class_kinds`
+(A32). The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
@@ -324,8 +326,7 @@ holdout set.
   class nested in a type, a class local to a function, a `private` class and a generic class at
   `Int`; the module, the private hash and the address are masked. Probe:
   `NSObject_description_class_kinds` (records `<kind>Description` and `<kind>DebugDescription`).
-  The oracle has not answered it yet; Foundation's code may not rely on the answer until a
-  golden records it.
+  The oracle answered it (A32).
 
 - U31. The members of `NSURLComponents` beyond `init()` and `copy(with:)` (T4). [D-ref-members]
   pairs each with the structure's member of the same name; [OSS-objc] has the object that
@@ -577,6 +578,14 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
   goldens agree with `copySwiftV1DemangledName` of Apple's objc4
   (https://github.com/apple-oss-distributions/objc4, runtime/objc-runtime-new.mm), which reads
   only the `_TtC<module><class>` form of a top-level class as `Module.Class`.
+- A32 (U32). `description` and `debugDescription` of an `NSObject` subclass instance are the
+  same text, `<` the name `NSStringFromClass(_:)` gives (A30) `: 0x` the address `>`, for each
+  kind: `<<module>.URLComponentsDescTop: 0x<address>>` for a top-level class,
+  `<_TtCC<mangledModule>22URLComponentsDescOuter6Nested: 0x<address>>` for a class nested in a
+  class, the `_TtCF…L_5Local` name for a local class, `_TtC<mangledModule>P33_<hash>24URLComponentsDescPrivate`
+  for a `private` class and `_TtGC<mangledModule>24URLComponentsDescGenericSi_` for a generic
+  class at `Int` (`NSObject_description_class_kinds`). Implemented by `describe` in
+  `Sources/Foundation/Root/Description.swift`, which uses `NSStringFromClass(_:)`.
 
 ## Not probed
 
@@ -607,13 +616,16 @@ No public golden records these; each stays open until a probe with the stated in
   The oracle answered both: the copy is none of `NSObject`, `NSNull`, `NSURLQueryItem`,
   `NSCopying`, `NSString`, `NSNumber`, `NSURL`, `NSArray`, `NSDictionary`, `NSData` (every
   record `false` in the two goldens), besides not `Sub`, not `NSURLComponents` and not the
-  receiver (A28). No golden records what it is. Implemented, not observed: the target's copy
-  answers a null reference, the one result that is no object of a class rooted in `NSObject`
-  and on which the retired probes that read its class (`NSStringFromClass(type(of: copied))`)
-  cannot finish, which agrees with their having no golden. The other candidate the goldens
-  leave, an object of a class not rooted in `NSObject`, has a class those probes could name.
-  `NSURLComponents_subclass_copy_null_reference` settles which when it has a golden
-  (`copyIsNullReference` is `true` for the null reference). The two probes test `NSNull`,
+  receiver (A28). Taken as `Any`, without a cast to `AnyObject`, the copy casts to `AnyObject?`
+  and is no `Int`, `String`, `URLComponents` or `NSURLComponents`
+  (`NSURLComponents_subclass_copy_any_kinds`). No golden records what it is. A null reference
+  in an `Any`, which the target answered before, ends the target's host by signal 11 in that
+  probe's casts, so it is not an answer the goldens allow on the target. Implemented, not
+  observed: the copy is a new object of `_NSURLComponentsSubclassCopy`, a Swift root class,
+  which is no class rooted in `NSObject` and conforms to no protocol, and so fits every record
+  of the four goldens. `NSURLComponents_subclass_copy_null_reference` (no golden) records
+  `copyIsNullReference` `false` on the target; a golden of `true` there, or a probe that reads
+  the class of the copy and completes on the oracle, would settle it. The two probes test `NSNull`,
   `NSURL` and `NSData` by type, so the target declares the three classes by name, each
   `init()` `nashiUnimplemented` until its own area declares its members.
 - N10. A program's own subclass of `NSURLComponents` without a copy: its inherited `init()`, a
@@ -802,7 +814,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
     class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
-    `NSURLComponents` is a null reference (N9); that of such a subclass of `NSURLQueryItem`
+    `NSURLComponents` is a new object of a Swift root class (N9); that of such a subclass of `NSURLQueryItem`
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).

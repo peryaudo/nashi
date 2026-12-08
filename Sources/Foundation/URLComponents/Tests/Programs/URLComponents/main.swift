@@ -58,10 +58,13 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "nil-item" {
 }
 
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-copy" {
-    let copied = OwnComponents().copy(with: nil) as AnyObject
+    let receiver = OwnComponents()
+    let value: Any = receiver.copy(with: nil)
+    let copied = receiver.copy(with: nil) as AnyObject
     print("returned")
     print(unsafeBitCast(copied, to: UInt.self) == 0 ? "null" : "an object")
-    print([copied is NSObject, copied is NSURLComponents, copied is NSCopying, copied is NSNull])
+    print([copied is NSObject, copied is NSURLComponents, copied is NSCopying, copied is NSNull, copied === receiver])
+    print([value is AnyObject?, value is Int, value is String, value is URLComponents, value is NSURLComponents])
     exit(0)
 }
 

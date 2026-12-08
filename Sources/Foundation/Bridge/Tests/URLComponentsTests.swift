@@ -16,13 +16,14 @@ final class URLComponentsTests: XCTestCase {
         try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
     }
 
-    /// The copy of an object of a program's own subclass returns a null reference, which is no
-    /// object of NSObject, of NSURLComponents, of NSNull, nor NSCopying (N9).
-    func testSubclassCopyIsANullReference() throws {
+    /// The copy of an object of a program's own subclass returns an object that is not the
+    /// receiver and of no class rooted in NSObject: not NSURLComponents, NSNull, nor NSCopying; as
+    /// Any it casts to AnyObject? and to none of Int, String, URLComponents, NSURLComponents (N9).
+    func testSubclassCopyIsAnObjectOfASwiftRootClass() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
         let ended = try execute([program.path, "subclass-copy"], seconds: 120)
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
-        XCTAssertEqual(ended.output, "returned\nnull\n[false, false, false, false]\n")
+        XCTAssertEqual(ended.output, "returned\nan object\n[false, false, false, false, false]\n[true, false, false, false, false]\n")
         XCTAssertEqual(ended.errors, "")
     }
 
