@@ -188,7 +188,7 @@ Each role's model is written in exactly one place, the `model:` field of its def
 |---|---|---|
 | `nashi-planner` | Fable 5.2 | All task decomposition: milestones, fuzz and app results, human requests → `BACKLOG.md` lines, and an ADR for milestone-shaping decisions. Checks a milestone's completion conditions and writes its completion record. Writes only `BACKLOG.md` and `DECISIONS.md` |
 | `nashi-spec-author` | Opus 5.5 | Reads official documentation; writes the spec memo, `api-docs` entries and API declarations. Never reads implementation code |
-| `nashi-reviewer` | Fable 5.2 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
+| `nashi-reviewer` | Opus 5.5 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
 | `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
 | `nashi-implementer` | Opus 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
 | `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |

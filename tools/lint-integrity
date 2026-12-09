@@ -57,7 +57,7 @@ FABLE, OPUS, SONNET, HAIKU = "claude-fable-5-2", "claude-opus-5-5", "claude-sonn
 AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
 # Each role's model is written in one place, the model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
-    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": FABLE,
+    "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
     "nashi-probe-author": SONNET, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,
     "nashi-runner": SONNET,
 }
