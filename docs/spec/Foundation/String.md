@@ -605,9 +605,10 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-The public set has 622 probes (495 when the area was first written; the later ones record
-the encodings, transforms and percent sets the memo cites by name, and the localized format
-conversions listed above). Every one of the 41 entries has one compile
+The public set has 630 probes (495 when the area was first written; the later ones record
+the encodings, transforms and percent sets the memo cites by name, the input classes the
+holdout covered alone, and the localized format conversions listed above). Every one of the 41
+entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
@@ -1005,3 +1006,12 @@ Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_0
 `range_locale_turkish_i_combining_dot`); a precomposed Hangul syllable plus trailing jamo and
 canonical pairs of two starters (`precomposedCanonical_hangul_syllable_trailing`,
 `precomposedCanonical_starter_pair`).
+
+Added so every member, option and class of input the holdout set exercises also has a public
+probe with inputs of its own (8 probes, goldens still to come from the oracle; this memo states
+no observed value for them yet): Japanese EUC convertibility of katakana, an emoji and ASCII;
+`compare(_:locale:)` of a-umlaut against `z` under no locale, `sv_SE` and `en_US`; the option and
+transform spellings across the `String` and `NSString` namespaces with other members; lossy
+Latin-1 data of non-Latin-1 letters beside the strict result; sentence enumeration over mixed
+terminators and blank runs; stopping a reversed sentence and word enumeration; word
+enumeration over brackets, quotes, colons and hyphens; replacing a lone combining scalar.
