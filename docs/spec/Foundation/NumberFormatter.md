@@ -613,6 +613,24 @@ Conformances (no member pages under [NF])
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6):
-nothing under `Sources/` declares this API, the probes judge the toolchain's Foundation on Linux,
-and the oracle's build and run decide the names, the types, and every value.
+The target's Foundation now declares this area (PROMPT.md §7.6 step 2):
+
+- `Sources/Foundation/Formatter/NumberFormatter.swift`: the class `NumberFormatter`
+  (`@objc(NSNumberFormatter)`, a subclass of `Formatter`, `@unchecked Sendable`), its 58
+  properties and 6 methods with the types `api-docs` records, each body
+  `nashiUnimplemented("NumberFormatter.<member>")`, and the four enumerations with raw type `UInt`.
+  `@NSCopying` is dropped from `roundingIncrement`, `multiplier`, `minimum` and `maximum` while
+  they are computed; the implementation copies the number it is given.
+- The raw values of the cases are oracle answers, not documentation: `Style` none 0, decimal 1,
+  currency 2, percent 3, scientific 4, spellOut 5, ordinal 6, currencyISOCode 8,
+  currencyPlural 9, currencyAccounting 10 (golden `style_raw_values`); `Behavior` default 0,
+  behavior10_4 1040 (`behavior_raw_values`); `PadPosition` 0 to 3 in the order beforePrefix,
+  afterPrefix, beforeSuffix, afterSuffix (`padPosition_raw_values`); `RoundingMode` 0 to 6 in
+  the order ceiling, floor, down, up, halfEven, halfDown, halfUp (`roundingMode_raw_values`).
+- The initializers, `init(coder:)`, `encode(with:)` and `copy(with:)` are inherited from
+  `Formatter` and not declared again; `NSCoding` and `NSCopying` come from it, `Equatable`,
+  `Hashable`, the two description protocols, `CVarArg` and `NSObjectProtocol` from `NSObject`.
+- `Sources/Foundation/Number/NSDecimalNumber.swift`: the class `NSDecimalNumber`
+  (`@objc(NSDecimalNumber)`, a subclass of `NSNumber`) with no members of its own.
+- Not declared here, and needed by three probes that use it as an input: `Formatter.string(for:)`
+  (area of `Formatter`, see "Scope").
