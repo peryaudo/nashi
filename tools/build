@@ -27,7 +27,8 @@ a build of the worktree waits for them and they for it (a lock of this worktree 
 
 Every compiler gets every CPU (or --cpus), and every command runs under the memory limit of
 harness/limited. The answer of --json is {"build_ok", "target_ok", "probekit_ok", "probes_ok",
-"tests_ok", "ok", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot.
+"tests_ok", "ok", "diagnostics", "log", "tail"}, with "slot", "build" and "cpus" for a slot. The
+progress `swift build` prints is not in the log but beside it, in a file ending in `.progress`.
 """
 import argparse
 import concurrent.futures
@@ -84,6 +85,17 @@ def run(args, log_path, cwd=None):
         log.write("$ " + " ".join(args) + "\n")
         log.flush()
         return subprocess.run([LIMITED] + args, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, env=ENV).returncode
+
+
+def swift_build(arguments, log_path, cwd=None):
+    """`swift build` writes its progress to standard output while it writes diagnostics and the
+    command lines of failed jobs to standard error: in one file a progress line can split one of
+    those. The log gets standard error, and the file <log>.progress beside it the progress."""
+    args = ["swift", "build"] + arguments
+    with open(log_path, "a") as log, open(log_path + ".progress", "w") as progress:
+        log.write("$ " + " ".join(args) + "\n")
+        log.flush()
+        return subprocess.run([LIMITED] + args, cwd=cwd or WT, stdin=subprocess.DEVNULL, stdout=progress, stderr=log, env=ENV).returncode
 
 
 def say(log_path, text):
@@ -351,7 +363,7 @@ def main():
             result.update(slot=args.slot, build=args.stage, cpus=threads)
             if args.stage == "toolchain":
                 package = mirror(args.slot)
-                result["build_ok"] = run(["swift", "build", "--product", "ProbeHost", "--jobs", "%d" % threads], log_path, cwd=package) == 0
+                result["build_ok"] = swift_build(["--product", "ProbeHost", "--jobs", "%d" % threads], log_path, cwd=package) == 0
             else:
                 work = os.path.join(WT, ".build", "stages", "%d" % args.slot, "target")
                 os.makedirs(work, exist_ok=True)
@@ -363,7 +375,7 @@ def main():
             # nothing of each other: they build at once, each into a log of its own part.
             package_log = log_path + ".package"
             with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
-                building = pool.submit(run, ["swift", "build", "--jobs", "%d" % threads] + (["--build-tests"] if args.test or args.build_tests else []), package_log)
+                building = pool.submit(swift_build, ["--jobs", "%d" % threads] + (["--build-tests"] if args.test or args.build_tests else []), package_log)
                 try:
                     for key, step in (("target_ok", lambda: target_modules(log_path, threads)), ("probekit_ok", lambda: probekit_target(log_path))):
                         result[key] = False

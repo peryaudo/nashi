@@ -781,6 +781,28 @@ def scope_available():
     return limited.scope_available(int(limited.machine_memory() * limited.CEILING))
 
 
+class BuildLog(unittest.TestCase):
+    """tools/build, whose log the runner reads the command line of a failed job from."""
+
+    def test_progress_does_not_split_a_command_line_of_the_log(self):
+        loader = importlib.machinery.SourceFileLoader("build_for_runner", os.path.join(REPO, "tools", "build"))
+        build = importlib.util.module_from_spec(importlib.util.spec_from_loader("build_for_runner", loader))
+        loader.exec_module(build)
+        with tempfile.TemporaryDirectory() as directory:
+            swift = os.path.join(directory, "swift")
+            with open(swift, "w") as f:
+                f.write("#!/bin/bash\nprintf 'Failed frontend command:\\nswift-frontend -c' >&2\n"
+                        "echo '[3 / 99] ProbeStage'\nprintf ' -o a.o\\n' >&2\necho \"$*\"\nexit 7\n")
+            os.chmod(swift, 0o755)
+            build.ENV = dict(build.ENV, PATH=directory + os.pathsep + build.ENV["PATH"])
+            log = os.path.join(directory, "1.log")
+            self.assertEqual(build.swift_build(["--jobs", "2"], log, cwd=directory), 7)
+            with open(log) as f:
+                self.assertEqual(f.read(), "$ swift build --jobs 2\nFailed frontend command:\nswift-frontend -c -o a.o\n")
+            with open(log + ".progress") as f:
+                self.assertEqual(f.read(), "[3 / 99] ProbeStage\nbuild --jobs 2\n")
+
+
 class Limited(unittest.TestCase):
     """The real harness/limited: what it gives, what it is asked, and what it says of a command
     the memory limit ended."""

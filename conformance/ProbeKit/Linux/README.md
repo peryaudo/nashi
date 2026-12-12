@@ -267,7 +267,8 @@ for it: each again names about one batch's worth.
 
 So when a failed build names probes, the runner type-checks the whole stage before it builds
 again. The log of such a build holds, after `Failed frontend command:`, the command line of a
-failed frontend job (swift-build prints it). The runner takes the first whose primary sources all
+failed frontend job (swift-build prints it; `tools/build` keeps the progress `swift build` prints
+out of the log, where it could split that line). The runner takes the first whose primary sources all
 lie in the stage, reads the sources of the module from its file list (`-filelist`, or the stage's
 sources among its arguments when it has none), and checks that each staged probe and the table
 are among them; otherwise it says so on standard error and no type-check follows. It then takes

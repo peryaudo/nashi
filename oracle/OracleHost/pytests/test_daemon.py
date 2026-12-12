@@ -1005,7 +1005,8 @@ class Starting(DaemonCase):
         done = self.request("--kind", "ping", NASHI_ORACLE_RETRY_SECONDS="soon")
         self.assertEqual(done.returncode, 0, done.stderr.decode() + self.daemon_log())
         self.assertEqual(json.loads(done.stdout.decode())["ok"], True)
-        self.assertIn("NASHI_ORACLE_RETRY_SECONDS must be", self.daemon_log())
+        # The running daemon can answer before the other one has ended.
+        self.wait_for(lambda: "NASHI_ORACLE_RETRY_SECONDS must be" in self.daemon_log(), "the end of the daemon that cannot start")
 
     def test_an_ssh_that_cannot_be_started_fails_the_job_and_is_no_outage(self):
         a = self.probe("Foundation/Data/count")
