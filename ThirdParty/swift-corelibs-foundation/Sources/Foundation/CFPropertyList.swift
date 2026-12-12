@@ -486,6 +486,8 @@ private enum XMLEncoding {
                 self = encoding == .utf8 ? .utf8(skipping: 0) : .other(encoding.rawValue, skipping: 0)
             case .known:
                 nashiUnimplemented("PropertyListSerialization.propertyList(from:options:format:)")
+            case .macRoman:
+                throw corruptPropertyList("Could not determine the encoding of the XML data")
             case nil:
                 throw corruptPropertyList("Encountered unknown encoding (\(name ?? ""))")
             }

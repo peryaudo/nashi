@@ -320,8 +320,14 @@ expect(read(declared("utf8", "é", .utf8)) as? String, "é", "a name without its
 expect(read(Data([0xEF, 0xBB, 0xBF]) + declared("UTF-8", "é", .utf8)) as? String, "é", "a byte-order mark of UTF-8")
 expect(read(declared("UTF-16", "é", .utf16)) as? String, "é", "UTF-16 with a mark")
 expect(read(Data([0, 0, 0xFE, 0xFF]) + declared("UTF-32", "é", .utf32BigEndian)) as? String, "é", "UTF-32 with a mark")
-expect(reason(of: thrown { try Serialization.propertyList(from: declared("bogus", "a", .utf8), format: nil) }), "Encountered unknown encoding (bogus)",
-       "an unknown encoding")
+for name in ["bogus", "ISO-8859-0", "ISO-8859-17", "ISO-8859-36411", "ISO-8859-9223372036854775807", "ISO-8859-9223372036854775808", "x-mac-macintosh"] {
+    expect(reason(of: thrown { try Serialization.propertyList(from: declared(name, "a", .utf8), format: nil) }), "Encountered unknown encoding (\(name))",
+           "the unknown encoding \(name)")
+}
+for name in ["macintosh", "cp10000", "windows-10000", "mac_intosh"] {
+    expect(reason(of: thrown { try Serialization.propertyList(from: declared(name, "a", .utf8), format: nil) }),
+           "Could not determine the encoding of the XML data", "Mac Roman by the name \(name)")
+}
 expect(reason(of: thrown { try Serialization.propertyList(from: Data([0, 0, 0xFE, 0xFF, 0, 0x11, 0, 0]), format: nil) }),
        "Could not determine the encoding of the XML data (string creation failed)", "text that is not of its encoding")
 

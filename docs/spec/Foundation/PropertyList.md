@@ -787,6 +787,10 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
+- N10. XML that declares Mac Roman or a part of ISO 8859 that does not exist. Reading fails as
+  swift-corelibs-foundation's `CFPropertyList.c` and `CFStringEncodingDatabase.c` do. Reads of
+  `<string>a</string>` declared `macintosh`, `cp10000`, `ISO-8859-0` and `ISO-8859-17`, each
+  with its error record, would settle it.
 
 ## Ended the process
 

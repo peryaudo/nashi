@@ -20,6 +20,8 @@ internal enum NamedEncoding {
     case implemented(String.Encoding)
     /// An encoding upstream converts and Foundation does not yet.
     case known
+    /// Mac Roman, whose value upstream is 0, the one its reader of property lists takes for a failure.
+    case macRoman
 
     /// Nil for a name that is no encoding's.
     init?(name: String) {
@@ -29,7 +31,7 @@ internal enum NamedEncoding {
             return
         }
         let plain = NamedEncoding.withoutSeparators(name)
-        let canonical = NamedEncoding.names.keys.first { NamedEncoding.withoutSeparators($0) == plain }
+        let canonical = (NamedEncoding.names.keys + ["macintosh"]).first { NamedEncoding.withoutSeparators($0) == plain }
             ?? NamedEncoding.aliases.first { $0.value.contains { NamedEncoding.withoutSeparators($0) == plain } }?.key
         guard let canonical, let found = NamedEncoding(canonicalName: canonical) else {
             return nil
@@ -39,11 +41,14 @@ internal enum NamedEncoding {
 
     private init?(canonicalName name: String) {
         if let part = NamedEncoding.number(after: "iso-8859-", in: name) {
-            self.init(codePage: part > 0 ? 28590 + part : 0)
+            guard 1...16 ~= part else {
+                return nil
+            }
+            self.init(codePage: 28590 + part)
         } else if let page = NamedEncoding.number(after: "cp", in: name) ?? NamedEncoding.number(after: "windows-", in: name) {
             self.init(codePage: page)
         } else if name.hasPrefix("macintosh") {
-            self = .implemented(.macOSRoman)
+            self = .macRoman
         } else if let encoding = NamedEncoding.names[name.hasPrefix("x-mac-") ? String(name.dropFirst(6)) : name] {
             self = encoding.map { .implemented($0) } ?? .known
         } else {
@@ -58,7 +63,7 @@ internal enum NamedEncoding {
         case 1201: self = .implemented(.utf16BigEndian)
         case 65005: self = .implemented(.utf32)
         case 65006: self = .implemented(.utf32BigEndian)
-        case 10000: self = .implemented(.macOSRoman)
+        case 10000: self = .macRoman
         case 20127: self = .implemented(.ascii)
         case 28591: self = .implemented(.isoLatin1)
         case 28592...28606, 65000: self = .known
@@ -91,7 +96,7 @@ internal enum NamedEncoding {
         var names: [String: String.Encoding?] = [
             "utf-8": .utf8, "utf-16": .utf16, "utf-16be": .utf16BigEndian, "utf-16le": .utf16LittleEndian,
             "utf-32": .utf32, "utf-32be": .utf32BigEndian, "utf-32le": .utf32LittleEndian, "us-ascii": .ascii,
-            "macintosh": .macOSRoman, "iso-8859-1": .isoLatin1,
+            "iso-8859-1": .isoLatin1,
         ]
         let known = [
             "utf-7", "japanese", "trad-chinese", "korean", "arabic", "hebrew", "greek", "cyrillic", "devanagari", "gurmukhi",
