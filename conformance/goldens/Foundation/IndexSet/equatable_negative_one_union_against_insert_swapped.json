@@ -1,0 +1,64 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_union_against_insert_swapped",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [4, 5],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [-1, 0],
+        [4, 5]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [4, -1]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [-1, 4]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50e42f7c009883ddf8f49e9202b0865e70fc5024909d345fb217bc7fbc11300e"
+}

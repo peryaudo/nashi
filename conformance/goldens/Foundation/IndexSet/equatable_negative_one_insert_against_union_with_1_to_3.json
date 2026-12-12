@@ -1,0 +1,64 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_insert_against_union_with_1_to_3",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [-1, 0],
+        [1, 4]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [1, 4],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [-1, 1, 2, 3]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [1, 2, 3, -1]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73727e02aa6c0afdaabda8bf6a68cf94118d83e680317a6ea47d1251758e3325"
+}

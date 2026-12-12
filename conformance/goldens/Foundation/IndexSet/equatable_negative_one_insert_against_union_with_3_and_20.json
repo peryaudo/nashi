@@ -1,0 +1,66 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_insert_against_union_with_3_and_20",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [3, 4],
+        [-1, 0],
+        [20, 21]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [3, 4],
+        [20, 21],
+        [63, 64]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [3, -1, 20]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [3, 20, 63]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76cafdaf2183bc4c4bf0f8f7c394c50aeb9084015e4c8250c82e32e1dd70383"
+}

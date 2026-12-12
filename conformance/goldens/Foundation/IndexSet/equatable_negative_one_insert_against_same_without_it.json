@@ -1,0 +1,65 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_insert_against_same_without_it",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [7, 8],
+        [-1, 0],
+        [50, 51]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [7, 8],
+        [50, 51]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [7, -1, 50]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [7, 50]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fe38a44c4f14db9365bab87e4982892700a49bbb944060f0ee3b025e7ae6a39"
+}

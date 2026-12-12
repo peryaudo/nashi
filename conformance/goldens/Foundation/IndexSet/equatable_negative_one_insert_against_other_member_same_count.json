@@ -1,0 +1,66 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_insert_against_other_member_same_count",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [7, 8],
+        [-1, 0],
+        [50, 51]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [7, 8],
+        [50, 51],
+        [62, 63]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [7, -1, 50]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [7, 50, 62]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cab488baaa62ce66393aa18d7a8b9e077220faa31c36d90e03d175a8fb320534"
+}

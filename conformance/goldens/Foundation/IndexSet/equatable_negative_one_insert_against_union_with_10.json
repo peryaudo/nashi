@@ -1,0 +1,64 @@
+{
+  "probe": "Foundation/IndexSet/equatable_negative_one_insert_against_union_with_10",
+  "records": [
+    {
+      "key": "equalAB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalBA",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "notEqualAB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aRanges",
+      "kind": "value",
+      "value": [
+        [-1, 0],
+        [10, 11]
+      ]
+    },
+    {
+      "key": "bRanges",
+      "kind": "value",
+      "value": [
+        [10, 11],
+        [-1, 0]
+      ]
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [-1, 10]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [10, -1]
+    },
+    {
+      "key": "aCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cde775ee6cb5a51be768e7c557dd40b4e8177851f420ed66322509d71a29022e"
+}
