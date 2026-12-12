@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/codable_encode_set_holding_negative_one_and_9",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "{\"indexes\":[{\"length\":1,\"location\":9},{\"length\":1,\"location\":-1}]}"
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [9, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b874da2fc25d9b1013cdb54ea669fae42567423f55e0e7794c1ef50bf1f3a79"
+}

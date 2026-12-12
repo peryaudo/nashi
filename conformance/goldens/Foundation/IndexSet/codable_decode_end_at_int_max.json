@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_end_at_int_max",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [9223372036854775806, 9223372036854775807]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 9223372036854775806
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 9223372036854775806
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [9223372036854775806]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4284f8a22bfb2a339a7e6cd90e9da76a2a75a29edde3c9d313a8e383d64556c2"
+}

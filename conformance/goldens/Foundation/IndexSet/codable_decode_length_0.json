@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/IndexSet/codable_decode_length_0",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "none"
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c1bdcc79d567d2c270fac676cfcf3e962ca5131cbdec7129a23d341da289fcb"
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/IndexSet/form_union_set_holding_negative_one_into_9_and_70",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [9, 10],
+        [-1, 0],
+        [70, 71]
+      ]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": 70
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false, false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [9, -1, 70]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "827124bde6e82f41142080d76b2fe35bf77320260e50b37027e40777db31d493"
+}

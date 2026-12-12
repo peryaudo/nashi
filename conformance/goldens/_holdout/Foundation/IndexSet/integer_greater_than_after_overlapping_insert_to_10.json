@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/IndexSet/integer_greater_than_after_overlapping_insert_to_10",
+  "records": [
+    {
+      "key": "greaterThan",
+      "kind": "value",
+      "value": [null, null, -1, -1, -1]
+    },
+    {
+      "key": "lessThan",
+      "kind": "value",
+      "value": [null, null, null, null]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16fc119eee9567881dc8c68f697a69c164b1c4ea14c0df4fd3cdae2b749d1e16"
+}

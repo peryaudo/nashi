@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexSet/equatable_insert_negative_one_against_union_with_7_and_50",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aMembers",
+      "kind": "value",
+      "value": [7, -1, 50]
+    },
+    {
+      "key": "bMembers",
+      "kind": "value",
+      "value": [7, 50, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b32b4dfe5675db6629c1fc4038bc8618f33288b15ec138a8e7d2ce4248e0ef6"
+}
