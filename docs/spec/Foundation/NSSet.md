@@ -1559,12 +1559,3 @@ Not a statement about Apple's behavior.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
 - A statement of this memo marked [Ov] describes the overlay as published for Swift 5.4; where a
   golden of the item named beside it disagrees, the golden decides.
-- Against the toolchain's Foundation the results of six probes with `NSNull` members vary from
-  process to process: `c4_two_null`, `l3_null_null`, `m1_add_null`, `r6_set_with_null`,
-  `w1_adding_null` and `z3_swift_set`. Each has one golden, which stays the statement about the
-  oracle; no probe is changed or dropped for this. The nightly run of f0d4fc6a0 listed
-  `c4_two_null`, `l3_null_null` and `m1_add_null` in `conformance/PASSING.txt` as passing by
-  chance, so a landing that affects the area can fail on them until the lines leave that list,
-  by a nightly run or by `tools/conform --retract-chance-passes --holdout --adr <n>` in a unit
-  that changes nothing under `Sources/` (ADR-0056). The probes are to be judged again when
-  `Foundation/NSSetListing` moves the area to the target.
