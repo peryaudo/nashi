@@ -10,7 +10,7 @@ struct NumberFormatState: @unchecked Sendable {
     var attributes: [String: [String: Any]] = [:]
 }
 
-enum StoredNumber: Codable {
+enum StoredNumber {
     case integer(Int64), unsigned(UInt64), float(Float), double(Double)
 
     init(_ number: NSNumber) {
@@ -32,7 +32,7 @@ enum StoredNumber: Codable {
     }
 }
 
-struct NumberSettings: Codable {
+struct NumberSettings {
     var locale = Locale.current
     var behavior = NumberFormatter.Behavior.behavior10_4.rawValue
     var styleValue = NumberFormatter.Style.none.rawValue

@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Tests of Formatter and ISO8601DateFormatter on the Nashi target (Sources/Foundation/Formatter)
+// Tests of Formatter, ISO8601DateFormatter and NumberFormatter on the Nashi target (Sources/Foundation/Formatter)
 // beside the probes of Foundation/ISO8601DateFormatter, which judge everything the oracle
 // recorded: every option set, instants and zones it did not record, the choices the spec memo
 // names under "Not probed", the call that ends the process, and the members that wait for the
@@ -37,6 +37,10 @@ final class FormatterTests: XCTestCase {
         let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
         let cases = [("init-coder", "ISO8601DateFormatter.init(coder:)"), ("encode-with", "ISO8601DateFormatter.encode(with:)"),
                      ("formatter-init-coder", "Formatter.init(coder:)"), ("formatter-encode-with", "Formatter.encode(with:)"),
+                     ("number-init-coder", "NumberFormatter.init(coder:)"),
+                     ("number-encode-with", "NumberFormatter.encode(with:)"),
+                     ("number-archive", "NSKeyedArchiver.archivedData(withRootObject:requiringSecureCoding:)"),
+                     ("unarchiver-init", "NSKeyedUnarchiver.init(forReadingFrom:)"),
                      ("formatter-copy", "Formatter.copy(with:)")]
         for (argument, api) in cases {
             try expectUnimplemented(api, of: program, reaching: argument)

@@ -25,17 +25,12 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard let input = coder as? NSKeyedUnarchiver, let decoded = input.numberFormat else { return nil }
-        super.init()
-        state.withLock { $0 = decoded }
+        nashiUnimplemented("NumberFormatter.init(coder:)")
     }
 
     @objc(encodeWithCoder:)
     open override func encode(with coder: NSCoder) {
-        guard let output = coder as? NSKeyedArchiver else {
-            nashiUnimplemented("NumberFormatter.encode(with:)")
-        }
-        output.numberFormat = state.withLock { $0 }
+        nashiUnimplemented("NumberFormatter.encode(with:)")
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {

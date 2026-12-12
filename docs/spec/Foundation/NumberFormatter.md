@@ -798,7 +798,10 @@ The names below use the abbreviations in the public probe index above.
   To check scaling outside the signed integer path, format a Double
   and UInt64.max with an infinite multiplier. The target uses floating
   point multiplication for these inputs.
-- The coding probes check local round trips only. The keyed archive subset
-  uses a binary property list for NumberFormatter settings. Cross-platform
-  archive exchange, other root classes and non-scalar attribute values need
-  coverage in Foundation/NSCoding.
+- The coding probes check local round trips only. To check interoperability,
+  decode a simulator archive of a configured formatter on the target and
+  decode a target archive on the simulator. The target leaves formatter
+  coding and archive reading and writing unimplemented pending Foundation/NSCoding.
+  For a root adopting only `NSCoding`, it rejects a secure archive request
+  with Cocoa error 4866 (`Foundation/NSCoding/o9_plain_node_secure`).
+  `coding_secure_coding_required` records only that the call threw.

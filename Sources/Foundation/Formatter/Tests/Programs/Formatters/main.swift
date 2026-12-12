@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// The program Formatters: what the probes of Foundation/ISO8601DateFormatter do not observe of
-// Formatter and ISO8601DateFormatter on the Nashi target (docs/spec/Foundation/ISO8601DateFormatter.md,
+// The program Formatters: coding entry points on the Nashi target and what the probes of
+// Foundation/ISO8601DateFormatter do not observe (docs/spec/Foundation/ISO8601DateFormatter.md,
 // "Not probed" and "Ended the process"): every option set the formatter takes, instants and
 // zones the oracle did not record, and the choices recorded as unobserved. Without an argument
 // it prints one line for every check that fails and, last, the number of checks made, which the
@@ -50,6 +50,10 @@ if CommandLine.arguments.count > 1 {
     case "encode-with": formatter.encode(with: NSCoder())
     case "formatter-init-coder": _ = Formatter(coder: NSCoder())
     case "formatter-encode-with": Formatter().encode(with: NSCoder())
+    case "number-init-coder": _ = NumberFormatter(coder: NSCoder())
+    case "number-encode-with": NumberFormatter().encode(with: NSCoder())
+    case "number-archive": _ = try? NSKeyedArchiver.archivedData(withRootObject: NumberFormatter(), requiringSecureCoding: false)
+    case "unarchiver-init": _ = try? NSKeyedUnarchiver(forReadingFrom: Data())
     case "formatter-copy": _ = Formatter().copy()
     default: break
     }
