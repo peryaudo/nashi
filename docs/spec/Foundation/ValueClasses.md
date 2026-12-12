@@ -737,6 +737,11 @@ are in "What the oracle's build refused".
   and whether the hashes of 1.25 and 1.75 are equal. Open: the hash is the integer part of the
   interval, a function of all its bits, or something else; the four `Bool`s of each input tell
   those apart without recording a number.
+  Answer: two objects of the same interval hash equal (`h5_same_interval`); the reference date
+  hashes to 0, which is all three candidates at once (`h5_hash_0`); for each of the other six
+  intervals the hash is none of the three (`h5_hash_1`, `h5_hash_1_25`, `h5_hash_1_75`,
+  `h5_hash_minus_1_25`, `h5_hash_86400`, `h5_hash_700000000_5`); 1.25 and 1.75 hash differently
+  (`h5_fractions_equal`). Which function it is stays open (N21).
 
 ### M: changing a mutable data object
 
@@ -1236,6 +1241,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N20. A subclass of `NSDate` that overrides `init(timeIntervalSinceReferenceDate:)` and not the
   property: Nashi's base property answers the time at which `init()` ran. Input: the subclass of
   T13 without its second override, the property of one made with 10, compared with 10.
+- N21. Which function of the interval `NSDate.hash` is. The H5 goldens rule out the truncation,
+  the floor and the bit pattern, and leave many others; no source cited here names one. Nashi
+  answers the hash of the `NSNumber` of the interval, a choice that fits them. Input: for each of
+  the intervals 1, 1.25, 1.75, -1.25, 86400 and 700000000.5, whether the hash of the date equals
+  that of `NSNumber(value:)` of the same `Double`; where it does not, the hash itself.
 
 ## Ended the process
 
