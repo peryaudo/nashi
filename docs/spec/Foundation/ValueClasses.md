@@ -22,7 +22,7 @@ T13, S3, S7, S8, S9 and B7); everything
 else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
 case apart, not an answer. Where a documented statement and a golden disagree, the golden
-decides (RULEBOOK R2), and the statement is then marked so.
+decides (PROMPT.md §3), and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -499,9 +499,9 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings, each alone in its
-compile probe or in a probe that called it. Each is a fact of the compiler, not of the pages,
-and the compiler decides what source can use (RULEBOOK R2). The probes that held them were
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings, each alone in
+its compile probe or in a probe that called it. Each is a fact of the compiler, not of the pages,
+and the compiler decides what source can use (PROMPT.md §7.5). The probes that held them were
 removed, and no probe calls them. Each entry named below carries `null` availability for every
 platform, `"deprecated": false`, and no compile probe, the form `Foundation/NSArray` and
 `Foundation/NSDictionary` use for their like, unless it is said to be removed.
@@ -1218,10 +1218,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
-precondition is stated as a property of the receiver and the inputs, and the probes named bound
-the case. The other calls marked "May end the process" (C2, G3, G6, G11, M4, M5, M6, T2, T6, T9,
-S5, B6) did not end it and have goldens.
+Each case below ended the oracle host's process on the area's first run (`nashi-probe-author.md`
+R64, `nashi-spec-author.md` R66). The precondition is stated as a property of the receiver and the
+inputs, and the probes named bound the case. The other calls marked "May end the process" (C2, G3,
+G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 
 - C8. `NSMutableData(capacity: -1)`, the class itself (probe `c8_capacity_negative`, removed).
   Precondition: the capacity is not negative; the parameter is an `Int`, no page gives a
@@ -1275,8 +1275,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   it, and it passes on Linux against the toolchain's Foundation. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
-  leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
-  inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
+  leaves open differ (`nashi-probe-author.md` R59), except E8 and S9, whose members do not
+  build, and the inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
   section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
   of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
   B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
@@ -1295,8 +1295,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
   T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
-  same case of the same item with other inputs (RULEBOOK R60), as the files show: S7 has
-  public probes for en_US, fr_FR and ja_JP at morning, afternoon, noon and midnight times and
+  same case of the same item with other inputs (`nashi-probe-author.md` R60), as the files show: S7
+  has public probes for en_US, fr_FR and ja_JP at morning, afternoon, noon and midnight times and
   in other months and weekdays; F has public probes for `.withoutOverwriting` into a missing
   directory, mapped reads of a missing file, a missing file in a missing directory, and a
   protection option alone, combined with `.atomic` and into a missing directory; the mutable

@@ -14,6 +14,7 @@
 10. No settings file and no agent definition names a prompt-cache lifetime.
 11. Under Sources/Foundation/RunLoop/ only RunLoopClock.swift reads a clock or waits.
 12. No memo under docs/spec/ tells what a crash of Apple's code printed or its source file (§2.1 item 3).
+13. No file names one of the two old rule files whose rules PROMPT.md and the agent definitions now state.
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
     tools/lint-integrity --self-test             run the self-test only
@@ -50,7 +51,11 @@ probes that bound it, since a message and a file name of Apple's are no public-A
 for the forms the runtimes print, for a sentence that tells what an exception, a fatal error or
 the host's log said, and for a source file named as the place of a crash or anywhere in a section
 headed "Ended the process"; a path from the root of a repository (REPOSITORY_PATH) or a URL is a
-citation and passes.
+citation and passes. Check 13 reads the regular files git tracks, as they are in the working tree.
+Under conformance/probes/ and conformance/holdout/ it reads only the lines that differ from the
+merge base of HEAD with main, a renamed file being a new one: a golden is recorded for the text of
+its probe, so the probes that hold the names keep them until they are next rewritten. A file of the
+holdout is told by its area only. Files git does not track are not read; harness/land lands none.
 """
 import hashlib
 import importlib.machinery
@@ -162,6 +167,10 @@ CRASH_TEXT = [
 ]
 CRASH_PLACE = re.compile(r"\b%s\b%s{0,80}?[ (](?:in|at|from) `?(%s)" % (CRASH, SENTENCE, SOURCE_FILE))
 ENDED = re.compile(r"ended the process", re.I)
+# The two old rule files, in pieces so that this file does not name them.
+OLD_RULE_FILES = ["PROMPT_" + "AMENDMENTS", "RULE" + "BOOK"]
+PROBE_TREES = ["conformance/probes", "conformance/holdout"]
+HOLDOUT_FILE = re.compile(r"((?:conformance/holdout|conformance/goldens/_holdout)(?:/[^/]+){0,2})/")
 
 
 class CannotCheck(Exception):
@@ -575,6 +584,54 @@ def check_memos(errors, root):
                               % (relative, number, what))
 
 
+def git(root, *args, statuses=(0,)):
+    """The output of a git command. What git says on stderr is not repeated, since it may name a holdout probe."""
+    ran = subprocess.run(["git", "-C", root] + list(args), stdin=subprocess.DEVNULL, capture_output=True)
+    if ran.returncode not in statuses or ran.stderr:
+        raise CannotCheck("git %s ended with status %d%s" % (args[0], ran.returncode, " and a message on stderr" if ran.stderr else ""))
+    return ran.stdout
+
+
+def lines_naming_old_rule_files(root):
+    """(path, line number) of each line of a tracked file outside PROBE_TREES that names one."""
+    names = [option for name in OLD_RULE_FILES for option in ("-e", name)]
+    found = git(root, "grep", "--no-color", "--no-column", "--full-name", "--text", "--fixed-strings", "--only-matching", "-n", "-z", *names,
+                "--", ".", *(":(exclude)" + tree for tree in PROBE_TREES), statuses=(0, 1))
+    match = re.compile(rb"([^\0]+)\0(\d+)\0(?:%s)\n" % "|".join(OLD_RULE_FILES).encode())
+    if match.sub(b"", found):
+        raise CannotCheck("git grep answered in a form this check does not know")
+    return {(os.fsdecode(path), int(number)) for path, number in match.findall(found)}
+
+
+def added_lines_naming_old_rule_files(root):
+    """(path, line number) of each line below PROBE_TREES that names one and that the merge base with main does not have."""
+    base = git(root, "merge-base", "main", "HEAD").decode("ascii").strip()
+    pattern = "|".join(OLD_RULE_FILES)
+    options = ["--text", "--no-color", "--no-ext-diff", "--no-textconv", "--no-renames", "--no-relative", "--diff-filter=d"]
+    paths = git(root, "diff", "--name-only", "-z", *options, "-G" + pattern, base, "--", *PROBE_TREES)
+    found = set()
+    for path in map(os.fsdecode, paths.split(b"\0")[:-1]):
+        number = None  # of the next added line; none before the first hunk of a patch
+        for line in git(root, "diff", "--unified=0", "--inter-hunk-context=0", *options, base, "--", ":(literal)" + path).split(b"\n"):
+            hunk = re.match(rb"@@ -\S+ \+(\d+)", line)
+            if hunk:
+                number = int(hunk.group(1))
+            elif line.startswith(b"diff --git "):
+                number = None
+            elif number is not None and line.startswith(b"+"):
+                if re.search(pattern.encode(), line):
+                    found.add((path, number))
+                number += 1
+    return found
+
+
+def check_old_rule_files(errors, root):
+    found = sorted(lines_naming_old_rule_files(root) | added_lines_naming_old_rule_files(root))
+    sealed = [HOLDOUT_FILE.match(path) for path, _ in found]
+    for where in dict.fromkeys("a file below " + s.group(1) if s else "%s:%d" % line for s, line in zip(sealed, found)):
+        errors.append("%s: names a rule file that is no more; name the section of PROMPT.md or the agent definition that states the rule" % where)
+
+
 def main(argv):
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
@@ -601,6 +658,7 @@ def main(argv):
         check_cache_lifetime(errors, ROOT)
         check_run_loop_clock(errors, ROOT, reports)
         check_memos(errors, ROOT)
+        check_old_rule_files(errors, ROOT)
     except CannotCheck as error:
         print("lint-integrity: cannot check: %s" % error)
         return 2
@@ -889,6 +947,62 @@ class SelfTest(unittest.TestCase):
                 check_memos(errors, self.root)
                 self.assertEqual(errors, ["docs/spec/Combine/A.md:%d: %s; a memo says that the process ended, the precondition and the probes "
                                           "that bound it (§2.1.3)" % (line, what)])
+
+    def git(self, *args):
+        ran = subprocess.run(["git", "-C", self.root, "-c", "user.name=a", "-c", "user.email=a@example.org", "-c", "core.hooksPath=/dev/null"] + list(args),
+                             stdin=subprocess.DEVNULL, capture_output=True, text=True)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+
+    def commit(self, files):
+        for relative, text in files.items():
+            self.write(relative, text)
+        self.git("add", "--", *files)
+        self.git("commit", "-q", "-m", "x")
+
+    def test_no_file_names_an_old_rule_file_and_no_change_adds_one_to_a_probe(self):
+        amendments, rulebook = OLD_RULE_FILES
+        hidden, hidden_golden = ("%s/M/A" % tree for tree in (PROBE_TREES[1], "conformance/goldens/_holdout"))
+        told = "%s: names a rule file that is no more; name the section of PROMPT.md or the agent definition that states the rule"
+
+        def found():
+            errors = []
+            check_old_rule_files(errors, self.root)
+            return errors
+        self.git("init", "-q", "-b", "main")
+        kept = "// %s R1\n// two\n// %s item 2\n" % (rulebook, amendments)
+        self.commit({"README.md": "The rulebook, its amendments, PROMPT.md\n", "gone.md": rulebook, "conformance/probes/M/A/old.swift": kept,
+                     "conformance/probes/M/A/moved.swift": kept, hidden + "/old.swift": kept})
+        os.remove(os.path.join(self.root, "gone.md"))
+        self.git("checkout", "-q", "-b", "item/x")
+        self.write("untracked.md", rulebook)
+        os.symlink("untracked.md", os.path.join(self.root, rulebook))
+        self.git("add", "--", rulebook)
+        self.assertEqual(found(), [])
+        # A line beside the names, and the loss of one, leave the probe as it was.
+        self.commit({"conformance/probes/M/A/old.swift": "// new\n" + kept.replace("// %s R1\n" % rulebook, ""), hidden + "/old.swift": kept + "// new\n"})
+        self.assertEqual(found(), [])
+
+        self.commit({"docs/a b\u00e9.md": "one\n%s R1, %s R2\n%s.md\n" % (rulebook, rulebook, amendments), "tools/x": "\0\n\0%s\n" % amendments,
+                     "conformance/goldens/M/A/p.json": rulebook, hidden_golden + "/p.json": rulebook,
+                     "conformance/probes/M/A/new.swift": "// one\n// %s R3\n" % rulebook, hidden + "/new.swift": "// %s\n\n// %s\n" % (amendments, rulebook)})
+        # What is not committed counts too: a changed line that held a name before, and a line that looks like a header of a patch.
+        self.write("conformance/probes/M/A/old.swift", kept.replace("item 2", "item 3").replace("two", "2\n++ b/" + rulebook))
+        self.git("mv", "conformance/probes/M/A/moved.swift", "conformance/probes/M/A/to.swift")
+        self.assertEqual(found(), [told % where for where in [
+            "conformance/goldens/M/A/p.json:1", "a file below " + hidden_golden, "a file below " + hidden,
+            "conformance/probes/M/A/new.swift:2", "conformance/probes/M/A/old.swift:3", "conformance/probes/M/A/old.swift:4",
+            "conformance/probes/M/A/to.swift:1", "conformance/probes/M/A/to.swift:3", "docs/a b\u00e9.md:2", "docs/a b\u00e9.md:3", "tools/x:2"]])
+
+    def test_the_check_of_old_rule_files_stops_when_git_cannot_answer(self):
+        self.assertIn("git grep ended with status", self.refuses(check_old_rule_files))
+        self.git("init", "-q", "-b", "other")
+        self.commit({"a.md": "text\n"})
+        self.assertIn("git merge-base ended with status", self.refuses(check_old_rule_files))
+        self.git("branch", "main")
+        check_old_rule_files([], self.root)
+        # git grep passes over a file it may not read with a message alone.
+        os.chmod(os.path.join(self.root, "a.md"), 0)
+        self.assertIn("a message on stderr", self.refuses(check_old_rule_files))
 
     def test_an_input_that_is_missing_or_no_regular_file_stops_the_four_checks(self):
         self.assertIn("BACKLOG.md", self.refuses(check_backlog))
