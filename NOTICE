@@ -83,12 +83,6 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFString.c at
   tag swift-6.4.3-RELEASE, for the hash of NSString in the test program
   Sources/Foundation/String/Tests/Programs/Strings/main.swift;
-  Sources/CoreFoundation/CFNumber.c and
-  Sources/CoreFoundation/include/ForFoundationOnly.h of branch main as
-  fetched on 2026-12-02, for the stored type, the conversion to an
-  integer and the hash of NSNumber; Sources/CoreFoundation/CFBasicHash.c
-  at tag swift-6.4.3-RELEASE, for the sizes and capacities of the hash
-  table of NSDictionary and the set classes and when it grows and shrinks;
   Sources/CoreFoundation/CFDateFormatter.c at tag swift-6.4.3-RELEASE,
   for the date pattern of the options of ISO8601DateFormatter and how
   its ICU date format is set up, formats and parses;
@@ -159,16 +153,24 @@ Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/ and
 ThirdParty/swift-corelibs-foundation/:
   swift-corelibs-foundation
   (https://github.com/swiftlang/swift-corelibs-foundation),
-  Copyright Apple Inc. and the Swift project authors, at tag
-  swift-6.4.3-RELEASE. Apache License, Version 2.0, with the Runtime
-  Library Exception (Apache-2.0 WITH Swift-exception); its text is in
-  ThirdParty/swift-corelibs-foundation/LICENSE.
-  Sources/CoreFoundation/CFString.c, Sources/CoreFoundation/CFUniChar.c
-  and Sources/CoreFoundation/CFUnicodeDecomposition.c, for the string
+  Copyright Apple Inc. and the Swift project authors. Apache License,
+  Version 2.0, with the Runtime Library Exception (Apache-2.0 WITH
+  Swift-exception); its text is in
+  ThirdParty/swift-corelibs-foundation/LICENSE. At tag
+  swift-6.4.3-RELEASE: Sources/CoreFoundation/CFString.c,
+  Sources/CoreFoundation/CFUniChar.c and
+  Sources/CoreFoundation/CFUnicodeDecomposition.c, for the string
   comparison, character clusters, case mapping and hash of NSString
   (ThirdParty/swift-corelibs-foundation/Sources/Foundation/
   CFStringComparison.swift, CFStringClusters.swift, CFStringCase.swift
-  and CFStringHash.m).
+  and CFStringHash.m); and Sources/CoreFoundation/CFBasicHash.c, for the
+  sizes and capacities of the hash table of NSDictionary and the set
+  classes and how it grows, shrinks and is made again (CFBasicHash.m of
+  the same directory). Of branch main as fetched on 2026-12-02:
+  Sources/CoreFoundation/CFNumber.c and
+  Sources/CoreFoundation/include/ForFoundationOnly.h, for the stored type,
+  the conversion to an integer and the hash of NSNumber (CFNumber.swift of
+  the same directory).
 
   Unicode Character Database (UnicodeData.txt,
   https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt; the

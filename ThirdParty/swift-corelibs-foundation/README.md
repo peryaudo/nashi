@@ -1,18 +1,26 @@
 # swift-corelibs-foundation in Nashi
 
-Code adapted from Apple's swift-corelibs-foundation at the tag `VERSION` names. Nothing here is a
-copy of an upstream file: each source is written in Swift or Objective-C from the C functions it
-names, says what Nashi changed, and is under the license of the project. `LICENSE` is the file of
-the tag, unchanged: the Apache License, Version 2.0, with the Runtime Library Exception.
-`THIRD_PARTY_NOTICES.md` records each file and its upstream files.
+Code adapted from Apple's swift-corelibs-foundation. Nothing here is a copy of an upstream file:
+each source is written in Swift or Objective-C from the C functions it names, says what Nashi
+changed, and is under the license of the project. `LICENSE` is the file of the tag `VERSION` names,
+unchanged: the Apache License, Version 2.0, with the Runtime Library Exception.
+`THIRD_PARTY_NOTICES.md` records each file and its upstream files, under one row for each part of
+CoreFoundation. The version each row was taken at:
+
+| Row | Version |
+|---|---|
+| swift-corelibs-foundation (CFString) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
+| swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02, the source `[CFN]` of `docs/spec/Foundation/NSNumber.md` |
+| swift-corelibs-foundation (CFBasicHash) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 
 `Sources/ObjCRuntime/build-frameworks` compiles `Sources/<Module>/` into the module of that name,
 together with Nashi's own sources of it.
 
 ## What was taken
 
-The string functions of CoreFoundation behind `NSString`. In `Sources/Foundation/`, from
-`Sources/CoreFoundation/`:
+All of it is in `Sources/Foundation/`, from `Sources/CoreFoundation/` of upstream.
+
+Of the row CFString, the string functions behind `NSString`:
 
 - `CFStringComparison.swift`, from `CFString.c` (`CFStringCompareWithOptionsAndLocale`,
   `CFStringFindWithOptionsAndLocale`, `__CFStringFoldCharacterClusterAtIndex`) and
@@ -26,6 +34,22 @@ The string functions of CoreFoundation behind `NSString`. In `Sources/Foundation
 - `CFStringHash.m`, from `CFString.c` (`__CFStrHashCharacters`, `__CFStrHashEightBit`,
   `CFStringHashNSString`): the hash of a string.
 
+Of the row CFNumber, what `NSNumber` follows where no page and no recorded answer decides:
+
+- `CFNumber.swift`, from `CFNumber.c` (`_CFNumberCreate`, `cvtFloat64ToSInt128`,
+  `__CFNumberHash`) and `include/ForFoundationOnly.h` (`CFSInt128Struct`, `_CFHashInt`,
+  `_CFHashDouble`): the type an unsigned integer of 64 bits and a float are stored as, the low word
+  of the integer of 128 bits a floating-point number converts to, and the hash of a number.
+
+Of the row CFBasicHash, the hash table behind `NSDictionary` and the set classes:
+
+- `CFBasicHash.m`, from `CFBasicHash.c` (`__CFBasicHashTableSizes`,
+  `__CFBasicHashTableCapacities`, `__CFBasicHashGetNumBucketsIndexForCapacity`,
+  `CFBasicHashGetNumBuckets`, `CFBasicHashGetCapacity`, `__CFBasicHashRehash`,
+  `__CFBasicHashAddValue`, `__CFBasicHashRemoveValue`): the numbers of buckets and the capacities of
+  a table by the index of its size, making it again at another size, and inserting and removing an
+  entry with the growing and shrinking that brings.
+
 ## What is Nashi's own
 
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code
@@ -34,3 +58,12 @@ of characters, the sequences of pictographs), `StringCase.swift` (the mappings o
 `StringCaseTables.swift` (the sets of characters the oracle recorded), `StringUnicodeData.swift` and
 `StringWidth.swift`. `Sources/Foundation/Bridge/Collections.h` declares the functions of
 `CFStringHash.m`, which `NSString.m` and `StandardLibrary.m` beside it call.
+
+In `Sources/Foundation/Number/NSNumber.swift`, the class itself: its initializers and accessors, the
+reading of the stored bytes, the strings, the comparison, and the unsigned value of a small whole
+number, which the oracle's answers decide.
+
+In `Sources/Foundation/Bridge/`, `Collections.h`, which declares the table and the functions of
+`CFBasicHash.m`, and `HashTable.m`: the marker of a removed entry, the search, which sends messages
+to keys that may change the table, the growth of a set's table by the oracle's rules, and
+reserving, copying, emptying and reading a table. `NSDictionary.m` and `NSSet.m` use both files.

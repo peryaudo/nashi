@@ -29,15 +29,16 @@ NSString *_Nonnull _NashiDescriptionOfSet(NSSet *_Nonnull set, id _Nullable loca
 __attribute__((visibility("hidden")))
 id _Nullable _NashiRootValueForKey(id _Nonnull object, NSString *_Nonnull key);
 
-// The smallest index of a table size (HashTable.m) whose table holds `count` entries, or
-// NSNotFound when no table does.
+// The smallest index of a table size (CFBasicHash.m in ThirdParty/swift-corelibs-foundation) whose
+// table holds `count` entries, or NSNotFound when no table does.
 __attribute__((visibility("hidden")))
 NSUInteger _NashiHashTableIndexHolding(NSUInteger count);
 
-// The hash table of the concrete dictionary and set classes (HashTable.m): per bucket a key, which
-// is nil where no entry ever was or a marker where one was removed, and a word the owner gives
-// its own meaning (the value of a dictionary, the counter of a counted set). The table neither
-// retains nor releases what it holds. The zero structure is the table without buckets.
+// The hash table of the concrete dictionary and set classes (HashTable.m, and CFBasicHash.m in
+// ThirdParty/swift-corelibs-foundation): per bucket a key, which is nil where no entry ever was or
+// a marker where one was removed, and a word the owner gives its own meaning (the value of a
+// dictionary, the counter of a counted set). The table neither retains nor releases what it holds.
+// The zero structure is the table without buckets.
 typedef struct {
     NSUInteger count;
     // Buckets that held an entry since removed: a search goes on past them.
@@ -61,11 +62,22 @@ typedef struct {
     NSUInteger changes;
 } NashiTablePlace;
 
+// The marker of a bucket whose entry was removed: the address of a byte nothing reads.
+__attribute__((visibility("hidden")))
+extern char _NashiTableRemovedMarker;
+#define NashiTableRemovedKey ((id)(void *)&_NashiTableRemovedMarker)
+
 // Whether a bucket's key is an entry: neither nil nor the marker of a removed one.
 __attribute__((visibility("hidden")))
 BOOL _NashiTableLive(id _Nullable key);
 __attribute__((visibility("hidden")))
 NSUInteger _NashiTableBuckets(const NashiTable *_Nonnull table);
+// The number of entries a table of the size of `table` holds before a dictionary's grows.
+__attribute__((visibility("hidden")))
+NSUInteger _NashiTableCapacity(const NashiTable *_Nonnull table);
+// Zeroed memory for `count` items of `size` bytes, NULL for none; without memory the process ends.
+__attribute__((visibility("hidden")))
+void *_Nullable _NashiTableMemory(NSUInteger count, size_t size);
 // The index of the smallest table that holds `count` entries; a count no table in memory can
 // hold ends the process.
 __attribute__((visibility("hidden")))
@@ -76,6 +88,10 @@ NSUInteger _NashiTableHolding(NSUInteger count);
 // met neither. A table that the messages sent change is searched again.
 __attribute__((visibility("hidden")))
 NSUInteger _NashiTableFind(const NashiTable *_Nonnull table, id _Nonnull key, NashiTablePlace *_Nullable place);
+// Gives `table` fresh buckets of the size `index`, which holds them, with the entries of `entries`
+// in the order of their buckets, by the hashes kept there; the buckets `table` had are the caller's.
+__attribute__((visibility("hidden")))
+void _NashiTableFill(NashiTable *_Nonnull table, NSUInteger index, const NashiTable *_Nonnull entries);
 // Moves the entries into a table of the size `index`, in the order of their buckets.
 __attribute__((visibility("hidden")))
 void _NashiTableResize(NashiTable *_Nonnull table, NSUInteger index);
@@ -91,6 +107,10 @@ void _NashiTableCopy(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table
 // _NashiTableCopy into buckets of the size `index`, which holds the entries of `table`.
 __attribute__((visibility("hidden")))
 void _NashiTableCopyAtSize(NashiTable *_Nonnull copy, const NashiTable *_Nonnull table, NSUInteger index);
+// Puts an entry of the hash `hash` into the bucket `available`, which is free, or, when that is
+// NSNotFound, into the first free one from the bucket of the hash on, which the table then has.
+__attribute__((visibility("hidden")))
+void _NashiTableStore(NashiTable *_Nonnull table, NSUInteger available, id _Nonnull key, void *_Nullable value, NSUInteger hash);
 // Puts an entry whose key the search of `place` did not find into the table, and YES; NO and
 // nothing when the table changed since that search, which the caller then makes again.
 __attribute__((visibility("hidden")))

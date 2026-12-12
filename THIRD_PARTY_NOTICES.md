@@ -27,8 +27,8 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-collections | 1.1.6 | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/apple/swift-collections | The collections `FoundationEssentials` is built on (the rope of `AttributedString`, ordered collections, the deque), as the one module `_FoundationCollections`, upstream's build for the toolchain; the sources of four modules at commit c11818f3cae0780656baa430b49e7f163f08dffd, the commit of `toolchain/PINS.json`, unchanged (`ThirdParty/swift-collections/README.md`); built by `Sources/ObjCRuntime/build-frameworks` as a shared library of its own |
 | swift-foundation-icu | as shipped in swift-toolchain 6.4.3 (swift-foundation-icu swift-6.4.3-RELEASE) | Unicode-3.0 | toolchain | The toolchain's `usr/lib/swift/linux/lib_FoundationICU.so` and `usr/lib/swift/_foundation_unicode` (upstream https://github.com/swiftlang/swift-foundation-icu) | ICU with its data, which `FoundationInternationalization` needs for locales, calendars, time zones and formatting; `Sources/ObjCRuntime/build-frameworks` copies the library and its headers from the official toolchain of the pinned release beside the libraries it builds, where a Nashi process loads it (PROMPT.md §2.2 item 8, ADR-0041); neither source nor library is in the repository |
 | swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c`, `CFUniChar.c` and `CFUnicodeDecomposition.c` (ADR-0099) |
-| swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
-| swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and when the table of `NSDictionary` and the set classes grows and shrinks by them, from `CFBasicHash.c` (ADR-0052) |
+| swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0099) |
+| swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and how the table of `NSDictionary` and the set classes grows, shrinks and is made again by them, from `CFBasicHash.c` (ADR-0099) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052); how the ICU date format of a `DateFormatter` is set up from its settings, formats, parses (the cleared calendar of a parse, its two-digit start, the default two-digit start and the reading of an ambiguous year), reads its symbols and turns a template into a pattern, from `CFDateFormatter.c`; what the formatter keeps, when it forgets an assigned format and the rule that only whitespace may be left unread, from `Sources/Foundation/DateFormatter.swift`; the cases of `Formatter.Context`, from `Sources/Foundation/Formatter.swift` (ADR-0089, ADR-0092) |
 | swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052); the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0052, ADR-0087); the conversion of the members of an `NSSet` to a `Set`, from `stdlib/public/Darwin/Foundation/NSSet.swift` (ADR-0097 (a)); the conversion, operators, comparison, hash, descriptions, coding and bridging of `Measurement`, from `stdlib/public/Darwin/Foundation/Measurement.swift`; the bridging between `Error` and `NSError` and the default members of `CustomNSError` and `RecoverableError`, from `stdlib/public/Darwin/Foundation/NSError.swift` |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
@@ -109,8 +109,8 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringHash.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `Sources/Foundation/String/Tests/Programs/Strings/main.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
-- `Sources/Foundation/Number/NSNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
-- `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFBasicHash.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `Sources/Foundation/Formatter/ICUDateFormat.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `Sources/Foundation/ValueTypes/Essentials/ICUDateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
@@ -198,12 +198,24 @@ swift-corelibs-foundation, branch `main` as fetched on 2026-12-02 (the source `[
 the Swift project authors, with the years its files state;
 https://github.com/swiftlang/swift-corelibs-foundation, the files
 `Sources/CoreFoundation/CFNumber.c` and `Sources/CoreFoundation/include/ForFoundationOnly.h`.
-Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
+Nothing of it is vendored or linked. Adapted from it, rewritten in Swift, in
+`ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
-* `Sources/Foundation/Number/NSNumber.swift`: the type a number is stored as (an unsigned
-  integer above the largest signed one, a float that is not finite held as a double), the low
-  word of the signed integer of 128 bits a floating-point value converts to, and the property
-  `hash`, from CoreFoundation's hash of an integer and of a double.
+* `CFNumber.swift`: the type a number is stored as (an unsigned integer above the largest signed
+  one, a float that is not finite held as a double), from `_CFNumberCreate` and
+  `CFSInt128Struct`; the low word of the signed integer of 128 bits a floating-point value
+  converts to, from `cvtFloat64ToSInt128`; and the hash of a number, from `__CFNumberHash`,
+  `_CFHashInt` and `_CFHashDouble`.
+
+swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, the file
+`Sources/CoreFoundation/CFBasicHash.c`. Nothing of it is vendored or linked. Adapted from it,
+rewritten in Objective-C, in the same directory:
+
+* `CFBasicHash.m`: the numbers of buckets and the capacities, from `__CFBasicHashTableSizes`,
+  `__CFBasicHashTableCapacities`, `__CFBasicHashGetNumBucketsIndexForCapacity`,
+  `CFBasicHashGetNumBuckets` and `CFBasicHashGetCapacity`; making a table again at another size,
+  from `__CFBasicHashRehash`; and inserting and removing an entry, from `__CFBasicHashAddValue`
+  and `__CFBasicHashRemoveValue`.
 
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH

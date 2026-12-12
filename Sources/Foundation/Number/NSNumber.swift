@@ -2,14 +2,13 @@
 // The number class, from https://developer.apple.com/documentation/foundation/nsnumber and the
 // pages of its members, and the initializers that Int, Double and Bool take from a number, with
 // the answers of the oracle (docs/spec/Foundation/NSNumber.md). What the pages leave open and
-// the oracle did not answer follows CoreFoundation's number as Apple publishes it
-// (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFNumber.c and
-// include/ForFoundationOnly.h): the type a number is stored as, the conversion of a
-// floating-point value to an integer of 128 bits, and the hash. The selectors are those of
-// the Objective-C side of the pages; `decimalValue` and `compare(_:)` carry none, since Decimal
-// and ComparisonResult are Swift types that Objective-C cannot express here. The pages spell the
-// type of the `signed char` members CChar, which is Int8 on iOS; they are declared with Int8, so
-// that the overload does not depend on what CChar names on the host.
+// the oracle did not answer follows CoreFoundation's number as Apple publishes it, in
+// ThirdParty/swift-corelibs-foundation (CFNumber.swift): the type a number is stored as, the
+// conversion of a floating-point value to an integer of 128 bits, and the hash. The selectors are
+// those of the Objective-C side of the pages; `decimalValue` and `compare(_:)` carry none, since
+// Decimal and ComparisonResult are Swift types that Objective-C cannot express here. The pages
+// spell the type of the `signed char` members CChar, which is Int8 on iOS; they are declared with
+// Int8, so that the overload does not depend on what CChar names on the host.
 //
 // A number is the value its superclass holds: the bytes of one of seven C types and that
 // type's encoding. `c`, `s`, `i` and `q` are the signed integers of 1, 2, 4 and 8 bytes, `Q`
@@ -104,7 +103,7 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     @objc(initWithUnsignedInteger:)
     public init(value: UInt) {
         var held = UInt64(value)
-        super.init(scalar: &held, size: 8, encoding: held > UInt64(Int64.max) ? "Q" : "q")
+        super.init(scalar: &held, size: 8, encoding: storedEncoding(held))
     }
 
     @objc(initWithLongLong:)
@@ -116,19 +115,17 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     @objc(initWithUnsignedLongLong:)
     public init(value: UInt64) {
         var held = value
-        super.init(scalar: &held, size: 8, encoding: held > UInt64(Int64.max) ? "Q" : "q")
+        super.init(scalar: &held, size: 8, encoding: storedEncoding(held))
     }
 
-    // A float that is not a number or is infinite is CoreFoundation's constant for it, which
-    // is a double.
     @objc(initWithFloat:)
     public init(value: Float) {
-        if value.isFinite {
-            var held = value
-            super.init(scalar: &held, size: 4, encoding: "f")
-        } else {
+        if isStoredAsDouble(value) {
             var held = Double(value)
             super.init(scalar: &held, size: 8, encoding: "d")
+        } else {
+            var held = value
+            super.init(scalar: &held, size: 4, encoding: "f")
         }
     }
 
@@ -335,29 +332,7 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
         return isEqual(to: number)
     }
 
-    /// CoreFoundation's hash of a number: of the integer for the three narrow types, and of the
-    /// value as a double for the others. An integer is its magnitude times a factor; a double is
-    /// that of its nearest integer plus what remains of it, scaled to the width of the hash.
-    open override var hash: Int {
-        let factor: UInt = 2_654_435_761
-        switch UInt8(bitPattern: encoding.pointee) {
-        case UInt8(ascii: "c"), UInt8(ascii: "s"), UInt8(ascii: "i"):
-            return Int(bitPattern: UInt(int32Value.magnitude) &* factor)
-        default:
-            let magnitude = doubleValue.magnitude
-            let nearest = (magnitude + 0.5).rounded(.down)
-            let width = 18_446_744_073_709_551_616.0
-            let whole = nearest.truncatingRemainder(dividingBy: width)
-            var hash = factor &* (whole.isFinite ? UInt(whole) : 0)
-            let fraction = (magnitude - nearest) * width
-            if fraction < 0 {
-                hash = hash &- UInt(-fraction)
-            } else if fraction > 0 {
-                hash = hash &+ UInt(fraction)
-            }
-            return Int(bitPattern: hash)
-        }
-    }
+    open override var hash: Int { hashByStoredType }
 
     internal override func describe() -> String {
         stringValue
@@ -380,31 +355,14 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
         return value <= -9_223_372_036_854_775_808.0 ? .min : Int64(value)
     }
 
-    /// `value` within the unsigned integer of 64 bits, cut toward zero.
-    private static func unsigned(_ value: Double) -> UInt64 {
-        if value.isNaN || value <= 0 {
-            return 0
-        }
-        return value >= 18_446_744_073_709_551_616.0 ? .max : UInt64(value)
-    }
-
-    /// The low 64 bits of `value` as CoreFoundation makes a signed integer of 128 bits of it:
-    /// the high word is the floor of the value over 2^64, and the low word what is left. A
-    /// value without a fraction and of a magnitude below 2^55 is the bits of that integer (A14).
+    /// `value` as an unsigned integer: one without a fraction and of a magnitude below 2^55 is the
+    /// bits of the signed integer (A14), any other the low word of CoreFoundation's signed integer
+    /// of 128 bits.
     private static func lowWord(_ value: Double) -> UInt64 {
         if let whole = Int64(exactly: value), whole.magnitude < 1 << 55 {
             return UInt64(bitPattern: whole)
         }
-        let limit = 170_141_183_460_469_231_731_687_303_715_884_105_728.0
-        if value < -limit {
-            return 0
-        }
-        if value >= limit {
-            return .max
-        }
-        let width = 18_446_744_073_709_551_616.0
-        let high = (value / width).rounded(.down)
-        return unsigned(value - high * width)
+        return lowWordOfInt128(value)
     }
 }
 
