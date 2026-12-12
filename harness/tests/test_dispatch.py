@@ -476,6 +476,24 @@ class CommittedBacklogTest(Scratch):
         self.commit_backlog()
         self.assertEqual(self.starts(), [dict(ARGS, milestone=0)])
 
+    def test_text_status_prints_committed_stuck_count_inbox_and_last_events(self):
+        state = Path(self.root, "harness/state/dispatch")
+        events = ['{"event": "dispatcher-started", "pid": 123}', '{"event": "dispatcher-stopped", "pid": 123}']
+        write(state / "events.jsonl", "\n".join(events) + "\n")
+        Path(self.root, "BACKLOG.md").write_text(self.backlog() + "- [!] fix Foundation/First -- first -- stuck: blocked\n")
+
+        for stuck, inbox in [(0, 0), (1, 2)]:
+            with self.subTest(stuck=stuck):
+                if stuck:
+                    self.commit_backlog()
+                    write(state / "inbox.jsonl", '{"n": 1, "request": "first"}\n{"n": 2, "request": "second"}\n')
+                status = self.dispatch("status")
+                self.assertEqual(status.returncode, 0, status.stderr)
+                self.assertEqual(status.stderr, "")
+                tail = [f"stuck: {stuck}   planner inbox: {inbox}", "last events:"]
+                tail.extend("  " + line for line in events)
+                self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
+
     def test_dispatch_uses_committed_goal_even_while_root_is_dirty(self):
         Path(self.root, "BACKLOG.md").write_text(LINE + " edited\n")
         self.assertEqual(self.starts(), [dict(ARGS, milestone=0)])

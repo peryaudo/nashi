@@ -502,15 +502,15 @@ def status(as_json):
     d = answer["dispatcher"]
     print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
     print("load: %s" % json.dumps(answer["load"]))
-    print("runs:" + ("" if running else " none"))
-    for run in running:
+    print("runs:" + ("" if answer["runs"] else " none"))
+    for run in answer["runs"]:
         print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
     print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
-    print("stuck: %d   planner inbox: %d" % (len(stuck), answer["planner_inbox"]))
+    print("stuck: %d   planner inbox: %d" % (len(answer["stuck"]), answer["planner_inbox"]))
     print("last events:")
-    for line in events:
+    for line in answer["events"]:
         print("  " + json.dumps(line))
     return 0
 
