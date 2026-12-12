@@ -10,6 +10,8 @@
 //   shell({name, dir, command})        the command, run here by bash in dir (relative to the root
 //                                      checkout) however long it takes: {exit, json, tail}, json
 //                                      the last line of its output that is a JSON object
+//                                      asImplementer checks the role's hook and protected paths;
+//                                      a denied command returns {refusal} without starting bash
 //   workflow(name, args)               another flow, in this process
 //   parallel(thunks), phase(title), log(text)
 // Prints the flow's result as one JSON line and writes it to result.json of the run's directory,
@@ -74,6 +76,13 @@ function protectedState() {
   return state
 }
 
+function checkProtected(before) {
+  const after = protectedState()
+  if (!after) throw new Stuck('the item worktree disappeared during an implementer step')
+  const changed = Object.keys({ ...before, ...after }).filter(file => before[file] !== after[file])
+  if (changed.length) throw new Stuck(`the implementer changed paths it may not change: ${changed.slice(0, 5).join(', ')}`)
+}
+
 function agentRun(role, task, schema) {
   return new Promise(resolve => {
     const argv = [role, ...(schema ? ['--schema', JSON.stringify(schema)] : [])]
@@ -101,16 +110,36 @@ async function agent(task, opts) {
   note(`agent ${role} start`)
   const { answer, reason } = await agentRun(role, task, opts && opts.schema)
   note(`agent ${role} end ${Math.round((Date.now() - started) / 1000)}s ${answer === null ? 'no answer: ' + reason : 'ok'}`)
-  if (before) {
-    const after = protectedState()
-    const changed = Object.keys({ ...before, ...after }).filter(file => before[file] !== after[file])
-    if (changed.length) throw new Stuck(`the implementer changed paths it may not change: ${changed.slice(0, 5).join(', ')}`)
-  }
+  if (before) checkProtected(before)
   if (answer === null) throw new Stuck(`the ${role} gave no answer: ${reason}`)
   return answer
 }
 
-function shell({ name: step, dir, command }) {
+async function shell(step) {
+  if (!step.asImplementer) return runShell(step)
+  if (step.dir !== `.worktrees/${slug}`) throw new Stuck('a capped command must run in the item worktree')
+  const cwd = path.join(ROOT, step.dir)
+  const hook = path.join(ROOT, '.claude', 'hooks', 'pretool.py')
+  if (!fs.lstatSync(hook, { throwIfNoEntry: false })?.isFile()) throw new Stuck('pretool.py is missing or not a regular file')
+  fs.accessSync(hook, fs.constants.R_OK)
+  const event = { hook_event_name: 'PreToolUse', agent_type: 'nashi-implementer', cwd,
+    tool_name: 'Bash', tool_input: { command: step.command } }
+  const checked = spawnSync('python3', [hook], { cwd, input: JSON.stringify(event), encoding: 'utf8',
+    env: { ...process.env, CLAUDE_PROJECT_DIR: ROOT }, timeout: 50000 })
+  if (checked.error || checked.status === null) throw new Stuck(`pretool.py failed: ${checked.error || checked.signal}`)
+  if (checked.status === 2) {
+    note('pretool.py refused a capped command')
+    return { refusal: checked.stderr.trim() || 'pretool.py refused the command (exit 2)' }
+  }
+  if (checked.status !== 0) throw new Stuck(`pretool.py failed (exit ${checked.status}): ${checked.stderr.trim().slice(-300)}`)
+  const before = protectedState()
+  if (!before) throw new Stuck('no item worktree for the capped command')
+  const ran = await runShell(step)
+  checkProtected(before)
+  return ran
+}
+
+function runShell({ name: step, dir, command, asImplementer }) {
   return new Promise(resolve => {
     const file = path.join(runDir, `${String(step).replace(/[^A-Za-z0-9._-]/g, '_')}.out`)
     const out = fs.openSync(file, 'w')
@@ -124,7 +153,8 @@ function shell({ name: step, dir, command }) {
       children.delete(child)
       fs.closeSync(out)
       const lines = fs.readFileSync(file, 'utf8').trimEnd().split('\n')
-      const json = [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
+      // A worker's output is feedback for that role, never a judge's file to copy.
+      const json = asImplementer ? '' : [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
       // What the judge measured and wrote goes on with the run: the item's worktree is removed when it ends.
       try {
         const said = JSON.parse(json)

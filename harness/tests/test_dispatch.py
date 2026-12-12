@@ -24,7 +24,7 @@ from unittest.mock import patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "harness/run-flow", "harness/item", "harness/land", "harness/commit-main",
-          "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js"]
+          "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
@@ -36,8 +36,12 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 role, task = sys.argv[1], sys.stdin.read()
 with open(os.path.join(root, "scenario.json")) as f:
     how = json.load(f).get(role, {})
-with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a") as f:
+with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a+") as f:
+    f.seek(0)
+    turn = sum(json.loads(line)["role"] == role for line in f)
     f.write(json.dumps({"role": role, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM")}) + "\n")
+if turn < len(how.get("turns", [])):
+    how = how["turns"][turn]
 if how.get("fail"):
     sys.stderr.write("stand-in: %s fails\n" % role)
     sys.exit(1)
@@ -51,7 +55,7 @@ if role == "implementer":
     if not how.get("uncommitted"):
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
-    print(json.dumps({"summary": "s", "probeFindings": [], "cappedCommand": ""}))
+    print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", []), "cappedCommand": how.get("cappedCommand", "")}))
 elif role == "reviewer":
     print(json.dumps({"findings": []}))
 elif role == "planner":
@@ -259,6 +263,114 @@ class RunFlowTest(Scratch):
             ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, env=scratch_env(),
                                  capture_output=True, text=True, timeout=60)
             self.assertEqual(ran.returncode, 2, argv)
+
+
+class CappedCommandTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
+        self.wt = Path(self.root, ".worktrees/Foundation_Demo")
+        self.hook = Path(self.root, ".claude/hooks/pretool.py")
+
+    def assert_stopped_before_review(self, result):
+        self.assertEqual(result["status"], "stuck", result)
+        log = (self.run_dir / "log").read_text()
+        self.assertNotIn(" phase Review\n", log)
+        self.assertNotIn(" phase Land\n", log)
+        self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
+
+    def test_refused_command_never_starts_and_the_next_implementer_gets_the_refusal(self):
+        command = 'touch "$NASHI_RUN_DIR/started"; echo bad >> conformance/probes/Foundation/Demo/p.swift'
+        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
+        result = self.flow("fix", ARGS)
+        self.assertFalse((self.run_dir / "started").exists())
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
+        self.assertIn("REJECTED by .claude/hooks/pretool.py: implementers must not change probes", calls[1]["task"])
+
+    def test_root_hook_gets_the_worktree_event_and_a_hook_failure_stops_the_run(self):
+        self.hook.write_text("""import json, os, sys
+with open("event.json", "w") as f:
+    json.dump([os.getcwd(), os.environ["CLAUDE_PROJECT_DIR"], json.load(sys.stdin)], f)
+print("broken hook", file=sys.stderr)
+sys.exit(3)
+""")
+        command = 'touch "$NASHI_RUN_DIR/started"'
+        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
+        with patch.dict(os.environ, CLAUDE_PROJECT_DIR="unrelated"):
+            result = self.flow("fix", ARGS)
+        self.assert_stopped_before_review(result)
+        self.assertFalse((self.run_dir / "started").exists())
+        self.assertEqual(result["reason"], "pretool.py failed (exit 3): broken hook")
+        self.assertEqual(json.loads((self.wt / "event.json").read_text()), [
+            str(self.wt), self.root, {"hook_event_name": "PreToolUse", "agent_type": "nashi-implementer",
+                                     "cwd": str(self.wt), "tool_name": "Bash", "tool_input": {"command": command}}])
+
+    def test_only_a_regular_hook_at_the_expected_path_can_allow_a_command(self):
+        self.scenario({"implementer": {"cappedCommand": 'touch "$NASHI_RUN_DIR/started"'}})
+        hidden = self.hook.rename(self.hook.with_name(".pretool.py"))
+        shutil.copy2(hidden, self.hook.with_name("Pretool.py"))
+        for kind in ("missing", "symlink", "fifo", "directory"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    self.hook.symlink_to(hidden)
+                elif kind == "fifo":
+                    os.mkfifo(self.hook)
+                elif kind == "directory":
+                    self.hook.mkdir()
+                result = self.flow("fix", ARGS)
+                self.assert_stopped_before_review(result)
+                self.assertFalse((self.run_dir / "started").exists())
+                self.assertEqual(result["reason"], "pretool.py is missing or not a regular file")
+                if kind in ("symlink", "fifo"):
+                    self.hook.unlink()
+
+    def test_an_allowed_command_that_changes_a_probe_stops_even_on_failure(self):
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        write(os.path.join(self.root, "generate"), "#!/bin/sh\necho generated >> " + probe + "\nexit 9\n", 0o755)
+        git(self.root, "add", "--", "generate")
+        git(self.root, "commit", "-q", "-m", "generator")
+        self.scenario({"implementer": {"turns": [{"cappedCommand": "./generate"}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual((self.wt / probe).read_text(), "// probe\ngenerated\n")
+        self.assertEqual(result["reason"], "the implementer changed paths it may not change: " + probe)
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer"])
+        self.assertEqual(result["status"], "stuck")
+
+    def test_exit_and_tail_reach_a_fresh_implementer_before_review(self):
+        command = "seq 1 24; pwd; printf 'failed %s\\n' here >&2; exit 37"
+        self.scenario({"implementer": {"turns": [{"cappedCommand": command}]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "reviewer"])
+        task = calls[1]["task"]
+        self.assertIn(ARGS["goal"], task)
+        self.assertIn("exit 37\n" + "".join("%d\n" % i for i in range(7, 25)) + str(self.wt) + "\nfailed here\n", task)
+        self.assertNotIn("5\n6\n7\n", task)
+
+    def test_failed_command_cannot_reach_land_if_the_next_session_fails(self):
+        self.scenario({"implementer": {"turns": [{"cappedCommand": "echo broken; exit 13"}, {"fail": True}]}})
+        result = self.flow("fix", ARGS)
+        self.assert_stopped_before_review(result)
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "implementer"])
+        self.assertIn("exit 13\nbroken\n", self.calls()[1]["task"])
+
+    def test_limit_spans_probe_repair_and_stops_before_an_unseen_command(self):
+        turns = [{"cappedCommand": "echo first", "probeFindings": ["repair needed"]}, {},
+                 {"cappedCommand": "echo second; exit 7"}, {"cappedCommand": 'touch "$NASHI_RUN_DIR/third"'}]
+        self.scenario({"implementer": {"turns": turns}})
+        result = self.flow("fix", ARGS)
+        self.assert_stopped_before_review(result)
+        self.assertIn("capped command limit", result["reason"])
+        self.assertFalse((self.run_dir / "third").exists())
+        calls = self.calls()
+        self.assertEqual([c["role"] for c in calls],
+                         ["implementer", "implementer", "probe-author", "implementer", "implementer"])
+        self.assertIn("exit 0\nfirst\n", calls[1]["task"])
+        self.assertIn("repair needed", calls[2]["task"])
+        self.assertIn("exit 7\nsecond\n", calls[4]["task"])
 
 
 class DispatchTest(Scratch):

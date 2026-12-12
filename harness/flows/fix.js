@@ -56,8 +56,7 @@ async function probes(findings, phase) {
     const committed = await run(wt, `../../harness/commit-goldens ${milestone} ${area}`, phase)
     if (!committed || committed.exit !== 0) return result('stuck', `the goldens of ${area} could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
   }
-  await worker('nashi-implementer', `Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase)
-  return null
+  return implement(`Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase, true)
 }
 
 // { held: the indexes of the findings that name a holdout probe } or, when the check gave no valid
@@ -108,10 +107,26 @@ async function carrierAreas(phase) {
   return valid ? answer : { reason: 'exit 0 with an answer that is not {sources, listed}' }
 }
 
-async function implement(task, phase) {
-  const done = await worker('nashi-implementer', task, phase)
-  if (done && done.cappedCommand) await run(wt, done.cappedCommand, phase)
-  if (done && done.probeFindings && done.probeFindings.length) return probes(done.probeFindings, phase)
+// One budget across Work, probe repairs, review findings and landing retries. A refusal also
+// needs a fresh session, so it costs a turn just like a completed command.
+let cappedRemaining = 2
+async function implement(task, phase, afterProbes = false) {
+  const findings = []
+  let prompt = task
+  for (;;) {
+    const done = await worker('nashi-implementer', prompt, phase)
+    if (!done || typeof done.summary !== 'string') return result('stuck', 'the implementer gave no valid answer')
+    if (done.probeFindings) findings.push(...done.probeFindings)
+    const command = done.cappedCommand
+    if (command === undefined || command === '') break
+    if (typeof command !== 'string' || !command.trim()) return result('stuck', 'invalid capped command')
+    if (!cappedRemaining) return result('stuck', 'capped command limit reached before another command could run')
+    cappedRemaining--
+    const ran = await shell({ name: `${slug}-${++step}`, dir: wt, command, phase, asImplementer: true })
+    const outcome = ran.refusal ? `refused by the hook, did not run:\n${ran.refusal}` : `exit ${ran.exit}\n${ran.tail}`
+    prompt = `${task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. Respect any hook refusal.\nCapped command: ${JSON.stringify(command)}\n${outcome}`
+  }
+  if (!afterProbes && findings.length) return probes(findings, phase)
   return null
 }
 
