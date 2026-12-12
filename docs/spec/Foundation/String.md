@@ -969,11 +969,11 @@ assumes least, and the probe that would settle it:
 - X8. Beyond the examples in E7 and E18, Nashi applies Turkic casing when the language code
   is `tr` or `az`, the languages named by `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale`
   in `CFString.c`. This excludes `trv_TW` and `azb_IR`. A probe recording
-  `"I".folding(options: .caseInsensitive, locale:)` for `tr`, `trv_TW` and `azb_IR` settles it.
+  `"I".folding(options: .caseInsensitive, locale:)` for `tr`, `trv_TW` and `azb_IR` settles it. Probe: `folding_locale_turkic_codes`.
 - X9. The rest of E11: whether `%hu` or `%hhu` of a negative argument with a locale is also
   2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
-  settles it.
+  settles it. Probe: `format_locale_short_unsigned`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -1023,8 +1023,11 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   whether a `:` after a `/` is escaped). No set leaves a character above U+007F as it is
   (`percent_set_high_<set>`, which record an empty `allowed` for every set).
 
-Not probed (target declarations): `CharacterSet.alphanumerics` beyond the characters the
-existing probes pass; `inverted` of a set other than `decimalDigits`; equality and hashing of
+`CharacterSet.alphanumerics` is recorded over U+0000 to U+FFFF (`characterSet_alphanumerics_whole_bmp`)
+and over an astral sample including the Todhri letters U+105C0 to U+105F3
+(`characterSet_alphanumerics_astral_sample`), as Y3 does for `newlines` (R68).
+
+Not probed (target declarations): `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
