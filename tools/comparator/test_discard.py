@@ -484,10 +484,16 @@ class Contract(unittest.TestCase):
         with open(os.path.join(REPO, "harness", "oracle-daemon")) as f:
             self.assertIn("harness/oracle-daemon --forget <probe-id>", f.read())
 
-    def test_the_prompt_allows_the_deletion_of_a_quarantined_probe_only(self):
+    def test_the_prompt_limits_deletion_to_quarantine_and_the_adr_0108_exception(self):
         with open(os.path.join(REPO, "PROMPT.md")) as f:
             prompt = f.read()
-        self.assertIn("A probe may be deleted or skipped only when the quarantine rules of §7.2 apply.", prompt)
+        self.assertIn("3. Do not rewrite probes or goldens to fit the implementation. Only a re-run of the oracle can update a golden. "
+                      "A probe may be deleted or skipped only when the quarantine rules of §7.2 apply, with one exception: "
+                      "the probe author may delete, through `tools/conform --discard` alone, a probe for which the oracle's last "
+                      "answer is a crash or a timeout of the simulator, which never had a golden and was never in a passing list "
+                      "(ADR-0108). How Nashi's own code does on a probe is never a reason to delete it.", prompt.splitlines())
+        self.assertIn("5. For probes that crashed or timed out, do not create a golden; return the logs. The author fixes it as "
+                      "an error on the probe side, or discards it when §2.3 item 3 allows.", prompt.splitlines())
         self.assertIn("Fix or discard probes that produced build errors, crashes, or quarantine.", prompt)
 
 
