@@ -79,7 +79,7 @@ Implementation order is always decided by "frequency of use across the target ap
 ### 2.3 Integrity of the implementation
 1. Do not write special-case branches solely to make tests pass. Under `Sources/`, there must be no conditional branches that depend on probe names, golden values, or test inputs.
 2. For unimplemented APIs, place only the declaration and call `nashiUnimplemented()` (which crashes immediately with the API name). Stubs that silently do nothing and stubs that return arbitrary values are prohibited. The only exceptions are the services explicitly defined as fakes in L6 of §8.
-3. Do not rewrite probes or goldens to fit the implementation. Only a re-run of the oracle can update a golden. A probe may be deleted or skipped only when the quarantine rules of §7.2 apply.
+3. Do not rewrite probes or goldens to fit the implementation. Only a re-run of the oracle can update a golden. A probe may be deleted or skipped only when the quarantine rules of §7.2 apply, with one exception: the probe author may delete, through `tools/conform --discard` alone, a probe for which the oracle's last answer is a crash or a timeout of the simulator, which never had a golden and was never in a passing list (ADR-0108). How Nashi's own code does on a probe is never a reason to delete it.
 4. A change must not make a probe listed in `conformance/PASSING.txt` for the modules it affects fail in its pre-merge check; the full run on `main` catches the rest, and any regression it finds becomes the top backlog item.
 5. Do not justify workarounds with long excuse comments. Code that needs a paragraph-length justification is rejected in review.
 
@@ -369,7 +369,7 @@ func probe_Combine_Operators_map_basic(_ r: Recorder) {
 2. Create (if absent) and boot a dedicated simulator device, and install the app.
 3. Run the target probes 3 times and retrieve the result JSON from the app's data container.
 4. Only probes for which all 3 runs matched exactly are made into goldens. Those that did not match are appended to `quarantine.txt`. A run that gives a public probe its golden removes a holdout golden of the same id; the opposite direction is refused.
-5. For probes that crashed or timed out, do not create a golden; return the logs. The author fixes it as an error on the probe side.
+5. For probes that crashed or timed out, do not create a golden; return the logs. The author fixes it as an error on the probe side, or discards it when §2.3 item 3 allows.
 6. If `ORACLE_ENV.json` and the actual environment disagree, stop the run and handle it by the rules of §3.
 
 ### 7.3 Comparison rules (`make conform`)

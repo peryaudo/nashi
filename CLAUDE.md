@@ -26,7 +26,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 - [§2.2.9] Tools under `tools/` and test-only comparison aids may use common OSS of any license; test fonts must be OFL.
 - [§2.3.1] Never write special-case branches to pass tests; nothing under `Sources/` may depend on probe names, golden values, or test inputs.
 - [§2.3.2] Unimplemented APIs get a declaration whose body is `nashiUnimplemented("<Type.member>")`; never write silent or arbitrary-value stubs (only the §8 L6 fakes are exempt).
-- [§2.3.3] Never rewrite probes or goldens to fit the implementation; only an oracle re-run updates a golden; delete or skip probes only under the §7.2 quarantine rules.
+- [§2.3.3] Never rewrite probes or goldens to fit the implementation; only an oracle re-run updates a golden; delete or skip probes only under the §7.2 quarantine rules, or by `tools/conform --discard` one that crashed or timed out on the oracle and never had a golden or a passing line.
 - [§2.3.4] A change must not make a probe listed in `conformance/PASSING.txt` for the modules it affects fail in `make check`; the nightly on `main` catches the rest, and a regression it finds becomes the top backlog item.
 - [§2.3.5] Never justify a workaround with a long excuse comment.
 - [§2.4.1] Never publish the repository, push anywhere, create issues or PRs, publish packages, or send email or posts; only `harness/push-main` pushes `main` to `origin/main`, fast-forward.
