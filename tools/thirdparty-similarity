@@ -1,0 +1,353 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Fails when a file under Sources/ is too like a file under ThirdParty/: code of another project
+never sits under Sources/ (ADR-0099), whatever its license, its language or its new names.
+
+    tools/thirdparty-similarity           judge the files the change adds or changes (make check)
+    tools/thirdparty-similarity --all     judge every file under Sources/
+    tools/thirdparty-similarity --shares  print the largest share of every file under Sources/
+
+Exit status: 0 nothing found, 1 a file is too like another, 2 the check itself could not run.
+
+The change is what differs from the merge base with main, with the files git does not track. When
+it touches ThirdParty/ or this file, every file under Sources/ is judged.
+
+A file becomes a sequence of tokens without comments, in which every identifier and every literal
+is the same token. It is read in two ways (READINGS):
+
+  steps   what C, Objective-C++ and Swift have in common: one token for a run of operands, the
+          operators, and the branches, loops and returns, without punctuation, declarations or the
+          header of a `for`. Finds a function written again in another language step for step.
+  text    every token as it is written. Finds a copy whose names, literals and layout changed, and
+          shorter ones than `steps` does.
+
+The fingerprints of a sequence are its runs of `run` tokens. The share two files have in common is
+the largest part of the fingerprints of one stretch of `stretch` tokens that a stretch of the same
+length of the other file has too, a repeated fingerprint counted once, so that a table is like no
+other table. A share that reaches the reading's `limit` fails. The limits lie between what
+harness/tests/test_thirdparty_similarity.py wants found and the largest shares of main's files,
+which --shares prints.
+
+It is a measure and no proof: code with few branches and operators that was written again in
+another language, and anything shorter than a stretch, is not found.
+"""
+import bisect
+import collections
+import math
+import os
+import re
+import subprocess
+import sys
+
+Reading = collections.namedtuple("Reading", "name run stretch limit")
+READINGS = (Reading("steps", 8, 60, 0.60), Reading("text", 16, 80, 0.80))
+# What --shares does not look below.
+LEAST_SHARE = 0.2
+
+COMMON = r"""
+    |(?P<word>[@$\#]?[A-Za-z_$][\w$]*|`\w+`|\$\d+)
+    |(?P<number>\.?\d(?:[eEpP][+-]\d|'\w|\.(?!\.)|\w)*)
+    |(?P<operator>&&|\|\||\.\.[.<]|->|<<=|>>=|[-+*/%&|^]=|&(?:<<|>>|[-+*])(?=\s)|\+\+|--|[=!]==?|[<>]=|<<|>>|\?\?|[^\w\s])"""
+COMMENT = r"//[^\n]*|/\*.*?(?:\*/|\Z)"
+SWIFT = re.compile(r"(?P<skipped>" + COMMENT + r"""|^[ \t]*\#(?:if|else|elseif|endif|sourceLocation)\b[^\n]*)
+    |(?P<string>(?P<raw>\#*)\"{3}.*?\"{3}(?P=raw)|(?P<pounds>\#+)".*?"(?P=pounds)|"(?:[^"\\\n]|\\.)*"?)""" + COMMON, re.M | re.S | re.X)
+C = re.compile(r"(?P<skipped>" + COMMENT + r"""|^[ \t]*\#(?:[ \t]*define[ \t]+\w+|(?:\\.|[^\\\n])*))
+    |(?P<string>@?"(?:[^"\\\n]|\\.)*"?|'(?:[^'\\\n]|\\.)*'?)""" + COMMON, re.M | re.S | re.X)
+
+# The tokens of `steps`: one character each, the operators for themselves but for these.
+OPERAND, LOOP = "x", "w"
+STEPS = {"if": "i", "guard": "i", "else": "l", "while": LOOP, "repeat": LOOP, "do": LOOP, "for": LOOP, "switch": "s", "case": "k", "default": "k",
+         "return": "r", "throw": "t", "@throw": "t", "continue": "n"}
+UNREAD = frozenset("let var const static inline func class struct enum union typedef extension private internal public fileprivate open final override "
+                   "mutating nonmutating unsigned signed extern break in inout try".split())
+EQUALITY = frozenset(("==", "!=", "===", "!=="))
+ORDER = frozenset(("<", ">", "<=", ">="))
+# The words that `text` keeps; every other one is a name.
+KEPT = frozenset(STEPS) | UNREAD | frozenset("init self nil where as is sizeof void int BOOL id".split())
+
+Sequence = collections.namedtuple("Sequence", "tokens places")
+
+
+class Failure(Exception):
+    """The check itself could not run."""
+
+
+def lex(text, swift):
+    """(kind, spelling, start, end) of each token that is no comment and no preprocessor line; the body of a macro is read."""
+    tokens = []
+    for match in (SWIFT if swift else C).finditer(text):
+        kind = match.lastgroup
+        if kind in ("raw", "pounds"):
+            kind = "string"
+        if kind != "skipped":
+            tokens.append((kind, match.group(), match.start(), match.end()))
+    return tokens
+
+
+def read_text(tokens, text, swift, codes):
+    """Each token as it is written; `codes` gives a spelling its character."""
+    kept = [spelling if kind == "operator" or kind == "word" and spelling in KEPT else OPERAND for kind, spelling, _, _ in tokens]
+    for spelling in kept:
+        if spelling not in codes:
+            codes[spelling] = chr(0x100 + len(codes))
+    return Sequence("".join([codes[spelling] for spelling in kept]), [token[2] for token in tokens])
+
+
+def after_loop_header(tokens, index, swift):
+    """The index after the header of the `for` at `index`: its parentheses, in Swift what is before the body."""
+    depth = 0
+    index += 1
+    while index < len(tokens):
+        spelling = tokens[index][1]
+        if spelling == "{" and swift and depth == 0:
+            return index
+        if spelling in ("(", "[", "{"):
+            depth += 1
+        elif spelling in (")", "]", "}"):
+            depth -= 1
+            if depth == 0 and not swift:
+                return index + 1
+        index += 1
+    return index
+
+
+def read_steps(tokens, text, swift, codes):
+    """What the languages have in common."""
+    out, places = [], []
+
+    def put(step, place):
+        if step != OPERAND or not out or out[-1] != OPERAND:
+            out.append(step)
+            places.append(place)
+
+    index, in_guard, previous, previous_kind = 0, False, "", ""
+    while index < len(tokens):
+        kind, spelling, start, end = tokens[index]
+        following = tokens[index + 1][1] if index + 1 < len(tokens) else ""
+        operand_before = previous_kind not in ("", "operator") or previous in (")", "]")
+        before, after = previous, following
+        previous, previous_kind = spelling, kind
+        index += 1
+        if kind != "operator":
+            # After one of these a keyword is a label or a member.
+            step = STEPS.get(spelling) if before not in ("(", ",", ".", "->") else None
+            if step is None:
+                if spelling not in UNREAD:
+                    put(OPERAND, start)
+            elif spelling == "default" and after != ":" or spelling == "do" and swift:
+                pass
+            elif spelling == "else" and in_guard:
+                in_guard = False
+            else:
+                put(step, start)
+                in_guard = in_guard or spelling == "guard"
+                if spelling == "for" and (swift or after == "("):
+                    index = after_loop_header(tokens, index - 1, swift)
+                    previous, previous_kind = "", ""
+            continue
+        space_before, space_after = start == 0 or text[start - 1].isspace(), end == len(text) or text[end].isspace() or text[end] == "~"
+        # A prefix, a pointer's star and the brackets of type arguments are not spaced alike.
+        binary = operand_before and space_before == space_after
+        if spelling == "=" or spelling == "~":
+            put(spelling, start)
+        elif spelling in EQUALITY:
+            put("e", start)
+        elif spelling in ORDER:
+            if space_before and space_after:
+                put("c", start)
+        elif spelling in ("&&", "||"):
+            put("b", start)
+        elif spelling == "??" or spelling == "?" and (space_before and space_after or after == ":" and not swift):
+            put("q", start)
+        elif spelling in ("++", "--"):
+            put(spelling[0], start)
+            put("=", start)
+            put(OPERAND, start)
+        elif spelling in ("<<=", ">>=") or len(spelling) == 2 and spelling[0] in "+-*/%&|^" and spelling[1] == "=":
+            put("S" if spelling[0] in "<>" else spelling[0], start)
+            put("=", start)
+        elif spelling in ("<<", ">>", "&<<", "&>>"):
+            if binary:
+                put("S", start)
+        elif spelling in ("&+", "&-", "&*") or len(spelling) == 1 and spelling in "+-*/%&|^":
+            if binary:
+                put(spelling[-1], start)
+    return Sequence("".join(out), places)
+
+
+READERS = {"steps": read_steps, "text": read_text}
+
+
+def content(root, path):
+    """The text of the file, or of the file a link leads to."""
+    full = os.path.join(root, path)
+    if not os.path.isfile(full):
+        raise Failure("%s is not a file" % path)
+    try:
+        with open(full, encoding="utf-8", errors="replace") as file:
+            return file.read()
+    except OSError as error:
+        raise Failure("cannot read %s: %s" % (path, error.strerror))
+
+
+def sequences(root, paths, codes):
+    """For each reading, the sequence of each file."""
+    out = {reading.name: [] for reading in READINGS}
+    for path in paths:
+        text = content(root, path)
+        swift = path.lower().endswith(".swift")
+        tokens = lex(text, swift)
+        for reading in READINGS:
+            out[reading.name].append(READERS[reading.name](tokens, text, swift, codes))
+    return out
+
+
+def fingerprints(sequence, reading):
+    tokens, run = sequence.tokens, reading.run
+    return [tokens[i:i + run] for i in range(len(tokens) - run + 1)]
+
+
+def closest_stretches(ours, theirs, size, least):
+    """(number in common, start, start) of the first pair of stretches of `size` fingerprints that have the most in common, if more than `least`."""
+    shared = set(ours) & set(theirs)
+    ours = [mark if mark in shared else None for mark in ours]
+    theirs = [mark if mark in shared else None for mark in theirs]
+    best = None
+    for i in range(max(1, len(ours) - size + 1)):
+        wanted = set(ours[i:i + size]) - {None}
+        if len(wanted) <= least:
+            continue
+        inside, common = dict.fromkeys(wanted, 0), 0
+        for j, mark in enumerate(theirs):
+            if mark in inside:
+                inside[mark] += 1
+                common += inside[mark] == 1
+            if j >= size and theirs[j - size] in inside:
+                inside[theirs[j - size]] -= 1
+                common -= inside[theirs[j - size]] == 0
+            if common > least:
+                least = common
+                best = (common, i, max(0, j - size + 1))
+    return best
+
+
+def largest_shares(ours, theirs, reading, floor):
+    """For each sequence of `ours`, (share, index in `theirs`, start, start) of what is most like it, or None below the floor.
+
+    Every stretch of a file lies in one of its spans, two blocks of a stretch's length that follow
+    each other and overlap the next two by one block. Only two spans with enough fingerprints in
+    common are compared stretch by stretch."""
+    size = reading.stretch - reading.run + 1
+    least = math.ceil(round(floor * size, 6)) - 1
+    marks = [fingerprints(sequence, reading) for sequence in ours]
+    wanted = set().union(*marks)
+    spans, first_span, total = collections.defaultdict(list), [], 0
+    for sequence in theirs:
+        first_span.append(total)
+        for position, mark in enumerate(fingerprints(sequence, reading)):
+            if mark in wanted:
+                last = total + position // size
+                known = spans[mark]
+                if not known or known[-1] != last:
+                    if position >= size and (not known or known[-1] != last - 1):
+                        known.append(last - 1)
+                    known.append(last)
+        total += max(1, len(sequence.tokens) // size + 1)
+    out = []
+    for own in marks:
+        pairs = []
+        for start in range(0, max(1, len(own) - size), size):
+            common = collections.Counter()
+            for mark in set(own[start:start + 2 * size]):
+                common.update(spans.get(mark, ()))
+            pairs += [(-count, start, span) for span, count in common.items() if count > least]
+        best, most = None, least
+        for count, start, span in sorted(pairs):
+            if -count <= most:
+                break
+            other = bisect.bisect_right(first_span, span) - 1
+            offset = (span - first_span[other]) * size
+            their_marks = fingerprints(Sequence(theirs[other].tokens[offset:offset + 2 * size + reading.run - 1], None), reading)
+            found = closest_stretches(own[start:start + 2 * size], their_marks, size, most)
+            if found:
+                most = found[0]
+                best = (most / size, other, start + found[1], offset + found[2])
+        out.append(best)
+    return out
+
+
+def git(root, *arguments):
+    done = subprocess.run(["git", "-C", root] + list(arguments), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if done.returncode != 0:
+        raise Failure("git %s: %s" % (arguments[0], done.stderr.decode(errors="replace").strip()))
+    return [os.fsdecode(line) for line in done.stdout.split(b"\0") if line]
+
+
+def files_below(root, directory):
+    """The files of the directory, tracked or not ignored, that the working tree holds."""
+    gone = set(git(root, "ls-files", "-z", "--deleted", "--", directory))
+    return sorted(set(git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--", directory)) - gone)
+
+
+def changed_files(root):
+    base = git(root, "merge-base", "main", "HEAD")[0].strip()
+    return set(git(root, "diff", "--name-only", "--no-renames", "-z", base, "--") + git(root, "ls-files", "-z", "--others", "--exclude-standard"))
+
+
+def lines(root, path, sequence, start, reading):
+    """The lines of the stretch that begins at `start`."""
+    text = content(root, path)
+    last = min(start + reading.stretch, len(sequence.places)) - 1
+    return "%d-%d" % tuple(text.count("\n", 0, sequence.places[index]) + 1 for index in (start, last))
+
+
+def judge(root, mode):
+    ours = files_below(root, "Sources/")
+    if mode == "changed":
+        changed = changed_files(root)
+        if not any(path.startswith("ThirdParty/") or path == "tools/thirdparty-similarity" for path in changed):
+            ours = [path for path in ours if path in changed]
+    theirs = files_below(root, "ThirdParty/")
+    if not theirs:
+        raise Failure("no file under ThirdParty/ to compare with")
+    codes = {}
+    our_sequences = sequences(root, ours, codes)
+    their_sequences = sequences(root, theirs, codes) if ours else {}
+    found = []
+    for reading in READINGS if ours else ():
+        floor = LEAST_SHARE if mode == "shares" else reading.limit
+        own, others = our_sequences[reading.name], their_sequences[reading.name]
+        for path, sequence, best in zip(ours, own, largest_shares(own, others, reading, floor)):
+            if best:
+                share, other, start, other_start = best
+                found.append((reading.name, -share, "thirdparty-similarity: %s:%s and %s:%s have %.0f%% of their %s in common (limit %.0f%%)" % (
+                    path, lines(root, path, sequence, start, reading),
+                    theirs[other], lines(root, theirs[other], others[other], other_start, reading), 100 * share, reading.name, 100 * reading.limit)))
+    for _, _, said in sorted(found):
+        print(said)
+    if mode == "shares":
+        return 0
+    if found:
+        print("thirdparty-similarity: code of another project belongs in ThirdParty/<project>/, with its license and its record (ADR-0099)")
+        return 1
+    print("thirdparty-similarity: ok (%d files of Sources/, %d of ThirdParty/)" % (len(ours), len(theirs)))
+    return 0
+
+
+def main(arguments):
+    sys.stdout.reconfigure(errors="backslashreplace")
+    sys.stderr.reconfigure(errors="backslashreplace")
+    modes = {(): "changed", ("--all",): "all", ("--shares",): "shares"}
+    if tuple(arguments) not in modes:
+        print("usage: tools/thirdparty-similarity [--all | --shares]", file=sys.stderr)
+        return 2
+    try:
+        root = os.fsdecode(subprocess.run(["git", "rev-parse", "--show-toplevel"], stdout=subprocess.PIPE, check=True).stdout.rstrip(b"\n"))
+        return judge(root, modes[tuple(arguments)])
+    except (Failure, OSError, subprocess.CalledProcessError) as error:
+        print("thirdparty-similarity: %s" % error, file=sys.stderr)
+        return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

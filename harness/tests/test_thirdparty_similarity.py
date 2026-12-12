@@ -1,0 +1,363 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of tools/thirdparty-similarity, run by `make check` (tools/check). The files of
+thirdparty_similarity/ are Nashi's own; each test puts them in a repository of its own, below
+Sources/ or ThirdParty/. One test judges all of this tree,
+so that a limit main does not meet fails."""
+import importlib.machinery
+import importlib.util
+import os
+import re
+import resource
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+sys.dont_write_bytecode = True
+TESTS = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(TESTS))
+FIXTURES = os.path.join(TESTS, "thirdparty_similarity")
+TOOL = os.path.join(ROOT, "tools", "thirdparty-similarity")
+CHECK = os.path.join(ROOT, "tools", "check")
+
+
+def load(path):
+    loader = importlib.machinery.SourceFileLoader(os.path.basename(path).replace("-", "_"), path)
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(module)
+    return module
+
+
+tool = load(TOOL)
+STEPS, TEXT = tool.READINGS
+
+
+def fixture(name):
+    with open(os.path.join(FIXTURES, name), encoding="utf-8") as file:
+        return file.read()
+
+
+def steps(text, swift):
+    return tool.read_steps(tool.lex(text, swift), text, swift, {}).tokens
+
+
+class Repository(unittest.TestCase):
+    """A repository with the two files of another project below ThirdParty/ on main, and a branch."""
+
+    def setUp(self):
+        made = tempfile.TemporaryDirectory()
+        self.addCleanup(made.cleanup)
+        self.root = os.path.join(os.path.realpath(made.name), "re po")
+        self.env = {
+            "PATH": os.environ["PATH"], "HOME": made.name, "LC_ALL": "C.UTF-8", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+            "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.invalid", "GIT_COMMITTER_NAME": "t", "GIT_COMMITTER_EMAIL": "t@example.invalid"}
+        os.mkdir(self.root)
+        self.git("init", "-q", "-b", "main")
+        self.put("ThirdParty/intervals/interval-list.mm", fixture("interval-list.mm"))
+        self.put("ThirdParty/wrap/Sources/LineWrapper.swift", fixture("LineWrapper.swift"))
+        self.put("Sources/Own/Kept.swift", fixture("OwnWay.swift"))
+
+    def branch(self):
+        """Commits what is there on main and starts the change."""
+        self.commit()
+        self.git("checkout", "-q", "-b", "item/x")
+
+    def commit(self):
+        self.git("add", "--", "Sources", "ThirdParty")
+        self.git("commit", "-q", "-m", "x")
+
+    def git(self, *arguments):
+        done = subprocess.run(["git", "-C", self.root] + list(arguments), env=self.env, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+
+    def put(self, path, text):
+        full = os.path.join(self.root, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8") as file:
+            file.write(text)
+
+    def run_tool(self, *arguments, **environment):
+        return subprocess.run([sys.executable, "-B", TOOL] + list(arguments), cwd=self.root, env=dict(self.env, **environment), capture_output=True, text=True)
+
+    def assert_passes(self, files):
+        done = self.run_tool()
+        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "thirdparty-similarity: ok (%d files of Sources/, 2 of ThirdParty/)\n" % files, ""))
+
+    def assert_fails(self, *expected):
+        """Fails with one line for each (file, file of ThirdParty/, reading), and returns the shares."""
+        done = self.run_tool()
+        self.assertEqual((done.returncode, done.stderr), (1, ""), done.stdout)
+        said = done.stdout.splitlines()
+        self.assertIn("ThirdParty/<project>/", said.pop())
+        matches = [re.fullmatch(r"thirdparty-similarity: (.+):\d+-\d+ and (.+):\d+-\d+ have (\d+)% of their (\w+) in common \(limit \d+%\)", line) for line in said]
+        self.assertNotIn(None, matches, done.stdout)
+        self.assertEqual([match.group(1, 2, 4) for match in matches], list(expected))
+        return [int(match.group(3)) for match in matches]
+
+    def assert_cannot_run(self, message):
+        done = self.run_tool()
+        self.assertEqual((done.returncode, done.stdout), (2, ""))
+        self.assertRegex(done.stderr, r"\Athirdparty-similarity: " + message)
+
+
+class FixtureTest(Repository):
+    def test_a_function_written_again_step_for_step_fails(self):
+        self.branch()
+        self.put("Sources/Own/StepForStep.swift", fixture("StepForStep.swift"))
+        share, = self.assert_fails(("Sources/Own/StepForStep.swift", "ThirdParty/intervals/interval-list.mm", "steps"))
+        self.assertGreaterEqual(share, 90)
+
+    def test_a_function_with_its_names_changed_fails(self):
+        self.branch()
+        self.put("Sources/Own/NamesChanged.swift", fixture("NamesChanged.swift"))
+        shares = self.assert_fails(("Sources/Own/NamesChanged.swift", "ThirdParty/wrap/Sources/LineWrapper.swift", "steps"),
+                                   ("Sources/Own/NamesChanged.swift", "ThirdParty/wrap/Sources/LineWrapper.swift", "text"))
+        self.assertEqual(shares[1], 100)
+
+    def test_the_lines_named_are_those_of_the_function(self):
+        self.branch()
+        self.put("Sources/Own/NamesChanged.swift", fixture("NamesChanged.swift"))
+        line = [line for line in self.run_tool().stdout.splitlines() if "their text" in line][0]
+        first, last, other_first, other_last = map(int, re.search(r":(\d+)-(\d+) and .*?:(\d+)-(\d+) have", line).groups())
+        ours, theirs = fixture("NamesChanged.swift").splitlines(), fixture("LineWrapper.swift").splitlines()
+        start, end = next(i for i, text in enumerate(ours, 1) if "func breakUp" in text), next(i for i, text in enumerate(ours, 1) if "return rows" in text)
+        self.assertTrue(start <= first < last <= end, line)
+        start, end = next(i for i, text in enumerate(theirs, 1) if "func wrap" in text), next(i for i, text in enumerate(theirs, 1) if "return lines" in text)
+        self.assertTrue(start <= other_first < other_last <= end, line)
+
+    def test_the_same_job_by_other_steps_passes(self):
+        self.branch()
+        self.put("Sources/Own/OwnWay.swift", fixture("OwnWay.swift"))
+        self.assert_passes(1)
+
+    def test_a_copy_inside_a_long_file_fails(self):
+        self.branch()
+        own = fixture("OwnWay.swift")
+        self.put("Sources/Own/Long.swift", own * 20 + fixture("StepForStep.swift") + own * 20)
+        self.assert_fails(("Sources/Own/Long.swift", "ThirdParty/intervals/interval-list.mm", "steps"))
+
+    def test_the_same_input_gives_the_same_answer(self):
+        self.branch()
+        for name in ("NamesChanged.swift", "StepForStep.swift", "OwnWay.swift"):
+            self.put("Sources/Own/" + name, fixture(name))
+        for mode, status in (((), 1), (("--shares",), 0)):
+            answers = [(done.returncode, done.stdout, done.stderr) for done in (self.run_tool(*mode, PYTHONHASHSEED=seed) for seed in ("0", "1", "2", "77"))]
+            self.assertEqual(answers[0][0], status)
+            self.assertIn("StepForStep.swift", answers[0][1])
+            self.assertEqual(answers, answers[:1] * 4)
+
+
+class ChangeTest(Repository):
+    COPY = ("Sources/Own/Copy.swift", "ThirdParty/intervals/interval-list.mm", "steps")
+
+    def test_a_file_the_change_leaves_alone_is_not_judged(self):
+        self.put("Sources/Own/Copy.swift", fixture("StepForStep.swift"))
+        self.branch()
+        self.put("Sources/Own/Other.swift", "let a = 1\n")
+        self.assert_passes(1)
+        self.assertEqual(self.run_tool("--all").returncode, 1)
+
+    def test_no_change_passes(self):
+        self.branch()
+        self.assert_passes(0)
+
+    def test_a_committed_a_modified_and_a_moved_file_are_judged(self):
+        self.put("Sources/Own/Copy.swift", fixture("StepForStep.swift"))
+        self.branch()
+        self.put("Sources/Own/Copy.swift", fixture("StepForStep.swift") + "// more\n")
+        self.assert_fails(self.COPY)
+        self.commit()
+        self.assert_fails(self.COPY)
+        self.git("checkout", "-q", "main")
+        self.git("checkout", "-q", "-b", "item/y")
+        self.git("mv", "Sources/Own/Copy.swift", "Sources/Own/Moved.swift")
+        self.assert_fails(("Sources/Own/Moved.swift",) + self.COPY[1:])
+
+    def test_a_deleted_file_is_not_judged(self):
+        self.put("Sources/Own/Copy.swift", fixture("StepForStep.swift"))
+        self.branch()
+        os.remove(os.path.join(self.root, "Sources/Own/Copy.swift"))
+        self.assert_passes(0)
+
+    def test_a_change_of_thirdparty_judges_every_file(self):
+        self.put("Sources/Own/Copy.swift", fixture("StepForStep.swift"))
+        os.remove(os.path.join(self.root, "ThirdParty/intervals/interval-list.mm"))
+        self.branch()
+        self.put("ThirdParty/intervals/interval-list.mm", fixture("interval-list.mm"))
+        self.assert_fails(self.COPY)
+
+    def test_a_file_outside_sources_is_not_judged(self):
+        self.branch()
+        self.put("docs/Copy.swift", fixture("StepForStep.swift"))
+        self.assert_passes(0)
+
+
+class EntryTest(Repository):
+    def test_the_kind_of_name_does_not_hide_a_file(self):
+        self.branch()
+        for path in ("Sources/Own/.Hidden.swift", "Sources/Own/A B\né.SWIFT"):
+            with self.subTest(path=path):
+                self.put(path, fixture("StepForStep.swift"))
+                done = self.run_tool()
+                self.assertEqual(done.returncode, 1)
+                self.assertIn(path, done.stdout)
+                os.remove(os.path.join(self.root, path))
+
+    def test_a_file_of_no_known_language_is_judged(self):
+        self.branch()
+        self.put("Sources/Own/intervals.txt", fixture("interval-list.mm"))
+        self.assert_fails(("Sources/Own/intervals.txt",) + ChangeTest.COPY[1:], ("Sources/Own/intervals.txt", ChangeTest.COPY[1], "text"))
+
+    def test_a_link_is_judged_by_what_it_leads_to(self):
+        self.branch()
+        link = os.path.join(self.root, "Sources/Own/Link.mm")
+        os.symlink("../../ThirdParty/intervals/interval-list.mm", link)
+        self.assert_fails(("Sources/Own/Link.mm",) + ChangeTest.COPY[1:], ("Sources/Own/Link.mm", ChangeTest.COPY[1], "text"))
+        for target in ("nowhere.mm", "../Own"):
+            with self.subTest(target=target):
+                os.remove(link)
+                os.symlink(target, link)
+                self.assert_cannot_run("Sources/Own/Link.mm is not a file$")
+
+    def test_what_is_no_file_stops_the_check(self):
+        self.branch()
+        self.put("Sources/Own/Other.swift", "let a = 1\n")
+        path = os.path.join(self.root, "ThirdParty/intervals/interval-list.mm")
+        os.remove(path)
+        os.mkfifo(path)
+        self.assert_cannot_run("ThirdParty/intervals/interval-list.mm is not a file$")
+
+    def test_bytes_that_are_no_text_are_read(self):
+        self.branch()
+        with open(os.path.join(self.root, "Sources/Own/Bytes.swift"), "wb") as file:
+            file.write(b"\xff\xfe\x00 \"" + fixture("StepForStep.swift").encode())
+        self.assert_fails(("Sources/Own/Bytes.swift",) + ChangeTest.COPY[1:])
+
+    def test_nothing_to_compare_with_stops_the_check(self):
+        self.branch()
+        shutil.rmtree(os.path.join(self.root, "ThirdParty"))
+        self.assert_cannot_run("no file under ThirdParty/")
+
+    def test_a_repository_without_main_stops_the_check(self):
+        self.branch()
+        self.git("branch", "-D", "main")
+        self.assert_cannot_run("git merge-base: ")
+
+    def test_a_place_that_is_no_repository_stops_the_check(self):
+        shutil.rmtree(os.path.join(self.root, ".git"))
+        done = self.run_tool()
+        self.assertEqual((done.returncode, done.stdout), (2, ""))
+        self.assertIn("thirdparty-similarity: ", done.stderr)
+
+    def test_unknown_arguments_are_refused(self):
+        for arguments in (["--bogus"], ["--all", "--shares"], ["Sources/Own/Kept.swift"]):
+            with self.subTest(arguments=arguments):
+                done = self.run_tool(*arguments)
+                self.assertEqual((done.returncode, done.stdout), (2, ""))
+                self.assertIn("usage: ", done.stderr)
+
+
+class MeasureTest(unittest.TestCase):
+    @staticmethod
+    def sequence(first, count):
+        """`count` tokens that are all different."""
+        return "".join(chr(0x4E00 + first + i) for i in range(count))
+
+    def share(self, ours, theirs, reading, floor=None):
+        best, = tool.largest_shares([tool.Sequence(ours, None)], [tool.Sequence(theirs, None)], reading, reading.limit if floor is None else floor)
+        return best
+
+    def test_the_limits(self):
+        """32 of the 53 fingerprints of a stretch of steps, 52 of the 65 of a stretch of text."""
+        for reading, size, needed in ((STEPS, 53, 32), (TEXT, 65, 52)):
+            tokens = needed + reading.run - 1
+            same = self.sequence(0, tokens)
+            ours = same + self.sequence(1000, 100)
+            best = self.share(ours, self.sequence(2000, 100) + same + self.sequence(3000, 100), reading)
+            self.assertEqual(best[0], needed / size)
+            self.assertIsNone(self.share(ours, self.sequence(2000, 100) + same[:-1] + self.sequence(3000, 100), reading))
+
+    def test_a_stretch_is_found_wherever_it_lies(self):
+        for reading in tool.READINGS:
+            same = self.sequence(0, reading.stretch)
+            for before in range(0, 2 * reading.stretch + 2, 7):
+                for other in range(0, 2 * reading.stretch + 2, 11):
+                    best = self.share(self.sequence(1000, before) + same + self.sequence(2000, 5), self.sequence(3000, other) + same, reading)
+                    self.assertEqual(best, (1.0, 0, before, other))
+
+    def test_a_repeated_fingerprint_counts_once(self):
+        table = "xk" * 200
+        self.assertEqual(tool.largest_shares([tool.Sequence(table, None)], [tool.Sequence(table, None)], STEPS, 0.01)[0][0], 2 / 53)
+
+    def test_what_the_files_share_far_apart_is_not_added(self):
+        first, second = self.sequence(0, 30), self.sequence(100, 30)
+        theirs = first + self.sequence(2000, 200) + second
+        self.assertEqual(self.share(first + second, theirs, STEPS, 0.2)[0], 23 / 53)
+
+    def test_files_shorter_than_a_stretch(self):
+        for text in ("", "x", self.sequence(0, STEPS.run - 1)):
+            self.assertIsNone(self.share(text, self.sequence(0, 300), STEPS))
+            self.assertIsNone(self.share(self.sequence(0, 300), text, STEPS))
+        short = self.sequence(0, 39)
+        self.assertEqual(self.share(short, short, STEPS), (32 / 53, 0, 0, 0))
+
+
+class ReadingTest(unittest.TestCase):
+    def test_the_languages_have_their_steps_in_common(self):
+        for c, swift, expected in (
+                ("int total = a->count;", "let total: Int = a.count", "x=x"),
+                ("n++;", "n += 1", "x+=x"),
+                ("if (!p || n >= 3) return NULL;", "if p == nil || n >= 3 { return nil }", None),
+                ("if (a > b) { return a; } else return b;", "if a > b { return a } else { return b }", "ixcxrxlrx"),
+                ("if (n == 0) return; x = 1;", "guard n == 0 else { return }\nx = 1", "ixexrx=x"),
+                ("for (size_t i = 0; i < n; i++) { s += v[i]; }", "for i in 0..<n { s += v[i] }", "wx+=x"),
+                ("while (x & (1 << (y % 8)))", "while x & (1 << (y % 8))", "wx&xSx%x"),
+                ("switch (c) { case 'a': return 1; default: return 2; }", "switch c { case \"a\": return 1\ndefault: return 2 }", "sxkxrxkrx"),
+                ("Node *node = *list; *list = node->next; f(&node);", "var node = list\nlist = node.next\nf(&node)", "x=x=x"),
+                ("[self add:a to:b];", "add(a, to: b)", "x"),
+                ("return a ? b : -c;", "return a ? b : -c", "rxqx"),
+                ("x = y &~ z;", "x = y & ~z", "x=x&~x"),
+                ("std::map<int, id> m = x;", "let m: [Int: Any?] = x", "x=x")):
+            with self.subTest(c=c):
+                if expected is None:
+                    self.assertEqual((steps(c, False), steps(swift, True)), ("ixbxcxrx", "ixexbxcxrx"))
+                else:
+                    self.assertEqual((steps(c, False), steps(swift, True)), (expected, expected))
+
+    def test_a_label_is_no_keyword(self):
+        self.assertEqual(steps("func entry(for key: K) -> V { if a < b { return c } }", True), "xixcxrx")
+        self.assertEqual(steps("f(a, default: 1, in: .default)", True), "x")
+
+    def test_what_is_no_code_is_not_read(self):
+        self.assertEqual(steps("#if os(Linux)\n// a = b\n/* c = d\n e = f */ g = h\n#endif\n", True), "x=x")
+        self.assertEqual(steps("#include <a.h>\n#define LOW(x) \\\n  ((x) % 8)\n// a = b\n@import Foundation;", False), "x%x")
+        self.assertEqual(steps("a = \"if b == c // \\\" d\" + #\"\\\"#\n+ \"\"\"\n x = y \" z\n\"\"\"\nreturn", True), "x=x+x+xr")
+        self.assertEqual(steps("a = @\"if b\" + 'c' + \"\\\\\";\nreturn 1'000;", False), "x=x+x+xrx")
+
+    def test_what_does_not_end_is_read_to_its_end(self):
+        self.assertEqual(steps("a = \"b = c\nd = e", True), "x=x=x")
+        self.assertEqual(steps("a = 'b = c\nd = e", False), "x=x=x")
+        self.assertEqual(steps("a = b /* c = d", False), "x=x")
+        self.assertEqual(steps("for (a; b", False), "w")
+        self.assertEqual(steps("for a in b", True), "w")
+
+
+class TreeTest(unittest.TestCase):
+    def test_every_file_of_sources_passes_in_time(self):
+        """All of Sources/ is a change of more than 50 files; the seconds are the processor's, which other work does not add to."""
+        before = resource.getrusage(resource.RUSAGE_CHILDREN)
+        done = subprocess.run([sys.executable, "-B", TOOL, "--all"], cwd=ROOT, capture_output=True, text=True)
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        self.assertEqual((done.returncode, done.stderr), (0, ""), done.stdout)
+        files = int(re.fullmatch(r"thirdparty-similarity: ok \((\d+) files of Sources/, \d+ of ThirdParty/\)\n", done.stdout).group(1))
+        self.assertGreaterEqual(files, 50)
+        self.assertLess(after.ru_utime + after.ru_stime - before.ru_utime - before.ru_stime, 20)
+
+    def test_make_check_always_runs_it(self):
+        self.assertIn("tools/thirdparty-similarity", load(CHECK).LINT)
+
+
+if __name__ == "__main__":
+    unittest.main()
