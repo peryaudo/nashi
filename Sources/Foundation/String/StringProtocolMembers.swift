@@ -443,7 +443,7 @@ extension StringProtocol {
 
     /// The first occurrence of `aString` inside the range, or nil: without a locale as
     /// swift-foundation searches (StringUnlocalizedComparison.swift); with one as the string
-    /// class finds it, with the locale's case where it is Turkish or Azerbaijani; with
+    /// class finds it, with the same locale casing as folding; with
     /// `regularExpression` as an ICU regular expression.
     public func range<T>(of aString: T, options mask: String.CompareOptions = [], range searchRange: Range<Self.Index>? = nil,
                          locale: Locale? = nil) -> Range<Self.Index>? where T: StringProtocol {
@@ -507,11 +507,13 @@ extension String {
 
 // MARK: Engines
 
-/// Whether the locale's language is Turkish or Azerbaijani, which have the Turkic casing of the
-/// letter i (_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale in CFString.c).
+/// Turkic casing follows the language code prefix, including in three-letter codes
+/// (docs/spec/Foundation/String.md, E18).
 private func isTurkic(_ locale: Locale) -> Bool {
-    let language = locale.language.languageCode?.identifier
-    return language == "tr" || language == "az"
+    guard let language = locale.language.languageCode?.identifier else {
+        return false
+    }
+    return language.hasPrefix("tr") || language.hasPrefix("az")
 }
 
 /// Where a comparison with a locale begins in a text when the difference was found at

@@ -712,7 +712,8 @@ resolves to there:
     (static), `inverted` and `contains(_:)` (iOS 8.0). Pages, fetched 2026-12-08, each at
     `https://developer.apple.com/documentation/foundation/characterset/<name in lowercase>`:
     the six URL sets are the characters a URL allows in the query, path, user, password, host
-    and fragment component; `alphanumerics` is the general categories L*, M* and N*; `newlines`
+    and fragment component. The page gives L*, M* and N* for `alphanumerics`, but the
+    simulator excludes the Todhri letters (Y5). `newlines`
     is the newline characters (the page's list of them did not survive the page's rendering);
     `inverted` is a copy holding every character the receiver does not; `contains(_:)` tells
     whether the set holds a scalar.
@@ -827,7 +828,7 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   characters and two for the emoji (`data_lossy_windows_1252`). See E15 for Japanese encodings.
 - E7. With `tr_TR`, capital I folds to dotless small i and a case-insensitive search for U+0131
   finds the I at UTF-16 offset 1 of `"DIYARBAKIR"`; with `en_US` and without a locale it does neither
-  (`folding_locale_turkish`, `range_locale_turkish`); which other locales do so is X8.
+  (`folding_locale_turkish`, `range_locale_turkish`). See E18 for other language codes.
   Both ä and å sort after z with no locale or with `sv_SE`, and before z with `en_US`
   (`compare_locale_swedish_a_umlaut`, `compare_locale_swedish_a_ring`). With `de_DE`,
   ä sorts before z (`compare_locale`).
@@ -865,8 +866,11 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   Oracle answers: the simulator contradicts the signed reading. With `en_US`, `%u` of
   `-1 as Int32` and `%lu` of `UInt.max` are both written `18,446,744,073,709,551,615`, grouped
   by the locale; `%u` of `7 as Int32` is `7`; without a locale `%u` of `-1 as Int32` is
-  `4294967295` (`format_locale_unsigned_negative`). Nashi reads the argument as signed at the
-  size the modifier names and formats those 64 bits as unsigned.
+  `4294967295` (`format_locale_unsigned_negative`).
+  With `en_US`, both `%hu` and `%hhu` write `-1` as `18,446,744,073,709,551,615` and
+  `-2` as `18,446,744,073,709,551,614`. With arguments 65537 and 257 respectively they
+  write `1 1` (all arguments `Int32`, `format_locale_short_unsigned`). Nashi truncates
+  to the modifier's width, sign-extends to 64 bits and formats those bits as unsigned.
 - E12. (first listed as X10) `maximumLengthOfBytes(using:)` for Shift JIS and Windows Latin 1:
   Nashi first took the length in UTF-16 code units, the default of
   `CFStringGetMaximumSizeForEncoding` in `CFString.c`.
@@ -927,6 +931,10 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (`folding_locale_turkish_capital_dot`, `folding_locale_turkish_i_combining_dot`).
   With `az_AZ` and `az`, `I` folds to U+0131 and U+0130 to `i`. With `az_Latn_AZ`, `I` also
   folds to U+0131 (`folding_locale_azerbaijani`).
+  For `tr`, `trv_TW`, `azb_IR`, `az` and `az_Latn_AZ`, case-insensitive folding maps
+  `I` to U+0131. For `tk` it gives U+0069 (`folding_locale_turkic_codes`, formerly X8).
+  The three-letter codes rule out exact language-code matching. Nashi applies Turkic
+  casing when the language code starts with `tr` or `az`.
 - E19. The Mac OS Roman tables cover every single byte (`macOSRoman_decode_single_bytes`)
   and BMP scalar (`macOSRoman_encode_scalars_0000_02ff`, `macOSRoman_encode_scalars_0300_ffff`).
   Both `é` and `e\u{301}` encode as byte 142, and U+20AC as 219. Strict encoding returns nil
@@ -964,16 +972,12 @@ assumes least, and the probe that would settle it:
 - X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
-  `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
+  `CFUniChar.c`), `alphanumerics` follows Y5, and `inverted` takes the complement, a
   lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
-- X8. Beyond the examples in E7 and E18, Nashi applies Turkic casing when the language code
-  is `tr` or `az`, the languages named by `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale`
-  in `CFString.c`. This excludes `trv_TW` and `azb_IR`. A probe recording
-  `"I".folding(options: .caseInsensitive, locale:)` for `tr`, `trv_TW` and `azb_IR` settles it. Probe: `folding_locale_turkic_codes`.
-- X9. The rest of E11: whether `%hu` or `%hhu` of a negative argument with a locale is also
-  2^64 - 1 or the value at its own size; a probe recording
-  `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
-  settles it. Probe: `format_locale_short_unsigned`.
+- X8. Nashi uses E18's prefix rule for localized comparison and search as well as folding,
+  following the shared locale handling in Core Foundation's `CFString.c`. To check those
+  operations for three-letter codes, compare `"I"` with `"ı"` and search for `"ı"` in
+  `"I"` with `.caseInsensitive` under `trv_TW` and `azb_IR`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -1023,18 +1027,20 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   whether a `:` after a `/` is escaped). No set leaves a character above U+007F as it is
   (`percent_set_high_<set>`, which record an empty `allowed` for every set).
 
-`CharacterSet.alphanumerics` is recorded over U+0000 to U+FFFF (`characterSet_alphanumerics_whole_bmp`)
-and over an astral sample including the Todhri letters U+105C0 to U+105F3
-(`characterSet_alphanumerics_astral_sample`), as Y3 does for `newlines` (R68).
+- Y5. `CharacterSet.alphanumerics.contains(_:)` agrees with the target's `letters` plus
+  the number categories Nd, Nl and No for every BMP scalar
+  (`characterSet_alphanumerics_whole_bmp`). Of U+105B8 through U+105F8, only U+105B8,
+  U+105B9, U+105BB and U+105BC are members. This leaves out all the Todhri letters
+  U+105C0 through U+105F3 despite their category Lo, as `letters` does
+  (`docs/spec/Foundation/NSString.md`, A38, O-Y). U+10000, U+1D7CE and U+20000 are
+  members. U+1F600, U+E0001 and U+10FFFF are absent
+  (`characterSet_alphanumerics_astral_sample`).
 
 Not probed (target declarations): `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
 
-Not probed (alphanumerics and the Todhri letters): whether `alphanumerics` holds U+105C0 to
-U+105F3, which the target's `letters` leaves out though Unicode 16.0 makes them Lo
-(`docs/spec/Foundation/NSString.md`, A38, O-Y; that run recorded `letters`, `decimalDigits` and
-`whitespaces` only). Nashi takes `alphanumerics` as `letters` with the categories N*, so that
-`letters` stays inside it, and leaves them out. A probe recording, for each scalar of U+105C0 to
-U+105F3, whether `"<scalar>".rangeOfCharacter(from: .alphanumerics)` is nil settles it.
+Not probed (alphanumerics): Nashi uses the same rule for the remaining supplementary
+scalars. Recording `CharacterSet.alphanumerics.contains(_:)` for every scalar above
+U+FFFF outside the Y5 sample would check this.
