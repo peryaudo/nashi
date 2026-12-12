@@ -7,7 +7,8 @@
 Serves one page on --host (./dev passes 0.0.0.0, so that the human reads it from another machine
 on the network) and the JSON behind it at /api/data. Read-only: it reads the transcripts of
 this repository's sessions (Claude Code's and Codex's), the logs of the flows and /proc, and writes
-only its utilization samples under ~/.cache/nashi-profiler/.
+only its utilization samples under ~/.cache/nashi-profiler/. When this file changes, the server
+checks that the edit compiles before restarting in place. Open pages reload on their next poll.
 
 Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
   <session>.jsonl                                       a session: the supervisor, or a worker that
@@ -78,12 +79,17 @@ import glob
 import json
 import os
 import re
+import sys
 import threading
 import time
 from datetime import datetime
+from hashlib import sha256
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = Path(os.path.abspath(__file__))
+VERSION = sha256(SCRIPT.read_bytes()).hexdigest()
+ROOT = str(SCRIPT.parent.parent)
 CACHE = os.path.expanduser("~/.cache/nashi-profiler")
 SAMPLE_S, WINDOW_S, EXPIRY_S, RUNNING_S = 5, 24 * 3600, 300, 360
 CATS = ["llm", "wait", "build", "test", "oracle", "other"]
@@ -563,7 +569,7 @@ class Profiler:
                             mine[k] += v
             loops.sort(key=lambda loop: loop["start"], reverse=True)
             total["util"] = self.machine.average(since, now)
-            return {"now": now, "total": total,
+            return {"version": VERSION, "now": now, "total": total,
                     "planner": self.summary("planner (started by the dispatcher)", planners, now, since),
                     "console": self.summary("console (supervisor session)", console, now, since),
                     "loops": loops, "machine": self.machine.series()}
@@ -666,17 +672,55 @@ function strip(d){
   const last=d.machine[d.machine.length-1];
   if(last)out+=`<rect x="0" y="0" width="1000" height="90" fill="transparent"><title>now: CPU ${last[1]}%, memory ${last[2]}%</title></rect>`;
   document.getElementById("strip").innerHTML=out}
+const VERSION="@VERSION@";
 const OPEN=new Set();
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
 async function tick(){
-  try{const d=await (await fetch("/api/data")).json();strip(d);
+  try{const d=await (await fetch("/api/data")).json();
+    if(d.version!==VERSION)return location.reload();
+    strip(d);
     document.getElementById("total").innerHTML=row(d.total)+row(d.planner)+row(d.console);
     document.getElementById("loops").innerHTML=d.loops.map(row).join("")||'<div class="dim">no loops in the last 24 hours</div>';
   }catch(e){}
   setTimeout(tick,5000)}
 tick();
 </script></body></html>
-"""
+""".replace("@VERSION@", VERSION)
+
+
+class ProfilerServer(ThreadingHTTPServer):
+    seen = VERSION
+    pending = False
+    next_check = 0
+
+    def service_actions(self):
+        # serve_forever calls this both between requests and on idle polls.
+        now = time.monotonic()
+        if now < self.next_check:
+            return
+        self.next_check = now + 0.5
+        try:
+            if not SCRIPT.is_file():
+                return
+            source = SCRIPT.read_bytes()
+            version = sha256(source).hexdigest()
+            # Wait for a stable edit, then check it once, even if it fails.
+            if version != self.seen:
+                self.seen = version
+                self.pending = version != VERSION
+                return
+            if not self.pending:
+                return
+            if not source.strip():
+                raise SyntaxError("empty script")
+            compile(source, str(SCRIPT), "exec")
+            if SCRIPT.is_file() and SCRIPT.read_bytes() == source:
+                os.execv(sys.executable, [sys.executable, *sys.argv])
+        except (SyntaxError, ValueError, OverflowError, RecursionError) as error:
+            self.pending = False
+            print(f"profiler: keeping current code: {error}", file=sys.stderr, flush=True)
+        except OSError as error:
+            print(f"profiler: cannot reload {SCRIPT}: {error}", file=sys.stderr, flush=True)
 
 
 def main():
@@ -708,7 +752,7 @@ def main():
         def log_message(self, *_):
             pass
 
-    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    server = ProfilerServer((args.host, args.port), Handler)
     print(f"profiler: http://{args.host}:{args.port}/", flush=True)
     try:
         server.serve_forever()

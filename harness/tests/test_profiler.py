@@ -1,15 +1,23 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of tools/profiler loop, planner and console totals, run by `make check`: the worker
+"""Tests of tools/profiler restarts and loop, planner and console totals, run by `make check`.
+The restart tests run a temporary copy with an isolated home. The totals use the worker
 sessions harness/agent-run starts (Claude Code's transcripts and Codex's rollout files) and the
 commands harness/run-flow runs itself (its log), each from files written here in the shape the
 programs write them (the Codex lines are cut from a rollout of codex-cli 0.177.1)."""
 import importlib.util
 import json
 import os
+import select
+import signal
+import socket
+import subprocess
+import sys
 import tempfile
 import unittest
+from http.client import HTTPConnection
 from importlib.machinery import SourceFileLoader
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -54,6 +62,121 @@ def rollout(cwd, task, model="gpt-6.3-astra"):
 
 
 TASK = "You work in the Nashi repository.\n\n# Your role (nashi-implementer)\n\nImplement.\n\n# Task\n\nDo the item.\nITEM: %s\n" % ITEM
+
+
+class ScriptPath(unittest.TestCase):
+    def test_only_the_script_path_resolving_to_a_regular_file_is_read(self):
+        module = load()
+        server = object.__new__(module.ProfilerServer)
+        with tempfile.TemporaryDirectory() as root:
+            script = module.SCRIPT = Path(root) / "profiler"
+            for name in (".profiler", "Profiler", "profiler.new"):
+                (Path(root) / name).write_text("pass")
+            with patch.object(Path, "read_bytes", autospec=True, return_value=b"pass") as read:
+                with patch.object(module.time, "monotonic", side_effect=range(5)):
+                    server.service_actions()
+                    script.mkdir()
+                    server.service_actions()
+                    script.rmdir()
+                    os.mkfifo(script)
+                    server.service_actions()
+                    script.unlink()
+                    script.symlink_to("missing")
+                    server.service_actions()
+                    read.assert_not_called()
+                    script.unlink()
+                    script.symlink_to("profiler.new")
+                    server.service_actions()
+                    read.assert_called_once_with(script)
+
+
+class Restart(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        home = Path(tmp.name)
+        self.script = home / "repo/tools/profiler"
+        self.script.parent.mkdir(parents=True)
+        self.source = (Path(ROOT) / "tools/profiler").read_text()
+        self.script.write_text(self.source)
+        self.host = "127.0.0.1"
+        with socket.socket() as sock:
+            sock.bind((self.host, 0))
+            self.port = sock.getsockname()[1]
+        self.argv = [str(self.script), "--host", self.host, "--port", str(self.port)]
+        for name in ("projects", "codex", "state"):
+            directory = home / (name + " data")
+            directory.mkdir()
+            self.argv.extend(["--" + name + "-dir", str(directory)])
+        self.server = subprocess.Popen([sys.executable, *self.argv], cwd=home, env=dict(os.environ, HOME=str(home)),
+                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, bufsize=0)
+        self.addCleanup(self.server.stdout.close)
+        self.addCleanup(self.stop)
+        self.banner = f"profiler: http://{self.host}:{self.port}/"
+        self.assertEqual(self.log_line(), self.banner)
+        self.page, self.version = self.served()
+
+    def stop(self):
+        self.server.terminate()
+        self.assertEqual(self.server.wait(timeout=5), -signal.SIGTERM)
+
+    def log_line(self):
+        ready, _, _ = select.select([self.server.stdout], [], [], 10)
+        self.assertTrue(ready, "profiler did not report the edit")
+        return self.server.stdout.readline().decode().rstrip()
+
+    def get(self, path):
+        connection = HTTPConnection(self.host, self.port, timeout=3)
+        try:
+            connection.request("GET", path)
+            response = connection.getresponse()
+            self.assertEqual(response.status, 200)
+            return response.read().decode()
+        finally:
+            connection.close()
+
+    def served(self):
+        page = self.get("/")
+        version = json.loads(self.get("/api/data"))["version"]
+        self.assertTrue(version)
+        return page, version
+
+    def page_action(self, page):
+        # Run the page's first poll with the response the live server now gives it.
+        browser = """
+const data=JSON.parse(require("fs").readFileSync(0,"utf8"));
+const document={addEventListener(){},getElementById(){return {}}};
+const fetch=async path=>({json:async()=>path==="/api/data"?data:null});
+const location={reload(){console.log("reload")}};
+const setTimeout=()=>console.log("poll");
+"""
+        script = page.split("<script>", 1)[1].split("</script>", 1)[0]
+        return subprocess.run(["node", "-e", browser + script], input=self.get("/api/data"),
+                              text=True, stdout=subprocess.PIPE, check=True, timeout=5).stdout.splitlines()
+
+    def install_update(self):
+        # Make the new page identify the process that actually serves it.
+        updated = self.source.replace("    main()\n", '    PAGE += json.dumps([os.getpid(), sys.argv])\n    main()\n')
+        replacement = self.script.with_suffix(".new")
+        replacement.write_text(updated)
+        replacement.replace(self.script)
+        self.assertEqual(self.log_line(), self.banner)
+        page, version = self.served()
+        self.assertNotEqual(version, self.version)
+        self.assertEqual(json.loads(page.splitlines()[-1]), [self.server.pid, self.argv])
+        self.assertIsNone(self.server.poll())
+        return page
+
+    def test_new_code_runs_on_the_same_port_with_the_same_pid_and_arguments(self):
+        updated = self.install_update()
+        self.assertEqual(self.page_action(self.page), ["reload"])
+        self.assertEqual(self.page_action(updated), ["poll"])
+
+    def test_syntax_error_keeps_the_old_page_and_version_until_the_next_edit(self):
+        self.script.write_text(self.source + "if :\n")
+        self.assertRegex(self.log_line(), r"^profiler: keeping current code: invalid syntax ")
+        self.assertEqual(self.served(), (self.page, self.version))
+        self.install_update()
 
 
 class Sources(unittest.TestCase):
