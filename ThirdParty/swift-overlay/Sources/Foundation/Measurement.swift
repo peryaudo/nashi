@@ -1,10 +1,17 @@
-// SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/measurement and its member pages
-// (docs/spec/Foundation/Measurement.md). The conversion, the operators, the comparisons, the
-// hash, the descriptions, the coding and the bridging are adapted from the Foundation overlay as
-// Apple published it (swiftlang/swift, swift-5.4-RELEASE,
-// stdlib/public/Darwin/Foundation/Measurement.swift); the record is in THIRD_PARTY_NOTICES.md.
-// The memo records what the oracle observed of them.
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2014 - 2017 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// The structure Measurement (https://developer.apple.com/documentation/foundation/measurement and
+// its member pages). Adapted from swiftlang/swift, tag swift-5.4-RELEASE: the structure, its
+// conversion, operators, comparisons, hash, descriptions, coding and bridging in
+// `stdlib/public/Darwin/Foundation/Measurement.swift`. Changed by Nashi: the steps two operators or
+// two comparisons share are functions of their own; a decoded unit is made by the initializer of its
+// class (Units.swift); and the process ends with a message of Nashi's where a precondition fails. The
+// units and the class NSMeasurement are below Sources/Foundation/Measurement. What the oracle
+// observed is in docs/spec/Foundation/Measurement.md, whose items are named here.
 
 import ObjectiveC
 import FoundationEssentials

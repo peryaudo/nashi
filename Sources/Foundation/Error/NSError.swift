@@ -1,19 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
 // The Swift half of the error class, from
 // https://developer.apple.com/documentation/foundation/nserror and the pages of its members,
-// with the keys of its user info, the four domains of the system, the protocols CustomNSError
-// and RecoverableError and the localized description of every Error, and with the answers of
+// with the keys of its user info and the four domains of the system, and with the answers of
 // the oracle (docs/spec/Foundation/NSError.md). The class itself is declared in NSError.h and
 // its storage is in ErrorSupport.m, whose methods ask the functions at the end of this file.
 // LocalizedError is not here: the target takes it from FoundationEssentials.
 //
-// How the localized description and `description` are put together, the order in which the keys
-// are looked up, equality and the hash are adapted from Core Foundation's error as Apple
-// publishes it (swiftlang/swift-corelibs-foundation, swift-6.4.3-RELEASE,
-// Sources/CoreFoundation/CFError.c); the oracle's answers agree with it. The default members of
-// CustomNSError and RecoverableError are adapted from the Foundation overlay as Apple published
-// it (swiftlang/swift, swift-5.4-RELEASE, stdlib/public/Darwin/Foundation/NSError.swift). The
-// record of both is in THIRD_PARTY_NOTICES.md.
+// How the localized description and `description` are put together, the order in which the keys are
+// looked up, the failure reason, the recovery suggestion, equality and the hash are in
+// ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFError.swift; the protocols CustomNSError
+// and RecoverableError, the bridging between Error and NSError and the localized description of
+// every Error are in ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift.
 //
 // A member here may be working on the object the Swift runtime makes of a Swift error, whose
 // class answers `domain`, `code` and the user info itself; they are read by their messages.
@@ -101,70 +98,22 @@ extension NSError {
     }
 
     /// Whether the error has a domain: one made by `init()` has none.
-    fileprivate var hasDomain: Bool { errorHasDomain(self) != 0 }
+    internal var hasDomain: Bool { errorHasDomain(self) != 0 }
 
-    // MARK: Values
-
-    /// What the user info holds for a key or, without an entry, what the domain answers.
-    fileprivate func value(_ key: String) -> Any? {
-        userInfo[key] ?? providedValue(key)
-    }
-
-    /// What the provider of the domain answers for a key and, where it answers nothing, what
-    /// the system knows of the domain. No lock is held during the call.
-    fileprivate func providedValue(_ key: String) -> Any? {
-        let domain = self.domain
-        if let provider = ErrorProviders.provider(for: domain), let answer = provider(self, key) {
-            return answer
-        }
-        return SystemErrorDomains.value(for: key, domain: domain, code: code)
-    }
-
-    fileprivate func string(_ value: Any, _ member: String, _ key: String) -> String {
+    internal func string(_ value: Any, _ member: String, _ key: String) -> String {
         guard let text = value as? String else {
             fatalError("NSError.\(member): the value for \(key) must be a string")
         }
         return text
     }
 
-    fileprivate func requireDomain(_ member: String) {
+    internal func requireDomain(_ member: String) {
         if !hasDomain {
             fatalError("NSError.\(member): the error must have a domain, and one made by init() has none")
         }
     }
 
     // MARK: The localized members
-
-    fileprivate func makeLocalizedDescription() -> String {
-        requireDomain("localizedDescription")
-        // Twice for the description and the failure: first what the user info holds, then what
-        // the provider of the domain answers, so that an entry wins over a provider.
-        for provided in [false, true] {
-            if let description = provided ? providedValue(NSLocalizedDescriptionKey) : userInfo[NSLocalizedDescriptionKey] {
-                return string(description, "localizedDescription", NSLocalizedDescriptionKey)
-            }
-            if let failure = provided ? providedValue(NSLocalizedFailureErrorKey) : userInfo[NSLocalizedFailureErrorKey] {
-                let text = string(failure, "localizedDescription", NSLocalizedFailureErrorKey)
-                guard let reason = value(NSLocalizedFailureReasonErrorKey) else {
-                    return text
-                }
-                return text + " " + ErrorText.of(reason)
-            }
-        }
-        if let reason = value(NSLocalizedFailureReasonErrorKey) {
-            return ErrorText.notCompleted + " " + ErrorText.of(reason)
-        }
-        let name = SystemErrorDomains.localizedName(of: domain)
-        if let description = value(errorDescriptionKey) {
-            return ErrorText.notCompleted + " (\(name) error \(code) - \(ErrorText.of(description)))"
-        }
-        return ErrorText.notCompleted + " (\(name) error \(code).)"
-    }
-
-    fileprivate func makeLocalizedFailureReason() -> String? {
-        requireDomain("localizedFailureReason")
-        return value(NSLocalizedFailureReasonErrorKey).map { string($0, "localizedFailureReason", NSLocalizedFailureReasonErrorKey) }
-    }
 
     fileprivate func makeLocalizedRecoveryOptions() -> [String]? {
         value(NSLocalizedRecoveryOptionsErrorKey).map {
@@ -173,64 +122,6 @@ extension NSError {
             }
             return options
         }
-    }
-
-    // MARK: Equality
-
-    /// Equal are two errors of the same code, domain and user info; an error without a domain
-    /// equals only itself.
-    fileprivate func equals(_ object: AnyObject?) -> Bool {
-        guard let other = object as? NSObject, other.isKind(of: NSError.self) else {
-            return false
-        }
-        let error = unsafeDowncast(other, to: NSError.self)
-        if error === self {
-            return true
-        }
-        if !hasDomain || !error.hasDomain {
-            return false
-        }
-        return code == error.code && domain == error.domain && ErrorValues.equal(userInfo, error.userInfo)
-    }
-
-    // MARK: Description
-
-    /// `Error Domain=<domain> Code=<code> "<text>"`, then the debug description between
-    /// parentheses where it is another text, then the user info between braces, its entries
-    /// in the order of their keys. The text is the first there is of: the description that is
-    /// not localized, the debug description, the localized description, the failure reason.
-    internal func describe(depth: Int = 0) -> String {
-        var debug = value(NSDebugDescriptionErrorKey).map(ErrorText.of)
-        var text = value(errorDescriptionKey).map(ErrorText.of)
-        if text == nil {
-            text = debug
-            debug = nil
-            if text == nil {
-                text = (value(NSLocalizedDescriptionKey) ?? value(NSLocalizedFailureReasonErrorKey)).map(ErrorText.of)
-            }
-        }
-        var result = "Error Domain=\(domain) Code=\(code) \"\(text ?? "(null)")\""
-        if let text, let debug, !debug.isEmpty, debug != text {
-            result += " (\(debug))"
-        }
-        let held = userInfo
-        guard !held.isEmpty else {
-            return result
-        }
-        // An underlying error is shown inside its outer error three levels deep.
-        guard depth < 3 else {
-            return result + " UserInfo=\(ErrorText.address(of: __userInfo as AnyObject)) (not displayed)"
-        }
-        var entries: [String] = []
-        for (key, value) in held.sorted(by: { $0.key < $1.key }) {
-            if key == NSUnderlyingErrorKey, let underlying = value as? any Error {
-                let error = underlying as NSError
-                entries.append("\(key)=\(ErrorText.address(of: error)) {\(error.describe(depth: depth + 1))}")
-            } else {
-                entries.append("\(key)=\(ErrorText.of(value))")
-            }
-        }
-        return result + " UserInfo={" + entries.joined(separator: ", ") + "}"
     }
 }
 
@@ -256,11 +147,6 @@ internal func errorLocalizedFailureReason(_ error: NSError) -> NSString? {
     error.makeLocalizedFailureReason()?._bridgeToObjectiveC()
 }
 
-@_cdecl("_NashiErrorLocalizedRecoverySuggestion")
-internal func errorLocalizedRecoverySuggestion(_ error: NSError) -> NSString? {
-    error.value(NSLocalizedRecoverySuggestionErrorKey).map { error.string($0, "localizedRecoverySuggestion", NSLocalizedRecoverySuggestionErrorKey)._bridgeToObjectiveC() }
-}
-
 @_cdecl("_NashiErrorLocalizedRecoveryOptions")
 internal func errorLocalizedRecoveryOptions(_ error: NSError) -> NSArray? {
     error.makeLocalizedRecoveryOptions()?._bridgeToObjectiveC()
@@ -281,16 +167,8 @@ internal func errorIsEqual(_ error: NSError, _ object: AnyObject?) -> Bool {
     error.equals(object)
 }
 
-/// Made of the domain and the code alone.
-@_cdecl("_NashiErrorHash")
-internal func errorHash(_ error: NSError) -> UInt {
-    UInt(bitPattern: error.domain.hashValue &+ error.code)
-}
-
 /// The texts an error is printed with.
 internal enum ErrorText {
-    static let notCompleted = "The operation couldn\u{2019}t be completed."
-
     /// A value as a format with `%@` writes it: a string as it is, a number by its digits.
     static func of(_ value: Any) -> String {
         if let text = value as? String {
@@ -372,46 +250,4 @@ internal enum ErrorProviders {
             providers[domain] = provider
         }
     }
-}
-
-public protocol CustomNSError: Error {
-    static var errorDomain: String { get }
-    var errorCode: Int { get }
-    var errorUserInfo: [String : Any] { get }
-}
-
-extension CustomNSError {
-    public static var errorDomain: String { String(reflecting: self) }
-
-    public var errorCode: Int { _getDefaultErrorCode(self) }
-
-    /// D26: the default dictionary is empty.
-    public var errorUserInfo: [String : Any] { [:] }
-}
-
-extension CustomNSError where Self: RawRepresentable, Self.RawValue: FixedWidthInteger {
-    /// The raw value; an unsigned one by its bits.
-    public var errorCode: Int {
-        if Self.RawValue.isSigned {
-            return numericCast(rawValue)
-        }
-        let unsigned: UInt = numericCast(rawValue)
-        return Int(bitPattern: unsigned)
-    }
-}
-
-public protocol RecoverableError: Error {
-    var recoveryOptions: [String] { get }
-    func attemptRecovery(optionIndex recoveryOptionIndex: Int, resultHandler handler: @escaping (Bool) -> Void)
-    func attemptRecovery(optionIndex recoveryOptionIndex: Int) -> Bool
-}
-
-extension RecoverableError {
-    public func attemptRecovery(optionIndex recoveryOptionIndex: Int, resultHandler handler: @escaping (Bool) -> Void) {
-        handler(attemptRecovery(optionIndex: recoveryOptionIndex))
-    }
-}
-
-extension Error {
-    public var localizedDescription: String { (self as NSError).localizedDescription }
 }

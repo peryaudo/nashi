@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 // Swift's side of enumeration (docs/spec/Foundation/NSDictionary.md, D22, D23): the iterator
 // https://developer.apple.com/documentation/foundation/nsfastenumerationiterator, which walks
-// anything that conforms to NSFastEnumeration through `countByEnumerating(with:objects:count:)`,
-// and https://developer.apple.com/documentation/foundation/nsenumerator as a Sequence of it.
+// anything that conforms to NSFastEnumeration through `countByEnumerating(with:objects:count:)`.
+// NSEnumerator as a Sequence of it is in
+// ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift.
 
 import ObjectiveC
 internal import NashiRuntime
@@ -16,12 +17,6 @@ public struct NSFastEnumerationIterator: IteratorProtocol {
 
     public mutating func next() -> Any? {
         enumeration.next()
-    }
-}
-
-extension NSEnumerator: Sequence {
-    public func makeIterator() -> NSFastEnumerationIterator {
-        NSFastEnumerationIterator(self)
     }
 }
 

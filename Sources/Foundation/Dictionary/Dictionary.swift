@@ -1,23 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // The members of NSDictionary and NSMutableDictionary that Swift alone has or that take Swift's
-// types (docs/spec/Foundation/NSDictionary.md): the dictionary literal, the initializer from an
-// NSDictionary, the subscripts with a key of type Any, the class as a Sequence of its entries,
-// the mirror, block enumeration, sorting by a comparator, the keys of the entries that pass a
-// test, and the file-attribute accessors with the bridging of their keys. The rest of the two
-// classes is NSDictionary.m. Writing to and reading from a property list waits for
+// types (docs/spec/Foundation/NSDictionary.md): the initializer from an NSDictionary, block
+// enumeration, sorting by a comparator, the keys of the entries that pass a test, and the
+// file-attribute accessors with the bridging of their keys. The dictionary literal, the subscripts
+// with a key of type Any, the class as a Sequence of its entries, the mirror and the AnyHashable
+// form are in ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the
+// two classes is NSDictionary.m. Writing to and reading from a property list waits for
 // Foundation/PropertyList, and `init(coder:)` and `encode(with:)` wait for NSCoder, which the
 // target does not declare yet.
 
 import ObjectiveC
 import FoundationEssentials
 internal import NashiRuntime
-
-extension NSDictionary: ExpressibleByDictionaryLiteral {
-    /// D12: the pairs in their order, key first; the keys must be copyable objects.
-    public required convenience init(dictionaryLiteral elements: (Any, Any)...) {
-        self.init(objects: elements.map { $0.1 }, forKeys: elements.map { $0.0 as AnyObject as! NSCopying })
-    }
-}
 
 extension NSDictionary {
     /// D10: the keys and values of the other dictionary as the objects they are, without a
@@ -33,85 +27,13 @@ extension NSDictionary {
         self.init(objects: values, forKeys: keys)
     }
 
-    /// D15: nil for a key the dictionary does not hold, whatever its type.
-    @objc
-    public dynamic subscript(key: Any) -> Any? {
-        @objc(__swift_objectForKeyedSubscript:)
-        get {
-            object(forKey: key)
-        }
-    }
-
     @nonobjc
     public var underestimatedCount: Int {
         count
     }
 }
 
-extension NSMutableDictionary {
-    /// D33: setting nil removes the entry; the key must be a copyable object.
-    @objc
-    public override dynamic subscript(key: Any) -> Any? {
-        @objc(__swift_objectForKeyedSubscript:)
-        get {
-            object(forKey: key)
-        }
-        @objc(__swift_setObject:forKeyedSubscript:)
-        set {
-            let copyable = key as AnyObject as! NSCopying
-            if let newValue {
-                setObject(newValue, forKey: copyable)
-            } else {
-                removeObject(forKey: copyable)
-            }
-        }
-    }
-}
-
-extension NSDictionary: Sequence {
-    /// D22: the entries, each as its key and the value the dictionary has for it when it is
-    /// reached.
-    public final class Iterator: IteratorProtocol {
-        private var keys: NSFastEnumerationIterator
-        private let dictionary: NSDictionary
-
-        internal init(_ dictionary: NSDictionary) {
-            self.dictionary = dictionary
-            keys = NSFastEnumerationIterator(dictionary)
-        }
-
-        public final func next() -> (key: Any, value: Any)? {
-            guard let key = keys.next() else {
-                return nil
-            }
-            return (key: key, value: dictionary.object(forKey: key)!)
-        }
-    }
-
-    public func makeIterator() -> Iterator {
-        Iterator(self)
-    }
-}
-
-extension NSDictionary: CustomReflectable {
-    /// The mirror of the dictionary as Dictionary has it: a child per entry, with no label.
-    public var customMirror: Mirror {
-        Mirror(reflecting: self as [NSObject: AnyObject])
-    }
-}
-
 extension NSDictionary: NSSecureCoding {}
-
-extension NSDictionary: _HasCustomAnyHashableRepresentation {
-    /// The Dictionary of the entries as AnyHashable, as NSArray is its Array
-    /// (stdlib/public/Darwin/Foundation/NSDictionary.swift of swiftlang/swift, release 5.4); a
-    /// dictionary put in a Swift Set comes back as the Dictionary of the bridged entries
-    /// (B14 of docs/spec/Foundation/NSSet.md).
-    @nonobjc
-    public func _toCustomAnyHashable() -> AnyHashable? {
-        AnyHashable(self as! [AnyHashable: AnyHashable])
-    }
-}
 
 extension NSDictionary {
     /// D19 to D21: the Objective-C methods, which a subclass may override, given the closure as

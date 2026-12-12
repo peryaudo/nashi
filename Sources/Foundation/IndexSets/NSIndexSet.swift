@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// The classes NSIndexSet and NSMutableIndexSet and the struct NSIndexSetIterator, from
+// The classes NSIndexSet and NSMutableIndexSet, from
 // https://developer.apple.com/documentation/foundation/nsindexset,
 // https://developer.apple.com/documentation/foundation/nsmutableindexset, the pages of their
 // members and the oracle's answers (docs/spec/Foundation/NSIndexSet.md; each item named below
 // is one of that memo). The selectors are those of the Objective-C side of the
 // same pages; the members that take a block have none, as in NSDictionary. `description` is
 // added in IndexSetSupport.m, since Swift cannot override the root class's. `init(coder:)`
-// and `encode(with:)` trap until the archivers are (Foundation/NSCoding).
+// and `encode(with:)` trap until the archivers are (Foundation/NSCoding). The class as a Sequence,
+// with NSIndexSetIterator, is in ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift.
 //
 // A set is held as its maximal ranges, ascending. Indexes are compared as signed integers: a
 // negative index is stored as given (C2, C3, M1) and the neighbours wrap at the ends (N2). The
@@ -358,41 +359,11 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     }
 }
 
-extension NSIndexSet: Sequence {
-    public func makeIterator() -> NSIndexSetIterator {
-        NSIndexSetIterator(self)
-    }
-
+extension NSIndexSet {
     /// I4: the count itself.
     @nonobjc
     public var underestimatedCount: Int {
         count
-    }
-}
-
-/// D23, I2, I3: reads the set at each call, from `firstIndex` on by `indexGreaterThanIndex(_:)`,
-/// as https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSIndexSet.swift
-/// has it; once it has answered nil it answers nil again.
-public struct NSIndexSetIterator: IteratorProtocol {
-    public typealias Element = Int
-
-    private let set: NSIndexSet
-    private var last: Int?
-    private var finished = false
-
-    internal init(_ set: NSIndexSet) {
-        self.set = set
-    }
-
-    public mutating func next() -> Int? {
-        if finished { return nil }
-        let value = last.map { set.indexGreaterThanIndex($0) } ?? set.firstIndex
-        if value == NSNotFound {
-            finished = true
-            return nil
-        }
-        last = value
-        return value
     }
 }
 

@@ -1,12 +1,28 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2014 - 2017 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
 // The conversions between Swift's String and NSString, between Array and NSArray, between
-// Dictionary and NSDictionary and between Set and NSSet, in both directions, and of AnyHashable to the object it holds:
-// the conformances to _ObjectiveCBridgeable that the compiler and the runtime use for `as`,
-// `as?`, `as!` and for every Objective-C declaration that names one of the classes. The protocol and what each requirement must do are stated in the standard library's
-// sources (swiftlang/swift, stdlib/public/core/BridgeObjectiveC.swift); the standard library
-// also holds the objects a String, an Array and a Dictionary become, and reads a foreign
-// NSString, NSArray, NSDictionary or NSSet through the primitive methods of the class (NSString.m,
-// NSArray.m, Sources/Foundation/Dictionary/NSDictionary.m, Sources/Foundation/Set/NSSet.m).
+// Dictionary and NSDictionary and between Set and NSSet, in both directions, and of AnyHashable to
+// the object it holds: the conformances to _ObjectiveCBridgeable that the compiler and the runtime
+// use for `as`, `as?`, `as!` and for every Objective-C declaration that names one of the classes.
+// Adapted from swiftlang/swift, tag swift-5.4-RELEASE: the conformances of String and Substring in
+// `stdlib/public/Darwin/Foundation/String.swift`, of Array in
+// `stdlib/public/Darwin/Foundation/NSArray.swift`, of Dictionary in
+// `stdlib/public/Darwin/Foundation/NSDictionary.swift`, of Set in
+// `stdlib/public/Darwin/Foundation/NSSet.swift` and of AnyHashable in
+// `stdlib/public/Darwin/Foundation/Foundation.swift`. Changed by Nashi: a conditional conversion
+// adopts native storage too; the entries of a dictionary and the members of a set are converted one
+// by one, with no buffer rebound in place; of keys that convert to one key the last read stays, and
+// of such members the first.
+//
+// The protocol and what each requirement must do are stated in the standard library's sources
+// (swiftlang/swift, stdlib/public/core/BridgeObjectiveC.swift); the standard library also holds the
+// objects a String, an Array and a Dictionary become, and reads a foreign NSString, NSArray,
+// NSDictionary or NSSet through the primitive methods of the class, which are Nashi's, below
+// Sources/Foundation.
 
 @_spi(Foundation) import Swift
 
@@ -38,8 +54,7 @@ extension String: _ObjectiveCBridgeable {
     }
 }
 
-/// A Substring bridges by way of the String of its text, adapted from the overlay
-/// (stdlib/public/Darwin/Foundation/String.swift of swiftlang/swift, release 5.4).
+/// A Substring bridges by way of the String of its text.
 extension Substring: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSString
 
@@ -181,8 +196,7 @@ extension Dictionary: _ObjectiveCBridgeable {
 /// https://developer.apple.com/documentation/swift/set, "Bridging Between Set and NSSet"
 /// (docs/spec/Foundation/NSSet.md, D42 to D45): a conversion from NSSet takes an immutable copy
 /// first, so later changes of a mutable source do not reach it (B4); the members of any other
-/// element type than an object are converted one by one, as the overlay does
-/// (stdlib/public/Darwin/Foundation/NSSet.swift of swiftlang/swift, release 5.4).
+/// element type than an object are converted one by one.
 extension Set: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSSet
 

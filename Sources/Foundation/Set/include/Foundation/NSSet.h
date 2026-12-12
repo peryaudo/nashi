@@ -13,7 +13,7 @@
 // closure, which Swift reaches through the methods of blocks below.
 //
 // Swift converts between NSSet and Set by the conformance of Set to _ObjectiveCBridgeable
-// (Sources/Foundation/Bridge/Bridging.swift); `swift_bridge` makes the importer write
+// (ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift); `swift_bridge` makes the importer write
 // `Set<AnyHashable>` where a declaration names the class.
 
 #ifndef _FOUNDATION_NSSET_H_

@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // The members of NSArray and NSMutableArray that Swift alone has or that take Swift's types
-// (docs/spec/Foundation/NSArray.md): the array literal and the variadic initializer, the
-// initializer from an NSArray, the class as a Sequence, the mirror, the members that take a
+// (docs/spec/Foundation/NSArray.md): the initializer from an NSArray, the members that take a
 // block, an IndexSet, a Comparator or Data, the binary search, the path filter and the joined
-// text, and the type alias Comparator. The rest of the two classes is NSArray.m. Writing to and
-// reading from a property list waits for Foundation/PropertyList, and `init(coder:)` and
-// `encode(with:)` wait for NSCoder, which the target does not declare yet.
+// text, and the type alias Comparator. The array literal, the variadic initializer, the class as a
+// Sequence, the mirror and the AnyHashable form are in
+// ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the two classes is
+// NSArray.m. Writing to and reading from a property list waits for Foundation/PropertyList, and
+// `init(coder:)` and `encode(with:)` wait for NSCoder, which the target does not declare yet.
 //
 // The options `.concurrent` of NSEnumerationOptions and NSSortOptions are hints that may be
 // ignored ([EO], [SO] of the memo), and are: every block runs on the caller's thread, in order.
@@ -18,19 +19,7 @@ internal import NashiRuntime
 /// https://developer.apple.com/documentation/foundation/comparator (D42).
 public typealias Comparator = (Any, Any) -> ComparisonResult
 
-extension NSArray: ExpressibleByArrayLiteral {
-    /// D6: the listed elements, in their order.
-    public required convenience init(arrayLiteral elements: Any...) {
-        self.init(array: elements)
-    }
-}
-
 extension NSArray {
-    /// D12.
-    public convenience init(objects elements: Any...) {
-        self.init(array: elements)
-    }
-
     /// D10: the objects of the other array as they are, without a conversion through Array.
     @nonobjc
     public convenience init(array anArray: NSArray) {
@@ -43,38 +32,14 @@ extension NSArray {
     }
 }
 
-extension NSArray: Sequence {
-    /// D36: the elements through fast enumeration.
-    public final func makeIterator() -> NSFastEnumerationIterator {
-        NSFastEnumerationIterator(self)
-    }
-
+extension NSArray {
     @nonobjc
     public var underestimatedCount: Int {
         count
     }
 }
 
-extension NSArray: CustomReflectable {
-    /// The mirror of the elements as an array of objects, a child per element with no label
-    /// (T10).
-    public var customMirror: Mirror {
-        Mirror(reflecting: self as [AnyObject])
-    }
-}
-
 extension NSArray: NSSecureCoding {}
-
-extension NSArray: _HasCustomAnyHashableRepresentation {
-    /// The Array of the elements as AnyHashable, as NSString is its String
-    /// (stdlib/public/Darwin/Foundation/NSArray.swift of swiftlang/swift, release 5.4); an array
-    /// put in a Swift Set or used as a key comes back as an NSArray of the bridged elements
-    /// (C7 of docs/spec/Foundation/NSSet.md).
-    @nonobjc
-    public func _toCustomAnyHashable() -> AnyHashable? {
-        AnyHashable(self as! [AnyHashable])
-    }
-}
 
 // MARK: - Reading by an index set
 

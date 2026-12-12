@@ -13,7 +13,7 @@
 // the members that wait for classes the target lacks (`write`, `init(contentsOf:)`).
 //
 // Swift converts between NSDictionary and Dictionary by the conformance of Dictionary to
-// _ObjectiveCBridgeable (Sources/Foundation/Bridge/Bridging.swift); `swift_bridge` makes the
+// _ObjectiveCBridgeable (ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift); `swift_bridge` makes the
 // importer write `[AnyHashable : Any]` where a declaration names the class.
 
 #ifndef _FOUNDATION_NSDICTIONARY_H_

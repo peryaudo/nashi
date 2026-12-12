@@ -1,7 +1,21 @@
-// SPDX-License-Identifier: Apache-2.0
-// How a Swift Error becomes an NSError and an NSError an Error
-// (docs/spec/Foundation/NSError.md, D28 to D40). None of what is here has a documentation page;
-// all of it is known from Apple's published sources (PROMPT.md §2.1 item 1):
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2014 - 2017 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// How a Swift Error becomes an NSError and an NSError an Error, the protocols CustomNSError and
+// RecoverableError with their default members, and the localized description of every Error. Adapted
+// from swiftlang/swift, tag swift-5.4-RELEASE, `stdlib/public/Darwin/Foundation/NSError.swift`: the
+// two functions the compiler calls, the default user info of an error with the provider that is set
+// for the domain of a bridged error, the domain and code of a CustomNSError, the conformances of
+// NSError and CFError to Error, the recovery attempter, and the two protocols. Changed by Nashi: the
+// user info is the object an NSError's slot holds (ErrorUserInfo) and the provider is set in Nashi's
+// table (ErrorProviders), both of Sources/Foundation/Error/NSError.swift; a CocoaError gives its own
+// user info; and the attempter calls the method of the delegate's selector itself.
+//
+// What the runtime reads of these has no documentation page and is known from Apple's published
+// sources (docs/spec/Foundation/NSError.md, D28 to D40):
 //
 // - swiftlang/swift, stdlib/public/core/ErrorType.swift: the requirements of Error (`_domain`,
 //   `_code`, `_userInfo`, `_getEmbeddedNSError()`), which the runtime reads when it makes an
@@ -9,12 +23,6 @@
 // - swiftlang/swift, stdlib/public/runtime/ErrorObject.mm: the runtime finds, by their names in
 //   the process, the conformance of Core Foundation's error type to Error and the function
 //   `_getErrorDefaultUserInfo` of Foundation.
-//
-// The two functions the compiler calls, the default user info of an error, the provider that is
-// set for the domain of a bridged error, the domain and code of a CustomNSError, the conformances
-// to Error and the recovery attempter are adapted from the Foundation overlay as Apple published
-// it (swiftlang/swift, swift-5.4-RELEASE, stdlib/public/Darwin/Foundation/NSError.swift); the
-// record is in THIRD_PARTY_NOTICES.md.
 
 import ObjectiveC
 import FoundationEssentials
@@ -157,4 +165,46 @@ internal final class ErrorRecoveryAttempter: NSObject {
             unsafeBitCast(method, to: DidRecover.self)(receiver, didRecoverSelector, ObjCBool(success), contextInfo)
         }
     }
+}
+
+public protocol CustomNSError: Error {
+    static var errorDomain: String { get }
+    var errorCode: Int { get }
+    var errorUserInfo: [String : Any] { get }
+}
+
+extension CustomNSError {
+    public static var errorDomain: String { String(reflecting: self) }
+
+    public var errorCode: Int { _getDefaultErrorCode(self) }
+
+    /// D26: the default dictionary is empty.
+    public var errorUserInfo: [String : Any] { [:] }
+}
+
+extension CustomNSError where Self: RawRepresentable, Self.RawValue: FixedWidthInteger {
+    /// The raw value; an unsigned one by its bits.
+    public var errorCode: Int {
+        if Self.RawValue.isSigned {
+            return numericCast(rawValue)
+        }
+        let unsigned: UInt = numericCast(rawValue)
+        return Int(bitPattern: unsigned)
+    }
+}
+
+public protocol RecoverableError: Error {
+    var recoveryOptions: [String] { get }
+    func attemptRecovery(optionIndex recoveryOptionIndex: Int, resultHandler handler: @escaping (Bool) -> Void)
+    func attemptRecovery(optionIndex recoveryOptionIndex: Int) -> Bool
+}
+
+extension RecoverableError {
+    public func attemptRecovery(optionIndex recoveryOptionIndex: Int, resultHandler handler: @escaping (Bool) -> Void) {
+        handler(attemptRecovery(optionIndex: recoveryOptionIndex))
+    }
+}
+
+extension Error {
+    public var localizedDescription: String { (self as NSError).localizedDescription }
 }

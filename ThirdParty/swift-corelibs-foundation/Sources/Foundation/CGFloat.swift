@@ -1,13 +1,23 @@
-// SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct: the basic type for
-// floating-point values of Core Graphics, whose native type is Double on 64-bit architectures, the
-// only ones of the Nashi target. Every requirement of its documented conformances is the native
-// value's own answer; encoding writes the native value through a single-value container, as
-// swiftlang/swift-corelibs-foundation's Sources/Foundation/CGFloat.swift does, so an encoder's
-// strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5). The raw
-// significand is UInt, as the oracle records (docs/spec/Foundation/CGFloat.md), and a CVarArg is
-// passed as its native double. Not declared: the initializers from NSNumber, and the conformances
-// of other frameworks (Animatable, VectorArithmetic, CVAttachmentValueRepresentable).
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2014 - 2016, 2018 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// The structure CGFloat
+// (https://developer.apple.com/documentation/corefoundation/cgfloat-swift.struct): the basic type
+// for floating-point values of Core Graphics, each member of which is the native value's own answer.
+// Adapted from swiftlang/swift-corelibs-foundation at the tag swift-6.4.3-RELEASE: the structure and
+// its conformances in `Sources/Foundation/CGFloat.swift`. Changed by Nashi: the native type is Double
+// alone, as on 64-bit architectures, the only ones of the Nashi target; the structure is declared
+// `@frozen` and BitwiseCopyable; the hash, the description and the mirror are those of the native
+// value; and decoding does not try another type after a mismatch.
+//
+// Encoding writes the native value through a single-value container, so an encoder's strategies for
+// Double apply (docs/spec/Foundation/JSONEncoder.md, T5). The raw significand is UInt, as the oracle
+// records (docs/spec/Foundation/CGFloat.md), and a CVarArg is passed as its native double. Not
+// declared: the initializers from NSNumber, and the conformances of other frameworks (Animatable,
+// VectorArithmetic, CVAttachmentValueRepresentable).
 
 @frozen
 public struct CGFloat: BitwiseCopyable, Sendable {

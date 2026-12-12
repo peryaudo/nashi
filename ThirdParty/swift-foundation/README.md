@@ -343,3 +343,30 @@ own, in `Sources/Foundation/String/StringPaths.swift` of the repository.
 Files changed: none.
 
 Files added: `Sources/Foundation/PathStrings.swift`.
+
+### `string-normalization`
+
+The canonical decomposition of a string, `decomposedStringWithCanonicalMapping`, for Nashi's module
+`Foundation`: `StringNormalization.swift` is written from
+`Sources/FoundationEssentials/String/String+Internals.swift` (`_decomposed(_:as:into:nullTerminated:)`,
+the walk over the text and the order of a run of combining marks) and
+`Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift` (`contains(_:)`, the reading of a
+character bitmap), which are not visible outside their module. It is compiled into `Foundation`, as
+`DataReference.swift` is, and recorded under the row swift-foundation (String+Internals).
+
+Files changed: none.
+
+Files added: `Sources/Foundation/StringNormalization.swift`.
+
+### `date-bridging`
+
+The conversion between `Date` and `NSDate` and what an `NSDate` is inside `AnyHashable`:
+`DateBridging.swift` is written from the part of `Sources/FoundationEssentials/Date.swift` that
+upstream compiles in Apple's framework build only. It is compiled into `Foundation`, as
+`DataReference.swift` is, and recorded under the row swift-foundation (Date).
+
+The class `NSDate` is Nashi's own, in `Sources/Foundation/Date/NSDate.swift` of the repository.
+
+Files changed: none.
+
+Files added: `Sources/Foundation/DateBridging.swift`.

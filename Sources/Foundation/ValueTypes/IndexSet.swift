@@ -1,10 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// The value type IndexSet with IndexSet.Index and IndexSet.RangeView, written from
+// The value type IndexSet with IndexSet.RangeView, written from
 // https://developer.apple.com/documentation/foundation/indexset, the pages of its members and
 // the oracle answers of docs/spec/Foundation/IndexSet.md (each symbol's page is in
 // api-docs/Foundation.json). swift-foundation does not hold this type, so the module
 // Foundation declares it itself.
-// The conformance to ReferenceConvertible and the bridge are in IndexSets/IndexSetBridging.swift.
+// IndexSet.Index with the members that make one and move it, the union, the conformance to
+// ReferenceConvertible and the bridge are in
+// ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift.
 //
 // The set is held as a list of ranges, the one the range view, every index, `first`, `last`,
 // `count`, `contains(_:)`, the searches and the encoding read (memo, "Ranges inside the set").
@@ -19,39 +21,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
                         CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable, @unchecked Sendable {
     public typealias Element = Int
     public typealias ArrayLiteralElement = Int
-
-    /// A position in the set: the element, the range that holds it, that range's position and
-    /// the number of ranges. `endIndex` is the upper bound of the last range, held in that range.
-    public struct Index: Comparable, CustomStringConvertible, Sendable {
-        let value: Int
-        let extent: Range<Int>
-        let rangeIndex: Int
-        let rangeCount: Int
-
-        public var description: String {
-            "index \(value) in a range of \(extent) [range #\(rangeIndex + 1)/\(rangeCount)]"
-        }
-
-        public static func == (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool {
-            lhs.value == rhs.value
-        }
-
-        public static func < (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool {
-            lhs.value < rhs.value
-        }
-
-        public static func <= (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool {
-            lhs.value <= rhs.value
-        }
-
-        public static func > (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool {
-            lhs.value > rhs.value
-        }
-
-        public static func >= (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool {
-            lhs.value >= rhs.value
-        }
-    }
 
     public struct RangeView: Equatable, BidirectionalCollection, Sendable {
         public typealias Index = Int
@@ -222,49 +191,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
 
     // Indexes
 
-    public var startIndex: IndexSet.Index {
-        guard let r = ranges.first else {
-            return Index(value: 0, extent: 0..<0, rangeIndex: -1, rangeCount: 0)
-        }
-        return Index(value: r.lowerBound, extent: r, rangeIndex: 0, rangeCount: ranges.count)
-    }
-
-    public var endIndex: IndexSet.Index {
-        guard let r = ranges.last else {
-            return startIndex
-        }
-        return Index(value: r.upperBound, extent: r, rangeIndex: ranges.count - 1, rangeCount: ranges.count)
-    }
-
-    public subscript(index: IndexSet.Index) -> IndexSet.Element {
-        index.value
-    }
-
-    public func index(after i: IndexSet.Index) -> IndexSet.Index {
-        if i.value + 1 < i.extent.upperBound || i.rangeIndex + 1 >= ranges.count {
-            return Index(value: i.value + 1, extent: i.extent, rangeIndex: i.rangeIndex, rangeCount: i.rangeCount)
-        }
-        let next = ranges[i.rangeIndex + 1]
-        return Index(value: next.lowerBound, extent: next, rangeIndex: i.rangeIndex + 1, rangeCount: ranges.count)
-    }
-
-    public func index(before i: IndexSet.Index) -> IndexSet.Index {
-        if i.value > i.extent.lowerBound || i.rangeIndex <= 0 {
-            return Index(value: i.value - 1, extent: i.extent, rangeIndex: i.rangeIndex, rangeCount: i.rangeCount)
-        }
-        let previous = ranges[i.rangeIndex - 1]
-        return Index(value: previous.upperBound - 1, extent: previous, rangeIndex: i.rangeIndex - 1,
-                     rangeCount: ranges.count)
-    }
-
-    public func formIndex(after i: inout IndexSet.Index) {
-        i = index(after: i)
-    }
-
-    public func formIndex(before i: inout IndexSet.Index) {
-        i = index(before: i)
-    }
-
     public func indexRange(in range: Range<IndexSet.Element>) -> Range<IndexSet.Index> {
         let lower = index(atOrAfter: range.lowerBound)
         let upper = index(atOrAfter: range.upperBound)
@@ -280,19 +206,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     // Set algebra
-
-    /// The set of more ranges is copied and each range of the other is inserted into it, the
-    /// other set taking the part of the copy when the two have as many ranges ([OvI], memo,
-    /// "Negative locations and lengths").
-    public func union(_ other: IndexSet) -> IndexSet {
-        let sparse = ranges.count > other.ranges.count
-        var result = sparse ? self : other
-        let dense = sparse ? other : self
-        for r in dense.ranges {
-            result.insert(integersIn: r)
-        }
-        return result
-    }
 
     public func intersection(_ other: IndexSet) -> IndexSet {
         let ranges = members
@@ -324,10 +237,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
             result.remove(integersIn: r)
         }
         return result
-    }
-
-    public mutating func formUnion(_ other: IndexSet) {
-        self = union(other)
     }
 
     public mutating func formIntersection(_ other: IndexSet) {

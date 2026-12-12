@@ -13,9 +13,12 @@ upstream. The version each row was taken at:
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02, the source `[CFN]` of `docs/spec/Foundation/NSNumber.md` |
 | swift-corelibs-foundation (CFBasicHash) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 | swift-corelibs-foundation (CFDateFormatter) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
+| swift-corelibs-foundation (CGFloat) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
+| swift-corelibs-foundation (CFError) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 
 `Sources/ObjCRuntime/build-frameworks` compiles `Sources/<Module>/` into the module of that name,
-together with Nashi's own sources of it.
+together with Nashi's own sources of it. `Tests/` is compiled into test programs alone, by
+`Sources/Foundation/Bridge/Tests/`.
 
 ## What was taken
 
@@ -34,7 +37,10 @@ Of the row CFString, the string functions behind `NSString`:
   (`CFUniCharGetConditionalCaseMappingFlags`): where a word begins when capitalizing, and the
   condition of the final sigma;
 - `CFStringHash.m`, from `CFString.c` (`__CFStrHashCharacters`, `__CFStrHashEightBit`,
-  `CFStringHashNSString`): the hash of a string.
+  `CFStringHashNSString`): the hash of a string;
+- `StringHashModel.swift` in `Tests/Strings/`, from `CFString.c` (`__CFStrHashCharacters`,
+  `HashNextFourUniChars`): the model of that hash the test program
+  `Sources/Foundation/String/Tests/Programs/Strings` of the repository compares it with.
 
 Of the row CFNumber, what `NSNumber` follows where no page and no recorded answer decides:
 
@@ -72,6 +78,21 @@ Of the row CFDateFormatter, the ICU date formats behind the two date formatters:
 - `FormatterContext.swift` in `Sources/FoundationEssentials/`, from `Formatter.swift` of upstream's
   `Sources/Foundation/` (`Context`): the enumeration `Formatter.Context`.
 
+Of the row CGFloat:
+
+- `CGFloat.swift`, from `CGFloat.swift` of upstream's `Sources/Foundation/`: the structure over its
+  native value and its conformances, each member the native value's own, and its coding through a
+  single-value container.
+
+Of the row CFError, what `NSError` answers:
+
+- `CFError.swift`, from `CFError.c` (`_CFErrorCopyUserInfoKey`,
+  `_CFErrorCreateLocalizedDescription`, `_CFErrorCreateLocalizedFailureReason`,
+  `_CFErrorCreateLocalizedRecoverySuggestion`, `__CFErrorEqual`, `__CFErrorHash`,
+  `_CFErrorFormatDebugDescriptionAux`, `userInfoKeyValueShow`): the order in which a key is looked
+  up, the localized description, the failure reason and the recovery suggestion, equality, the hash
+  and the description.
+
 ## What is Nashi's own
 
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code
@@ -96,3 +117,7 @@ In `Sources/Foundation/ValueTypes/Essentials/`, `DateFormatter.swift`: the class
 declare it, whose members hand to `DateFormatterState`, the behaviors, and
 `getObjectValue(_:for:range:)`; `CalendarICUName.swift`: which calendars ICU has data for; and
 `FormatterCapitalization.swift`: what ICU is given for each case of `Formatter.Context`.
+
+In `Sources/Foundation/Error/`, `NSError.swift`: the members and the keys of the class, the values a
+user info holds and how they are printed and compared, and the table of providers; and
+`SystemErrorDomains.swift`: what the four domains of the system answer. `CFError.swift` uses both.

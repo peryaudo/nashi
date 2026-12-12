@@ -1,30 +1,19 @@
-// SPDX-License-Identifier: Apache-2.0
-// The six functions on ranges and the conformances of NSRange, declared from
-// https://developer.apple.com/documentation/foundation/nsrange-swift.typealias and the pages
-// of the functions (docs/spec/Foundation/NSString.md, "What Nashi declares"). The structure,
-// its two fields and NSNotFound come from <Foundation/NSRange.h>. The conformances are
-// adapted from the overlay Apple published (stdlib/public/Darwin/Foundation/NSRange.swift of
-// swiftlang/swift at swift-5.4-RELEASE).
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2014 - 2018 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// The conformances of NSRange
+// (https://developer.apple.com/documentation/foundation/nsrange-swift.typealias), the range two
+// ranges cover and the one they share. Adapted from swiftlang/swift, tag swift-5.4-RELEASE: the
+// conformances and the members `union(_:)` and `intersection(_:)` of NSRange in
+// `stdlib/public/Darwin/Foundation/NSRange.swift`. Changed by Nashi: the two members are the
+// functions NSUnionRange and NSIntersectionRange, whose sums wrap where they do not fit, and two
+// ranges that share nothing give `{0, 0}`. What they answer is in docs/spec/Foundation/NSString.md.
 
 import ObjectiveC
 import FoundationEssentials
-
-public func NSMakeRange(_ loc: Int, _ len: Int) -> NSRange {
-    NSRange(location: loc, length: len)
-}
-
-/// The sum wraps where it does not fit, as the oracle recorded.
-public func NSMaxRange(_ range: NSRange) -> Int {
-    range.location &+ range.length
-}
-
-public func NSLocationInRange(_ loc: Int, _ range: NSRange) -> Bool {
-    UInt(bitPattern: loc) &- UInt(bitPattern: range.location) < UInt(bitPattern: range.length)
-}
-
-public func NSEqualRanges(_ range1: NSRange, _ range2: NSRange) -> Bool {
-    range1.location == range2.location && range1.length == range2.length
-}
 
 /// From the lower location to the higher end; an empty range counts with its location.
 public func NSUnionRange(_ range1: NSRange, _ range2: NSRange) -> NSRange {

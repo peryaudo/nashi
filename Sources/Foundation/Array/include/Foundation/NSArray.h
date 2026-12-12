@@ -18,7 +18,7 @@
 // (docs/spec/Foundation/NSArray.md, O1).
 //
 // Swift converts between NSArray and Array by the conformance of Array to _ObjectiveCBridgeable
-// (Sources/Foundation/Bridge/Bridging.swift); `swift_bridge` makes the importer write an Array
+// (ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift); `swift_bridge` makes the importer write an Array
 // where a declaration of Objective-C names the class.
 
 #ifndef _FOUNDATION_NSARRAY_H_

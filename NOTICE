@@ -72,52 +72,12 @@ this repository:
   same commit with the patches of
   toolchain/patches/swift-corelibs-libdispatch applied, which change it.
 
-Code adapted into Nashi's own files under Sources/, rewritten in Swift
-and Objective-C; nothing of it is vendored or linked, and the record of
-each source, with the Nashi files that hold it, is in the section "Code
-and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
-  swift-corelibs-foundation
-  (https://github.com/swiftlang/swift-corelibs-foundation),
-  Copyright Apple Inc. and the Swift project authors.
-  Apache License, Version 2.0, with the Runtime Library Exception
-  (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFString.c at
-  tag swift-6.4.3-RELEASE, for the hash of NSString in the test program
-  Sources/Foundation/String/Tests/Programs/Strings/main.swift;
-  Sources/Foundation/CGFloat.swift at tag swift-6.4.3-RELEASE, for how
-  a CGFloat is encoded (Sources/Foundation/Number/CGFloat.swift);
-  Sources/CoreFoundation/CFError.c at tag swift-6.4.3-RELEASE, for the
-  localized description, the description, the lookup of keys, the
-  equality and the hash of NSError
-  (Sources/Foundation/Error/NSError.swift).
-  swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
-  the Swift project authors. Apache License, Version 2.0, with the
-  Runtime Library Exception (Apache-2.0 WITH Swift-exception).
-  stdlib/public/Darwin/Foundation/NSSet.swift at tag
-  swift-5.4-RELEASE, the Foundation overlay, for the conversion of NSSet
-  to Set (Sources/Foundation/Bridge/Bridging.swift);
-  stdlib/public/Darwin/Foundation/String.swift of the same tag, for the
-  bridging of Substring (Sources/Foundation/Bridge/Bridging.swift);
-  stdlib/public/Darwin/Foundation/NSRange.swift of the same tag, for the
-  conformances of NSRange (Sources/Foundation/String/NSRange.swift);
-  stdlib/public/Darwin/Foundation/Measurement.swift of the same tag, for
-  the conversion, operators, comparison, hash, descriptions, coding and
-  bridging of Measurement
-  (Sources/Foundation/Measurement/Measurement.swift);
-  stdlib/public/Darwin/Foundation/NSError.swift of the same tag, for the
-  bridging between Error and NSError, the default user info of an error
-  and the recovery attempter (Sources/Foundation/Error/ErrorBridging.swift),
-  and for the default members of CustomNSError and RecoverableError
-  (Sources/Foundation/Error/NSError.swift).
-  swift-foundation, the vendored release named above (ThirdParty/
-  swift-foundation/), Apache-2.0 WITH Swift-exception.
-  Sources/FoundationEssentials/String/String+Internals.swift,
-  for the order of combining marks in a decomposition (Sources/Foundation/
-  String/StringNormalization.swift); Sources/FoundationEssentials/Date.swift,
-  for the bridging of Date (Sources/Foundation/Date/DateBridging.swift).
-
 Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/,
 ThirdParty/swift-corelibs-foundation/, ThirdParty/swift-overlay/,
-ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
+ThirdParty/swift-foundation/ and ThirdParty/llvm-project/; nothing of the
+sources is linked, and the record of each, with the files that hold it, is
+in the section "Code and data adapted into files under ThirdParty/" of
+THIRD_PARTY_NOTICES.md:
   swift-corelibs-foundation
   (https://github.com/swiftlang/swift-corelibs-foundation),
   Copyright Apple Inc. and the Swift project authors. Apache License,
@@ -130,7 +90,9 @@ ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   comparison, character clusters, case mapping and hash of NSString
   (ThirdParty/swift-corelibs-foundation/Sources/Foundation/
   CFStringComparison.swift, CFStringClusters.swift, CFStringCase.swift
-  and CFStringHash.m); Sources/CoreFoundation/CFBasicHash.c, for the
+  and CFStringHash.m) and the model of that hash in a test
+  (ThirdParty/swift-corelibs-foundation/Tests/Strings/
+  StringHashModel.swift); Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
   classes and how it grows, shrinks and is made again (CFBasicHash.m of
   the same directory); Sources/CoreFoundation/CFDateFormatter.c, for the
@@ -145,11 +107,17 @@ ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   date(from:) may leave unread, its copy and the members made of others
   (DateFormatterState.swift); and Sources/Foundation/Formatter.swift, for
   the cases of Formatter.Context (FormatterContext.swift of the directory
-  of DateFormatterState.swift). Of branch main as fetched on 2026-12-02:
+  of DateFormatterState.swift); Sources/Foundation/CGFloat.swift, for the
+  structure CGFloat, its conformances and how it is encoded
+  (ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift);
+  and Sources/CoreFoundation/CFError.c, for the localized description, the
+  failure reason, the recovery suggestion, the description, the lookup of
+  keys, the equality and the hash of NSError (CFError.swift of the
+  directory of CGFloat.swift). Of branch main as fetched on 2026-12-02:
   Sources/CoreFoundation/CFNumber.c and
   Sources/CoreFoundation/include/ForFoundationOnly.h, for the stored type,
   the conversion to an integer and the hash of NSNumber (CFNumber.swift of
-  the same directory).
+  that directory).
 
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
@@ -162,9 +130,32 @@ ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   for the structure Notification and its bridging (Notification.swift of
   the same directory); stdlib/public/Darwin/Foundation/NSStringAPI.swift,
   for the String that String(utf16CodeUnits:count:) makes
-  (StringCodeUnits.swift of the same directory); and
+  (StringCodeUnits.swift of the same directory);
   stdlib/public/Darwin/Foundation/Data.swift, for the conversion between
-  Data and NSData (DataBridging.swift of the same directory).
+  Data and NSData (DataBridging.swift of the same directory);
+  stdlib/public/Darwin/Foundation/String.swift,
+  stdlib/public/Darwin/Foundation/NSArray.swift,
+  stdlib/public/Darwin/Foundation/NSDictionary.swift,
+  stdlib/public/Darwin/Foundation/NSSet.swift and
+  stdlib/public/Darwin/Foundation/Foundation.swift, for the bridging of
+  String, Substring, Array, Dictionary, Set and AnyHashable
+  (Bridging.swift of the same directory), and the first four with
+  stdlib/public/Darwin/Foundation/NSFastEnumeration.swift and
+  stdlib/public/Darwin/Foundation/NSString.swift, for the members Swift
+  adds to NSArray, NSDictionary, NSSet, NSEnumerator and NSString
+  (CollectionMembers.swift of the same directory);
+  stdlib/public/Darwin/Foundation/IndexSet.swift and
+  stdlib/public/Darwin/Foundation/NSIndexSet.swift, for the positions, the
+  union and the bridging of IndexSet and the iterator of NSIndexSet
+  (IndexSetMembers.swift of the same directory);
+  stdlib/public/Darwin/Foundation/NSRange.swift, for the conformances, the
+  union and the intersection of NSRange (NSRange.swift of the same
+  directory); stdlib/public/Darwin/Foundation/Measurement.swift, for the
+  structure Measurement (Measurement.swift of the same directory); and
+  stdlib/public/Darwin/Foundation/NSError.swift, for the bridging between
+  Error and NSError, the default user info of an error, the recovery
+  attempter and the protocols CustomNSError and RecoverableError
+  (ErrorBridging.swift of the same directory).
 
   swift-foundation (https://github.com/swiftlang/swift-foundation), the
   vendored release named above, Apache-2.0 WITH Swift-exception; its text
@@ -172,11 +163,15 @@ ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   Sources/FoundationEssentials/Data/Data+Bridging.swift, for the object a
   Data converts to and the value taken back from it
   (ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift);
-  and Sources/FoundationEssentials/String/String+Path.swift, for the
+  Sources/FoundationEssentials/String/String+Path.swift, for the
   components of a path, the last one and the path without it, its
   extension, the characters that may not hold and the path without it, and
   appending a component or an extension (PathStrings.swift of the same
-  directory).
+  directory); Sources/FoundationEssentials/String/String+Internals.swift
+  and Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift,
+  for the canonical decomposition of a string (StringNormalization.swift of
+  the same directory); and Sources/FoundationEssentials/Date.swift, for the
+  bridging of Date (DateBridging.swift of the same directory).
 
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,

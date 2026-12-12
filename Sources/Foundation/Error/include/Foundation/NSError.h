@@ -14,7 +14,7 @@
 // - The informal protocol of a recovery attempter,
 //   https://developer.apple.com/documentation/foundation/nserrorrecoveryattempting: two methods
 //   that the pages declare on the root class and that no class implements but the one a
-//   recoverable error answers with (ErrorBridging.swift). They are declared and not implemented,
+//   recoverable error answers with (ErrorBridging.swift of ThirdParty/swift-overlay). They are declared and not implemented,
 //   so that an object answers them only if its class does.
 // - The reference type of Core Foundation's error,
 //   https://developer.apple.com/documentation/corefoundation/cferror, which is the same object

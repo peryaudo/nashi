@@ -93,31 +93,8 @@ if CommandLine.arguments.count > 1 {
 }
 
 // The objects of the cluster: content, copies and the hash, at lengths around the bound
-// between the two immutable classes and with text that is not one repeated letter.
-//
-// modelHash is adapted from __CFStrHashCharacters and HashNextFourUniChars in
-// Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation, rewritten in Swift;
-// the record is in THIRD_PARTY_NOTICES.md.
-func modelHash(_ units: [UInt16]) -> UInt {
-    let count = units.count
-    var sampled = units
-    if count > 96 {
-        sampled = Array(units[..<32]) + Array(units[((count >> 1) - 16)..<((count >> 1) + 16)]) + Array(units[(count - 32)...])
-    }
-    // Four units at a time are first joined in 32 bits.
-    var result = UInt(count)
-    var index = 0
-    while index + 4 <= sampled.count {
-        let four = sampled[index..<(index + 4)].reduce(UInt32(0)) { $0 &* 257 &+ UInt32($1) }
-        result = result &* 67_503_105 &+ UInt(four)
-        index += 4
-    }
-    for unit in sampled[index...] {
-        result = result &* 257 &+ UInt(unit)
-    }
-    return result &+ (result << UInt(count & 31))
-}
-
+// between the two immutable classes and with text that is not one repeated letter. `modelHash` is
+// in ThirdParty/swift-corelibs-foundation/Tests/Strings/StringHashModel.swift.
 for length in Array(0...20) + [31, 32, 33, 95, 96, 97, 98, 127, 128, 129, 200, 1000] {
     let text = (0..<length).map { UInt16(0x30 + ($0 * 7 + length) % 75) }
     let wide = text.map { $0 == 0x40 ? UInt16(0x3042) : $0 }

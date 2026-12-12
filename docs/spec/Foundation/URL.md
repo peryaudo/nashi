@@ -118,7 +118,7 @@ slash of a relative reference and escapes the `%` of an escape in a component th
 O-G splits at the first colon; O-H reads undecodable path text as empty; O-I runs
 remove_dot_segments of RFC 3986 section 5.2.4 as written. The probes
 `init_filePath_decomposition_*` call `decomposedStringWithCanonicalMapping`, which the target
-did not declare (build error on the target); `Sources/Foundation/String/StringNormalization.swift`
+did not declare (build error on the target); `ThirdParty/swift-foundation/Sources/Foundation/StringNormalization.swift`
 declares it: a scalar in the canonical-decomposable set of the copy's character bitmaps
 (`_FoundationCShims`) takes its decomposition by the standard library's normalization form D, any
 other scalar is kept, and combining marks are put in canonical order. The bitmap and the oracle

@@ -6,7 +6,7 @@
 // other member here works through those two. The other members of the class are not declared.
 //
 // Swift converts between the class and String by the conformance of String to
-// _ObjectiveCBridgeable (Bridging.swift); `swift_bridge` makes the importer write String
+// _ObjectiveCBridgeable (Bridging.swift of ThirdParty/swift-overlay); `swift_bridge` makes the importer write String
 // where a declaration of Objective-C names the class.
 
 #ifndef _FOUNDATION_NSSTRING_H_

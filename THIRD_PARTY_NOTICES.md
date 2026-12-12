@@ -9,8 +9,8 @@ Kinds: `toolchain` (build tool, not bundled), `system` (found with pkg-config), 
 (`ThirdParty/<name>/`), `vendored-apple-oss` (Apple's official OSS in `ThirdParty/<name>/`, with a
 `VERSION` file naming the repository, tag, and commit), `package` (SwiftPM dependency), `test-only`
 (not part of the product), `adapted` (source of Apple's official OSS, or data of the Unicode
-Character Database, that files of this repository were written from; the files that hold it are
-listed in "Code and data adapted into Nashi's own files").
+Character Database, that files under `ThirdParty/` were written from; the files that hold it are
+listed in "Code and data adapted into files under ThirdParty/").
 
 APSL-2.0 code is accepted in `ThirdParty/objc4/` only (PROMPT.md §2.2 item 4): no file outside that
 directory carries it, no file inside it carries Nashi's Apache-2.0 SPDX line, and changes to it stay
@@ -30,14 +30,14 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0099) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and how the table of `NSDictionary` and the set classes grows, shrinks and is made again by them, from `CFBasicHash.c` (ADR-0099) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c`; how the ICU date format of a `DateFormatter` is set up from its settings, formats, parses (the cleared calendar of a parse, its two-digit start, the default two-digit start and the reading of an ambiguous year), reads its symbols and turns a template into a pattern, from `CFDateFormatter.c`; what the formatter keeps, when it forgets an assigned format and the rule that only whitespace may be left unread, from `Sources/Foundation/DateFormatter.swift`; the cases of `Formatter.Context`, from `Sources/Foundation/Formatter.swift` (ADR-0089, ADR-0092, ADR-0099) |
-| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber`, whether a type holds a number exactly and the initializers of `Int`, `Double` and `Bool` from a number, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift`; the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0087), these four in `ThirdParty/swift-overlay/` (ADR-0099); the conversion of the members of an `NSSet` to a `Set`, from `stdlib/public/Darwin/Foundation/NSSet.swift` (ADR-0097 (a)); the conversion, operators, comparison, hash, descriptions, coding and bridging of `Measurement`, from `stdlib/public/Darwin/Foundation/Measurement.swift`; the bridging between `Error` and `NSError` and the default members of `CustomNSError` and `RecoverableError`, from `stdlib/public/Darwin/Foundation/NSError.swift` |
+| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber`, whether a type holds a number exactly and the initializers of `Int`, `Double` and `Bool` from a number, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift`; the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0087); the bridging of `String`, `Substring`, `Array`, `Dictionary`, `Set` and `AnyHashable`, and the literals, variadic initializers, `Any` subscripts, iterators, mirrors and `AnyHashable` forms of `NSArray`, `NSDictionary`, `NSSet`, `NSEnumerator` and `NSString`, from `String.swift`, `NSArray.swift`, `NSDictionary.swift`, `NSSet.swift`, `Foundation.swift`, `NSFastEnumeration.swift` and `NSString.swift` of that directory; the positions and the union of `IndexSet`, its bridging and the iterator of `NSIndexSet`, from `IndexSet.swift` and `NSIndexSet.swift` there; the conformances of `NSRange`, its union and its intersection, from `NSRange.swift` there; the structure, conversion, operators, comparison, hash, descriptions, coding and bridging of `Measurement`, from `stdlib/public/Darwin/Foundation/Measurement.swift`; the bridging between `Error` and `NSError` and the default members of `CustomNSError` and `RecoverableError`, from `stdlib/public/Darwin/Foundation/NSError.swift`; all in `ThirdParty/swift-overlay/` (ADR-0099) |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0099) |
 | swift-foundation (Data+Bridging) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The object a `Data` converts to and the conversions back, from `Sources/FoundationEssentials/Data/Data+Bridging.swift` (ADR-0099) |
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The components of a path, the last one and the path without it, its extension, the characters that may not hold and the path without it, and how a component or an extension is appended to a path, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0099) |
-| swift-foundation (String+Internals) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | How a run of combining marks is put in the order of their canonical combining classes in a canonical decomposition, from `Sources/FoundationEssentials/String/String+Internals.swift` (ADR-0097 (a)) |
-| swift-foundation (Date) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The four requirements of `_ObjectiveCBridgeable` of `Date`, from `Sources/FoundationEssentials/Date.swift` (ADR-0097 (a)) |
-| swift-corelibs-foundation (CGFloat) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | That a `CGFloat` is encoded as its native value through a single-value container, from `Sources/Foundation/CGFloat.swift` (ADR-0097 (a)) |
-| swift-corelibs-foundation (CFError) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | How the localized description and the description of `NSError` are put together, the order in which its keys are looked up, its equality and its hash, from `Sources/CoreFoundation/CFError.c` (ADR-0052, ADR-0097 (a)) |
+| swift-foundation (String+Internals) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | How a run of combining marks is put in the order of their canonical combining classes in a canonical decomposition, from `Sources/FoundationEssentials/String/String+Internals.swift`, and how a character bitmap is read, from `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift` (ADR-0099) |
+| swift-foundation (Date) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The four requirements of `_ObjectiveCBridgeable` of `Date` and what an `NSDate` is inside `AnyHashable`, from `Sources/FoundationEssentials/Date.swift` (ADR-0099) |
+| swift-corelibs-foundation (CGFloat) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The structure `CGFloat` over its native value, its conformances and how it is encoded, from `Sources/Foundation/CGFloat.swift` (ADR-0099) |
+| swift-corelibs-foundation (CFError) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | How the localized description and the description of `NSError` are put together, the order in which its keys are looked up, its equality and its hash, from `Sources/CoreFoundation/CFError.c` (ADR-0099) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0052) |
 | ICU (Apple, Hindu calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The nine Hindu calendars of iOS (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
@@ -77,38 +77,35 @@ their headers.
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/uuid.c`: BSD-3-Clause
 - `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/uuid.h`: BSD-3-Clause
 
-## Code and data adapted into Nashi's own files
+## Code and data adapted into files under ThirdParty/
 
 None of this is built or linked: it is source of Apple's official OSS and data of the Unicode
-Character Database that files under `Sources/` and `ThirdParty/` were written from (PROMPT.md
-§2.2 items 7 and 8, §2.3a). Each row of kind `adapted` above is one source; the lines
-below, which `tools/license-check` reads, name each Nashi file that holds an adaptation, the
-row it is adapted from, and the files of that source it was written from. Each such file
-carries Nashi's SPDX line and names, in its comments, the source and those files; `NOTICE`
-names the source, its license and those files.
+Character Database that files under `ThirdParty/` were written from (PROMPT.md §2.2 items 7 and
+8, §2.3a). Each row of kind `adapted` above is one source; the lines below, which
+`tools/license-check` reads, name each file that holds an adaptation, the row it is adapted
+from, and the files of that source it was written from. `NOTICE` names the source, its license
+and those files.
 
 A file under `Sources/` that names a repository of Apple's official OSS (`<owner>/<repo>`) or
-the Unicode Character Database must have a line here: one of the form above for each source
-it is adapted from, and, for the sources it names only as a citation of facts it adapts no
-code from, one line that lists them, each with the files of it that the file names, and says
-that it cites them without adapting. A file that says it holds an adaptation, or names this
-file, needs a line of the first form. A file of such a source that a comment under `Sources/`
-names, with or without the source, must be in one of its lines, and in one of the first form
-when the comment says that the code takes, ports, adapts, has the body of, or does as that file
-does (ADR-0097 (a)); `tools/license-check` states the rule in full.
+the Unicode Character Database names it only as a citation of facts, adapts no code from it, and
+must have one line here that lists the sources, each with the files of it that the file names,
+and says that it cites them without adapting. A file of such a source that a comment under
+`Sources/` names, with or without the source, must be in that line. Code that takes, ports or
+adapts what such a file holds, has its body, or does as it does belongs under `ThirdParty/`;
+`tools/license-check` states in full which wordings need which line.
 
-New adaptations go into a directory of `ThirdParty/`, one for each source repository, and the
-files under `Sources/` move there (ADR-0099). A line of the first form then names the file
-there. Such a file is not one of Nashi's own: its comments carry the license of the row, name
-the source and the whole path of each upstream file, and say "Changed by Nashi"; its directory
-has the text of that license and a `README.md` of what was taken. A directory without a row of
-a vendored kind holds recorded adaptations only. `tools/license-check` states the rules in full.
+An adaptation lies in a directory of `ThirdParty/`, one for each source repository, and never
+under `Sources/` (ADR-0099). Its line says that it is adapted from the row. Such a file is not one
+of Nashi's own: its comments carry the license of the row, name the source and the whole path of
+each upstream file, and say "Changed by Nashi"; its directory has the text of that license and a
+`README.md` of what was taken. It may have a line that it cites another file as well. A directory
+without a row of a vendored kind holds recorded adaptations only. `tools/license-check` states the rules in full.
 
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUnicodeDecomposition.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringHash.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
-- `Sources/Foundation/String/Tests/Programs/Strings/main.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `ThirdParty/swift-corelibs-foundation/Tests/Strings/StringHashModel.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFBasicHash.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
@@ -116,51 +113,47 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/ICUDateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/DateFormatterState.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/DateFormatter.swift`, `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/FormatterContext.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/Formatter.swift`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift`: adapted from swift-corelibs-foundation (CGFloat): `Sources/Foundation/CGFloat.swift`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFError.swift`: adapted from swift-corelibs-foundation (CFError): `Sources/CoreFoundation/CFError.c`
 - `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `ThirdParty/swift-overlay/Sources/Foundation/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
 - `ThirdParty/swift-overlay/Sources/Foundation/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
 - `ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Data.swift`
-- `Sources/Foundation/Bridge/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSSet.swift`, `stdlib/public/Darwin/Foundation/String.swift`
-- `Sources/Foundation/String/NSRange.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSRange.swift`
-- `Sources/Foundation/Measurement/Measurement.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Measurement.swift`
-- `Sources/Foundation/Error/ErrorBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSError.swift`
-- `Sources/Foundation/Error/NSError.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSError.swift`
-- `Sources/Foundation/Error/NSError.swift`: adapted from swift-corelibs-foundation (CFError): `Sources/CoreFoundation/CFError.c`
+- `ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/String.swift`, `stdlib/public/Darwin/Foundation/NSArray.swift`, `stdlib/public/Darwin/Foundation/NSDictionary.swift`, `stdlib/public/Darwin/Foundation/NSSet.swift`, `stdlib/public/Darwin/Foundation/Foundation.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSArray.swift`, `stdlib/public/Darwin/Foundation/NSDictionary.swift`, `stdlib/public/Darwin/Foundation/NSSet.swift`, `stdlib/public/Darwin/Foundation/NSFastEnumeration.swift`, `stdlib/public/Darwin/Foundation/NSString.swift`, `stdlib/public/Darwin/Foundation/String.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/IndexSet.swift`, `stdlib/public/Darwin/Foundation/NSIndexSet.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/NSRange.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSRange.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/Measurement.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Measurement.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSError.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
 - `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
-- `Sources/Foundation/String/StringNormalization.swift`: adapted from swift-foundation (String+Internals): `Sources/FoundationEssentials/String/String+Internals.swift`
-- `Sources/Foundation/Date/DateBridging.swift`: adapted from swift-foundation (Date): `Sources/FoundationEssentials/Date.swift`
-- `Sources/Foundation/Number/CGFloat.swift`: adapted from swift-corelibs-foundation (CGFloat): `Sources/Foundation/CGFloat.swift`
+- `ThirdParty/swift-foundation/Sources/Foundation/StringNormalization.swift`: adapted from swift-foundation (String+Internals): `Sources/FoundationEssentials/String/String+Internals.swift`, `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift`
+- `ThirdParty/swift-foundation/Sources/Foundation/DateBridging.swift`: adapted from swift-foundation (Date): `Sources/FoundationEssentials/Date.swift`
 - `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
 
-- `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSArray.swift`)
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFArray.c`)
-- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`)
+- `ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`)
 - `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
 - `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
 - `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/FoundationHelpers.mm`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
 - `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/Calendar.swift`)
 - `Sources/Foundation/Calendar/Internationalization/CalendarEngine.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`)
-- `Sources/Foundation/Dictionary/Dictionary.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSDictionary.swift`)
 - `Sources/Foundation/Dictionary/NSDictionary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/DictionaryBridging.swift`)
-- `Sources/Foundation/Error/ErrorBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ErrorType.swift`, `stdlib/public/runtime/ErrorObject.mm`)
+- `ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ErrorType.swift`, `stdlib/public/runtime/ErrorObject.mm`)
 - `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/ErrorObject.mm`)
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-internal.h`)
 - `Sources/Foundation/Error/SystemErrorDomains.swift`: cites without adapting: `apple-oss-distributions/xnu` (`osfmk/mach/error.h`), `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFError.c`)
 - `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/DynamicCast.cpp`, `stdlib/public/runtime/ErrorObject.mm`)
-- `Sources/Foundation/IndexSets/IndexSetBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/IndexSet.swift`)
-- `Sources/Foundation/IndexSets/NSIndexSet.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/NSIndexSet.swift`)
 - `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
 - `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
 - `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSObject.swift`)
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
-- `Sources/Foundation/String/NSString.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSStringAPI.swift`)
 - `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`)
 - `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift` (`utils/availability-macros.def`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`)
 - `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
@@ -187,8 +180,8 @@ it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation
   `CFUniCharGetConditionalCaseMappingFlags`.
 * `CFStringHash.m`: the hash of a string, from `__CFStrHashCharacters`, `__CFStrHashEightBit` and
   `CFStringHashNSString`.
-* `Sources/Foundation/String/Tests/Programs/Strings/main.swift`, the function `modelHash`, with
-  which the test program checks that hash: from `__CFStrHashCharacters` and
+* `StringHashModel.swift` in `ThirdParty/swift-corelibs-foundation/Tests/Strings/`, the function
+  `modelHash`, with which a test program checks that hash: from `__CFStrHashCharacters` and
   `HashNextFourUniChars`.
 
 swift-corelibs-foundation, branch `main` as fetched on 2026-12-02 (the source `[CFN]` of
@@ -265,32 +258,37 @@ in Swift, in `ThirdParty/swift-overlay/Sources/Foundation/`, whose license text 
   `Data` to `ReferenceConvertible` and `_ObjectiveCBridgeable`, `Data.init(referencing:)`, and what
   an `NSData` is inside `AnyHashable`.
 
-And in files of Nashi's own:
-
-* `Sources/Foundation/Bridge/Bridging.swift`, from `stdlib/public/Darwin/Foundation/NSSet.swift`
-  of the same tag: the conversion of the members of an `NSSet` one by one when the element type
-  is not an object's; and, from `stdlib/public/Darwin/Foundation/String.swift` of the same tag,
-  the conformance of `Substring` to `_ObjectiveCBridgeable` by way of `String`.
-* `Sources/Foundation/String/NSRange.swift`, from `stdlib/public/Darwin/Foundation/NSRange.swift`
-  of the same tag: the conformances of `NSRange` (equality and hash, the two descriptions, the
-  mirror and the coding in an unkeyed container).
-* `Sources/Foundation/Measurement/Measurement.swift`, from
-  `stdlib/public/Darwin/Foundation/Measurement.swift` of the same tag: the conversion between units,
-  the operators, the comparisons and the hash, the descriptions and the mirror, the coding with
-  its three private enumerations of keys, and the conformance to `_ObjectiveCBridgeable`.
-* `Sources/Foundation/Error/ErrorBridging.swift`, from `stdlib/public/Darwin/Foundation/NSError.swift`
-  of the same tag: `_convertNSErrorToError` and `_convertErrorToNSError` with
-  `_GenericObjCError`, the conformances of `NSError` and `CFError` to `Error`, the domain and
-  code of a `CustomNSError`, `_getErrorDefaultUserInfo` with the provider it sets, and the
-  recovery attempter.
-* `Sources/Foundation/Error/NSError.swift`, from the same file: the default `errorDomain`,
-  `errorCode` and `errorUserInfo` of `CustomNSError`, the `errorCode` of an error whose raw value
-  is an integer, and the default `attemptRecovery(optionIndex:resultHandler:)` of
-  `RecoverableError`.
+* `Bridging.swift`, from `String.swift`, `NSArray.swift`, `NSDictionary.swift`, `NSSet.swift` and
+  `Foundation.swift` of `stdlib/public/Darwin/Foundation/`: the conformances of `String`,
+  `Substring`, `Array`, `Dictionary`, `Set` and `AnyHashable` to `_ObjectiveCBridgeable`.
+* `CollectionMembers.swift`, from `NSArray.swift`, `NSDictionary.swift`, `NSSet.swift`,
+  `NSFastEnumeration.swift`, `NSString.swift` and `String.swift` of the same directory: the literals
+  and variadic initializers of `NSArray`, `NSDictionary` and `NSSet`, the subscripts with a key of
+  type `Any`, these classes and `NSEnumerator` as sequences, their mirrors, what each and an
+  `NSString` is inside `AnyHashable`, and the `String` of an `NSString`.
+* `IndexSetMembers.swift`, from `IndexSet.swift` and `NSIndexSet.swift` of the same directory:
+  `IndexSet.Index` with the members that make a position and move it, the union, the conformances of
+  `IndexSet` to `ReferenceConvertible` and `_ObjectiveCBridgeable`, what an `NSIndexSet` is inside
+  `AnyHashable`, and `NSIndexSetIterator`.
+* `NSRange.swift`, from `stdlib/public/Darwin/Foundation/NSRange.swift`: the conformances of
+  `NSRange` (equality and hash, the two descriptions, the mirror and the coding in an unkeyed
+  container), and `NSUnionRange` and `NSIntersectionRange`, from its `union(_:)` and
+  `intersection(_:)`.
+* `Measurement.swift`, from `stdlib/public/Darwin/Foundation/Measurement.swift`: the structure, the
+  conversion between units, the operators, the comparisons and the hash, the descriptions and the
+  mirror, the coding with its three private enumerations of keys, and the conformance to
+  `_ObjectiveCBridgeable`.
+* `ErrorBridging.swift`, from `stdlib/public/Darwin/Foundation/NSError.swift`:
+  `_convertNSErrorToError` and `_convertErrorToNSError` with `_GenericObjCError`, the conformances
+  of `NSError` and `CFError` to `Error`, the domain and code of a `CustomNSError`,
+  `_getErrorDefaultUserInfo` with the provider it sets, the recovery attempter, the protocols
+  `CustomNSError` and `RecoverableError` with their default members, and the localized description
+  of an `Error`.
 
 swift-foundation, the row above, the vendored release. Adapted from it in
-`ThirdParty/swift-foundation/Sources/Foundation/`, as the changes `data-reference-object` and
-`path-strings` of `ThirdParty/swift-foundation/README.md`:
+`ThirdParty/swift-foundation/Sources/Foundation/`, as the changes `data-reference-object`,
+`path-strings`, `string-normalization` and `date-bridging` of
+`ThirdParty/swift-foundation/README.md`:
 
 * `DataReference.swift`, from `Sources/FoundationEssentials/Data/Data+Bridging.swift`: the object a
   `Data` converts to (`__NSSwiftData`, `__DataStorage.bridgedReference(_:)`,
@@ -304,23 +302,25 @@ swift-foundation, the row above, the vendored release. Adapted from it in
   component (`_appendingPathComponent(_:)`, `_standardizingSlashes`) or an extension
   (`appendingPathExtension(_:)`).
 
-And in files of Nashi's own: `Sources/Foundation/String/StringNormalization.swift` takes the order of
-a run of combining marks from
-`Sources/FoundationEssentials/String/String+Internals.swift`, the function `_decomposed`; and
-`Sources/Foundation/Date/DateBridging.swift` the requirements of `_ObjectiveCBridgeable` from
-`Sources/FoundationEssentials/Date.swift`.
+* `StringNormalization.swift`, from `_decomposed(_:as:into:nullTerminated:)` of
+  `Sources/FoundationEssentials/String/String+Internals.swift` and `contains(_:)` of
+  `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift`: the canonical decomposition of
+  a string, with the order of a run of combining marks and the reading of the character bitmap.
+* `DateBridging.swift`, from `Sources/FoundationEssentials/Date.swift`: the conformances of `Date` to
+  `ReferenceConvertible` and `_ObjectiveCBridgeable`, and what an `NSDate` is inside `AnyHashable`.
 
-swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above: `Sources/Foundation/Number/CGFloat.swift`
-takes from `Sources/Foundation/CGFloat.swift` that a value is encoded as its native value through a
-single-value container.
+swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, the files
+`Sources/Foundation/CGFloat.swift` and `Sources/CoreFoundation/CFError.c`. Nothing of it is vendored
+or linked. Adapted from it, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
-swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above: `Sources/Foundation/Error/NSError.swift`
-takes from `Sources/CoreFoundation/CFError.c`, rewritten in Swift, the lookup of a key in the user
-info and then at the provider of the domain (`_CFErrorCopyUserInfoKey`), the steps of the localized
-description (`_CFErrorCreateLocalizedDescription`), the failure reason and the recovery suggestion
-(`_CFErrorCreateLocalizedFailureReason`, `_CFErrorCreateLocalizedRecoverySuggestion`), the
-description with its underlying errors three levels deep (`_CFErrorFormatDebugDescriptionAux`,
-`userInfoKeyValueShow`), equality (`__CFErrorEqual`) and the hash (`__CFErrorHash`).
+* `CGFloat.swift`, from the file of that name: the structure over its native value and its
+  conformances, with the coding of the native value through a single-value container.
+* `CFError.swift`, from `CFError.c`, rewritten in Swift: the lookup of a key in the user info and then
+  at the provider of the domain (`_CFErrorCopyUserInfoKey`), the steps of the localized description
+  (`_CFErrorCreateLocalizedDescription`), the failure reason and the recovery suggestion
+  (`_CFErrorCreateLocalizedFailureReason`, `_CFErrorCreateLocalizedRecoverySuggestion`), the
+  description with its underlying errors three levels deep (`_CFErrorFormatDebugDescriptionAux`,
+  `userInfoKeyValueShow`), equality (`__CFErrorEqual`) and the hash (`__CFErrorHash`).
 
 llvm-project, tag swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833), Apache-2.0
 WITH LLVM-exception, part of the LLVM Project; https://github.com/swiftlang/llvm-project, the data

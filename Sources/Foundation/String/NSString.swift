@@ -416,21 +416,6 @@ extension NSMutableString {
     }
 }
 
-extension NSString: _HasCustomAnyHashableRepresentation {
-    /// The String of the same value, so that a string object and the String are one key
-    /// (stdlib/public/Darwin/Foundation/NSStringAPI.swift of swiftlang/swift, release 5.4).
-    @nonobjc
-    public func _toCustomAnyHashable() -> AnyHashable? {
-        AnyHashable(String._unconditionallyBridgeFromObjectiveC(self))
-    }
-}
-
-extension String {
-    public init(_ cocoaString: NSString) {
-        self = String._unconditionallyBridgeFromObjectiveC(cocoaString)
-    }
-}
-
 @_silgen_name("_NashiStringEverWide")
 private func stringEverWide(_ string: NSString) -> CInt
 

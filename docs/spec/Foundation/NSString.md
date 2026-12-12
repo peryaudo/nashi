@@ -281,7 +281,8 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   of `NSString` to `NSSecureCoding` and through it to `NSCoding` (names without members until
   `Foundation/NSCoding`); the alias `NSString.CompareOptions`; the 58 members of `NSString`
   that take or return a Swift type; `NSMutableString.replaceOccurrences(of:with:options:range:)`;
-  `String.init(_:)`; and the representation of a string object inside `AnyHashable` (D72).
+  and, in `ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift`,
+  `String.init(_:)` and the representation of a string object inside `AnyHashable` (D72).
   The work of the members is in the files beside it: `StringEncodings.swift` with
   `StringEncodingTables.swift` (the bytes of Mac OS Roman from A3, the lossy ASCII
   spellings from A5), `StringComparison.swift` with `StringWidth.swift`
@@ -294,12 +295,13 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`: `CFStringComparison.swift`,
   `CFStringClusters.swift`, `CFStringCase.swift` (the final sigma, capitalizing) and
   `CFStringHash.m`, which use what those files of Nashi hold.
-- `Sources/Foundation/String/NSRange.swift`: the six functions and the conformances of
+- `Sources/Foundation/String/RangeFunctions.swift`: four of the six functions;
+  `ThirdParty/swift-overlay/Sources/Foundation/NSRange.swift`: `NSUnionRange`, `NSIntersectionRange` and the conformances of
   `NSRange` to `Equatable`, `Hashable`, `CustomStringConvertible`,
   `CustomDebugStringConvertible`, `CustomReflectable`, `Decodable` and `Encodable`.
 - `Sources/Foundation/String/CharacterSet.swift`: the structure `CharacterSet` with the six
   members of D74; a set is a set of scalar values or one of the four named sets.
-- `Sources/Foundation/Bridge/Bridging.swift`: the bridge of `Substring`, by way of `String`
+- `ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift`: the bridge of `Substring`, by way of `String`
   (D71, K11); `Sources/Foundation/Bridge/StringMembers.swift`: `init(stringLiteral:)` with the
   three literal conformances; `ThirdParty/swift-overlay/Sources/Foundation/StringCodeUnits.swift`:
   `String.init(utf16CodeUnits:count:)`, which the probes of A34 write the second text of a

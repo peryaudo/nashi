@@ -1,14 +1,23 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2022 - 2026 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
 // The canonical decomposition of a string
 // (https://developer.apple.com/documentation/swift/stringprotocol/decomposedstringwithcanonicalmapping).
-// A scalar is decomposed when it is in the canonical-decomposable set of the character bitmaps of
-// swiftlang/swift-foundation (ThirdParty/swift-foundation, `_FoundationCShims`, the set
-// `BuiltInUnicodeScalarSet` reads for `.canonicalDecomposable`), into its decomposition by the
-// standard library's normalization form D, and each run of combining marks is put in the order of
-// their canonical combining classes, as `_decomposed` of `String+Internals.swift` does for file
-// system text. The set is the oracle's: the memo docs/spec/Foundation/URL.md records which
-// scalars from U+0080 to U+2FFFF the oracle's decomposition changes (N-E (a)), and the standard
-// library's form D changes two more.
+// Adapted from swiftlang/swift-foundation, tag swift-6.4.3-RELEASE: how
+// `_decomposed(_:as:into:nullTerminated:)` of
+// `Sources/FoundationEssentials/String/String+Internals.swift` walks a text and puts each run of
+// combining marks in the order of their canonical combining classes, and how `contains(_:)` of
+// `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift` reads a character bitmap.
+// Changed by Nashi: it is compiled into the module Foundation, makes a String and not bytes in a
+// buffer, and reads the set `.canonicalDecomposable` alone, a scalar of which is decomposed by the
+// standard library's normalization form D.
+//
+// The set is the oracle's: the memo docs/spec/Foundation/URL.md records which scalars from U+0080 to
+// U+2FFFF the oracle's decomposition changes (N-E (a)), and the standard library's form D changes
+// two more.
 
 @_spi(_Unicode) import Swift
 internal import _FoundationCShims
@@ -43,7 +52,7 @@ extension StringProtocol {
     }
 }
 
-/// Whether the canonical-decomposable bitmap of swift-foundation holds the scalar.
+/// Whether the canonical-decomposable bitmap of `_FoundationCShims` holds the scalar.
 private func isCanonicalDecomposable(_ scalar: Unicode.Scalar) -> Bool {
     // The index `BuiltInUnicodeScalarSet._bitmapTableIndex` gives `.canonicalDecomposable`.
     let canonicalDecomposableTable = 5

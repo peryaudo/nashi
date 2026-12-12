@@ -473,8 +473,9 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 ## Declarations
 
 `Foundation/Measurement` is listed in `conformance/TARGET_AREAS.txt`. The code is in
-`Sources/Foundation/Measurement/`: `Measurement.swift` (the struct, its operators and
-conformances, and the `_ObjectiveCBridgeable` requirements), `Units.swift` (`Unit`,
+`ThirdParty/swift-overlay/Sources/Foundation/Measurement.swift` (the struct, its operators and
+conformances, and the `_ObjectiveCBridgeable` requirements) and, in
+`Sources/Foundation/Measurement/`, `Units.swift` (`Unit`,
 `Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Everything is
 implemented except `init?(coder:)` of every class, which is `nashiUnimplemented`. The classes carry the Objective-C names of the pages'
 Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,

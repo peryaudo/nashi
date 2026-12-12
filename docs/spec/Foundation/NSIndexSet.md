@@ -19,7 +19,8 @@ and that is a fact about that area only; here it is a reason to keep a case apar
 answer.
 
 The area was written as a baseline area (PROMPT.md §7.6, "Baseline areas"). The classes, the
-iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/` from this memo
+iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/` and in
+`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift` from this memo
 and the public probes (see "On the target"), so that `Foundation/IndexSet` can declare
 `ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
 not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
@@ -133,7 +134,7 @@ Every other entry names a compile probe under `compileProbe`
 
 `IndexSet:ReferenceConvertible` and `IndexSet.ReferenceType` stay entries of
 `Foundation/IndexSet`; they are declared beside the bridge
-(`Sources/Foundation/IndexSets/IndexSetBridging.swift`). The probes here that bridge settle what
+(`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`). The probes here that bridge settle what
 they do; no entry moves.
 
 ### Decisions taken from the pages
@@ -824,8 +825,9 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-`Sources/Foundation/IndexSets/` declares `NSIndexSet`, `NSMutableIndexSet`, `NSIndexSetIterator`
-and the bridge; `IndexSet` (`Sources/Foundation/ValueTypes/IndexSet.swift`) holds its ranges in
+`Sources/Foundation/IndexSets/` declares `NSIndexSet` and `NSMutableIndexSet`, and
+`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`, adapted from [OvN] and
+[OvI], `NSIndexSetIterator` and the bridge; `IndexSet` (`Sources/Foundation/ValueTypes/IndexSet.swift`) holds its ranges in
 an immutable `NSIndexSet`, which is the object it bridges to. Declared from `api-docs` except:
 
 - `init(coder:)` (required, as `NSCoding` makes it for a class that can be subclassed) and

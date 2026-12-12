@@ -11,19 +11,23 @@
 import Foundation
 import XCTest
 
-private let stringPrograms = repository.appendingPathComponent("Sources/Foundation/String/Tests/Programs")
+/// The program `Strings`, built with the model of the hash it names, which lies under ThirdParty/.
+private func stringProgram() throws -> URL {
+    try FrameworkBuild.made().program("Strings", in: repository.appendingPathComponent("Sources/Foundation/String/Tests/Programs"),
+                                      with: [repository.appendingPathComponent("ThirdParty/swift-corelibs-foundation/Tests/Strings/StringHashModel.swift")])
+}
 
 final class StringTests: XCTestCase {
     /// The objects of the cluster, the encodings, searching and replacing, comparing, case,
     /// numeric values, paths, composed character sequences and character sets.
     func testMembersAgreeWithTheirRulesAndWithOneAnother() throws {
-        try expectChecks(7702, of: try FrameworkBuild.made().program("Strings", in: stringPrograms))
+        try expectChecks(7702, of: try stringProgram())
     }
 
     /// A call the documentation answers with an exception, and an encoding that is none of
     /// the constants, is unimplemented and says so.
     func testWhatNeedsAnExceptionOrAnotherEncodingIsUnimplemented() throws {
-        let program = try FrameworkBuild.made().program("Strings", in: stringPrograms)
+        let program = try stringProgram()
         for (argument, api) in [("substring-range", "NSString.substring(with:)"), ("substring-from", "NSString.substring(from:)"), ("substring-to", "NSString.substring(to:)"),
                                 ("compare-range", "NSString.compare(_:options:range:)"), ("find-range", "NSString.range(of:options:range:)"),
                                 ("set-range", "NSString.rangeOfCharacter(from:options:range:)"), ("replace-range", "NSString.replacingOccurrences(of:with:options:range:)"),
@@ -49,7 +53,7 @@ final class StringTests: XCTestCase {
     /// An index that is not less than the length ends the process in the call, as the oracle
     /// saw for an immutable string (docs/spec/Foundation/NSString.md, "Ended the process").
     func testAnIndexBeyondTheTextEndsTheProcess() throws {
-        let program = try FrameworkBuild.made().program("Strings", in: stringPrograms)
+        let program = try stringProgram()
         for argument in ["sequence-index", "sequence-index-long", "sequence-index-negative", "sequence-index-mutable"] {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")

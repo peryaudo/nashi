@@ -152,7 +152,11 @@ in the oracle's simulator. Every statement taken from these four is therefore re
 
 ### What Nashi declares
 
-`Sources/Foundation/Error/` holds the implementation. The `api-docs` entries of the Scope list
+`Sources/Foundation/Error/` holds the implementation, with what is adapted from [Ovl] in
+`ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift` (the bridging, `CustomNSError`,
+`RecoverableError`) and from `CFError.c` in
+`ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFError.swift` (the lookup of a key, the
+localized description, equality, the hash, the description). The `api-docs` entries of the Scope list
 are unchanged: the oracle's compiler accepted the compile probe of each. Seven entries without a
 documentation page were added for the last point below.
 
@@ -212,7 +216,7 @@ documentation page were added for the last point below.
   https://developer.apple.com/documentation/corefoundation/cferror, alone and without a
   function: the runtime finds the conformance of an `NSError` to `Error` under that type's name
   [RT].
-- **Without a documentation page** (PROMPT.md §2.3a; `ErrorBridging.swift` names the
+- **Without a documentation page** (PROMPT.md §2.3a; `ThirdParty/swift-overlay/Sources/Foundation/ErrorBridging.swift` names the
   file each is known from, and `api-docs` has an entry for each with that file as its URL): the
   requirements of `Error` that [Std] shows (`_domain`, `_code`, `_userInfo`,
   `_getEmbeddedNSError()`) as `NSError` and a `CustomNSError` answer them; the two functions the

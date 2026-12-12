@@ -961,7 +961,9 @@ other is the quarantined one (`make conform FILTER=Foundation/IndexSet`, 2026-12
 
 ## Declarations
 
-`Sources/Foundation/ValueTypes/IndexSet.swift` declares the area for the target, where the
+`Sources/Foundation/ValueTypes/IndexSet.swift` and, for `IndexSet.Index`, the members that make and
+move a position and the union, `ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`
+(adapted from [OvI]) declare the area for the target, where the
 module `Foundation` is Nashi's own and swift-foundation, which it exports, holds no `IndexSet`.
 
 - Declared: the three structs, the three aliases (`Element`, `ArrayLiteralElement`,
@@ -971,7 +973,7 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
 - The `RangeSet` initializer carries the availability of its page (iOS 18.0); the target checks
   availability as iOS does (`toolchain/README.md`).
 - `IndexSet: ReferenceConvertible` with `ReferenceType` `NSIndexSet`, and the bridge both ways,
-  are declared with the class in `Sources/Foundation/IndexSets/` (`Foundation/NSIndexSet`,
+  are declared in `IndexSetMembers.swift` too (`Foundation/NSIndexSet`,
   `docs/spec/Foundation/NSIndexSet.md`, "On the target"). The set's ranges are held in an
   immutable `NSIndexSet`, the object it bridges to; a change makes a new one. The area is listed
   in `conformance/TARGET_AREAS.txt` again, and `compile_conformances_IndexSet` builds there.

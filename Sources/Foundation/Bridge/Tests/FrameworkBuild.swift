@@ -132,8 +132,9 @@ final class FrameworkBuild: @unchecked Sendable {
 
     /// Builds the program of a directory as an app target is built: `manual.m` without automatic
     /// reference counting, every other Objective-C source with it, and the Swift sources with
-    /// `Helpers.h` as their bridging header. The compilers must not say a word. Answers the program.
-    func program(_ name: String, in programs: URL) throws -> URL {
+    /// `Helpers.h` as their bridging header and the Swift sources `others` with them. The compilers
+    /// must not say a word. Answers the program.
+    func program(_ name: String, in programs: URL, with others: [URL] = []) throws -> URL {
         let sources = programs.appendingPathComponent(name)
         let work = try fresh(name)
         let names = try FileManager.default.contentsOfDirectory(atPath: sources.path).sorted()
@@ -151,7 +152,7 @@ final class FrameworkBuild: @unchecked Sendable {
                    "-c", sources.appendingPathComponent(file).path, "-o", object])
             objects.append(object)
         }
-        let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path }
+        let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path } + others.map(\.path)
         let target = work.appendingPathComponent(name)
         try silent([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags
             + ["-module-name", name, "-import-objc-header", sources.appendingPathComponent("Helpers.h").path] + swift + objects

@@ -24,7 +24,27 @@ It is in `Sources/Foundation/`, from `stdlib/public/Darwin/Foundation/` of upstr
   `NSNotification` is inside `AnyHashable`;
 - `StringCodeUnits.swift`, from `NSStringAPI.swift`: `String.init(utf16CodeUnits:count:)`;
 - `DataBridging.swift`, from `Data.swift`: the conformances of `Data` to `ReferenceConvertible` and
-  `_ObjectiveCBridgeable`, `Data.init(referencing:)`, and what an `NSData` is inside `AnyHashable`.
+  `_ObjectiveCBridgeable`, `Data.init(referencing:)`, and what an `NSData` is inside `AnyHashable`;
+- `Bridging.swift`, from `String.swift`, `NSArray.swift`, `NSDictionary.swift`, `NSSet.swift` and
+  `Foundation.swift`: the conformances of `String`, `Substring`, `Array`, `Dictionary`, `Set` and
+  `AnyHashable` to `_ObjectiveCBridgeable`;
+- `CollectionMembers.swift`, from `NSArray.swift`, `NSDictionary.swift`, `NSSet.swift`,
+  `NSFastEnumeration.swift`, `NSString.swift` and `String.swift`: the literals and the variadic
+  initializers of `NSArray`, `NSDictionary` and `NSSet`, the subscripts with a key of type `Any`,
+  these classes and `NSEnumerator` as sequences, their mirrors, what each and an `NSString` is inside
+  `AnyHashable`, and the `String` of an `NSString`;
+- `IndexSetMembers.swift`, from `IndexSet.swift` and `NSIndexSet.swift`: `IndexSet.Index` with the
+  members that make a position and move it, the union, the conformances of `IndexSet` to
+  `ReferenceConvertible` and `_ObjectiveCBridgeable`, what an `NSIndexSet` is inside `AnyHashable`,
+  and `NSIndexSetIterator`;
+- `NSRange.swift`, from `NSRange.swift`: the conformances of `NSRange`, and `NSUnionRange` and
+  `NSIntersectionRange` from its `union(_:)` and `intersection(_:)`;
+- `Measurement.swift`, from `Measurement.swift`: the structure `Measurement` with its conversion,
+  operators, comparisons, hash, descriptions, coding and bridging;
+- `ErrorBridging.swift`, from `NSError.swift`: the two functions the compiler calls, the default user
+  info of an error with the provider it sets, the recovery attempter, the conformances of `NSError`
+  and `CFError` to `Error`, the protocols `CustomNSError` and `RecoverableError` with their default
+  members, and the localized description of an `Error`.
 
 ## What is Nashi's own
 
@@ -39,3 +59,11 @@ In `Sources/Foundation/Data/NSData.swift`, the classes `NSData` and `NSMutableDa
 `Data` converts to and the value taken back from it, which `DataBridging.swift` uses, are adapted
 from swift-foundation, not from the overlay, and are in
 `ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`.
+
+In `Sources/Foundation/`: the classes themselves (`Bridge/NSString.m`, `Array/`, `Dictionary/`,
+`Set/`, `IndexSets/`, `Error/`) with the members that take a block, an index set or a comparator;
+`Dictionary/Enumeration.swift`, the iterator `NSFastEnumerationIterator`; `ValueTypes/IndexSet.swift`,
+the structure `IndexSet` over its list of ranges; `String/RangeFunctions.swift`, the other four
+functions on ranges; `Measurement/Units.swift` and `Measurement/NSMeasurement.swift`, the units and
+the class `Measurement` bridges to; and in `Error/NSError.swift` the object a user info is held in
+and the table of providers, which `ErrorBridging.swift` uses.
