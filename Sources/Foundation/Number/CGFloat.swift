@@ -3,8 +3,8 @@
 // floating-point values of Core Graphics, whose native type is Double on 64-bit architectures, the
 // only ones of the Nashi target. Every requirement of its documented conformances is the native
 // value's own answer; encoding writes the native value through a single-value container, as
-// swift-corelibs-foundation's Sources/Foundation/CGFloat.swift does (Apple's official OSS), so an
-// encoder's strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5). The raw
+// swiftlang/swift-corelibs-foundation's Sources/Foundation/CGFloat.swift does, so an encoder's
+// strategies for Double apply (docs/spec/Foundation/JSONEncoder.md, T5). The raw
 // significand is UInt, as the oracle records (docs/spec/Foundation/CGFloat.md), and a CVarArg is
 // passed as its native double. Not declared: the initializers from NSNumber, and the conformances
 // of other frameworks (Animatable, VectorArithmetic, CVAttachmentValueRepresentable).

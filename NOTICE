@@ -99,7 +99,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift and
   DateFormatterState.swift); Sources/Foundation/Formatter.swift at tag
   swift-6.4.3-RELEASE, for the cases of Formatter.Context
-  (Sources/Foundation/ValueTypes/Essentials/FormatterContext.swift).
+  (Sources/Foundation/ValueTypes/Essentials/FormatterContext.swift);
+  Sources/Foundation/CGFloat.swift at tag swift-6.4.3-RELEASE, for how
+  a CGFloat is encoded (Sources/Foundation/Number/CGFloat.swift).
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
@@ -111,7 +113,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/NSStringAPI.swift of the same tag,
   for the String that String(utf16CodeUnits:count:) makes;
   stdlib/public/Darwin/Foundation/Data.swift of the same tag, for the
-  conversion between Data and NSData (Sources/Foundation/Data/NSData.swift).
+  conversion between Data and NSData (Sources/Foundation/Data/NSData.swift);
+  stdlib/public/Darwin/Foundation/NSSet.swift of the same tag, for the
+  conversion of NSSet to Set (Sources/Foundation/Bridge/Bridging.swift).
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
@@ -126,7 +130,10 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   characters a path extension may not hold (Sources/Foundation/String/
   StringPaths.swift); Sources/FoundationEssentials/Data/Data+Bridging.swift,
   for the conversion between Data and NSData (Sources/Foundation/Data/
-  NSData.swift).
+  NSData.swift); Sources/FoundationEssentials/String/String+Internals.swift,
+  for the order of combining marks in a decomposition (Sources/Foundation/
+  String/StringNormalization.swift); Sources/FoundationEssentials/Date.swift,
+  for the bridging of Date (Sources/Foundation/Date/DateBridging.swift).
 
 Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/ and
 ThirdParty/swift-corelibs-foundation/:

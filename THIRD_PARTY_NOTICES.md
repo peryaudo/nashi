@@ -29,10 +29,13 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and when the table of `NSDictionary` and the set classes grows and shrinks by them, from `CFBasicHash.c` (ADR-0052) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052); how the ICU date format of a `DateFormatter` is set up from its settings, formats, parses (the cleared calendar of a parse, its two-digit start, the default two-digit start and the reading of an ambiguous year), reads its symbols and turns a template into a pattern, from `CFDateFormatter.c`; what the formatter keeps, when it forgets an assigned format and the rule that only whitespace may be left unread, from `Sources/Foundation/DateFormatter.swift`; the cases of `Formatter.Context`, from `Sources/Foundation/Formatter.swift` (ADR-0089, ADR-0092) |
-| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052); the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0052, ADR-0087) |
+| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052); the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0052, ADR-0087); the conversion of the members of an `NSSet` to a `Set`, from `stdlib/public/Darwin/Foundation/NSSet.swift` (ADR-0097 (a)) |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
 | swift-foundation (Data+Bridging) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The object a `Data` converts to and the conversions back, from `Sources/FoundationEssentials/Data/Data+Bridging.swift` (ADR-0087) |
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The characters a path extension may not hold, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0052) |
+| swift-foundation (String+Internals) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | How a run of combining marks is put in the order of their canonical combining classes in a canonical decomposition, from `Sources/FoundationEssentials/String/String+Internals.swift` (ADR-0097 (a)) |
+| swift-foundation (Date) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The four requirements of `_ObjectiveCBridgeable` of `Date`, from `Sources/FoundationEssentials/Date.swift` (ADR-0097 (a)) |
+| swift-corelibs-foundation (CGFloat) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | That a `CGFloat` is encoded as its native value through a single-value container, from `Sources/Foundation/CGFloat.swift` (ADR-0097 (a)) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0052) |
 | ICU (Apple, Hindu calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The nine Hindu calendars of iOS (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
@@ -84,8 +87,12 @@ names the source, its license and those files.
 A file under `Sources/` that names a repository of Apple's official OSS (`<owner>/<repo>`) or
 the Unicode Character Database must have a line here: one of the form above for each source
 it is adapted from, and, for the sources it names only as a citation of facts it adapts no
-code from, one line that lists them and says that it cites them without adapting. A file that
-says it holds an adaptation, or names this file, needs a line of the first form.
+code from, one line that lists them, each with the files of it that the file names, and says
+that it cites them without adapting. A file that says it holds an adaptation, or names this
+file, needs a line of the first form. A file of such a source that a comment under `Sources/`
+names, with or without the source, must be in one of its lines, and in one of the first form
+when the comment says that the code takes, ports, has the body of, or does as that file does
+(ADR-0097 (a)); `tools/license-check` states the rule in full.
 
 New adaptations go into a directory of `ThirdParty/`, one for each source repository, and the
 files under `Sources/` move there (ADR-0099). A line of the first form then names the file
@@ -109,40 +116,53 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
+- `Sources/Foundation/Bridge/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSSet.swift`
 - `Sources/Foundation/Bridge/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Data.swift`
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
+- `Sources/Foundation/String/StringNormalization.swift`: adapted from swift-foundation (String+Internals): `Sources/FoundationEssentials/String/String+Internals.swift`
+- `Sources/Foundation/Date/DateBridging.swift`: adapted from swift-foundation (Date): `Sources/FoundationEssentials/Date.swift`
+- `Sources/Foundation/Number/CGFloat.swift`: adapted from swift-corelibs-foundation (CGFloat): `Sources/Foundation/CGFloat.swift`
 - `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
 
-- `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation`
-- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSArray.swift`)
+- `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFArray.c`)
+- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`, `stdlib/public/Darwin/Foundation/String.swift`)
+- `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
 - `Sources/Foundation/Bridge/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
-- `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation`
-- `Sources/Foundation/Date/DateBridging.swift`: cites without adapting: `swiftlang/swift-foundation`
-- `Sources/Foundation/Dictionary/Dictionary.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Error/ErrorBridging.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Error/NSError.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
-- `Sources/Foundation/Notification/ObjectIdentity.swift`: cites without adapting: `apple-oss-distributions/objc4`
-- `Sources/Foundation/Error/SystemErrorDomains.swift`: cites without adapting: `apple-oss-distributions/xnu`, `swiftlang/swift-corelibs-foundation`
-- `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/IndexSets/IndexSetBridging.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/IndexSets/NSIndexSet.swift`: cites without adapting: `apple/swift`
-- `Sources/Foundation/Measurement/Measurement.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
-- `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation`
-- `Sources/Foundation/String/NSRange.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/Foundation/String/NSString.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift`
-- `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift`
+- `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/FoundationHelpers.mm`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
+- `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/Calendar.swift`)
+- `Sources/Foundation/Calendar/Internationalization/CalendarEngine.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`)
+- `Sources/Foundation/Dictionary/Dictionary.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSDictionary.swift`)
+- `Sources/Foundation/Dictionary/NSDictionary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/DictionaryBridging.swift`)
+- `Sources/Foundation/Error/ErrorBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/ErrorType.swift`, `stdlib/public/runtime/ErrorObject.mm`, `stdlib/public/Darwin/Foundation/NSError.swift`)
+- `Sources/Foundation/Error/ErrorSupport.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/ErrorObject.mm`)
+- `Sources/Foundation/Error/NSError.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFError.c`)
+- `Sources/Foundation/Notification/ObjectIdentity.swift`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-internal.h`)
+- `Sources/Foundation/Error/SystemErrorDomains.swift`: cites without adapting: `apple-oss-distributions/xnu` (`osfmk/mach/error.h`), `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFError.c`)
+- `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/DynamicCast.cpp`, `stdlib/public/runtime/ErrorObject.mm`)
+- `Sources/Foundation/IndexSets/IndexSetBridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/IndexSet.swift`)
+- `Sources/Foundation/IndexSets/NSIndexSet.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/NSIndexSet.swift`)
+- `Sources/Foundation/Measurement/Measurement.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/Measurement.swift`)
+- `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
+- `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
+- `Sources/Foundation/Root/Description.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSObject.swift`)
+- `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
+- `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
+- `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
+- `Sources/Foundation/String/NSRange.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSRange.swift`)
+- `Sources/Foundation/String/NSString.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSStringAPI.swift`)
+- `Sources/Foundation/String/Tests/Programs/Strings/main.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFString.c`)
+- `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`)
+- `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift` (`utils/availability-macros.def`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`)
+- `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
+- `Sources/ObjCRuntime/include/objc/objc-sync.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-sync.h`)
+- `Sources/ObjCRuntime/include/objc/runtime.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/runtime.h`)
 
 In more words:
 
@@ -217,10 +237,21 @@ then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
   `stdlib/public/Darwin/Foundation/NSStringAPI.swift` of the same tag: the initializer
   `String(utf16CodeUnits:count:)` as the String of the NSString that
   `init(characters:length:)` makes of the same units.
+* `Sources/Foundation/Bridge/Bridging.swift`, from `stdlib/public/Darwin/Foundation/NSSet.swift`
+  of the same tag: the conversion of the members of an `NSSet` one by one when the element type
+  is not an object's.
 
 swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
 of characters a path extension may not hold from
-`Sources/FoundationEssentials/String/String+Path.swift` of the vendored release.
+`Sources/FoundationEssentials/String/String+Path.swift` of the vendored release;
+`Sources/Foundation/String/StringNormalization.swift` the order of a run of combining marks from
+`Sources/FoundationEssentials/String/String+Internals.swift`, the function `_decomposed`; and
+`Sources/Foundation/Date/DateBridging.swift` the requirements of `_ObjectiveCBridgeable` from
+`Sources/FoundationEssentials/Date.swift`.
+
+swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above: `Sources/Foundation/Number/CGFloat.swift`
+takes from `Sources/Foundation/CGFloat.swift` that a value is encoded as its native value through a
+single-value container.
 
 Unicode Character Database, `UnicodeData.txt`, Unicode-3.0, Copyright Unicode, Inc.;
 https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt, described by

@@ -2,7 +2,7 @@
 // The canonical decomposition of a string
 // (https://developer.apple.com/documentation/swift/stringprotocol/decomposedstringwithcanonicalmapping).
 // A scalar is decomposed when it is in the canonical-decomposable set of the character bitmaps of
-// swift-foundation (ThirdParty/swift-foundation, `_FoundationCShims`, the set
+// swiftlang/swift-foundation (ThirdParty/swift-foundation, `_FoundationCShims`, the set
 // `BuiltInUnicodeScalarSet` reads for `.canonicalDecomposable`), into its decomposition by the
 // standard library's normalization form D, and each run of combining marks is put in the order of
 // their canonical combining classes, as `_decomposed` of `String+Internals.swift` does for file
