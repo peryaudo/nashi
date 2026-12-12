@@ -3,7 +3,8 @@
 """Lands one item on main: harness/land <id>, run from the root checkout.
 
 Rebase the item's branch onto main, run `make check` in its worktree, then, under the lock of
-harness/commit-main, rebase once more and fast-forward main; `make check` is not run again. Then
+harness/commit-main, rebase once more and fast-forward main; `make check` is not run again.
+A dirty root gets up to 30 seconds to become clean, with the lock released between attempts. Then
 the worktree and the branch are removed and main is pushed. Prints one JSON line:
 {"status", "item", "commit", "phases": {"build_s", "unit_s", "lint_s", "probes_s"}, ...} with
 status merged | dirty | conflict | judge-changed | check-failed | root-dirty; a conflict names
@@ -16,7 +17,9 @@ import os
 import re
 import subprocess
 import sys
+import time
 
+ROOT_WAIT_S = 30
 JUDGES = re.compile(r"(Makefile|tools/conform|tools/comparator/|tools/lint-integrity|\.claude/|harness/land)")
 PROTECTED = re.compile(r"(conformance/(goldens|holdout|probes)/|conformance/quarantine\.txt|api-docs/)")
 
@@ -49,6 +52,17 @@ def main():
         git(wt, "rebase", "--abort", check=False)
         return {"paths": paths, "protected": any(PROTECTED.match(path) for path in paths)}
 
+    def lock_main(lock, retry):
+        if not retry:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            return True
+        # A writer may still be committing. Don't block past the deadline or rebase on every poll.
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return False
+        return not git(root, "status", "--porcelain").stdout.strip()
+
     if os.path.realpath(os.getcwd()).startswith(os.path.realpath(wt)) or not os.path.isdir(wt):
         sys.exit("land: run it from the root checkout, for an item that has a worktree")
     if git(wt, "status", "--porcelain").stdout.strip():
@@ -57,8 +71,8 @@ def main():
     if conflict:
         return end("conflict", **conflict)
     changed = git(wt, "diff", "--name-only", "main...HEAD").stdout.split()
-    with open(os.path.join(root, "BACKLOG.md")) as f:
-        kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), f.read(), re.M)
+    backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
+    kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
     if any(JUDGES.match(path) for path in changed) and not (item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):
         return end("judge-changed", paths=[path for path in changed if JUDGES.match(path)])
     output = os.path.join(wt, ".build", "check.out")
@@ -72,15 +86,24 @@ def main():
         pass
     if status != 0:
         return end("check-failed", output=output)
-    with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
-        conflict = rebase()
-        if conflict:
-            return end("conflict", **conflict)
-        if git(root, "status", "--porcelain").stdout.strip():
+
+    deadline = None
+    while True:
+        with open(os.path.join(root, ".git", "nashi-main.lock"), "w") as lock:
+            if lock_main(lock, retry=deadline is not None):
+                conflict = rebase()
+                if conflict:
+                    return end("conflict", **conflict)
+                if not git(root, "status", "--porcelain").stdout.strip():
+                    git(root, "merge", "-q", "--ff-only", branch)
+                    answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+                    break
+        if deadline is None:
+            deadline = time.monotonic() + ROOT_WAIT_S
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
             return end("root-dirty")
-        git(root, "merge", "-q", "--ff-only", branch)
-    answer["commit"] = git(root, "rev-parse", "--short", "HEAD").stdout.strip()
+        time.sleep(min(1, remaining))
     subprocess.run([os.path.join(root, "harness", "item"), "abandon", item], cwd=root, check=True)
     pushed = subprocess.run([os.path.join(root, "harness", "push-main")], cwd=root, capture_output=True, text=True)
     return end("merged", **({} if pushed.returncode == 0 else {"push": "failed: " + pushed.stdout.strip()[-200:]}))

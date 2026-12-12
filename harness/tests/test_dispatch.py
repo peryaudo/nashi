@@ -9,6 +9,8 @@ stand-ins for what needs a model or the machine: harness/agent-run (answers by r
 scenario.json, the implementer committing a file in the item worktree), harness/push-main,
 tools/load and tools/nightly. An item then really runs from the backlog line to the commit on main.
 """
+import importlib.util
+import io
 import json
 import os
 import shutil
@@ -17,7 +19,8 @@ import sys
 import tempfile
 import time
 import unittest
-from contextlib import contextmanager
+from contextlib import contextmanager, redirect_stdout
+from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from unittest.mock import patch
 
@@ -142,6 +145,17 @@ class Scratch(unittest.TestCase):
         with open(os.path.join(self.root, "BACKLOG.md")) as f:
             return f.read()
 
+    def commit_backlog(self):
+        return subprocess.run(["harness/commit-main", "BACKLOG.md", "-m", "plan"], cwd=self.root, env=scratch_env(),
+                              check=True, capture_output=True, text=True, timeout=5).stdout.strip()
+
+    def load_script(self, script):
+        loader = SourceFileLoader("scratch", os.path.join(self.root, script))
+        module = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        with patch.object(sys, "dont_write_bytecode", True), patch.dict(os.environ, scratch_env(), clear=True):
+            loader.exec_module(module)
+        return module
+
     def flow(self, name, args):
         ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
                              env=scratch_env(), capture_output=True, text=True, timeout=120)
@@ -162,6 +176,14 @@ class Scratch(unittest.TestCase):
         if self.daemon and self.daemon.poll() is None:
             self.daemon.terminate()
             self.daemon.wait(timeout=30)
+            # Stopping the loop leaves its planner running. Let it finish writing before cleanup.
+            planner = Path(self.root, "harness/state/runs/_planner")
+            if planner.exists():
+                deadline = time.monotonic() + 5
+                while not (planner / "exit").exists():
+                    if time.monotonic() >= deadline:
+                        self.fail("scratch planner did not finish after dispatcher stopped")
+                    time.sleep(0.01)
 
     def events(self):
         try:
@@ -371,6 +393,134 @@ sys.exit(3)
         self.assertIn("exit 0\nfirst\n", calls[1]["task"])
         self.assertIn("repair needed", calls[2]["task"])
         self.assertIn("exit 7\nsecond\n", calls[4]["task"])
+
+
+class LandingTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        wt = subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True,
+                            capture_output=True, text=True).stdout.strip()
+        write(os.path.join(wt, "Sources/demo.txt"), "implemented\n")
+        git(wt, "add", "--", "Sources/demo.txt")
+        git(wt, "commit", "-q", "-m", "implement", "--", "Sources/demo.txt")
+        self.planned = self.backlog() + "- [ ] fix Foundation/Next -- next\n"
+        write(os.path.join(self.root, "BACKLOG.md"), self.planned)
+        self.elapsed = 0
+
+    def land(self, during_wait=None):
+        # Advance only land's clock. Git and commit-main use the real shared lock.
+        def sleep(seconds):
+            self.assertGreater(seconds, 0)
+            self.elapsed += seconds
+            self.assertLessEqual(self.elapsed, 30)
+            if during_wait:
+                during_wait()
+
+        land = self.load_script("harness/land")
+        out = io.StringIO()
+        with patch.object(land, "time", create=True) as clock, patch.object(sys, "argv", ["harness/land", ITEM]), redirect_stdout(out):
+            clock.monotonic.side_effect = lambda: self.elapsed
+            clock.sleep.side_effect = sleep
+            code = land.main()
+        return code, json.loads(out.getvalue())
+
+    def test_planner_can_commit_during_wait_and_item_rebases_onto_it(self):
+        commits = []
+        code, result = self.land(lambda: commits.append(self.commit_backlog()))
+        self.assertEqual((code, result["status"]), (0, "merged"), result)
+        self.assertEqual(commits, [git(self.root, "rev-parse", "--short", "main^").strip()])
+        self.assertEqual(result["commit"], git(self.root, "rev-parse", "--short", "main").strip())
+        self.assertEqual(git(self.root, "show", "main:BACKLOG.md"), self.planned)
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "implemented\n")
+
+    def test_dirty_root_wait_is_bounded(self):
+        before = git(self.root, "rev-parse", "main")
+        code, result = self.land()
+        self.assertEqual((code, result["status"]), (1, "root-dirty"), result)
+        self.assertEqual(self.elapsed, 30)
+        self.assertEqual(git(self.root, "rev-parse", "main"), before)
+        self.assertEqual(self.backlog(), self.planned)
+
+
+class CommittedBacklogTest(Scratch):
+    def starts(self):
+        dispatch = self.load_script("tools/dispatch")
+        with patch.object(dispatch, "start", return_value=123) as start:
+            dispatch.Loop().tick()
+        self.assertEqual([e for e in self.events() if e["event"] == "next-work-failed"], [])
+        return [json.loads(call.args[2][-1]) for call in start.call_args_list if call.args[0] != dispatch.PLANNER]
+
+    def test_new_line_starts_only_after_commit(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        backlog.write_text("# Backlog\n- [Milestones](DECISIONS.md)\n")
+        self.commit_backlog()
+        backlog.write_text("## Completed milestones: M0, M1, M2, M3\n" + LINE + "\n")
+        self.assertEqual(self.starts(), [])
+        git(self.root, "add", "--", "BACKLOG.md")
+        self.assertEqual(self.starts(), [])
+        self.commit_backlog()
+        self.assertEqual(self.starts(), [ARGS])
+
+    def test_deleted_prerequisite_still_blocks_until_commit(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        dependent = LINE.replace(" -- ", " after=Foundation/First -- ") + "\n"
+        stuck = "- [!] fix Foundation/First -- first -- stuck: blocked"
+        backlog.write_text(stuck + "\n" + dependent)
+        self.commit_backlog()
+        backlog.write_text(dependent)
+        self.assertEqual(self.starts(), [])
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        work = json.loads(status.stdout)
+        self.assertEqual((work["runnable"], work["stuck"]), ([], [stuck]))
+        self.commit_backlog()
+        self.assertEqual(self.starts(), [dict(ARGS, milestone=0)])
+
+    def test_dispatch_uses_committed_goal_even_while_root_is_dirty(self):
+        Path(self.root, "BACKLOG.md").write_text(LINE + " edited\n")
+        self.assertEqual(self.starts(), [dict(ARGS, milestone=0)])
+
+    def test_dispatch_never_opens_the_checkout_to_list_items(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        backlog.unlink()
+        os.mkfifo(backlog)
+        status = subprocess.run(["tools/dispatch", "status", "--json"], cwd=self.root, env=scratch_env(),
+                                capture_output=True, text=True, timeout=5)
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(json.loads(status.stdout)["runnable"], [ITEM])
+
+    def test_missing_directory_or_symlink_in_main_cannot_supply_the_queue(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        backlog.rename(Path(self.root, "backlog.md"))
+        Path(self.root, ".BACKLOG.md").write_text(LINE + "\n")
+        for kind in ("missing", "directory", "symlink"):
+            with self.subTest(kind=kind):
+                if kind == "directory":
+                    backlog.mkdir()
+                    (backlog / "item").write_text(LINE + "\n")
+                elif kind == "symlink":
+                    (backlog / "item").unlink()
+                    backlog.rmdir()
+                    backlog.symlink_to("backlog.md")
+                subprocess.run(["harness/commit-main", "BACKLOG.md", "backlog.md", ".BACKLOG.md", "-m", kind],
+                               cwd=self.root, env=scratch_env(), capture_output=True, check=True, timeout=5)
+                status = self.dispatch("status", "--json")
+                self.assertEqual((status.returncode, status.stdout, status.stderr),
+                                 (1, "", "dispatch: main:BACKLOG.md is missing or not a regular file\n"))
+
+    def test_bad_committed_item_stops_dispatch_even_with_valid_working_copy(self):
+        backlog = Path(self.root, "BACKLOG.md")
+        for bad, reason in [(LINE, "duplicate item " + ITEM), ("- [ ] fix Foundation/Bad", "malformed item")]:
+            with self.subTest(bad=bad):
+                backlog.write_text(LINE + "\n" + bad + "\n")
+                self.commit_backlog()
+                backlog.write_text(LINE + "\n")
+                dispatch = self.load_script("tools/dispatch")
+                with patch.object(dispatch, "start") as start:
+                    dispatch.Loop().tick()
+                start.assert_not_called()
+                event = self.events()[-1]
+                self.assertEqual((event["event"], event["error"]), ("next-work-failed", "next-work: BACKLOG.md:2: " + reason))
 
 
 class DispatchTest(Scratch):

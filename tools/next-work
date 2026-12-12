@@ -4,6 +4,8 @@
 
   tools/next-work [--limit N]            the next runnable items as JSON: open, no line left for any
                                          id of after=, and no worktree of the item exists
+  tools/next-work --stdin                list dispatch's committed BACKLOG.md from stdin, rejecting
+                                         malformed checkboxes and duplicate item ids
   tools/next-work --done <id>            delete the item's line and commit (harness/commit-main)
   tools/next-work --stuck <id> <reason>  mark the item stuck with one line of reason and commit
 
@@ -33,9 +35,24 @@ def milestone(lines):
 
 def main():
     args = sys.argv[1:]
-    with open(BACKLOG) as f:
-        lines = f.read().split("\n")
-    items = [(index, LINE.match(line)) for index, line in enumerate(lines) if LINE.match(line)]
+    snapshot = args == ["--stdin"]
+    if snapshot:
+        lines = sys.stdin.read().split("\n")
+    else:
+        with open(BACKLOG) as f:
+            lines = f.read().split("\n")
+    items = []
+    seen = set()
+    for index, line in enumerate(lines):
+        match = LINE.match(line)
+        if not match:
+            if snapshot and re.match(r"^\s*-\s*\[[ xX!*~-]*\]", line):
+                sys.exit("next-work: BACKLOG.md:%d: malformed item" % (index + 1))
+            continue
+        if snapshot and match.group(3) in seen:
+            sys.exit("next-work: BACKLOG.md:%d: duplicate item %s" % (index + 1, match.group(3)))
+        seen.add(match.group(3))
+        items.append((index, match))
     if args[:1] in (["--done"], ["--stuck"]) and len(args) == (2 if args[0] == "--done" else 3):
         found = [index for index, m in items if m.group(3) == args[1] and m.group(1) != "x"]
         if not found:
@@ -50,7 +67,7 @@ def main():
         body = "The item landed on main; its line is deleted." if args[0] == "--done" else "The item did not land: %s. Its branch is kept." % args[2]
         return subprocess.run([os.path.join(ROOT, "harness", "commit-main"), "BACKLOG.md", "-m", subject[:72] + "\n\n" + body]).returncode
     limit = int(args[1]) if args[:1] == ["--limit"] and len(args) == 2 else 20
-    worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+    worktrees = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], check=True, stdout=subprocess.PIPE, text=True).stdout
     running = set(re.findall(r"^branch refs/heads/item/(\S+)$", worktrees, re.M))
     live = {m.group(3) for _, m in items if m.group(1) != "x"}
     runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items

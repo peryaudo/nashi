@@ -23,8 +23,9 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
     Nothing is recorded while the planner runs, since both write BACKLOG.md.
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
-    tools/next-work that is not held, when tools/load says there is room; one item per tick. Kind
-    area or baseline runs the flow `area`, kind fix, fuzz or app the flow `fix`.
+    tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
+    is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
+    the flow `fix`.
  3. Start the nightly when tools/nightly --due says so and none runs.
  4. Run the planner (harness/agent-run planner) when its inbox holds something, or when nothing is
     runnable or running and BACKLOG.md changed since it last found nothing to add.
@@ -190,7 +191,7 @@ class Loop:
             if ok:
                 kept = [line for line in self.inbox() if line.get("n", 0) > meta.get("inbox_upto", 0)]
                 self.write_inbox(kept)
-                self.memory["planned_at"] = backlog_hash()
+                self.memory["planned_at"] = backlog_hash(committed_backlog())
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
             with open(os.path.join(run["dir"], "out"), errors="replace") as f:
@@ -260,7 +261,7 @@ class Loop:
             return
         inbox = self.inbox()
         idle = not work["runnable"] and not [slug for slug in live if slug != PLANNER] and not self.memory["hold"].keys() - {PLANNER}
-        if not inbox and not (idle and self.memory.get("planned_at") != backlog_hash()):
+        if not inbox and not (idle and self.memory.get("planned_at") != work["backlog_hash"]):
             return
         parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
         requests = [line["request"] for line in inbox if "request" in line]
@@ -269,8 +270,7 @@ class Loop:
             parts.append("The human asks:\n" + "\n".join("- " + text for text in requests))
         if results:
             parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
-        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
-            stuck = [line.rstrip() for line in f if line.startswith("- [!]")]
+        stuck = work["stuck"]
         if stuck:
             parts.append("Stuck items:\n" + "\n".join(stuck))
         if idle:
@@ -313,11 +313,10 @@ class Loop:
         live = {slug for slug, run in found.items() if run["alive"]}
         self.save()
 
-        done = tool("tools/next-work")
         try:
-            work = json.loads(done.stdout)
-        except ValueError:
-            self.once("next-work", "next-work-failed", error=(done.stderr or done.stdout).strip()[-300:])
+            work = next_work()
+        except ValueError as error:
+            self.once("next-work", "next-work-failed", error=str(error)[-300:])
             return
         self.said.discard("next-work")
         usage = shutil.disk_usage(ROOT)
@@ -371,9 +370,33 @@ def read_json_text(text):
         return {}
 
 
-def backlog_hash():
-    with open(os.path.join(ROOT, "BACKLOG.md"), "rb") as f:
-        return hashlib.sha256(f.read()).hexdigest()
+def committed_backlog():
+    """Read the regular file by blob id so a concurrent commit cannot change it between calls."""
+    def git(*args):
+        done = subprocess.run(["git", "-C", ROOT, *args], capture_output=True, text=True)
+        if done.returncode:
+            raise ValueError("git %s: %s" % (args[0], done.stderr.strip()))
+        return done.stdout
+
+    entry = git("ls-tree", "refs/heads/main", "--", "BACKLOG.md").split()
+    if len(entry) != 4 or entry[0] not in ("100644", "100755") or entry[1] != "blob" or entry[3] != "BACKLOG.md":
+        raise ValueError("main:BACKLOG.md is missing or not a regular file")
+    return git("cat-file", "blob", entry[2])
+
+
+def backlog_hash(backlog):
+    return hashlib.sha256(backlog.encode()).hexdigest()
+
+
+def next_work():
+    backlog = committed_backlog()
+    done = tool("tools/next-work", "--stdin", input=backlog)
+    if done.returncode:
+        raise ValueError((done.stderr or done.stdout).strip() or "next-work exited %d" % done.returncode)
+    work = json.loads(done.stdout)
+    work["backlog_hash"] = backlog_hash(backlog)
+    work["stuck"] = [line.rstrip() for line in backlog.splitlines() if line.startswith("- [!]")]
+    return work
 
 
 def update_control(change):
@@ -450,12 +473,10 @@ def status(as_json):
         running.append({"item": run["meta"].get("id"), "flow": run["meta"].get("flow"), "alive": run["alive"],
                         "minutes": round((now - run["meta"].get("started", now)) / 60), "phase": phase, "last": last,
                         "ended_unrecorded": not run["alive"]})
-    work = read_json_text(tool("tools/next-work").stdout)
     try:
-        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
-            stuck = [line.rstrip()[:240] for line in f if line.startswith("- [!]")]
-    except OSError:
-        stuck = []
+        work = next_work()
+    except ValueError as error:
+        sys.exit("dispatch: %s" % error)
     try:
         with open(path("events.jsonl")) as f:
             events = [json.loads(line) for line in f.read().splitlines()[-10:]]
@@ -468,7 +489,7 @@ def status(as_json):
         "runnable": [item["id"] for item in work.get("runnable", [])],
         "held": {item: ("until released" if until >= FOREVER else time.strftime("%H:%M", time.localtime(until)))
                  for item, until in memory.get("hold", {}).items() if until > now},
-        "stuck": stuck,
+        "stuck": [line[:240] for line in work["stuck"]],
         "planner_inbox": len(Loop().inbox()),
         "events": events,
     }
