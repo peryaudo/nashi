@@ -349,26 +349,18 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     /// A range that ends at 64 or below, given to a set whose members all lie in 0..<64, is
-    /// added as a run within one 64-bit word: from the lower bound modulo 64, of the length less
-    /// one modulo 64 plus one integers, cut at 64. Any other is placed as given. A range whose
-    /// length does not fit in `Int`, and a non-empty range that ends below 0, end the process (memo, "Negative locations and lengths" and
-    /// "Ended the process").
+    /// added as its run within one 64-bit word; any other is placed as given. A range whose
+    /// length does not fit in `Int`, and a non-empty range that ends below 0, end the process
+    /// (memo, "Negative locations and lengths" and "Ended the process").
     public mutating func insert(integersIn range: Range<IndexSet.Element>) {
-        let (span, overflow) = range.upperBound.subtractingReportingOverflow(range.lowerBound)
-        if overflow {
+        if range.upperBound.subtractingReportingOverflow(range.lowerBound).overflow {
             fatalError("IndexSet.insert(integersIn:): the length of the range must fit in Int")
         }
         if range.isEmpty { return }
         if range.upperBound < 0 {
             fatalError("IndexSet.insert(integersIn:): a non-empty range must end at 0 or above")
         }
-        if range.upperBound <= 64 && ranges.allSatisfy({ $0.lowerBound >= 0 && $0.upperBound <= 64 }) {
-            let start = range.lowerBound & 63
-            let length = ((span - 1) & 63) + 1
-            ranges.place(start..<Swift.min(64, start + length))
-        } else {
-            ranges.place(range)
-        }
+        ranges.place(range.upperBound <= 64 && ranges.lieInOneWord ? range.runInWord : range)
     }
 
     public mutating func insert<R>(integersIn range: R) where R: RangeExpression, R.Bound == Int {
@@ -559,16 +551,27 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         Mirror(self, children: ["ranges": ranges], displayStyle: .struct)
     }
 
+    /// Made of the count and the two ends in either order (memo, "Equality and hash of sets
+    /// holding a negative integer").
     public func hash(into hasher: inout Hasher) {
-        hasher.combine(ranges.count)
-        for r in ranges {
-            hasher.combine(r.lowerBound)
-            hasher.combine(r.upperBound)
+        hasher.combine(wrappingCount)
+        if let first, let last {
+            hasher.combine(Swift.min(first, last))
+            hasher.combine(Swift.max(first, last))
         }
     }
 
+    /// Two lists are compared range by range; a list within 0..<64 equals another one of as many
+    /// members also when the runs of both fill the same 64-bit word (memo, "Equality and hash of
+    /// sets holding a negative integer").
     public static func == (lhs: IndexSet, rhs: IndexSet) -> Bool {
-        lhs.ranges == rhs.ranges
+        let left = lhs.ranges
+        let right = rhs.ranges
+        if left == right { return true }
+        guard left.lieInOneWord || right.lieInOneWord, let leftWord = left.word, let rightWord = right.word else {
+            return false
+        }
+        return leftWord == rightWord && lhs.wrappingCount == rhs.wrappingCount
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -582,6 +585,11 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 
     // Helpers
+
+    /// `count`, wrapping: overlapping ranges can hold more than `Int.max` members in all.
+    private var wrappingCount: Int {
+        ranges.reduce(0) { $0 &+ $1.count }
+    }
 
     /// A partial range starts at 0 and ends after `Int.max - 1` (memo, "Initializers and partial
     /// ranges").
@@ -598,7 +606,31 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
     }
 }
 
+extension Range where Bound == Int {
+    /// The run of one 64-bit word that stands for a non-empty range ending at 64 or below: from
+    /// the lower bound modulo 64, of the length less one modulo 64 plus one integers, cut at 64.
+    fileprivate var runInWord: Range<Int> {
+        let start = lowerBound & 63
+        return start..<Swift.min(64, start + ((count - 1) & 63) + 1)
+    }
+}
+
 extension Array where Element == Range<Int> {
+    fileprivate var lieInOneWord: Bool {
+        allSatisfy { $0.lowerBound >= 0 && $0.upperBound <= 64 }
+    }
+
+    /// The bits that the runs of the ranges fill, or nil when a range ends past 64.
+    fileprivate var word: UInt64? {
+        var bits: UInt64 = 0
+        for range in self {
+            if range.upperBound > 64 { return nil }
+            let run = range.runInWord
+            bits |= (UInt64.max >> (64 - run.count)) << run.lowerBound
+        }
+        return bits
+    }
+
     /// Places a range by a binary search on the upper bounds read as unsigned, which settles on
     /// the last range when none reaches the new lower bound; the range goes before or after the
     /// one found, or merges with it and those after it that it reaches, each bound read as

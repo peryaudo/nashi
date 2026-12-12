@@ -170,6 +170,23 @@ do {
     var joined = IndexSet([5])
     joined.formUnion(single)
     check(Array(single) == [-1] && Array(joined) == [5, -1], "insert(_:) and formUnion hold -1 as given, after 5")
+    func inserting(_ value: Int, into members: IndexSet) -> IndexSet {
+        var set = members
+        set.insert(value)
+        return set
+    }
+    func bothWays(_ a: IndexSet, _ b: IndexSet) -> [Bool] { [a == b, b == a] }
+    check(bothWays(inserting(-1, into: [9, 30]), [9, 30, 63]) == [true, true], "-1 equals 63 against a set within 0..<64")
+    check(bothWays(inserting(-5, into: [9, 30]), [9, 30, 59]) == [true, true], "-5 equals 59 against a set within 0..<64")
+    check(bothWays(inserting(-1, into: [9, 63]), [9, 63]) == [false, false], "sets of unequal counts differ")
+    check(bothWays(inserting(-1, into: [9, 100]), [9, 63]) == [false, false] && bothWays([100], [36]) == [false, false], "a member past 63 is not taken modulo 64")
+    check(bothWays([0, 1], [0, 2]) == [false, false] && bothWays(IndexSet(0..<64), IndexSet(1..<65)) == [false, false], "sets of other members differ")
+    let before = inserting(-1, into: [9])
+    let after = IndexSet([9]).union(IndexSet(integer: -1))
+    check(bothWays(before, after) == [false, false] && before.hashValue == after.hashValue, "the same two ranges in another order: unequal, one hash")
+    var huge = IndexSet([5])
+    huge.insert(integersIn: -1..<(Int.max - 1))
+    check(huge.hashValue == huge.hashValue && bothWays(huge, [5]) == [false, false], "a count past Int.max ends neither the hash nor ==")
     let top = NSMutableIndexSet()
     top.add(in: R(NSNotFound - 1, 1))
     top.remove(NSNotFound)

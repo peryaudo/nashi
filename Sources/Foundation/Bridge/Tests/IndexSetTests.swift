@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4845, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4852, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// A call that breaks a precondition of "Ended the process" ends the process in that call,

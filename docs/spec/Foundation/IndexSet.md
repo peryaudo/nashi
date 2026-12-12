@@ -634,13 +634,7 @@ encoding read it in its order, overlapping entries included.
   set -1..<0, `form_union_set_holding_negative_one`), and `IndexSet([5, 100])` with -1 is
   5..<6, -1..<0, 100..<101, equal with an equal hash to `[5, 100]` after `insert(-1)`
   (`equatable_insert_negative_one_against_union`).
-- `==` and `hash(into:)` on sets whose range lists differ while one holds -1: not yet observed
-  in full. Seven public probes (`equatable_negative_one_insert_against_*`,
-  `equatable_negative_one_union_against_insert_swapped`) record both operand orders, `!=`, hash
-  equality, ranges, members and counts for the differing range in the middle, last and first
-  (alone), for unequal numbers of ranges, for unequal counts and for equal counts with another
-  member. The implementation may not assume `==` compares the range lists until their goldens
-  state the rule; this paragraph is completed from them.
+- `==` and `hash(into:)`: see "Equality and hash of sets holding a negative integer".
 - The four integer searches use the search of `contains(_:)` over the list as held: a range
   that holds the integer answers it; otherwise `integerGreaterThanOrEqualTo` answers the lower
   bound of the range where the search's lower end stopped and `integerLessThanOrEqualTo` the
@@ -696,6 +690,44 @@ depend on it: the keys and values of each object of the form without `.sortedKey
 object's keys sorted after decoding, and the form's length in bytes (which also shows whether
 it has whitespace). The implementation writes `location` before `length`, one of the orders
 the documentation permits.
+
+### Equality and hash of sets holding a negative integer
+
+What the second oracle run of 2026-12-11 recorded. Each probe gives the same answer in both
+operand orders, and `!=` is its negation; "by insert" is `insert(-1)` into the members, "by union"
+the members' `union(_:)` with `IndexSet(integer: -1)`:
+
+| Public probe (`equatable_negative_one_*`) | Ranges of one set | Ranges of the other | `==` | equal hashes |
+|---|---|---|---|---|
+| `insert_against_union_into_empty` | -1..<0 | -1..<0 | true | true |
+| `insert_against_union_with_10` | -1..<0, 10..<11 (by insert) | 10..<11, -1..<0 (by union) | false | true |
+| `union_against_insert_swapped` | 4..<5, -1..<0 (by union) | -1..<0, 4..<5 (by insert) | false | true |
+| `insert_against_union_with_1_to_3` | -1..<0, 1..<4 (by insert) | 1..<4, -1..<0 (by union) | false | false |
+| `insert_against_union_with_3_and_20` | 3..<4, -1..<0, 20..<21 (by insert) | 3..<4, 20..<21, 63..<64 (by union) | true | false |
+| `insert_against_same_without_it` | 7..<8, -1..<0, 50..<51 | 7..<8, 50..<51 | false | false |
+| `insert_against_other_member_same_count` | 7..<8, -1..<0, 50..<51 | 7..<8, 50..<51, 62..<63 | false | false |
+
+`equatable_insert_negative_one_against_union`, whose two lists are the same, is true with equal
+hashes. The fifth row contradicts the documentation twice: sets that `rangeView` and iteration
+show with different members (-1 against 63) are equal, and equal values have unequal hashes.
+
+The rule the implementation follows, which gives every row:
+- `==`: lists that are the same range by range are equal. Otherwise, when at least one list lies
+  in 0..<64 and no range of either ends past 64, the sets are equal if both hold as many integers
+  and fill the same bits of a 64-bit word, each range standing for the run `insert(integersIn:)`
+  adds for it (so -1 for 63). All others are unequal; two lists that both leave 0..<64 are
+  compared range by range alone (the second to fourth rows).
+- `hash(into:)`: made of `count` and of `first` and `last` with no regard to which is which. The
+  second and third rows show that the order of the two ends does not count; the fourth, where the
+  same ranges have other ends, that the hash is not made of the ranges without their order.
+
+Not probed, and what the rule gives there: `==` of `insert(-5)` into [9, 30] against [9, 30, 59]
+(true, as the one observed pair generalizes); `insert(-1)` into [9, 63] against [9, 63], whose
+words are the same and counts are not (false, the answer of the documentation); `IndexSet(integer:
+-1)` against `IndexSet(integer: 63)` (true). Whether sets of non-negative members with the same
+count, first and last and other members between, such as [1, 2, 4] and [1, 3, 4], have equal
+hashes (they do here, which `Hashable` permits). The bridged `NSIndexSet` of such a set compares and
+hashes its ranges alone, as the class does for any set.
 
 ## Ended the process
 
@@ -820,7 +852,7 @@ account of them is written under the protected paths only.
 
 ## Probes
 
-429 probes: 343 public and 86 holdout (20.0%).
+436 probes: 350 public and 86 holdout (19.7%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -920,6 +952,12 @@ remain, every one with a golden but the quarantined `codable_json_key_order`. Bu
 (`make conform FILTER=Foundation/IndexSet`, 2026-12-11), 342 of the 343 pass, the seven with a
 golden of that run among them, and the other is the quarantined one. The earlier counts above are
 those of their own runs.
+
+With the seven goldens of the second oracle run of 2026-12-11 (the `equatable_negative_one_*`
+probes) every one of the 350 public probes has a golden but the quarantined
+`codable_json_key_order`. Built for the target before `==` and the hash followed the rule
+above, 346 passed and three of the seven failed; with the rule, 349 of the 350 pass and the
+other is the quarantined one (`make conform FILTER=Foundation/IndexSet`, 2026-12-11).
 
 ## Declarations
 
