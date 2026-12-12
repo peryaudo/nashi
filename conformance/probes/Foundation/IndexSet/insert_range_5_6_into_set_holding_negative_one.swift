@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(-2) twice into IndexSet(integer: 7).
+// Not stated in the documentation: insert(-1) then insert(integersIn: 5..<6).
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_insert_negative_two_twice(_ r: Recorder) {
-    var set: IndexSet = IndexSet(integer: 7)
-    set.insert(-2)
-    set.insert(-2)
+func probe_Foundation_IndexSet_insert_range_5_6_into_set_holding_negative_one(_ r: Recorder) {
+    var set: IndexSet = IndexSet()
+    set.insert(-1)
+    set.insert(integersIn: 5..<6)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

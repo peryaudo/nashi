@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(integersIn: -2..<64) into a set holding -5 and 100.
+// Not stated in the documentation: insert(-1), insert(integersIn: -1..<65), then remove(integersIn: 10..<10).
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_insert_range_minus_2_to_64_into_set_holding_negative_five(_ r: Recorder) {
+func probe_Foundation_IndexSet_remove_empty_range_after_overlapping_insert(_ r: Recorder) {
     var set: IndexSet = IndexSet()
-    set.insert(-5)
-    set.insert(100)
-    set.insert(integersIn: -2..<64)
+    set.insert(-1)
+    set.insert(integersIn: -1..<65)
+    set.remove(integersIn: 10..<10)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

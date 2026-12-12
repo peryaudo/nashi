@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: decoding location -3 length 2: the error kind or the set it gives.
+// Not stated in the documentation: decoding location -2 length 2: the error kind or the set it gives.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_codable_decode_location_minus_3_length_2(_ r: Recorder) {
-    let json = #"{"indexes":[{"location":-3,"length":2}]}"#
+func probe_Foundation_IndexSet_codable_decode_location_minus_2_end_0(_ r: Recorder) {
+    let json = #"{"indexes":[{"location":-2,"length":2}]}"#
     var kind = "none"
     var set = IndexSet()
     do {

@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(-2), insert(integersIn: -2..<10), then formUnion(IndexSet(integer: 20)).
+// Not stated in the documentation: insert(integersIn:) with (Int.min + 65)..<64 into an empty set: the ranges and count.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_form_union_after_overlapping_insert_two(_ r: Recorder) {
+func probe_Foundation_IndexSet_insert_range_length_int_max_end_64(_ r: Recorder) {
     var set: IndexSet = IndexSet()
-    set.insert(-2)
-    set.insert(integersIn: -2..<10)
-    set.formUnion(IndexSet(integer: 20))
+    set.insert(integersIn: (Int.min + 65)..<64)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

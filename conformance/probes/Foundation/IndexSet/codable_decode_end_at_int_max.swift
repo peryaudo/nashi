@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: decoding location -64 length 1: the error kind or the set it gives.
+// Not stated in the documentation: decoding location 9223372036854775806 length 1: the error kind or the set it gives.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_codable_decode_location_minus_64(_ r: Recorder) {
-    let json = #"{"indexes":[{"location":-64,"length":1}]}"#
+func probe_Foundation_IndexSet_codable_decode_end_at_int_max(_ r: Recorder) {
+    let json = #"{"indexes":[{"location":9223372036854775806,"length":1}]}"#
     var kind = "none"
     var set = IndexSet()
     do {

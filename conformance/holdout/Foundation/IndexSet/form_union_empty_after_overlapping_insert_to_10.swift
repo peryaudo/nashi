@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: formUnion with IndexSet(integer: -2) into IndexSet([9, 70]).
+// Not stated in the documentation: insert(-1), insert(integersIn: -1..<10), then formUnion(IndexSet()).
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_form_union_set_holding_negative_two(_ r: Recorder) {
-    var set: IndexSet = IndexSet([9, 70])
-    set.formUnion(IndexSet(integer: -2))
+func probe_Foundation_IndexSet_form_union_empty_after_overlapping_insert_to_10(_ r: Recorder) {
+    var set: IndexSet = IndexSet()
+    set.insert(-1)
+    set.insert(integersIn: -1..<10)
+    set.formUnion(IndexSet())
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

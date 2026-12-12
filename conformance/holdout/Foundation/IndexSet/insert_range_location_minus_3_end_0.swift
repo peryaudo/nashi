@@ -1,13 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(-1), insert(integersIn: -1..<65), then formUnion(IndexSet(integer: 3)).
+// Not stated in the documentation: insert(integersIn:) with -3..<0 into IndexSet(): what set results.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_form_union_after_overlapping_insert(_ r: Recorder) {
+func probe_Foundation_IndexSet_insert_range_location_minus_3_end_0(_ r: Recorder) {
     var set: IndexSet = IndexSet()
-    set.insert(-1)
-    set.insert(integersIn: -1..<65)
-    set.formUnion(IndexSet(integer: 3))
+    set.insert(integersIn: -3..<0)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

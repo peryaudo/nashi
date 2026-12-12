@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(-1), insert(integersIn: -1..<65), then shift(startingAt: 5, by: 2).
+// Not stated in the documentation: insert(-1) twice into IndexSet(integer: 7).
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_shift_after_overlapping_insert(_ r: Recorder) {
+func probe_Foundation_IndexSet_insert_negative_one_twice_into_set_holding_7(_ r: Recorder) {
     var set: IndexSet = IndexSet()
+    set = IndexSet(integer: 7)
     set.insert(-1)
-    set.insert(integersIn: -1..<65)
-    set.shift(startingAt: 5, by: 2)
+    set.insert(-1)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

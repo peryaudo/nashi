@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(-3) into IndexSet([9, 70]).
+// Not stated in the documentation: insert(integersIn:) with (Int.min + 11)..<10 into an empty set.
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_insert_single_negative_three_into_set_holding_9_and_70(_ r: Recorder) {
-    var set: IndexSet = IndexSet([9, 70])
-    set.insert(-3)
+func probe_Foundation_IndexSet_insert_range_length_int_max_end_10(_ r: Recorder) {
+    var set: IndexSet = IndexSet()
+    set.insert(integersIn: (Int.min + 11)..<10)
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)

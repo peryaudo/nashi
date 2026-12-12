@@ -1,11 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
-// Not stated in the documentation: insert(integersIn:) with Int.min..<10 into an empty set.
+// Not stated in the documentation: formUnion with IndexSet(integer: -1) into IndexSet([9, 70]).
 import Foundation
 import ProbeKit
 
-func probe_Foundation_IndexSet_insert_range_int_min_to_10(_ r: Recorder) {
+func probe_Foundation_IndexSet_form_union_set_holding_negative_one_into_9_and_70(_ r: Recorder) {
     var set: IndexSet = IndexSet()
-    set.insert(integersIn: Int.min..<10)
+    set = IndexSet([9, 70])
+    set.formUnion(IndexSet(integer: -1))
     r.record("ranges", set.rangeView.map { [$0.lowerBound, $0.upperBound] })
     r.record("count", set.count)
     r.record("first", set.first)
