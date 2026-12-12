@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/n12_isequal_reads_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "contains_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_b",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_equal_calls_during_add_c_positive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05d9b53e2b1e642c0c92c309264d8c123608a45ea5635530b900b8812f66509a"
+}

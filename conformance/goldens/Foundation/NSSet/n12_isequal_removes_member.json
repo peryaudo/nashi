@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSSet/n12_isequal_removes_member",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "contains_a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_b",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "contains_c",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "a_equal_calls_during_add_c_positive",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c30791577e9c3e0f8d7c4382e845b970c8af7624ee8376670041a10c58c04684"
+}

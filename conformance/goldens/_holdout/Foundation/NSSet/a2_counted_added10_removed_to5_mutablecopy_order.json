@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSSet/a2_counted_added10_removed_to5_mutablecopy_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["7", "10", "6", "9", "8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de628868937ab2c660dd1a8646ffc4800eb7f1a533afcb57cf56d8952431230"
+}
