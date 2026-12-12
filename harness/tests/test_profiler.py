@@ -68,13 +68,16 @@ class Sources(unittest.TestCase):
         for directory in (self.projects, self.codex, self.state):
             os.makedirs(directory)
 
-    def data(self):
+    def data(self, now=None):
         profiler = object.__new__(self.module.Profiler)
         profiler.projects, profiler.codex, profiler.state = self.projects, self.codex, self.state
         profiler.agents, profiler.owners = {}, {}
         profiler.lock = __import__("threading").Lock()
         profiler.machine = type("Machine", (), {"average": lambda self, a, b: None, "series": lambda self: []})()
-        return profiler.data()
+        if now is None:
+            now = self.module.epoch(stamp(1200))
+        with patch.object(self.module.time, "time", return_value=now):
+            return profiler.data()
 
     def loop(self):
         loops = self.data()["loops"]
@@ -98,6 +101,63 @@ class Sources(unittest.TestCase):
         self.assertAlmostEqual(cost["cache_read"], 1800 * 0.40 / 1e6)
         self.assertAlmostEqual(cost["output"], 150 * 40.0 / 1e6)
         self.assertEqual((cost["cache_write"], cost["unpriced"]), (0, 0))
+
+    def test_loop_ending_before_the_window_disappears_from_list_and_totals(self):
+        write(os.path.join(self.codex, "rollout-a.jsonl"), rollout(self.module.ROOT, TASK))
+        boundary = self.module.epoch(stamp(80)) + 86400
+        self.assertEqual([loop["name"] for loop in self.data(now=boundary)["loops"]], [ITEM])
+        data = self.data(now=boundary + 1)
+        self.assertEqual(data["loops"], [])
+        total = data["total"]
+        self.assertEqual(total["wall"], 0)
+        self.assertEqual(total["times"], dict.fromkeys(self.module.CATS, 0))
+        for field in ("by_role", "models", "by_cost", "role_cost"):
+            self.assertEqual(total[field], {})
+
+    def test_loop_crossing_the_window_adds_only_its_last_part_to_totals(self):
+        write(os.path.join(self.codex, "rollout-a.jsonl"), rollout(self.module.ROOT, TASK))
+        data = self.data(now=self.module.epoch(stamp(40)) + 86400)
+        self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
+        loop = data["loops"][0]
+        self.assertFalse(loop["running"])
+        self.assertEqual((loop["start"], loop["wall"]), (self.module.epoch(stamp(0)), 80))
+        total = data["total"]
+        self.assertEqual(total["name"], "loops (last 24 hours)")
+        self.assertEqual(total["wall"], 40)
+        self.assertEqual(total["by_role"], {"nashi-implementer": 40})
+        self.assertEqual((total["times"]["build"], total["times"]["llm"]), (30, 10))
+        row = total["models"]["astra"]
+        self.assertEqual((row["requests"], row["input_tokens"], row["cache_read_input_tokens"], row["output_tokens"]),
+                         (1, 800, 1200, 100))
+        cost = total["by_cost"]["astra"]
+        self.assertAlmostEqual(cost["input"], 800 * 8.0 / 1e6)
+        self.assertAlmostEqual(cost["cache_read"], 1200 * 0.40 / 1e6)
+        self.assertAlmostEqual(cost["output"], 100 * 40.0 / 1e6)
+        self.assertEqual(total["role_cost"], {"nashi-implementer": cost})
+
+    def test_running_loop_is_listed_and_counts_an_open_command_until_now(self):
+        write(os.path.join(self.state, "runs/Foundation_Demo/log"), [
+            "%s run fix %s" % (stamp(0), json.dumps({"id": ITEM})),
+            "%s shell start [.] make build" % stamp(10),
+        ])
+        data = self.data(now=self.module.epoch(stamp(30)))
+        self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
+        self.assertTrue(data["loops"][0]["running"])
+        self.assertEqual(data["total"]["times"]["build"], 20)
+        self.assertEqual(data["total"]["wall"], 30)
+
+    def test_all_loops_in_the_window_are_listed_and_counted(self):
+        for i in range(101):
+            name = "item-%d" % i
+            write(os.path.join(self.state, "runs", name, "log"), [
+                "%s run fix %s" % (stamp(i), json.dumps({"id": name})),
+                "%s shell start [.] make build" % stamp(i),
+                "%s shell end 1s exit 0 [.] make build" % stamp(i + 1),
+            ])
+        data = self.data()
+        self.assertEqual([loop["name"] for loop in data["loops"]], ["item-%d" % i for i in reversed(range(101))])
+        self.assertEqual(data["total"]["times"]["build"], 101)
+        self.assertEqual(data["total"]["wall"], 101)
 
     def test_a_request_above_272k_input_tokens_is_billed_at_the_long_context_row(self):
         lines = rollout(self.module.ROOT, TASK)
@@ -199,7 +259,7 @@ class Sources(unittest.TestCase):
         model = data["console"]["models"]["opus"]
         self.assertEqual((model["requests"], model["input_tokens"], model["output_tokens"]), (1, 12, 5))
 
-    def test_planner_and_console_count_separate_sessions_since_the_oldest_recent_loop(self):
+    def test_planner_and_console_count_separate_sessions_in_the_last_24_hours(self):
         def claude(name, role, start, end, task="Start."):
             path = os.path.join(self.projects, name)
             lines = []
@@ -213,12 +273,18 @@ class Sources(unittest.TestCase):
                                                                           "content": [], "usage": {"input_tokens": 10}}},
             ])
 
-        claude("review", "nashi-reviewer", 10, 20, "Review.\nITEM: " + ITEM)
         claude("plan", "nashi-planner", 10, 16)
         claude("console", "nashi-supervisor", 5, 15)
         claude("console/subagents/agent-plan", "nashi-planner", 0, 13)
         claude("console/subagents/agent-run", "nashi-runner", 17, 21)
-        data = self.data()
+        now = self.module.epoch(stamp(10)) + 86400
+        without_loops = self.data(now=now)
+        self.assertEqual(without_loops["loops"], [])
+        claude("review", "nashi-reviewer", 12, 22, "Review.\nITEM: " + ITEM)
+        data = self.data(now=now)
+        self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
+        self.assertEqual(data["planner"], without_loops["planner"])
+        self.assertEqual(data["console"], without_loops["console"])
         self.assertNotIn("supervisor", data)
         self.assertNotIn("dispatcher", data)
         self.assertEqual(data["total"]["by_role"], {"nashi-reviewer": 10})
@@ -231,15 +297,13 @@ class Sources(unittest.TestCase):
             self.assertEqual(row["start"], self.module.epoch(stamp(10)))
             self.assertEqual(row["models"]["opus"]["requests"], 1)
 
-    def test_planner_that_ended_before_the_recent_loops_has_an_empty_row(self):
+    def test_planner_that_ended_before_the_window_has_an_empty_row(self):
         write(os.path.join(self.codex, "rollout-plan.jsonl"), rollout(self.module.ROOT, "# Your role (nashi-planner)"))
-        for item, start in (("old", 0), ("recent", 100)):
+        for item, start in (("old", 100), ("recent", 200)):
             write(os.path.join(self.state, "runs", item, "log"), [
                 "%s run fix %s" % (stamp(start), json.dumps({"id": item})),
             ])
-        self.module.RECENT = 1
-        with patch.object(self.module.time, "time", return_value=self.module.epoch(stamp(600))):
-            data = self.data()
+        data = self.data(now=self.module.epoch(stamp(100)) + 86400)
         self.assertEqual([loop["name"] for loop in data["loops"]], ["recent", "old"])
         planner = data["planner"]
         self.assertEqual(planner["by_role"], {})
