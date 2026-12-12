@@ -6,8 +6,11 @@
 
 #include <objc/NSObjCRuntime.h>
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSNumberFormatterStyle : NSUInteger NSNumberFormatterStyle;
-enum NSNumberFormatterStyle : NSUInteger {
+#define NASHI_NUMBER_ENUM(name) \
+    typedef enum __attribute__((enum_extensibility(open), swift_private)) name : NSUInteger name; \
+    enum name : NSUInteger
+
+NASHI_NUMBER_ENUM(NSNumberFormatterStyle) {
     NSNumberFormatterNoStyle __attribute__((swift_name("none"))) = 0,
     NSNumberFormatterDecimalStyle __attribute__((swift_name("decimal"))) = 1,
     NSNumberFormatterCurrencyStyle __attribute__((swift_name("currency"))) = 2,
@@ -20,22 +23,19 @@ enum NSNumberFormatterStyle : NSUInteger {
     NSNumberFormatterCurrencyAccountingStyle __attribute__((swift_name("currencyAccounting"))) = 10,
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSNumberFormatterBehavior : NSUInteger NSNumberFormatterBehavior;
-enum NSNumberFormatterBehavior : NSUInteger {
+NASHI_NUMBER_ENUM(NSNumberFormatterBehavior) {
     NSNumberFormatterBehaviorDefault __attribute__((swift_name("default"))) = 0,
     NSNumberFormatterBehavior10_4 __attribute__((swift_name("behavior10_4"))) = 1040,
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSNumberFormatterPadPosition : NSUInteger NSNumberFormatterPadPosition;
-enum NSNumberFormatterPadPosition : NSUInteger {
+NASHI_NUMBER_ENUM(NSNumberFormatterPadPosition) {
     NSNumberFormatterPadBeforePrefix __attribute__((swift_name("beforePrefix"))) = 0,
     NSNumberFormatterPadAfterPrefix __attribute__((swift_name("afterPrefix"))) = 1,
     NSNumberFormatterPadBeforeSuffix __attribute__((swift_name("beforeSuffix"))) = 2,
     NSNumberFormatterPadAfterSuffix __attribute__((swift_name("afterSuffix"))) = 3,
 };
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSNumberFormatterRoundingMode : NSUInteger NSNumberFormatterRoundingMode;
-enum NSNumberFormatterRoundingMode : NSUInteger {
+NASHI_NUMBER_ENUM(NSNumberFormatterRoundingMode) {
     NSNumberFormatterRoundCeiling __attribute__((swift_name("ceiling"))) = 0,
     NSNumberFormatterRoundFloor __attribute__((swift_name("floor"))) = 1,
     NSNumberFormatterRoundDown __attribute__((swift_name("down"))) = 2,
@@ -44,4 +44,6 @@ enum NSNumberFormatterRoundingMode : NSUInteger {
     NSNumberFormatterRoundHalfDown __attribute__((swift_name("halfDown"))) = 5,
     NSNumberFormatterRoundHalfUp __attribute__((swift_name("halfUp"))) = 6,
 };
+
+#undef NASHI_NUMBER_ENUM
 #endif
