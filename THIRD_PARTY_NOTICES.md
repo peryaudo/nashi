@@ -8,8 +8,8 @@ Kinds: `toolchain` (build tool, not bundled), `system` (found with pkg-config), 
 (`ThirdParty/<name>/`), `vendored-apple-oss` (Apple's official OSS in `ThirdParty/<name>/`, with a
 `VERSION` file naming the repository, tag, and commit), `package` (SwiftPM dependency), `test-only`
 (not part of the product), `adapted` (source of Apple's official OSS, or data of the Unicode
-Character Database, that Nashi's own files were written from; nothing of it is vendored or
-linked, and the files that hold it are listed in "Code and data adapted into Nashi's own files").
+Character Database, that files of this repository were written from; the files that hold it are
+listed in "Code and data adapted into Nashi's own files").
 
 APSL-2.0 code is accepted in `ThirdParty/objc4/` only (PROMPT.md §2.2 item 4): no file outside that
 directory carries it, no file inside it carries Nashi's Apache-2.0 SPDX line, and changes to it stay
@@ -86,6 +86,13 @@ the Unicode Character Database must have a line here: one of the form above for 
 it is adapted from, and, for the sources it names only as a citation of facts it adapts no
 code from, one line that lists them and says that it cites them without adapting. A file that
 says it holds an adaptation, or names this file, needs a line of the first form.
+
+New adaptations go into a directory of `ThirdParty/`, one for each source repository, and the
+files under `Sources/` move there (ADR-0099). A line of the first form then names the file
+there. Such a file is not one of Nashi's own: its comments carry the license of the row, name
+the source and the whole path of each upstream file, and say "Changed by Nashi"; its directory
+has the text of that license and a `README.md` of what was taken. A directory without a row of
+a vendored kind holds recorded adaptations only. `tools/license-check` states the rules in full.
 
 - `Sources/Foundation/String/StringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `Sources/Foundation/String/StringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`

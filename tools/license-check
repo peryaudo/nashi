@@ -25,7 +25,8 @@ else. Every file git lists for the tree (tracked, or untracked and not ignored) 
   - anywhere, an SPDX line that names `Apache-2.0 WITH <exception>` and the headers of LLVM's
     files (University of Illinois, alone or dual with MIT; Apache with LLVM Exceptions) fail
     unless the file list gives the file that license, or the file lies in a vendored
-    directory whose row has it;
+    directory whose row has it, or is recorded as adapted from a row that has it, or is the
+    license file or README of a directory that holds such a file;
   - a symbolic link inside them, a symbolic link elsewhere that leads to them, a directory
     whose files git does not list, and any other entry that is not a regular file fail;
   - a tracked file that was deleted from the working tree has no content and is not read.
@@ -51,18 +52,18 @@ endorsement clause and the 2-clause license without it.
 
 A row of kind `adapted` (ADR-0052) records source of Apple's official OSS (a repository of
 github.com/swiftlang, apple, apple-oss-distributions, or WebKit) or data of the Unicode Character
-Database that Nashi's own files were written from; its license must be on the allowlist. The
+Database that files of this tree were written from; its license must be on the allowlist. The
 files that hold it are the lines of THIRD_PARTY_NOTICES.md in the form
 
     - `<path>`: adapted from <name>: `<upstream path>`[, `<upstream path>`...]
 
-and each row needs at least one. The file must be a regular file git lists, outside
-ThirdParty/, with Nashi's own SPDX line, and its comments must name the source (`<owner>/<repo>`,
-or `Unicode Character Database`) as a whole name and each upstream file by a path that is the
-upstream path, ends with it, or is a tail of it of whole components. NOTICE must name the
-source (`<owner>/<repo>`, or the repository's name where a line begins), the license of the
-row, and those upstream files the same way. A file that names a source only as a citation, and
-adapts nothing of it, is recorded by a line
+and each row needs at least one. The file must be a regular file git lists, in a directory of
+ThirdParty/ (below) or outside ThirdParty/ with Nashi's own SPDX line, and its comments must name
+the source (`<owner>/<repo>`, or `Unicode Character Database`) as a whole name and each upstream
+file by a path that is the upstream path, ends with it, or is a tail of it of whole components.
+NOTICE must name the source (`<owner>/<repo>`, or the repository's name where a line begins), the
+license of the row, and those upstream files the same way. A file that names a source only as a
+citation, and adapts nothing of it, is recorded by a line
 
     - `<path>`: cites without adapting: `<source>`[, `<source>`...]
 
@@ -73,6 +74,18 @@ twice; a file that says "adapted", "adaptation", or "ported", or names THIRD_PAR
 must be recorded as adapted. A line that reads like either form in any other way (indented,
 another bullet, other spacing or case), a name that is not a row of kind adapted, an upstream
 path or a source given twice, and a file recorded twice for one row or as citing twice fail.
+
+An adaptation in a directory ThirdParty/<directory>/ (ADR-0099; never one of APSL_DIRECTORIES)
+is not one of Nashi's own files. Its comments must carry the license of each of its rows (the
+SPDX line, or a text of FILE_MARKERS that stands for that license), so Nashi's own SPDX line
+alone does not do for a row of another license; name each upstream file by the whole path of
+the line or a longer one that ends with it; and say "Changed by Nashi", with that capital. Like
+a recorded file under Sources/, it needs lines for every source it names, and it alone under
+ThirdParty/ may have a line that it cites one. The directory must be no symbolic link and hold,
+among the files git lists, a README.md with text in it and, for the license of each such row, a
+file of LICENSE_FILES but NOTICE that states it. A directory with a row of a vendored kind may
+hold other files beside the adaptations; one without needs no row of its own, and every file in
+it but those of DIRECTORY_FILES at its top must be recorded as an adaptation.
 
 Package.swift is read through SwiftPM (`swift package dump-package`, which runs the manifest), not
 by searching its text. A dependency by URL (`.package(url:)`, `.package(name:url:)`) or by
@@ -123,7 +136,7 @@ CONDITIONAL = {
     "OFL-1.1": {"test-only"},
 }
 KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only", "adapted"}
-# ADR-0052: where the source adapted into Nashi's own files may come from (Apple's official OSS
+# ADR-0052, ADR-0099: where the source of an adaptation may come from (Apple's official OSS
 # repositories of PROMPT_AMENDMENTS item 28, and the data of the Unicode Character Database),
 # and how a file that holds an adaptation, and NOTICE, name that source: (origin, the name in
 # the file, the name in NOTICE).
@@ -132,6 +145,7 @@ ADAPTED_ORIGINS = (
     (re.compile(r"https://www\.unicode\.org/Public/UCD/\S*"), "Unicode Character Database", "Unicode Character Database"),
 )
 ADAPTED_FORM = "- `<path>`: adapted from <name>: `<upstream path>`[, `<upstream path>`...]"
+ADAPTED_LINE = re.compile(r"- `([^`\s]+)`: adapted from (\S(?:[^:`]*\S)?): (`[^`\s]+`(?:, `[^`\s]+`)*)\n?")
 CITES_FORM = "- `<path>`: cites without adapting: `<source>`[, `<source>`...]"
 # A line that is meant as one of the two forms above, however it is written: it must be in the form.
 RECORD_LIKE = re.compile(r"(?i)`[^`]*`\s*:\s*(?:(adapted\s+from)|cites\s+without\s+adapting)(?![A-Za-z])")
@@ -211,6 +225,10 @@ FILE_MARKERS = (
 )
 VERSION_KEYS = ("repository", "tag", "commit", "tree")
 LICENSE_FILES = ("LICENSE", "LICENSE.txt", "LICENSE.md", "COPYING", "COPYING.txt", "LICENCE", "APPLE_LICENSE", "NOTICE")
+# What a directory of ThirdParty/ that holds only adaptations has at its top besides them.
+DIRECTORY_FILES = LICENSE_FILES + ("NOTICE.txt", "README.md", "VERSION")
+# How a file under ThirdParty/ that holds an adaptation says so.
+CHANGED = "Changed by Nashi"
 # What the text of each license, and of each exception, states (the title or the first sentence of
 # its canonical text, spdx.org/licenses), word by word so that this file carries none of them.
 LICENSE_TEXTS = {
@@ -327,10 +345,72 @@ def license_marks(content):
     return marks
 
 
-def apsl_isolation(root, apsl, errors, rows=None, given=None):
+def third_party_adaptations(root, rows):
+    """The files in directories of ThirdParty/ that lines of THIRD_PARTY_NOTICES.md record as
+    adapted: directory -> path -> the names of the file's rows. What is wrong with such a line
+    or its file is for adaptations() to report."""
+    found = {}
+    with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
+        for line in f:
+            entry = ADAPTED_LINE.fullmatch(line)
+            if not entry or rows.get(entry.group(2), {}).get("kind") != "adapted":
+                continue
+            path = entry.group(1)
+            parts = path.split("/")
+            if len(parts) > 2 and parts[0] == "ThirdParty" and parts[1] not in APSL_DIRECTORIES and os.path.normpath(path) == path:
+                found.setdefault(parts[1], {}).setdefault(path, []).append(entry.group(2))
+    return found
+
+
+def adapted_directories(root, rows, moved, errors):
+    """What a directory of ThirdParty/ that holds adaptations (ADR-0099) must hold besides them,
+    and that nothing else is in it unless it is vendored."""
+    listed = [os.fsdecode(path) for path in listed_files(root)]
+    for name, files in sorted(moved.items()):
+        where, found = "ThirdParty/%s" % name, []
+        directory = os.path.join(root, "ThirdParty", name)
+        if os.path.islink(directory):
+            errors.append("%s: a symbolic link, not a directory that may hold adaptations" % where)
+            continue
+        license_files = [f for f in LICENSE_FILES if f != "NOTICE" and "%s/%s" % (where, f) in listed]
+        for license_id in sorted(set(rows[row]["license"] for of_file in files.values() for row in of_file)):
+            if license_files:
+                license_file_states(directory, where, license_id, found, license_files)
+            else:
+                found.append("%s: holds no license file, and needs one that states %s" % (where, license_id))
+        readme = where + "/README.md"
+        if readme not in listed:
+            found.append("%s: git lists no README.md in it" % where)
+        else:
+            text = regular_file(os.path.join(root, readme), readme, found)
+            if text is not None and not text.strip():
+                found.append("%s is empty" % readme)
+        if not rows.get(name, {"kind": ""})["kind"].startswith("vendored"):
+            for path in listed:
+                full = os.path.join(root, path)
+                if (path.startswith(where + "/") and path not in files and path[len(where) + 1:] not in DIRECTORY_FILES
+                        and (os.path.islink(full) or os.path.exists(full) and not os.path.isdir(full))):
+                    found.append("%s: is not recorded as an adaptation, and %s holds nothing else" % (path, where))
+        # A vendored directory's own check may have reported the same license file already.
+        errors.extend(error for error in dict.fromkeys(found) if error not in errors)
+
+
+def adaptation_licenses(rows, moved):
+    """The licenses that files under ThirdParty/ may name because of adaptations: path -> ids."""
+    licenses = {}
+    for name, files in moved.items():
+        for path, of_file in files.items():
+            licenses[path] = set(rows[row]["license"] for row in of_file)
+        together = set(rows[row]["license"] for of_file in files.values() for row in of_file)
+        for own in DIRECTORY_FILES:
+            licenses.setdefault("ThirdParty/%s/%s" % (name, own), together)
+    return licenses
+
+
+def apsl_isolation(root, apsl, errors, rows=None, given=None, adapted=None):
     """§2.2 item 4 over every listed file; apsl is the set of accepted names under ThirdParty/,
-    rows the table, and given the file list."""
-    rows, given = rows or {}, given or {}
+    rows the table, given the file list, and adapted the result of adaptation_licenses()."""
+    rows, given, adapted = rows or {}, given or {}, adapted or {}
     vendored = {os.fsencode("ThirdParty/%s/" % name): row["license"] for name, row in rows.items() if row["kind"].startswith("vendored")}
     named = {}
     prefixes = {name: os.fsencode("ThirdParty/%s/" % name) for name in sorted(apsl)}
@@ -364,6 +444,7 @@ def apsl_isolation(root, apsl, errors, rows=None, given=None):
         digest = hashlib.sha256(content).digest()
         marks = license_marks(content)
         allowed = {license_id.casefold() for prefix, license_id in vendored.items() if path.startswith(prefix)}
+        allowed |= {license_id.casefold() for license_id in adapted.get(shown, ())}
         if shown in given:
             allowed.add(given[shown][0].casefold())
             named[shown] = set().union(*(licenses for _, licenses, _, _ in marks))
@@ -405,15 +486,15 @@ def names(content, name):
     return re.search(rb"(?<![A-Za-z0-9_.+-])" + words + rb"(?![A-Za-z0-9_+-])", content) is not None
 
 
-def names_upstream_file(content, upstream_path):
-    """Whether content names upstream_path: a path token that is the path, ends with it, or is
-    a tail of it of whole components, so that neither another file of the same last name
-    (`Sources/NSNumber.swift` for `stdlib/.../NSNumber.swift`) nor a longer name
-    (`CFString.c.orig`, `NSCFString.c`) counts."""
+def names_upstream_file(content, upstream_path, whole=False):
+    """Whether content names upstream_path: a path token that is the path, ends with it, or,
+    unless the whole path is asked for, is a tail of it of whole components, so that neither
+    another file of the same last name (`Sources/NSNumber.swift` for `stdlib/.../NSNumber.swift`)
+    nor a longer name (`CFString.c.orig`, `NSCFString.c`) counts."""
     wanted = upstream_path.encode()
     for token in PATH_TOKEN.findall(content):
         token = token.rstrip(b".")
-        if token and (token == wanted or token.endswith(b"/" + wanted) or wanted.endswith(b"/" + token)):
+        if token and (token == wanted or token.endswith(b"/" + wanted) or not whole and wanted.endswith(b"/" + token)):
             return True
     return False
 
@@ -449,10 +530,10 @@ def adapted_source(origin):
     return None
 
 
-def own_file(root, listed, where, path, what, errors):
-    """The bytes of path, a file of Nashi's own that a record line names, or None after
-    reporting why it is not one."""
-    if path.split("/")[0] == "ThirdParty" or os.path.normpath(path) != path or path.startswith("/"):
+def recorded_file(root, listed, where, path, what, moved, errors):
+    """The bytes of path, a file that a record line names, or None after reporting why it may
+    not be one: a file of Nashi's own, or one of moved, the adaptations under ThirdParty/."""
+    if path not in moved and path.split("/")[0] == "ThirdParty" or os.path.normpath(path) != path or path.startswith("/"):
         errors.append("%s: %s is not one of Nashi's own files, which are what %s is recorded for" % (where, path, what))
         return None
     full = os.path.join(root, path)
@@ -461,15 +542,16 @@ def own_file(root, listed, where, path, what, errors):
         return None
     with open(full, "rb") as f:
         content = f.read()
-    if not OWN_SPDX.search(content):
+    if path not in moved and not OWN_SPDX.search(content):
         errors.append("%s: carries no Apache-2.0 SPDX line, so it is not one of Nashi's own files" % path)
     return content
 
 
-def adaptations(root, rows, errors):
-    """The rows of kind adapted and the lines of THIRD_PARTY_NOTICES.md that name the Nashi
-    files holding each, or citing a source without adapting it (ADR-0052), checked against
-    those files, against every file under Sources/, and against NOTICE."""
+def adaptations(root, rows, moved, errors):
+    """The rows of kind adapted and the lines of THIRD_PARTY_NOTICES.md that name the files
+    holding each, or citing a source without adapting it (ADR-0052, ADR-0099), checked against
+    those files, against every file under Sources/, and against NOTICE. moved holds the paths of
+    the adaptations under ThirdParty/."""
     adapted = {name: row for name, row in rows.items() if row["kind"] == "adapted"}
     sources = {}
     for name, row in sorted(adapted.items()):
@@ -478,7 +560,7 @@ def adaptations(root, rows, errors):
             errors.append("%s: the origin of an adaptation must be a repository of Apple's official OSS (github.com/swiftlang, apple, "
                           "apple-oss-distributions, WebKit) or the Unicode Character Database, not %s" % (name, row["origin"]))
     listed = set(os.fsdecode(path) for path in listed_files(root))
-    held, cited, upstream, contents = {}, {}, {name: [] for name in adapted}, {}
+    held, cited, upstream, contents, unchanged = {}, {}, {name: [] for name in adapted}, {}, set()
     with open(os.path.join(root, "THIRD_PARTY_NOTICES.md")) as f:
         lines = list(enumerate(f, 1))
     for number, line in lines:
@@ -486,7 +568,7 @@ def adaptations(root, rows, errors):
         if not like:
             continue
         where = "THIRD_PARTY_NOTICES.md:%d" % number
-        entry = re.fullmatch(r"- `([^`\s]+)`: adapted from (\S(?:[^:`]*\S)?): (`[^`\s]+`(?:, `[^`\s]+`)*)\n?", line)
+        entry = ADAPTED_LINE.fullmatch(line)
         citing = re.fullmatch(r"- `([^`\s]+)`: cites without adapting: (`[^`]+`(?:, `[^`]+`)*)\n?", line)
         if citing:
             path, named = citing.group(1), re.findall(r"`([^`]+)`", citing.group(2))
@@ -501,7 +583,7 @@ def adaptations(root, rows, errors):
                 errors.append("%s: %s is recorded as citing twice" % (where, path))
                 continue
             cited[path] = (number, named)
-            content = own_file(root, listed, where, path, "a citation", errors)
+            content = recorded_file(root, listed, where, path, "a citation", moved, errors)
             if content is not None:
                 contents[path] = content
             continue
@@ -520,7 +602,7 @@ def adaptations(root, rows, errors):
             continue
         held[(path, name)] = number
         upstream[name].extend(files)
-        content = own_file(root, listed, where, path, "an adaptation", errors)
+        content = recorded_file(root, listed, where, path, "an adaptation", moved, errors)
         if content is None:
             continue
         contents[path] = content
@@ -528,8 +610,15 @@ def adaptations(root, rows, errors):
         if sources[name] is not None and not names(said, sources[name][0]):
             errors.append("%s: does not name %s, the source THIRD_PARTY_NOTICES.md records it adapted from" % (path, sources[name][0]))
         for upstream_path in files:
-            if not names_upstream_file(said, upstream_path):
+            if not names_upstream_file(said, upstream_path, whole=path in moved):
                 errors.append("%s: does not name %s, the file of %s THIRD_PARTY_NOTICES.md records it adapted from" % (path, upstream_path, name))
+        if path in moved:
+            license_id = rows[name]["license"]
+            if not any(license_id.casefold() in licenses for _, licenses, _, _ in license_marks(said)):
+                errors.append("%s: does not carry %s, the license of %s THIRD_PARTY_NOTICES.md records it adapted from" % (path, license_id, name))
+            if not names(said, CHANGED) and path not in unchanged:
+                errors.append("%s: does not say \"%s\"" % (path, CHANGED))
+                unchanged.add(path)
     recorded = set(path for path, _ in held)
     for path in sorted(contents):
         rows_of = [name for held_path, name in held if held_path == path]
@@ -756,11 +845,14 @@ def check(root):
         if not any(r["license"] == "OFL-1.1" and r["kind"] == "test-only" for r in rows.values()):
             errors.append("the test fonts are not recorded as OFL-1.1 test-only")
     third_party = os.path.join(root, "ThirdParty")
+    moved = third_party_adaptations(root, rows)
     if os.path.isdir(third_party):
         for name in sorted(os.listdir(third_party)):
             path = os.path.join(third_party, name)
             if not os.path.isdir(path):
                 continue
+            if name in moved and not rows.get(name, {"kind": ""})["kind"].startswith("vendored"):
+                continue  # adapted_directories judges it
             if name not in rows:
                 errors.append("ThirdParty/%s is not recorded in THIRD_PARTY_NOTICES.md" % name)
             elif not rows[name]["kind"].startswith("vendored"):
@@ -772,6 +864,7 @@ def check(root):
     for name, row in rows.items():
         if row["kind"].startswith("vendored") and not os.path.isdir(os.path.join(third_party, name)):
             errors.append("%s is recorded as vendored but ThirdParty/%s does not exist" % (name, name))
+    adapted_directories(root, rows, moved, errors)
     package_dependencies(root, rows, errors)
     for required in ("LICENSE", "NOTICE"):
         if not os.path.exists(os.path.join(root, required)):
@@ -783,8 +876,8 @@ def check(root):
     for name in sorted(apsl):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
-    apsl_isolation(root, apsl, errors, rows, file_licenses(root, rows, apsl, errors))
-    adaptations(root, rows, errors)
+    apsl_isolation(root, apsl, errors, rows, file_licenses(root, rows, apsl, errors), adaptation_licenses(rows, moved))
+    adaptations(root, rows, set().union(*moved.values()), errors)
     return errors
 
 
@@ -1718,6 +1811,216 @@ class SelfTest(unittest.TestCase):
             with self.subTest(text=text):
                 self.write("Sources/NSNumber.swift", spdx + text)
                 self.assertEqual(self.errors(), expected)
+
+    # Code adapted into a directory of ThirdParty/ (ADR-0099).
+
+    MOVED = "ThirdParty/cf/String/Adapted.swift"
+    MOVED_LICENSE = "Apache-2.0 WITH Swift-exception"
+    MOVED_HEADER = ("// " + SPDX + MOVED_LICENSE + "\n// From Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation.\n"
+                    "// Changed by Nashi: rewritten in Swift.\n")
+
+    def move(self, text=None):
+        """A tree with one adaptation under ThirdParty/ that is right in every respect."""
+        self.rows, self.given = [OBJC4_ROW], []
+        shutil.rmtree(self.path("ThirdParty/cf"), ignore_errors=True)
+        self.write("ThirdParty/cf/LICENSE", APACHE_TEXT + SWIFT_EXCEPTION_TEXT)
+        self.write("ThirdParty/cf/README.md", "What was taken.\n")
+        return self.adapt(self.MOVED, text=self.MOVED_HEADER if text is None else text)
+
+    def vendor(self, name="cf", license_id=MOVED_LICENSE):
+        self.rows.append((name, "1", license_id, "vendored-apple-oss", "https://github.com/swiftlang/" + name, "x"))
+
+    def test_recorded_adaptation_under_thirdparty_is_accepted(self):
+        self.move()
+        self.assertEqual(self.errors(), [])
+        self.assertEqual(self.run_main(["--root", self.root]), (0, ""))
+        for extra in ("NOTICE", "NOTICE.txt", "VERSION"):
+            self.write("ThirdParty/cf/" + extra, "upstream's\n")
+        self.assertEqual(self.errors(), [])
+        # A row of another kind that has the directory's name says nothing of the directory.
+        self.rows.append(("cf", "1", self.MOVED_LICENSE, "toolchain", "https://github.com/swiftlang/cf", "x"))
+        self.assertEqual(self.errors(), [])
+
+    def test_vendored_directory_may_hold_adaptations_beside_its_files(self):
+        self.move()
+        self.vendor()
+        self.write("ThirdParty/cf/Upstream.swift", "// " + SPDX + self.MOVED_LICENSE + "\n// see swiftlang/swift\n")
+        self.assertEqual(self.errors(), [])
+        self.remove("ThirdParty/cf/README.md")
+        self.assertEqual(self.errors(), ["ThirdParty/cf: git lists no README.md in it"])
+        self.write("ThirdParty/cf/README.md", "What was taken.\n")
+        self.write("ThirdParty/cf/LICENSE", MIT_NOTICE)
+        stated = "ThirdParty/cf: no license file states %s, the license THIRD_PARTY_NOTICES.md declares"
+        self.assertEqual(self.errors(), [stated % self.MOVED_LICENSE])
+        self.rows.pop()
+        self.vendor(license_id="MIT")
+        self.assertEqual(self.errors(), [stated % self.MOVED_LICENSE, NOT_GIVEN % ("ThirdParty/cf/Upstream.swift", spdx_what(self.MOVED_LICENSE))])
+
+    def test_directory_of_adaptations_holds_nothing_unrecorded(self):
+        self.move()
+        unrecorded = "ThirdParty/cf/%s: is not recorded as an adaptation, and ThirdParty/cf holds nothing else"
+        self.write("ThirdParty/cf/Other.swift", "let other = 1\n")
+        self.write("ThirdParty/cf/String/README.md", "inner\n")
+        os.symlink("Other.swift", self.path("ThirdParty/cf/link.swift"))
+        os.symlink("nowhere", self.path("ThirdParty/cf/loose.swift"))
+        self.assertEqual(self.errors(), [unrecorded % name for name in ("Other.swift", "String/README.md", "link.swift", "loose.swift")])
+        self.move()
+        self.write("ThirdParty/cf/Gone.swift", "let gone = 1\n")
+        self.git("add", "ThirdParty/cf/Gone.swift")
+        os.remove(self.path("ThirdParty/cf/Gone.swift"))
+        self.assertEqual(self.errors(), [])
+        self.given = []
+        self.assertEqual(self.errors(), ["ThirdParty/cf is not recorded in THIRD_PARTY_NOTICES.md",
+                                         NOT_GIVEN % (self.MOVED, spdx_what(self.MOVED_LICENSE)),
+                                         "corelibs (CFString): no line of THIRD_PARTY_NOTICES.md names a file that holds this adaptation"])
+
+    def test_directory_of_an_adaptation_has_the_license_text(self):
+        none = "ThirdParty/cf: holds no license file, and needs one that states " + self.MOVED_LICENSE
+        stated = "ThirdParty/cf: no license file states %s, the license THIRD_PARTY_NOTICES.md declares" % self.MOVED_LICENSE
+        full = APACHE_TEXT + SWIFT_EXCEPTION_TEXT
+        for files, expected in (({}, [none]), ({"NOTICE": full}, [none]), ({"String/LICENSE": full}, [none, "ThirdParty/cf/String/LICENSE: is not recorded as an adaptation, and ThirdParty/cf holds nothing else"]),
+                                ({"LICENSE": APACHE_TEXT}, [stated]), ({"LICENSE": APACHE_TEXT + LLVM_EXCEPTION_TEXT}, [stated]),
+                                ({"LICENSE": ""}, [stated]), ({"LICENSE.md": full}, []), ({"LICENSE": MIT_NOTICE, "COPYING": full}, [])):
+            with self.subTest(files=files):
+                self.move()
+                os.remove(self.path("ThirdParty/cf/LICENSE"))
+                for name, text in files.items():
+                    self.write("ThirdParty/cf/" + name, text)
+                self.assertEqual(self.errors(), expected)
+        self.move()
+        self.write(".gitignore", "ThirdParty/cf/LICENSE\n")
+        self.assertEqual(self.errors(), [none])
+        os.remove(self.path(".gitignore"))
+        os.remove(self.path("ThirdParty/cf/LICENSE"))
+        os.symlink("README.md", self.path("ThirdParty/cf/LICENSE"))
+        self.assertEqual(self.errors(), ["ThirdParty/cf/LICENSE is not a regular file"])
+
+    def test_directory_of_an_adaptation_states_the_license_of_each_row(self):
+        self.move(self.MOVED_HEADER)
+        self.rows.append(("ucd", "15.0.0", "Unicode-3.0", "adapted", "https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt", "widths"))
+        self.given.append("- `ThirdParty/cf/Widths.swift`: adapted from ucd: `UnicodeData.txt`\n")
+        self.write("ThirdParty/cf/Widths.swift", "/* " + SPDX + "Unicode-3.0 */\n/* UnicodeData.txt of the Unicode Character Database.\n * Changed\n * by Nashi. */\n")
+        self.name_in_notice(*self.ADAPTED_NOTICE + ("Unicode-3.0 for the Unicode Character Database, UnicodeData.txt",))
+        self.assertEqual(self.errors(), ["ThirdParty/cf: no license file states Unicode-3.0, the license THIRD_PARTY_NOTICES.md declares"])
+        self.write("ThirdParty/cf/COPYING", CANONICAL_WORDING["Unicode-3.0"][0] + "\n")
+        self.assertEqual(self.errors(), [])
+        # A license of the directory is not one of each file in it.
+        self.write("ThirdParty/cf/Widths.swift", "// %sUnicode-3.0\n// %s%s\n// UnicodeData.txt. Changed by Nashi. Unicode Character Database\n" % (SPDX, SPDX, self.MOVED_LICENSE))
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("ThirdParty/cf/Widths.swift", spdx_what(self.MOVED_LICENSE))])
+
+    def test_license_file_and_readme_may_name_the_license_of_the_adaptation(self):
+        self.move(self.MOVED_HEADER.replace(self.MOVED_LICENSE, WITH_LLVM))
+        self.rows[1] = self.ADAPTED_ROW[:2] + (WITH_LLVM,) + self.ADAPTED_ROW[3:]
+        self.name_in_notice(*self.ADAPTED_NOTICE + (WITH_LLVM,))
+        self.write("ThirdParty/cf/LICENSE", LLVM_HEADER + APACHE_TEXT + LLVM_EXCEPTION_TEXT)
+        self.write("ThirdParty/cf/README.md", LLVM_HEADER)
+        self.assertEqual(self.errors(), [])
+        self.write("README.md", LLVM_HEADER)
+        self.assertEqual(self.errors(), [NOT_GIVEN % ("README.md", LLVM_WHAT)])
+
+    def test_directory_of_an_adaptation_has_a_readme(self):
+        self.move()
+        absent, readme = "ThirdParty/cf: git lists no README.md in it", self.path("ThirdParty/cf/README.md")
+        self.write("ThirdParty/cf/README.md", " \n\n")
+        self.assertEqual(self.errors(), ["ThirdParty/cf/README.md is empty"])
+        os.remove(readme)
+        self.assertEqual(self.errors(), [absent])
+        os.symlink("LICENSE", readme)
+        self.assertEqual(self.errors(), ["ThirdParty/cf/README.md is not a regular file"])
+        os.remove(readme)
+        self.write("ThirdParty/cf/readme.md", "What was taken.\n")
+        self.assertEqual(self.errors(), [absent, "ThirdParty/cf/readme.md: is not recorded as an adaptation, and ThirdParty/cf holds nothing else"])
+        self.move()
+        self.write(".gitignore", "README.md\n")
+        self.assertEqual(self.errors(), [absent])
+
+    def test_adaptation_under_thirdparty_carries_the_license_of_its_row(self):
+        rest = self.MOVED_HEADER.partition("\n")[2]
+        lacks = self.MOVED + ": does not carry %s, the license of corelibs (CFString) THIRD_PARTY_NOTICES.md records it adapted from"
+        own, theirs = "// " + SPDX + "Apache-2.0\n", "// " + SPDX + self.MOVED_LICENSE + "\n"
+        for text, expected in ((rest, [lacks % self.MOVED_LICENSE]), (own + rest, [lacks % self.MOVED_LICENSE]),
+                               ("// " + SPDX + "MIT\n" + rest, [lacks % self.MOVED_LICENSE]),
+                               ('let s = """\n' + theirs.replace("// ", "") + '"""\n' + rest, [lacks % self.MOVED_LICENSE]),
+                               (theirs + rest, []), (own + theirs + rest, [])):
+            with self.subTest(text=text):
+                self.move(text)
+                self.assertEqual(self.errors(), expected)
+        # For a row of plain Apache-2.0 the line is the same as Nashi's own.
+        self.move(own + rest)
+        self.rows[1] = self.ADAPTED_ROW[:2] + ("Apache-2.0",) + self.ADAPTED_ROW[3:]
+        self.assertEqual(self.errors(), [])
+        # A notice in words counts for the license it stands for.
+        self.move("/*\n" + MIT_NOTICE + " */\n" + rest)
+        self.rows[1] = self.ADAPTED_ROW[:2] + ("MIT",) + self.ADAPTED_ROW[3:]
+        self.name_in_notice(*self.ADAPTED_NOTICE + ("MIT",))
+        self.write("ThirdParty/cf/LICENSE", MIT_NOTICE)
+        self.assertEqual(self.errors(), [])
+
+    def test_adaptation_under_thirdparty_names_its_source_and_its_files(self):
+        spdx, changed = "// " + SPDX + self.MOVED_LICENSE + "\n", "// Changed by Nashi.\n"
+        source = self.MOVED + ": does not name swiftlang/swift-corelibs-foundation, the source THIRD_PARTY_NOTICES.md records it adapted from"
+        upstream = self.MOVED + ": does not name Sources/CoreFoundation/CFString.c, the file of corelibs (CFString) THIRD_PARTY_NOTICES.md records it adapted from"
+        path, repository = "Sources/CoreFoundation/CFString.c", "swiftlang/swift-corelibs-foundation"
+        for text, expected in (("// %s\n" % path, [source]), ("// %s\n" % repository, [upstream]), ("", [source, upstream]),
+                               ("// CFString.c of %s\n" % repository, [upstream]), ("// CoreFoundation/CFString.c of %s\n" % repository, [upstream]),
+                               ("// %s.orig of %s\n" % (path, repository), [upstream]),
+                               ('let s = "%s of %s"\n' % (path, repository), [source, upstream]),
+                               ("// %s\n// of %s.\n" % (path, repository), []),
+                               ("// https://github.com/%s/blob/swift-6.4.3-RELEASE/%s\n" % (repository, path), [])):
+            with self.subTest(text=text):
+                self.move(spdx + changed + text)
+                self.assertEqual(self.errors(), expected)
+
+    def test_adaptation_under_thirdparty_says_that_nashi_changed_it(self):
+        silent = self.MOVED + ': does not say "Changed by Nashi"'
+        for text, expected in (("", [silent]), ("// Nashi\n", [silent]), ("// not changed by Nashi\n", [silent]), ("// Changed by Nashix\n", [silent]),
+                               ('let s = "Changed by Nashi"\n', [silent]), ("// Changed by Nashi.\n", []), ("/* Changed\n * by Nashi: names */\n", [])):
+            with self.subTest(text=text):
+                self.move(self.MOVED_HEADER.replace("// Changed by Nashi: rewritten in Swift.\n", text))
+                self.assertEqual(self.errors(), expected)
+        # A file with two rows is told once.
+        self.move(self.MOVED_HEADER.replace("Changed", "Written"))
+        self.rows.append(("corelibs (more)",) + self.ADAPTED_ROW[1:])
+        self.given.append(self.given[0].replace("(CFString)", "(more)"))
+        self.assertEqual(self.errors(), [silent])
+
+    def test_adaptation_under_thirdparty_accounts_for_every_source_it_names(self):
+        self.move(self.MOVED_HEADER + "// The bridge is read from swiftlang/swift.\n")
+        self.assertEqual(self.errors(), [self.MOVED + ": names swiftlang/swift, which THIRD_PARTY_NOTICES.md records neither an adaptation nor a citation of for it"])
+        self.given.insert(0, "- `%s`: cites without adapting: `swiftlang/swift`\n" % self.MOVED)
+        self.assertEqual(self.errors(), [])
+        self.vendor()
+        self.write("ThirdParty/cf/Upstream.swift", "// see swiftlang/swift\n")
+        self.given.append("- `ThirdParty/cf/Upstream.swift`: cites without adapting: `swiftlang/swift`\n")
+        self.assertEqual(self.errors(), [self.given_at(2) + ": ThirdParty/cf/Upstream.swift is not one of Nashi's own files, which are what a citation is recorded for"])
+
+    def test_notice_names_the_source_of_an_adaptation_under_thirdparty(self):
+        self.move()
+        self.name_in_notice("Nothing")
+        self.assertEqual(self.errors(), ["NOTICE does not name %s, of the adaptation corelibs (CFString)" % what for what in (
+            "swiftlang/swift-corelibs-foundation", self.MOVED_LICENSE, "Sources/CoreFoundation/CFString.c")])
+
+    def test_adaptation_under_thirdparty_is_a_regular_file_in_a_directory(self):
+        line = self.move()
+        missing = line + ": %s is recorded as adapted but is not a regular file of the tree" % self.MOVED
+        os.remove(self.path(self.MOVED))
+        self.assertEqual(self.errors(), [missing])
+        os.symlink("../README.md", self.path(self.MOVED))
+        self.assertEqual(self.errors(), [missing])
+        os.remove(self.path(self.MOVED))
+        os.mkfifo(self.path(self.MOVED))
+        self.assertIn(missing, self.errors())
+        self.move()
+        os.rename(self.path("ThirdParty/cf"), self.path("elsewhere"))
+        os.symlink("../elsewhere", self.path("ThirdParty/cf"))
+        self.assertIn("ThirdParty/cf: a symbolic link, not a directory that may hold adaptations", self.errors())
+        os.remove(self.path("ThirdParty/cf"))
+        shutil.rmtree(self.path("elsewhere"))
+        for path in ("ThirdParty/cf.swift", "ThirdParty/cf/../cf/a.swift", "ThirdParty//cf/a.swift", "ThirdParty/objc4/runtime/a.swift"):
+            with self.subTest(path=path):
+                self.given = []
+                line = self.adapt(path, write=False)
+                self.assertEqual(self.errors(), [line + ": %s is not one of Nashi's own files, which are what an adaptation is recorded for" % path])
 
     # What the directory must hold.
 
