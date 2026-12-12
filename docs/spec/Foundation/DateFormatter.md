@@ -866,11 +866,10 @@ Not probed (R62):
   flag, and one that sets the format, the flag, then `false`, each recording the text, settle
   them.
 
-Gaps on Linux (`make conform FILTER=Foundation/DateFormatter` on 2026-12-08: 474 of 486 public
-probes pass): the six `coding_round_trip_*` probes need `NSKeyedArchiver` and
-`NSKeyedUnarchiver` (Foundation/NSCodingSources) and do not build on the target, and six of the
-seven `getObjectValue_*` probes that name `NSDate` read its `timeIntervalSinceReferenceDate`,
-which the target's `NSDate` has since `Foundation/ValueClassesSources` (2026-12-11), so that they
-build (see "Declarations"). The object `getObjectValue(_:for:range:)` stores is
-the `Date` bridged to the target's `NSDate`, so `getObjectValue_object_is_a_date` passes. The
+Gaps on Linux (`tools/conform --no-write --filter Foundation/DateFormatter` on 2026-12-11: 480 of
+486 public probes pass): the six `coding_round_trip_*` probes need `NSKeyedArchiver` and
+`NSKeyedUnarchiver` (Foundation/NSCodingSources) and do not build on the target. The seven
+`getObjectValue_*` probes that name `NSDate` pass, six of them since the target's `NSDate` has
+`timeIntervalSinceReferenceDate` (Foundation/ValueClassesSources). The object
+`getObjectValue(_:for:range:)` stores is the `Date` bridged to the target's `NSDate`. The
 nine `Formatter.Context` compile probes pass.
