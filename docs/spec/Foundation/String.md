@@ -899,7 +899,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E15. Shift JIS and Japanese EUC whole: Oracle answers: what every byte reads as alone
   (`shift_jis_decode_single_bytes`, `euc_jp_decode_single_bytes`), what every lead byte with
   every trail byte reads as (`shift_jis_decode_pairs_lead_81_9f`, `_lead_e0_fc`;
-  `euc_jp_decode_pairs_lead_8e`, `_lead_a1_cf`, `_lead_d0_fe`; with 0x8F before them, nil for
+  `euc_jp_decode_pairs_lead_8e`, `_lead_a1_cf`, `_lead_d0_fe`; and every lead 0x00 to 0xFF with every
+  trail 0x00 to 0xFF, `shift_jis_decode_pairs_full_*`, `euc_jp_decode_pairs_full_*`; with 0x8F before them, nil for
   every pair, `euc_jp_decode_code_set_3_lead_a1_cf`, `_lead_d0_fe`), and the bytes each scalar of
   U+0000 to U+FFFF is written as, or that it is not written (`shift_jis_encode_scalars_*`,
   `euc_jp_encode_scalars_*`). ICU's converters do not give these tables (Shift JIS: bytes 0x1A,
