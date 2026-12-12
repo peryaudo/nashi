@@ -1023,3 +1023,10 @@ Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_0
 `range_locale_turkish_i_combining_dot`); a precomposed Hangul syllable plus trailing jamo and
 canonical pairs of two starters (`precomposedCanonical_hangul_syllable_trailing`,
 `precomposedCanonical_starter_pair`).
+
+Added in answer to a review finding that the String regression was not reproduced by the public
+probes: `applyingTransform_stripDiacritics_basic`, `applyingTransform_toXMLHex_basic`,
+`applyingTransform_fullwidthToHalfwidth_basic` and `applyingTransform_hiraganaToKatakana_reverse`
+observe `applyingTransform(_:reverse:)` over four constants, which the raw-value probe alone did
+not exercise. No further regression source can be named from the public probes until the
+oracle's goldens for these exist; the goldens are the oracle's.
