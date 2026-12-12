@@ -544,6 +544,13 @@ recorded only through reading back (B8).
 - R9. Bytes after a binary property list's trailer (one byte `00`; ten bytes), and white space
   before `bplist00`: success, or the error record (A5 puts the trailer at the end).
 
+- R10. Declared encodings at the edge of what a name can select: a document of ASCII bytes
+  holding `<string>a</string>`, declared `macintosh` or `cp10000` (two names of Mac Roman), and
+  `ISO-8859-0` or `ISO-8859-17` (parts of ISO 8859 that do not exist). Reading the bytes as
+  ASCII gives the string `a`; a refused name gives the error record. swift-corelibs-foundation's
+  `CFPropertyList.c` and `CFStringEncodingDatabase.c` refuse all four: Mac Roman, whose value is
+  0 there, with the failure to determine the encoding, and the two parts as unknown encodings.
+
 ### P. The XML parser
 
 Each input is a full document with the prologue of X1 unless the item varies it; the record is
@@ -716,7 +723,7 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
 - E1. The domain of every error of this area (D21 does not name it; A6 to A9: the Cocoa
   domain), and whether a thrown error cast to `NSError` keeps code and user info.
 - E2. Which of the five codes each failing item gives: asked inside W2 to W7, R1, R3, R4, R7 to
-  R9, P1 to P14, Q1 to Q7, O2 to O9, S2 to S15 through the error record. Whether
+  R10, P1 to P14, Q1 to Q7, O2 to O9, S2 to S15 through the error record. Whether
   `NSPropertyListReadUnknownVersionError` and `NSPropertyListWriteInvalidError` are given by
   any of them is decided by those records together.
 - E3. The debug description and `localizedDescription` of each failure. **The texts are one
@@ -752,7 +759,7 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 |---|---|---|---|
 | `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, V8's numbers | R6 with both readers; S1 with the stream writer; L1 |
 | `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R9, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
@@ -787,10 +794,6 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
-- N10. XML that declares Mac Roman or a part of ISO 8859 that does not exist. Reading fails as
-  swift-corelibs-foundation's `CFPropertyList.c` and `CFStringEncodingDatabase.c` do. Reads of
-  `<string>a</string>` declared `macintosh`, `cp10000`, `ISO-8859-0` and `ISO-8859-17`, each
-  with its error record, would settle it.
 
 ## Ended the process
 
@@ -822,8 +825,8 @@ named by a descriptor in lower case, never by its own spelling: of P4, `1e3` and
 upper-case hexadecimal digits of P7 and O-items, and any other pair. A check before the oracle
 request lowers every name of the area and finds no repeat.
 
-874 probes: 697 public and 177 holdout (20.3%), counted after S7 was removed, the quarantined
-`w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes were added.
+880 probes: 701 public and 179 holdout (20.3%), counted after S7 was removed, the quarantined
+`w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and R10's probes were added.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
@@ -833,7 +836,7 @@ request lowers every name of the area and finds no repeat.
 | `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |
 | `b*` | 54 | 18 | B1 to B10 |
-| `r*` | 57 | 20 | R1 to R9 |
+| `r*` | 61 | 22 | R1 to R10 |
 | `p*` | 148 | 31 | P1 to P14 |
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |
