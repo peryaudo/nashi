@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of the probe stage on the Nashi target area by area (PROMPT_AMENDMENTS item 31, ADR-0042;
+"""Tests of the probe stage on the Nashi target area by area (PROMPT.md §6.3, ADR-0042;
 the docstring of tools/conform, "Target areas"; the head of conformance/TARGET_AREAS.txt, which
 states the format of the list; the docstring of harness/merge-request):
 
@@ -45,7 +45,7 @@ from test_conform import CONFORM, GATE, HOLDOUT, Case  # noqa: E402
 LIST = "conformance/TARGET_AREAS.txt"
 HEAD = "# SPDX-License-Identifier: Apache-2.0\n# a comment\n\n"
 JUDGED = "conform: judged against the build for the Nashi target: "
-NEVER = "a line is never removed (PROMPT_AMENDMENTS item 31)"
+NEVER = "a line is never removed (PROMPT.md §6.3)"
 MISSING = "conform: %s is missing; a list of no area is the file with its comments alone\n" % LIST
 UNREADABLE = "so the history of %s cannot be read and nothing says that no line of it was removed" % LIST
 JUDGING = ((), ("--no-write", "--holdout"), ("--filter", "M/A"), ("--ratchet",), GATE)
@@ -431,7 +431,7 @@ class TheFileIsNeverRemoved(Listed):
 
 class GitFails(Listed):
     """A tree that is the top of a work tree (it holds an entry .git) and whose history git does
-    not give: never a list that passed (RULEBOOK R54)."""
+    not give: never a list that passed (.claude/agents/nashi-implementer.md R54)."""
 
     HELD_TO = (("--target-areas",), ("--ratchet",), GATE)
 
@@ -547,7 +547,7 @@ class TheListOfTheRepository(unittest.TestCase):
 
 
 class Baseline(Listed):
-    """--baseline (PROMPT_AMENDMENTS item 24) is refused for a listed area (item 31 (b))."""
+    """--baseline (PROMPT.md §7.6) is refused for a listed area (§6.3)."""
 
     BASELINE = ("--gate", "--holdout", "--baseline", "--filter")
 
@@ -567,7 +567,7 @@ class Baseline(Listed):
             with self.subTest(area=area):
                 code, out = self.conform(*self.BASELINE, area)
                 self.assertEqual((code, out), (2, "conform: --baseline is refused: %s lists M/B, whose probes are built for the Nashi target, so it is "
-                                                  "judged by the gate without --baseline (PROMPT_AMENDMENTS item 31)\n" % LIST))
+                                                  "judged by the gate without --baseline (PROMPT.md §6.3)\n" % LIST))
         # FAIL is FAIL for a listed area: the ordinary gate does not let it through.
         code, out = self.conform("--gate", "--holdout", "--filter", "M/B")
         self.assertEqual(code, 1, out)
@@ -1049,7 +1049,8 @@ class TheRunnerOfTheTarget(unittest.TestCase):
         self.assertEqual(target.host, os.path.join(root, ".build", "nashi-target", "probes", "bin", "ProbeHost"))
         self.assertEqual(target.sealed, os.path.join(root, ".build", "conform", "target", "conformance", stand.HELD))
         self.assertEqual(target.work_parts, (".build", "conform", "target"))
-        # Everything that may name a holdout probe lies below a path the hooks close (RULEBOOK R56).
+        # Everything that may name a holdout probe lies below a path the hooks close
+        # (.claude/agents/nashi-reviewer.md R56).
         self.assertIn(os.path.join("conformance", stand.HELD), target.sealed)
 
     def test_the_stage_and_the_host_are_where_tools_build_builds_them(self):

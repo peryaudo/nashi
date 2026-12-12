@@ -21,11 +21,11 @@ Usage:
       made, of which (b) and (c) must hold, then the regression cases of every module (below),
       all of which must pass. Writes nothing.
   tools/conform --gate --holdout --filter <Module>/<Area>
-      The merge gate (PROMPT_AMENDMENTS item 14). Writes nothing. Its ratchet is over every
+      The merge gate (PROMPT.md §4.2, §7.4). Writes nothing. Its ratchet is over every
       listed probe, so it builds and runs every probe whoever asks for it, and then the
       regression cases of every module (below): one that fails closes the gate.
   tools/conform --gate --holdout --baseline --filter <Module>/<Area>
-      The merge gate of a baseline area (PROMPT_AMENDMENTS item 24): FAIL and TRAP do not close
+      The merge gate of a baseline area (PROMPT.md §7.6): FAIL and TRAP do not close
       it, a probe without a golden or without a Linux result does. Refused with exit code 2 when
       Package.swift has a target named <Module>. Writes nothing.
   tools/conform --ratchet --modules <Module>[,<Module>...]
@@ -99,7 +99,7 @@ Usage:
       each public probe that differs, of the holdout the area and a count, and the seconds of
       each run. Exits 0 when they are the same, 1 when not. Writes nothing of the tree's record.
   tools/conform --target-areas [--root <tree>]
-      The check of conformance/TARGET_AREAS.txt by itself (PROMPT_AMENDMENTS item 31; "Target
+      The check of conformance/TARGET_AREAS.txt by itself (PROMPT.md §6.3; "Target
       areas" below), which `make check` runs whatever the change reaches: the file is there
       and in its format, every area it lists has a public probe, and it holds every line that
       the file held in any commit of the history the tree is based on ("The history of the
@@ -138,7 +138,8 @@ on none of them, and leave a ratchet or a gate that the probes had already faile
 Target areas. conformance/TARGET_AREAS.txt, whose head states its format, lists the areas whose
 probes are built for the Nashi target (`<arch>-nashi-linux-gnu`) and judged against that build;
 the probes of every other area are built with the official toolchain as before
-(PROMPT_AMENDMENTS item 31, ADR-0042). A missing list is not a list of no area (RULEBOOK R44):
+(PROMPT.md §6.3, ADR-0042). A missing list is not a list of no area
+(.claude/agents/nashi-implementer.md R44):
 a tree without the file, of which a commit of its history holds the file ("The history of the
 list" below), is exit code 2 in every mode that judges, before anything is built, and
 --target-areas, which `make check` runs, requires the file of every tree. Only a tree whose
@@ -289,7 +290,7 @@ def selftest_width(units):
 
 def selftest():
     """The tests run with their address space capped, so that a test that allocates without
-    limit fails by itself instead of taking the session with it (RULEBOOK R47), and with the
+    limit fails by itself instead of taking the session with it (PROMPT.md §4.8), and with the
     runner told that it is under test, so that none of them builds or runs the probes of this
     tree: the check that runs the tests does that once, after them. The test modules run at
     once, each in a process of its own (selftest_units), and what each printed is printed when
@@ -705,7 +706,7 @@ def removed_lines(held, listed):
     """What is wrong with a list that no longer holds a line of its history `held`
     (lines_of_history): one sentence for each such area, none when every line is still there
     or the tree has no history."""
-    return ["%s no longer lists %s, which it held in commit %s; a line is never removed (PROMPT_AMENDMENTS item 31)"
+    return ["%s no longer lists %s, which it held in commit %s; a line is never removed (PROMPT.md §6.3)"
             % (TARGET_AREAS, area, held[area][:12]) for area in sorted(set(held or ()) - listed)]
 
 
@@ -1150,7 +1151,8 @@ def same_as_serial(args, root):
     """--same-as-serial: runs every probe of both sets serially (NASHI_CONFORM_SERIAL) and then
     at once, judges each run without writing, and compares the verdict of every probe, the record
     each would write, and the probes the builds left out. Prints public ids, and of the holdout
-    areas and counts (RULEBOOK R56). Exits 0 when they are the same, 1 when not."""
+    areas and counts (.claude/agents/nashi-reviewer.md R56). Exits 0 when they are the same, 1 when
+    not."""
     listed = read_target_areas(root)
     runs = []
     # Each run builds and runs every probe: neither takes the other's results for a session's.
@@ -1372,7 +1374,7 @@ def main(argv=None):
     parser.add_argument("--holdout", action="store_true")
     parser.add_argument("--ratchet", action="store_true")
     parser.add_argument("--gate", action="store_true")
-    parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of PROMPT_AMENDMENTS item 24")
+    parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of a baseline area (PROMPT.md §7.6)")
     parser.add_argument("--verify-judges", action="store_true", help="the verification of the judges (PROMPT.md §9.1 M1)")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--discard", metavar="PROBE", help="discard one quarantined probe (PROMPT.md §7.6 step 5)")
@@ -1393,7 +1395,7 @@ def main(argv=None):
     parser.add_argument("--check", action="store_true", help="with --fuzz: the self-check of the module's fuzzer (fuzz/<Module>/check.py)")
     parser.add_argument("--modules", metavar="MODULE[,MODULE...]", help="run and judge the probes of these modules only: what a change reaches (tools/check-scope)")
     parser.add_argument("--regressions", action="store_true", help="run the regression cases of conformance/regressions alone (PROMPT.md §7.7)")
-    parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT_AMENDMENTS item 31)")
+    parser.add_argument("--target-areas", action="store_true", help="check conformance/TARGET_AREAS.txt and print the areas it lists (PROMPT.md §6.3)")
     parser.add_argument("--retract-chance-passes", action="store_true", help="take chance passes off the lists of passing probes (ADR-0056); harness/merge-request only")
     parser.add_argument("--adr", type=int, help="with --retract-chance-passes: the number of the decision that allows it")
     parser.add_argument("--changed", metavar="MODULE[,MODULE...]", help="the probes' part of `make check`: run the probes of these modules alone and hold them to the lists of passing probes")
@@ -1526,7 +1528,7 @@ def main(argv=None):
             area = args.filter[:-1] if args.filter is not None and args.filter.endswith("/") else args.filter
             if area in listed:
                 raise judge.ConformError("--baseline is refused: %s lists %s, whose probes are built for the Nashi target, so it is judged by the "
-                                         "gate without --baseline (PROMPT_AMENDMENTS item 31)" % (TARGET_AREAS, area))
+                                         "gate without --baseline (PROMPT.md §6.3)" % (TARGET_AREAS, area))
             judge.check_baseline(root, args.filter)
         if args.root is None and args.results is None:
             session, refused = run_probes(root, args, mode, modules, listed)

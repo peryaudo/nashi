@@ -633,7 +633,8 @@ class CommandLineTest(Tree):
 
 
 class StatusTest(Tree):
-    """Each failure has the status the docstring gives it and no other (RULEBOOK R54)."""
+    """Each failure has the status the docstring gives it and no other
+    (.claude/agents/nashi-implementer.md R54)."""
 
     def test_the_docstring_gives_each_status_one_meaning(self):
         with open(TOOL) as f:

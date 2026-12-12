@@ -161,7 +161,7 @@ class FiveResults(Case):
         self.assertIn("expected 1, got 2", details[0])
 
     def test_a_number_out_of_range_fails_that_probe_only(self):
-        # Short strings only: the comparator must refuse them before computing anything (R47).
+        # Short strings only: the comparator must refuse them before computing anything.
         cases = (("1e401", "1e401", "cannot be read"), ("1.0", "1e99999999999999999999", "cannot be read"),
                  ("1e99999999999999999999", "1.0", "cannot be read"), ("1.0", "9" * 65, "cannot be read"), ("1e400", "3e400", "expected"))
         for golden, actual, expected in cases:
@@ -1468,7 +1468,7 @@ class Ratchet(Case):
 
 
 class Gate(Case):
-    """PROMPT_AMENDMENTS item 14."""
+    """The merge gate (PROMPT.md §4.2, §7.4)."""
 
     def setUp(self):
         super().setUp()

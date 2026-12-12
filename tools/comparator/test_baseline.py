@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of the gate of a baseline area (PROMPT_AMENDMENTS item 24, tools/comparator/README.md
+"""Tests of the gate of a baseline area (PROMPT.md §7.6, tools/comparator/README.md
 "Modes"): what opens and closes it, when the request is refused, that the gate without --baseline
 is what it was, and that a plain run records FAIL and TRAP as such and never as passing.
 
@@ -87,7 +87,7 @@ class Opens(Baseline):
         self.assertIn("unimplemented: \"IndexSet.shift(startingAt:by:)\"", out)
         self.assertIn("M/A: public 8/10 PASS (1 FAIL, 1 TRAP); holdout 8/10 PASS (1 FAIL, 1 TRAP)", out)
         self.assertNotIn("M/A/h", out)
-        # The same tree does not pass the gate of item 14.
+        # The same tree does not pass the gate without --baseline (PROMPT.md §4.2, §7.4).
         code, out = self.tree.conform(*GATE)
         self.assertEqual(code, 1, out)
         self.assertIn("GATE M/A: 2 public and 2 holdout probes do not pass", out)
@@ -244,7 +244,7 @@ class Refuses(Baseline):
             with self.subTest(target=target):
                 self.package(OTHER, target)
                 out = self.refused(REFUSED)
-                self.assertIn("M/A is judged by the gate without --baseline (PROMPT_AMENDMENTS item 24)", out)
+                self.assertIn("M/A is judged by the gate without --baseline (a baseline area is one whose module has no target there)", out)
 
     def test_it_is_refused_whatever_the_probes_would_say(self):
         self.package('.target(name: "M")')

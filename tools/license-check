@@ -137,7 +137,7 @@ CONDITIONAL = {
 }
 KINDS = {"toolchain", "system", "system-optional", "vendored", "vendored-apple-oss", "package", "test-only", "adapted"}
 # ADR-0052, ADR-0099: where the source of an adaptation may come from (Apple's official OSS
-# repositories of PROMPT_AMENDMENTS item 28, and the data of the Unicode Character Database),
+# repositories of PROMPT.md §2.1 item 4, and the data of the Unicode Character Database),
 # and how a file that holds an adaptation, and NOTICE, name that source: (origin, the name in
 # the file, the name in NOTICE).
 ADAPTED_ORIGINS = (

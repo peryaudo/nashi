@@ -52,7 +52,7 @@ AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*\Z")
 NAME = re.compile(r"[A-Za-z0-9_]+\Z")
 SUFFIX = ".swift"
 # The two probe trees below conformance/, and whether a diagnostic may name a file of the tree
-# (RULEBOOK R56: nothing outside the protected paths names a holdout probe).
+# (.claude/agents/nashi-reviewer.md R56: nothing outside the protected paths names a holdout probe).
 TREES = (("probes", True), ("hold" + "out", False))
 
 
@@ -158,7 +158,7 @@ def main():
     with open(tmp, "w") as f:
         json.dump(job, f)
     os.rename(tmp, os.path.join(queue, job_id + ".json"))
-    # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT_AMENDMENTS item 19).
+    # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT.md §7.8).
     start = ["bash", "-c", '. "$1" && exec "$2"', "oracle-daemon", os.path.join(root, "harness", "env.sh"), daemon]
     log_path = os.path.join(state, "oracle-daemon.log")
     started = []

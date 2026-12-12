@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Judging probes (PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1, 14, and 24).
+"""Judging probes (PROMPT.md §7.3, §7.4, §7.6, §4.2, §2.3.4).
 
 Finds the probes, classifies each as PASS / FAIL / NO_GOLDEN / QUARANTINED / TRAP, keeps
 conformance/STATUS.json and the lists of passing probes, and evaluates the ratchet and the
@@ -497,8 +497,9 @@ def swift_command():
 
 def package_targets(root):
     """The names of the targets `root`/Package.swift declares, as SwiftPM itself reads the
-    manifest (`swift package dump-package`); the text of the manifest is never scanned (RULEBOOK
-    R50). A manifest that is missing, is not a regular file, or that SwiftPM refuses is an error."""
+    manifest (`swift package dump-package`); the text of the manifest is never scanned
+    (.claude/agents/nashi-implementer.md R50). A manifest that is missing, is not a regular file, or
+    that SwiftPM refuses is an error."""
     try:
         present = read_bytes(root, (PACKAGE_FILE,)) is not None
     except (OSError, ValueError) as error:
@@ -528,7 +529,7 @@ def package_targets(root):
 
 
 def check_baseline(root, prefix):
-    """PROMPT_AMENDMENTS item 24: an area is a baseline area only while its module has no target
+    """An area is judged as a baseline area (PROMPT.md §7.6) only while its module has no target
     in Package.swift. Raises ConformError for any other request."""
     prefix = prefix[:-1] if prefix is not None and prefix.endswith("/") else prefix
     if prefix is None or not AREA.match(prefix):
@@ -536,7 +537,7 @@ def check_baseline(root, prefix):
     module = prefix.split("/")[0]
     if module in package_targets(root):
         raise ConformError("--baseline is refused: %s has a target named %s, so %s is judged by the gate without --baseline "
-                           "(PROMPT_AMENDMENTS item 24)" % (PACKAGE_FILE, module, prefix))
+                           "(a baseline area is one whose module has no target there)" % (PACKAGE_FILE, module, prefix))
 
 
 def empty_counts():
@@ -575,7 +576,7 @@ class Report:
         self.gate = []               # reasons the gate is closed
         self.listed = 0              # size of the lists the ratchet was checked against
         self.problems = []           # anything else that makes the run fail
-        self.baseline = False        # the gate of a baseline area (PROMPT_AMENDMENTS item 24)
+        self.baseline = False        # the gate of a baseline area (PROMPT.md §7.6)
 
     def ok(self):
         # A baseline gate lets FAIL and TRAP through; what it does not let through is in `gate`.
@@ -585,11 +586,11 @@ class Report:
 
 def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=()):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
-    them) or "gate" (PROMPT_AMENDMENTS item 14; with `baseline`, the gate of item 24 for an area
+    them) or "gate" (PROMPT.md §4.2, §7.4; with `baseline`, the gate of §7.6 for an area
     whose module has no target in Package.swift). Only a plain run writes STATUS.json and the
     lists of passing probes; the judging modes leave the tree untouched. `target_areas` are the
     areas whose results were written, in the run that is judged, by the build for the Nashi
-    target (PROMPT_AMENDMENTS item 31): a run that writes marks exactly those of them it judged
+    target (PROMPT.md §6.3): a run that writes marks exactly those of them it judged
     in full, and nothing else is done with them."""
     if isinstance(target_areas, (str, bytes)) or not all(type(area) is str and AREA.match(area) for area in target_areas):
         raise ConformError("the areas judged on the build for the Nashi target are given as <Module>/<Area>, each one an area")

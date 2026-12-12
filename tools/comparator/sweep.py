@@ -16,9 +16,9 @@ It decides nothing for a merge and is no part of `make check`: the supervisor qu
 reports as a burndown on Sources/. Because the last run is pinned, the result documents it leaves
 in the runners' results directories are those of a pinned run, never of a random seed.
 
-What it prints names a public probe by its id and the holdout only by area and count (RULEBOOK
-R56); the full account, each run's result of every probe it reports, holdout ids included, is
-written to seed-sweep.txt below the runner's sealed directory, replacing the account of an earlier
+What it prints names a public probe by its id and the holdout only by area and count
+(.claude/agents/nashi-reviewer.md R56); the full account, each run's result of every probe it reports,
+holdout ids included, is written to seed-sweep.txt below the runner's sealed directory, replacing the account of an earlier
 sweep, and says so when the sweep did not finish.
 """
 import os

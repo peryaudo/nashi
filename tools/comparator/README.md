@@ -2,17 +2,18 @@
 # The comparator
 
 `tools/conform` judges what the probes recorded on Linux against the goldens recorded by the oracle
-(PROMPT.md §7.3, §7.4, §2.3.4; PROMPT_AMENDMENTS items 1, 14, and 24). The rules are in `compare.py`, the
+(PROMPT.md §7.3, §7.4, §7.6, §4.2, §2.3.4). The rules are in `compare.py`, the
 judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`; `--ratchet`, and so
 `make check`, runs them before it trusts a verdict): `test_compare.py` for the rules,
 `test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
 `test_baseline.py` for the gate of a baseline area, `test_discard.py` for `--discard` and the
 oracle daemon's `--forget`, `test_reading.py` for the one reading of a tree, `test_target_areas.py`
 for the areas judged on the build for the Nashi target, and `test_contract.py` for the text of this file. The tests run with their address space capped
-at 2 GiB, so a test that allocates without limit fails alone (RULEBOOK R47).
+at 2 GiB, so a test that allocates without limit fails alone (PROMPT.md §4.8).
 
 This file is the contract for whatever shares a format or a convention with the comparator
-(RULEBOOK R51): ProbeKit, the oracle run, and the Linux probe runner for the result document;
+(`.claude/agents/nashi-implementer.md` R51): ProbeKit, the oracle run, and the Linux probe runner
+for the result document;
 `tools/gen-registry` for what a probe file is; the oracle run for the line format of
 `quarantine.txt`; `tools/readme-status` for `STATUS.json`. Each of them must cite this file and
 test its own side against it; the
@@ -258,11 +259,11 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   as a plain run does and is refused with `--ratchet`, `--gate`, `--verify-judges`, `--selftest`,
   `--no-write`, and `--results`. In a tree whose record is not tracked it changes nothing.
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
-- **`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14): the area has at least
+- **`--gate --holdout --filter <Module>/<Area>`** (PROMPT.md §4.2, §7.4): the area has at least
   one public and one holdout probe, every non-quarantined probe of it passes, its pass rates are
   within 10 points, and the ratchet holds over the whole tree. A set whose probes are all
   quarantined verifies nothing and has no pass rate to compare, so it closes the gate too.
-- **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 24): the gate
+- **`--gate --holdout --baseline --filter <Module>/<Area>`** (PROMPT.md §7.6): the gate
   of an area whose module has no target in `Package.swift`, so that nothing under `Sources/` can
   change what its probes observe. It differs from the gate above in one condition: instead of
   "every non-quarantined probe passes", every non-quarantined probe must have a golden and a
@@ -360,7 +361,7 @@ holdout probe in `Combine/Operators`:
 ```
 
 The build of an area. An area whose counts were obtained on the build for the Nashi target
-(`conformance/TARGET_AREAS.txt`, PROMPT_AMENDMENTS item 31; the docstring of `tools/conform`,
+(`conformance/TARGET_AREAS.txt`, PROMPT.md §6.3; the docstring of `tools/conform`,
 "Target areas") has, beside its sets, the member `"build": "target"`. An area whose counts were
 obtained on the official toolchain's build has no such member, and that is the only way it is
 written: `"build"` with any other value is not what the comparator writes. No module and no total
@@ -525,7 +526,7 @@ The Python suites of the Makefile at once are another unit's (`M4/python-suites-
   write fresh results before a verdict means anything, and a probe without a result is `FAIL`.
 - `conformance/regressions/` (§7.7) is not judged; its format arrives with the fuzzers.
 - There is no per-directory tolerance override; loosening one needs an ADR (§7.3) and a change here.
-- No probe is skipped for a missing optional library (PROMPT_AMENDMENTS item 20): no path for such
+- No probe is skipped for a missing optional library (PROMPT.md §2.3a): no path for such
   probes is defined yet, so every probe is judged.
 - The judge cannot tell a tree whose `STATUS.json` and lists of passing probes were all removed from
-  one that was never judged; the hooks keep tool calls from those files (PROMPT_AMENDMENTS item 15).
+  one that was never judged; the hooks keep tool calls from those files (PROMPT.md §2.3a).

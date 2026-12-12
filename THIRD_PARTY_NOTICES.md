@@ -75,7 +75,7 @@ their headers.
 
 None of this is built or linked: it is source of Apple's official OSS and data of the Unicode
 Character Database that files under `Sources/` were written from (PROMPT.md §2.2 items 7 and 8,
-PROMPT_AMENDMENTS item 28 (e)). Each row of kind `adapted` above is one source; the lines
+§2.3a). Each row of kind `adapted` above is one source; the lines
 below, which `tools/license-check` reads, name each Nashi file that holds an adaptation, the
 row it is adapted from, and the files of that source it was written from. Each such file
 carries Nashi's SPDX line and names, in its comments, the source and those files; `NOTICE`

@@ -9,7 +9,8 @@ regression cases. A module adds `fuzz/<Module>/Generator.swift`, `Interpreter.sw
 a `run` that names the module, and a `README.md` that states its operations.
 
 This file is the one statement of what these parts share with each other and with the oracle
-(RULEBOOK R51). Each convention has a number that rises with every incompatible change.
+(`.claude/agents/nashi-implementer.md` R51). Each convention has a number that rises with every
+incompatible change.
 
 | Convention | Sections | Version |
 |---|---|---|

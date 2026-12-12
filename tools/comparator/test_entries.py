@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests of what the judge does with every kind of file-system entry it can meet where it expects
-a file or a directory (RULEBOOK R49; tools/comparator/README.md, "Entries that are not regular
-files" and "A tree that cannot be judged").
+a file or a directory (.claude/agents/nashi-implementer.md R49; tools/comparator/README.md, "Entries
+that are not regular files" and "A tree that cannot be judged").
 
 Every run goes through the tools/conform command line with a time limit, so an entry that is
 opened and waited for (a FIFO) fails its test instead of hanging the run."""
@@ -406,7 +406,7 @@ class Documents(Entries):
         self.assertEqual(self.result("M/A/p")[0], "PASS")
 
     def test_a_document_under_another_letter_case_is_reported_and_fails_its_probe(self):
-        """RULEBOOK R49: neither NO_GOLDEN, which asks for an oracle run, nor a silent miss."""
+        """.claude/agents/nashi-implementer.md R49: neither NO_GOLDEN, which asks for an oracle run, nor a silent miss."""
         for side, name in (("golden", "golden"), ("result", "Linux result")):
             path = (self.tree.golden_path if side == "golden" else self.tree.result_path)("M/A/p")
             for spelling in ("p.JSON", "P.json", "P.JSON"):

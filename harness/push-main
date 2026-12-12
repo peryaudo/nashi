@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# Gateway for publishing main to origin (PROMPT_AMENDMENTS.md item 18). The human instructed on
+# Gateway for publishing main to origin (PROMPT.md §2.4 item 1). The human instructed on
 # 2026-11-23 that main be pushed to origin/main as work progresses. This is the only place a push
 # happens: fast-forward only, branch main only, never forced. Run at the end of each
 # cycle (harness/cycle-done) and after each merge (harness/merge-request).

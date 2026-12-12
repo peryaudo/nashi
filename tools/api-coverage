@@ -542,7 +542,8 @@ def write(data):
 
 
 def run(argv):
-    """The exit status. Every failure of the machinery gets its own diagnostic and status (RULEBOOK R54)."""
+    """The exit status. Every failure of the machinery gets its own diagnostic and status
+    (.claude/agents/nashi-implementer.md R54)."""
     try:
         try:
             status = main(argv)

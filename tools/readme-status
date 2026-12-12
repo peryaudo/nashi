@@ -6,7 +6,7 @@
 STATUS.json is read as tools/comparator/README.md ("STATUS.json", `status` 2) describes it: per
 module, `total` and `pass` count the public probes, on whichever build each area was judged (an
 area's mark `build` is not shown). Without the file no probe has been judged; a file that is
-there and is not that document fails the tool (RULEBOOK R44)."""
+there and is not that document fails the tool (.claude/agents/nashi-implementer.md R44)."""
 import json
 import os
 import re

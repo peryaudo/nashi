@@ -753,7 +753,7 @@ class Limits(unittest.TestCase):
 
 
 class NumbersOutOfRange(Base):
-    """R45, R47: a number beyond the bounds is refused by its spelling, before any arithmetic,
+    """R45: a number beyond the bounds is refused by its spelling, before any arithmetic,
     so every input here is a short string and nothing large is ever computed."""
 
     def pair(self, golden, actual, kind="value"):

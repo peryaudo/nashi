@@ -10,5 +10,5 @@ NASHI_STATE="$NASHI_ROOT/harness/state"
 mkdir -p "$NASHI_STATE"
 export NASHI_WT NASHI_ROOT NASHI_SWIFT_VERSION NASHI_TOOLCHAIN NASHI_STATE PATH
 # The human allowed uploads to the R2 bucket although its lifecycle rule cannot be read with the
-# token (PROMPT_AMENDMENTS.md item 19).
+# token (PROMPT.md §7.8).
 export NASHI_R2_UPLOAD_ALLOWED="${NASHI_R2_UPLOAD_ALLOWED:-human-2026-11-23}"

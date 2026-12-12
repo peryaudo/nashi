@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
-"""The comparator against the documents it shares its formats and conventions with (RULEBOOK
-R51): tools/comparator/README.md, which ProbeKit, tools/gen-registry, the oracle run, and
-tools/readme-status cite, and PROMPT.md §7.3 behind it.
+"""The comparator against the documents it shares its formats and conventions with
+(.claude/agents/nashi-implementer.md R51): tools/comparator/README.md, which ProbeKit, tools/gen-registry,
+the oracle run, and tools/readme-status cite, and PROMPT.md §7.3 behind it.
 
 Every test takes a statement from the text of the document and holds the real path of the
 comparator to it. Nothing here asks another tool what it does."""
@@ -512,8 +512,8 @@ class Modes(Contract):
         self.tree.write(self.tree.path("conformance", "quarantine.txt"), "nonsense\n")
         self.assertEqual(self.tree.conform("--no-write")[0], 2)
 
-    def test_the_gate_is_that_of_amendment_14(self):
-        self.stated("**`--gate --holdout --filter <Module>/<Area>`** (PROMPT_AMENDMENTS item 14)")
+    def test_the_gate_is_that_of_prompt_4_2_and_7_4(self):
+        self.stated("**`--gate --holdout --filter <Module>/<Area>`** (PROMPT.md §4.2, §7.4)")
         self.assertEqual(judge.OVERFIT_POINTS, 10)
         gate = ("--gate", "--holdout", "--filter", "M/A")
         self.tree.probe("M/A/p")

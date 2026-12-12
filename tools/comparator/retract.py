@@ -17,8 +17,8 @@ of them fails for any such probe nothing is written and the exit status is 1:
 A listed probe whose source is gone is never a chance pass: it is refused too. With every condition
 holding, the lists of passing probes lose exactly those probes, STATUS.json takes the counts of the
 last pinned run of each of their areas, each retracted public id is printed, and of the holdout
-only the area and a count (RULEBOOK R56); the full account, holdout ids included, is written to
-retract.txt below the runner's sealed directory either way.
+only the area and a count (.claude/agents/nashi-reviewer.md R56); the full account, holdout ids
+included, is written to retract.txt below the runner's sealed directory either way.
 """
 import fcntl
 import json
