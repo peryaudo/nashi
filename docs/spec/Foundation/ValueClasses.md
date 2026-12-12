@@ -1087,9 +1087,9 @@ above. Conformances are with the member that shows them.
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
 | `NSData.init(bytes:length:)` | C1 | C2, C3 | Q1, B4 |
-| `init(bytesNoCopy:length:)`, `init(bytesNoCopy:length:freeWhenDone:)`, `init(bytesNoCopy:length:deallocator:)` | C4, C5 | C5 (0 bytes), K7 | C6, C10 |
+| `init(bytesNoCopy:length:)`, `init(bytesNoCopy:length:freeWhenDone:)`, `init(bytesNoCopy:length:deallocator:)` | C4 (`c4_bytes_no_copy_length_4`, `c4_free_when_done_true_4`, `c4_no_copy_sees_change`), C5 | C4 (`c4_bytes_no_copy_length_0`, `c4_free_when_done_true_0`), C5 (0 bytes), K7 | C4 on `NSMutableData` (`c4_bytes_no_copy_length_mutable_append`, `c4_free_when_done_true_mutable_append`, D5), C6, C10 |
 | `NSData.init(data:)` | C7 | C7 (empty) | C7 (bridged source), C10 |
-| `init(contentsOfFile:)`, `init(contentsOf:)` and the forms with `options`; `init(contentsOfURL:)` forms | F1, F7 | F2, F6 | F8, F10, K1 |
+| `init(contentsOfFile:)`, `init(contentsOf:)` and the forms with `options`; `init(contentsOfURL:)` forms | F1, F7 (path and URL forms: `f7_url_read_*_5`) | F2, F6, `f7_url_read_empty_file` | F8, F10, K1, `f7_url_write_then_read` |
 | `init(contentsOfMappedFile:)`, `dataWithContentsOfMappedFile(_:)` | F11 | F11 (missing) | K5 |
 | the four Base64 initializers, `init(base64Encoding:)` | E5 | E5 (`""`, padding), E7 | E6, E8, K2 |
 | `NSData.init(coder:)`, `NSData:NSCoding`, `NSData:NSSecureCoding` | R2 | R2 (0 bytes) | R1, R2 (mutable) |
@@ -1101,7 +1101,7 @@ above. Conformances are with the member that shows them.
 | `range(of:options:in:)`, `NSData.SearchOptions` and its members | G8 | G9, G10, G11 | M9, O1, O4 |
 | `NSData.isEqual(to:)`, `NSData:Equatable`, `NSData:NSObjectProtocol` | Q1 | Q1 (empty) | Q2, Q3, B9, B10 |
 | `NSData.description`, `NSData:CustomStringConvertible`, `NSData:CustomDebugStringConvertible`, `NSData:CVarArg` | G12 | G12 (0 and 1024 bytes) | G12 (bridged), S8 |
-| the four `write` methods, `NSData.WritingOptions` and its members | F1 | F2, F4, F5 | F3, F9, F10, O1 to O3 |
+| the four `write` methods, `NSData.WritingOptions` and its members | F1, `f4_url_write_roundtrip`, `f4_url_write_atomic` | F2, F4, F5, `f4_url_write_empty`, `f5_url_missing_directory`, `f5_url_without_overwriting_missing` | F3, F9, F10, O1 to O3, `f4_url_write_overwrites`, `f5_url_without_overwriting_existing` |
 | `NSData.ReadingOptions` and its members | F7 | O1, O2 | F7 (two options) |
 | `base64EncodedString(options:)`, `base64EncodedData(options:)`, `base64Encoding()`, `NSData.Base64EncodingOptions` and its members | E1, E2 | E1 (empty), E3 | E4, E8, X3 |
 | `NSData.Base64DecodingOptions` and its members | E6 | E6 (unknown only) | O1, O4 |
@@ -1265,10 +1265,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   the 941 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
-  T (18), S (9), B (13), R (2) and X (3). H3's hash of an empty object against that of the
-  single byte 0 (`h3_mutable_after_append_other`) has public probes with other inputs
-  (`h3_empty_vs_one_zero`, `h3_empty_vs_two_zeros`, `h3_one_zero_vs_two_zeros`,
-  `h3_mutable_zero_append_nonempty`). Each holdout probe has a public probe that observes the
+  T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
   same case of the same item with other inputs (RULEBOOK R60), as the files show: S7 has
   public probes for en_US, fr_FR and ja_JP at morning, afternoon, noon and midnight times and
   in other months and weekdays; F has public probes for `.withoutOverwriting` into a missing
