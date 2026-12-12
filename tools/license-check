@@ -145,7 +145,7 @@ file", "added file", "new header" and the like must be in one.
 
 A number is stated by digits or words ("42", "forty-two", "a dozen") before "files", "sources" or
 "headers", after them ("files changed: 42"), or beside "changed", "added" or a license of their own
-in a sentence that has one of those words ("40 files changed and 6 added"). What it counts is the
+in a sentence that has one of those words ("40 files changed and 6 added", "files changed: 40, added: 6"). What it counts is the
 nearest wording of the three to it in its clause, which a semicolon ends; one beyond a comma or an
 "and" is farther than one before it. Its directory is that of the README or of the vendored row it
 stands in, elsewhere the one directory its sentence names. A number without exactly one directory
@@ -360,14 +360,17 @@ EITHER_WORD = r"(?:%s|%s)" % (CHANGE_WORD, ADD_WORD)
 BETWEEN = (r"\s+(?:of\s+(?:(?:the|its|their|these|those)\s+)?)?"
            r"(?:\(?(?:%s\s+(?:and|or)\s+%s|(?!(?:the|an?|of|and|or|nor|but|in|to|for|by|that|which|who|is|are|was|were|with|from|on|at|as|not|no"
            r"|than|per|each|every|its|their)\b)[\w'\x01.+-]+)\)?\s+){0,5}" % (EITHER_WORD, EITHER_WORD))
-NUMBER_ENDS = r"(?=\s*(?:[.;:,)|]|$|(?:and|in\s+(?:all|total)|of\s+them|there|here)\b))"
+NUMBER_ENDS = r"(?=\s*(?:[.;:,()|]|$|(?:and|in\s+(?:all|total)|of\s+them|there|here)\b))"
+# Between a wording and the number after it.
+SEPARATOR = r"\s*(?:[:(=|]|\b(?:is|are|numbers?|totals?|counts?)\b)\s*"
 PARTICIPLE = r"(?:chang|modifi|edit|patch|alter|add)ed\b"
 STATED_NUMBER = re.compile("(?i)" + NUMBER + BETWEEN + FILES)
-NUMBER_AFTER_FILES = re.compile("(?i)\\b" + FILES + r"(?:\s+\w+){0,3}?\s*(?:[:(=|]|\b(?:is|are|numbers?|totals?|counts?)\b)\s*" + NUMBER + NUMBER_ENDS)
+NUMBER_AFTER_FILES = re.compile("(?i)\\b" + FILES + r"(?:\s+\w+){0,3}?" + SEPARATOR + NUMBER + NUMBER_ENDS)
 NUMBER_ALONE = tuple(re.compile("(?i)" + pattern) for pattern in (
     NUMBER + r"(?:\s+(?:of\s+them|others?|more))?(?:\s+(?:is|are|was|were|ha(?:s|ve)\s+been))?\s+" + PARTICIPLE
     + r"(?=\s*(?:[.;:,)|]|$|(?:and|or|by|for|in|to|there|here|below|as|with|from|under|on)\b))",
     r"\b(?:chang(?:es|ed|ing)|modif(?:ies|ied)|adds|added|adding)\s+" + NUMBER + NUMBER_ENDS,
+    r"(?:\b%s\b|%s)" % (EITHER_WORD, KIND_WORDS[2][1].pattern[4:]) + SEPARATOR + NUMBER + NUMBER_ENDS,
     NUMBER + r"(?:\s+(?:of\s+them|others?|more))?\s+(?:carry|carries|keeps?|ha(?:s|ve)|comes?|are|is)\b(?=[^;]*(?:%s))" % KIND_WORDS[2][1].pattern[4:],
 ))
 FILE_RECORD_FORM = "Files %s: `<path>`[, `<path>`...]. (or none), a paragraph of its own"
@@ -1187,7 +1190,8 @@ def file_counts(root, rows, given, errors):
             if readme in texts:
                 lists = readme_files(root, name, readme, texts[readme], listed, errors)
                 files = {kind: lists[kind] | (files[kind] if files else set()) for kind in lists}
-                stated.extend((readme, number, paragraph, name) for number, _, paragraph in paragraphs(texts[readme]) if not FILE_RECORD_LIKE.match(paragraph))
+                stated.extend((readme, number, paragraph, name) for number, level, paragraph in paragraphs(texts[readme])
+                              if level or not FILE_RECORD_LIKE.match(paragraph))  # readme_files holds the others to their form
         if files:
             for path in sorted(files["changed"] & files["added"]):
                 errors.append("ThirdParty/%s: its README lists %s both as changed and as added" % (name, path))
@@ -2806,7 +2810,9 @@ class SelfTest(unittest.TestCase):
     def test_numbers_of_files_that_agree_with_the_record_are_accepted(self):
         for text in ("%s text: 3 files changed, one file added, two files under a license of their own",
                      "Three of %s files are changed and 1 added; two of them carry a license of their own",
-                     "%s text: files changed: 3, files added (1)"):
+                     "%s text: files changed: 3, files added (1)",
+                     "%s text: files changed: 3, added: 1, under a license of their own: 2",
+                     "%s text: files changed (3), added (1), with another license (2)"):
             for where, argument, name in self.PLACES:
                 with self.subTest(text=text, where=where):
                     self.assertEqual(self.count(**{argument: "\n" * (argument == "readme") + text % name}), [])
@@ -2819,7 +2825,10 @@ class SelfTest(unittest.TestCase):
                 ("%s parts: 2 files added", "2 files", "added", 1, "its README"),
                 ("%s parts: 0 files added", "0 files", "added", 1, "its README"),
                 ("%s parts: three files " + own, "three files", own, 2, "the file list"),
-                ("%s parts: one file with another license", "one file", own, 2, "the file list")):
+                ("%s parts: one file with another license", "one file", own, 2, "the file list"),
+                ("%s parts: files changed: 3, added: 9", "added: 9", "added", 1, "its README"),
+                ("%s parts: files changed (3), added (9)", "added (9", "added", 1, "its README"),
+                ("%s parts: files changed: 3, " + own + ": 9", "license of their own: 9", own, 2, "the file list")):
             for where, argument, name in self.PLACES:
                 with self.subTest(text=text, where=where):
                     self.assertEqual(self.count(**{argument: "\n" * (argument == "readme") + text % name}), [self.WRONG % (where, words, kind, right, by)])
@@ -2844,6 +2853,14 @@ class SelfTest(unittest.TestCase):
                 ("- in the files, 42 were changed", "42 were changed", "changed"),
                 ("| Files edited | 42 |", "Files edited | 42", "changed"),
                 ("## Files modified (42)\n\nFiles changed: none.", "Files modified (42", "changed"),
+                ("### Files changed: 42\n\nFiles changed: none.", "Files changed: 42", "changed"),
+                ("## Files added: 7\n\nFiles added: `Sources/N.swift`.", "Files added: 7", "added"),
+                ("In short, files changed: 3, added: 9.", "added: 9", "added"),
+                ("In short, files changed (3), added (9).", "added (9", "added"),
+                ("In short, files changed = 3, new = 9.", "new = 9", "added"),
+                ("In short, files added: 1, modified: 42.", "modified: 42", "changed"),
+                ("In short, files added: 1, the number changed is 42.", "changed is 42", "changed"),
+                ("In short, files changed: 42 (all Swift).", "files changed: 42", "changed"),
                 ("3 files changed and 6 added", "6 added", "added"),
                 ("It changes 3 files and adds 6.", "adds 6", "added"),
                 ("It adds six new sources.", "six new sources", "added")):
