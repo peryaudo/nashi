@@ -113,8 +113,9 @@ Of the row CFPropertyList, the codec of property lists:
   (`CFNumberCreate`): the binary form, written and read;
 - `CFStringEncodingNames.swift`, from `CFStringEncodingDatabase.c`
   (`__CFStringEncodingGetFromCanonicalName`, `__CFStringEncodingGetFromWindowsCodePage` and the tables
-  they use) and `CFStringUtilities.c` (`CFStringConvertIANACharSetNameToEncoding`): the encoding the
-  declaration of XML data names.
+  they use), `CFStringUtilities.c` (`CFStringConvertIANACharSetNameToEncoding`) and `CFICUConverters.c`
+  (`__CFStringEncodingGetFromICUName`). These resolve an XML declaration's encoding, looking up
+  aliases with the ICU library of the pinned Swift toolchain (ADR-0041).
 
 ## What is Nashi's own
 

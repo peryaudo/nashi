@@ -38,7 +38,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-foundation (Date) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The four requirements of `_ObjectiveCBridgeable` of `Date` and what an `NSDate` is inside `AnyHashable`, from `Sources/FoundationEssentials/Date.swift` (ADR-0099) |
 | swift-corelibs-foundation (CGFloat) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The structure `CGFloat` over its native value, its conformances and how it is encoded, from `Sources/Foundation/CGFloat.swift` (ADR-0099) |
 | swift-corelibs-foundation (CFError) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | How the localized description and the description of `NSError` are put together, the order in which its keys are looked up, its equality and its hash, from `Sources/CoreFoundation/CFError.c` (ADR-0099) |
-| swift-corelibs-foundation (CFPropertyList) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | What a property list is, writing the XML and binary forms and reading those and the old style, behind `PropertyListSerialization` and the file members of `NSArray` and `NSDictionary`, from `CFPropertyList.c`, `CFBinaryPList.c` and `CFOldStylePList.c` with what they use of `CFDate.c`, `CFNumber.c`, `CFStringScanner.c`, `CFBuiltinConverters.c`, `CFStringEncodingDatabase.c` and `CFStringUtilities.c` (ADR-0099) |
+| swift-corelibs-foundation (CFPropertyList) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | What a property list is, writing the XML and binary forms and reading those and the old style, behind `PropertyListSerialization` and the file members of `NSArray` and `NSDictionary`, from `CFPropertyList.c`, `CFBinaryPList.c` and `CFOldStylePList.c` with what they use of `CFDate.c`, `CFNumber.c`, `CFStringScanner.c`, `CFBuiltinConverters.c`, `CFStringEncodingDatabase.c`, `CFStringUtilities.c` and `CFICUConverters.c` (ADR-0099) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0099) |
 | ICU (Apple, Hindu calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The nine Hindu calendars of iOS (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
@@ -121,7 +121,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFPropertyListXML.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFPropertyList.c`, `Sources/CoreFoundation/CFStringScanner.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFOldStylePList.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFOldStylePList.c`, `Sources/CoreFoundation/CFBuiltinConverters.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFBinaryPList.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFBinaryPList.c`, `Sources/CoreFoundation/CFNumber.c`
-- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringEncodingNames.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFStringEncodingDatabase.c`, `Sources/CoreFoundation/CFStringUtilities.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringEncodingNames.swift`: adapted from swift-corelibs-foundation (CFPropertyList): `Sources/CoreFoundation/CFStringEncodingDatabase.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFICUConverters.c`
 - `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `ThirdParty/swift-overlay/Sources/Foundation/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
 - `ThirdParty/swift-overlay/Sources/Foundation/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
@@ -336,7 +336,7 @@ or linked. Adapted from it, in `ThirdParty/swift-corelibs-foundation/Sources/Fou
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, of `Sources/CoreFoundation/` the files
 `CFPropertyList.c`, `CFBinaryPList.c`, `CFOldStylePList.c`, `CFDate.c`, `CFNumber.c`,
 `CFStringScanner.c`, `include/ForFoundationOnly.h`, `CFBuiltinConverters.c`,
-`CFStringEncodingDatabase.c` and `CFStringUtilities.c`. Nothing of it is vendored or linked. Adapted
+`CFStringEncodingDatabase.c`, `CFStringUtilities.c` and `CFICUConverters.c`. Nothing of it is vendored or linked. Adapted
 from it, rewritten in Swift, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
 * `CFPropertyList.swift`: the errors (`__CFPropertyListCreateError`), what a property list is
@@ -353,8 +353,8 @@ from it, rewritten in Swift, in `ThirdParty/swift-corelibs-foundation/Sources/Fo
 * `CFBinaryPList.swift`: the binary form, written and read, from `CFBinaryPList.c`, and the one number
   that is not a number, from `CFNumberCreate`.
 * `CFStringEncodingNames.swift`: the encoding a registered name stands for, from
-  `__CFStringEncodingGetFromCanonicalName`, its tables and
-  `CFStringConvertIANACharSetNameToEncoding`.
+  `__CFStringEncodingGetFromCanonicalName`, its tables, `CFStringConvertIANACharSetNameToEncoding`
+  and `__CFStringEncodingGetFromICUName` using the toolchain's ICU alias data.
 
 llvm-project, tag swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833), Apache-2.0
 WITH LLVM-exception, part of the LLVM Project; https://github.com/swiftlang/llvm-project, the data

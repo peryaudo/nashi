@@ -111,6 +111,8 @@ if CommandLine.arguments.count > 1 {
     switch what {
     case "shift-jis":
         _ = read(Data("<?xml version=\"1.0\" encoding=\"Shift_JIS\"?><plist><array/></plist>".utf8))
+    case "latin2":
+        _ = read(declared("latin2", "a", .utf8))
     case "code-page":
         _ = read(Data("<?xml version=\"1.0\" encoding=\"windows-1252\"?><plist><array/></plist>".utf8))
     default: break
@@ -315,16 +317,21 @@ func declared(_ name: String, _ text: String, _ encoding: String.Encoding) -> Da
 }
 expect(read(declared("ISO-8859-1", "é", .isoLatin1)) as? String, "é", "r8_latin1_declared")
 expect(read(declared("latin1", "é", .isoLatin1)) as? String, "é", "an alias of the registry")
+// ICU aliases resolved by __CFStringEncodingGetFromICUName (PropertyList.md, N10).
+expect(read(declared("cp819", "é", .isoLatin1)) as? String, "é", "Latin-1 by its ICU alias")
+expect(read(declared("ascii7", "a", .ascii)) as? String, "a", "ASCII by its ICU alias")
+expect(read(declared("unicode-1-1-utf-8", "é", .utf8)) as? String, "é", "UTF-8 by its ICU alias")
 expect(read(declared("cp65001", "é", .utf8)) as? String, "é", "a code page")
 expect(read(declared("utf8", "é", .utf8)) as? String, "é", "a name without its hyphen")
 expect(read(Data([0xEF, 0xBB, 0xBF]) + declared("UTF-8", "é", .utf8)) as? String, "é", "a byte-order mark of UTF-8")
 expect(read(declared("UTF-16", "é", .utf16)) as? String, "é", "UTF-16 with a mark")
 expect(read(Data([0, 0, 0xFE, 0xFF]) + declared("UTF-32", "é", .utf32BigEndian)) as? String, "é", "UTF-32 with a mark")
-for name in ["bogus", "ISO-8859-0", "ISO-8859-17", "ISO-8859-36411", "ISO-8859-9223372036854775807", "ISO-8859-9223372036854775808", "x-mac-macintosh"] {
+// The canonical table rejects zero after stripping x-mac-, and ICU has no x-mac-macintosh alias.
+for name in ["bogus", "ISO-8859-0", "ISO-8859-17", "ISO-8859-36411", "ISO-8859-9223372036854775807", "ISO-8859-9223372036854775808", "x-mac-macintosh", "x-mac-iso-8859-1", "UTF32LE"] {
     expect(reason(of: thrown { try Serialization.propertyList(from: declared(name, "a", .utf8), format: nil) }), "Encountered unknown encoding (\(name))",
            "the unknown encoding \(name)")
 }
-for name in ["macintosh", "cp10000", "windows-10000", "mac_intosh"] {
+for name in ["macintosh", "cp10000", "windows-10000", "mac_intosh", "mac", "csMacintosh", "macroman", "x-mac-roman", "macos-0_2-10.2"] {
     expect(reason(of: thrown { try Serialization.propertyList(from: declared(name, "a", .utf8), format: nil) }),
            "Could not determine the encoding of the XML data", "Mac Roman by the name \(name)")
 }

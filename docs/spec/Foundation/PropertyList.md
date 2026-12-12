@@ -804,6 +804,18 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   `mac_intosh`) and an ISO 8859 part that fits no integer (`ISO-8859-9223372036854775808`).
   Nashi follows the open source and refuses them as R10's names are refused; R10's document
   declaring each would settle it.
+  The same document can test `mac`, `csMacintosh`, `macroman`, `x-mac-roman` and `macos-0_2-10.2`.
+  The toolchain's ICU (swift-6.4.3-RELEASE) gives `windows-10000` for all five, so Nashi treats
+  them as Mac Roman. For `x-mac-macintosh`, the canonical lookup strips `x-mac-` and rejects
+  the table value zero. ICU has no alias for the full name, so the reader reports an unknown
+  encoding. `x-mac-iso-8859-1` has neither a table entry nor an ICU alias.
+  Other cases to try are `ascii7`, `cp819`, `unicode-1-1-utf-8` and `latin2` (ASCII, Latin-1,
+  UTF-8 and Latin-2 respectively), and `UTF32LE` (unknown because ICU gives no preferred name
+  under any of the three standards Core Foundation checks). These follow
+  [CFStringUtilities.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringUtilities.c),
+  [CFStringEncodingDatabase.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingDatabase.c)
+  and [CFICUConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFICUConverters.c),
+  which asks ICU for Windows, Java and MIME names in that order.
 
 ## Ended the process
 

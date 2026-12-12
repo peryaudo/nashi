@@ -113,8 +113,8 @@ THIRD_PARTY_NOTICES.md:
   Sources/CoreFoundation/CFPropertyList.c, CFBinaryPList.c and
   CFOldStylePList.c of the same directory, with what they use of
   CFDate.c, CFNumber.c, CFStringScanner.c, include/ForFoundationOnly.h,
-  CFBuiltinConverters.c, CFStringEncodingDatabase.c and
-  CFStringUtilities.c there, for the property lists that
+  CFBuiltinConverters.c, CFStringEncodingDatabase.c, CFStringUtilities.c
+  and CFICUConverters.c there, for the property lists that
   PropertyListSerialization, NSArray and NSDictionary write and read
   (CFPropertyList.swift, CFPropertyListXML.swift, CFOldStylePList.swift,
   CFBinaryPList.swift and CFStringEncodingNames.swift of the directory of

@@ -8,12 +8,12 @@
 // swiftlang/swift-corelibs-foundation at the tag swift-6.4.3-RELEASE: `__CFKnownEncodingList`,
 // `__CFWindowsCPList`, `__CFCanonicalNameList`, `__CFStringEncodingGetFromWindowsCodePage` and
 // `__CFStringEncodingGetFromCanonicalName` of `Sources/CoreFoundation/CFStringEncodingDatabase.c`, and
-// `CFStringConvertIANACharSetNameToEncoding` of `Sources/CoreFoundation/CFStringUtilities.c`. Changed by
-// Nashi: written in Swift; the encodings that Foundation converts are told from the others, which are
-// only known; and where upstream asks the converters of ICU, which the target lacks, the aliases of the
-// IANA registry (https://www.iana.org/assignments/character-sets) for US-ASCII and ISO-8859-1 are
-// looked up, and every name is compared as ICU compares them, without hyphens, underscores and spaces.
+// `CFStringConvertIANACharSetNameToEncoding` of `Sources/CoreFoundation/CFStringUtilities.c` and
+// `__CFStringEncodingGetFromICUName` of `Sources/CoreFoundation/CFICUConverters.c`. Changed by
+// Nashi: written in Swift, using the toolchain's ICU for aliases and distinguishing encodings
+// Foundation converts from those it only knows by name.
 
+internal import _FoundationICU
 import FoundationEssentials
 
 internal enum NamedEncoding {
@@ -26,17 +26,38 @@ internal enum NamedEncoding {
     /// Nil for a name that is no encoding's.
     init?(name: String) {
         let name = name.lowercased()
-        if let found = NamedEncoding(canonicalName: name) {
-            self = found
-            return
-        }
-        let plain = NamedEncoding.withoutSeparators(name)
-        let canonical = (NamedEncoding.names.keys + ["macintosh"]).first { NamedEncoding.withoutSeparators($0) == plain }
-            ?? NamedEncoding.aliases.first { $0.value.contains { NamedEncoding.withoutSeparators($0) == plain } }?.key
-        guard let canonical, let found = NamedEncoding(canonicalName: canonical) else {
+        if let encoding = NamedEncoding(canonicalName: name) ?? NamedEncoding.fromICU(name) {
+            self = encoding
+        } else if name.hasPrefix("ms950") {
+            self.init(codePage: 950)
+        } else {
             return nil
         }
-        self = found
+    }
+
+    private static func fromICU(_ name: String) -> NamedEncoding? {
+        if let page = windowsCodePage(name) {
+            return NamedEncoding(codePage: page)
+        }
+        var status = U_ZERO_ERROR
+        guard swift_ucnv_countAliases(name, &status) > 0 else { return nil }
+        for standard in ["WINDOWS", "JAVA", "MIME"] {
+            guard let pointer = swift_ucnv_getStandardName(name, standard, &status) else { continue }
+            let preferred = String(cString: pointer).lowercased()
+            if standard == "WINDOWS", let page = windowsCodePage(preferred) {
+                return NamedEncoding(codePage: page)
+            }
+            if !name.hasPrefix(preferred), let encoding = NamedEncoding(canonicalName: preferred) {
+                return encoding
+            }
+        }
+        return nil
+    }
+
+    private static func windowsCodePage(_ name: String) -> Int? {
+        let prefix = "windows-"
+        guard name.hasPrefix(prefix), let page = Int(name.dropFirst(prefix.count)), page != 0 else { return nil }
+        return page
     }
 
     private init?(canonicalName name: String) {
@@ -50,7 +71,9 @@ internal enum NamedEncoding {
         } else if name.hasPrefix("macintosh") {
             self = .macRoman
         } else if let encoding = NamedEncoding.names[name.hasPrefix("x-mac-") ? String(name.dropFirst(6)) : name] {
-            self = encoding.map { .implemented($0) } ?? .known
+            // Upstream rejects a zero table value. Only the direct prefix check above accepts it.
+            if case .macRoman = encoding { return nil }
+            self = encoding
         } else {
             return nil
         }
@@ -80,10 +103,6 @@ internal enum NamedEncoding {
         return Int(name.dropFirst(prefix.count).prefix { $0 >= "0" && $0 <= "9" }) ?? 0
     }
 
-    private static func withoutSeparators(_ name: String) -> String {
-        name.filter { $0 != "-" && $0 != "_" && $0 != " " }
-    }
-
     private static let codePages: Set<Int> = [
         10001, 10002, 10003, 10004, 10005, 10006, 10007, 10021, 10008, 10029, 10081, 10082, 10079, 10010, 10017,
         437, 737, 775, 850, 851, 852, 855, 857, 860, 861, 862, 863, 864, 865, 866, 869, 874, 932, 936, 949, 950,
@@ -91,12 +110,11 @@ internal enum NamedEncoding {
         51932, 51936, 51950, 51949, 20866, 52936, 21866, 37,
     ]
 
-    /// Nil for an encoding that is only known.
-    private static let names: [String: String.Encoding?] = {
-        var names: [String: String.Encoding?] = [
-            "utf-8": .utf8, "utf-16": .utf16, "utf-16be": .utf16BigEndian, "utf-16le": .utf16LittleEndian,
-            "utf-32": .utf32, "utf-32be": .utf32BigEndian, "utf-32le": .utf32LittleEndian, "us-ascii": .ascii,
-            "iso-8859-1": .isoLatin1,
+    private static let names: [String: NamedEncoding] = {
+        var names: [String: NamedEncoding] = [
+            "macintosh": .macRoman, "us-ascii": .implemented(.ascii), "utf-8": .implemented(.utf8),
+            "utf-16": .implemented(.utf16), "utf-16be": .implemented(.utf16BigEndian), "utf-16le": .implemented(.utf16LittleEndian),
+            "utf-32": .implemented(.utf32), "utf-32be": .implemented(.utf32BigEndian), "utf-32le": .implemented(.utf32LittleEndian),
         ]
         let known = [
             "utf-7", "japanese", "trad-chinese", "korean", "arabic", "hebrew", "greek", "cyrillic", "devanagari", "gurmukhi",
@@ -108,13 +126,8 @@ internal enum NamedEncoding {
             "roman-latin1", "hz-gb-2312", "big5-hkscs", "viscii", "koi8-u", "utf7-imap", "x-nextstep", "ibm037",
         ]
         for name in known {
-            names.updateValue(nil, forKey: name)
+            names[name] = .known
         }
         return names
     }()
-
-    private static let aliases = [
-        "us-ascii": ["iso-ir-6", "ansi_x3.4-1968", "ansi_x3.4-1986", "iso_646.irv:1991", "iso646-us", "us", "ibm367", "csascii"],
-        "iso-8859-1": ["iso_8859-1:1987", "iso-ir-100", "latin1", "l1", "ibm819", "csisolatin1"],
-    ]
 }
