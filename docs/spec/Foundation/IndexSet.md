@@ -904,9 +904,11 @@ With the goldens of the oracle run of 2026-12-11: 342 of the 347 public probes h
 five without are the quarantined `codable_json_key_order` and the four replacements of "Corrections
 of the probes that end the process" that have none (`insert_negative_five_then_100`,
 `form_union_empty_after_overlapping_insert`, `remove_empty_range_after_overlapping_insert`,
-`shift_by_0_after_overlapping_insert`). They are not in the quarantine list, and
-`tools/conform --discard` refuses a probe that list does not hold, so they stay in the tree until
-the oracle quarantines them; they are then discarded without a replacement, by the rule above.
+`shift_by_0_after_overlapping_insert`). The quarantine list will not come to hold these four: only
+a probe whose three runs disagree is put there, and one that crashed or timed out is an error of
+the probe (PROMPT.md §7.2 items 4 and 5). So they leave the tree as the twelve they replaced did,
+by the probe author removing their sources (`tools/conform --discard` is for quarantined probes
+only), with no further replacement, by the rule above; their inputs stay recorded there.
 The earlier line "335 of the 348" predates this.
 
 ## Declarations
