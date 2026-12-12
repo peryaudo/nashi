@@ -523,6 +523,66 @@ class CommittedBacklogTest(Scratch):
                 self.assertEqual((event["event"], event["error"]), ("next-work-failed", "next-work: BACKLOG.md:2: " + reason))
 
 
+class PlannerHoldTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.memory = Path(self.dispatcher.path("memory.json"))
+        self.now = 1000
+
+    def seed_holds(self, holds):
+        self.dispatcher.write_json(str(self.memory), {"hold": holds})
+
+    def assert_tick(self, starts, remaining):
+        with patch.object(self.dispatcher.time, "time", return_value=self.now), \
+                patch.object(self.dispatcher, "start", return_value=123) as start:
+            self.dispatcher.Loop().tick()
+        self.assertEqual([e for e in self.events() if e["event"] == "next-work-failed"], [])
+        self.assertEqual([call.args[0] for call in start.call_args_list], starts)
+        self.assertEqual(json.loads(self.memory.read_text())["hold"], remaining)
+
+    def test_expired_hold_on_a_stuck_line_is_dropped_and_the_planner_starts(self):
+        Path(self.root, "BACKLOG.md").write_text(LINE.replace("[ ]", "[!]") + " -- stuck: blocked\n")
+        self.commit_backlog()
+        self.seed_holds({ITEM: self.now})
+        self.assert_tick([self.dispatcher.PLANNER], {})
+
+    def test_a_hold_on_a_blocked_item_survives_but_the_planner_starts(self):
+        Path(self.root, "BACKLOG.md").write_text("- [!] fix Foundation/First -- first -- stuck: blocked\n"
+                                                + LINE.replace(" -- ", " after=Foundation/First -- ") + "\n")
+        self.commit_backlog()
+        held = {ITEM: self.now + 60}
+        self.seed_holds(held)
+        self.assert_tick([self.dispatcher.PLANNER], held)
+
+    def test_cancelled_item_stays_held_and_the_planner_starts(self):
+        self.assertEqual(self.dispatch("cancel", ITEM).returncode, 0)
+        self.assert_tick([self.dispatcher.PLANNER], {ITEM: self.dispatcher.FOREVER})
+
+    def test_retry_keeps_the_planner_away_until_the_line_is_removed(self):
+        held = {ITEM: self.now + 60}
+        self.seed_holds(held)
+        self.assert_tick([], held)
+        Path(self.root, "BACKLOG.md").write_text("# Backlog\n")
+        self.commit_backlog()
+        self.assert_tick([self.dispatcher.PLANNER], {})
+
+    def test_planner_backoff_survives_cleanup_of_missing_items(self):
+        Path(self.root, "BACKLOG.md").write_text("# Backlog\n")
+        self.commit_backlog()
+        held = {self.dispatcher.PLANNER: self.now + 60}
+        self.seed_holds({**held, ITEM: self.dispatcher.FOREVER})
+        self.assert_tick([], held)
+
+    def test_cancelled_items_do_not_hide_work_past_the_default_limit(self):
+        held = {"Foundation/Task%d" % n: self.dispatcher.FOREVER for n in range(20)}
+        lines = [LINE.replace(ITEM, item) for item in held] + [LINE]
+        Path(self.root, "BACKLOG.md").write_text("\n".join(lines) + "\n")
+        self.commit_backlog()
+        self.seed_holds(held)
+        self.assert_tick([ITEM.replace("/", "_")], held)
+
+
 class DispatchTest(Scratch):
     def test_direct_and_dispatched_flows_leave_the_inherited_run_untouched(self):
         with inherited_run(self):

@@ -49,6 +49,19 @@ class NextWorkTest(unittest.TestCase):
         self.assertEqual(done.returncode, 0, done.stderr)
         return json.loads(done.stdout)
 
+    def test_dispatch_snapshot_lists_blocked_and_stuck_ids_and_all_runnable_items(self):
+        # harness/next-work.md, version 1
+        ready = [{"kind": "fix", "id": "A/task%d" % n, "goal": "Ready."} for n in range(21)]
+        self.backlog("- [!] area A/stuck -- First. -- stuck: dirty",
+                     "- [ ] fix A/blocked after=A/stuck -- Second.", "- [x] fix A/done -- Done.",
+                     *["- [ ] fix %s -- Ready." % item["id"] for item in ready])
+        self.assertEqual(self.queue()["runnable"], ready[:20])
+        done = subprocess.run(["tools/next-work", "--stdin"], cwd=self.dir, input=self.read(),
+                              capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(done.stdout), {
+            "milestone": 4, "running": [], "runnable": ready,
+            "listed": sorted(["A/stuck", "A/blocked"] + [item["id"] for item in ready])})
+
     def test_done_deletes_the_line_and_commits(self):
         self.backlog("- [ ] fix A/one -- First.", "- [ ] fix A/two -- Second.")
         done = self.run_tool("--done", "A/one")

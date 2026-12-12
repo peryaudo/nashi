@@ -4,8 +4,8 @@
 
   tools/next-work [--limit N]            the next runnable items as JSON: open, no line left for any
                                          id of after=, and no worktree of the item exists
-  tools/next-work --stdin                list dispatch's committed BACKLOG.md from stdin, rejecting
-                                         malformed checkboxes and duplicate item ids
+  tools/next-work --stdin                list dispatch's complete committed queue from stdin
+                                         (harness/next-work.md, version 1)
   tools/next-work --done <id>            delete the item's line and commit (harness/commit-main)
   tools/next-work --stuck <id> <reason>  mark the item stuck with one line of reason and commit
 
@@ -73,7 +73,10 @@ def main():
     runnable = [{"kind": m.group(2), "id": m.group(3), "goal": m.group(5)} for _, m in items
                 if m.group(1) == " " and m.group(3).replace("/", "_") not in running
                 and not set(filter(None, (m.group(4) or "").split(","))) & live]
-    print(json.dumps({"milestone": milestone(lines), "runnable": runnable[:limit], "running": sorted(running)}))
+    work = {"milestone": milestone(lines), "runnable": runnable if snapshot else runnable[:limit], "running": sorted(running)}
+    if snapshot:
+        work["listed"] = sorted(live)
+    print(json.dumps(work))
     return 0
 
 
