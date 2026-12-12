@@ -909,8 +909,10 @@ a probe whose three runs disagree is put there, and one that crashed or timed ou
 the probe (PROMPT.md section 7.2 items 4 and 5). So the probe author removed their sources, as for
 the twelve they replaced (`tools/conform --discard` is for quarantined probes only), with no
 further replacement, by the rule above; their inputs stay recorded there. 343 public probes
-remain, every one with a golden but the quarantined `codable_json_key_order`.
-The earlier line "335 of the 348" predates this.
+remain, every one with a golden but the quarantined `codable_json_key_order`. Built for the target
+(`make conform FILTER=Foundation/IndexSet`, 2026-12-11), 342 of the 343 pass, the seven with a
+golden of that run among them, and the other is the quarantined one. The earlier counts above are
+those of their own runs.
 
 ## Declarations
 
