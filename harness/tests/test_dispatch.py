@@ -576,6 +576,83 @@ class CodexHookTest(unittest.TestCase):
         self.assertEqual(self.hook(self.bash("make build"), "reviewer").returncode, 2)
         self.assertEqual(self.hook(self.patch("Update File: conformance/probes/Demo/Zed/zz_none.swift"), "probe-author").returncode, 0)
 
+    def test_unlisted_tools_are_refused_by_exact_name(self):
+        for name in ("future_writer", "bash", "Bash.extra", "apply_patch_v2", "update_plan\n", "exec"):
+            with self.subTest(name=name):
+                ran = self.hook(dict(self.bash("ls"), tool_name=name))
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (
+                    2, "", "REJECTED by .claude/hooks/codex.py: unlisted tool %r; failing closed.\n" % name))
+
+    def test_missing_malformed_or_duplicate_tool_names_fail_closed(self):
+        for event in ({}, {"tool_name": None}, {"tool_name": ""}, {"tool_name": ["update_plan"]},
+                      '{"tool_name":"future_writer","tool_name":"update_plan","tool_input":{}}'):
+            with self.subTest(event=event):
+                ran = self.hook(event)
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertTrue(ran.stderr.startswith("REJECTED by .claude/hooks/codex.py: "), ran.stderr)
+
+    def test_listed_local_tools(self):
+        for name, args in (("update_plan", {"plan": []}), ("clockcurr_time", {})):
+            with self.subTest(name=name):
+                ran = self.hook({"tool_name": name, "tool_input": args, "cwd": self.WT})
+                self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (0, "", ""))
+                for malformed in ({"tool_name": name}, {"tool_name": name, "tool_input": []}):
+                    bad = self.hook(malformed)
+                    self.assertEqual((bad.returncode, bad.stderr), (
+                        2, "REJECTED by .claude/hooks/codex.py: %r requires a tool_input object; failing closed.\n" % name))
+
+    def test_explicit_refusals_are_distinct_from_unknown_tools(self):
+        agents_and_mcp = (
+            "Agent", "Task", "spawn_agent", "list_agent_models", "multi_agent_v1send_input",
+            "multi_agent_v1resume_agent", "multi_agent_v1wait_agent", "multi_agent_v1close_agent",
+            "collaborationspawn_agent", "collaborationsend_message", "collaborationfollowup_task",
+            "collaborationinterrupt_agent", "collaborationlist_agents", "collaborationwait_agent",
+            "mcp__files__read", "mcp__server__update_plan", "list_mcp_resources",
+            "list_mcp_resource_templates", "read_mcp_resource",
+        )
+        other = (
+            "request_user_input", "request_user_input_async", "send_message_to_user_async",
+            "request_permissions", "get_goal", "create_goal", "update_goal", "clocksleep",
+            "webrun", "image_genimagegen",
+        )
+        for names, reason in ((agents_and_mcp, "a worker starts no agent and reaches no MCP server (PROMPT.md §4)."),
+                              (other, "unavailable to workers.")):
+            for name in names:
+                with self.subTest(name=name):
+                    ran = self.hook({"tool_name": name, "tool_input": {}, "cwd": self.WT})
+                    self.assertEqual((ran.returncode, ran.stdout, ran.stderr), (
+                        2, "", "REJECTED by .claude/hooks/codex.py: %r: %s\n" % (name, reason)))
+
+    def test_nested_exec_command_and_apply_patch_and_aliases_reach_pretool(self):
+        # Code mode dispatches separate PreToolUse events with tool_input.command.
+        # Nested exec_command reports Bash and nested apply_patch reports apply_patch.
+        for names, allowed, forbidden, reason in (
+            (("Bash", "exec_command", "shell", "local_shell", "unified_exec"),
+             self.bash("git status", self.WT), self.bash("git push origin main", self.WT),
+             "git push is prohibited; nothing leaves this repository (PROMPT.md §2.4)."),
+            (("apply_patch", "Write", "Edit"),
+             self.patch("Add File: Sources/Demo.swift"),
+             self.patch("Add File: Sources/Demo.swift", "Update File: CLAUDE.md"),
+             "only the supervisor edits PROMPT.md and CLAUDE.md (PROMPT.md §2.4)."),
+        ):
+            for name in names:
+                with self.subTest(name=name):
+                    ok = self.hook(dict(allowed, tool_name=name))
+                    self.assertEqual((ok.returncode, ok.stderr), (0, ""))
+                    bad = self.hook(dict(forbidden, tool_name=name))
+                    self.assertEqual((bad.returncode, bad.stderr), (2, "REJECTED by .claude/hooks/pretool.py: " + reason + "\n"))
+
+    def test_view_image_is_checked_as_a_read(self):
+        def view(args):
+            return self.hook({"tool_name": "view_image", "tool_input": args, "cwd": self.WT})
+
+        ok = view({"path": "Sources/Demo.png"})
+        self.assertEqual((ok.returncode, ok.stderr), (0, ""))
+        self.assertEqual(view({}).returncode, 2)
+        bad = view({"path": HELD})
+        self.assertEqual(bad.returncode, 2, bad.stderr)
+        self.assertTrue(bad.stderr.startswith("REJECTED by .claude/hooks/pretool.py: implementers must not read "), bad.stderr)
+
 
 if __name__ == "__main__":
     if not shutil.which("node"):

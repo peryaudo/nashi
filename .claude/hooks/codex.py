@@ -6,7 +6,7 @@ rules of .claude/hooks/pretool.py, the one place they are written.
 Reads Codex's PreToolUse event on stdin. The role is that of the environment variable NASHI_ROLE,
 which harness/agent-run sets and a command of the session cannot change. A shell command is checked
 as that role's Bash call; an apply_patch call as one Write or Edit for every file its patch adds,
-updates, deletes or moves. A call that starts another agent or reaches an MCP server is refused.
+updates, deletes or moves; view_image as a Read. Only explicitly listed calls can run.
 Exit 0 allows the call; exit 2 rejects it with the reason on stderr. Codex runs the tool when a hook
 fails in any other way, so every failure here ends with 2.
 """
@@ -23,12 +23,34 @@ ROLES = {"implementer", "probe-author", "spec-author", "reviewer", "planner"}
 PATCH_FILE = re.compile(r"^\*\*\* (Add File|Update File|Delete File|Move to): (.+?)\s*$")
 SHELL_TOOLS = {"Bash", "shell", "exec_command", "local_shell", "unified_exec"}
 PATCH_TOOLS = {"apply_patch", "Edit", "Write"}
-REFUSED = re.compile(r"^(mcp__|Agent$|spawn_agent$|Task$)")
+# Codex 0.177.1 dispatches nested tools individually. Its hook names concatenate
+# namespace and function except for special cases such as goals and user requests.
+ALLOWED = {"update_plan", "clockcurr_time"}
+AGENT_AND_MCP_TOOLS = {
+    "Agent", "Task", "spawn_agent", "list_agent_models",
+    "multi_agent_v1send_input", "multi_agent_v1resume_agent", "multi_agent_v1wait_agent", "multi_agent_v1close_agent",
+    "collaborationspawn_agent", "collaborationsend_message", "collaborationfollowup_task",
+    "collaborationinterrupt_agent", "collaborationlist_agents", "collaborationwait_agent",
+    "list_mcp_resources", "list_mcp_resource_templates", "read_mcp_resource",
+}
+REFUSED = {
+    "request_user_input", "request_user_input_async", "send_message_to_user_async", "request_permissions",
+    "get_goal", "create_goal", "update_goal", "clocksleep", "webrun", "image_genimagegen",
+}
 
 
 def deny(reason):
     sys.stderr.write("REJECTED by .claude/hooks/codex.py: " + reason + "\n")
     sys.exit(2)
+
+
+def unique_fields(pairs):
+    fields = {}
+    for key, value in pairs:
+        if key in fields:
+            deny("duplicate field %r; failing closed." % key)
+        fields[key] = value
+    return fields
 
 
 def patch_files(patch):
@@ -51,7 +73,7 @@ def pretool(event):
 
 def main():
     try:
-        event = json.load(sys.stdin)
+        event = json.load(sys.stdin, object_pairs_hook=unique_fields)
         if not isinstance(event, dict):
             raise ValueError
     except ValueError:
@@ -59,12 +81,12 @@ def main():
     role = (os.environ.get("NASHI_ROLE") or "").strip()
     if role not in ROLES:
         deny("NASHI_ROLE names no role; a Codex session of this repository is started by harness/agent-run alone.")
-    tool = str(event.get("tool_name") or "")
+    tool = event.get("tool_name")
+    if not isinstance(tool, str) or not tool:
+        deny("missing or invalid tool_name; failing closed.")
     inp = event.get("tool_input")
     cwd = event.get("cwd") or ROOT
     base = {"cwd": cwd, "hook_event_name": "PreToolUse", "agent_type": "nashi-" + role}
-    if REFUSED.search(tool):
-        deny("a worker starts no agent and reaches no MCP server (PROMPT.md §4).")
     if tool in SHELL_TOOLS:
         command = inp.get("command") if isinstance(inp, dict) else None
         if isinstance(command, list):
@@ -78,6 +100,20 @@ def main():
             deny("the patch call carries no patch text; failing closed.")
         for verb, path in patch_files(patch):
             pretool(dict(base, tool_name="Write" if verb in ("Add File", "Move to") else "Edit", tool_input={"file_path": path}))
+    elif tool == "view_image":
+        path = inp.get("path") if isinstance(inp, dict) else None
+        if not isinstance(path, str) or not path.strip():
+            deny("view_image carries no path; failing closed.")
+        pretool(dict(base, tool_name="Read", tool_input={"file_path": path}))
+    elif tool in AGENT_AND_MCP_TOOLS or tool.startswith("mcp__"):
+        deny("%r: a worker starts no agent and reaches no MCP server (PROMPT.md §4)." % tool)
+    elif tool in REFUSED:
+        deny("%r: unavailable to workers." % tool)
+    elif tool in ALLOWED:
+        if not isinstance(inp, dict):
+            deny("%r requires a tool_input object; failing closed." % tool)
+    else:
+        deny("unlisted tool %r; failing closed." % tool)
     sys.exit(0)
 
 
