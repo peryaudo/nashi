@@ -3,13 +3,12 @@
 """The nightly: the full run of every probe on main (PROMPT.md §4.2).
 
   tools/nightly <date>   run it (from the root checkout, by the flow harness/flows/nightly.js)
-  tools/nightly --due    print "due" when main has advanced past the last run and that run ended
-                         more than about 24 hours ago (or none has run), otherwise "not due"
+  tools/nightly --due    print "due" immediately when the nightly changes or has never run,
+                         otherwise after a day if the tree under test changed
 
-In a fresh worktree nightly-<date> at main it runs every public and holdout probe, runs the
-areas of the listed probes that no longer pass once more, and writes PASSING.txt, STATUS.json and
-the holdout's list with tools/conform --record: newly passing probes are added, and the lines
-that failed both times are removed. Those files are committed through harness/commit-main. For
+In a fresh worktree nightly-<date> at main, tools/conform --record --rebaseline runs every
+probe and the confirmations of ADR-0104 before writing the record (tools/comparator/README.md,
+"Nightly record"). Those files are committed through harness/commit-main. For
 regressions one fix item is put at the top of BACKLOG.md, naming the areas and the commits since
 the tag nightly-good; a clean run moves that tag. Prints one JSON line.
 """
@@ -25,8 +24,11 @@ RECORD = ["conformance/PASSING.txt", "conformance/STATUS.json", "conformance/gol
 DAY = 24 * 3600
 
 
-def git(*args, where=ROOT):
-    return subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True).stdout.strip()
+def git(*args, where=ROOT, ok=(0,)):
+    done = subprocess.run(["git", "-C", where] + list(args), capture_output=True, text=True)
+    if done.returncode not in ok:
+        sys.exit("nightly: git %s failed (status %d): %s" % (args[0], done.returncode, done.stderr.strip()))
+    return done.stdout.strip()
 
 
 def last_run():
@@ -34,23 +36,46 @@ def last_run():
     tagged = git("for-each-ref", "--format=%(taggerdate:unix) %(*objectname)", "refs/tags/nightly-good").split()
     recorded = git("log", "-1", "--format=%ct %H", "--grep=^\\[M[0-9]*\\]\\[nightly\\]", "main").split()
     runs = [(int(run[0]), run[1]) for run in (tagged, recorded) if len(run) == 2]
-    return max(runs) if runs else (0, "")
+    # If the tag and the record have the same second, prefer the tagged run.
+    return max(runs, key=lambda run: run[0], default=(0, ""))
 
 
-def conform(wt, *args):
-    done = subprocess.run(["tools/conform", "--holdout", "--record", "--rebaseline", "--json"] + list(args), cwd=wt, capture_output=True, text=True)
+def due():
+    ended, commit = last_run()
+    if not commit or git("ls-tree", "main", "--", "tools/nightly") != git("ls-tree", commit, "--", "tools/nightly"):
+        return True
+    paths = ("Sources", "conformance", "toolchain")
+    return time.time() - ended > DAY and git("ls-tree", "main", "--", *paths) != git("ls-tree", commit, "--", *paths)
+
+
+def unique(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("duplicate JSON member")
+    return result
+
+
+def conform(wt):
+    done = subprocess.run(["tools/conform", "--holdout", "--record", "--rebaseline", "--json"], cwd=wt, capture_output=True, text=True)
+    if done.returncode not in (0, 1):
+        sys.exit("nightly: tools/conform ended with status %d: %s" % (done.returncode, done.stderr[-2000:]))
     try:
-        report = json.loads(done.stdout)
-    except ValueError:
-        sys.exit("nightly: tools/conform %s ended with status %d and no report: %s" % (" ".join(args), done.returncode, done.stderr[-2000:]))
-    return sorted({"/".join(probe["id"].split("/")[:2]) for probe in report["ratchet"]["probes"]} | set(report["ratchet"]["holdout_areas"]))
+        report = json.loads(done.stdout, object_pairs_hook=unique)
+        decision = report["nightly"]
+        if report["ok"] is not (done.returncode == 0) or type(decision["version"]) is not int or decision["version"] != 1:
+            raise ValueError
+        for areas in (decision["regressed"], decision["varying"]):
+            if not isinstance(areas, list) or areas != sorted(set(areas)) or not all(
+                    re.fullmatch(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*", area) for area in areas):
+                raise ValueError
+    except (ValueError, TypeError, KeyError):
+        sys.exit("nightly: invalid tools/conform nightly report (status %d): %s" % (done.returncode, done.stderr[-2000:]))
+    return decision["regressed"], decision["varying"]
 
 
 def main():
     if sys.argv[1:] == ["--due"]:
-        ended, commit = last_run()
-        tree = lambda rev: git("rev-parse", rev + ":Sources") + git("rev-parse", rev + ":conformance") + git("rev-parse", rev + ":toolchain")
-        print("due" if not commit or (time.time() - ended > DAY and tree("main") != tree(commit)) else "not due")
+        print("due" if due() else "not due")
         return 0
     if len(sys.argv) != 2 or not re.match(r"\d{4}-\d{2}-\d{2}\Z", sys.argv[1]):
         sys.exit("usage: tools/nightly <YYYY-MM-DD> | --due")
@@ -58,14 +83,12 @@ def main():
     wt = subprocess.check_output([os.path.join(ROOT, "harness", "item"), "start", item], text=True).strip()
     try:
         commit = git("rev-parse", "HEAD", where=wt)
-        # The first run only adds; the areas that lost a listed probe run once more, and what fails again leaves the lists.
-        suspects = conform(wt)
-        regressed = [area for area in suspects if conform(wt, "--filter", area)]
+        regressed, varying = conform(wt)
         for path in RECORD:
             with open(os.path.join(wt, path), "rb") as source, open(os.path.join(ROOT, path), "wb") as target:
                 target.write(source.read())
         paths = list(RECORD)
-        good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}")
+        good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
         if regressed:
             line = "- [ ] fix nightly/regression-%s -- probes that passed at `%s` fail at `%s` in %s (holdout failures are counted by area): find the cause among the commits `%s..%s` and fix it" % (
                 sys.argv[1], good or "the last nightly", commit[:8], ", ".join("`%s`" % area for area in regressed), good or "", commit[:8])
@@ -77,7 +100,8 @@ def main():
             paths.append("BACKLOG.md")
         subprocess.run([os.path.join(ROOT, "tools", "readme-status")], cwd=ROOT, check=True)  # README's block follows STATUS.json
         paths.append("README.md")
-        done = re.findall(r"M(\d+)", ([l for l in open(os.path.join(ROOT, "BACKLOG.md")) if l.startswith("## Completed milestones:")] or [""])[0])
+        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+            done = re.findall(r"M(\d+)", next((line for line in f if line.startswith("## Completed milestones:")), ""))
         message = "[M%d][nightly] Record the full run of %s\n\nEvery public and holdout probe ran on %s. %s" % (
             max(map(int, done), default=-1) + 1, sys.argv[1], commit[:8],
             "Listed probes regressed in %s; their lines are removed and a fix item heads the backlog." % ", ".join(regressed) if regressed else "No listed probe regressed.")
@@ -85,10 +109,10 @@ def main():
             sys.exit("nightly: harness/commit-main failed")
         if not regressed:
             subprocess.run(["git", "-C", ROOT, "tag", "-f", "-a", "-m", "nightly " + sys.argv[1], "nightly-good", commit], check=True, capture_output=True)
-        subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True)
+        subprocess.run([os.path.join(ROOT, "harness", "push-main")], cwd=ROOT, capture_output=True, check=True)
     finally:
-        subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT)
-    print(json.dumps({"status": "regressed" if regressed else "clean", "item": item, "commit": commit[:8], "areas": regressed}))
+        subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT, check=True)
+    print(json.dumps({"status": "regressed" if regressed else "clean", "item": item, "commit": commit[:8], "areas": regressed, "varying": varying}))
     return 0
 
 

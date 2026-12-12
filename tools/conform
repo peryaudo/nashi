@@ -8,10 +8,11 @@ Usage:
       Judge the probes, print every public probe that does not pass with its differences, and
       update conformance/STATUS.json and the lists of passing probes. With --no-write, or with
       --results (results from somewhere else are not a record of this tree), nothing is written.
-      Where git tracks one of those three files they are the record of main, which
-      harness/merge-request commits after a merge that passed its gate (PROMPT.md §2.3 item 4):
-      a run there leaves them as they are and says so, unless it is given --record, which only
-      the merge queue passes. A tree in which git tracks none of them is written as before.
+      Where git tracks one of those three files they are the record of main. A run there
+      leaves them as they are and says so, unless it is given --record.
+  tools/conform --record --rebaseline --holdout [--json]
+      The nightly's full run and confirmations (ADR-0104). The JSON report includes the
+      nightly decision by area (tools/comparator/README.md, "Nightly record").
   tools/conform --ratchet
       The check of `make check` (§2.3.4): the comparator's own tests, which build and run no
       probe of this tree, then the tests of the differential fuzzers' machinery
@@ -76,9 +77,8 @@ Usage:
       Exits 0 when that is done or nothing is to be moved, 2 for a tree or a list that cannot
       be used, and writes nothing then. Builds, runs, and judges nothing.
   tools/conform --retract-chance-passes --holdout --adr <n> [--timeout <seconds>]
-      The one way a line leaves a list of passing probes outside quarantine (ADR-0056 (b)), run
-      only by harness/merge-request in its worktree, before the unit's `make check`, when the
-      request carries --retract-chance-passes <n>. A listed probe of either set that does not
+      The former merge queue's retraction of chance passes (ADR-0056 (b)), separate from
+      the nightly's record. A listed probe of either set that does not
       pass in a run of every probe under the pinned hash seed is taken off its list only if its
       area is not in conformance/TARGET_AREAS.txt (on main or in the tree), the tree changes
       nothing under Sources/, conformance/probes/, conformance/holdout/, conformance/goldens/,
@@ -888,7 +888,7 @@ def builds_under(listed, prefix):
     return area not in listed, any(judge.matches(listed_area, area) for listed_area in listed)
 
 
-def run_areas(runners, listed, prefix, options):
+def run_areas(runners, listed, prefix, options, *, toolchain_only=False):
     """The run of a tree that lists areas: the runner of each build that has a probe under the
     filter runs, the toolchain's first, and what they wrote is one session. `runners` are the
     two AreaRunners, the toolchain's first. The lock of the toolchain's runner is held from
@@ -897,7 +897,7 @@ def run_areas(runners, listed, prefix, options):
     toolchain, on_target = runners
     toolchain.other, on_target.other = on_target, toolchain
     toolchain.other_empties = on_target.other_empties = False
-    wanted = builds_under(listed, prefix)
+    wanted = (True, False) if toolchain_only else builds_under(listed, prefix)
     if wanted[0] and wanted[1] and getattr(toolchain, "at_once", False) and getattr(on_target, "at_once", False):
         return run_areas_at_once(toolchain, on_target, prefix, options)
     sessions, lock = [], None
@@ -974,7 +974,7 @@ def run_areas_at_once(toolchain, on_target, prefix, options):
     return Sessions([outcome["toolchain"], outcome["target"]], None, on_target.wrote)
 
 
-def run_probes(root, args, mode, modules=None, listed=frozenset()):
+def run_probes(root, args, mode, modules=None, listed=frozenset(), *, toolchain_only=False):
     """Has the Linux probe runner write fresh results for what is about to be judged. Returns
     (the session whose results to judge, None), or (None, the refusal) when tools/gen-registry
     takes no table from the tree; the judge is then asked only to say what is wrong with the
@@ -992,12 +992,37 @@ def run_probes(root, args, mode, modules=None, listed=frozenset()):
         scoped = {} if modules is None or mode == "ratchet" else {"modules": modules}
         if listed:
             return run_areas((AreaRunner(root, listed, False), AreaRunner(root, listed, True)), listed, None if everything else prefix,
-                             dict(kinds=kinds, timeout=args.timeout, **scoped)), None
+                             dict(kinds=kinds, timeout=args.timeout, **scoped), toolchain_only=toolchain_only), None
         return runner.Runner(root).run(prefix=None if everything else prefix, kinds=kinds, timeout=args.timeout, **scoped), None
     except runner.TreeRefused as refusal:
         return None, refusal
     except OSError as error:
         raise runner.Stop(runner.FAILED, "the probe runner failed on a file of its own (%s: %s)" % (type(error).__name__, error.strerror))
+
+
+def nightly_record(root, args, listed):
+    """Every observation must be fresh, even if the caller supplied a runner session."""
+    os.environ.pop(runner.SESSION, None)
+
+    def launch(prefix=None, toolchain_only=False):
+        request = argparse.Namespace(filter=prefix, holdout=True, timeout=args.timeout)
+        session, refusal = run_probes(root, request, "plain", listed=listed, toolchain_only=toolchain_only)
+        if refusal is not None:
+            raise refusal
+        return session
+
+    report, regressed, varying = judge.rebaseline(root, listed, launch)
+    if args.json:
+        document = as_json(report, "plain")
+        document["nightly"] = {"version": 1, "regressed": regressed, "varying": varying}
+        print(json.dumps(document, sort_keys=True))
+    else:
+        print_report(report, "plain", args.verbose)
+        for area in regressed:
+            print("REGRESSED " + area)
+        for area in varying:
+            print("VARYING " + area)
+    return 0 if report.ok() else 1
 
 
 def chance_runs(root, listed, timeout):
@@ -1424,8 +1449,8 @@ def main(argv=None):
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
     parser.add_argument("--no-write", action="store_true")
-    parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them; the merge queue's run")
-    parser.add_argument("--rebaseline", action="store_true", help="with --record: a listed probe under the filter that no longer passes leaves its list; the nightly's run")
+    parser.add_argument("--record", action="store_true", help="write STATUS.json and the lists of passing probes even where git tracks them")
+    parser.add_argument("--rebaseline", action="store_true", help="with --record --holdout: the nightly's full run and confirmations")
     parser.add_argument("--verbose", action="store_true")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--timeout", type=float, help="seconds one probe may run on Linux (default %g; with --fuzz, the batch: %g)"
@@ -1540,7 +1565,8 @@ def main(argv=None):
         parser.error("--record belongs to a plain run that writes: not with --ratchet, --gate, --verify-judges, --selftest, --no-write, or --results")
     if args.rebaseline and not args.record:
         parser.error("--rebaseline belongs to --record")
-    judge.REBASELINE = args.rebaseline
+    if args.rebaseline and (not args.holdout or args.root is not None or args.filter is not None or args.modules is not None):
+        parser.error("--rebaseline requires a full run of this tree with --record --holdout")
     if args.oracle_daemon is not None and args.discard is None:
         parser.error("--oracle-daemon belongs to --discard")
     if args.oracle_daemon is not None and args.root is None:
@@ -1579,8 +1605,10 @@ def main(argv=None):
     # The areas whose results the runner of the target wrote in this run: none where no runner ran.
     listed = on_target = frozenset()
     try:
-        listed = read_target_areas(root)
+        listed = read_target_areas(root, required=True) if args.rebaseline else read_target_areas(root)
         check_listed(root, listed)
+        if args.rebaseline:
+            return nightly_record(root, args, listed)
         if args.modules is not None:
             modules = module_names(args.modules)
             if mode == "plain" and args.filter is not None:

@@ -248,15 +248,15 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   Where the record is written. The record of a tree is three files: `conformance/STATUS.json`,
   `conformance/PASSING.txt`, and the list of passing holdout probes, `PASSING.txt` under the
   directory of the holdout goldens. Where git tracks at least one of them they are the record of
-  main, which `harness/merge-request` commits after a merge that passed its gate (PROMPT.md §2.3
-  item 4), and a plain run writes none of the three: it judges and exits as otherwise, and says on
+  main, which `tools/nightly` commits (PROMPT.md §4.2), and a plain run writes none of the
+  three. It judges and exits as otherwise, and says on
   standard error that the record was left as it is. A tree in which git tracks none of them (a
   record that only lies there untracked, a tree outside every git work tree, a machine without
   git) is written as described above. When git cannot say what is tracked the run fails with
   exit code 2.
-- **`--record`**: a plain run that writes the record even where git tracks it. Only the merge
-  queue passes it, as `tools/conform --record --holdout` in its worktree after the gate has
-  opened, and commits what it wrote. It takes `--filter`, `--holdout`, `--verbose`, and `--json`
+- **`--record`**: a plain run that writes the record even where git tracks it. The nightly
+  passes it with `--rebaseline` (see "Nightly record"). On its own it takes `--filter`,
+  `--holdout`, `--verbose`, and `--json`
   as a plain run does and is refused with `--ratchet`, `--gate`, `--verify-judges`, `--selftest`,
   `--no-write`, and `--results`. In a tree whose record is not tracked it changes nothing.
 - **`--ratchet`**: every listed probe, public and holdout, must exist and pass unless quarantined.
@@ -319,9 +319,8 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   or a list cannot be used, takes no other option than `--root`, and builds, runs, and judges
   nothing.
 
-- **`--retract-chance-passes --holdout --adr <n>`** (ADR-0056 (b)): the one way a line leaves a list
-  of passing probes outside quarantine, run only by `harness/merge-request --retract-chance-passes
-  <n>` in its worktree before the unit's `make check`. A listed probe that is not `PASS` in a run of
+- **`--retract-chance-passes --holdout --adr <n>`** (ADR-0056 (b)): the former merge queue's
+  retraction of chance passes. A listed probe that is not `PASS` in a run of
   every probe under the pinned hash seed is retracted only if its area is not in
   `conformance/TARGET_AREAS.txt` (on main or in the tree), the tree changes nothing under
   `Sources/`, `conformance/probes/`, `conformance/holdout/`, `conformance/goldens/`, or
@@ -343,10 +342,27 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   the full account is `seed-sweep.txt` below the sealed directory. Exits 0 when no probe is
   reported, 1 when one is.
 
-`--ratchet` and `--gate` write nothing, whatever git tracks, so the merge queue's worktree stays clean
-until its `--record` run. Holdout probes are
+`--ratchet` and `--gate` write nothing, whatever git tracks. Holdout probes are
 never named and their differences never printed, in reports and in diagnostics alike; only counts
 and area names are.
+
+## Nightly record
+
+`tools/nightly` runs `tools/conform --holdout --record --rebaseline --json` once in its
+worktree (ADR-0104). The ordinary report, exit code and `STATUS.json` describe the full run.
+Before writing either list, the comparator runs the areas outside `TARGET_AREAS.txt` twice
+more on the same tree. All three runs pin the hash seed and reuse no runner session.
+Only three passes put or keep a probe on either list. A previously listed probe that
+passes in some runs and fails in others varies. One that never passes regresses.
+In a target area a single pass suffices, and a listed failure gets one retry of its area
+before it counts as a regression. Quarantined probes leave the lists without a regression.
+A runner failure or unusable observation stops the record before any list is changed.
+
+Version 1 of the `nightly` object in the comparator's JSON report has integer `version`
+equal to 1 and two sorted arrays of distinct area names, `regressed` and `varying`.
+The nightly's JSON line calls those arrays `areas` and `varying`, respectively.
+An area can appear in both for different probes. Only `areas` determines whether the
+nightly queues a regression. `test_nightly.py` exercises both commands.
 
 ## STATUS.json
 

@@ -634,14 +634,16 @@ class Report:
         return not (not_passing or self.ratchet or self.overfit or self.gate or self.problems)
 
 
-def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=()):
+def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=True, baseline=False, target_areas=(),
+        require_observed=False):
     """Judge the probes under `prefix`. mode is "plain", "ratchet" (only the listed probes, all of
     them) or "gate" (PROMPT.md §4.2, §7.4; with `baseline`, the gate of §7.6 for an area
     whose module has no target in Package.swift). Only a plain run writes STATUS.json and the
     lists of passing probes; the judging modes leave the tree untouched. `target_areas` are the
     areas whose results were written, in the run that is judged, by the build for the Nashi
     target (PROMPT.md §6.3): a run that writes marks exactly those of them it judged
-    in full, and nothing else is done with them."""
+    in full, and nothing else is done with them. The nightly requires a usable
+    observation for each probe outside quarantine before changing the lists."""
     if isinstance(target_areas, (str, bytes)) or not all(type(area) is str and AREA.match(area) for area in target_areas):
         raise ConformError("the areas judged on the build for the Nashi target are given as <Module>/<Area>, each one an area")
     target_areas = frozenset(target_areas)
@@ -672,10 +674,11 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     report.baseline = baseline
     report.listed = sum(len(listed[kind]) for kind in sets)
     verdicts = {}
+    check = observed_probe if require_observed else judge_probe
 
     def verdict(kind, probe_id):
         if (kind, probe_id) not in verdicts:
-            verdicts[(kind, probe_id)] = judge_probe(root, kind, probe_id, quarantine, results_dir)
+            verdicts[(kind, probe_id)] = check(root, kind, probe_id, quarantine, results_dir)
         return verdicts[(kind, probe_id)]
 
     if mode != "ratchet":
@@ -777,30 +780,89 @@ def write_atomically(path, text):
         raise
 
 
-# Set by `tools/conform --record --rebaseline`, the nightly's run alone.
-REBASELINE = False
+def observed_probe(root, kind, probe_id, quarantine, results_dir):
+    """A broken input to a nightly run cannot be evidence of variation or regression."""
+    result, details, observed = examine(root, kind, probe_id, quarantine, results_dir)
+    if not observed and result != QUARANTINED:
+        name = probe_id if kind == PUBLIC else "a holdout probe of " + area_of(probe_id)
+        raise ConformError("no usable observation for %s (%s)" % (name, result))
+    return result, details
 
 
-def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset()):
+def rebaseline(root, listed, launch):
+    """ADR-0104. Keep the full run for STATUS.json. Decide both lists against the
+    original record, after every confirmation has run in the same worktree."""
+    sets = (PUBLIC, HOLDOUT)
+    session = launch()
+    try:
+        report = run(root, holdout=True, results_dir=session.results, write=False, require_observed=True)
+        report.target_areas = getattr(session, "target_areas", frozenset())
+    finally:
+        session.close()
+
+    probes = probe_sets(root)
+    quarantine = read_quarantine(root)
+    before = passing_lists(root, read_status(root))
+    ever = {(e["set"], e["id"]) for e in report.entries if e["result"] == PASS}
+    always = ever.copy()
+
+    def confirm(areas, **options):
+        session = launch(**options)
+        try:
+            for kind in sets:
+                for probe_id in probes[kind]:
+                    if area_of(probe_id) not in areas:
+                        continue
+                    result, _ = observed_probe(root, kind, probe_id, quarantine, session.results)
+                    if result == PASS:
+                        ever.add((kind, probe_id))
+                    else:
+                        always.discard((kind, probe_id))
+        finally:
+            session.close()
+
+    unlisted = set(report.areas) - listed
+    if unlisted:
+        for _ in range(2):
+            confirm(unlisted, toolchain_only=True)
+    for area in sorted({area_of(v["id"]) for v in report.ratchet} & listed):
+        confirm({area}, prefix=area)
+
+    # A target probe that recovers on retry keeps its line. Off target only
+    # three passes earn or keep a line, even when the first run passed.
+    passing = always | {key for key in ever if area_of(key[1]) in listed}
+    varying = {area_of(i) for kind, i in ever - passing if i in before[kind]}
+    regressed = {area_of(v["id"]) for v in report.ratchet if (v["set"], v["id"]) not in ever}
+    record(root, report, None, sets, quarantine, probes, report.target_areas, rebaseline=(before, passing))
+    return report, sorted(regressed), sorted(varying)
+
+
+def record(root, report, prefix, sets, quarantine, probes, target_areas=frozenset(), *, rebaseline=None):
     """Bring the lists of passing probes and STATUS.json up to date with a plain run, whose
     results of the areas `target_areas` were written by the build for the Nashi target.
 
     A list only grows by probes that pass; a listed probe that fails stays listed (that is the
-    ratchet), and only a quarantined probe leaves it, but in the nightly's run (REBASELINE). Every run writes the list of each set it
+    ratchet), and only a quarantined probe leaves it, except when the nightly supplies
+    the original lists and confirmed passes of both sets. Every run writes the list of each set it
     judged and then STATUS.json, so a STATUS.json without its lists means a list was removed.
     Both are read again under the lock, so runs that overlap in one tree keep each other's work."""
     conformance = os.path.join(root, "conformance")
     lock = os.open(conformance, os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        areas = read_status(root)
+        if rebaseline is not None:
+            original, passing = rebaseline
+            if passing_lists(root, areas) != original:
+                raise ConformError("the lists of passing probes changed during the nightly run")
         for kind in sets:
-            before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
-            if REBASELINE:
-                # The nightly's run: a listed probe under the filter that no longer passes leaves the list.
-                before = {probe_id for probe_id in before if not in_scope(probe_id, prefix)}
-            after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
+            if rebaseline is None:
+                before = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()
+                after = (before | {e["id"] for e in report.entries if e["set"] == kind and e["result"] == PASS}) - quarantine
+            else:
+                after = {i for k, i in passing if k == kind} - quarantine
             write_atomically(os.path.join(root, *PASSING_FILES[kind]), "".join(i + "\n" for i in sorted(after)))
-        areas = read_status(root) or {}
+        areas = areas or {}
         if prefix is None or len(prefix.split("/")) <= 2:
             update_status(areas, report, prefix, sets, probes, target_areas)
         write_atomically(os.path.join(root, *STATUS_FILE), json.dumps(render_status(areas), indent=1, sort_keys=True) + "\n")
