@@ -93,6 +93,12 @@ in `api-docs/Foundation.json` because the module that declares them is Foundatio
   probes of the members above use each of them): the members of `NSString.EnumerationOptions`
   and `StringTransform` and the members of `CharacterSet` that the probes pass and the target's
   Foundation lacks ("Declarations" lists them). With them the area has 84 entries.
+- Added later (2026-12-08 to 2026-12-12): the other eight `StringTransform` constants
+  ("Declarations"), and `String.init(utf16CodeUnits:count:)`, which `Foundation/NSString`
+  declares and specifies (A36 of that memo, page
+  https://developer.apple.com/documentation/swift/string/init(utf16codeunits:count:)) and whose
+  compile probe is that area's `compile_String_init_utf16CodeUnits_count`; api-docs files it
+  under this area because it is an initializer of `String`. With them the area has 94 entries.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -599,7 +605,9 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-The public set has 525 probes. Every one of the 41 entries has one compile
+The public set has 622 probes (495 when the area was first written; the later ones record
+the encodings, transforms and percent sets the memo cites by name, and the localized format
+conversions listed above). Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
@@ -637,7 +645,7 @@ The oracle's build checks the names and types in the compile probes.
 On the target, `Foundation` is Nashi's module, which exports swift-foundation (ADR-0041,
 `ThirdParty/swift-foundation`, tag swift-6.4.3-RELEASE, Apple's official OSS) built without
 `FOUNDATION_FRAMEWORK` and without `FOUNDATION_ICU_STRING_COMPARE`
-(`Sources/ObjCRuntime/build-frameworks`, the options it passes). What each of the 84 entries
+(`Sources/ObjCRuntime/build-frameworks`, the options it passes). What each of the 84 entries (and the 10 added later, above)
 resolves to there:
 
 - From swift-foundation, read in its sources and not declared again (a second declaration would
