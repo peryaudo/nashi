@@ -150,7 +150,7 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        XCTAssertEqual(files, 300)
+        XCTAssertEqual(files, 302)
         XCTAssertEqual(asked, 15)
     }
 
