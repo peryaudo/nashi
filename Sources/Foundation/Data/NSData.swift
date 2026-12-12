@@ -395,9 +395,9 @@ open class NSMutableData: NSData {
 
     /// The capacity is a hint (memo, D7): what cannot be had now is taken when it is needed.
     @objc(initWithCapacity:)
-    public convenience init?(capacity: Int) {
+    public init?(capacity: Int) {
         requireArgument(capacity >= 0, "NSMutableData.init(capacity:): the capacity is negative")
-        self.init()
+        super.init()
         if capacity > 0, let allocation = malloc(capacity) {
             contents = allocation
             self.capacity = capacity
@@ -406,15 +406,85 @@ open class NSMutableData: NSData {
 
     /// Nil when there is no memory for that many bytes.
     @objc(initWithLength:)
-    public convenience init?(length: Int) {
+    public init?(length: Int) {
         requireArgument(length >= 0, "NSMutableData.init(length:): the length is negative")
-        self.init()
+        super.init()
         guard let allocation = calloc(Swift.max(length, 1), 1) else {
             return nil
         }
         contents = allocation
         capacity = Swift.max(length, 1)
         storedLength = length
+    }
+
+    // The initializers of NSData, which a class with designated initializers of its own does not
+    // inherit by itself.
+
+    public override init() {
+        super.init()
+    }
+
+    @objc(initWithBytes:length:)
+    public override init(bytes: UnsafeRawPointer?, length: Int) {
+        super.init(bytes: bytes, length: length)
+    }
+
+    @objc(initWithBytesNoCopy:length:)
+    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int) {
+        super.init(bytesNoCopy: bytes, length: length)
+    }
+
+    @objc(initWithBytesNoCopy:length:freeWhenDone:)
+    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, freeWhenDone b: Bool) {
+        super.init(bytesNoCopy: bytes, length: length, freeWhenDone: b)
+    }
+
+    public override init(bytesNoCopy bytes: UnsafeMutableRawPointer, length: Int, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)? = nil) {
+        super.init(bytesNoCopy: bytes, length: length, deallocator: deallocator)
+    }
+
+    @objc(initWithData:)
+    public override init(data: Data) {
+        super.init(data: data)
+    }
+
+    @objc(initWithContentsOfFile:)
+    public override init?(contentsOfFile path: String) {
+        super.init(contentsOfFile: path)
+    }
+
+    @objc(initWithContentsOfFile:options:error:)
+    public override init(contentsOfFile path: String, options readOptionsMask: NSData.ReadingOptions = []) throws {
+        try super.init(contentsOfFile: path, options: readOptionsMask)
+    }
+
+    public override init?(contentsOf url: URL) {
+        super.init(contentsOf: url)
+    }
+
+    public override init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions = []) throws {
+        try super.init(contentsOf: url, options: readOptionsMask)
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 8.0, message: "Use init(contentsOfFile:options:) with .mappedIfSafe")
+    @objc(initWithContentsOfMappedFile:)
+    public override init?(contentsOfMappedFile path: String) {
+        super.init(contentsOfMappedFile: path)
+    }
+
+    @objc(initWithBase64EncodedString:options:)
+    public override init?(base64Encoded base64String: String, options: NSData.Base64DecodingOptions = []) {
+        super.init(base64Encoded: base64String, options: options)
+    }
+
+    @objc(initWithBase64EncodedData:options:)
+    public override init?(base64Encoded base64Data: Data, options: NSData.Base64DecodingOptions = []) {
+        super.init(base64Encoded: base64Data, options: options)
+    }
+
+    @objc(initWithCoder:)
+    public required init?(coder: NSCoder) {
+        super.init(coder: coder)
     }
 
     /// Bytes added are zero, those cut off and added again among them.

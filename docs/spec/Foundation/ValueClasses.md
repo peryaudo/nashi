@@ -1349,6 +1349,9 @@ Not a statement about Apple's behavior.
   the target since `Foundation/ValueClassesSources` (`Sources/Foundation/Data/`,
   `Sources/Foundation/Date/`); `init(coder:)` and `encode(with:)` trap as unimplemented until the
   coding members come (ADR-0055). What the probes still lack there is in `docs/known-gaps.md`.
+- `NSMutableData.init(capacity:)` and `init(length:)` are designated initializers, as their
+  pages show them (without `convenience`), so a subclass can chain to them; the class therefore
+  overrides every initializer of `NSData`, which a subclass of it inherits in turn.
 - The members that take a URL have no selector on the target until `URL` has its class there
   (`NSURL`), nor have `compare(_:)` and the members that take a block.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps

@@ -15,7 +15,7 @@ private let datePrograms = repository.appendingPathComponent("Sources/Foundation
 
 final class ValueClassesTests: XCTestCase {
     func testDataMembersAgreeWithModelsAndTheRecordedChoices() throws {
-        try expectChecks(9645, of: try FrameworkBuild.made().program("DataObjects", in: dataPrograms))
+        try expectChecks(9676, of: try FrameworkBuild.made().program("DataObjects", in: dataPrograms))
     }
 
     func testDateMembersAgreeWithTheRecordedChoices() throws {

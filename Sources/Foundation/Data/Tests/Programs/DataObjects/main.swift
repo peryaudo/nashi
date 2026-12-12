@@ -83,6 +83,41 @@ final class Counted: NSMutableData {
     deinit { held.deallocate() }
 }
 
+/// Its designated initializers end in those the page of NSMutableData declares.
+final class Tagged: NSMutableData {
+    let tag: String
+
+    init?(tag: String, capacity: Int) {
+        self.tag = tag
+        super.init(capacity: capacity)
+    }
+
+    init?(tag: String, length: Int) {
+        self.tag = tag
+        super.init(length: length)
+    }
+
+    required init?(coder: NSCoder) {
+        nil
+    }
+}
+
+/// Without initializers of its own it has every one of NSMutableData.
+final class Plain: NSMutableData {
+    let tag = "plain"
+}
+
+/// Reaches the deprecated initializer without the compiler's warning.
+protocol Mapping {
+    init?(contentsOfMappedFile path: String)
+}
+
+extension Plain: Mapping {}
+
+func mapped<Mapped: Mapping>(_ type: Mapped.Type, _ path: String) -> Mapped? {
+    Mapped(contentsOfMappedFile: path)
+}
+
 if CommandLine.arguments.count > 1 {
     let data = immutable([1, 2, 3, 4, 5]), changed = mutable([1, 2, 3, 4, 5])
     let buffer = malloc(64)!
@@ -361,6 +396,57 @@ do {
     same(Array(data as Data), [1, 9, 4, 0, 0], "the bridge")
     data.setData(Data([3]))
     same(bytes(data.copy() as! NSData), [3], "setData and a copy")
+}
+
+// The initializers of a subclass: those that end in init(capacity:) and init(length:), and those
+// it inherits, which the mutable class has from NSData.
+do {
+    let hinted = Tagged(tag: "hinted", capacity: 16)
+    same(hinted?.tag, "hinted", "a subclass ends in init(capacity:)")
+    same(hinted?.length, 0, "and is empty")
+    hinted?.append([1, 2] as [UInt8], length: 2)
+    same(hinted.map { bytes($0) }, [1, 2], "and takes bytes")
+    let zeros = Tagged(tag: "zeros", length: 3)
+    same(zeros?.tag, "zeros", "a subclass ends in init(length:)")
+    same(zeros.map { bytes($0) }, [0, 0, 0], "and has that many zeros")
+    zeros?.append([4] as [UInt8], length: 1)
+    same(zeros.map { bytes($0) }, [0, 0, 0, 4], "and takes bytes")
+    check(Tagged(tag: "none", length: Int.max) == nil, "a length there is no memory for gives nil in the subclass too")
+
+    same(Plain().length, 0, "init()")
+    same(Plain(capacity: 4)?.length, 0, "init(capacity:)")
+    same(Plain(length: 2).map { bytes($0) }, [0, 0], "init(length:)")
+    var calls = 0
+    let kept = allocated([7, 8])
+    for (data, what) in [
+        (Plain(bytes: kept, length: 2), "init(bytes:length:)"),
+        (Plain(bytesNoCopy: allocated([7, 8]), length: 2), "init(bytesNoCopy:length:)"),
+        (Plain(bytesNoCopy: kept, length: 2, freeWhenDone: false), "init(bytesNoCopy:length:freeWhenDone:)"),
+        (Plain(bytesNoCopy: kept, length: 2, deallocator: { _, _ in calls += 1 }), "init(bytesNoCopy:length:deallocator:)"),
+        (Plain(data: Data([7, 8])), "init(data:)"),
+        (Plain(base64Encoded: "Bwg="), "init(base64Encoded:options:) of a text"),
+        (Plain(base64Encoded: Data("Bwg=".utf8)), "init(base64Encoded:options:) of bytes"),
+    ] as [(Plain?, String)] {
+        data?.append([9] as [UInt8], length: 1)
+        same(data.map { bytes($0) }, [7, 8, 9], what)
+        same(data?.tag, "plain", what)
+    }
+    same(calls, 1, "the deallocator of a mutable object is called once")
+    free(kept)
+
+    var template = Array("/tmp/nashi-data-objects-XXXXXX".utf8CString)
+    let descriptor = mkstemp(&template)
+    guard descriptor >= 0, write(descriptor, [7, 8] as [UInt8], 2) == 2, close(descriptor) == 0 else { fatalError("mkstemp: \(errno)") }
+    let path = String(decoding: template.dropLast().map { UInt8(bitPattern: $0) }, as: UTF8.self), url = URL(fileURLWithPath: path)
+    for (data, what) in [
+        (Plain(contentsOfFile: path), "init(contentsOfFile:)"), (try? Plain(contentsOfFile: path, options: []), "init(contentsOfFile:options:)"),
+        (Plain(contentsOf: url), "init(contentsOf:)"), (try? Plain(contentsOf: url, options: []), "init(contentsOf:options:)"),
+        (mapped(Plain.self, path), "init(contentsOfMappedFile:)"),
+    ] as [(Plain?, String)] {
+        data?.append([9] as [UInt8], length: 1)
+        same(data.map { bytes($0) }, [7, 8, 9], what)
+    }
+    check(unlink(path) == 0, "the file is removed")
 }
 
 // The selectors of the Objective-C names.
