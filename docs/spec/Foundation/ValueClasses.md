@@ -1215,6 +1215,27 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N14. What zero bytes do to `NSData.hash` beyond the H3 goldens (empty, one 0 and two 0s hash
   alike; 7, 8 and 7, 8, 0 differ): the hashes of 0, 0, 0 against empty, of 1 against 1, 0 and
   of 0, 1 against 1 settle whether zeros are skipped only when every byte is 0.
+- N15. Equality of a date that is not a number with one that is: T6 and T7 record only that two
+  NaN dates are equal and that `compare(_:)` gives `.orderedSame` with NaN on either side. Nashi
+  answers not equal, as D39 asks for exactly equal dates and D17 for equal hashes. Input: the
+  NaN date and the date 1.0, `isEqual(to:)` both ways.
+- N16. `ignoreUnknownCharacters` beyond the texts of E6, whose goldens fit this rule: the
+  characters of the alphabet and `=` must make whole groups of four, `=` stands for six zero bits,
+  and one or two `=` at the very end take away the bytes they pad. Open: `====`, `Q===` (Nashi:
+  `nil`, more padding than a group can have), `QQ=Q` (Nashi: the bytes 65, 0, 16).
+- N17. `replaceBytes(in:withBytes:length:)` with a range that begins inside the bytes and ends
+  past them, or begins past them; D23 names neither. Nashi replaces what is there of the first and
+  ends the process for the second, as D22 has it for `replaceBytes(in:withBytes:)`. Inputs: the
+  bytes 1 to 5, the ranges (3, 4) and (6, 0) with 2 bytes.
+- N18. `init(bytesNoCopy:length:deallocator:)` with the deallocator `nil` on a buffer from
+  `malloc`: whether the object frees it. Nashi leaves it to the caller, since D4 names freeing only
+  for the two other forms. Input: whether the buffer is still allocated after the object is gone,
+  which a probe cannot read; a memory tool of the simulator would show it.
+- N19. `NSDate.description(with:)` with an object that is neither a `Locale` nor an `NSLocale`
+  (N6 has the dictionary): Nashi does not implement it.
+- N20. A subclass of `NSDate` that overrides `init(timeIntervalSinceReferenceDate:)` and not the
+  property: Nashi's base property answers the time at which `init()` ran. Input: the subclass of
+  T13 without its second override, the property of one made with 10, compared with 10.
 
 ## Ended the process
 
@@ -1314,10 +1335,12 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area; nothing under `Sources/` is written for it. The classes reach
-  the target through `Foundation/ValueClassesSources` and `Foundation/ValueClassesListing`,
-  which are judged by the goldens of these probes; `init(coder:)` and `encode(with:)` come
-  with the coding members (ADR-0055).
+- The area is a baseline area until `Foundation/ValueClassesListing` lists it. The classes are on
+  the target since `Foundation/ValueClassesSources` (`Sources/Foundation/Data/`,
+  `Sources/Foundation/Date/`); `init(coder:)` and `encode(with:)` trap as unimplemented until the
+  coding members come (ADR-0055). What the probes still lack there is in `docs/known-gaps.md`.
+- The members that take a URL have no selector on the target until `URL` has its class there
+  (`NSURL`), nor have `compare(_:)` and the members that take a block.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps
   on them as the pages word them (a range not inside the bytes, a location beyond the
   length), never on the inputs of a probe (PROMPT.md §2.3 item 1).

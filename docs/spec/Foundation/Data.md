@@ -286,11 +286,8 @@ it" says what each does since.
   property and then calls `super.init(bytes:length:)`, with the `required init?(coder:)` that
   Swift asks of such a subclass because `NSData` conforms to `NSCoding` ([NSm]). Its golden
   records that it compiles. The subclass names the class `NSCoder`, which
-  `Sources/Foundation/Number/NSCoding.swift` declares as a name only (`@objc(NSCoder)`, a
-  subclass of `NSObject`, no member; the members are Foundation/NSCoding's). `NSData` does not
-  yet conform to `NSCoding` there, so on the target the subclass's `required init?(coder:)` is
-  an initializer of its own rather than the override of a requirement; the probe builds either
-  way.
+  `Sources/Foundation/ValueTypes/Essentials/NSCoding.swift` declares as a name only
+  (`@objc(NSCoder)`, a subclass of `NSObject`, no member; the members are Foundation/NSCoding's).
 - The class `NSMutableData`, a subclass of `NSData`, with `replaceBytes(in:withBytes:)`
   (`replaceBytesInRange:withBytes:`) and `append(_:length:)` (`appendBytes:length:`).
 - `NSData.ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`, `Base64DecodingOptions`
@@ -332,9 +329,9 @@ vendored sources is listed in `ThirdParty/swift-foundation/README.md` (`data-leg
   `NSDataBase64EncodingOptions`, `NSDataBase64DecodingOptions` and `NSDataSearchOptions` of
   Nashi's header `NashiDataOptions.h`, imported as option sets with the Swift names of [NS] and
   the raw values of [SF]; `Data.<Options>` and `NSData.<Options>` are aliases of them (N10).
-- `NSData` holds its bytes in memory of its own allocated with `malloc`, none for an empty
-  object, so `bytes` is the null address there (N1); `copy()` is the object itself and
-  `mutableCopy()` a new `NSMutableData` with a copy. `NSMutableData` always holds an allocation,
+- `NSData(bytes:length:)` holds its bytes in memory of its own allocated with `malloc`, none for
+  an empty object (the other initializers are of `docs/spec/Foundation/ValueClasses.md`), so `bytes` is the null address there (N1); `copy()` is the object itself and
+  `mutableCopy()` a new `NSMutableData` with a copy. `NSMutableData` always answers an allocation,
   its `copy()` is a new `NSData` with a copy (N5), `append(_:length:)` adds at the end, and
   `replaceBytes(in:withBytes:)` puts `range.length` bytes from the pointer over the range,
   lengthening the object when the range ends past it (N3); a range whose location is past the

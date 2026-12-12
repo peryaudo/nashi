@@ -16,20 +16,28 @@ extension Date: ReferenceConvertible {
     public typealias ReferenceType = NSDate
 
     public func _bridgeToObjectiveC() -> NSDate {
-        NSDate(self)
+        NSDate(timeIntervalSinceReferenceDate: timeIntervalSinceReferenceDate)
     }
 
     public static func _forceBridgeFromObjectiveC(_ x: NSDate, result: inout Date?) {
-        result = x.date
+        result = x.value
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ x: NSDate, result: inout Date?) -> Bool {
-        result = x.date
+        result = x.value
         return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSDate?) -> Date {
-        source!.date
+        source!.value
+    }
+}
+
+extension NSDate: _HasCustomAnyHashableRepresentation {
+    /// An NSDate as a key is the Date it bridges to (docs/spec/Foundation/ValueClasses.md, D50).
+    @nonobjc
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(value)
     }
 }
 

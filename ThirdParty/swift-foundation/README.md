@@ -162,7 +162,7 @@ imported `NSData` options: Nashi's header `_FoundationCShims/include/NashiDataOp
 declares them as the module `_NashiDataOptions` of `_FoundationCShims/include/module.modulemap`,
 and the structs upstream declares where the framework is not built are replaced by the
 aliases (`Data/Data+Reading.swift`, `Data+Writing.swift`, `Data+Base64.swift`,
-`Data+Searching.swift`); `Data/Data+WritingOptions.swift`, `FileManager/FileManager+Files.swift`
+`Data+Searching.swift`); `FileManager/FileManager+Files.swift`
 and `String/String+IO.swift` import the module for its members.
 
 Files changed: `Sources/_FoundationCShims/include/module.modulemap`,
@@ -170,7 +170,6 @@ Files changed: `Sources/_FoundationCShims/include/module.modulemap`,
 `Sources/FoundationEssentials/Data/Data+Writing.swift`,
 `Sources/FoundationEssentials/Data/Data+Base64.swift`,
 `Sources/FoundationEssentials/Data/Data+Searching.swift`,
-`Sources/FoundationEssentials/Data/Data+WritingOptions.swift`,
 `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
 `Sources/FoundationEssentials/String/String+IO.swift`.
 
@@ -188,7 +187,8 @@ Files changed: `Sources/FoundationEssentials/Error/CocoaError.swift`.
 Nashi's added file `Data/Data+NashiBridging.swift` (Apache-2.0) gives the module Foundation,
 compiled with the same package name, the `package` members its conversion between `Data` and
 `NSData` needs: the storage and range of a value that is not inline, and a value over the bytes
-of a reference, made as the overlay's `__DataStorage(immutableReference:offset:)` is.
+of a reference, made as the overlay's `__DataStorage(immutableReference:offset:)` is; and the
+reading and writing of a file by its path, which the file members of `NSData` use.
 
 Files changed: none.
 
@@ -289,3 +289,20 @@ so that both modules name one type.
 Files changed: `Sources/_FoundationCShims/include/module.modulemap`.
 
 Files added: `Sources/_FoundationCShims/include/NashiFormatterTypes.h`.
+
+### `data-writing-options-algebra`
+
+`Data.WritingOptions` is a plain option set, as the simulator answers (`Foundation/ValueClasses`,
+the memo's O3: `fileProtectionMask` contains each protection constant, and two constants that share
+a bit intersect). `FoundationEssentials/Data/Data+WritingOptions.swift`, whose set algebra treats
+the protection constants as the cases of an enumeration, is left out.
+
+Files changed: none.
+
+### `posix-error-domain`
+
+`POSIXError`, where the framework is not built, states `_domain` and `_code`, so that an NSError
+made of it, such as the underlying error of a failed read or write, has the POSIX domain and the
+number of the error, as on iOS (`Error/ErrorCodes+POSIX.swift`; `Foundation/ValueClasses`, F4 to F6).
+
+Files changed: `Sources/FoundationEssentials/Error/ErrorCodes+POSIX.swift`.

@@ -45,6 +45,17 @@ extension Data {
                                     length: count, deallocator: { _, _ in _fixLifetime(owner) })
         self.init(representation: _Representation(storage, count: count))
     }
+
+    /// Reads a file by its path, which NSData takes as it is given: the empty path is an error of
+    /// its own.
+    package init(_contentsOfFile path: String, options: ReadingOptions) throws {
+        try self.init(contentsOfFile: path, options: options)
+    }
+
+    /// Writes a file by its path, as `write(to:options:)` does by a URL.
+    package func _write(toFile path: String, options: WritingOptions) throws {
+        try writeToFile(path: path, buffer: bytes, options: options, reportProgress: true)
+    }
 }
 
 #endif

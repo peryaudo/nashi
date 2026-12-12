@@ -616,8 +616,8 @@ Added 2026-12-08, from the goldens of the 3 public probes added the same day
   Greenwich Mean Time" (`description_with_locale_rounds_to_millisecond`).
 - A32. Two `NSDate` objects bridged from the same `Date` are `isEqual`, have equal `hash`, and
   one is found by `contains` in an array holding the other; dates a second apart are not
-  `isEqual` (`bridge_nsdate_objects_equal`). Nashi compares the instants with `==` and hashes
-  the `Date`.
+  `isEqual` (`bridge_nsdate_objects_equal`). `docs/spec/Foundation/ValueClasses.md` (T7, H5) has
+  what the simulator answers of NaN and of the hash, which Nashi follows.
 
 ## Where the goldens contradict the pages
 
@@ -684,10 +684,8 @@ Added 2026-12-08, from the goldens of the 3 public probes added the same day
   `Double` from 2001 rarely holds: Nashi rounds half away from zero. Inputs that would settle it:
   -0.0005 and 0.0005 seconds from 1970 (`Date(timeIntervalSince1970:)`), the `Double` values
   nearest to half a millisecond on each side of 1970.
-- `NSDate` equality with NaN: whether a date bridged from NaN `isEqual` itself or another
-  NaN date (Nashi answers false, as `==` of `Date` does). Inputs: two `NSDate` from
-  `Date(timeIntervalSinceReferenceDate: .nan)`, `isEqual` and `[a].contains(b)`; and
-  0.0 against -0.0 (Nashi answers equal, with equal hashes).
+- `NSDate` equality of 0.0 against -0.0 (Nashi answers equal, with equal hashes). Two NaN dates
+  are equal: `docs/spec/Foundation/ValueClasses.md`, T7.
 
 ## Probes
 
@@ -801,14 +799,14 @@ stays a trap:
 
 | File | Declares | Needed by |
 |---|---|---|
-| `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)`; the instant it holds, not public, the current one for `NSDate()` [NSDate] | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
+| `NSDate.swift` | `NSDate`, a subclass of `NSObject` that is `NSCopying`; `copy(with:)`; the other members are of the area `Foundation/ValueClasses` [NSDate] | `compile_class_nsdate`, `compile_conforms_reference_convertible` |
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty-five public probes that set the default zone |
 | `../ValueTypes/Essentials/DateFormatter.swift`, `../ValueTypes/Essentials/Formatter.swift` (in FoundationEssentials, where `Foundation/JSONEncoder` puts them) | `Formatter` and `DateFormatter`; `DateFormatter.timeZone` reads `NSTimeZone.default` while no zone is set (A18, A27); the members those files leave undeclared belong to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
 | `DateBridging.swift` | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_conforms_reference_convertible`, `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated
 `_CustomPlaygroundQuickLookable`, which [OSS] states for the framework (`docs/known-gaps.md`);
-the other conformances and members of `NSDate` and `NSTimeZone`.
+the other members of `NSTimeZone`.
 
 ## For the implementer
 

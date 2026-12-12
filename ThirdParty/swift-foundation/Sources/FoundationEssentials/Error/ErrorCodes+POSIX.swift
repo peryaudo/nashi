@@ -57,6 +57,11 @@ public struct POSIXError : Error, Hashable, Sendable {
 
     public static var errorDomain: String { return "NSPOSIXErrorDomain" }
 
+    // Nashi: the domain and the code an NSError made of the value has, as on iOS, where the
+    // type is a bridged NSError of the POSIX domain.
+    public var _domain: String { Self.errorDomain }
+    public var _code: Int { Int(code.rawValue) }
+
     public func hash(into hasher: inout Hasher) {
         hasher.combine(code)
     }

@@ -868,9 +868,9 @@ Not probed (R62):
 
 Gaps on Linux (`make conform FILTER=Foundation/DateFormatter` on 2026-12-08: 474 of 486 public
 probes pass): the six `coding_round_trip_*` probes need `NSKeyedArchiver` and
-`NSKeyedUnarchiver` (Foundation/NSCodingSources), and six of the seven `getObjectValue_*` probes
-that name `NSDate` read its `timeIntervalSinceReferenceDate`, which the target's `NSDate` does
-not declare yet and `api-docs` does not list (Foundation/ValueClassesSources); none of them
-build on the target (see "Declarations"). The object `getObjectValue(_:for:range:)` stores is
+`NSKeyedUnarchiver` (Foundation/NSCodingSources) and do not build on the target, and six of the
+seven `getObjectValue_*` probes that name `NSDate` read its `timeIntervalSinceReferenceDate`,
+which the target's `NSDate` has since `Foundation/ValueClassesSources` (2026-12-11), so that they
+build (see "Declarations"). The object `getObjectValue(_:for:range:)` stores is
 the `Date` bridged to the target's `NSDate`, so `getObjectValue_object_is_a_date` passes. The
 nine `Formatter.Context` compile probes pass.
