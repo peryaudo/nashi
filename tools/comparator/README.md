@@ -8,7 +8,7 @@ judging in `judge.py`, and the tests in `test_*.py` (`tools/conform --selftest`;
 `test_conform.py` for the judging, `test_entries.py` for the kinds of file-system entry,
 `test_baseline.py` for the gate of a baseline area, `test_discard.py` for `--discard` and the
 oracle daemon's `--forget`, `test_reading.py` for the one reading of a tree, `test_target_areas.py`
-for the areas judged on the build for the Nashi target, and `test_contract.py` for the text of this file. The tests run with their address space capped
+for the areas judged on the build for the Nashi target, `test_goldens.py` for `--goldens`, and `test_contract.py` for the text of this file. The tests run with their address space capped
 at 2 GiB, so a test that allocates without limit fails alone (PROMPT.md §4.8).
 
 This file is the contract for whatever shares a format or a convention with the comparator
@@ -279,6 +279,14 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   `--baseline` without `--gate --holdout` is refused too. A probe that fails behind an open
   baseline gate is not made to pass by it: a plain run records it in `STATUS.json` as `fail` or
   `trap` and leaves it out of the lists of passing probes, and the ratchet holds the ones listed.
+
+- **`--goldens`**: exits 0 only if every probe of both sets that neither quarantine list holds has a
+  golden it can be judged by: it is not `NO_GOLDEN`, and not a `FAIL` that stands for a golden or a
+  source that is unreadable or malformed ("Results"). `make check` runs it whatever the change
+  reaches, since a probe without a golden is judged by nothing. It prints each public probe without
+  one, the holdout's by area and count only, and exits 1; 2 when the tree cannot be judged. It
+  builds nothing, looks at no Linux result, writes nothing, and takes no other option than
+  `--root`.
 
 - **`--discard <Module>/<Area>/<name>`**: discards one quarantined probe, the other outcome PROMPT.md
   §7.6 step 5 names for a probe whose runs on the Mac do not agree, and the one deletion of a probe

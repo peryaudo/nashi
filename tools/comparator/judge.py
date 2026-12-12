@@ -181,6 +181,22 @@ def discover(root, kind, required=True):
     return sorted(ids)
 
 
+def probe_sets(root, required=True):
+    """The probe ids of both sets, by set (`discover`). An id of both sets, and ids of the two
+    that differ only in letter case, are an error."""
+    probes = {kind: discover(root, kind, required=required) for kind in (PUBLIC, HOLDOUT)}
+    both = sorted(set(probes[PUBLIC]) & set(probes[HOLDOUT]))
+    if both:
+        raise ConformError("probe ids exist in both the public set and the holdout, in: %s" % ", ".join(sorted({area_of(i) for i in both})))
+    spelled = {}
+    for probe_id in probes[PUBLIC] + probes[HOLDOUT]:
+        spelled.setdefault(probe_id.casefold(), set()).add(probe_id)
+    twins = sorted({area_of(probe_id).casefold() for ids in spelled.values() if len(ids) > 1 for probe_id in ids})
+    if twins:
+        raise ConformError("probe ids of the public set and the holdout differ only in case, in: %s" % ", ".join(twins))
+    return probes
+
+
 def read_id_list(root, parts, secret=False):
     """Probe ids of a line-oriented list (PASSING.txt, quarantine.txt): the first word of each
     line; blank lines and # comments are skipped. Returns None if the file does not exist. A list
@@ -306,7 +322,12 @@ def contents(path):
         status = os.fstat(f.fileno())
         if not stat.S_ISREG(status.st_mode):
             raise ValueError("it is %s, not a regular file" % kind_of(status.st_mode))
-        data = b"" if status.st_size > MAX_FILE_BYTES else f.read(MAX_FILE_BYTES + 1)
+        data = b""
+        if status.st_size <= MAX_FILE_BYTES:
+            # Asking for MAX_FILE_BYTES at once costs a buffer of that size for every small file.
+            data = f.read(status.st_size + 1)
+            if len(data) > status.st_size:  # it has grown since
+                data += f.read(MAX_FILE_BYTES + 1 - len(data))
     if status.st_size > MAX_FILE_BYTES or len(data) > MAX_FILE_BYTES:
         raise ValueError("it is larger than %d bytes" % MAX_FILE_BYTES)
     return data, status
@@ -431,6 +452,40 @@ def check_document(document, probe_id, source_hash, side):
     return None
 
 
+def document_of(probe_id, suffix=".json"):
+    """The path, as components, of a probe's document below the directory that holds its set's."""
+    module, area, name = probe_id.split("/")
+    return module, area, name + suffix
+
+
+def usable_golden(root, kind, probe_id):
+    """(the golden, the hash of the probe source, None), or (None, None, (result, details)) when
+    the probe has no golden to be judged by: NO_GOLDEN when there is none or it is of another
+    version of the source, FAIL when the golden or the source is unreadable or malformed."""
+    golden, unreadable = load_document(root, GOLDEN_DIRS[kind], document_of(probe_id), "golden", secret=kind == HOLDOUT)
+    if golden is ABSENT:
+        return None, None, (NO_GOLDEN, [])
+    try:
+        source = read_bytes(root, PROBE_DIRS[kind] + document_of(probe_id, SUFFIX))
+    except (OSError, ValueError) as error:
+        return None, None, (FAIL, ["the probe source cannot be read: %s" % (getattr(error, "strerror", None) or error)])
+    if source is None:
+        return None, None, (FAIL, ["the probe source cannot be read: it is gone"])
+    if unreadable:
+        return None, None, (FAIL, [unreadable])
+    source_hash = hashlib.sha256(source).hexdigest()
+    problem = check_document(golden, probe_id, source_hash, "golden")
+    if problem:
+        return None, None, (NO_GOLDEN, [problem[1] + "; it needs an oracle run"]) if problem[0] == "stale" else (FAIL, [problem[1]])
+    if golden.get("status", "ok") != "ok":
+        return None, None, (FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))])
+    try:
+        compare.golden_records(golden)
+    except compare.Malformed as error:
+        return None, None, (FAIL, ["malformed %s" % error])
+    return golden, source_hash, None
+
+
 def judge_probe(root, kind, probe_id, quarantine, results_dir):
     """Returns (result, details) for one probe. The order of the checks is the definition of the
     five results: quarantine first, then the golden, then the Linux result, then the comparison.
@@ -446,30 +501,10 @@ def examine(root, kind, probe_id, quarantine, results_dir):
     quarantined probe."""
     if probe_id in quarantine:
         return QUARANTINED, [], False
-    name = tuple(probe_id.split("/"))
-    document = name[:2] + (name[2] + ".json",)
-    golden, unreadable = load_document(root, GOLDEN_DIRS[kind], document, "golden", secret=kind == HOLDOUT)
-    if golden is ABSENT:
-        return NO_GOLDEN, [], False
-    try:
-        source = read_bytes(root, PROBE_DIRS[kind] + name[:2] + (name[2] + SUFFIX,))
-    except (OSError, ValueError) as error:
-        return FAIL, ["the probe source cannot be read: %s" % (getattr(error, "strerror", None) or error)], False
-    if source is None:
-        return FAIL, ["the probe source cannot be read: it is gone"], False
-    if unreadable:
-        return FAIL, [unreadable], False
-    source_hash = hashlib.sha256(source).hexdigest()
-    problem = check_document(golden, probe_id, source_hash, "golden")
-    if problem:
-        return (NO_GOLDEN, [problem[1] + "; it needs an oracle run"], False) if problem[0] == "stale" else (FAIL, [problem[1]], False)
-    if golden.get("status", "ok") != "ok":
-        return FAIL, ["malformed golden: its status is %s; goldens exist only for clean runs" % compare.show(golden.get("status"))], False
-    try:
-        compare.golden_records(golden)
-    except compare.Malformed as error:
-        return FAIL, ["malformed %s" % error], False
-    actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document, "Linux result", secret=kind == HOLDOUT)
+    golden, source_hash, refused = usable_golden(root, kind, probe_id)
+    if refused:
+        return refused + (False,)
+    actual, unreadable = load_document(results_dir, (), RESULT_DIRS[kind] + document_of(probe_id), "Linux result", secret=kind == HOLDOUT)
     if unreadable:
         return FAIL, [unreadable], False
     if actual is ABSENT:
@@ -630,16 +665,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     quarantine = read_quarantine(root)
     status = read_status(root)
     # The ratchet needs no probe tree: a listed probe that cannot be found violates it.
-    probes = {kind: discover(root, kind, required=mode != "ratchet") for kind in (PUBLIC, HOLDOUT)}
-    both = sorted(set(probes[PUBLIC]) & set(probes[HOLDOUT]))
-    if both:
-        raise ConformError("probe ids exist in both the public set and the holdout, in: %s" % ", ".join(sorted({area_of(i) for i in both})))
-    spelled = {}
-    for probe_id in probes[PUBLIC] + probes[HOLDOUT]:
-        spelled.setdefault(probe_id.casefold(), set()).add(probe_id)
-    twins = sorted({area_of(probe_id).casefold() for ids in spelled.values() if len(ids) > 1 for probe_id in ids})
-    if twins:
-        raise ConformError("probe ids of the public set and the holdout differ only in case, in: %s" % ", ".join(twins))
+    probes = probe_sets(root, required=mode != "ratchet")
     listed = passing_lists(root, status)
     sets = [PUBLIC, HOLDOUT] if holdout or mode == "ratchet" else [PUBLIC]
     report = Report()
@@ -716,6 +742,21 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     if mode == "plain" and write:
         record(root, report, prefix, sets, quarantine, probes, target_areas)
     return report
+
+
+def without_golden(root):
+    """What `tools/conform --goldens` finds: (how many probes neither quarantine list holds,
+    [(set, id, result, details)] of those that `usable_golden` gives no golden). Looks at no
+    Linux result, so nothing has to be built."""
+    check_layout(root)
+    quarantine = read_quarantine(root)
+    probes = [(kind, probe_id) for kind, ids in probe_sets(root).items() for probe_id in ids if probe_id not in quarantine]
+    lacking = []
+    for kind, probe_id in probes:
+        refused = usable_golden(root, kind, probe_id)[2]
+        if refused:
+            lacking.append((kind, probe_id) + refused)
+    return len(probes), lacking
 
 
 def write_atomically(path, text):

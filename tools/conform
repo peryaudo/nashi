@@ -116,6 +116,14 @@ Usage:
       cannot read the history of a work tree. Builds and judges nothing and writes nothing.
       --ratchet and --gate hold the list to its history too: a line that was removed is a
       problem of the ratchet and a reason the gate is closed.
+  tools/conform --goldens [--root <tree>]
+      The check that every probe can be judged, which `make check` runs whatever the change
+      reaches: every probe of both sets that neither quarantine list holds has a golden of this
+      version of its source, by the rule that answers NO_GOLDEN, and one that is readable and
+      well-formed. Prints each public probe that has none with the reason, and of the holdout
+      the area and a count. Exits 0 when every probe has one, 1 when one has not, 2 when the
+      tree cannot be judged. Builds and runs nothing, looks at no Linux result, and writes
+      nothing.
   tools/conform --fuzz <Module> --check
       The self-check of the module's fuzzer, which --ratchet runs for every module that has a
       fuzz/<Module>/check.py unless it is given --modules: one build, then the tasks
@@ -212,6 +220,7 @@ its commands as children forked from the process that has read the tree, which j
 probes with the same rules and print the same report (tools/comparator/README.md, "One reading").
 """
 import argparse
+import collections
 import contextlib
 import fcntl
 import json
@@ -740,6 +749,29 @@ def target_areas_check(args):
           % (TARGET_AREAS, len(listed), "" if len(listed) == 1 else "s",
              "; the tree is not the top of a git work tree with a commit, so no history holds the list to its lines" if held is None else ""))
     return 1 if removed else 0
+
+
+def goldens_check(args):
+    """The --goldens command. Returns its exit code."""
+    root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    try:
+        total, lacking = judge.without_golden(root)
+    except judge.ConformError as error:
+        print("conform: %s" % one_line(error), file=sys.stderr)
+        return 2
+    except OSError as error:
+        print("conform: the conformance tree cannot be read: %s" % error.strerror, file=sys.stderr)
+        return 2
+    held = collections.Counter()
+    for kind, probe_id, result, details in lacking:
+        if kind == judge.HOLDOUT:
+            held[judge.area_of(probe_id), result] += 1
+        else:
+            print("%s %s: %s" % (result, probe_id, one_line("; ".join(details) or "there is no golden; it needs an oracle run")))
+    for (area, result), number in sorted(held.items()):
+        print("%s %s: %d holdout probe%s" % (result, area, number, "" if number == 1 else "s"))
+    print("conform: %d of %d probes outside the quarantine lists have no golden to be judged by" % (len(lacking), total))
+    return 1 if lacking else 0
 
 
 class AreaRunner(runner.Runner):
@@ -1412,7 +1444,13 @@ def main(argv=None):
     parser.add_argument("--smoke", metavar="FILE", help="with or without --changed: also run the areas this file lists (conformance/SMOKE.txt)")
     parser.add_argument("--area", metavar="MODULE/AREA", help="with --changed: the item's area, held to the overfit rule")
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
+    parser.add_argument("--goldens", action="store_true", help="check that every probe outside the quarantine lists has a golden of its source")
     args = parser.parse_args(argv)
+    if args.goldens:
+        others = [name for name, value in vars(args).items() if name not in ("goldens", "root") and value != parser.get_default(name)]
+        if others:
+            parser.error("--goldens checks the goldens of the tree and nothing else; it takes --root, not --%s" % others[0].replace("_", "-"))
+        return goldens_check(args)
     if args.move_quarantine:
         others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules", "adr",
                                     "changed", "smoke", "area") if getattr(args, name) is not None]
