@@ -661,7 +661,8 @@ let euc = "a\u{3042}\u{FF71}\u{3B1}"
 check(euc.data(using: .japaneseEUC).map { [UInt8]($0) } == [0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1], "Japanese EUC bytes")
 check(String(data: Data([0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1]), encoding: .japaneseEUC) == euc, "Japanese EUC read back")
 check("\u{E9}".data(using: .japaneseEUC) == nil && !"x\u{E9}".canBeConverted(to: .japaneseEUC), "no code set 3 written")
-check("x\u{E9}\u{1F600}".data(using: .japaneseEUC, allowLossyConversion: true).map { [UInt8]($0) } == [0x78, 0x3F, 0x3F], "lossy Japanese EUC")
+// E15 of docs/spec/Foundation/String.md: one substitution per unencodable UTF-16 unit.
+check("x\u{E9}\u{1F600}".data(using: .japaneseEUC, allowLossyConversion: true).map { [UInt8]($0) } == [0x78, 0x3F, 0x3F, 0x3F], "lossy Japanese EUC")
 check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == nil, "code set 3 not read")
 check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC length")
 check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC maximum length")

@@ -961,7 +961,9 @@ Upstream's own code writes no lossy conversion, which the oracle records
 (`docs/spec/Foundation/String.md`, `data_iso_latin1_lossy`), its Mac OS Roman table reads byte
 0x80 as U+00A0 where the simulator reads U+00C4, and its hand-off of Japanese EUC to ICU read
 no input as text on the target (memo, "Engines", and E15).
-`FoundationEssentials/String/StringProtocol+Essentials.swift`, `FoundationEssentials/String/String+IO.swift`.
+
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`,
+`Sources/FoundationEssentials/String/String+IO.swift`.
 
 ### `string-comparison-and-encoding`
 
@@ -971,6 +973,8 @@ uses `Sources/FoundationEssentials/String/String+Comparison.swift` and
 without a locale. `StringPercentEncoding.swift` uses `Sources/FoundationEssentials/URL/URLEncoder.swift`
 and `Sources/FoundationEssentials/URL/URLParser.swift` for percent-encoding, decoding and URL
 character masks. Both are recorded under the row swift-foundation (String comparison).
+
+Files changed: none.
 
 Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
 `Sources/Foundation/StringPercentEncoding.swift`.
