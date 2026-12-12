@@ -17,7 +17,7 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, C8, G5, G12, G13, M3, E8, F4, F5, F6, F9, T4,
+"Answer" or names a golden (in K1 to K5, C4, C8, G5, G12, G13, M3, E8, F4 to F7, F9, T4,
 T13, S3, S7, S8, S9 and B7); everything
 else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
@@ -590,6 +590,13 @@ are in "What the oracle's build refused".
 - C4. `init(bytesNoCopy:length:freeWhenDone:)` with `false` on `NSData`: after a byte of the
   buffer is changed, the object's bytes. Open: the change is seen (no copy, D4), or not.
   The probe frees the buffer after the object is gone.
+  Answer: the change is seen (golden `c4_no_copy_sees_change`). `init(bytesNoCopy:length:)`
+  and the form with `freeWhenDone: true` over a `malloc` buffer of 4 and of 0 bytes hold that
+  length and those bytes (goldens `c4_bytes_no_copy_length_4`, `c4_bytes_no_copy_length_0`,
+  `c4_free_when_done_true_4`, `c4_free_when_done_true_0`). On `NSMutableData`, both forms over
+  the 3 bytes 1, 2, 3 take an append of 8, 9 and then hold the 5 bytes (goldens
+  `c4_bytes_no_copy_length_mutable_append`, `c4_free_when_done_true_mutable_append`). None of
+  these six observes when the buffer is freed.
 - C5. `init(bytesNoCopy:length:deallocator:)` on `NSData`: the block has not run while the
   object lives; after the pool is drained it has run exactly once, its pointer equals the
   buffer's (`Bool`) and its length is the given length. Inputs: 8 bytes; 0 bytes with a valid
@@ -817,6 +824,12 @@ said.
   Answer for `.withoutOverwriting` into a missing directory: it throws `NSCocoaErrorDomain` 4
   with the underlying `NSPOSIXErrorDomain` 2, and the path reads back as `nil` (golden
   `f4_missing_dir_options_without_overwriting`).
+  Answer for `write(to:options:)` with a file URL: with no option and with `.atomic` it does
+  not throw and the 3 bytes read back; an empty object reads back with length 0; one byte over
+  an existing file leaves that byte alone (goldens `f4_url_write_roundtrip`,
+  `f4_url_write_atomic`, `f4_url_write_empty`, `f4_url_write_overwrites`); into a missing
+  directory it throws `NSCocoaErrorDomain` 4 (golden `f5_url_missing_directory`, which does
+  not record the underlying error).
 - F5. `.withoutOverwriting`: onto a missing file (written); onto an existing file: throws,
   domain and code, and the file keeps its old bytes. `[.atomic, .withoutOverwriting]` onto a
   missing file: open: written, throws (domain and code), or the process ends. May end the
@@ -828,6 +841,10 @@ said.
   ("Ended the process"); the probe was removed, and `.atomic` alone onto a missing file is the
   public probe `f5_atomic_missing`, which does not throw and leaves the file with the three
   bytes 1, 2, 3 (golden `f5_atomic_missing`).
+  `write(to:options: .withoutOverwriting)` with a file URL: onto a missing file it writes
+  (golden `f5_url_without_overwriting_missing`); onto an existing file it throws
+  `NSCocoaErrorDomain` 516 and the file keeps its bytes (golden
+  `f5_url_without_overwriting_existing`, which does not record the underlying error).
 - F6. Reading a missing file: `init(contentsOfFile:)` and `init(contentsOf:)` answer `nil`;
   the forms with `options` throw: domain and code, and those of the underlying error.
   Reading a directory: the same readings. Reading with the empty path `""`: `nil`, and what
@@ -841,6 +858,12 @@ said.
 - F7. The reading options: `.mappedIfSafe`, `.alwaysMapped`, `.uncached`, and the first two
   together, on a file of 5 bytes and on a file of 100000 bytes: the bytes equal those
   written (length, first and last byte, sum).
+  Answer for `init(contentsOf:options:)` with a file URL: with no option, `.mappedIfSafe`,
+  `.alwaysMapped` and `.uncached`, each alone, a file of 5 bytes reads back whole (goldens
+  `f7_url_read_default_5`, `f7_url_read_mapped_if_safe_5`, `f7_url_read_always_mapped_5`,
+  `f7_url_read_uncached_5`), and an empty file reads as an object of length 0 (golden
+  `f7_url_read_empty_file`). `f7_url_write_then_read` (6 bytes written and read by one URL)
+  has no golden; it answers nothing yet.
 - F8. What is read is immutable or not: `NSData(contentsOfFile:)` cast with
   `as? NSMutableData` is `nil`, or not; `NSMutableData(contentsOfFile:)` is mutable (C10).
 - F9. The protection options on a missing file, each alone: `noFileProtection`,
@@ -1228,7 +1251,7 @@ S5, B6) did not end it and have goldens.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 182 compile probes the
-  `api-docs` entries name, and 575 probes of the items above (757 in all). The oracle's first
+  `api-docs` entries name, and 594 probes of the items above (776 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
@@ -1243,13 +1266,15 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   bridged receivers); the oracle's fourth run answered all ten. After that run the area gained the fifteen `s5_bound_`
   probes and four H3 probes (`h3_empty_vs_one_zero`, `h3_empty_vs_two_zeros`,
   `h3_one_zero_vs_two_zeros`, `h3_mutable_zero_append_nonempty`); the oracle's fifth run
-  answered the fifteen `s5_bound_` probes and its sixth run the four H3 probes. Each probe's name begins with the
+  answered the fifteen `s5_bound_` probes and its sixth run the four H3 probes. After the sixth run the area gained six probes of C4 and thirteen
+  of F4, F5 and F7 with a file URL; the oracle's seventh run answered all of them but
+  `f7_url_write_then_read`, which has no golden. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
   inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
   section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
-  of K8), C (25), G (85), Q (21), H (25), M (43), E (53), F (56), O (32), T (84), S (72),
+  of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
   B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
@@ -1261,8 +1286,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   two open answers apart. G5's stop flag is set on an `NSMutableData` built by three appends,
   the receiver most likely to be held in more than one region; the number of calls is recorded
   whatever the layout.
-- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.55% of
-  the 941 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
+- The holdout, in `conformance/holdout/Foundation/ValueClasses/`, holds 184 probes (19.17% of
+  the 960 probe files of both sets): 54 compile probes that reach a declaration in another form than its public compile probe
   (an unapplied reference, a key path, an option-set literal, an existential metatype), and 130
   probes of the groups K (1), C (8), G (18), Q (8), H (7), M (14), E (13), F (13), O (3),
   T (18), S (9), B (13), R (2) and X (3). Each holdout probe has a public probe that observes the
