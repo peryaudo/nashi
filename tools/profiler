@@ -14,9 +14,7 @@ Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." repl
                                                         harness/agent-run started (its first line names
                                                         its agent; the sessions of one item are one loop)
   <session>/subagents/workflows/wf_<run>/agent-<id>.jsonl   an agent of one workflow run
-  <session>/subagents/agent-<id>.jsonl                  an agent the supervisor started itself, outside a
-                                                        workflow (the planner, a one-off runner): counted in
-                                                        the supervisor's row
+  <session>/subagents/agent-<id>.jsonl                  a direct subagent of the supervisor, outside a workflow
   agent-<id>.meta.json beside each gives "agentType".
 
 Codex sessions (--codex-dir, by default $CODEX_HOME/sessions or ~/.codex/sessions):
@@ -35,6 +33,11 @@ by harness/run-flow. The commands of a flow (first build, oracle request, land) 
 of any agent: each `shell start` line to its `shell end` line is counted for the role "flow" of the
 item's loop, by COMMANDS; harness/land is split into build and test by the "phases" seconds of the
 `land ` line the driver logs when the command's last JSON line carries them.
+
+The dispatcher starts the planner through harness/agent-run. The planner row counts every
+nashi-planner session, including Codex sessions without an item and older Claude subagents.
+The console row counts supervisor sessions and their other direct subagents. Both rows cover
+the time since the oldest loop in Totals, or all sessions when there are no loops.
 
 A loop is one item: the sessions that harness/agent-run started for it and the commands of its
 flows. Before ADR-0101 a loop was one workflow run: the directory wf_<run> groups its agents (verified on this host), so
@@ -497,6 +500,8 @@ class Profiler:
         running = last is not None and now - last < RUNNING_S
         start = max(first, since) if first and since else first
         end = now if running else last
+        if since is not None and end is not None and end < since:
+            start = end = None
         return {"name": name, "times": times, "models": models, "expiries": expiries, "start": start,
                 "end": end, "running": running, "wall": (end - start) if start and end else 0,
                 "by_role": by_role, "by_cost": by_cost, "role_cost": role_cost,
@@ -512,21 +517,20 @@ class Profiler:
                 self.agents.setdefault(path, CodexAgent(path, ROOT)).read(self.owners)
             for path in sorted(glob.glob(os.path.join(self.state, "runs", "*", "log")) + glob.glob(os.path.join(self.state, "history", "*", "log"))) if self.state else []:
                 self.agents.setdefault(path, FlowLog(path)).read(self.owners)
-            groups, sessions = {}, []
+            groups, planners, console = {}, [], []
             for path, a in self.agents.items():
                 rel = os.path.relpath(path, self.projects).split(os.sep)
-                if isinstance(a, (CodexAgent, FlowLog)):
-                    if a.item and a.first and (isinstance(a, FlowLog) or a.role != "unknown-codex"):
-                        groups.setdefault(a.item, []).append(a)  # a Codex session or the flow's own commands
-                elif len(rel) == 1 and a.role != "supervisor" and a.item:
-                    groups.setdefault(a.item, []).append(a)  # the sessions of one item's flow
-                elif len(rel) == 1:
-                    sessions.append(a)
+                if a.role == "nashi-planner":
+                    planners.append(a)
+                elif a.role in ("supervisor", "nashi-supervisor"):
+                    console.append(a)
+                elif isinstance(a, (CodexAgent, FlowLog)) or len(rel) == 1:
+                    if a.item and a.first and a.role != "unknown-codex":
+                        groups.setdefault(a.item, []).append(a)
                 elif "workflows" in rel:
                     groups.setdefault(rel[rel.index("workflows") + 1], []).append(a)
                 else:
-                    # An agent the supervisor started itself (the planner, a one-off runner) belongs to it.
-                    sessions.append(a)
+                    console.append(a)
             loops = []
             for run, agents in groups.items():
                 item = next((a.item for a in agents if a.item), None)
@@ -553,10 +557,10 @@ class Profiler:
                     for k, v in row.items():
                         mine[k] += v
             total["util"] = self.machine.average(since, now) if since else None
-            supervisor = self.summary("supervisor and the agents it starts itself (since the oldest loop shown)",
-                                      sessions, now, since)
-            return {"now": now, "total": total, "supervisor": supervisor, "loops": loops[:100],
-                    "machine": self.machine.series()}
+            return {"now": now, "total": total,
+                    "planner": self.summary("planner (started by the dispatcher)", planners, now, since),
+                    "console": self.summary("console (supervisor session)", console, now, since),
+                    "loops": loops[:100], "machine": self.machine.series()}
 
 
 PAGE = r"""<!DOCTYPE html>
@@ -577,7 +581,9 @@ svg{display:block;width:100%}
 A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
 <h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
 <div class="row"><svg id="strip" viewBox="0 0 1000 90" preserveAspectRatio="none" height="90"></svg></div>
-<h2>Totals</h2><div id="total"></div>
+<h2>Totals</h2>
+<div class="dim">Planner and console totals begin with the oldest loop counted here. With no loops, they include all sessions.</div>
+<div id="total"></div>
 <h2>Loops, most recent first</h2><div id="loops"></div>
 <script>
 const CATS={llm:["LLM generation","#4c78a8"],wait:["Usage-limit wait","#d62728"],build:["Build","#f2a33a"],
@@ -655,7 +661,7 @@ const OPEN=new Set();
 document.addEventListener("toggle",e=>{const k=e.target.dataset&&e.target.dataset.k;if(k!==undefined)e.target.open?OPEN.add(k):OPEN.delete(k)},true);
 async function tick(){
   try{const d=await (await fetch("/api/data")).json();strip(d);
-    document.getElementById("total").innerHTML=row(d.total)+row(d.supervisor);
+    document.getElementById("total").innerHTML=row(d.total)+row(d.planner)+row(d.console);
     document.getElementById("loops").innerHTML=d.loops.map(row).join("")||'<div class="dim">no loop yet</div>';
   }catch(e){}
   setTimeout(tick,5000)}

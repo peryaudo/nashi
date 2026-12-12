@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of what tools/profiler counts for a loop since ADR-0101, run by `make check`: the worker
+"""Tests of tools/profiler loop, planner and console totals, run by `make check`: the worker
 sessions harness/agent-run starts (Claude Code's transcripts and Codex's rollout files) and the
 commands harness/run-flow runs itself (its log), each from files written here in the shape the
 programs write them (the Codex lines are cut from a rollout of codex-cli 0.177.1)."""
@@ -10,6 +10,7 @@ import os
 import tempfile
 import unittest
 from importlib.machinery import SourceFileLoader
+from unittest.mock import patch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 ITEM = "Foundation/Demo"
@@ -181,7 +182,66 @@ class Sources(unittest.TestCase):
         loop = data["loops"][0]
         self.assertEqual(loop["by_role"], {"nashi-implementer": 80, "flow": 20, "nashi-reviewer": 10})
         self.assertEqual(sorted(loop["models"]), ["astra", "opus"])
-        self.assertEqual(data["supervisor"]["by_role"], {"supervisor": 5})
+        self.assertEqual(data["console"]["by_role"], {"supervisor": 5})
+        self.assertEqual(data["planner"]["by_role"], {})
+
+    def test_planner_and_console_count_separate_sessions_since_the_oldest_recent_loop(self):
+        def claude(name, role, start, end, task="Start."):
+            path = os.path.join(self.projects, name)
+            lines = []
+            if "/subagents/" in name:
+                write(path + ".meta.json", [{"agentType": role}])
+            else:
+                lines.append({"type": "agent-setting", "agentSetting": role, "sessionId": name})
+            write(path + ".jsonl", lines + [
+                {"type": "user", "timestamp": stamp(start), "message": {"role": "user", "content": task}},
+                {"type": "assistant", "timestamp": stamp(end), "message": {"id": name, "model": "claude-opus-5-5",
+                                                                          "content": [], "usage": {"input_tokens": 10}}},
+            ])
+
+        claude("review", "nashi-reviewer", 10, 20, "Review.\nITEM: " + ITEM)
+        claude("plan", "nashi-planner", 10, 16)
+        claude("console", "nashi-supervisor", 5, 15)
+        claude("console/subagents/agent-plan", "nashi-planner", 0, 13)
+        claude("console/subagents/agent-run", "nashi-runner", 17, 21)
+        data = self.data()
+        self.assertNotIn("supervisor", data)
+        self.assertNotIn("dispatcher", data)
+        self.assertEqual(data["total"]["by_role"], {"nashi-reviewer": 10})
+        planner, console = data["planner"], data["console"]
+        self.assertEqual(planner["name"], "planner (started by the dispatcher)")
+        self.assertEqual(console["name"], "console (supervisor session)")
+        self.assertEqual(planner["by_role"], {"nashi-planner": 9})
+        self.assertEqual(console["by_role"], {"supervisor": 5, "nashi-runner": 4})
+        for row in (planner, console):
+            self.assertEqual(row["start"], self.module.epoch(stamp(10)))
+            self.assertEqual(row["models"]["opus"]["requests"], 1)
+
+    def test_planner_that_ended_before_the_recent_loops_has_an_empty_row(self):
+        write(os.path.join(self.codex, "rollout-plan.jsonl"), rollout(self.module.ROOT, "# Your role (nashi-planner)"))
+        for item, start in (("old", 0), ("recent", 100)):
+            write(os.path.join(self.state, "runs", item, "log"), [
+                "%s run fix %s" % (stamp(start), json.dumps({"id": item})),
+            ])
+        self.module.RECENT = 1
+        with patch.object(self.module.time, "time", return_value=self.module.epoch(stamp(600))):
+            data = self.data()
+        self.assertEqual([loop["name"] for loop in data["loops"]], ["recent", "old"])
+        planner = data["planner"]
+        self.assertEqual(planner["by_role"], {})
+        self.assertEqual(planner["models"], {})
+        self.assertEqual((planner["start"], planner["end"], planner["wall"]), (None, None, 0))
+
+    def test_codex_planner_counts_with_or_without_an_item(self):
+        for suffix in ("", "ITEM: " + ITEM):
+            with self.subTest(suffix=suffix):
+                task = "# Your role (nashi-planner)\n\nPlan.\n" + suffix
+                write(os.path.join(self.codex, "rollout-plan.jsonl"), rollout(self.module.ROOT, task))
+                data = self.data()
+                self.assertEqual(data["loops"], [])
+                self.assertEqual(data["console"]["by_role"], {})
+                self.assertEqual(data["planner"]["by_role"], {"nashi-planner": 80})
+                self.assertEqual(data["planner"]["models"]["astra"]["requests"], 2)
 
 
 if __name__ == "__main__":
