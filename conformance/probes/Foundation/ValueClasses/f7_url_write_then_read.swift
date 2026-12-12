@@ -48,6 +48,6 @@ func probe_Foundation_ValueClasses_f7_url_write_then_read(_ r: Recorder) {
     } catch { thrown = error }
     recordError(r, thrown)
     r.record("bytes", back.map { bytes($0) })
-    r.record("equal", back.map { $0.isEqual(to: src) })
+    r.record("equal", back.map { $0.isEqual(to: src as Data) })
     try? FileManager.default.removeItem(atPath: dir)
 }
