@@ -5,7 +5,8 @@ The Linux side of a probe (PROMPT.md §7.1): the same sources the oracle builds 
 are built here against Nashi and run, and each probe gets the result document the comparator
 judges against its golden. `tools/conform` starts the runner; nothing else does.
 
-This file is the one statement of what the runner shares with anything else (RULEBOOK R51): what
+This file is the one statement of what the runner shares with anything else
+(`.claude/agents/nashi-implementer.md` R51): what
 `tools/conform` may expect of a run, and the protocol between `runner.py` and the host. What it
 does not state is cited: the result document and where a result lies are the contract of
 `tools/comparator/README.md` ("Documents", "Where things are"), `schema` 1; the table of probes is
@@ -538,7 +539,7 @@ outside the filter that does not compile costs it no build. Everything else of "
 is as it is; the table, the token, and the host are of that stage.
 
 The gate (`--gate --holdout --filter <Module>/<Area>`) is no such run. Its filter names the area
-it judges, and it exits 0 only if the ratchet holds (PROMPT_AMENDMENTS item 14), which is over
+it judges, and it exits 0 only if the ratchet holds, which is over
 every listed probe: it builds and runs every probe, whoever asks for it, from the run the ratchet
 of `make check` made in the same session or from a run of its own ("Sessions"); with `--modules`
 it is as "Modules" says.
@@ -655,7 +656,7 @@ and then begun with `[...]`.
 ## What is written, and where
 
 Everything that can name or quote a holdout probe is written below
-`.build/conform/conformance/holdout/`, a path the hooks close to implementers (RULEBOOK R56), and
+`.build/conform/conformance/holdout/`, a path the hooks close to implementers (PROMPT.md §7.4), and
 nowhere else. Standard error names a holdout probe only as "a holdout probe of `<Module>/<Area>`".
 
 | Path | Content |
@@ -743,7 +744,7 @@ makes the plan's time zone the `TZ` of its own process, which Foundation reads w
 asked for the current time zone, and runs nothing when its current time zone is then
 another one. No public API sets the default locale, and the Foundation of the stock toolchain
 has a fixed one, so the locale is journaled and not required: a probe that depends on the
-default locale (RULEBOOK R20 forbids it) fails by comparison with its golden.
+default locale (PROMPT.md §7.1 forbids it) fails by comparison with its golden.
 
 ## Journal
 
@@ -805,8 +806,8 @@ library, since the target has none of `FileHandle`, `NSLock`, `Thread`, `Dispatc
 
 ## Not here yet
 
-- No probe of `conformance/` is built or judged for the Nashi target (PROMPT.md §6.3,
-  PROMPT_AMENDMENTS item 31): every result of a run is one of tools/build's first step, and
+- No probe of `conformance/` is built or judged for the Nashi target (PROMPT.md §6.3):
+  every result of a run is one of tools/build's first step, and
   the third step runs the self-probes only. The areas of `conformance/TARGET_AREAS.txt` are
   `M4/probe-stage-on-target`.
 - ProbeKit's sets beside the core and the run-loop set (`../README.md`, "Source sets") are not

@@ -929,7 +929,8 @@ class QuotedRoot(DaemonCase):
 
 
 class Starting(DaemonCase):
-    """A daemon that cannot start is a failure of the machinery (RULEBOOK R54), not a Mac that is away."""
+    """A daemon that cannot start is a failure of the machinery
+    (.claude/agents/nashi-implementer.md R54), not a Mac that is away."""
 
     def results(self):
         directory = os.path.join(self.main, "oracle", "results")

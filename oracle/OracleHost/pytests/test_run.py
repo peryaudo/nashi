@@ -453,7 +453,7 @@ class ProbesThatFail(OracleRunCase):
         self.assertEqual(len(builds), 3)
         last = [os.path.basename(a) for a in builds[2]["args"] if "/stage/conformance/" in a]
         self.assertEqual(last, ["b_right.swift"])
-        # The run names a holdout probe, so the table that lists it is kept in the holdout's directory (RULEBOOK R56).
+        # The run names a holdout probe, so the table that lists it is kept in the holdout's directory (PROMPT.md §7.4).
         self.assertFalse(os.path.lexists(os.path.join(self.work, "stage")))
         with open(os.path.join(self.work, "conformance", HELD, "stage", "RegisteredProbes.swift")) as f:
             table = f.read()
@@ -1318,7 +1318,7 @@ def load_source(name, path):
 
 
 class HeldApart(OracleRunCase):
-    """RULEBOOK R56: what a run says of a holdout probe is in files below a path the hooks keep
+    """PROMPT.md §7.4: what a run says of a holdout probe is in files below a path the hooks keep
     implementers from reading; everything else has the failed areas and that path. README
     "Holdout probes" states the three places this holds for only once the oracle daemon and the
     comparator read them elsewhere: standard output, the screenshots, and a line of quarantine.txt."""
@@ -1568,8 +1568,9 @@ class HeldApart(OracleRunCase):
 
 
 class LeftOver(OracleRunCase):
-    """RULEBOOK R57: what an earlier run left is replaced or removed by the run that owns it, or
-    the run fails naming it; a golden and a quarantine line are named and never changed."""
+    """.claude/agents/nashi-implementer.md R57: what an earlier run left is replaced or removed
+    by the run that owns it, or the run fails naming it; a golden and a quarantine line are named and
+    never changed."""
 
     def leave(self, relative, body="left by an earlier run"):
         path = os.path.join(self.work, relative)

@@ -6,7 +6,8 @@ job takes probes of a worktree to the Mac, has `oracle/run.sh` run them there (ย
 goldens and quarantine lines into that worktree, and moves the screenshots to the bucket (ยง7.8).
 `harness/oracle-request <probe-id>...` queues such a job and waits for its result.
 
-This file is the one statement of what the daemon shares with its requesters (RULEBOOK R51): the
+This file is the one statement of what the daemon shares with its requesters
+(`.claude/agents/nashi-implementer.md` R51): the
 job, the result, and the exit statuses. Each has a number that rises with every incompatible
 change. What the daemon shares with the Mac side (the command line, exit statuses, and report of
 `oracle/run.sh`) is stated in `oracle/OracleHost/README.md`; the result document, the place of a

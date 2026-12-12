@@ -413,7 +413,7 @@ class Filtered(CommandCase):
                 self.assertEqual(len(self.tree.gateway_calls()), before + 1)
                 self.assertNotIn("Else", out + errors)
         # The gate is no run under a filter: outside every session too it holds every listed
-        # probe to passing (PROMPT_AMENDMENTS item 14), after those runs and what they kept.
+        # probe to passing, after those runs and what they kept.
         del self.calls[:]
         status, out, errors = self.conform(*self.GATE)
         self.assertEqual(status, 1, out + errors)
@@ -481,7 +481,7 @@ class Filtered(CommandCase):
         self.assertEqual(status, 0, out + errors)
 
     def test_the_gate_takes_every_probe_and_every_listed_probe_whoever_asks_for_it(self):
-        # The gate exits 0 only if the ratchet holds (PROMPT_AMENDMENTS item 14), and the
+        # The gate exits 0 only if the ratchet holds, and the
         # ratchet is over every listed probe: its filter names the area it judges and narrows
         # neither the build nor the lists, in the session of the merge queue and outside it.
         for conform in (self.conform, self.in_session):

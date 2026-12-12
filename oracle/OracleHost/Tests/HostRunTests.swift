@@ -101,8 +101,9 @@ final class HostPlanTests: XCTestCase {
         }
     }
 
-    // RULEBOOK R58: the kind of every value of the plan is decided from the JSON text, so a
-    // boolean, a number, and a string are never taken for one another, on the Mac or on Linux.
+    // .claude/agents/nashi-implementer.md R58: the kind of every value of the plan is decided
+    // from the JSON text, so a boolean, a number, and a string are never taken for one another, on
+    // the Mac or on Linux.
 
     /// The text of a plan in which `member` has the JSON value `value`; with `inProbe`, the member
     /// is one of the plan's one probe.

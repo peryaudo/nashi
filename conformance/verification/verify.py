@@ -16,7 +16,7 @@ runs them after the ratchet and fails on (b) and (c).
 
 Everything written here lies below `.build/conform/conformance/holdout/verification/`, a path
 the hooks close to implementers, and is removed again; of a holdout probe only counts and the
-names of areas are reported (RULEBOOK R56).
+names of areas are reported (PROMPT.md §7.4).
 """
 import decimal
 import hashlib

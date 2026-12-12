@@ -68,7 +68,8 @@ SELFTEST = "NASHI_CONFORM_SELFTEST"
 SESSION = "NASHI_CONFORM_SESSION"
 SESSION_NAME = re.compile(r"[0-9a-f]{16,64}\Z")
 # 2: the key holds whether the host's hash seed was pinned; a record of format 1 was made by a
-# host whose seed nothing pinned, and is never judged again (ADR-0056, RULEBOOK R57).
+# host whose seed nothing pinned, and is never judged again (ADR-0056,
+# .claude/agents/nashi-implementer.md R57).
 SESSION_FORMAT = 2
 # Swift's hash seed is random in every process unless this is 1, and the toolchain's Foundation
 # answers some lookups by it (ADR-0056): the host runs with it set, like TZ and LANG.
@@ -1031,9 +1032,10 @@ class Runner:
         """The targets of Package.swift a probe may be compiled against: those the target at the
         stage depends on, directly or not, each with its directory and with the targets it
         depends on in turn, directly or not. SwiftPM reads the manifest (`swift package
-        dump-package`); its text is never scanned (RULEBOOK R50). None when that cannot be
-        told (no manifest, no answer of SwiftPM, no target at the stage): every probe is then
-        taken to be compiled against all of the package, which costs builds and decides nothing."""
+        dump-package`); its text is never scanned (.claude/agents/nashi-implementer.md
+        R50). None when that cannot be told (no manifest, no answer of SwiftPM, no target at the
+        stage): every probe is then taken to be compiled against all of the package, which costs
+        builds and decides nothing."""
         if self.targets == ():
             # Asked once in a run, and said once when it cannot be told.
             self.targets = self.read_targets()

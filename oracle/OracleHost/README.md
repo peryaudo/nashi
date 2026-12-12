@@ -6,7 +6,8 @@ app of our own that holds ProbeKit, the registration table, and the probes asked
 the iOS simulator, and turns what the probes recorded into goldens. Only the oracle daemon starts
 it (PROMPT.md §4.5).
 
-This file is the one statement of what the run shares with anything else (RULEBOOK R51): the
+This file is the one statement of what the run shares with anything else
+(`.claude/agents/nashi-implementer.md` R51): the
 command line, exit statuses, and report, for the oracle daemon; the plan, journal, and output, for
 the host app and `run.py`. Each has a number that rises with every incompatible change, in the same
 unit of work as the code. The result document, the place of a golden, and the line format of
@@ -165,7 +166,7 @@ A run names the holdout when one of these holds:
   replaced by its golden ("What is written").
 
 Such a run keeps everything that names or quotes a holdout probe below `<work>/conformance/holdout/`,
-a path the hooks keep implementers from reading (PROMPT.md §7.4, RULEBOOK R56): the whole report,
+a path the hooks keep implementers from reading (PROMPT.md §7.4): the whole report,
 the logs, the staged sources, the table, and the build. `<work>/report.json` and standard error
 then say of the holdout only which areas have a holdout probe without a golden and where the whole
 report is ("Report").
@@ -279,7 +280,7 @@ line `[...]`; the first line of an `error` that names what an earlier run left i
   holdout probe, `<work>/conformance/holdout/` with `logs/`, `build/`, `stage/`, and `report.json`
   in it, and `<work>/report.json`.
 
-What an earlier run left (RULEBOOK R57):
+What an earlier run left (`.claude/agents/nashi-implementer.md` R57):
 
 - Below `--work`: `report.json`, a `report.json.tmp` or `report.json.<n>.tmp` that a run left
   unfinished, `logs`, `shots`, `build`, `stage`, and `conformance/holdout` are removed when the
@@ -375,7 +376,8 @@ any of these places is refused: `true` is not the number 1, `"1"` is not a numbe
 string, and `null` is none of them. The host takes each value's kind from the JSON text with
 `JSONDecoder`, asking for a `Bool`, a `String`, or a `Double` and taking what it is given, and not
 from the type or the casts of what `JSONSerialization` returns, which differ between Darwin's
-Foundation and swift-corelibs-foundation (RULEBOOK R58). `run.py` holds the result document's `schema` to the
+Foundation and swift-corelibs-foundation (`.claude/agents/nashi-implementer.md` R58).
+`run.py` holds the result document's `schema` to the
 integer 1 in the same way: `true`, `1.0`, and `"1"` are not it.
 
 The app is launched with `-AppleLocale <locale> -AppleLanguages (<language>)` and with the

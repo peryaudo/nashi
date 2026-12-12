@@ -83,7 +83,7 @@ class Stop(Exception):
 
 
 class Held:
-    """What the run has to keep apart (RULEBOOK R56): the holdout probes it was asked for, the
+    """What the run has to keep apart (PROMPT.md §7.4): the holdout probes it was asked for, the
     areas of holdout probes that an argument it refused names, and whether anything else it has
     to say names the holdout. True when there is any of it."""
 

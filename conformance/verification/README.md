@@ -39,7 +39,7 @@ quarantined, is a state §7.2 defines and the gates already handle; `make check`
 ## (b) Ten broken implementations
 
 Before M2 the implementation a Foundation probe observes on Linux is the stock toolchain's
-(PROMPT.md §6.3, PROMPT_AMENDMENTS item 24), which is not ours to break, and nothing under
+(PROMPT.md §6.3), which is not ours to break, and nothing under
 `Sources/` can change what a probe records. A broken implementation reaches the judges only as
 what it makes a probe record, so that is where each one is made: the result document of every
 passing probe the break applies to is replaced by the document the broken implementation would
@@ -106,7 +106,7 @@ close to implementers, and removed when the verification ends; what an earlier o
 replaced, and a symbolic link or a file in the way stops the verification with status 4. A
 verification that breaks nothing (no probe passes) writes nothing and removes nothing. Under
 `--ratchet` and `--verify-judges` it runs while `tools/conform` holds the runner's lock. Of a
-holdout probe only counts and the names of areas are printed (RULEBOOK R56).
+holdout probe only counts and the names of areas are printed (PROMPT.md §7.4).
 
 ## Tests
 

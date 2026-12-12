@@ -1119,8 +1119,8 @@ class Build(RunnerCase):
 
 class EarlierExclusions(RunnerCase):
     """What becomes of the probes an earlier run left out when anything has changed since
-    (RULEBOOK R57): each is tried again, none is left out before a build of the run has named
-    it, and the builds that try them are few."""
+    (.claude/agents/nashi-implementer.md R57): each is tried again, none is left out before a
+    build of the run has named it, and the builds that try them are few."""
 
     def staged(self, call):
         """The probes of Mod/Area a build was asked for: those staged first, and the others."""
@@ -1573,7 +1573,8 @@ class Scope(RunnerCase):
 
 
 class ResultEntries(RunnerCase):
-    """What the runner does with each kind of entry where it keeps a result (RULEBOOK R49)."""
+    """What the runner does with each kind of entry where it keeps a result
+    (.claude/agents/nashi-implementer.md R49)."""
 
     def setUp(self):
         RunnerCase.setUp(self)
@@ -1634,7 +1635,7 @@ class ResultEntries(RunnerCase):
 
 
 class Holdout(RunnerCase):
-    """Nothing that names or quotes a holdout probe leaves the sealed directory (RULEBOOK R56)."""
+    """Nothing that names or quotes a holdout probe leaves the sealed directory (PROMPT.md §7.4)."""
 
     def setUp(self):
         RunnerCase.setUp(self)
