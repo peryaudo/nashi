@@ -153,9 +153,6 @@ async function carrierAreas(phase) {
   return valid ? answer : { reason: 'exit 0 with an answer that is not {sources, listed}' }
 }
 
-// One budget across Work, probe repairs, review findings and landing retries. A refusal also
-// needs a fresh session, so it costs a turn just like a completed command.
-let cappedRemaining = 2
 async function implement(task, phase, afterProbes = false) {
   const findings = []
   let prompt = task
@@ -166,8 +163,6 @@ async function implement(task, phase, afterProbes = false) {
     const command = done.cappedCommand
     if (command === undefined || command === '') break
     if (typeof command !== 'string' || !command.trim()) return result('stuck', 'invalid capped command')
-    if (!cappedRemaining) return result('stuck', 'capped command limit reached before another command could run')
-    cappedRemaining--
     const ran = await shell({ name: `${slug}-${++step}`, dir: wt, command, phase, asImplementer: true })
     const outcome = ran.refusal ? `refused by the hook, did not run:\n${ran.refusal}` : `exit ${ran.exit}\n${ran.tail}`
     prompt = `${task}\nContinue from the previous implementer's work. Use the result below to finish the task and fix any failure. Respect any hook refusal.\nCapped command: ${JSON.stringify(command)}\n${outcome}`

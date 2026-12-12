@@ -485,20 +485,25 @@ sys.exit(3)
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "implementer"])
         self.assertIn("exit 13\nbroken\n", self.calls()[1]["task"])
 
-    def test_limit_spans_probe_repair_and_stops_before_an_unseen_command(self):
-        turns = [{"cappedCommand": "echo first", "probeFindings": ["repair needed"]}, {},
-                 {"cappedCommand": "echo second; exit 7"}, {"cappedCommand": 'touch "$NASHI_RUN_DIR/third"'}]
+    def test_five_commands_reach_fresh_implementers_across_probe_repair_before_review_and_landing(self):
+        outcomes = [("first", 0), ("second", 7), ("third", 0), ("fourth", 3), ("fifth", 0)]
+        turns = [{"cappedCommand": f'echo {name} | tee -a "$NASHI_RUN_DIR/commands"; exit {code}'}
+                 for name, code in outcomes]
+        turns[0]["probeFindings"] = ["repair needed"]
+        turns.insert(1, {})  # Finish the first implementation and send its findings to the author.
         self.scenario({"implementer": {"turns": turns}})
         result = self.flow("fix", ARGS)
-        self.assert_stopped_before_review(result)
-        self.assertIn("capped command limit", result["reason"])
-        self.assertFalse((self.run_dir / "third").exists())
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(result["reason"], git(self.root, "rev-parse", "--short", "main").strip())
+        self.assertEqual((self.run_dir / "commands").read_text().splitlines(), [name for name, _ in outcomes])
         calls = self.calls()
         self.assertEqual([c["role"] for c in calls],
-                         ["implementer", "implementer", "probe-author", "implementer", "implementer"])
-        self.assertIn("exit 0\nfirst\n", calls[1]["task"])
-        self.assertIn("repair needed", calls[2]["task"])
-        self.assertIn("exit 7\nsecond\n", calls[4]["task"])
+                         ["implementer", "implementer", "probe-author"] + ["implementer"] * 5 + ["reviewer"])
+        self.assertIn('["repair needed"]', calls[2]["task"].splitlines())
+        for index, (name, code) in zip((1, 4, 5, 6, 7), outcomes, strict=True):
+            self.assertIn(f"\nexit {code}\n{name}\n", calls[index]["task"])
+        log = (self.run_dir / "log").read_text()
+        self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
 
 class LandingTest(Scratch):
