@@ -10,7 +10,18 @@ struct JapaneseTable {
     private var written: [UInt16: [UInt8]] = [:]
 
     static let shiftJIS = JapaneseTable(decoding: shiftJISDecodingText, encoding: shiftJISEncodingText)
-    static let japaneseEUC = JapaneseTable(decoding: japaneseEUCDecodingText, encoding: japaneseEUCEncodingText)
+    static let japaneseEUC: JapaneseTable = {
+        var table = JapaneseTable(decoding: japaneseEUCDecodingText, encoding: japaneseEUCEncodingText)
+        // E15: the JIS rows ignore the trail's high bit. The other two rows use all 256 trails.
+        for (code, unit) in table.pairs {
+            table.pairs[code & ~0x80] = unit
+        }
+        for trail in UInt16(0)...0xFF {
+            table.pairs[0x8E00 | trail] = 0xFEC0 + trail
+            table.pairs[0xA000 | trail] = 0x00A9
+        }
+        return table
+    }()
 
     private init(decoding: String, encoding: String) {
         for line in decoding.split(separator: "\n") {

@@ -609,7 +609,7 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 634 probes (495 when the area was first written; the later ones record
+The public set has 654 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, the input classes the
 holdout covered alone, and the localized format conversions listed above). Every one of the 41
 entries has one compile
@@ -760,7 +760,7 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   others, Windows Latin 1 among them),
   `canBeConverted`; Windows Latin 1 from the tables of `CFBuiltinConverters.c`; Shift JIS and
   Japanese EUC by the tables the oracle recorded whole (E15), so Japanese EUC writes ASCII,
-  JIS X 0201 kana and JIS X 0208 (E13) and reads no byte 0x8F (E14); the encodings
+  JIS X 0201 kana and JIS X 0208 (E13) and rejects 0x8F as a lead byte (E14, E15). The encodings
   of one byte per character compose a letter with its marks where that gives one character of
   the encoding. swift-foundation hands what it has no code for to
   `_cfStringEncodingConvert` and `_cfMakeStringFromBytes`, which Nashi's `Foundation` replaces
@@ -896,23 +896,36 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `""` (`maximumLengthOfBytes_euc_jp`), three times the UTF-16 length, where the simulator
   contradicts the default of 1 of `CFStringGetMaximumSizeForEncoding`. Nashi takes these answers:
   code set 2 is written and read, code set 3 is not read, and the factor is 3.
-- E15. Shift JIS and Japanese EUC whole: Oracle answers: what every byte reads as alone
-  (`shift_jis_decode_single_bytes`, `euc_jp_decode_single_bytes`), what every lead byte with
-  every trail byte reads as (`shift_jis_decode_pairs_lead_81_9f`, `_lead_e0_fc`;
-  `euc_jp_decode_pairs_lead_8e`, `_lead_a1_cf`, `_lead_d0_fe`; and every lead 0x00 to 0xFF with every
-  trail 0x00 to 0xFF, `shift_jis_decode_pairs_full_*`, `euc_jp_decode_pairs_full_*`; with 0x8F before them, nil for
-  every pair, `euc_jp_decode_code_set_3_lead_a1_cf`, `_lead_d0_fe`), and the bytes each scalar of
-  U+0000 to U+FFFF is written as, or that it is not written (`shift_jis_encode_scalars_*`,
-  `euc_jp_encode_scalars_*`). ICU's converters do not give these tables (Shift JIS: bytes 0x1A,
-  0x1C and 0x7F, the pairs with trail 0x7F, and lead 0x85), and the two directions are not
-  inverse to each other (Shift JIS writes U+00A2 as 81 91, which reads as U+FFE0; Japanese EUC
-  reads 8E 80 as U+FF40 and writes U+FF40 as A1 AE), so Nashi holds each table whole
-  (`Sources/Foundation/String/StringJapaneseTables.swift`, made from these goldens). A lossy
-  conversion writes one `?` for each UTF-16 code unit the table does not write, two for a
-  character outside the BMP (`data_lossy_shift_jis`, `data_lossy_euc_jp`: `x\u{1F600}y` gives
-  78 3F 3F 79). Bytes read as text from the start: a byte that reads as a character alone is that
-  character, any other starts a pair with the byte after it, and a byte or pair with no character
-  makes the result nil (`init_data_shift_jis_extensions`, `init_data_euc_jp_code_set_3`).
+- E15. Shift JIS and Japanese EUC. The oracle recorded all single bytes
+  (`shift_jis_decode_single_bytes`, `euc_jp_decode_single_bytes`) and all 65,536 ordered byte
+  pairs per encoding (`shift_jis_decode_pairs_full_*`, `euc_jp_decode_pairs_full_*`). In both
+  encodings, if the first byte decodes alone, the result is the two individual characters
+  when the second byte also decodes alone, and nil otherwise. For other first bytes, a pair
+  gives one scalar or nil.
+  - Shift JIS has 191 single bytes and 9,864 pairs that give one scalar. All those pairs
+    fall within the rows and columns of `shift_jis_decode_pairs_lead_81_9f` and
+    `shift_jis_decode_pairs_lead_e0_fc`.
+  - Japanese EUC has 128 single bytes (ASCII) and 14,786 pairs that give one scalar.
+    For leads 0xA1 through 0xFE, setting or clearing the high bit of the trail leaves the
+    result unchanged, including nil. The 7,137 mappings of `euc_jp_decode_pairs_lead_a1_cf`
+    and `euc_jp_decode_pairs_lead_d0_fe` each occur twice. Lead 0x8E gives U+FEC0 plus
+    the unsigned trail byte over the entire range 0x00 through 0xFF
+    (`euc_jp_decode_pairs_full_80_9f`, extending `euc_jp_decode_pairs_lead_8e`).
+    Lead 0xA0 gives U+00A9 for every trail (`euc_jp_decode_pairs_full_a0_bf`).
+    No other lead gives a character. With 0x8F followed by two bytes each in 0xA1 through
+    0xFE, all 8,836 triples give nil (`euc_jp_decode_code_set_3_lead_a1_cf`,
+    `euc_jp_decode_code_set_3_lead_d0_fe`).
+  - The oracle also recorded the bytes each BMP scalar is written as, or that it is not
+    written (`shift_jis_encode_scalars_*`, `euc_jp_encode_scalars_*`). ICU's converters
+    differ for Shift JIS bytes 0x1A, 0x1C and 0x7F, pairs with trail 0x7F, and lead 0x85.
+    The two directions are not inverses. Shift JIS writes U+00A2 as 81 91, which reads as
+    U+FFE0. Japanese EUC reads 8E 80 as U+FF40 and writes U+FF40 as A1 AE. Nashi keeps
+    separate tables in `Sources/Foundation/String/StringJapaneseTables.swift` and expands
+    the repeated and consecutive EUC rows in `StringJapanese.swift`.
+  - A lossy conversion writes one `?` for each UTF-16 code unit the table does not write,
+    two for a character outside the BMP (`data_lossy_shift_jis`, `data_lossy_euc_jp` record
+    78 3F 3F 79 for `x\u{1F600}y`). `init_data_shift_jis_extensions` records consecutive
+    pairs in order, including 87 40 87 54 as U+2460 U+2160.
 - E16. `precomposedStringWithCanonicalMapping` composes two characters of combining class zero
   that compose canonically: U+09C7 U+09BE gives U+09CB, U+0B47 U+0B3E gives U+0B4B, U+0BC6
   U+0BBE gives U+0BCA (`precomposedCanonical_starter_pair`). A Hangul syllable with a trailing
@@ -983,6 +996,10 @@ assumes least, and the probe that would settle it:
   following the shared locale handling in Core Foundation's `CFString.c`. To check those
   operations for three-letter codes, compare `"I"` with `"ı"` and search for `"ı"` in
   `"I"` with `.caseInsensitive` under `trv_TW` and `azb_IR`.
+- X13. Nashi applies E15 left to right to longer byte sequences, taking a single byte
+  whenever possible and otherwise a pair. An invalid or incomplete pair fails the conversion.
+  To check the EUC rows in mixed text, decode `41 A0 42 A4 22 8E 01 43` with and without
+  a trailing unpaired `8E`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
