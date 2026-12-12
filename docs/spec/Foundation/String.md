@@ -545,6 +545,6 @@ Conventions of the probes:
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6, ADR-0018):
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6):
 nothing under `Sources/` declares this API, the probes judge the toolchain's Foundation on Linux,
 and the oracle's build decides whether the names and types in the compile probes are right.

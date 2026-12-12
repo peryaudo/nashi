@@ -16,10 +16,10 @@ say; each such item names the public probe that asks the oracle. Probe names are
 The oracle has run: every public probe of the area has a golden, except the one under "Ended the
 process". The answer to each Unspecified item is stated under "Answers from the oracle run", with
 the public probe whose golden shows it; the implementation under `Sources/Combine/` follows those
-answers. Besides that section, two statements below are oracle observations: the one taken from
-`DECISIONS.md` ADR-0030, that the simulator serves two sinks of one `PassthroughSubject` in an
-order that varies between runs, and the section "Ended the process". Everything else is from the
-cited pages.
+answers. Besides that section, two statements below are oracle observations: that the simulator
+serves two sinks of one `PassthroughSubject` in an order that varies between runs (the oracle's
+three runs of earlier two-sink probes of the area disagreed), and the section "Ended the
+process". Everything else is from the cited pages.
 
 ## Sources
 
@@ -301,7 +301,7 @@ has a sibling in the holdout.
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over a
 `PassthroughSubject`. Which of the two sinks the subject serves first varies between runs of the
-simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+simulator, so these probes record nothing that depends on it (R65 of
 `.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
 own key (`first`, `second`); the lines the closure of the operator, or the `<` and `==` of the
 elements, log while only the first sink is subscribed are recorded in order under a third key; and

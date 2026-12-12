@@ -280,7 +280,7 @@ inputs are chosen so that the open answers differ in the log:
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over
 `PassthroughSubject`s. Which of two subscribers of one subject is served first varies between runs
-of the simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+of the simulator, so these probes record nothing that depends on it (R65 of
 `.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
 own key (`first`, `second`). No other probe attaches two subscribers to one publisher or subject;
 `<operator>_same_subject` gives one subject in every place of one operator, and its record depends

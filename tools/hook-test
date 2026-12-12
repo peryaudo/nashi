@@ -5,7 +5,9 @@
 Each case hands the hook the event Claude Code would send for a tool call and checks that a
 prohibited operation is rejected (exit 2) and an ordinary one is allowed (exit 0). Nothing is
 executed; only the hook's decision is observed. The deny rules of .claude/settings.json are
-covered by tools/lint-integrity (presence) and by the live attempts recorded in DECISIONS.md.
+covered by tools/lint-integrity (presence). Every prohibited operation was also attempted live
+once, in M0, and rejected, except the read of the holdout: that attempt cannot be made and is
+not to be retried; the cases below stand for it.
 """
 import json
 import os

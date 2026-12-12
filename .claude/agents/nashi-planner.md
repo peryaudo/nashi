@@ -12,7 +12,7 @@ A line of `BACKLOG.md` is `- [ ] <kind> <id> [after=<id>,...] -- <one-sentence g
 
 Rules:
 - Area granularity is a unit one agent finishes in a few hours (PROMPT §7.6).
-- An area whose probes name types of areas not yet on the target is ordered after them, or cut (ADR-0050 (e)).
+- Before you queue or order an item that implements an area, read which types of other areas its public probes name. The item goes after the items that make those types work on the target, or is cut; a declaration that only traps does not count, since the probes would trap. Where two areas need each other, follow ADR-0055.
 - An API with no documentation page that a target app uses goes to `docs/known-gaps.md`, not the backlog (R6).
 - Queue a regeneration of landed work only for a concrete, named defect; a process item only when a judge is wrong, §2 is at stake, or a product item cannot run (old amendments 22, 44).
 

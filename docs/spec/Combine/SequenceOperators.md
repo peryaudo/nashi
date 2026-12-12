@@ -20,10 +20,10 @@ The oracle has run: every public probe named below has a golden under
 `conformance/quarantine.txt` lists (`prefix_until_output_inner_identity`,
 `prefix_until_output_other_inner_identity`, `prefix_until_output_subscription_identity`, whose
 three runs did not agree). The oracle observations stated in this memo are those of "Ended the
-process" and the statement taken from `DECISIONS.md` ADR-0030, that the simulator serves two sinks
-of one `PassthroughSubject` in an order that varies between runs; the answers to the Unspecified
-items are in the goldens, and "Answers of the oracle run" below states, per operator, the ones the
-implementation under `Sources/Combine/` uses, each with a public probe whose golden shows it
+process" and that the simulator serves two sinks of one `PassthroughSubject` in an order that
+varies between runs (the oracle's three runs of two-sink probes of `Combine/Reducing` disagreed);
+the answers to the Unspecified items are in the goldens, and "Answers of the oracle run" below
+states, per operator, the ones the implementation under `Sources/Combine/` uses, each with a public probe whose golden shows it
 (R63 of `.claude/agents/nashi-implementer.md`).
 
 ## Sources
@@ -285,7 +285,7 @@ it; "and a holdout probe" marks the items whose probe has a sibling in the holdo
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over a
 `PassthroughSubject`. Which of the two sinks the subject serves first varies between runs of the
-simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+simulator, so these probes record nothing that depends on it (R65 of
 `.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
 own key (`first`, `second`); for the operators that take a closure, the lines the closure logs while
 only the first sink is subscribed are recorded in order under a third key, and the lines logged once

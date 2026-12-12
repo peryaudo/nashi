@@ -613,6 +613,6 @@ Conformances (no member pages under [NF])
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6, ADR-0018):
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6):
 nothing under `Sources/` declares this API, the probes judge the toolchain's Foundation on Linux,
 and the oracle's build and run decide the names, the types, and every value.

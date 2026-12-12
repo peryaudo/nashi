@@ -18,7 +18,7 @@ declaration changed. The oracle ran the revised probes again in cycle 39, and th
 the same answers as the run of cycle 38 for every item, including those that speak of a `cancel`
 after the task ended (D1 to D3, D11 to D13, I4, C1, C2, X9).
 
-Revised on 2026-12-08 (ADR-0093): item X8 now names the cause of the two `make check` runs in
+Revised on 2026-12-08: item X8 now names the cause of the two `make check` runs in
 which the record `requests` of `replace_error` took a fourth entry, and holds the task at the gate
 before its third `next()` until the probe's `send(completion:)` has returned. "The gate" under
 "Means of observation" now also covers one call of the probe that delivers an element and then a
@@ -562,7 +562,7 @@ each step.
   golden records); if it comes before, the subscriber is still subscribed and the call asks the
   upstream for `max(1)`, which the request log records as a fourth entry. `outcomes` is the same
   either way, since the end answers that call with `nil`. Which thread runs first is decided by
-  the host's scheduling, so under machine load one tree gives both records (ADR-0093); no code
+  the host's scheduling, so under machine load one tree gives both records; no code
   can close the window, because the element must resume the waiter before the end is delivered.
   Answer of the oracle (the golden of the revised source, `replace_error`): a `next()` made after
   the end that `replaceError` delivered requests nothing; `requests` has three entries.

@@ -1140,4 +1140,5 @@ Not a statement about Apple's behavior.
 
 - The area is a baseline area; nothing under `Sources/` is written for it. The implementing line
   of BACKLOG.md that follows it lists the area in `conformance/TARGET_AREAS.txt` and is judged by
-  the goldens of these probes; `Foundation/NotificationCenter` waits for it (ADR-0050).
+  the goldens of these probes; `Foundation/NotificationCenter`, whose probes name `NSCoder`,
+  waits for it.

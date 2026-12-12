@@ -25,7 +25,7 @@ Q5 says how `description` is recorded for a `userInfo` of several entries so tha
 does not depend on their order (N18). The oracle answered both in cycle 53; the answers are
 under "Observed" (P11, Q5), and what they still leave open is under "Not probed" (N16, N18).
 
-The revision of cycle 54 follows the second sendback of the unit (ADR-0048) and changes no
+The revision of cycle 54 follows the second sendback of the unit and changes no
 statement of behavior. P11 gains the lists (e) to (g): the Mach and POSIX codes that N16 named
 as settling its items and that nothing had read, and for the Mach domain the codes that show,
 field by field, which of them have a text. N16 no longer says which Mach systems and ranges have
@@ -33,9 +33,9 @@ a text: that was taken from published source files under the APSL and is now lef
 goldens of those lists. The oracle answered them in cycle 54; the answers are under "Observed"
 (P11 (e) to (g)), and what they leave open is under "Not probed" (N16).
 
-The revision after the third sendback of the unit (ADR-0049) changes no statement of behavior
+The revision after the third sendback of the unit changes no statement of behavior
 either. (The revision above that this memo calls "of cycle 54" was written and run in the
-supervisor's cycle 53; this one is written in its cycle 54 and is called "the ADR-0049
+supervisor's cycle 53; this one is written in its cycle 54 and is called "the whole-field
 revision" wherever the memo names it.) It does two things. P11 gains the list (h): the lists
 (e) to (g) read a sample of each field of a Mach code (eighteen of the 4096 subsystems, 257 of
 the 16384 numbers), and what the sample left between its points had to be answered by a rule
@@ -105,7 +105,7 @@ open-source repositories and are used for numbers and for the order of a lookup 
 numbers are codes and how a code is read. No text of an error comes from them; the texts have
 no source but the oracle (P11, N16). Of [MErr] only the three fields of a Mach code are used,
 to build the inputs of P11 (e) and (g); which systems, subsystems, and numbers have a text is
-not taken from it (ADR-0048) but from the goldens of those inputs.
+not taken from it but from the goldens of those inputs.
 
 [SE112], [Ovl], [Std], and [RT] are Apple's official open-source repositories (PROMPT.md §2.1
 item 4). [SE112] describes a design, partly as code "for exposition". [Ovl] is the last published
@@ -668,7 +668,7 @@ no provider set for it.
     (g3)) so that each is made within the time a probe has; each record then holds the
     values above for its own codes.
   The lists (e) to (g) read a sample of the subsystems and of the numbers, and N16 had to say
-  what a code between two points of the sample gives. The list (h) (the ADR-0049 revision)
+  what a code between two points of the sample gives. The list (h) (the whole-field revision)
   reads each field whole wherever that is a number of codes a set of records can hold, so
   that the answer for such a code is a recorded one. It is built on the same three fields
   and claims nothing of what a code denotes. Its terms:
@@ -797,7 +797,7 @@ no provider set for it.
   `two words`). Record each `description`, whether it equals `debugDescription`, and for (a) to
   (d) which of the texts it contains and where the text between the first pair of quotation
   marks comes from (equal to `DEBUGTEXT`, `DESC`, `REASON.`, `DESC4`, or `(null)`).
-  How the two errors with two entries, (b) and (e), are recorded (the ADR-0049 revision,
+  How the two errors with two entries, (b) and (e), are recorded (the whole-field revision,
   which withdraws what the revision of cycle 53 said here: that the order of the entries is
   taken to differ from one process to the next and that no text with two entries is
   recorded). Whether a text is the same in every run is not for this memo to infer: the
@@ -1228,7 +1228,7 @@ are those of the language the oracle's process ran in (N4).
     bits. So three forms are on record: a text of the code's own, one text for a number
     that is unknown where others are known, and the form without a text. Which systems
     and subsystems give which form is not concluded from these goldens and is taken from no
-    source (ADR-0048): it is what P11 (g) asks.
+    source: it is what P11 (g) asks.
   - (e) to (g) (cycle 54). No code of these lists has a failure reason or a suggestion, and
     `helpAnchor`, `localizedRecoveryOptions`, and `recoveryAttempter` are `nil` and `userInfo`
     is empty after the reads, except that the POSIX codes of (f) whose low word is an error
@@ -1570,7 +1570,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   array and with a provider.
 - N16. The system domains beyond the codes of P11. Every text Nashi holds is one the oracle
   recorded, and which codes have a text is read from the goldens of P11 and from no other
-  source (ADR-0048). A code that a public golden answers is answered as recorded and never
+  source. A code that a public golden answers is answered as recorded and never
   traps. For a code that no golden answers, each domain below says what is answered and from
   which recorded codes that is taken; where the goldens around such a code do not agree with
   each other, the member is unimplemented for it and traps, naming the member that was read
@@ -1593,7 +1593,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   - Mach. [MErr] gives the three fields of a code (P11). That the fields are taken from the
     low 32 bits is [CFErr]'s and is asked by P11 (e) with the two codes past 32 bits. Which
     systems, subsystems, numbers, and ranges have a text was stated here in cycle 53 from
-    the files of [MErr] that hold the tables; those statements are withdrawn (ADR-0048), and
+    the files of [MErr] that hold the tables; those statements are withdrawn, and
     nothing of them may decide what the implementation answers. What decides is the goldens
     of P11 (d), (e), and (g), read as follows once they exist:
     - a code of (d), (e), or (g): as recorded;
@@ -1612,7 +1612,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
     where the two differed, in the system 56) is replaced by the reading of (h) below, and
     was settled by the record of a pair of a subsystem between 17 and 4094 and by numbers
     between 256 and 16382 of a pair with a text.
-    P11 (h) asks exactly that (the ADR-0049 revision), and once its goldens exist they
+    P11 (h) asks exactly that (the whole-field revision), and once its goldens exist they
     replace the five readings above wherever they speak of the same code. They are a table,
     and are read as one: what is answered for a code that a golden of (h) covers is what
     that golden holds for it, and no rule drawn from the eighteen subsystems of (g1) or
@@ -1858,7 +1858,7 @@ were removed (see "Ended the process"). Each item has public probes with the inp
   `debugDescription`, which of the values the text contains, whether it has a quoted part, and
   which value the first quoted part equals, `null` standing for `(null)`), and
   `q5_description_several_entries` ((e): the whole text and four facts; rewritten in cycle 53
-  and restored by the ADR-0049 revision, see below).
+  and restored by the whole-field revision, see below).
 - R14: one probe per key, recording whether `description` contains the answer, the keys asked
   in order, and the sorted keys of `userInfo`: `r14_provider_debug_description`,
   `r14_provider_nsdescription`, `r14_provider_localized_description`,
@@ -1896,7 +1896,7 @@ public probes with the inputs it names (R59):
 - Q5 (a), (c), (d), (f), (g): `q5_description_one_entry_text`, the whole `description` of each
   and whether it equals `debugDescription`.
 - Q5 (e): `q5_description_several_entries` was rewritten in this revision so that it no
-  longer recorded the whole text; the ADR-0049 revision restored it as it was (below), and
+  longer recorded the whole text; the whole-field revision restored it as it was (below), and
   the order-free facts that the rewrite added are now `q5_description_several_entries_facts`.
 - Q5 (b): `q5_description_debug_and_desc_facts`, which values the text contains, whether it has
   a quoted part and which value the first one equals, equality with `debugDescription`, and the
@@ -1957,7 +1957,7 @@ of the first sixteen systems; (g3) with four other ranges. Each holdout probe wa
 against the public probes of its list, which observe the same behavior with the inputs the item
 names (R60). No compile probe is added: the revision adds no declaration.
 
-### Probes of the ADR-0049 revision
+### Probes of the whole-field revision
 
 303 new probe files, 241 public and 62 holdout (20.5%), and one public probe restored; with the
 earlier ones the area has 658 probe files, 524 public and 134 holdout (20.4%). No compile probe

@@ -683,7 +683,7 @@ the conditional one fails, and the unconditional one force-unwraps its optional 
 ## Answered by the oracle: probes that fail against the toolchain's Foundation
 
 Of the 943 public probes, 920 are listed in `conformance/PASSING.txt` (judged against the
-toolchain's Foundation on Linux, ADR-0018). The other 23, with what their goldens record (each
+toolchain's Foundation on Linux). The other 23, with what their goldens record (each
 golden is `conformance/goldens/Foundation/Calendar/<probe>.json`):
 
 Description text (`description_gregorian`, `debugDescription_gregorian`)

@@ -23,7 +23,7 @@ This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
 the unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
 `Sources/`. The implementing line that follows it in BACKLOG.md is needed by
 `Foundation/Threading`, whose `threadDictionary` is an `NSMutableDictionary` read and written by
-subscript and `removeObject(forKey:)` (ADR-0054).
+subscript and `removeObject(forKey:)`.
 
 The reference pages say that keys are unique under `isEqual(_:)`, that keys are copied and
 values are kept by strong reference, that neither may be `nil`, which initializers raise on
@@ -933,4 +933,4 @@ Not a statement about Apple's behavior.
 
 - The area is a baseline area; nothing under `Sources/` is written for it. The implementing line
   of BACKLOG.md that follows it lists the area in `conformance/TARGET_AREAS.txt` and is judged by
-  the goldens of these probes; `Foundation/Threading` waits for it (ADR-0054).
+  the goldens of these probes; `Foundation/Threading` waits for it.

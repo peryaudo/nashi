@@ -25,8 +25,8 @@ then marked so.
 This is a baseline area (PROMPT.md §7.6): the area is not listed in
 `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so the unit is this memo, the `api-docs` entries,
 the probes, and their goldens, and nothing under `Sources/`. `Foundation/NSDictionary`,
-`Foundation/NSCoding` and `Foundation/NSError` name working arrays in their probes (ADR-0047,
-ADR-0055), which is why the area is taken now.
+`Foundation/NSCoding` and `Foundation/NSError` name working arrays in their probes (ADR-0055),
+which is why the area is taken now.
 
 The reference pages say that an array is an ordered collection indexed from 0, that `nil` is
 not an element, which members raise on an index or a range outside the array, that searching
@@ -90,8 +90,8 @@ outcomes are taken, their code is not.
 
 138 entries of `api-docs/Foundation.json` describe the area. 124 carry
 `"area": "Foundation/NSArray"` and are added by this unit; 14 were added by `Foundation/Bridge`
-for the declaration of ADR-0047, carry `"area": "Foundation/Bridge"` and no compile probe, and
-are left as they are, as `Foundation/NSString` left the bridge's entries of `NSString`: `NSArray`
+when `NSMutableArray` was declared for the target, carry `"area": "Foundation/Bridge"` and no
+compile probe, and are left as they are, as `Foundation/NSString` left the bridge's entries of `NSString`: `NSArray`
 (the class), `NSArray.count`, `NSArray.object(at:)`, `NSArray.init()`, the conformances
 `NSArray:NSCopying` and `NSArray:NSFastEnumeration`, `NSMutableArray` (the class),
 `NSMutableArray.init()`, `NSMutableArray.init(capacity:)`, `NSMutableArray.add(_:)`,
