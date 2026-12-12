@@ -1,13 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
-// An ICU date format set up as Apple's swiftlang/swift-corelibs-foundation sets up the one
-// behind an ISO 8601 formatter (at tag swift-6.4.3-RELEASE, commit 8ddfb630bbb5, the pin of
-// toolchain/PINS.json; THIRD_PARTY_NOTICES.md, row CFDateFormatter;
-// Sources/CoreFoundation/CFDateFormatter.c: `__CreateCFDateFormatter`,
-// `__ResetUDateFormat`, `__SetCalendarProperties`, `CFDateFormatterCreateStringWithAbsoluteTime`,
-// `CFDateFormatterGetAbsoluteTimeFromString`, `__CFDateFormatterHandleAmbiguousYear`): the
-// locale en_US_POSIX, a Gregorian calendar whose weeks start on Monday and need four days, a
-// strict parse, and the two-digit years of 1950 to 2049. ICU is the toolchain's, which the value
-// types are built with (ADR-0041); its C functions are named with the prefix `swift_` there.
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2002-2019, Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// The ICU date format behind an ISO8601DateFormatter: the locale en_US_POSIX, a Gregorian calendar
+// whose weeks start on Monday and need four days, a strict parse, and the two-digit years of 1950
+// to 2049. Adapted from swiftlang/swift-corelibs-foundation, tag swift-6.4.3-RELEASE:
+// `__CreateCFDateFormatter`, `__ResetUDateFormat`, `__SetCalendarProperties`,
+// `CFDateFormatterCreateStringWithAbsoluteTime`, `CFDateFormatterGetAbsoluteTimeFromString` and
+// `__CFDateFormatterHandleAmbiguousYear` of `Sources/CoreFoundation/CFDateFormatter.c`. Changed by
+// Nashi: written in Swift, with only what an ISO 8601 formatter reaches of the settings, the
+// calendars and the ambiguous years. ICU is the toolchain's, whose C functions are named with the
+// prefix `swift_`. What a formatter answers is in docs/spec/Foundation/ISO8601DateFormatter.md.
 
 internal import _FoundationICU
 import FoundationEssentials

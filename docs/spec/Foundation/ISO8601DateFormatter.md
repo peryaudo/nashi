@@ -599,7 +599,9 @@ swift-6.4.3-RELEASE, commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of
 the options, `__CreateCFDateFormatter` and `__SetCalendarProperties` for the locale
 en_US_POSIX, a Gregorian calendar whose weeks start on Monday and need four days and a strict
 parse, `CFDateFormatterGetAbsoluteTimeFromString` and `__CFDateFormatterHandleAmbiguousYear`
-for a parse that starts from the year 12000 and maps two-digit years to 1950 to 2049). ICU is
+for a parse that starts from the year 12000 and maps two-digit years to 1950 to 2049), in
+`ISO8601Pattern.swift` and `ICUDateFormat.swift` of
+`ThirdParty/swift-corelibs-foundation/Sources/Foundation/` (ADR-0099). ICU is
 the toolchain's (ADR-0041), linked by `libFoundation.so`. The answers the code itself states,
 each from the golden named:
 

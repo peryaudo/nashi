@@ -1,13 +1,21 @@
-// SPDX-License-Identifier: Apache-2.0
-// What a DateFormatter keeps (DateFormatter.swift): the values assigned to it, nil for a
-// property nobody assigned or that was assigned nil, and the ICU format made from them
-// (ICUDateFormatter.swift), made again after any change. Adapted from what Apple's
-// swiftlang/swift-corelibs-foundation keeps (Sources/Foundation/DateFormatter.swift, the type
-// State) and from the defaults of Sources/CoreFoundation/CFDateFormatter.c, both at the pin of
-// ICUDateFormatter.swift.
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2002-2019, Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// What a DateFormatter keeps: the values assigned to it, nil for a property nobody assigned or
+// that was assigned nil, and the ICU format made from them (ICUDateFormatter.swift), made again
+// after any change. Adapted from swiftlang/swift-corelibs-foundation, tag swift-6.4.3-RELEASE: the
+// type `State`, `copy(with:)`, `localizedString(from:dateStyle:timeStyle:)` and
+// `setLocalizedDateFormatFromTemplate(_:)` of `Sources/Foundation/DateFormatter.swift`, and the
+// default two-digit start in `__CreateCFDateFormatter` of `Sources/CoreFoundation/CFDateFormatter.c`.
+// Changed by Nashi: the assigned symbols are one table; an assigned `isLenient` is told from none,
+// and a capitalization context and the behavior are kept; the time zone and the calendar nobody
+// assigned come from Foundation's value types; the white space is FoundationEssentials' own set.
+// The class itself is Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift.
 
 import _NashiFormatterTypes
-internal import NashiRuntime
 
 struct DateFormatterState {
     private var made: ICUDateFormatter?
@@ -36,8 +44,7 @@ struct DateFormatterState {
         return copy
     }
 
-    /// Setting a style forgets an assigned format (Apple's swift-corelibs-foundation,
-    /// DateFormatter.swift, `dateStyle` and `timeStyle`).
+    /// Setting a style forgets an assigned format.
     mutating func setDateStyle(_ style: DateFormatter.Style) {
         format = nil
         dateStyle = style
@@ -73,7 +80,7 @@ struct DateFormatterState {
     }
 
     /// Unassigned: 1950-01-01T00:00:00Z when the assigned locale's calendar is the Gregorian
-    /// one (CFDateFormatter.c, `__CreateCFDateFormatter`), else none.
+    /// one, else none.
     var twoDigitStartDate: Date? {
         if let assignedTwoDigitStartDate { return assignedTwoDigitStartDate }
         return ICUDateFormatter.calendarIdentifier(ofLocale: locale.identifier) == "gregorian" ? ICUDateFormatter.twoDigitStart : nil
@@ -108,7 +115,7 @@ struct DateFormatterState {
             dateStyle: dateStyle.rawValue,
             timeStyle: timeStyle.rawValue,
             timeZoneIdentifier: timeZone.identifier,
-            calendarIdentifier: assignedCalendar.map { DateFormatterState.icuName($0.identifier) },
+            calendarIdentifier: assignedCalendar.map { $0.identifier.icuName },
             isLenient: assignedLenient,
             relative: doesRelativeDateFormatting,
             format: format,
@@ -124,12 +131,50 @@ struct DateFormatterState {
         return new
     }
 
-    /// The name ICU gives a calendar; a calendar ICU has no data for cannot be formatted yet.
-    private static func icuName(_ identifier: Calendar.Identifier) -> String {
-        let name = identifier._cfCalendarIdentifier
-        if !ICUDateFormatter.knownCalendars.contains(name) {
-            nashiUnimplemented("DateFormatter.calendar")
+    mutating func string(from date: Date) -> String {
+        formatter().string(from: date)
+    }
+
+    /// Only white space may follow the date in the text.
+    mutating func date(from string: String) -> Date? {
+        let text = Array(string.utf16)
+        let (date, used) = formatter().parse(text)
+        guard let date, DateFormatterState.isWhiteSpace(text[used...]) else { return nil }
+        return date
+    }
+
+    /// Whether the code units are only white space as `CharacterSet.whitespaces` counts it: this
+    /// module's set of CoreFoundation's members, the tab and the space separators with U+200B
+    /// (`date_formatted_trailing_whitespace_zwsp` of `Foundation/JSONDecoder`).
+    private static func isWhiteSpace(_ units: ArraySlice<UInt16>) -> Bool {
+        let whitespace = BuiltInUnicodeScalarSet(type: .whitespace)
+        return String(decoding: units, as: UTF16.self).unicodeScalars.allSatisfy { whitespace.contains($0) }
+    }
+}
+
+/// What the members of DateFormatter of the same meaning do.
+extension DateFormatter {
+    /// A new formatter with the same settings.
+    func copyOfSettings() -> DateFormatter {
+        let copy = DateFormatter()
+        let settings = held { $0.copy() }
+        copy.held { $0 = settings }
+        return copy
+    }
+
+    /// The text a new formatter of behavior 10.4 with the two styles gives.
+    static func text(from date: Date, dateStyle: Style, timeStyle: Style) -> String {
+        let formatter = DateFormatter()
+        formatter.formatterBehavior = .behavior10_4
+        formatter.dateStyle = dateStyle
+        formatter.timeStyle = timeStyle
+        return formatter.string(from: date)
+    }
+
+    /// Takes the pattern the formatter's locale gives for the template, when it gives one.
+    func takeDateFormat(fromTemplate template: String) {
+        if let format = DateFormatter.dateFormat(fromTemplate: template, options: 0, locale: locale) {
+            dateFormat = format
         }
-        return name
     }
 }

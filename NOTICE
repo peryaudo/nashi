@@ -83,20 +83,6 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFString.c at
   tag swift-6.4.3-RELEASE, for the hash of NSString in the test program
   Sources/Foundation/String/Tests/Programs/Strings/main.swift;
-  Sources/CoreFoundation/CFDateFormatter.c at tag swift-6.4.3-RELEASE,
-  for the date pattern of the options of ISO8601DateFormatter and how
-  its ICU date format is set up, formats and parses;
-  Sources/CoreFoundation/CFDateFormatter.c at tag swift-6.4.3-RELEASE,
-  for how the ICU date format of DateFormatter is set up from its
-  settings, formats, parses and reads a two-digit year
-  (Sources/Foundation/ValueTypes/Essentials/ICUDateFormatter.swift and
-  DateFormatterState.swift); Sources/Foundation/DateFormatter.swift at
-  tag swift-6.4.3-RELEASE, for what DateFormatter keeps, when it forgets
-  an assigned format and what date(from:) may leave unread
-  (Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift and
-  DateFormatterState.swift); Sources/Foundation/Formatter.swift at tag
-  swift-6.4.3-RELEASE, for the cases of Formatter.Context
-  (Sources/Foundation/ValueTypes/Essentials/FormatterContext.swift);
   Sources/Foundation/CGFloat.swift at tag swift-6.4.3-RELEASE, for how
   a CGFloat is encoded (Sources/Foundation/Number/CGFloat.swift);
   Sources/CoreFoundation/CFError.c at tag swift-6.4.3-RELEASE, for the
@@ -163,10 +149,22 @@ ThirdParty/swift-corelibs-foundation/:
   comparison, character clusters, case mapping and hash of NSString
   (ThirdParty/swift-corelibs-foundation/Sources/Foundation/
   CFStringComparison.swift, CFStringClusters.swift, CFStringCase.swift
-  and CFStringHash.m); and Sources/CoreFoundation/CFBasicHash.c, for the
+  and CFStringHash.m); Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
   classes and how it grows, shrinks and is made again (CFBasicHash.m of
-  the same directory). Of branch main as fetched on 2026-12-02:
+  the same directory); Sources/CoreFoundation/CFDateFormatter.c, for the
+  date pattern of the options of ISO8601DateFormatter and how its ICU
+  date format is set up, formats and parses (ISO8601Pattern.swift and
+  ICUDateFormat.swift of the same directory), and for how the ICU date
+  format of DateFormatter is set up from its settings, formats, parses
+  and reads a two-digit year (ThirdParty/swift-corelibs-foundation/
+  Sources/FoundationEssentials/ICUDateFormatter.swift and
+  DateFormatterState.swift); Sources/Foundation/DateFormatter.swift, for
+  what DateFormatter keeps, when it forgets an assigned format, what
+  date(from:) may leave unread, its copy and the members made of others
+  (DateFormatterState.swift); and Sources/Foundation/Formatter.swift, for
+  the cases of Formatter.Context (FormatterContext.swift of the directory
+  of DateFormatterState.swift). Of branch main as fetched on 2026-12-02:
   Sources/CoreFoundation/CFNumber.c and
   Sources/CoreFoundation/include/ForFoundationOnly.h, for the stored type,
   the conversion to an integer and the hash of NSNumber (CFNumber.swift of

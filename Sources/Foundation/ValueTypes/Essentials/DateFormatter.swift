@@ -5,10 +5,8 @@
 // NashiFormatterTypes.h. Only the coding members carry a selector, since Date, Locale, TimeZone
 // and Calendar convert to no Objective-C object on the target.
 //
-// The formatter keeps what was assigned, as Apple's swiftlang/swift-corelibs-foundation keeps it
-// (Sources/Foundation/DateFormatter.swift at the pin of ICUDateFormatter.swift), and makes the
-// ICU format of ICUDateFormatter.swift from it when a text is asked for after a change. A
-// property nobody assigned reads what that format uses.
+// What the formatter keeps, and the ICU format that makes and reads its texts, are in
+// DateFormatterState.swift and ICUDateFormatter.swift of ThirdParty/swift-corelibs-foundation.
 //
 // Compiled into FoundationEssentials (Sources/ObjCRuntime/build-frameworks, ESSENTIALS_SOURCES),
 // where the payload of `JSONEncoder.DateEncodingStrategy.formatted(_:)` and
@@ -45,25 +43,19 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     /// A new formatter with the same settings.
     open override func copy(with zone: NSZone? = nil) -> Any {
-        let copy = DateFormatter()
-        let settings = held { $0.copy() }
-        copy.held { $0 = settings }
-        return copy
+        copyOfSettings()
     }
 
-    private func held<T>(_ body: (inout DateFormatterState) -> T) -> T {
+    func held<T>(_ body: (inout DateFormatterState) -> T) -> T {
         state.withLock { body(&$0) }
     }
 
     open func string(from date: Date) -> String {
-        held { $0.formatter().string(from: date) }
+        held { $0.string(from: date) }
     }
 
     open func date(from string: String) -> Date? {
-        let text = Array(string.utf16)
-        let (date, used) = held { $0.formatter().parse(text) }
-        guard let date, DateFormatter.isWhiteSpace(text[used...]) else { return nil }
-        return date
+        held { $0.date(from: string) }
     }
 
     /// U: the error of a text that holds no date is NSCocoaErrorDomain 2048 and leaves the range
@@ -85,17 +77,11 @@ open class DateFormatter: Formatter, @unchecked Sendable {
 
     /// The text a new formatter of behavior 10.4 with the two styles gives [ls].
     open class func localizedString(from date: Date, dateStyle dstyle: DateFormatter.Style, timeStyle tstyle: DateFormatter.Style) -> String {
-        let formatter = DateFormatter()
-        formatter.formatterBehavior = .behavior10_4
-        formatter.dateStyle = dstyle
-        formatter.timeStyle = tstyle
-        return formatter.string(from: date)
+        text(from: date, dateStyle: dstyle, timeStyle: tstyle)
     }
 
     open func setLocalizedDateFormatFromTemplate(_ dateFormatTemplate: String) {
-        if let format = DateFormatter.dateFormat(fromTemplate: dateFormatTemplate, options: 0, locale: locale) {
-            dateFormat = format
-        }
+        takeDateFormat(fromTemplate: dateFormatTemplate)
     }
 
     open class func dateFormat(fromTemplate tmplate: String, options opts: Int, locale: Locale?) -> String? {
@@ -283,14 +269,5 @@ open class DateFormatter: Formatter, @unchecked Sendable {
     open var longEraSymbols: [String]! {
         get { held { $0.symbols(.longEras) } }
         set { held { $0.setSymbols(.longEras, newValue) } }
-    }
-
-    /// Whether the code units are only white space as `CharacterSet.whitespaces` counts it, what
-    /// Apple's swift-corelibs-foundation lets follow a parsed date (DateFormatter.swift,
-    /// `date(from:)`): this module's set of CoreFoundation's members, the tab and the space
-    /// separators with U+200B (`date_formatted_trailing_whitespace_zwsp` of `Foundation/JSONDecoder`).
-    private static func isWhiteSpace(_ units: ArraySlice<UInt16>) -> Bool {
-        let whitespace = BuiltInUnicodeScalarSet(type: .whitespace)
-        return String(decoding: units, as: UTF16.self).unicodeScalars.allSatisfy { whitespace.contains($0) }
     }
 }

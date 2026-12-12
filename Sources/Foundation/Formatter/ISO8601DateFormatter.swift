@@ -9,7 +9,8 @@
 // archivers are (Foundation/NSCoding).
 //
 // The text is that of an ICU date format with the pattern the options stand for
-// (ISO8601Pattern.swift, ICUDateFormat.swift), made again when an option or the zone changes.
+// (ISO8601Pattern.swift and ICUDateFormat.swift of ThirdParty/swift-corelibs-foundation), made again
+// when an option or the zone changes.
 
 import ObjectiveC
 import FoundationEssentials

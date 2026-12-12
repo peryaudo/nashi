@@ -728,8 +728,9 @@ given as seconds since the reference date and recorded the same way.
 
 This section was a baseline note until 2026-12-08, when the probes judged the toolchain's
 Foundation on Linux. The item Foundation/DateFormatter declares the API for the target, every
-body `nashiUnimplemented("<Type.member>")`, for the implementer to fill in. Both files now lie in
-`Sources/Foundation/ValueTypes/Essentials/` ("Implementation", ADR-0092):
+body `nashiUnimplemented("<Type.member>")`, for the implementer to fill in. The first file now
+lies in `Sources/Foundation/ValueTypes/Essentials/`, the second in
+`ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/` ("Implementation", ADR-0092):
 
 - `DateFormatter.swift`: `DateFormatter` (Objective-C name
   `NSDateFormatter` [DF]) as an open subclass of `Formatter` that is `@unchecked Sendable`
@@ -778,9 +779,12 @@ The item Foundation/DateFormatter implements the area for the target and lists i
 format from all of it when a text is next asked for, set up as Apple's
 swiftlang/swift-corelibs-foundation sets up a `CFDateFormatter` (`Sources/CoreFoundation/CFDateFormatter.c`
 and `Sources/Foundation/DateFormatter.swift` at swift-6.4.3-RELEASE; THIRD_PARTY_NOTICES.md, row
-CFDateFormatter): `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`,
-`DateFormatterState.swift`, `ICUDateFormatter.swift` and `FormatterContext.swift`, compiled
-into FoundationEssentials, whose `JSONEncoder` and `JSONDecoder` take the class as the payload
+CFDateFormatter). What is adapted from it lies in
+`ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/` (ADR-0099):
+`DateFormatterState.swift`, `ICUDateFormatter.swift` and `FormatterContext.swift`. Nashi's own are
+`DateFormatter.swift` (the class), `CalendarICUName.swift` (the calendars ICU has) and
+`FormatterCapitalization.swift` (what ICU is given for a context) of
+`Sources/Foundation/ValueTypes/Essentials/`. All are compiled into FoundationEssentials, whose `JSONEncoder` and `JSONDecoder` take the class as the payload
 of `formatted(_:)` (ADR-0086, ADR-0092): it is the one `DateFormatter` of the target. The two
 enumerations, `Formatter.Context` and the `NSRange` that `getObjectValue(_:for:range:)` takes
 are the C types of `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/NashiFormatterTypes.h`

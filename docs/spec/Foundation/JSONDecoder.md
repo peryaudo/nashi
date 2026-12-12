@@ -972,7 +972,8 @@ case `formatted(_:)` under the condition of README `json-date-formatter` (ADR-00
 `Sources/Foundation/ValueTypes/Essentials/DateFormatter.swift`; the branch's
 `Sources/Foundation/Formatter/DateFormatter.swift` is merged into it and removed. Since
 `Foundation/DateFormatter` (ADR-0092) that class is the formatter area's, and the parse stated
-under "What Nashi implements" is made by its `ICUDateFormatter.swift` beside it. The area is
+under "What Nashi implements" is made by its `ICUDateFormatter.swift`, in
+`ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/`. The area is
 listed in `conformance/TARGET_AREAS.txt` and judged on the target; that the probes failing
 against the toolchain's Foundation are judged there alone is recorded in `docs/known-gaps.md`.
 `make conform FILTER=Foundation/JSONDecoder` reports which pass.

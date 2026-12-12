@@ -1,15 +1,20 @@
-// SPDX-License-Identifier: Apache-2.0
-// The ICU date format behind a DateFormatter, set up as Apple's swiftlang/swift-corelibs-foundation
-// sets up a CFDateFormatter (at tag swift-6.4.3-RELEASE, commit 8ddfb630bbb5, the pin of
-// toolchain/PINS.json; THIRD_PARTY_NOTICES.md, row CFDateFormatter;
-// Sources/CoreFoundation/CFDateFormatter.c: `__ResetUDateFormat`, `__SetCalendarProperties`,
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2002-2019, Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// The ICU date format behind a DateFormatter. Adapted from swiftlang/swift-corelibs-foundation, tag
+// swift-6.4.3-RELEASE: `__CreateCFDateFormatter`, `__ResetUDateFormat`, `__SetCalendarProperties`,
 // `__ApplyUDateFormatSymbol`, `CFDateFormatterSetFormat`,
 // `CFDateFormatterCreateStringWithAbsoluteTime`, `CFDateFormatterGetAbsoluteTimeFromString`,
-// `__CFDateFormatterHandleAmbiguousYear`, `CFDateFormatterCreateDateFormatFromTemplate`, and
-// `CFDateFormatterCopyProperty`), with the oracle's answers where the simulator differs
-// (docs/spec/Foundation/DateFormatter.md). ICU is the toolchain's (ADR-0041).
-//
-// A value is made from all the settings at once and made again when one changes.
+// `__CFDateFormatterHandleAmbiguousYear`, `CFDateFormatterCopyProperty`,
+// `CFDateFormatterCreateDateFormatFromTemplate` and `_CFDateFormatterStripAMPMIndicators` of
+// `Sources/CoreFoundation/CFDateFormatter.c`. Changed by Nashi: written in Swift; a value is made
+// from all the settings at once and made again when one changes; a capitalization context is
+// among them; the calendar of a locale is asked of ICU; no pattern comes from the user's
+// preferences; and where the simulator differs, its answer is taken
+// (docs/spec/Foundation/DateFormatter.md). ICU is the toolchain's.
 
 internal import _FoundationICU
 
@@ -192,22 +197,6 @@ final class ICUDateFormatter {
         }
         return String(cString: type)
     }
-
-    /// The calendar names ICU has data for.
-    static let knownCalendars: Set<String> = {
-        var status = U_ZERO_ERROR
-        guard let values = swift_ucal_getKeywordValuesForLocale("calendar", "", 0, &status) else {
-            preconditionFailure("ICU lists no calendars")
-        }
-        defer { swift_uenum_close(values) }
-        var names: Set<String> = []
-        while true {
-            var length: Int32 = 0
-            guard let name = swift_uenum_next(values, &length, &status) else { break }
-            names.insert(String(cString: name))
-        }
-        return names
-    }()
 
     private func setCalendarProperties(locale: String) {
         var status = U_ZERO_ERROR

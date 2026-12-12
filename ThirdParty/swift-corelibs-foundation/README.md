@@ -1,24 +1,26 @@
 # swift-corelibs-foundation in Nashi
 
 Code adapted from Apple's swift-corelibs-foundation. Nothing here is a copy of an upstream file:
-each source is written in Swift or Objective-C from the C functions it names, says what Nashi
+each source is written in Swift or Objective-C from the functions and types it names, says what Nashi
 changed, and is under the license of the project. `LICENSE` is the file of the tag `VERSION` names,
 unchanged: the Apache License, Version 2.0, with the Runtime Library Exception.
 `THIRD_PARTY_NOTICES.md` records each file and its upstream files, under one row for each part of
-CoreFoundation. The version each row was taken at:
+upstream. The version each row was taken at:
 
 | Row | Version |
 |---|---|
 | swift-corelibs-foundation (CFString) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02, the source `[CFN]` of `docs/spec/Foundation/NSNumber.md` |
 | swift-corelibs-foundation (CFBasicHash) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
+| swift-corelibs-foundation (CFDateFormatter) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 
 `Sources/ObjCRuntime/build-frameworks` compiles `Sources/<Module>/` into the module of that name,
 together with Nashi's own sources of it.
 
 ## What was taken
 
-All of it is in `Sources/Foundation/`, from `Sources/CoreFoundation/` of upstream.
+It is in `Sources/Foundation/`, from `Sources/CoreFoundation/` of upstream, where nothing else is
+said.
 
 Of the row CFString, the string functions behind `NSString`:
 
@@ -50,6 +52,26 @@ Of the row CFBasicHash, the hash table behind `NSDictionary` and the set classes
   a table by the index of its size, making it again at another size, and inserting and removing an
   entry with the growing and shrinking that brings.
 
+Of the row CFDateFormatter, the ICU date formats behind the two date formatters:
+
+- `ISO8601Pattern.swift`, from `CFDateFormatter.c` (`__createISO8601FormatString`): the pattern of
+  the options of `ISO8601DateFormatter`;
+- `ICUDateFormat.swift`, from `CFDateFormatter.c` (`__CreateCFDateFormatter`, `__ResetUDateFormat`,
+  `__SetCalendarProperties`, `CFDateFormatterCreateStringWithAbsoluteTime`,
+  `CFDateFormatterGetAbsoluteTimeFromString`, `__CFDateFormatterHandleAmbiguousYear`): the date
+  format of an `ISO8601DateFormatter`, its texts and its parse;
+- `ICUDateFormatter.swift` in `Sources/FoundationEssentials/`, from the same functions and
+  `__ApplyUDateFormatSymbol`, `CFDateFormatterSetFormat`, `CFDateFormatterCopyProperty`,
+  `CFDateFormatterCreateDateFormatFromTemplate` and `_CFDateFormatterStripAMPMIndicators`: the date
+  format of a `DateFormatter`, its texts, its parse, its symbols and the pattern of a template;
+- `DateFormatterState.swift` in `Sources/FoundationEssentials/`, from `DateFormatter.swift` of
+  upstream's `Sources/Foundation/` (`State`, `copy(with:)`,
+  `localizedString(from:dateStyle:timeStyle:)`, `setLocalizedDateFormatFromTemplate(_:)`) and
+  `CFDateFormatter.c` (`__CreateCFDateFormatter`): what a `DateFormatter` keeps and the values
+  nobody assigned, its copy, and the members made of others;
+- `FormatterContext.swift` in `Sources/FoundationEssentials/`, from `Formatter.swift` of upstream's
+  `Sources/Foundation/` (`Context`): the enumeration `Formatter.Context`.
+
 ## What is Nashi's own
 
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code
@@ -67,3 +89,10 @@ In `Sources/Foundation/Bridge/`, `Collections.h`, which declares the table and t
 `CFBasicHash.m`, and `HashTable.m`: the marker of a removed entry, the search, which sends messages
 to keys that may change the table, the growth of a set's table by the oracle's rules, and
 reserving, copying, emptying and reading a table. `NSDictionary.m` and `NSSet.m` use both files.
+
+In `Sources/Foundation/Formatter/ISO8601DateFormatter.swift`, the class and its options.
+
+In `Sources/Foundation/ValueTypes/Essentials/`, `DateFormatter.swift`: the class as its pages
+declare it, whose members hand to `DateFormatterState`, the behaviors, and
+`getObjectValue(_:for:range:)`; `CalendarICUName.swift`: which calendars ICU has data for; and
+`FormatterCapitalization.swift`: what ICU is given for each case of `Formatter.Context`.

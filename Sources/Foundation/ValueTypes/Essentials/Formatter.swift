@@ -3,8 +3,8 @@
 // and https://developer.apple.com/documentation/foundation/formatter/init(coder:)
 // (docs/spec/Foundation/ISO8601DateFormatter.md, "Declarations"). Only the class, its
 // initializers and the members of NSCoding and NSCopying are declared here, and Formatter.Context
-// in FormatterContext.swift; the members that turn values into text and back and
-// Formatter.UnitStyle are not declared yet.
+// in FormatterContext.swift of ThirdParty/swift-corelibs-foundation; the members that turn values
+// into text and back and Formatter.UnitStyle are not declared yet.
 //
 // Compiled into FoundationEssentials, beneath DateFormatter, the payload of
 // JSONEncoder.DateEncodingStrategy.formatted(_:) (docs/spec/Foundation/JSONEncoder.md,
