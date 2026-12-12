@@ -15,9 +15,9 @@ Where the simulator contradicts a documented statement the item says so, and the
 
 The area was first written as a baseline area (PROMPT.md §7.6; cycle 44): this memo,
 the `api-docs` entries, the probes, and their goldens. It is now implemented under
-`Sources/Foundation/Number/` and `Sources/Foundation/Bridge/NumberBridging.swift` for the Nashi
-target and listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3). "What Nashi
-declares" describes the implementation; the labelled initializers are unavailable (K3).
+`Sources/Foundation/Number/` and, as far as it is adapted from [Ovl],
+`ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift` for the Nashi target
+and listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3). "What Nashi declares" describes the implementation; the labelled initializers are unavailable (K3).
 
 The pages say little. For `NSNumber` they give: one initializer per C type, one accessor per C
 type that converts "as necessary", a table of four small conversions, the `printf` format that
@@ -118,7 +118,8 @@ transcribed (below).
 
 `Sources/Foundation/Number/NSValue.swift` and `NSNumber.swift` hold the two classes as Swift
 classes under their Objective-C names, `open` with `open` members as an imported Objective-C
-class is, and the nine initializers of `Int`, `Double`, and `Bool` in extensions. The
+class is; the nine initializers of `Int`, `Double`, and `Bool` are in extensions in
+`NumberBridging.swift` ("The bridge"). The
 conformances `CVarArg`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `Equatable`,
 `Hashable`, and `NSObjectProtocol` come by inheritance from `NSObject`; `NSCopying`, `NSCoding`
 and `NSSecureCoding` are stated on `NSValue`, `Sendable` (unchecked) and the three literal
@@ -186,7 +187,8 @@ protocols on `NSNumber`.
   initializer given an encoding that names no type of constant length (N6); `pointerValue` and
   `nonretainedObjectValue` of a value whose item has not the size of a pointer (N2);
   `rangeValue` of a value whose item has not the size of a range (N3).
-- **The bridge.** `Sources/Foundation/Bridge/NumberBridging.swift` holds the conformances to
+- **The bridge.** `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`
+  holds the conformances to
   `_ObjectiveCBridgeable` of `Int8` to `UInt64`, `Int`, `UInt`, `Float`, `Double`, and `Bool`,
   and the conformance of `NSNumber` to `_HasCustomAnyHashableRepresentation` (D33). Neither
   protocol has a documentation page (their members are entries of `api-docs` with the URL of

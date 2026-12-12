@@ -139,7 +139,7 @@ VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Internationalization")}
 # The directories below <third-party> that hold code derived from another project, one for each
 # source repository, and the modules their sources are compiled into (derived_sources).
-DERIVED_DIRECTORIES = ("icu", "swift-corelibs-foundation", "ucd")
+DERIVED_DIRECTORIES = ("icu", "swift-corelibs-foundation", "swift-overlay", "ucd")
 DERIVED_MODULES = ("Foundation", "FoundationEssentials", "FoundationInternationalization")
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # Nashi's sources that are compiled into FoundationEssentials (value_type_steps), as directories

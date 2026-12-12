@@ -92,17 +92,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
-  stdlib/public/Darwin/Foundation/NSNumber.swift at tag
-  swift-5.4-RELEASE, the Foundation overlay, for the bridging of the
-  Swift numeric types to NSNumber;
-  stdlib/public/Darwin/Foundation/Notification.swift of the same tag,
-  for the equality, hash, description and bridging of Notification;
-  stdlib/public/Darwin/Foundation/NSStringAPI.swift of the same tag,
-  for the String that String(utf16CodeUnits:count:) makes;
-  stdlib/public/Darwin/Foundation/Data.swift of the same tag, for the
-  conversion between Data and NSData (Sources/Foundation/Data/NSData.swift);
-  stdlib/public/Darwin/Foundation/NSSet.swift of the same tag, for the
-  conversion of NSSet to Set (Sources/Foundation/Bridge/Bridging.swift);
+  stdlib/public/Darwin/Foundation/NSSet.swift at tag
+  swift-5.4-RELEASE, the Foundation overlay, for the conversion of NSSet
+  to Set (Sources/Foundation/Bridge/Bridging.swift);
   stdlib/public/Darwin/Foundation/String.swift of the same tag, for the
   bridging of Substring (Sources/Foundation/Bridge/Bridging.swift);
   stdlib/public/Darwin/Foundation/NSRange.swift of the same tag, for the
@@ -135,8 +127,8 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   String/StringNormalization.swift); Sources/FoundationEssentials/Date.swift,
   for the bridging of Date (Sources/Foundation/Date/DateBridging.swift).
 
-Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/ and
-ThirdParty/swift-corelibs-foundation/:
+Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/,
+ThirdParty/swift-corelibs-foundation/ and ThirdParty/swift-overlay/:
   swift-corelibs-foundation
   (https://github.com/swiftlang/swift-corelibs-foundation),
   Copyright Apple Inc. and the Swift project authors. Apache License,
@@ -169,6 +161,21 @@ ThirdParty/swift-corelibs-foundation/:
   Sources/CoreFoundation/include/ForFoundationOnly.h, for the stored type,
   the conversion to an integer and the hash of NSNumber (CFNumber.swift of
   the same directory).
+
+  swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
+  the Swift project authors. Apache License, Version 2.0, with the
+  Runtime Library Exception (Apache-2.0 WITH Swift-exception); its text
+  is in ThirdParty/swift-overlay/LICENSE. At tag swift-5.4-RELEASE, the
+  Foundation overlay: stdlib/public/Darwin/Foundation/NSNumber.swift, for
+  the bridging of the Swift numeric types to NSNumber and their
+  initializers from a number (ThirdParty/swift-overlay/Sources/Foundation/
+  NumberBridging.swift); stdlib/public/Darwin/Foundation/Notification.swift,
+  for the structure Notification and its bridging (Notification.swift of
+  the same directory); stdlib/public/Darwin/Foundation/NSStringAPI.swift,
+  for the String that String(utf16CodeUnits:count:) makes
+  (StringCodeUnits.swift of the same directory); and
+  stdlib/public/Darwin/Foundation/Data.swift, for the conversion between
+  Data and NSData (DataBridging.swift of the same directory).
 
   Unicode Character Database (UnicodeData.txt,
   https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt; the

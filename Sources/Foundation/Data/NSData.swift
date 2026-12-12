@@ -1,18 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
-// The classes NSData and NSMutableData, `Data.init(referencing:)`, the deallocator
-// `virtualMemory` and the conversion between the value type and its class. The members are those
-// of https://developer.apple.com/documentation/foundation/nsdata,
+// The classes NSData and NSMutableData, the deallocator `virtualMemory` and the object a Data
+// converts to. The members are those of
+// https://developer.apple.com/documentation/foundation/nsdata,
 // https://developer.apple.com/documentation/foundation/nsmutabledata and the pages of the
 // members, with the selectors of the Objective-C side of the same pages; they answer as
 // docs/spec/Foundation/ValueClasses.md records (below "memo") and docs/spec/Foundation/Data.md.
 // The members that take a block have no selector, as in NSDictionary, nor have those that take a
 // URL, which has no class to stand for it in Objective-C here. What reads, writes, searches and
 // encodes is the value type's. `description` and `debugDescription` are added in DataSupport.m.
-// The conversion and `init(referencing:)` are adapted from swiftlang/swift-foundation,
-// Sources/FoundationEssentials/Data/Data+Bridging.swift (the vendored release), and from the
-// Foundation overlay as Apple published it (swiftlang/swift, swift-5.4-RELEASE,
-// stdlib/public/Darwin/Foundation/Data.swift); the members of _ObjectiveCBridgeable have no page
-// and take their names and types from the overlay.
+// The object a Data converts to and the value taken back from it are adapted from
+// swiftlang/swift-foundation, Sources/FoundationEssentials/Data/Data+Bridging.swift (the vendored
+// release). The conformance to _ObjectiveCBridgeable, which uses both, and `init(referencing:)` are
+// in ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift.
 
 import ObjectiveC
 import FoundationEssentials
@@ -378,14 +377,6 @@ extension NSData {
     public typealias SearchOptions = Data.SearchOptions
 }
 
-extension NSData: _HasCustomAnyHashableRepresentation {
-    /// An NSData as a key is the Data it converts to, as in the overlay.
-    @nonobjc
-    public func _toCustomAnyHashable() -> AnyHashable? {
-        AnyHashable(Data._unconditionallyBridgeFromObjectiveC(self))
-    }
-}
-
 /// Its primitives are `length` with its setter and `mutableBytes`; every other member is made of
 /// them (memo, D2), so that a subclass that overrides them has the rest.
 @objc(NSMutableData)
@@ -670,27 +661,12 @@ extension Data.Deallocator {
     }
 }
 
-extension Data: ReferenceConvertible {
-    public typealias ReferenceType = NSData
-
-    /// Holds a copy of the reference (its `copy()`), whose bytes the value reads until a change
-    /// copies them.
-    public init(referencing reference: __shared NSData) {
-        let held = reference.copy() as! NSData
-        let length = held.length
-        guard length > 0 else {
-            self.init()
-            return
-        }
-        self.init(_referencing: held.bytes, count: length, owner: held)
-    }
-}
-
-extension Data: _ObjectiveCBridgeable {
+extension Data {
     /// Shared by every empty value, as the framework's empty NSData is.
     private static let emptyReference = NSData()
 
-    public func _bridgeToObjectiveC() -> NSData {
+    /// The object this value converts to.
+    internal func bridgedReference() -> NSData {
         if isEmpty {
             return Data.emptyReference
         }
@@ -700,31 +676,12 @@ extension Data: _ObjectiveCBridgeable {
         return withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
     }
 
-    /// The object of a value takes the value back when its range starts at 0 and a copy of the
-    /// bytes otherwise, so that the result starts at index 0; any other object is referenced.
-    public static func _forceBridgeFromObjectiveC(_ input: NSData, result: inout Data?) {
-        if let swift = input as? __NSSwiftData {
-            result = swift.storage.range.lowerBound == 0 ? swift.value : Data(swift.value)
-        } else {
-            result = Data(referencing: input)
+    /// The value back from the object of one, nil for any other object: the value itself when its
+    /// range starts at 0 and a copy of the bytes otherwise, so that the result starts at index 0.
+    internal init?(adoptingStorageOf object: NSData) {
+        guard let swift = object as? __NSSwiftData else {
+            return nil
         }
-    }
-
-    /// Every NSData is a Data, so the conversion never fails.
-    @discardableResult
-    public static func _conditionallyBridgeFromObjectiveC(_ input: NSData, result: inout Data?) -> Bool {
-        _forceBridgeFromObjectiveC(input, result: &result)
-        return true
-    }
-
-    /// `source` is nil only where Objective-C returned nil against its declaration; the overlay
-    /// answers with the empty value.
-    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSData?) -> Data {
-        guard let source else {
-            return Data()
-        }
-        var result: Data?
-        _forceBridgeFromObjectiveC(source, result: &result)
-        return result!
+        self = swift.storage.range.lowerBound == 0 ? swift.value : Data(swift.value)
     }
 }

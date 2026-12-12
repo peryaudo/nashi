@@ -425,6 +425,7 @@ private final class StandIn {
             (derivedInternational, "let derivedRuleCount = 1\n"),
             (derivedFoundation, "let derivedTableCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-corelibs-foundation/Sources/Foundation/Text.swift"), "let derivedTextCount = 1\n"),
+            (thirdParty.appendingPathComponent("swift-overlay/Sources/Foundation/Bridged.swift"), "let derivedBridgeCount = 1\n"),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
             // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
             // four bytes of the version: the pointer is to the whole tuple, as one to its first element

@@ -299,7 +299,7 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   members of D74; a set is a set of scalar values or one of the four named sets.
 - `Sources/Foundation/Bridge/Bridging.swift`: the bridge of `Substring`, by way of `String`
   (D71, K11); `Sources/Foundation/Bridge/StringMembers.swift`: `init(stringLiteral:)` with the
-  three literal conformances; `Sources/Foundation/Bridge/StringCodeUnits.swift`:
+  three literal conformances; `ThirdParty/swift-overlay/Sources/Foundation/StringCodeUnits.swift`:
   `String.init(utf16CodeUnits:count:)`, which the probes of A34 write the second text of a
   comparison with (its own behavior is A36), as the `String` of the object `init(characters:length:)` makes of the same
   units (the overlay of swiftlang/swift, release 5.4,

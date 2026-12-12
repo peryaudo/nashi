@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Tests of NSValue, NSNumber and the bridge of the numeric types on the Nashi target
-// (Sources/Foundation/Number, Sources/Foundation/Bridge/NumberBridging.swift) beside the probes
+// (Sources/Foundation/Number, NumberBridging.swift of ThirdParty/swift-overlay) beside the probes
 // of Foundation/NSNumber, which judge everything the oracle recorded: the selectors, the values
 // it did not record, the choices the spec memo names as unobserved, the calls that end the
 // process, and what the compiler accepts. They lie in this target because it is the one of Foundation

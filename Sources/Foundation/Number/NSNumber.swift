@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // The number class, from https://developer.apple.com/documentation/foundation/nsnumber and the
-// pages of its members, and the initializers that Int, Double and Bool take from a number, with
-// the answers of the oracle (docs/spec/Foundation/NSNumber.md). What the pages leave open and
+// pages of its members, with the answers of the oracle (docs/spec/Foundation/NSNumber.md). The
+// conversions between a number and the Swift numeric types are in
+// ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift. What the pages leave open and
 // the oracle did not answer follows CoreFoundation's number as Apple publishes it, in
 // ThirdParty/swift-corelibs-foundation (CFNumber.swift): the type a number is stored as, the
 // conversion of a floating-point value to an integer of 128 bits, and the hash. The selectors are
@@ -367,84 +368,3 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
 }
 
 extension NSNumber: ExpressibleByBooleanLiteral, ExpressibleByFloatLiteral, ExpressibleByIntegerLiteral {}
-
-extension NSNumber {
-    /// `value` when a number made of it equals this one, as the published overlay decides
-    /// whether an integer type holds a number exactly (swiftlang/swift, swift-5.4-RELEASE,
-    /// stdlib/public/Darwin/Foundation/NSNumber.swift).
-    internal func exact<T>(_ value: T, _ made: (T) -> NSNumber) -> T? {
-        made(value).isEqual(to: self) ? value : nil
-    }
-
-    /// This number as a double when that loses nothing, by the same file: an integer of 64
-    /// bits must be exact, and every other type fits.
-    internal var exactDouble: Double? {
-        switch contents {
-        case .integer(let value): return Double(exactly: value)
-        case .unsigned(let value): return Double(exactly: value)
-        case .float, .double: return doubleValue.isNaN ? nil : doubleValue
-        }
-    }
-
-    /// This number as a Boolean when it is one of the two Boolean numbers or equals 0 or 1.
-    internal var exactBool: Bool? {
-        if self === NSNumber.yes || NSNumber(value: 1 as Int).isEqual(to: self) {
-            return true
-        }
-        return self === NSNumber.no || NSNumber(value: 0 as Int).isEqual(to: self) ? false : nil
-    }
-}
-
-extension Int {
-    public init(truncating number: NSNumber) {
-        self = number.intValue
-    }
-
-    public init?(exactly number: NSNumber) {
-        guard let value = number.exact(number.intValue, { NSNumber(value: $0) }) else {
-            return nil
-        }
-        self = value
-    }
-
-    @available(swift, deprecated: 4, renamed: "init(truncating:)")
-    public init(_ number: NSNumber) {
-        self = number.intValue
-    }
-}
-
-extension Double {
-    public init(truncating number: NSNumber) {
-        self = number.doubleValue
-    }
-
-    public init?(exactly number: NSNumber) {
-        guard let value = number.exactDouble else {
-            return nil
-        }
-        self = value
-    }
-
-    @available(swift, deprecated: 4, renamed: "init(truncating:)")
-    public init(_ number: NSNumber) {
-        self = number.doubleValue
-    }
-}
-
-extension Bool {
-    public init(truncating number: NSNumber) {
-        self = number.boolValue
-    }
-
-    public init?(exactly number: NSNumber) {
-        guard let value = number.exactBool else {
-            return nil
-        }
-        self = value
-    }
-
-    @available(swift, deprecated: 4, renamed: "init(truncating:)")
-    public init(_ number: NSNumber) {
-        self = number.boolValue
-    }
-}

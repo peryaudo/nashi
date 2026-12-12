@@ -1,0 +1,4 @@
+repository: https://github.com/swiftlang/swift
+tag: swift-5.4-RELEASE
+commit: 3e4fab9bb6a56fc30d43e72eaff5b096cf160c55
+tree: 77368d8a1949464481612dfcdb86b74a5ea4d07d

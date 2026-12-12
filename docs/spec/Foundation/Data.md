@@ -270,8 +270,10 @@ Comparing [eq]
 
 ## What Nashi declares
 
-`Sources/Foundation/Data/NSData.swift`. The 19 entries added to `api-docs` are these
-declarations; until 2026-12-08 every body was an unimplemented trap, and "How Nashi implements
+`Sources/Foundation/Data/NSData.swift` and, for `Data.init(referencing:)`, the bridge and
+`_toCustomAnyHashable()`, which are adapted from [OV],
+`ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`. The 19 entries added to
+`api-docs` are these declarations; until 2026-12-08 every body was an unimplemented trap, and "How Nashi implements
 it" says what each does since.
 
 - The class `NSData` (`@objc(NSData)`, a subclass of `NSObject`) with `init(bytes:length:)`
@@ -949,7 +951,9 @@ failing, and no probe was changed for it.
 
 ## Declarations
 
-`Sources/Foundation/Data/NSData.swift`, listed under "What Nashi declares". What the goldens of
+`Sources/Foundation/Data/NSData.swift` and
+`ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`, listed under "What Nashi
+declares". What the goldens of
 O1 to O5 ask of the value type itself is not a declaration: the type is the vendored one, and
 `ThirdParty/swift-foundation/README.md` records every change made to those sources ("How Nashi
 implements it").

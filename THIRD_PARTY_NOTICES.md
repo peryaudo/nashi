@@ -30,7 +30,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0099) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and how the table of `NSDictionary` and the set classes grows, shrinks and is made again by them, from `CFBasicHash.c` (ADR-0099) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c`; how the ICU date format of a `DateFormatter` is set up from its settings, formats, parses (the cleared calendar of a parse, its two-digit start, the default two-digit start and the reading of an ambiguous year), reads its symbols and turns a template into a pattern, from `CFDateFormatter.c`; what the formatter keeps, when it forgets an assigned format and the rule that only whitespace may be left unread, from `Sources/Foundation/DateFormatter.swift`; the cases of `Formatter.Context`, from `Sources/Foundation/Formatter.swift` (ADR-0089, ADR-0092, ADR-0099) |
-| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber` and whether a type holds a number exactly, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift` (ADR-0052); the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0052, ADR-0087); the conversion of the members of an `NSSet` to a `Set`, from `stdlib/public/Darwin/Foundation/NSSet.swift` (ADR-0097 (a)); the conversion, operators, comparison, hash, descriptions, coding and bridging of `Measurement`, from `stdlib/public/Darwin/Foundation/Measurement.swift`; the bridging between `Error` and `NSError` and the default members of `CustomNSError` and `RecoverableError`, from `stdlib/public/Darwin/Foundation/NSError.swift` |
+| swift (Foundation overlay) | swift-5.4-RELEASE | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift | The bridging of the Swift numeric types to `NSNumber`, whether a type holds a number exactly and the initializers of `Int`, `Double` and `Bool` from a number, from the Foundation overlay `stdlib/public/Darwin/Foundation/NSNumber.swift`; the equality, hash, description and bridging of `Notification`, from `stdlib/public/Darwin/Foundation/Notification.swift`; the String that `String(utf16CodeUnits:count:)` makes, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift`; the conversion between `Data` and `NSData` and `Data.init(referencing:)`, from `stdlib/public/Darwin/Foundation/Data.swift` (ADR-0087), these four in `ThirdParty/swift-overlay/` (ADR-0099); the conversion of the members of an `NSSet` to a `Set`, from `stdlib/public/Darwin/Foundation/NSSet.swift` (ADR-0097 (a)); the conversion, operators, comparison, hash, descriptions, coding and bridging of `Measurement`, from `stdlib/public/Darwin/Foundation/Measurement.swift`; the bridging between `Error` and `NSError` and the default members of `CustomNSError` and `RecoverableError`, from `stdlib/public/Darwin/Foundation/NSError.swift` |
 | llvm-project (LLDB) | swift-6.4.3-RELEASE (commit fb5f84d903a3b4e7aea15cd5666598a46f56c833, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH LLVM-exception | adapted | https://github.com/swiftlang/llvm-project | Which numbers and strings iOS holds in a tagged pointer (the string lengths, the alphabet of 64 characters, the integer widths), from LLDB's data formatters `lldb/source/Plugins/Language/ObjC/NSString.cpp` and `lldb/source/Plugins/Language/ObjC/Cocoa.cpp` (ADR-0052) |
 | swift-foundation (Data+Bridging) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The object a `Data` converts to and the conversions back, from `Sources/FoundationEssentials/Data/Data+Bridging.swift` (ADR-0087) |
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The characters a path extension may not hold, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0052) |
@@ -116,13 +116,12 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/ICUDateFormatter.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/DateFormatterState.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/DateFormatter.swift`, `Sources/CoreFoundation/CFDateFormatter.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/FoundationEssentials/FormatterContext.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/Foundation/Formatter.swift`
-- `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
-- `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
-- `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
+- `ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Data.swift`
 - `Sources/Foundation/Bridge/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSSet.swift`, `stdlib/public/Darwin/Foundation/String.swift`
 - `Sources/Foundation/String/NSRange.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSRange.swift`
-- `Sources/Foundation/Bridge/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
-- `Sources/Foundation/Data/NSData.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Data.swift`
 - `Sources/Foundation/Measurement/Measurement.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Measurement.swift`
 - `Sources/Foundation/Error/ErrorBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSError.swift`
 - `Sources/Foundation/Error/NSError.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSError.swift`
@@ -142,7 +141,7 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFArray.c`)
 - `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`)
 - `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
-- `Sources/Foundation/Bridge/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
+- `ThirdParty/swift-overlay/Sources/Foundation/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
 - `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/FoundationHelpers.mm`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
 - `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/Calendar.swift`)
 - `Sources/Foundation/Calendar/Internationalization/CalendarEngine.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`)
@@ -244,20 +243,30 @@ rewritten in Swift, in `ThirdParty/swift-corelibs-foundation/Sources/`:
 * `FoundationEssentials/FormatterContext.swift`: the six cases of `Formatter.Context`, from the
   enumeration of `Formatter.swift`.
 
-swift (the Swift compiler and standard library), tag swift-5.4-RELEASE, Apache-2.0 WITH
+swift (the Swift compiler and standard library), tag swift-5.4-RELEASE (commit
+3e4fab9bb6a56fc30d43e72eaff5b096cf160c55), Apache-2.0 WITH
 Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
-state; https://github.com/swiftlang/swift, the file
-`stdlib/public/Darwin/Foundation/NSNumber.swift`, the Foundation overlay as Apple published it
-then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
+state; https://github.com/swiftlang/swift, the Foundation overlay as Apple published it then,
+`stdlib/public/Darwin/Foundation/`. Nothing of it is vendored or linked. Adapted from it, rewritten
+in Swift, in `ThirdParty/swift-overlay/Sources/Foundation/`, whose license text is
+`ThirdParty/swift-overlay/LICENSE`:
 
-* `Sources/Foundation/Bridge/NumberBridging.swift`: the conformances of the Swift numeric types
-  to `_ObjectiveCBridgeable` and what a number is inside `AnyHashable`.
-* `Sources/Foundation/Number/NSNumber.swift`, the members `exact(_:_:)` and `exactDouble`:
-  whether a type holds the value of a number exactly.
-* `Sources/Foundation/Bridge/StringCodeUnits.swift`, from
-  `stdlib/public/Darwin/Foundation/NSStringAPI.swift` of the same tag: the initializer
-  `String(utf16CodeUnits:count:)` as the String of the NSString that
+* `NumberBridging.swift`, from `stdlib/public/Darwin/Foundation/NSNumber.swift`: the conformances
+  of the Swift numeric types to `_ObjectiveCBridgeable`, whether a type holds the value of a number
+  exactly, the initializers of `Int`, `Double` and `Bool` from a number, and what a number is
+  inside `AnyHashable`.
+* `Notification.swift`, from `stdlib/public/Darwin/Foundation/Notification.swift`: the structure
+  `Notification` with its equality, hash, descriptions and mirror, its conformance to
+  `_ObjectiveCBridgeable`, and what an `NSNotification` is inside `AnyHashable`.
+* `StringCodeUnits.swift`, from `stdlib/public/Darwin/Foundation/NSStringAPI.swift`: the
+  initializer `String(utf16CodeUnits:count:)` as the String of the NSString that
   `init(characters:length:)` makes of the same units.
+* `DataBridging.swift`, from `stdlib/public/Darwin/Foundation/Data.swift`: the conformances of
+  `Data` to `ReferenceConvertible` and `_ObjectiveCBridgeable`, `Data.init(referencing:)`, and what
+  an `NSData` is inside `AnyHashable`.
+
+And in files of Nashi's own:
+
 * `Sources/Foundation/Bridge/Bridging.swift`, from `stdlib/public/Darwin/Foundation/NSSet.swift`
   of the same tag: the conversion of the members of an `NSSet` one by one when the element type
   is not an object's; and, from `stdlib/public/Darwin/Foundation/String.swift` of the same tag,
