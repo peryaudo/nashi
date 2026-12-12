@@ -122,7 +122,14 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/String.swift of the same tag, for the
   bridging of Substring (Sources/Foundation/Bridge/Bridging.swift);
   stdlib/public/Darwin/Foundation/NSRange.swift of the same tag, for the
-  conformances of NSRange (Sources/Foundation/String/NSRange.swift).
+  conformances of NSRange (Sources/Foundation/String/NSRange.swift);
+  stdlib/public/Darwin/Foundation/Measurement.swift of the same tag, for
+  the conversion, operators, comparison, hash, descriptions, coding and
+  bridging of Measurement
+  (Sources/Foundation/Measurement/Measurement.swift);
+  stdlib/public/Darwin/Foundation/NSError.swift of the same tag, for the
+  bridging between Error and NSError, the default user info of an error
+  and the recovery attempter (Sources/Foundation/Error/ErrorBridging.swift).
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),

@@ -9,9 +9,12 @@
 // - swiftlang/swift, stdlib/public/runtime/ErrorObject.mm: the runtime finds, by their names in
 //   the process, the conformance of Core Foundation's error type to Error and the function
 //   `_getErrorDefaultUserInfo` of Foundation.
-// - swiftlang/swift (release 5.4), stdlib/public/Darwin/Foundation/NSError.swift: the two
-//   functions the compiler calls, what the default user info of an error holds, the provider
-//   that is set for the domain of a bridged error, and the recovery attempter.
+//
+// The two functions the compiler calls, the default user info of an error, the provider that is
+// set for the domain of a bridged error, the domain and code of a CustomNSError, the conformances
+// to Error and the recovery attempter are adapted from the Foundation overlay as Apple published
+// it (swiftlang/swift, swift-5.4-RELEASE, stdlib/public/Darwin/Foundation/NSError.swift); the
+// record is in THIRD_PARTY_NOTICES.md.
 
 import ObjectiveC
 import FoundationEssentials

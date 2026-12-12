@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://developer.apple.com/documentation/foundation/measurement and its member pages
-// (docs/spec/Foundation/Measurement.md). What the pages leave open follows the Foundation
-// overlay as Apple published it (swiftlang/swift, swift-5.4-RELEASE,
-// stdlib/public/Darwin/Foundation/Measurement.swift), as the memo states it, and the
-// oracle observations the memo records; the names and types of the _ObjectiveCBridgeable
-// requirements, which have no page, are those of the same file.
+// (docs/spec/Foundation/Measurement.md). The conversion, the operators, the comparisons, the
+// hash, the descriptions, the coding and the bridging are adapted from the Foundation overlay as
+// Apple published it (swiftlang/swift, swift-5.4-RELEASE,
+// stdlib/public/Darwin/Foundation/Measurement.swift); the record is in THIRD_PARTY_NOTICES.md.
+// The memo records what the oracle observed of them.
 
 import ObjectiveC
 import FoundationEssentials
