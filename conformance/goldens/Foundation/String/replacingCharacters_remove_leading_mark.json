@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacingCharacters_remove_leading_mark",
+  "records": [
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": ["70", "65", "72"]
+    },
+    {
+      "key": "swapped",
+      "kind": "value",
+      "value": ["70", "65", "300", "72"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "868b1cb4fc70f449c38a4656781552322ee401f52aeba3ba8e309f4def818d20"
+}

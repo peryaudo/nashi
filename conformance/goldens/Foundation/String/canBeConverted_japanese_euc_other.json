@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/canBeConverted_japanese_euc_other",
+  "records": [
+    {
+      "key": "katakana",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "emoji",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7dbb6e51d58643d3fd879393096619609f0de2e4b8620096d70eaac90c59f99b"
+}

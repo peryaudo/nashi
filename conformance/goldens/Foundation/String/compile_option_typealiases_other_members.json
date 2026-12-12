@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compile_option_typealiases_other_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 68
+    },
+    {
+      "key": "styles",
+      "kind": "value",
+      "value": 516
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcae2316378d70a4196b7bc24587b92545f03f308ee829962531b632afecf124"
+}

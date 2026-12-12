@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_words_punctuation_other",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["one", "two", "three", "four"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [1, 4],
+        [7, 10],
+        [13, 18],
+        [23, 27]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 7],
+        [7, 13],
+        [13, 23],
+        [23, 28]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be81a86b3a2e29e55c8c53e81950d96c429c6469aadb284a81d37049dde389e0"
+}

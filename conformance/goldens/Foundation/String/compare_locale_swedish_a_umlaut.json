@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/compare_locale_swedish_a_umlaut",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "swedish",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "english",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095ba39e92be279b45763428ff1329cd2eba6fd7d6b0e3818c4e60f80b03eb4d"
+}

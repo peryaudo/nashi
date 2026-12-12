@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences_exclaim",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["Hi! ", "Is it?  ", "Maybe.   ", "End"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 12],
+        [12, 21],
+        [21, 24]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 12],
+        [12, 21],
+        [21, 24]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e71f31831e0c4e0707d3124455c8abbabbf50529199b1e864e1e80a520c0da6"
+}

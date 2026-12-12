@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_stop_reverse_sentences",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["Three."]
+    },
+    {
+      "key": "words",
+      "kind": "value",
+      "value": ["Three", "Two"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f484fd76cf4de6cb662016dc5e519bc112d57d074314514f57f7c6d0fe86fd4d"
+}
