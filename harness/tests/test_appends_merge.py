@@ -38,7 +38,7 @@ def row(name):
 
 
 def change(name):
-    return lines("", "### `%s`" % name, "", "The change %s." % name, "`FoundationEssentials/%s.swift`." % name)
+    return lines("", "### `%s`" % name, "", "The change %s." % name, "", "Files changed: `Sources/FoundationEssentials/Date.swift`.")
 
 
 def notice_line(name):
@@ -153,10 +153,10 @@ class DriverTest(unittest.TestCase):
 
     def test_two_readme_changes_that_end_with_one_file_line_keep_both(self):
         text = current(README)
-        last = "`FoundationInternationalization/Calendar/Calendar_ICU.swift`."
+        last = "`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`."
         self.assertIn("\n" + last + "\n", text)
-        one = lines("", "### `fixture-one`", "", "The change one.", last)
-        two = lines("", "### `fixture-two`", "", "The change two.", last)
+        one = lines("", "### `fixture-one`", "", "The change one.", "", "Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,", last)
+        two = lines("", "### `fixture-two`", "", "The change two.", "", "Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,", last)
         self.assertMerged(text, text + one, text + two, text + one + two, README)
 
     def test_two_adrs_that_share_a_body_line_keep_both(self):
