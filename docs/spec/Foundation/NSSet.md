@@ -1341,24 +1341,21 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   (`nashi-implementer.md` R68), and a probe of more inserts is what the area lacks for them. On main, with the toolchain's
   `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its insert).
   Answered by `n12_isequal_removes_member`, `n12_isequal_removes_member_short` and
-  `n12_isequal_reads_count` (the three goldens' counts and memberships; the records of how
-  often `isEqual(_:)` was sent were changed after those runs, see below). Members a, b, c of one
+  `n12_isequal_reads_count`. Members a, b, c of one
   hash and distinct values; a and b in an `NSMutableSet`; a armed to remove b from the set, once,
   when asked `isEqual(_:)` (it disarms itself first); then c added. The golden of
-  `n12_isequal_removes_member`: count 2, a found, b not found, c found. So `add(_:)` asks a, the
+  `n12_isequal_removes_member`: a was asked by the time `add(_:)` returned; count 2, a found, b
+  not found, c found. So `add(_:)` asks a, the
   single removal holds, c goes in, and the process does not end; a removal made once from inside
   `isEqual(_:)` is not what ended the process before, which was a member that removes every time
   it is asked. The golden of `n12_isequal_reads_count` (an `isEqual(_:)` that only reads the
-  set's `count`): count 3, all three found. The golden of `n12_isequal_removes_member_short`
+  set's `count`): a was asked during the `add(_:)` too; count 3, all three
+  found. The golden of `n12_isequal_removes_member_short`
   (the same set and armed member without the last `add(_:)`): count 2, a and b found, c not,
-  with no removal: the lookups there ask a too, but a is disarmed before they are made, so they
-  change nothing. The first runs also recorded whether a was asked during the `add(_:)`, read
-  after three `contains(_:)` calls that ask a themselves, so that key (true everywhere, also in
-  the probe that adds nothing) did not measure the `add(_:)`; the probes now save the number of
-  calls right after `add(_:)` (in the short probe, at the point where the add would be) and
-  record that, and their goldens are to be written again by the oracle. Nothing here is cited
-  for whether the `add(_:)` itself asks a until those goldens exist. No behavior is asked of an
-  implementation beyond the counts and memberships above.
+  and a not asked before the point where the add would be: without the `add(_:)` nothing is
+  removed. Each probe saves whether a was asked before it makes its own `contains(_:)` calls, when
+  a no longer reaches the set. The goldens do not say how often a is asked, only whether it was, nor
+  whether b is asked. No behavior is asked of an implementation beyond these records.
   `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
   0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
 - B14 (settled). An `NSMutableDictionary` member read through `as! Set<AnyHashable>` is a
@@ -1504,10 +1501,10 @@ and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
   (members that answer every key, `NSDictionary` and `NSMutableDictionary`).
 - N12, the runs of 2026-12-08. `add(_:)` of a third member of one hash to an `NSMutableSet` of two,
   while the first member's `isEqual(_:)` removes the second from that set whenever it is asked
-  (probe `n12_isequal_removes_member`, both versions of its source). Precondition, as far as it is
-  known: no `isEqual(_:)` sent by a set removes a member of that set each time it is asked. Whether
-  a single removal also ends the process was answered: it does not (N12; counts and memberships
-  of `n12_isequal_removes_member`, `n12_isequal_removes_member_short`, `n12_isequal_reads_count`).
+  (probe `n12_isequal_removes_member`, the two versions of its source before
+  the corrected one). Precondition, as far as it is known: no `isEqual(_:)` sent by a set removes a member of that set each time it is asked. A
+  single removal does not end the process, nor does an `isEqual(_:)` that reads the count (N12;
+  the goldens of `n12_isequal_removes_member`, as corrected, and `n12_isequal_reads_count`).
 
 ## Probes
 
@@ -1522,8 +1519,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   ("What the oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
   process"), whose probes were removed. N12 is a "Not probed" item that now has probes
   (`n12_hash_calls_per_insert`, `n12_hash_calls_every_insert`, `n12_isequal_removes_member`,
-  `n12_isequal_removes_member_short`, `n12_isequal_reads_count`), the last three with goldens whose
-  count and membership records answer N12 and whose call-count record is to be written again. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
+  `n12_isequal_removes_member_short`, `n12_isequal_reads_count`), all with goldens, which
+  answer it as N12 says. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
   one-character domain of T2 whole, one table per probe, keyed by the code point (`U+0041`);
   strings of several units are sampled only, by the `t2_control_` probes, nine of them and twelve more that put three NULs alone, adjacent
   NULs beside text, a raw control beside a carriage return, tab, quote or backslash, a raw
@@ -1551,10 +1548,12 @@ Not a statement about Apple's behavior.
   public probes; `Foundation/CodingMembers` and `Foundation/KVC` carry the coding and key-value
   members; `Foundation/NSSetListing` lists the area in `conformance/TARGET_AREAS.txt` and is
   judged by the goldens of these probes.
-- `Foundation/NSSet` has no `TARGET_AREAS.txt` line while `Foundation/NSSetCarrier` is the
-  implementing item, so `make conform FILTER=Foundation/NSSet` runs the probes against the
-  toolchain's Foundation and says nothing about this branch's sets (the `n12_` and `a2_` probes
-  fail there). Only the target test program `SetTests` confirms the N12 counts and orders until
+- `Foundation/NSSet` has no `TARGET_AREAS.txt` line until `Foundation/NSSetListing` adds it,
+  so `make conform FILTER=Foundation/NSSet` runs the probes against the
+  toolchain's Foundation and says nothing about the sets under `Sources/` (four of the five `n12_`
+  probes, all but `n12_isequal_removes_member_short`, and most `a2_` orders after removals fail
+  there; `n12_isequal_removes_member` and `n12_isequal_reads_count` end the process, by Swift's
+  exclusive-access check). Only the target test program `SetTests` confirms the N12 counts and orders until
   the area is listed by `Foundation/NSSetListing`.
 - The one-character answers of T2 are a table recorded whole; hold them as the goldens give them.
   For strings of several units hold only the sampled cases the `t2_control_` goldens record.
