@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_short_unsigned",
+  "records": [
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "18,446,744,073,709,551,615 18,446,744,073,709,551,615"
+    },
+    {
+      "key": "negativeTwo",
+      "kind": "value",
+      "value": "18,446,744,073,709,551,614 18,446,744,073,709,551,614"
+    },
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "1 1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a36e4ddc67f288d62fa5b9278286466ab2000d82852512a83c8fa6e15416a34"
+}

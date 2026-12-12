@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/characterSet_alphanumerics_astral_sample",
+  "records": [
+    {
+      "key": "todhriNeighbourhood",
+      "kind": "value",
+      "value": [67000, 67001, 67003, 67004]
+    },
+    {
+      "key": "samples",
+      "kind": "value",
+      "value": [true, true, false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a1fd7b8b7dd0575e71157f2a2e9f6366a5114262c62d83963eb64ae23e3b2f"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/folding_locale_turkic_codes",
+  "records": [
+    {
+      "key": "tr",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "trv_TW",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "azb_IR",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "az",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "az_Latn_AZ",
+      "kind": "value",
+      "value": ["131"]
+    },
+    {
+      "key": "tk",
+      "kind": "value",
+      "value": ["69"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04047fe507ace35d15197d007ec4b9d50c080e5996cdeef79e71e1eebdf43e3f"
+}
