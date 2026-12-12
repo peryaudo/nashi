@@ -133,8 +133,9 @@ RUN_LOOP = "Sources/Foundation/RunLoop/"
 RUN_LOOP_CLOCK = RUN_LOOP + "RunLoopClock.swift"
 # What reads a clock or waits, as Swift, Objective-C and C name it.
 CLOCK = re.compile(r"""
-    \bDate\s*(?:\.\s*init\s*)?\(\s*\) | \b(?:Date|DispatchTime|DispatchWallTime)\s*\.\s*now\b | (?<![\w)\]?!])\.now\b
-  | \bNSDate\s*\(\s*\) | \bNSDate\s+(?:alloc|new|now|date)\b | \bwait\s*\] | (?<!\w)(?<!RunLoopClock\.)wait\w*\s*\(
+    \b(?:NS)?Date\s*(?:\.\s*self\s*)?(?:\.\s*init\s*)?\(\s*\) | \b(?:DispatchTime|DispatchWallTime)\s*\.\s*now\b | (?<![\w)\]?!])\.now\b
+  | \b(?:NS)?Date\s*(?:\.\s*self\s*)?\.\s*(?:now|date|new|timeIntervalSinceReferenceDate)\b
+  | \bNSDate\s+(?:alloc|new|now|date|timeIntervalSinceReferenceDate)\b | \bwait\s*\] | (?<!\w)(?<!RunLoopClock\.)wait\w*\s*\(
   | \b(?:time|times|ftime|clock|sleep|pause|select|poll|kevent|alarm)\s*\(
   | \b(?:timeIntervalSinceNow|dateWithTimeIntervalSinceNow|CFAbsoluteTimeGetCurrent|systemUptime|ContinuousClock|SuspendingClock
       |DispatchSemaphore|DispatchGroup|DispatchSource|asyncAfter|sleepForTimeInterval|sleepUntilDate|waitUntilDate
@@ -834,16 +835,20 @@ class SelfTest(unittest.TestCase):
         self.swift(RUN_LOOP + "Loop.swift", "\n".join([
             "/* Date() and", "usleep(1) */ func a() { RunLoopClock.wait(on: c, until: RunLoopClock.now().nanoseconds) } // sleep(1)",
             "let limit = Date(timeIntervalSinceReferenceDate: fireTime(after: 1)), past = Date.distantPast",
+            "let seconds = limitDate.timeIntervalSinceReferenceDate + Date.distantPast.timeIntervalSinceReferenceDate",
             "func b(now: Int, selector: Selector) { pthread_cond_broadcast(c); perform(selector) }", ""]))
         self.write(RUN_LOOP + "Support.m", "// time(0)\nint f(void) { return syscall(SYS_gettid) == getpid(); }\n")
         errors = []
         check_run_loop_clock(errors, self.root, module_reports(self.root))
         self.assertEqual(errors, [])
-        swift = ["Date()", "Date.init()", "Date.now", "g(.now)", "d.timeIntervalSinceNow", "NSDate()", "ProcessInfo.processInfo.systemUptime",
+        swift = ["Date()", "Date.init()", "Date.now", "Date.timeIntervalSinceReferenceDate", "Date.self.timeIntervalSinceReferenceDate",
+                 "NSDate.timeIntervalSinceReferenceDate", "NSDate.now", "NSDate.init()", "g(.now)", "d.timeIntervalSinceNow", "NSDate()",
+                 "ProcessInfo.processInfo.systemUptime",
                  "ContinuousClock()", "DispatchTime.now()", "DispatchSemaphore(value: 0)", "condition.wait()", "Thread.sleep(forTimeInterval: 1)",
                  "clock_gettime", "pthread_cond_timedwait(c, m, &t)", "pthread_cond_wait(c, m)", "usleep(1)", "poll(nil, 0, 1)", "time(nil)",
                  '"\\(Date())"']
-        objc = ["[NSDate date]", "[NSDate dateWithTimeIntervalSinceNow:1]", "[condition wait]", "[NSThread sleepForTimeInterval:1]",
+        objc = ["[NSDate date]", "[NSDate timeIntervalSinceReferenceDate]", "NSDate.timeIntervalSinceReferenceDate", "NSDate.date",
+                "[NSDate dateWithTimeIntervalSinceNow:1]", "[condition wait]", "[NSThread sleepForTimeInterval:1]",
                 "CFAbsoluteTimeGetCurrent()", "mach_absolute_time()", "syscall(SYS_futex)", "dispatch_semaphore_wait(s, t)", "select(0, 0, 0, 0, 0)"]
         self.swift(RUN_LOOP + "Loop.swift", "/* one\ntwo */\n" + "".join("let v%d = %s // Date()\n" % (i, e) for i, e in enumerate(swift)))
         self.write(RUN_LOOP + "include/Foundation/Support.m", "/* one\ntwo */\n" + "".join("x = %s; // time(0)\n" % e for e in objc))
