@@ -310,8 +310,8 @@ What an earlier run left (`.claude/agents/nashi-implementer.md` R57):
   way of a new golden, since a probe that is or was public never moves into the holdout: when the
   three runs agreed and it is there, no golden is written and the probe is `error` with a
   `detail` that names it. A public probe is one that was moved out of the holdout when its holdout
-  was drawn again (ADR-0043), with its source unchanged: when its three runs agreed and
-  neither quarantine list names it, the run writes its public golden from this run's document
+  was drawn again (`.claude/agents/nashi-probe-author.md`), with its source unchanged: when its
+  three runs agreed and neither quarantine list names it, the run writes its public golden from this run's document
   and then removes the holdout golden of that id, so that the id has one golden, in the set the
   probe is in, and the probe is `golden` with the `detail` that "Report" gives. Nothing is
   removed before the new golden is written: when the write fails, the holdout golden stays and

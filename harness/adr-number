@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Reserves the next free ADR number and prints it, `ADR-<number>` with four digits at least
-(ADR-0084 (b)). Run it once for each ADR before writing it, from the root checkout or any
-worktree, and write the ADR with that number; the number is never changed afterwards.
+"""Reserves the next free ADR number and prints it, `ADR-<number>` with four digits at least.
+Run it once for each ADR before writing it, from the root checkout or any
+worktree, and write the ADR with that number; the number is never changed afterwards,
+since sources, READMEs and commit messages cite it.
 
 Usage:
   harness/adr-number

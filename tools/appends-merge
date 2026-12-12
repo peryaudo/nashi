@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Git merge driver of the text files that items append entries to: DECISIONS.md,
-THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty/swift-foundation/README.md (ADR-0084 (b)).
+THIRD_PARTY_NOTICES.md, NOTICE and ThirdParty/swift-foundation/README.md.
 
 Usage:
   tools/appends-merge <base> <ours> <theirs> [<path>]   what git hands a merge driver (%O %A %B %P)
@@ -10,6 +10,8 @@ Usage:
 Two items that each append an entry at the same place (an ADR at the end of DECISIONS.md, a row
 at the end of a table, a change at the end of the README) make git's line merge report a
 conflict. This driver merges the lines of the three files as git does, and settles that one case.
+It cannot correct a count, so none of these files states a number that every append would have to
+change.
 
 The changes of each side are the hunks of a diff of the base with it. Hunks of the two sides that
 overlap, or touch at a line boundary, form one region, and a region is merged so:

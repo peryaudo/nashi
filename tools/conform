@@ -146,7 +146,7 @@ on none of them, and leave a ratchet or a gate that the probes had already faile
 Target areas. conformance/TARGET_AREAS.txt, whose head states its format, lists the areas whose
 probes are built for the Nashi target (`<arch>-nashi-linux-gnu`) and judged against that build;
 the probes of every other area are built with the official toolchain as before
-(PROMPT.md §6.3, ADR-0042). A missing list is not a list of no area
+(PROMPT.md §6.3). A missing list is not a list of no area
 (.claude/agents/nashi-implementer.md R44):
 a tree without the file, of which a commit of its history holds the file ("The history of the
 list" below), is exit code 2 in every mode that judges, before anything is built, and

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Tests of the probe stage on the Nashi target area by area (PROMPT.md §6.3, ADR-0042;
+"""Tests of the probe stage on the Nashi target area by area (PROMPT.md §6.3;
 the docstring of tools/conform, "Target areas"; the head of conformance/TARGET_AREAS.txt, which
 states the format of the list; the docstring of harness/merge-request):
 

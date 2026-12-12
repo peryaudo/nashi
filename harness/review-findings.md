@@ -3,7 +3,7 @@
 
 The contract (`.claude/agents/nashi-implementer.md` R51) between `.claude/workflows/fix.js`, the
 `nashi-reviewer` it starts, and `harness/findings-holdout`, which the runner runs before any
-must-fix finding is handed on (PROMPT.md §7.4, ADR-0076, ADR-0078). `harness/tests/test_findings_holdout.py` holds both sides
+must-fix finding is handed on (PROMPT.md §7.4). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
 unit of work as the code that follows it. Version 3 orders keys by UTF-16 code units (version 2
 left the order of keys unstated, and the two sides differed for keys above U+FFFF).

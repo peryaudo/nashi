@@ -228,7 +228,11 @@ seconds, the number of probes left out so far, and both limits. The next run goe
 probes the stopped one kept, as said above. The budget bounds what a cause
 shared by many probes costs (a ProbeKit name every probe calls, say, would otherwise take one
 build for every few probes, with `runner.lock` and the merge queue held); it is not a limit on
-how many probes may fail to compile.
+how many probes may fail to compile. A run that used it up has judged nothing and is never taken
+as passed, and neither limit is raised to let one through: the number of such probes grows with
+every baseline area, so a higher limit is reached again. What such a run needs is fewer builds, as
+many as its parts ask for and not as its probes that do not compile ("The type-check after a
+failed build").
 
 A run in parts ("Parts") has the same budget, for all of its parts together. Its 200 builds
 count every build of every part, and a run of more parts than that is refused before it builds
@@ -256,9 +260,9 @@ run), so the batches that were still running when the first one failed are inter
 nothing. A failed build therefore names the probes of the batches that end with an error first,
 and how many depends on the size of the batches and on which ends first: on a part of fewer than
 25 sources for every CPU the batches hold one or two sources, and under load from parallel runs
-batches end in an order of their own. The two runs of the kept branch of `Foundation/ValueClasses`
-(ADR-0094) named 930 and 935 probes in 200 builds, under 5 a failed build, where the measurement
-on 23 parts above named about 15 (1,104 in 75 failed builds). Nothing in a later build makes up
+batches end in an order of their own. Two runs of one tree, that of
+`Foundation/ValueClasses`, named 930 and 935 probes in 200 builds, under 5 a failed build, where
+the measurement on 23 parts above named about 15 (1,104 in 75 failed builds). Nothing in a later build makes up
 for it: each again names about one batch's worth.
 
 So when a failed build names probes, the runner type-checks the whole stage before it builds
@@ -312,7 +316,7 @@ names every error at once.
 A fresh item worktree has no `excluded.json`, and a run of it finds the probes that do not
 compile from nothing: they lie among the others, and a failed build names those of the first
 batches of the compiler only, a few at a time. On a tree of Foundation with 268 to 885 such
-probes that took more than the 200 builds of the budget (ADR-0085). So the runs of every
+probes that took more than the 200 builds of the budget. So the runs of every
 worktree of a repository share a record of what their builds named, keyed by each probe's
 source: `<main>/.build/conform/conformance/holdout/shared/not-compiled-<kind>.json`, where
 `<main>` is the parent of the directory `git rev-parse --path-format=absolute --git-common-dir`
@@ -428,7 +432,7 @@ do not compile on account of such a build, no result is written, and nothing is 
 
 One Swift module of every probe takes memory with every source in it, in the build system and in
 every compiler that reads the module, whatever the number of compile jobs. On the tree of
-cycle 25 (ADR-0029) the build of all as one module reached the 8 GiB of its scope, where the
+cycle 25 the build of all as one module reached the 8 GiB of its scope, where the
 kernel killed a compiler of 3.5 GiB; with a single compiler, builds of 10913 sources came to
 a `memory.peak` of 5.9 and 6.7 GiB. So that the peak of a build does not grow with the tree, one
 build holds at most 2048 probes of the tree (the runner's own probes are beside the count),
@@ -786,7 +790,7 @@ the probe at position `<n>` of the plan, counted from 0, when it is journaled as
 
 ## The Nashi target
 
-Every build of tools/build has a third step (ADR-0042, the docstring of `target.py`): with
+Every build of tools/build has a third step (the docstring of `target.py`): with
 `.build/nashi-target/flags.json` of the second step it compiles, for `<arch>-nashi-linux-gnu` and
 against Nashi's `Foundation` as it is, the core of ProbeKit (`../README.md`, "Source sets"), a stage
 that holds the self-probes of `SelfProbes/` and their table, and `Host/main.swift`, into

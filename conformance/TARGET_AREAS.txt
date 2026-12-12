@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 # The areas whose probes are built for the Nashi target (<arch>-nashi-linux-gnu) and judged against
 # that build; the probes of every other area are built with the official toolchain
-# (PROMPT.md §6.3, ADR-0042).
+# (PROMPT.md §6.3).
 #
 # Format, which tools/conform reads and checks (`tools/conform --target-areas`, run by `make check`):
 # UTF-8 text in which every line ends with a newline and is empty, a comment that starts with `#`,

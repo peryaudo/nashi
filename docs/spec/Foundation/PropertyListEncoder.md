@@ -12,7 +12,7 @@ a statement is answered by the goldens of the probes it names and by nothing in 
 
 The area was written as a baseline area (PROMPT.md §7.6), judged against the
 toolchain's Foundation. Since 2026-12-07 it is being brought to the Nashi target
-(`conformance/TARGET_AREAS.txt`, ADR-0042): "What Nashi declares" says where the eight symbols
+(`conformance/TARGET_AREAS.txt`, PROMPT.md §6.3): "What Nashi declares" says where the eight symbols
 come from there, and "For the implementer" what the probes need of the target beyond them. The
 sections "Linux, before the oracle" and the two "After ... review" sections are the record of
 the baseline unit and are kept as written.

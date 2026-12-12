@@ -36,7 +36,7 @@ carry, so every file belongs to one set:
 | core | `Recorder.swift`, `JSONValue.swift`, `Registry.swift`, `Snapshot.swift`, `Parts.swift`, `Lock.swift` | nothing |
 | geometry | `JSONGeometry.swift` | `CGFloat`, `CGPoint`, `CGSize`, `CGRect` |
 | objects | `JSONObjects.swift` | `NSNull`, `NSNumber`, `NSString`, `NSArray`, `NSDictionary` |
-| run-loop | `ProbeRunLoop.swift`, `VirtualClock.swift` | `RunLoop`, `Timer` for `ProbeRunLoop` and the start of a probe; the clock, which a probe uses beside them, goes with them (ADR-0042) |
+| run-loop | `ProbeRunLoop.swift`, `VirtualClock.swift` | `RunLoop`, `Timer` for `ProbeRunLoop` and the start of a probe; the clock, which a probe uses beside them, goes with them |
 | main-queue | no file | `DispatchQueue.main`, `Thread`, `NSLock`: what the self-probe `run_loop` uses |
 | uikit | `UIKitSnapshot.swift` | the classes of UIKit |
 
