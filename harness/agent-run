@@ -1,0 +1,288 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Runs one agent step as a fresh session of its role's harness and prints its answer.
+
+  harness/agent-run <role> [--schema <JSON Schema>] [--print-command]     (the task on stdin)
+
+<role> is a definition .claude/agents/nashi-<role>.md. Its front matter names the model (`model:`),
+the harness (`harness: claude` by default, or `codex`) and optionally the effort (`effort:`); no
+other place names a role's model. The session starts in the root checkout, as every worker does.
+
+  claude   claude -p --agent nashi-<role>, in auto permission mode, under .claude/settings.json and
+           its hook; the session may start no agent, workflow or scheduled job of its own.
+  codex    codex exec with the role's model; the task is preceded by CLAUDE.md and the body of the
+           definition, since Codex reads neither. Every command and patch goes through
+           .claude/hooks/codex.py, which applies the rules of .claude/hooks/pretool.py for the role.
+           Codex's own sandbox stays on (writes only below the root checkout and the caches of the
+           build) unless the human set NASHI_CODEX_SANDBOX=off in ~/.nashi.env; then the hook is
+           the only guard, as it is for a Claude worker.
+
+  harness/agent-run --preflight   checks that every role's harness can run on this machine: its
+                                  program is installed and, for codex with the sandbox on, the
+                                  sandbox starts. Exit 0 when all can, 1 with the reasons otherwise.
+
+Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
+an answer, 1 without one (the reason on stderr), 2 for a bad command line. A step stopped by a usage
+limit or an overloaded service waits and is tried again with the same model, never another one.
+With NASHI_RUN_DIR set, one line per step is appended to its steps.jsonl: role, harness, model,
+session, seconds, cost. --print-command prints the command line as JSON and runs nothing.
+"""
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+AGENTS = os.path.join(ROOT, ".claude", "agents")
+CODEX_HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
+# What a worker session may not start: another agent, a workflow, a scheduled job.
+CLAUDE_DISALLOWED = "Agent,Task,Workflow,CronCreate,RemoteTrigger"
+LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overloaded|too many requests|\b(429|529|503)\b|quota", re.I)
+LIMIT_WAIT_S = int(os.environ.get("NASHI_LIMIT_WAIT_S", "600"))
+LIMIT_TRIES = int(os.environ.get("NASHI_LIMIT_TRIES", "72"))  # twelve hours of ten-minute waits
+STEP_CAP_S = 6 * 3600
+# What a sandboxed Codex session writes besides the root checkout: git's own directory (the
+# worktrees commit into it) and the caches of the build.
+CODEX_WRITABLE = [os.path.join(ROOT, ".git"), os.path.expanduser("~/.cache")]
+
+
+def codex_sandbox():
+    """Whether Codex's sandbox is on: always, unless NASHI_CODEX_SANDBOX is `off` in the environment
+    or in ~/.nashi.env, the file of the human's settings (harness/env.sh)."""
+    value = os.environ.get("NASHI_CODEX_SANDBOX")
+    if value is None:
+        try:
+            with open(os.path.expanduser("~/.nashi.env")) as f:
+                found = re.findall(r"^\s*(?:export\s+)?NASHI_CODEX_SANDBOX=[\"']?(\w+)", f.read(), re.M)
+            value = found[-1] if found else "on"
+        except OSError:
+            value = "on"
+    if value not in ("on", "off"):
+        sys.exit("agent-run: NASHI_CODEX_SANDBOX is %s; it is on or off" % value)
+    return value == "on"
+
+
+def preflight():
+    errors = []
+    for name in sorted(os.listdir(AGENTS)):
+        role = name[len("nashi-"):-len(".md")]
+        front, _ = definition(role)
+        harness = front.get("harness", "claude")
+        if harness not in ("claude", "codex"):
+            errors.append("%s: the harness %s is neither claude nor codex" % (name, harness))
+        elif not shutil.which(harness):
+            errors.append("%s: the program `%s` is not installed" % (name, harness))
+        elif harness == "codex" and codex_sandbox():
+            done = subprocess.run(["codex", "sandbox", "--", "true"], capture_output=True, text=True, cwd=ROOT, timeout=60)
+            if done.returncode != 0:
+                errors.append(
+                    "%s: Codex's sandbox does not start here (%s). Either let it start (it needs unprivileged user "
+                    "namespaces: on Ubuntu, `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0`, or an AppArmor "
+                    "profile for bwrap), or decide to run Codex without it by adding the line "
+                    "`NASHI_CODEX_SANDBOX=off` to ~/.nashi.env; the hook .claude/hooks/codex.py then is the only guard."
+                    % (name, (done.stderr or done.stdout).strip().splitlines()[-1:] or ["no output"]))
+    for error in errors:
+        print("agent-run: " + error)
+    return 1 if errors else 0
+
+
+def definition(role):
+    """(front matter as a dict, body) of the role's definition."""
+    path = os.path.join(AGENTS, "nashi-%s.md" % role)
+    try:
+        with open(path) as f:
+            text = f.read()
+    except OSError as error:
+        sys.exit("agent-run: no definition of the role %s (%s)" % (role, error))
+    m = re.match(r"\A---\n(.*?)\n---\n(.*)\Z", text, re.S)
+    if not m:
+        sys.exit("agent-run: %s has no front matter" % path)
+    front = dict(re.findall(r"^([A-Za-z]+):\s*(.*?)\s*$", m.group(1), re.M))
+    if not front.get("model"):
+        sys.exit("agent-run: %s names no model" % path)
+    return front, m.group(2).strip()
+
+
+def strict(schema):
+    """The schema as Codex's structured output takes it: every property required, no others allowed."""
+    if isinstance(schema, dict):
+        schema = {key: strict(value) for key, value in schema.items()}
+        if schema.get("type") == "object" and isinstance(schema.get("properties"), dict):
+            schema["required"] = list(schema["properties"])
+            schema["additionalProperties"] = False
+    elif isinstance(schema, list):
+        schema = [strict(value) for value in schema]
+    return schema
+
+
+def claude_command(role, front, schema):
+    command = ["claude", "-p", "--agent", "nashi-" + role, "--permission-mode", "auto", "--output-format", "json",
+               "--disallowedTools", CLAUDE_DISALLOWED]
+    if front.get("effort"):
+        command += ["--effort", front["effort"]]
+    if schema is not None:
+        command += ["--json-schema", json.dumps(schema)]
+    return command
+
+
+def codex_command(role, front, schema_file, answer_file):
+    hook = 'hooks.PreToolUse=[{matcher="*",hooks=[{type="command",command=%s,timeout=60}]}]' % json.dumps(
+        "python3 " + json.dumps(CODEX_HOOK))
+    command = ["codex", "exec", "-m", front["model"], "-C", ROOT, "--json", "-o", answer_file,
+               "--dangerously-bypass-hook-trust", "-c", hook]
+    if codex_sandbox():
+        command += ["-s", "workspace-write", "-c", "sandbox_workspace_write.network_access=true"]
+        for writable in CODEX_WRITABLE:
+            command += ["--add-dir", writable]
+    else:
+        command += ["--dangerously-bypass-approvals-and-sandbox"]
+    if front.get("effort"):
+        command += ["-c", "model_reasoning_effort=%s" % json.dumps(front["effort"])]
+    if schema_file:
+        command += ["--output-schema", schema_file]
+    return command
+
+
+def codex_task(role, body, task):
+    with open(os.path.join(ROOT, "CLAUDE.md")) as f:
+        rules = f.read()
+    return ("You work in the Nashi repository as the role defined below. The repository's standing instructions "
+            "and your role's definition follow; both bind you for the whole session. A hook checks every command and "
+            "patch of yours against them and rejects what they forbid: when it does, do not look for another way to "
+            "the same thing.\n\n# Standing instructions (CLAUDE.md)\n\n%s\n\n# Your role (nashi-%s)\n\n%s\n\n# Task\n\n%s\n"
+            % (rules.strip(), role, body, task))
+
+
+def child_env(role):
+    """The environment of the session: nothing of a Claude Code session this script may run under."""
+    env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
+    env["NASHI_ROLE"] = role
+    return env
+
+
+def run_claude(role, front, schema, task):
+    """(answer or None, reason, record) of one try."""
+    done = subprocess.run(claude_command(role, front, schema), input=task, capture_output=True, text=True,
+                          cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
+    try:
+        out = json.loads(done.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError):
+        return None, "exit %d without a result: %s" % (done.returncode, (done.stderr or done.stdout).strip()[-400:]), {}
+    record = {"session": out.get("session_id"), "cost_usd": out.get("total_cost_usd"), "turns": out.get("num_turns")}
+    if done.returncode != 0 or out.get("is_error"):
+        return None, "%s (api status %s): %s" % (out.get("subtype"), out.get("api_error_status"), str(out.get("result"))[-400:]), record
+    if schema is not None:
+        answer = out.get("structured_output")
+        if answer is None:
+            try:
+                answer = json.loads(out.get("result") or "")
+            except ValueError:
+                return None, "the answer is not of the schema: %s" % str(out.get("result"))[-400:], record
+        return answer, "", record
+    return str(out.get("result") or ""), "", record
+
+
+def run_codex(role, front, body, schema, task):
+    with tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp:
+        answer_file, schema_file = os.path.join(tmp, "answer"), None
+        if schema is not None:
+            schema_file = os.path.join(tmp, "schema.json")
+            with open(schema_file, "w") as f:
+                json.dump(strict(schema), f)
+        done = subprocess.run(codex_command(role, front, schema_file, answer_file), input=codex_task(role, body, task),
+                              capture_output=True, text=True, cwd=ROOT, env=child_env(role), timeout=STEP_CAP_S)
+        record, errors = {}, []
+        for line in done.stdout.splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("type") == "thread.started":
+                record["session"] = event.get("thread_id")
+            if event.get("type") == "turn.completed" and isinstance(event.get("usage"), dict):
+                record["usage"] = event["usage"]
+            if event.get("type") in ("error", "turn.failed"):
+                errors.append(json.dumps(event)[-400:])
+        try:
+            with open(answer_file) as f:
+                text = f.read()
+        except OSError:
+            text = ""
+        if done.returncode != 0 or errors or not text.strip():
+            return None, "exit %d: %s" % (done.returncode, " ".join(errors) or (done.stderr or done.stdout).strip()[-400:]), record
+        if schema is not None:
+            try:
+                return json.loads(text), "", record
+            except ValueError:
+                return None, "the answer is not of the schema: %s" % text[-400:], record
+        return text, "", record
+
+
+def note(role, front, record, seconds, ok):
+    run_dir = os.environ.get("NASHI_RUN_DIR")
+    if not run_dir:
+        return
+    line = dict(record, t=int(time.time()), role=role, harness=front.get("harness", "claude"), model=front["model"],
+                seconds=round(seconds), ok=ok, item=os.environ.get("NASHI_ITEM"))
+    try:
+        with open(os.path.join(run_dir, "steps.jsonl"), "a") as f:
+            f.write(json.dumps(line) + "\n")
+    except OSError as error:
+        sys.stderr.write("agent-run: the step was not recorded (%s)\n" % error)
+
+
+def main():
+    args = sys.argv[1:]
+    if args == ["--preflight"]:
+        return preflight()
+    show = "--print-command" in args
+    args = [a for a in args if a != "--print-command"]
+    schema = None
+    if len(args) == 3 and args[1] == "--schema":
+        try:
+            schema = json.loads(args[2])
+        except ValueError:
+            sys.exit("agent-run: --schema is not JSON")
+        args = args[:1]
+    if len(args) != 1 or not re.match(r"^[a-z][a-z-]*$", args[0]):
+        sys.stderr.write("usage: harness/agent-run <role> [--schema <JSON Schema>] [--print-command]   (the task on stdin)\n")
+        return 2
+    role = args[0]
+    front, body = definition(role)
+    harness = front.get("harness", "claude")
+    if harness not in ("claude", "codex"):
+        sys.exit("agent-run: the definition of %s names the harness %s; it is claude or codex" % (role, harness))
+    if show:
+        command = claude_command(role, front, schema) if harness == "claude" else codex_command(role, front, "<schema file>" if schema is not None else None, "<answer file>")
+        print(json.dumps({"harness": harness, "model": front["model"], "cwd": ROOT, "env": {"NASHI_ROLE": role}, "command": command}))
+        return 0
+    task = sys.stdin.read()
+    if not task.strip():
+        sys.exit("agent-run: no task on stdin")
+    reason = "not run"
+    for attempt in range(1, LIMIT_TRIES + 1):
+        started = time.time()
+        try:
+            answer, reason, record = run_claude(role, front, schema, task) if harness == "claude" else run_codex(role, front, body, schema, task)
+        except subprocess.TimeoutExpired:
+            answer, reason, record = None, "the session ran past %d hours and was stopped" % (STEP_CAP_S // 3600), {}
+        except OSError as error:
+            answer, reason, record = None, "the %s command could not be started (%s)" % (harness, error), {}
+        note(role, front, record, time.time() - started, answer is not None)
+        if answer is not None:
+            print(json.dumps(answer))
+            return 0
+        if not LIMIT.search(reason):
+            break
+        sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
+        time.sleep(LIMIT_WAIT_S)
+    sys.stderr.write("agent-run: %s gave no answer: %s\n" % (role, reason))
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

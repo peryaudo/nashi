@@ -25,7 +25,7 @@ sys.dont_write_bytecode = True
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
+WORKFLOWS = os.path.join(ROOT, "harness", "flows")
 PROBE_AUTHOR = os.path.join(ROOT, ".claude", "agents", "nashi-probe-author.md")
 RUN_PY = os.path.join(ROOT, "oracle", "OracleHost", "run.py")
 DECISIONS = os.path.join(ROOT, "DECISIONS.md")
@@ -41,7 +41,7 @@ DRIVER = r"""
 const fs = require('fs')
 const [path, argsText] = process.argv.slice(2)
 const source = fs.readFileSync(path, 'utf8').replace(/^export const meta\b/m, 'const meta')
-const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'log', source)
+const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
 const prompts = []
 let implementers = 0
 async function agent(prompt, opts) {
@@ -56,9 +56,11 @@ async function agent(prompt, opts) {
   if (type === 'nashi-reviewer') return { findings: [] }
   return 'done'
 }
+// A command step of a flow: the stand-in answers it as the branch of agent() above does.
+const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
 const parallel = thunks => Promise.all(thunks.map(t => t()))
 const workflow = async () => ({ status: 'landed' })
-body(JSON.parse(argsText), agent, parallel, () => {}, workflow, () => {})
+body(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
   .then(result => console.log(JSON.stringify({ prompts, result })))
   .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
 """

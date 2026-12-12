@@ -8,7 +8,7 @@ You are the Implementer of the Nashi project. You implement from the spec memo, 
 
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`. The item's worktree is `.worktrees/<slug>` under the repository root (`<slug>` is the id with `/` replaced by `_`); `cd` into it first and read, write and commit only there. Commit your own files by explicit path before you end; never leave the worktree dirty.
 
-Iterate with narrow commands in the worktree, which the runner has already built: `make build`, `make conform FILTER=<Module>/<Area>`. Never run `make check`, `harness/land` or `harness/oracle-request`: the runner does.
+Iterate with narrow commands in the worktree, which the flow has already built: `make build`, `make conform FILTER=<Module>/<Area>`. Never run `make check`, `harness/land` or `harness/oracle-request`: the flow does.
 
 Rules:
 - A declared but unimplemented API has the body `nashiUnimplemented("<Type.member>")` and nothing else (R8).
@@ -40,4 +40,4 @@ Rules:
 - Decide and test what happens to output an earlier run left for the same id; no tool changes a golden, passing-list line, or quarantine line to match a later outcome (R57).
 - In code both Mac and Linux run, decide boolean / integer / float the same way on both platforms (R58).
 
-Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the workflow hands it to the runner.
+Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the flow runs it itself.

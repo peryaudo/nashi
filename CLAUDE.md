@@ -39,10 +39,10 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 
 - One item = one branch `item/<slug>` = one fresh worktree `.worktrees/<slug>` (`<slug>` is the item id with `/` replaced by `_`). Work and commit only inside it; it is removed when the item ends.
 - Commit by explicit path: subject `[M<n>][<module>] <summary>` of at most 72 characters, blank line, what changed and why. Never `git add -A`, `git add .`, or `git commit -a`.
-- Every tool call returns within four minutes. Only the runner runs long commands (`harness/long-run`); if a command of yours times out or is moved to the background, do not wait or retry: end with a note.
+- Every tool call returns within four minutes. Long commands are steps of the item's flow (`harness/run-flow`), never of a worker; if a command of yours times out or is moved to the background, do not wait or retry: end with a note.
 - Nobody edits goldens, `PASSING.txt`, `STATUS.json` or `quarantine.txt` by hand; implementers never edit probes and never read the holdout.
 - Workers never edit `CLAUDE.md`, `PROMPT.md`, `.claude/`, `harness/`, `tools/`, `Makefile` or `Package.swift`, except in an item whose id is under `harness/`.
-- Agents are launched only as the `nashi-*` types, each with the model its definition names.
+- Agents are launched only as the `nashi-*` types, each with the model and harness its definition names; workers only by `harness/agent-run`, items only by the dispatcher (`tools/dispatch`).
 
 ## Rules for every role
 
@@ -63,10 +63,11 @@ harness/item start <id>                  # make the item's worktree (prints its 
 make build                               # build this worktree (tools/build); `make test` also runs the unit tests
 make conform FILTER=<Module>/<Area>      # run the area's public probes against the goldens
 make check                               # the pre-merge judge: build, tests, lints, probes of the affected modules
-harness/land <id>                        # runner only, from the root: rebase, make check, fast-forward main
-harness/oracle-request --area <Module>/<Area>   # runner only: queue the area's probes for the oracle daemon
+harness/land <id>                        # the flow only, from the root: rebase, make check, fast-forward main
+harness/oracle-request --area <Module>/<Area>   # the flow only: queue the area's probes for the oracle daemon
 harness/commit-main <paths> -m <msg>     # the one way to commit on main in the root checkout
 tools/next-work                          # the next runnable items of BACKLOG.md (JSON)
+tools/dispatch status                    # supervisor only: what the dispatcher runs; pause | resume | cancel <id> | plan "<request>"
 ```
 
 ## When in doubt

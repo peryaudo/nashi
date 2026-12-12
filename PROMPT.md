@@ -2,7 +2,7 @@
 
 This file is the sole top-level instruction of the repository; if it conflicts with any other file, including `CLAUDE.md`, this file takes precedence. It holds only rules that are in force; history is in `DECISIONS.md`. Agents get their standing instructions from `CLAUDE.md` (§8.3) and from their agent definition (§4.4), both derived from this file.
 
-**Ask the human nothing.** Every situation that requires a judgment call is decided by "§3 Autonomous Decision Rules". You leave records for the human to read, but no mechanism for waiting on a reply exists. The human may type new instructions into the supervisor's prompt at any time; they are followed.
+**Ask the human nothing.** Every situation that requires a judgment call is decided by "§3 Autonomous Decision Rules". You leave records for the human to read, but no mechanism for waiting on a reply exists. The human may type new instructions into the supervisor's prompt (the console of `./dev`, §4.6) at any time; they are followed.
 
 ---
 
@@ -124,7 +124,7 @@ When you feel like asking the human, decide by this table, write an ADR in `DECI
 | A milestone's completion conditions cannot be reached | Plateau rule: if the relevant metric has improved by less than 0.5 points over the most recent 200 items, write the breakdown of what is unmet in `known-gaps.md` and move on. This rule does not apply to M1 and M2 |
 | An exact match is extremely costly | Secure the match of structure and frames, and send the rest to `known-gaps.md` |
 | This file contains an error or contradiction | Within the range that does not touch §2, interpret it more conservatively, edit `PROMPT.md`, and write an ADR. A reading that changes how a rule is understood is decided by the planner (Fable), not by the supervisor alone |
-| A usage limit has been reached | Wait for the reset; the hourly self-wake of the supervisor (§4.6) resumes the work. Do not substitute a different model for a role, use a different account to get around the limit, or switch authentication modes. A role's work waits for its own model |
+| A usage limit has been reached | Wait for the reset; `harness/agent-run` waits and tries the step again (§4.5). Do not substitute a different model for a role, use a different account to get around the limit, or switch authentication modes. A role's work waits for its own model |
 | Cannot connect to the oracle | The item is parked and stays queued, without counting as an attempt (§4.5). Do the work that can proceed with existing goldens alone. If this continues for 24 hours, write it in `NOTES_FOR_HUMAN.md` and keep working |
 
 ---
@@ -148,7 +148,7 @@ Only the judges decide pass or fail: `make check`, `make conform`, the fuzzers, 
 - Its output names holdout failures by area only; everything that names a holdout probe goes to a file under a path implementers cannot read.
 - Everything inside it that can run in parallel does (build steps, test runners, probe builds and runs, lint jobs). It uses no fixed path outside its worktree except the shared caches, so any number of runs may execute at once, one per item worktree.
 
-**Nightly (the full run on `main`):** the workflow `nightly`, started by the supervisor when `main` has advanced and the last run finished more than about 24 hours ago. In a fresh worktree `nightly-<date>` it runs every public and holdout probe, re-runs each failing probe once before calling it a regression, regenerates `PASSING.txt`, `STATUS.json` and the holdout passing list with `tools/conform --record` (newly passing probes are added, regressed lines removed) and commits them through `harness/commit-main`. For regressions it adds one `fix` item at the top of `BACKLOG.md` naming the failing areas (holdout failures by area only) and the commit range since the tag `nightly-good`; no bisect, no revert. A clean run moves the tag `nightly-good`. The worktree is removed at the end.
+**Nightly (the full run on `main`):** the flow `nightly`, started by the dispatcher when `main` has advanced and the last run finished more than about 24 hours ago. In a fresh worktree `nightly-<date>` it runs every public and holdout probe, re-runs each failing probe once before calling it a regression, regenerates `PASSING.txt`, `STATUS.json` and the holdout passing list with `tools/conform --record` (newly passing probes are added, regressed lines removed) and commits them through `harness/commit-main`. For regressions it adds one `fix` item at the top of `BACKLOG.md` naming the failing areas (holdout failures by area only) and the commit range since the tag `nightly-good`; no bisect, no revert. A clean run moves the tag `nightly-good`. The worktree is removed at the end.
 
 Items never write `PASSING.txt`, `STATUS.json` or the holdout passing list; only the nightly does.
 
@@ -182,7 +182,7 @@ Commit messages: subject `[M<n>][<module>] <summary>` of at most 72 characters, 
 
 ### 4.4 Roles
 
-Each role's model is written in exactly one place, the `model:` field of its definition under `.claude/agents/`; workflows do not pass models. Only these three models are used, the settings restrict the usable models to them, and no model is substituted for a role that waits on a limit. Agents are launched only as these `nashi-*` types.
+Each role's model is written in exactly one place, the `model:` field of its definition under `.claude/agents/`; a role that does not run in Claude Code names its harness there too (`harness: codex`), and flows pass neither. Only the models of this table are used, the settings restrict Claude Code to its three, and no model is substituted for a role that waits on a limit. Agents are launched only as these `nashi-*` types, and a worker only by `harness/agent-run` (§4.5).
 
 | Role | Model | Job |
 |---|---|---|
@@ -191,57 +191,68 @@ Each role's model is written in exactly one place, the `model:` field of its def
 | `nashi-reviewer` | Opus 5.5 | The one adversarial reviewer of an item. Reads only `git diff main...item/<slug> -- . ':!conformance/goldens'`, assumes it is wrong, lists defects and §2.3 violations. Never fixes |
 | `nashi-probe-author` | Sonnet 5.5 | Writes public and holdout probes and compile probes from the memo; repairs probes the oracle rejected; answers findings in probes. Never reads implementation code |
 | `nashi-implementer` | Opus 5.5 | Implements and applies review findings. Never reads the holdout. Never edits probes |
-| `nashi-supervisor` | Opus 5.5 | Dispatcher (§4.6) |
-| `nashi-runner` | Sonnet 5.5 | Runs exactly one long command via `harness/long-run` and returns its final JSON line. Interprets nothing |
+| `nashi-supervisor` | Opus 5.5 | The human's console (§4.6) |
 
 Each role's standing instructions are in its agent definition, so the system prompt is the same for every task of that role; agents are not told to read sections of this file as a first step. Task-specific content goes at the end of the first user message, which ends with the fixed line `ITEM: <id>`. Nothing volatile (dates, progress, counters) goes into `CLAUDE.md`, an agent definition, or the start of a task message.
 
 The planner orders the backlog: product items (those that change `Sources/` or add probes) come before process items, and a process item is queued only when a judge is wrong, a rule of §2 is at stake, or a product item cannot run. It keeps `BACKLOG.md` and `docs/known-gaps.md` to what is live; pruned content is deleted, not archived.
 
-### 4.5 Workflows
+### 4.5 Flows
 
-Three workflows under `.claude/workflows/`: `area`, `fix` and `nightly`. Every step is a fresh subagent whose context is discarded when it ends; every long command is a runner step. Scripts touch neither files nor the shell and use neither the current time nor random numbers.
+The loop runs without a model. Three flows under `harness/flows/`: `area`, `fix` and `nightly`, each the script of one item, run to its end by `harness/run-flow` as a process of its own. A flow decides and its driver does: every agent step is a fresh session started by `harness/agent-run`, whose context is discarded when it ends, and every command is run by the driver itself, however long it takes. Flows touch neither files nor the shell, use neither the current time nor random numbers, and name no model.
+
+`harness/agent-run <role>` starts the session in the harness the role's definition names, in the root checkout, with the task on its standard input, and prints the answer as one JSON line.
+- `claude` (the default): `claude -p --agent nashi-<role>` in `auto` permission mode, under the settings and the hook of §8.3. The session may start no agent, flow or scheduled job of its own.
+- `codex`: `codex exec` with the role's model, the task preceded by `CLAUDE.md` and the body of the definition. Every command and patch passes `.claude/hooks/codex.py`, which applies the rules of `.claude/hooks/pretool.py` for the role and fails closed. Codex's own sandbox stays on unless the human wrote `NASHI_CODEX_SANDBOX=off` into `~/.nashi.env`.
+- A step that a usage limit or an overloaded service stopped waits and is tried again with the same model. A session that gives no answer ends the run stuck.
+- After every implementer step the driver compares the item branch with what it held before: an implementer that changed a probe, a golden, a list of the judges or, outside an item under `harness/`, a rule or a tool ends the run stuck, whatever its harness.
 
 **`area`** (also `baseline` items, which skip step 5; §7.6):
-1. Runner: `harness/item start`, then `make build` (in parallel with steps 2 and 3).
+1. Command: `harness/item start`, then `make build` (in parallel with steps 2 and 3).
 2. Spec author.
 3. Probe author.
-4. Runner: `harness/oracle-request` (goldens are written into the item worktree).
+4. Command: `harness/oracle-request` (goldens are written into the item worktree), then `harness/commit-goldens`.
 5. Fresh implementer.
 6. Reviewer.
 7. Fresh implementer applies the must-fix findings.
-8. Runner: `harness/land`.
+8. Command: `harness/land`.
 
-**`fix`:** runner (`item start` + `make build`) → implementer → reviewer → fresh implementer applies findings → runner (`land`). `fuzz` and `app` items run as `fix` items whose main step is a runner step (the fuzz run, or the app build and tally); their result goes to the planner, which writes the new work to `BACKLOG.md`.
+**`fix`:** command (`item start` + `make build`) → implementer → reviewer → fresh implementer applies findings → command (`land`). `fuzz` and `app` items run as `fix` items whose main step is a command (the fuzz run, or the app build and tally); their result goes to the planner, which writes the new work to `BACKLOG.md`.
 
-**`nightly`:** one runner step (§4.2).
+**`nightly`:** one command (§4.2).
 
 Shared rules:
-- A finding in a probe or a golden (from the reviewer, or a `check-failed` caused by a probe) goes to a fresh probe author, then the runner reruns the oracle, then a fresh implementer.
+- A finding in a probe or a golden (from the reviewer, or a `check-failed` caused by a probe) goes to a fresh probe author, then the flow reruns the oracle, then a fresh implementer.
 - At most 2 review→land attempts. After that the item is parked and recorded with `tools/next-work --stuck` and a one-line reason.
 - Oracle: Mac unreachable (`waiting-for-oracle`) parks the item, which stays queued and does not count as an attempt; a refused request (`oracle-refused`) makes it stuck with the reason.
-- A workflow returns one short JSON line to the supervisor: status, item, branch, short reason.
+- A flow returns one short JSON line, which `harness/run-flow` prints and writes to `harness/state/runs/<slug>/result.json`: status, item, branch, short reason. Nothing an agent is told or answers is written under `harness/state/`.
 
-### 4.6 The supervisor and `./dev`
+### 4.6 The dispatcher, the supervisor and `./dev`
 
-`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only page on `0.0.0.0:8765`, for the human to read from another machine on the network, over Claude Code's transcripts) as a child process, and runs Claude Code in the foreground as `nashi-supervisor` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards.
+`./dev`, at the repository root, is run by the human in their own terminal and never by an agent. It runs `make setup`, starts the profiler (`tools/profiler`, a read-only page on `0.0.0.0:8765`, for the human to read from another machine on the network, over Claude Code's transcripts) as a child process, starts the dispatcher in the background unless one is running, and runs Claude Code in the foreground as `nashi-supervisor` in `auto` permission mode, inside a memory-limited scope when the system offers one. The hook and deny rules (§8.3) remain the hard guards. The dispatcher outlives the console; `tools/dispatch stop` ends it.
 
-The supervisor is a dispatcher. It never decomposes work, never reads implementation details, and never reads `BACKLOG.md` whole.
-- **On start:** for every leftover item worktree in `git worktree list`, `harness/item park` if its branch has commits, otherwise `abandon`; the item stays in the backlog. It schedules an hourly in-session self-wake.
-- **Loop:** it starts each runnable item of `tools/next-work` as a background workflow and ends its turn. Each completion notification wakes it: it records the one-line result with `tools/next-work --done` or `--stuck`, starts the next item, and ends its turn again.
-- **How many run at once** is driven by utilization, not a fixed number: on every wake it starts another runnable item while `tools/load` shows CPU below about 90% and enough free memory for one more item's measured peak. The only other caps are the Claude usage limits and one setting for the absolute maximum (default 12).
-- **Every wake**, the hourly one included, re-dispatches idle slots, checks the nightly schedule, and notices finished-but-unrecorded runs.
-- **When there is no runnable item, or the human asks for new work,** it runs `nashi-planner` in a fresh context. When nothing is runnable or running and the planner finds nothing, it says so and stops.
+**The dispatcher** (`tools/dispatch`) is a process without a model. It keeps nothing but what is in git, `BACKLOG.md` and `harness/state/`, and reads them anew on every tick (20 s), so it can be stopped and started at any time. It refuses to start while a role's harness cannot run on the machine (`harness/agent-run --preflight`).
+- **On start:** for every leftover item worktree that no run answers for, `harness/item park` if its branch has commits, otherwise `abandon`; the item stays in the backlog.
+- **Record:** a run that ended is recorded from its one JSON line: `landed` with `tools/next-work --done`; `stuck` with `harness/item park` and `tools/next-work --stuck`; `waiting-for-oracle` parks the item, which stays queued and is held for an hour. A run that ended without a result, or whose landing found the root checkout dirty, is parked and stays queued, held for five minutes; three such runs of an item in a row make it stuck. What a result carries for the planner goes to the planner's inbox. Nothing is recorded while the planner runs.
+- **Start:** one runnable item of `tools/next-work` per tick, as `harness/run-flow` in a session of its own. How many run at once is driven by utilization, not a fixed number: an item is started while `tools/load` shows CPU below about 90% and enough free memory for one more item's measured peak. The only other caps are the usage limits and one setting for the absolute maximum (default 12). Nothing is started while it is paused or free disk space is below 10%.
+- **Nightly:** started when `tools/nightly --due` says so and none runs.
+- **Planner:** `nashi-planner` runs in a fresh session when its inbox holds a request of the human or a result of a run, or when nothing is runnable or running and `BACKLOG.md` changed since it last found nothing to add.
+- It writes one line per event to `harness/state/dispatch/events.jsonl`.
+
+**The supervisor** is the human's console: the one session a human types into. It starts no item, flow or worker; it never decomposes work, never reads implementation details, and never reads `BACKLOG.md` whole.
+- It reports from `tools/dispatch status` and `tools/dispatch events`.
+- A request for new work or a change of priority goes to the planner with `tools/dispatch plan "<request>"`.
+- `tools/dispatch pause` and `resume` stop and restart the starting of items; `tools/dispatch cancel <id>` stops one run, parks its branch and holds the item until `tools/dispatch release <id>`.
 - It maintains `PROMPT.md` and `CLAUDE.md` (§2.4 item 5).
 
 ### 4.7 No agent waits on a long command
 
 A prompt cache must never expire while an agent waits.
-- Every command over about 4 minutes goes through `harness/long-run`: `start` runs it detached, each `wait` returns within 240 s, repeated until `state=exited`.
-- Only the runner runs long commands: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds.
-- Workers never wait across a long command: a worker commits and ends before any long step, and a fresh worker starts after it. Implementers iterate with narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). If a command of theirs hits the cap they do not retry it; they end with a note and the workflow hands that command to the runner.
-- For every subagent the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s.
+- Agents run no long command: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds are commands of a flow, run by `harness/run-flow`, which has no context to keep.
+- Workers never wait across a long command: a worker commits and ends before any long step, and a fresh worker starts after it. Implementers iterate with narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). If a command of theirs hits the cap they do not retry it; they end with a note and the flow runs that command itself.
+- For every worker the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s. The supervisor runs a longer command of its own through `harness/long-run`: `start` runs it detached, each `wait` returns within 240 s, repeated until `state=exited`.
 - The planner, the spec author and the reviewer run no builds, tests or oracle requests at all (hook-enforced).
+- A worker starts and steers no item, flow or agent session: `tools/dispatch`, `harness/run-flow` and `harness/agent-run` are denied to it (hook-enforced).
 
 ### 4.8 Builds, caching and resources
 
@@ -249,7 +260,7 @@ A prompt cache must never expire while an agent waits.
 - Caching uses existing tools only: ccache for C and Objective-C (one cache under `~/.cache` shared by all worktrees), and the Swift compiler's own compilation caching where it works on the pinned toolchain. Never invent a build cache, copy `.build` between worktrees, or write a hash-keyed artifact store.
 - Every build and check uses all cores; the kernel shares the CPU among concurrent runs (cgroup `cpu.weight` if needed, never a CPU quota).
 - Memory is the real limit. Each run gets a cgroup `MemoryMax` through `harness/limited`, sized from measured peaks, so one runaway test is killed alone; all runs together stay under a ceiling of about 90% of RAM.
-- If free disk space falls below 10%, the supervisor has the build caches cleaned before resuming.
+- If free disk space falls below 10%, the dispatcher starts nothing until the build caches are cleaned (`ccache -C`; `.build` of parked or finished worktrees is gone with them).
 - The oracle daemon is the single gateway to the Mac: it processes `oracle/queue/`, caches results keyed by the hash of the probe source and the environment, and never runs the same thing twice.
 
 ---
@@ -294,11 +305,11 @@ LICENSE  NOTICE  THIRD_PARTY_NOTICES.md
 ThirdParty/           External sources incorporated with pinned versions (with original license files)
 Package.swift  Makefile  dev
 .claude/settings.json Deny rules and hook configuration (§8.3)
-.claude/hooks/        Pre-tool-use hook
+.claude/hooks/        Pre-tool-use hook, and its adapter for Codex sessions
 .claude/agents/       Role definitions (§4.4)
-.claude/workflows/    area, fix, nightly (§4.5)
 .worktrees/<slug>/    Item worktrees (gitignored, §4.3)
-harness/              item, land, commit-main, push-main, long-run, limited, oracle-request, oracle-daemon
+harness/              item, land, commit-main, push-main, long-run, limited, oracle-request, oracle-daemon, agent-run, run-flow
+harness/flows/        area, fix, nightly (§4.5)
 toolchain/            Patch series for the swiftc fork, and build scripts
 Sources/
   NashiRuntime/  ObjCRuntime/  Foundation/  Combine/
@@ -316,7 +327,7 @@ oracle/
   OracleHost/  run.sh  queue/  cache/  ORACLE_ENV.json
 fuzz/<Module>/Generator.swift, Interpreter.swift   fuzz/minimize/
 api-docs/<Module>.json    Public API list transcribed from the official documentation (§7.5)
-tools/                    build, conform, next-work, load, profiler, gen-registry, api-usage, lint-integrity, …
+tools/                    build, conform, next-work, load, dispatch, profiler, gen-registry, api-usage, lint-integrity, …
 docs/spec/  docs/known-gaps.md  docs/stuck/
 apps/                     Clones of TARGET_APPS (gitignored) and scenario definitions
 ```
@@ -380,7 +391,7 @@ Screenshots — neither the Mac-side ones nor the Linux-side ones — are not us
 
 ### 7.4 Holdout
 - About 20% of the probes are placed in `conformance/holdout/`, their goldens in `conformance/goldens/_holdout/`. Implementers read neither.
-- The holdout is run only by `make check` (inside `harness/land`, by the runner) and the nightly, never by an implementer. If the difference between the public and holdout pass rates of the item's area exceeds 10 points, it is deemed overfitting and the check fails. The only thing conveyed to the implementer is the names of the failed areas; everything that names or quotes a holdout probe is written only under a path the hook keeps implementers from reading.
+- The holdout is run only by `make check` (inside `harness/land`, a command of the flow) and the nightly, never by an implementer. If the difference between the public and holdout pass rates of the item's area exceeds 10 points, it is deemed overfitting and the check fails. The only thing conveyed to the implementer is the names of the failed areas; everything that names or quotes a holdout probe is written only under a path the hook keeps implementers from reading.
 
 ### 7.5 Understanding the public API (without using the SDK)
 1. **Transcribe from the documentation:** Read the official documentation pages of the target module and, for each symbol, record the name, kind, declaration signature, availability, and whether it is deprecated in `api-docs/<Module>.json`. Do not record the descriptive text.
@@ -389,7 +400,7 @@ Screenshots — neither the Mac-side ones nor the Linux-side ones — are not us
 4. API coverage = (the number of symbols whose compile probe passes on Linux and that are not unimplemented traps) ÷ (the number of symbols in `api-docs` that are available in current iOS and not deprecated).
 5. Nashi's modules must not have public symbols that are not in `api-docs` (checked by `tools/lint-integrity`).
 
-### 7.6 The standard loop for finishing one API area (the `area` workflow, §4.5)
+### 7.6 The standard loop for finishing one API area (the `area` flow, §4.5)
 1. **Select:** An `area` item returned by `tools/next-work`. The granularity is "a unit that one agent finishes in a few hours" (e.g. `UIStackView`, `Combine/Subjects`).
 2. **Spec memo:** Read all of the relevant documentation and write, in `docs/spec/<Module>/<API>.md`, a bulleted list of behaviors and the URLs. Enumerate points that are not described as "Unspecified: confirm with a probe".
 3. **API declarations (spec author):** Update `api-docs`, write the public declarations, and make the bodies `nashiUnimplemented("<Type.member>")`.
@@ -576,7 +587,7 @@ As the document a human reads first, place `README.md` at the repository root. T
   8. An overview of how it works in 5 lines or fewer (that it is a reimplementation based on official documentation and oracle observation), and links into `docs/`
   9. License (Apache-2.0. Bundled third-party code is in `THIRD_PARTY_NOTICES.md`), and one sentence stating that the project is unaffiliated with Apple
 - **Accuracy:** Every command written in it must be one that has actually been run and confirmed in a clean container (`tools/readme-check` extracts the code blocks and runs them in a fresh export of `HEAD` in a temporary directory, and is included in `make check`). Do not write unimplemented features as though they work. Do not hide known limitations; link to `docs/known-gaps.md`.
-- **What not to write:** Internal development procedures (explanations of this file or of the workflows), exaggerated promotional language, rows of badges, images of any kind.
+- **What not to write:** Internal development procedures (explanations of this file or of the flows), exaggerated promotional language, rows of badges, images of any kind.
 - **When to update:** In M0, place a first version with only the summary, status, and license. On completion of each milestone, update the status table and the descriptions of the commands that work as of that point. Finish the whole thing in M15.
 
 ### 8.3 `CLAUDE.md` and mechanical enforcement
@@ -593,8 +604,8 @@ As the document a human reads first, place `README.md` at the repository root. T
 - **Do not create `AGENTS.md`.**
 - Role-specific rules live in the role's agent definition (§4.4), not here.
 
-**Mechanical enforcement (`.claude/settings.json` and `.claude/hooks/pretool.py`):** `CLAUDE.md` is merely read as context and has no enforcing power. The prohibitions are also stopped by settings and the pre-tool-use hook. A subagent's role is its agent type (`nashi-implementer` is role `implementer`); an unknown agent type has no privileges; a main session is the supervisor.
-- Settings: the usable models are restricted to the three of §4.4, and the Bash timeout is capped at 240 s.
+**Mechanical enforcement (`.claude/settings.json` and `.claude/hooks/pretool.py`):** `CLAUDE.md` is merely read as context and has no enforcing power. The prohibitions are also stopped by settings and the pre-tool-use hook. A worker's role is its agent type (`nashi-implementer` is role `implementer`), whether it is a session of its own started by `harness/agent-run` or a subagent; an unknown agent type has no privileges; a session without an agent type, or started as `nashi-supervisor`, is the supervisor. A Codex session passes the same rules through `.claude/hooks/codex.py`, its role given by `harness/agent-run`.
+- Settings: the models usable in Claude Code are restricted to its three of §4.4, and the Bash timeout is capped at 240 s.
 - Denied for everyone: extraction-type commands targeting the SDK and Apple places (§2.1 item 2); reading third-party reimplementation sources (§2.2 item 1); image files written into `conformance/` or `docs/`; hand edits of goldens, the passing lists, `STATUS.json` or `quarantine.txt`; publishers and external sends; `git push` (only `harness/push-main`), `git reset --hard`, `git clean`, `git stash`, filter-branch and filter-repo, reflog deletion; `ssh`, `scp`, `rsync` (only the oracle daemon, an ordinary process started by `harness/oracle-request`; no tool call is exempt).
 - Denied by role: implementers reading `conformance/holdout/`, `conformance/goldens/_holdout/` or `oracle/queue/`, and editing probes; workers editing `.claude/`, `tools/`, `Makefile` or `harness/`, and writing or committing outside their item worktree; every subagent running Bash in the background or with a timeout above 240000 ms; the Fable roles running builds, tests or oracle requests.
 - The hook and the deny rules have an integration test per prohibited operation (`tools/hook-test`: actually attempt it and confirm that it is rejected). Changes that weaken the settings are detected by `tools/lint-integrity`, which also pins the SHA-256 of §2.1–§2.3 of this file; both are part of `make check`.
@@ -608,13 +619,13 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 ### 9.1 List
 
 **M0 Bootstrap**
-- Work: `CLAUDE.md`, `.claude/settings.json`, and the hook (§8.3). Repository initialization. `tools/claudemd-check`. `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `tools/license-check` (§2.2). The first version of `README.md`, and `tools/readme-status` and `tools/readme-check` (§8.2). `tools/lint-integrity` (the static checks of §2.3 and of §7.5 item 5). `nashiUnimplemented()`. Pin the environment in accordance with §3. `harness/`, the agent definitions and the workflows of §4. ADR-0001 (the execution approach is fixed by §6.1).
+- Work: `CLAUDE.md`, `.claude/settings.json`, and the hook (§8.3). Repository initialization. `tools/claudemd-check`. `LICENSE` (Apache-2.0), `NOTICE`, `THIRD_PARTY_NOTICES.md`, `tools/license-check` (§2.2). The first version of `README.md`, and `tools/readme-status` and `tools/readme-check` (§8.2). `tools/lint-integrity` (the static checks of §2.3 and of §7.5 item 5). `nashiUnimplemented()`. Pin the environment in accordance with §3. `harness/`, the agent definitions and the flows of §4. ADR-0001 (the execution approach is fixed by §6.1).
 - Completion conditions: `make build` and `make check` succeed. One item lands through the loop of §4. All of the prohibited operations of §8.3 are actually rejected by the settings and the hook.
 
 **M1 Judges and oracle infrastructure**
 - Work: `ProbeKit`, `gen-registry`, `OracleHost`, `oracle/run.sh`, the oracle daemon and cache, the comparator, the ratchet. 300 probes for value-type Foundation (`String`, `Data`, `Date`, `Calendar`, the various Formatters, `JSONEncoder`, `URL`, `IndexSet`, etc.). Clones of `TARGET_APPS` and `tools/api-usage` (tallying imports and member references with swift-syntax). Tally per app the occurrence counts of `@objc`, `#selector`, `#if os(iOS)`, and ObjC sources, and write them in `docs/api-usage.md` (used for prioritizing M2 and M4).
 - Verification of the judges: (a) all probes match across 3 runs on the Mac, (b) 10 kinds of deliberately broken implementations are all detected as `FAIL`, (c) a deliberately broken probe is detected as a ratchet violation.
-- Completion conditions: All of the verifications above hold. The `area` workflow has landed 3 areas. The plateau rule does not apply.
+- Completion conditions: All of the verifications above hold. The `area` flow has landed 3 areas. The plateau rule does not apply.
 
 **M2 Bringing up the toolchain and the ObjC runtime**
 - Work: (1) Build swiftc and the standard library with ObjC interop enabled on Linux. (2) Port objc4 to ELF. (3) Run the following acceptance tests on Linux.
@@ -630,7 +641,7 @@ For each milestone, once all completion conditions are satisfied or the plateau 
 
 **M3 Combine**
 - Scope: The protocols, Subjects, `AnyCancellable`, each Publisher, all operators, Schedulers, `@Published`, `ObservableObject`, Foundation integration.
-- Completion conditions: 100% API coverage, zero unimplemented traps. 1,200 or more probes, with a 100% pass rate on both public and holdout. Zero diffs over 100,000 fuzzer cases. At the end, write a retrospective of the loop in an ADR, and revise the agent definitions and the workflows. The Foundation integration stays required, under the ordinary judges, in the milestone that brings the Foundation types it rests on (`Timer`, `NotificationCenter`, `URLSession`, `RunLoop` and the like; it may be cut into one area per type); M3's completion does not wait for it, and its completion record names it as unmet scope.
+- Completion conditions: 100% API coverage, zero unimplemented traps. 1,200 or more probes, with a 100% pass rate on both public and holdout. Zero diffs over 100,000 fuzzer cases. At the end, write a retrospective of the loop in an ADR, and revise the agent definitions and the flows. The Foundation integration stays required, under the ordinary judges, in the milestone that brings the Foundation types it rests on (`Timer`, `NotificationCenter`, `URLSession`, `RunLoop` and the like; it may be cut into one area per type); M3's completion does not wait for it, and its completion record names it as unmet scope.
 
 **M4 The ObjC-layer Foundation**
 - Scope: The Foundation core of §6.1. The root class and protocols, strings, collections, numbers, `NSCoding` and archivers, KVC/KVO, notifications, RunLoop and timers, errors, `NSPredicate` and `NSSortDescriptor`, bridging.

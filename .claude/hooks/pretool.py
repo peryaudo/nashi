@@ -76,7 +76,11 @@ MAX_TIMEOUT_MS = 240000
 PLANNER = "planner"
 PLANNER_WRITES = {"BACKLOG.md", "DECISIONS.md"}
 PLANNER_DISCARD = {"/dev/null"}
-FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the runner does (PROMPT.md §4)."
+# The loop is the dispatcher's and the supervisor's: a worker starts no flow, agent session or item run
+# and steers none.
+LOOP_PROGRAMS = {"tools/dispatch", "harness/run-flow", "harness/agent-run"}
+LOOP_MESSAGE = "a worker starts and steers no item, flow or agent session; the dispatcher does (PROMPT.md §4)."
+FABLE_MESSAGE = "the planner, the spec author, and the reviewer run no build, test, or oracle request; the flow does (PROMPT.md §4)."
 # The reviewer's Write tool writes the review findings file of an existing item worktree
 # (harness/review-findings.md) and nothing else; Edit, MultiEdit and NotebookEdit are refused it. Its
 # Bash is held only to the rules of every agent and every Fable role: that it writes nothing else by
@@ -470,7 +474,7 @@ def check_bash(event, role):
         timeout = inp.get("timeout")
         if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
             deny("subagents run no command in the background and none with a timeout above %d ms: a context must not wait past its prompt cache. "
-                 "End with a note naming the command; the workflow gives it to the runner (PROMPT.md §4)." % MAX_TIMEOUT_MS)
+                 "End with a note naming the command; the flow runs it itself (PROMPT.md §4)." % MAX_TIMEOUT_MS)
     commands = simple_commands(strip_heredocs(raw))
     cwd = event.get("cwd") or ROOT
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
@@ -523,6 +527,8 @@ def check_bash(event, role):
                     deny("publishing packages is prohibited (PROMPT.md §2.4).")
             if role in FABLE_ROLES and (base in FABLE_PROGRAMS or "/".join(os.path.normpath(words[i]).split("/")[-2:]) in FABLE_PROGRAMS):
                 deny(FABLE_MESSAGE)
+            if role not in PRIVILEGED_ROLES and "/".join(os.path.normpath(words[i]).split("/")[-2:]) in LOOP_PROGRAMS:
+                deny(LOOP_MESSAGE)
             if base in EXTRACT_ALWAYS:
                 deny("API extraction tools are prohibited (PROMPT.md §2.1 item 2).")
             if base in PUBLISHERS or (base in PUBLISH_VERBS and PUBLISH_VERBS[base] & set(later)):

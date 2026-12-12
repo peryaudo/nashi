@@ -17,6 +17,7 @@ else
   miss "ccache (install the package ccache)"
 fi
 command -v claude >/dev/null || miss "the claude command"
+command -v node >/dev/null || miss "node (harness/run-flow runs the flows with it)"
 if [ -f "$HOME/.nashi.env" ]; then
   [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"
 else

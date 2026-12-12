@@ -1,0 +1,166 @@
+#!/usr/bin/env node
+// SPDX-License-Identifier: Apache-2.0
+// Runs one flow of harness/flows/ to its end, as a process of its own:
+//
+//   harness/run-flow <area|fix|nightly> '<args as JSON>'
+//
+// A flow is the script of one item (PROMPT.md §4.5): it decides, and this driver does. Its steps:
+//   agent(task, {agentType, schema})   a fresh session of the role, started by harness/agent-run;
+//                                      the answer; a session that gave none ends the run stuck
+//   shell({name, dir, command})        the command, run here by bash in dir (relative to the root
+//                                      checkout) however long it takes: {exit, json, tail}, json
+//                                      the last line of its output that is a JSON object
+//   workflow(name, args)               another flow, in this process
+//   parallel(thunks), phase(title), log(text)
+// Prints the flow's result as one JSON line and writes it to result.json of the run's directory,
+// harness/state/runs/<slug>/ (<slug> the item id with "/" replaced by "_", or the nightly's id),
+// beside `log` (one line per step), `steps.jsonl` (harness/agent-run) and the output of each
+// command. Nothing an agent is told or answers is written there: a reviewer's findings may name
+// holdout probes. Exit 0 when the flow returned a result, 1 when it could not be run.
+//
+// After every implementer step the driver compares the item branch with what it held before: an
+// implementer that changed a probe, a golden, a list of the judges or, outside an item under
+// harness/, a rule or tool ends the run stuck, whatever harness the role runs in.
+'use strict'
+const fs = require('fs')
+const path = require('path')
+const { spawn, spawnSync } = require('child_process')
+
+const ROOT = path.dirname(path.dirname(fs.realpathSync(__filename)))
+const FLOWS = process.env.NASHI_FLOWS_DIR || path.join(ROOT, 'harness', 'flows')
+const AGENT_RUN = process.env.NASHI_AGENT_RUN || path.join(ROOT, 'harness', 'agent-run')
+const COMMAND_CAP_MS = 8 * 3600 * 1000
+const PROTECTED = /^conformance\/(probes|holdout|goldens|regressions)\/|^conformance\/(PASSING\.txt|STATUS\.json|quarantine\.txt)$/
+const RULES = /^(harness\/|tools\/|\.claude\/|Makefile$|Package\.swift$|PROMPT\.md$|CLAUDE\.md$)/
+
+const [name, argsText] = process.argv.slice(2)
+let args
+try { args = JSON.parse(argsText) } catch { args = null }
+if (!/^(area|fix|nightly)$/.test(name || '') || !args || typeof args !== 'object') {
+  console.error("usage: harness/run-flow <area|fix|nightly> '<args as JSON>'")
+  process.exit(2)
+}
+const item = name === 'nightly' ? `nightly-${args.date}` : String(args.id)
+if (!/^[A-Za-z0-9_.\/+-]+$/.test(item)) { console.error(`run-flow: bad item id: ${item}`); process.exit(2) }
+const slug = item.replaceAll('/', '_')
+const runDir = process.env.NASHI_RUN_DIR || path.join(ROOT, 'harness', 'state', 'runs', slug)
+fs.mkdirSync(runDir, { recursive: true })
+fs.rmSync(path.join(runDir, 'result.json'), { force: true })
+fs.writeFileSync(path.join(runDir, 'pid'), String(process.pid))
+const note = text => fs.appendFileSync(path.join(runDir, 'log'), `${new Date().toISOString()} ${text}\n`)
+const children = new Set()
+class Stuck extends Error {}
+
+// The item branch's own changes of protected paths: {path: blob id, or "" for a deleted file}.
+function protectedState() {
+  const wt = path.join(ROOT, '.worktrees', slug)
+  if (name === 'nightly' || !fs.existsSync(wt)) return null
+  const git = (...argv) => {
+    const ran = spawnSync('git', ['-C', wt, ...argv], { encoding: 'utf8', maxBuffer: 1 << 28 })
+    if (ran.status !== 0) throw new Stuck(`git ${argv.join(' ')} failed in the item worktree: ${String(ran.stderr).trim().slice(-200)}`)
+    return ran.stdout
+  }
+  const guarded = file => PROTECTED.test(file) || (!item.startsWith('harness/') && RULES.test(file))
+  const state = {}
+  for (const file of git('diff', '--name-only', '-z', 'main...HEAD').split('\0').filter(Boolean)) {
+    if (!guarded(file)) continue
+    const blob = spawnSync('git', ['-C', wt, 'rev-parse', '-q', '--verify', `HEAD:${file}`], { encoding: 'utf8' })
+    state[file] = blob.status === 0 ? blob.stdout.trim() : ''
+  }
+  for (const line of git('status', '--porcelain', '-z', '--untracked-files=all').split('\0').filter(Boolean)) {
+    const file = line.slice(3)
+    if (guarded(file)) state[file] = 'uncommitted'
+  }
+  return state
+}
+
+function agentRun(role, task, schema) {
+  return new Promise(resolve => {
+    const argv = [role, ...(schema ? ['--schema', JSON.stringify(schema)] : [])]
+    const child = spawn(AGENT_RUN, argv, { cwd: ROOT, env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['pipe', 'pipe', 'pipe'] })
+    children.add(child)
+    let out = '', err = ''
+    child.stdout.on('data', d => { out += d })
+    child.stderr.on('data', d => { err = (err + d).slice(-2000) })
+    child.on('error', error => { children.delete(child); resolve({ answer: null, reason: String(error) }) })
+    child.on('close', code => {
+      children.delete(child)
+      if (code !== 0) return resolve({ answer: null, reason: `exit ${code}: ${err.trim().split('\n').slice(-1)[0] || ''}` })
+      try { resolve({ answer: JSON.parse(out.trim().split('\n').slice(-1)[0]) }) } catch { resolve({ answer: null, reason: 'the answer was not one JSON line' }) }
+    })
+    child.stdin.on('error', () => {})
+    child.stdin.end(task)
+  })
+}
+
+async function agent(task, opts) {
+  const role = String((opts && opts.agentType) || '').replace(/^nashi-/, '')
+  if (!/^[a-z][a-z-]*$/.test(role)) throw new Stuck(`a flow step names no role: ${opts && opts.agentType}`)
+  const before = role === 'implementer' ? protectedState() : null
+  const started = Date.now()
+  note(`agent ${role} start`)
+  const { answer, reason } = await agentRun(role, task, opts && opts.schema)
+  note(`agent ${role} end ${Math.round((Date.now() - started) / 1000)}s ${answer === null ? 'no answer: ' + reason : 'ok'}`)
+  if (before) {
+    const after = protectedState()
+    const changed = Object.keys({ ...before, ...after }).filter(file => before[file] !== after[file])
+    if (changed.length) throw new Stuck(`the implementer changed paths it may not change: ${changed.slice(0, 5).join(', ')}`)
+  }
+  if (answer === null) throw new Stuck(`the ${role} gave no answer: ${reason}`)
+  return answer
+}
+
+function shell({ name: step, dir, command }) {
+  return new Promise(resolve => {
+    const file = path.join(runDir, `${String(step).replace(/[^A-Za-z0-9._-]/g, '_')}.out`)
+    const out = fs.openSync(file, 'w')
+    const started = Date.now()
+    note(`shell start [${dir}] ${command}`)
+    const child = spawn('bash', ['-c', command], { cwd: path.join(ROOT, dir), env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['ignore', out, out], detached: true })
+    children.add(child)
+    const cap = setTimeout(() => { try { process.kill(-child.pid, 'SIGKILL') } catch {} }, COMMAND_CAP_MS)
+    const done = exit => {
+      clearTimeout(cap)
+      children.delete(child)
+      fs.closeSync(out)
+      const lines = fs.readFileSync(file, 'utf8').trimEnd().split('\n')
+      const json = [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
+      note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
+      resolve({ exit, json, tail: lines.slice(-20).join('\n') })
+    }
+    child.on('error', error => { fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`); done(-1) })
+    child.on('close', code => done(code === null ? -1 : code))
+  })
+}
+
+function load(flow) {
+  if (!/^(area|fix|nightly)$/.test(flow)) throw new Stuck(`no flow named ${flow}`)
+  const source = fs.readFileSync(path.join(FLOWS, flow + '.js'), 'utf8').replace(/^export const meta\b/m, 'const meta')
+  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
+}
+const parallel = thunks => Promise.all(thunks.map(thunk => thunk()))
+const phase = title => note(`phase ${title}`)
+const workflow = (flow, flowArgs) => load(flow)(flowArgs, agent, parallel, phase, workflow, shell, note)
+
+function stop() {
+  for (const child of children) { try { process.kill(child.spawnargs[0] === 'bash' ? -child.pid : child.pid, 'SIGTERM') } catch {} }
+  note('stopped by a signal')
+  process.exit(143)
+}
+process.on('SIGTERM', stop)
+process.on('SIGINT', stop)
+
+note(`run ${name} ${JSON.stringify(args)}`)
+workflow(name, args)
+  .catch(error => {
+    note(`failed: ${error && error.stack || error}`)
+    const reason = error instanceof Stuck ? error.message : `the flow failed: ${String(error && error.message || error).slice(0, 300)}`
+    return name === 'nightly' ? { status: 'failed', item, reason } : { status: 'stuck', item, branch: `item/${slug}`, reason }
+  })
+  .then(result => {
+    const line = JSON.stringify(result === undefined ? null : result)
+    fs.writeFileSync(path.join(runDir, 'result.json.tmp'), line + '\n')
+    fs.renameSync(path.join(runDir, 'result.json.tmp'), path.join(runDir, 'result.json'))
+    note(`result ${line}`)
+    console.log(line)
+  })

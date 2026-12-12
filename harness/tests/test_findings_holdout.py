@@ -30,7 +30,7 @@ import unittest
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
+WORKFLOWS = os.path.join(ROOT, "harness", "flows")
 SCRIPT = os.path.join(HARNESS, "findings-holdout")
 CARRIER = os.path.join(HARNESS, "carrier-areas")
 CONTRACT = os.path.join(HARNESS, "review-findings.md")
@@ -98,11 +98,13 @@ async function agent(prompt, opts) {
 }
 function load(file) {
   const source = fs.readFileSync(file, 'utf8').replace(/^export const meta\b/m, 'const meta')
-  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'log', source)
+  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
 }
+// A command step of a flow: the stand-in answers it as the branch of agent() above does.
+const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
 const parallel = thunks => Promise.all(thunks.map(t => t()))
-const workflow = (name, args) => { events.push({ type: 'workflow', name }); return load(path.join(path.dirname(file), name + '.js'))(args, agent, parallel, () => {}, workflow, () => {}) }
-load(file)(JSON.parse(argsText), agent, parallel, () => {}, workflow, () => {})
+const workflow = (name, args) => { events.push({ type: 'workflow', name }); return load(path.join(path.dirname(file), name + '.js'))(args, agent, parallel, () => {}, workflow, shell, () => {}) }
+load(file)(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
   .then(result => console.log(JSON.stringify({ events, result })))
   .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
 """

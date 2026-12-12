@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
-# harness/commit-goldens <milestone> <Module>/<Area>: the runner step that follows every
-# `harness/oracle-request --area` of .claude/workflows/area.js and fix.js which ended with 0 or 1.
+# harness/commit-goldens <milestone> <Module>/<Area>: the step that follows every
+# `harness/oracle-request --area` of harness/flows/area.js and fix.js which ended with 0 or 1.
 # Run in an item worktree, it commits what the oracle daemon wrote there, conformance/goldens and
 # conformance/quarantine.txt, and nothing else; it commits nothing when they did not change.
 # Exits 0 when committed or unchanged, 2 on a bad command line, 1 when anything else fails.

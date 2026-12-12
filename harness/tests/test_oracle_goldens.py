@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Tests that every oracle request of the workflows is followed by the goldens commit, run by `make check`.
 
-Each workflow of .claude/workflows/ that runs `harness/oracle-request --area` is run under node with
+Each workflow of harness/flows/ that runs `harness/oracle-request --area` is run under node with
 stand-ins for agent(), parallel(), phase() and workflow(), and the commands its runner steps get are
 recorded. A request that ends with 0 or 1 must be followed, before any other agent starts, by
 `../../harness/commit-goldens <milestone> <area>` in the worktree, the one definition of that step; a failed commit ends
@@ -19,7 +19,7 @@ import unittest
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-WORKFLOWS = os.path.join(ROOT, ".claude", "workflows")
+WORKFLOWS = os.path.join(ROOT, "harness", "flows")
 COMMIT_GOLDENS = os.path.join(HARNESS, "commit-goldens")
 ORACLE = "harness/oracle-request --area "
 COMMIT = "../../harness/commit-goldens "
@@ -31,7 +31,7 @@ const fs = require('fs')
 const [path, scenarioText, argsText] = process.argv.slice(2)
 const scenario = JSON.parse(scenarioText)
 const source = fs.readFileSync(path, 'utf8').replace(/^export const meta\b/m, 'const meta')
-const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'log', source)
+const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
 const events = []
 let implementers = 0
 async function agent(prompt, opts) {
@@ -51,9 +51,11 @@ async function agent(prompt, opts) {
   if (type === 'nashi-reviewer') return { findings: [] }
   return 'done'
 }
+// A command step of a flow: the stand-in answers it as the branch of agent() above does.
+const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
 const parallel = thunks => Promise.all(thunks.map(t => t()))
 const workflow = async (name, args) => { events.push({ type: 'workflow', name }); return { status: 'landed' } }
-body(JSON.parse(argsText), agent, parallel, () => {}, workflow, () => {})
+body(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
   .then(result => console.log(JSON.stringify({ events, result })))
   .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
 """

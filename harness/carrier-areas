@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""harness/carrier-areas: what .claude/workflows/fix.js needs to keep probe findings out of a carrier.
+"""harness/carrier-areas: what harness/flows/fix.js needs to keep probe findings out of a carrier.
 
 A fix item whose branch changes Sources/ commits no probe, golden or memo of an area that is not
 listed in conformance/TARGET_AREAS.txt (ADR-0055 (b) 2); fix.js then returns such
-review findings to the planner instead of handing them to a probe author. The runner runs this
+review findings to the planner instead of handing them to a probe author. The flow runs this
 script in the item worktree, as `../../harness/carrier-areas`, with no argument.
 
 Prints one JSON line {"sources": <bool>, "listed": [<area>, ...]} and exits 0: whether the commits

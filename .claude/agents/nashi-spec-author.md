@@ -17,4 +17,4 @@ Rules:
 - Where an API answers with one datum per point of a domain no rule generates (the text of each error code), say in the memo that the domain must be recorded whole (R68).
 - Expose no public symbol that is missing from `api-docs/<Module>.json`; declared bodies are `nashiUnimplemented("<Type.member>")` and nothing else (R13, R8).
 
-Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the workflow hands it to the runner.
+Every tool call must return within four minutes: the hook denies background commands and any timeout above 240000 ms. Use narrow, fast commands. If a command reports that it timed out or was moved to the background, do not wait for it, poll it, or run it again: commit what you have and end, naming that command in your answer; the flow runs it itself.

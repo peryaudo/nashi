@@ -6,7 +6,8 @@ export const meta = {
 }
 
 // SPDX-License-Identifier: Apache-2.0
-// Every step is a fresh subagent; every long command is a runner step. Models come from the agent definitions.
+// Run by harness/run-flow. Every agent step is a fresh session (harness/agent-run); every command
+// is a shell step the driver runs itself. Models come from the agent definitions.
 const { id, kind, goal, milestone } = args
 const slug = id.replaceAll('/', '_')
 const wt = `.worktrees/${slug}`
@@ -21,7 +22,7 @@ const WORK = {
     summary: { type: 'string', description: 'one or two sentences: what was committed' },
     probeFindings: { type: 'array', items: { type: 'string' }, description: 'what only a change of a probe, a golden or the memo coverage can settle; empty when nothing' },
     areas: { type: 'array', items: { type: 'string' }, description: 'probe author only: every <Module>/<Area> whose probes changed' },
-    cappedCommand: { type: 'string', description: 'a command that hit the four-minute cap and must be run by the runner; empty when none' },
+    cappedCommand: { type: 'string', description: 'a command that hit the four-minute cap and must be run by the flow; empty when none' },
   },
   required: ['summary'],
 }
@@ -34,8 +35,7 @@ const REVIEW = {
 }
 
 let step = 0
-const run = (dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${++step}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
-  { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
+const run = (dir, command, phase) => shell({ name: `${slug}-${++step}`, dir, command, phase })
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
 // What the probe author is told of a quarantined probe, the same text as in area.js.
 const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
@@ -62,7 +62,7 @@ async function probes(findings, phase) {
 
 // { held: the indexes of the findings that name a holdout probe } or, when the check gave no valid
 // answer, { reason } with the end of its output, which is the script's stderr (it prints nothing on
-// stdout then, and no finding text on stderr), so each cause reads differently. The runner checks,
+// stdout then, and no finding text on stderr), so each cause reads differently. The flow's own step checks,
 // since it may read the holdout; the root checkout's script runs in the worktree, as commit-goldens
 // does. The findings reach it in the file the reviewer wrote with the Write tool; the command
 // carries only their digest, which the script and then this check hold the findings read to
@@ -91,7 +91,7 @@ async function namingHoldout(findings, phase) {
 // conformance/TARGET_AREAS.txt (ADR-0055 (b) 2): its where=probe findings of such an
 // area go to the planner, who queues a baseline item of the area. A finding's area is that of the
 // probe, golden or memo its file lies in; any other file names no area (a fix item's id need not be
-// one), so such a finding is not of an unlisted area and goes to the probe author. The runner answers
+// one), so such a finding is not of an unlisted area and goes to the probe author. A step answers
 // from the worktree with harness/carrier-areas: { sources, listed }, or { reason } when it gave no
 // valid answer.
 const AREA_OF_FILE = /(?:^|\/)(?:conformance\/(?:probes|holdout|goldens(?:\/_holdout)?|regressions)\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\/|docs\/spec\/([A-Za-z0-9_][^/\s]*)\/([A-Za-z0-9_][^/\s]*)\.md$)/

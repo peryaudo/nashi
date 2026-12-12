@@ -1,0 +1,560 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""The dispatcher: a process without a model that starts the items of BACKLOG.md and records how
+they end (PROMPT.md §4.6). All it knows is in git, BACKLOG.md and harness/state/, read anew on
+every tick, so it can be stopped and started at any time.
+
+  tools/dispatch start            start it detached, unless one is running (./dev does this)
+  tools/dispatch run              the loop itself, in the foreground
+  tools/dispatch stop             stop the loop; items that are running go on and are recorded by
+                                  the next loop that is started
+  tools/dispatch status [--json]  the loop, what runs, what is held, the last events
+  tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
+  tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
+  tools/dispatch release <id>     let a held item be started again
+  tools/dispatch plan <request>   hand the planner a request (the human's words) at the next tick
+  tools/dispatch events [-n N]    the last N events (default 20), one JSON line each
+
+A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
+ 1. Record every run that ended, from the one JSON line its flow returned (harness/run-flow):
+    landed -> tools/next-work --done; stuck -> harness/item park and tools/next-work --stuck;
+    waiting-for-oracle -> park, and the item is held for an hour; root-dirty at landing, or no
+    result at all -> park, the item stays queued and is held for five minutes, and after three
+    such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
+    Nothing is recorded while the planner runs, since both write BACKLOG.md.
+ 2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
+    tools/next-work that is not held, when tools/load says there is room; one item per tick. Kind
+    area or baseline runs the flow `area`, kind fix, fuzz or app the flow `fix`.
+ 3. Start the nightly when tools/nightly --due says so and none runs.
+ 4. Run the planner (harness/agent-run planner) when its inbox holds something, or when nothing is
+    runnable or running and BACKLOG.md changed since it last found nothing to add.
+
+State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
+events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
+recorded.
+"""
+import fcntl
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
+DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "runs"), os.path.join(STATE, "history")
+TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
+FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
+ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
+RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
+HISTORY_KEPT = 100
+PLANNER = "_planner"
+FOREVER = 1e18
+
+
+def path(*parts):
+    return os.path.join(DISPATCH, *parts)
+
+
+def read_json(file, default):
+    try:
+        with open(file) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(file, value):
+    os.makedirs(os.path.dirname(file), exist_ok=True)
+    with open(file + ".tmp", "w") as f:
+        json.dump(value, f)
+    os.replace(file + ".tmp", file)
+
+
+def event(name, **more):
+    os.makedirs(DISPATCH, exist_ok=True)
+    line = dict(t=time.strftime("%Y-%m-%dT%H:%M:%S%z"), event=name, **more)
+    with open(path("events.jsonl"), "a") as f:
+        f.write(json.dumps(line) + "\n")
+    return line
+
+
+def alive(pid):
+    try:
+        os.kill(int(pid), 0)
+    except (OSError, ValueError, TypeError):
+        return False
+    try:
+        with open("/proc/%d/stat" % int(pid)) as f:
+            return f.read().rsplit(")", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return True
+
+
+def daemon_pid():
+    pid = read_json(path("pid"), None)
+    return pid if pid and alive(pid) else None
+
+
+def tool(*argv, **more):
+    return subprocess.run([os.path.join(ROOT, argv[0])] + list(argv[1:]), cwd=ROOT, capture_output=True, text=True, **more)
+
+
+def runs():
+    """{slug: {"meta", "dir", "alive", "result"}} of every run directory; result is None until the
+    flow wrote it, and False when what it wrote cannot be read."""
+    found = {}
+    for slug in sorted(os.listdir(RUNS)) if os.path.isdir(RUNS) else []:
+        where = os.path.join(RUNS, slug)
+        meta = read_json(os.path.join(where, "meta.json"), None)
+        if not isinstance(meta, dict):
+            continue
+        result = None
+        if os.path.exists(os.path.join(where, "result.json")):
+            result = read_json(os.path.join(where, "result.json"), False)
+        found[slug] = {"meta": meta, "dir": where, "alive": alive(meta.get("pid")), "result": result}
+    return found
+
+
+def retire(run):
+    """Moves a recorded run's directory to the history and keeps the newest of it."""
+    os.makedirs(HISTORY, exist_ok=True)
+    os.replace(run["dir"], os.path.join(HISTORY, "%s.%d" % (os.path.basename(run["dir"]), time.time_ns())))
+    old = sorted(os.listdir(HISTORY), key=lambda name: os.path.getmtime(os.path.join(HISTORY, name)))
+    for name in old[:-HISTORY_KEPT]:
+        shutil.rmtree(os.path.join(HISTORY, name), ignore_errors=True)
+
+
+def start(slug, meta, argv, stdin=None):
+    where = os.path.join(RUNS, slug)
+    shutil.rmtree(where, ignore_errors=True)
+    os.makedirs(where)
+    with open(os.path.join(where, "out"), "w") as out:
+        child = subprocess.Popen(argv, cwd=ROOT, stdin=subprocess.PIPE if stdin is not None else subprocess.DEVNULL,
+                                 stdout=out, stderr=subprocess.STDOUT, start_new_session=True,
+                                 env=dict(os.environ, NASHI_RUN_DIR=where))
+    if stdin is not None:
+        child.stdin.write(stdin.encode())
+        child.stdin.close()
+    write_json(os.path.join(where, "meta.json"), dict(meta, pid=child.pid, started=int(time.time())))
+    return child.pid
+
+
+def stop_run(run):
+    pid = run["meta"].get("pid")
+    for sig, wait in ((signal.SIGTERM, 10), (signal.SIGKILL, 5)):
+        if not alive(pid):
+            return
+        try:
+            os.killpg(int(pid), sig)
+        except OSError:
+            return
+        for _ in range(wait * 10):
+            if not alive(pid):
+                return
+            time.sleep(0.1)
+
+
+class Loop:
+    def __init__(self):
+        self.memory = read_json(path("memory.json"), {})
+        for key in ("fails", "hold"):
+            self.memory.setdefault(key, {})
+        self.said = set()
+
+    def save(self):
+        write_json(path("memory.json"), self.memory)
+
+    def once(self, key, name, **more):
+        """An event for a condition that lasts, written when it begins and not on every tick."""
+        if key not in self.said:
+            self.said.add(key)
+            event(name, **more)
+
+    def held(self, item):
+        until = self.memory["hold"].get(item, 0)
+        if until and until < time.time():
+            del self.memory["hold"][item]
+            return False
+        return bool(until)
+
+    # -- 1. record
+    def record(self, slug, run):
+        meta, result = run["meta"], run["result"]
+        if meta.get("flow") == PLANNER:
+            ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
+            if ok:
+                kept = [line for line in self.inbox() if line.get("n", 0) > meta.get("inbox_upto", 0)]
+                self.write_inbox(kept)
+                self.memory["planned_at"] = backlog_hash()
+            else:
+                self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
+            with open(os.path.join(run["dir"], "out"), errors="replace") as f:
+                tail = f.read().strip().splitlines()[-1:] or [""]
+            event("planner-ended", ok=bool(ok), answer=tail[0][-600:])
+            return True
+        item = meta["id"]
+        if meta.get("flow") == "nightly":
+            event("nightly-ended", result=result if isinstance(result, dict) else None)
+            return True
+        status = result.get("status") if isinstance(result, dict) else None
+        reason = str(result.get("reason") or "") if isinstance(result, dict) else "the run ended without a result"
+        if status == "landed":
+            done = tool("tools/next-work", "--done", item)
+            if done.returncode != 0:
+                self.once("record:" + item, "record-failed", item=item, error=(done.stderr or done.stdout).strip()[-300:])
+                return False
+            self.memory["fails"].pop(item, None)
+        else:
+            tool("harness/item", "park", item)
+            retry = status not in ("stuck", "waiting-for-oracle") or reason.startswith("root-dirty")
+            if status == "waiting-for-oracle":
+                self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
+            elif retry:
+                fails = self.memory["fails"][item] = self.memory["fails"].get(item, 0) + 1
+                self.memory["hold"][item] = time.time() + RETRY_HOLD_S
+                if fails >= RUNS_WITHOUT_RESULT:
+                    retry, reason = False, "%d runs in a row ended without landing or a verdict, the last with: %s" % (fails, reason)
+            if status != "waiting-for-oracle" and not retry:
+                marked = tool("tools/next-work", "--stuck", item, reason[:400] or "no reason given")
+                if marked.returncode != 0:
+                    self.once("record:" + item, "record-failed", item=item, error=(marked.stderr or marked.stdout).strip()[-300:])
+                    return False
+                self.memory["fails"].pop(item, None)
+                self.memory["hold"].pop(item, None)
+                status = "stuck"
+            elif retry:
+                status = "requeued"
+        if isinstance(result, dict) and result.get("forPlanner"):
+            self.add_inbox({"from": item, "forPlanner": result["forPlanner"]})
+        self.said.discard("record:" + item)
+        event("item-ended", item=item, status=status, reason=reason[:400])
+        return True
+
+    # -- the planner's inbox
+    def inbox(self):
+        try:
+            with open(path("inbox.jsonl")) as f:
+                return [json.loads(line) for line in f if line.strip()]
+        except (OSError, ValueError):
+            return []
+
+    def write_inbox(self, lines):
+        with open(path("inbox.jsonl.tmp"), "w") as f:
+            f.writelines(json.dumps(line) + "\n" for line in lines)
+        os.replace(path("inbox.jsonl.tmp"), path("inbox.jsonl"))
+
+    def add_inbox(self, entry):
+        add_inbox(entry)
+
+    # -- 4. the planner
+    def plan(self, live, work):
+        if PLANNER in live or self.held(PLANNER):
+            return
+        inbox = self.inbox()
+        idle = not work["runnable"] and not [slug for slug in live if slug != PLANNER] and not self.memory["hold"].keys() - {PLANNER}
+        if not inbox and not (idle and self.memory.get("planned_at") != backlog_hash()):
+            return
+        parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
+        requests = [line["request"] for line in inbox if "request" in line]
+        results = [line for line in inbox if "forPlanner" in line]
+        if requests:
+            parts.append("The human asks:\n" + "\n".join("- " + text for text in requests))
+        if results:
+            parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
+        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+            stuck = [line.rstrip() for line in f if line.startswith("- [!]")]
+        if stuck:
+            parts.append("Stuck items:\n" + "\n".join(stuck))
+        if idle:
+            parts.append("The backlog has no runnable item.")
+        task = "\n\n".join(parts) + "\nITEM: backlog\n"
+        command = 'harness/agent-run planner; echo $? > "$NASHI_RUN_DIR/exit"'
+        pid = start(PLANNER, {"flow": PLANNER, "id": "backlog", "exit_file": True, "inbox_upto": max([line.get("n", 0) for line in inbox], default=0)},
+                    ["bash", "-c", command], stdin=task)
+        event("planner-started", pid=pid, requests=len(requests), results=len(results), idle=idle)
+
+    def tick(self):
+        os.makedirs(RUNS, exist_ok=True)
+        control = read_json(path("control.json"), {})
+        found = runs()
+        # cancellations asked for by `tools/dispatch cancel`
+        for item in control.get("cancel", []):
+            slug = item.replace("/", "_")
+            if slug in found and found[slug]["alive"]:
+                stop_run(found[slug])
+            tool("harness/item", "park", item)
+            if slug in found:
+                retire(found[slug])
+            self.memory["hold"][item] = FOREVER
+            event("item-cancelled", item=item)
+        for item in control.get("release", []):
+            self.memory["hold"].pop(item, None)
+            self.memory["fails"].pop(item, None)
+            event("item-released", item=item)
+        if control.get("cancel") or control.get("release"):
+            update_control(lambda c: c.update(cancel=[i for i in c.get("cancel", []) if i not in control.get("cancel", [])],
+                                              release=[i for i in c.get("release", []) if i not in control.get("release", [])]))
+            found = runs()
+        planning = PLANNER in found and found[PLANNER]["alive"]
+        for slug, run in list(found.items()):
+            if run["alive"] or (planning and slug != PLANNER):
+                continue
+            if self.record(slug, run):
+                retire(run)
+                del found[slug]
+        live = {slug for slug, run in found.items() if run["alive"]}
+        self.save()
+
+        done = tool("tools/next-work")
+        try:
+            work = json.loads(done.stdout)
+        except ValueError:
+            self.once("next-work", "next-work-failed", error=(done.stderr or done.stdout).strip()[-300:])
+            return
+        self.said.discard("next-work")
+        usage = shutil.disk_usage(ROOT)
+        short = usage.free < usage.total / 10
+        if short:
+            self.once("disk", "disk-short", free_gib=round(usage.free / 2 ** 30, 1))
+        else:
+            self.said.discard("disk")
+        if not control.get("paused") and not short:
+            for item in work["runnable"]:
+                slug = item["id"].replace("/", "_")
+                if slug in found or self.held(item["id"]):
+                    continue
+                load = read_json_text(tool("tools/load").stdout)
+                if not load.get("room"):
+                    break
+                args = {"id": item["id"], "kind": item["kind"], "goal": item["goal"], "milestone": work["milestone"]}
+                pid = start(slug, {"flow": FLOW_OF[item["kind"]], "id": item["id"], "kind": item["kind"]},
+                            [os.path.join(ROOT, "harness", "run-flow"), FLOW_OF[item["kind"]], json.dumps(args)])
+                event("item-started", item=item["id"], kind=item["kind"], pid=pid)
+                live.add(slug)
+                break
+            if not any(run["meta"].get("flow") == "nightly" for run in found.values()) and tool("tools/nightly", "--due").stdout.strip() == "due":
+                date = time.strftime("%Y-%m-%d")
+                pid = start("nightly-" + date, {"flow": "nightly", "id": "nightly-" + date},
+                            [os.path.join(ROOT, "harness", "run-flow"), "nightly", json.dumps({"date": date})])
+                event("nightly-started", date=date, pid=pid)
+                live.add("nightly-" + date)
+        if not control.get("paused"):
+            self.plan(live, work)
+        self.save()
+
+    def adopt(self):
+        """On start: an item worktree no run answers for is parked when its branch has commits and
+        removed otherwise; the item stays in the backlog."""
+        found = runs()
+        listed = subprocess.run(["git", "-C", ROOT, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout
+        for slug in re.findall(r"^branch refs/heads/item/(\S+)$", listed, re.M):
+            if slug in found:
+                continue
+            ahead = subprocess.run(["git", "-C", ROOT, "log", "--oneline", "main..item/" + slug], capture_output=True, text=True).stdout.strip()
+            tool("harness/item", "park" if ahead else "abandon", slug)
+            event("worktree-left-over", slug=slug, action="parked" if ahead else "abandoned")
+
+
+def read_json_text(text):
+    try:
+        value = json.loads(text)
+        return value if isinstance(value, dict) else {}
+    except ValueError:
+        return {}
+
+
+def backlog_hash():
+    with open(os.path.join(ROOT, "BACKLOG.md"), "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def update_control(change):
+    os.makedirs(DISPATCH, exist_ok=True)
+    with open(path("control.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        control = read_json(path("control.json"), {})
+        change(control)
+        write_json(path("control.json"), control)
+
+
+def add_inbox(entry):
+    os.makedirs(DISPATCH, exist_ok=True)
+    with open(path("control.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        try:
+            with open(path("inbox.jsonl")) as f:
+                last = max([json.loads(line).get("n", 0) for line in f if line.strip()], default=0)
+        except (OSError, ValueError):
+            last = 0
+        counter = read_json(path("inbox.n"), 0)
+        n = max(last, counter) + 1
+        write_json(path("inbox.n"), n)
+        with open(path("inbox.jsonl"), "a") as f:
+            f.write(json.dumps(dict(entry, n=n)) + "\n")
+
+
+def run_loop():
+    os.makedirs(DISPATCH, exist_ok=True)
+    lock = open(path("lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("dispatch: a loop is already running (pid %s)" % daemon_pid())
+    write_json(path("pid"), os.getpid())
+    stopping = []
+    signal.signal(signal.SIGTERM, lambda *_: stopping.append(1))
+    signal.signal(signal.SIGINT, lambda *_: stopping.append(1))
+    loop = Loop()
+    event("dispatcher-started", pid=os.getpid())
+    loop.adopt()
+    while not stopping:
+        try:
+            loop.tick()
+        except Exception as error:  # the loop outlives a failed tick; the next one reads everything anew
+            loop.once("tick:" + type(error).__name__, "tick-failed", error="%s: %s" % (type(error).__name__, error))
+        waited = 0.0
+        while not stopping and waited < TICK_S:
+            time.sleep(0.2)
+            waited += 0.2
+    event("dispatcher-stopped", pid=os.getpid())
+    try:
+        os.remove(path("pid"))
+    except OSError:
+        pass
+    return 0
+
+
+def status(as_json):
+    control = read_json(path("control.json"), {})
+    memory = read_json(path("memory.json"), {})
+    now = time.time()
+    running = []
+    for slug, run in runs().items():
+        last = phase = ""
+        try:
+            with open(os.path.join(run["dir"], "log")) as f:
+                lines = f.read().splitlines()
+            last = lines[-1][:200] if lines else ""
+            phases = [line.split(" phase ", 1)[1] for line in lines if " phase " in line]
+            phase = phases[-1] if phases else ""
+        except OSError:
+            pass
+        running.append({"item": run["meta"].get("id"), "flow": run["meta"].get("flow"), "alive": run["alive"],
+                        "minutes": round((now - run["meta"].get("started", now)) / 60), "phase": phase, "last": last,
+                        "ended_unrecorded": not run["alive"]})
+    work = read_json_text(tool("tools/next-work").stdout)
+    try:
+        with open(os.path.join(ROOT, "BACKLOG.md")) as f:
+            stuck = [line.rstrip()[:240] for line in f if line.startswith("- [!]")]
+    except OSError:
+        stuck = []
+    try:
+        with open(path("events.jsonl")) as f:
+            events = [json.loads(line) for line in f.read().splitlines()[-10:]]
+    except (OSError, ValueError):
+        events = []
+    answer = {
+        "dispatcher": {"pid": daemon_pid(), "paused": bool(control.get("paused"))},
+        "load": read_json_text(tool("tools/load").stdout),
+        "runs": running,
+        "runnable": [item["id"] for item in work.get("runnable", [])],
+        "held": {item: ("until released" if until >= FOREVER else time.strftime("%H:%M", time.localtime(until)))
+                 for item, until in memory.get("hold", {}).items() if until > now},
+        "stuck": stuck,
+        "planner_inbox": len(Loop().inbox()),
+        "events": events,
+    }
+    if as_json:
+        print(json.dumps(answer))
+        return 0
+    d = answer["dispatcher"]
+    print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
+    print("load: %s" % json.dumps(answer["load"]))
+    print("runs:" + ("" if running else " none"))
+    for run in running:
+        print("  %-40s %-8s %4d min  %s%s" % (run["item"], run["flow"], run["minutes"], run["phase"], "" if run["alive"] else "  (ended, not yet recorded)"))
+    print("runnable: %s" % (", ".join(answer["runnable"]) or "none"))
+    if answer["held"]:
+        print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
+    print("stuck: %d   planner inbox: %d" % (len(stuck), answer["planner_inbox"]))
+    print("last events:")
+    for line in events:
+        print("  " + json.dumps(line))
+    return 0
+
+
+def main():
+    args = sys.argv[1:]
+    verb = args[0] if args else ""
+    if verb == "run" and len(args) == 1:
+        return run_loop()
+    if verb == "start" and len(args) == 1:
+        if daemon_pid():
+            print("dispatch: already running (pid %s)" % daemon_pid())
+            return 0
+        check = tool("harness/agent-run", "--preflight")
+        if check.returncode != 0:
+            sys.stderr.write(check.stdout + check.stderr)
+            sys.stderr.write("dispatch: not started: a role cannot run on this machine (see above)\n")
+            return 1
+        os.makedirs(DISPATCH, exist_ok=True)
+        with open(path("daemon.log"), "a") as log:
+            subprocess.Popen([sys.executable, os.path.abspath(__file__), "run"], cwd=ROOT, stdin=subprocess.DEVNULL,
+                             stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        for _ in range(50):
+            if daemon_pid():
+                print("dispatch: started (pid %s)" % daemon_pid())
+                return 0
+            time.sleep(0.1)
+        sys.stderr.write("dispatch: the loop did not start; see %s\n" % path("daemon.log"))
+        return 1
+    if verb == "stop" and len(args) == 1:
+        pid = daemon_pid()
+        if not pid:
+            print("dispatch: not running")
+            return 0
+        os.kill(pid, signal.SIGTERM)
+        for _ in range(100):
+            if not alive(pid):
+                break
+            time.sleep(0.1)
+        print("dispatch: stopped; runs that were going continue and are recorded when it is started again")
+        return 0
+    if verb == "status" and args[1:] in ([], ["--json"]):
+        return status(bool(args[1:]))
+    if verb in ("pause", "resume") and len(args) == 1:
+        update_control(lambda c: c.update(paused=verb == "pause"))
+        event(verb + "d")
+        print("dispatch: %s" % ("paused: no new item is started; running ones go on" if verb == "pause" else "resumed"))
+        return 0
+    if verb in ("cancel", "release") and len(args) == 2 and re.match(r"^[A-Za-z0-9_./+-]+$", args[1]):
+        if verb == "cancel":
+            update_control(lambda c: c.update(cancel=sorted(set(c.get("cancel", [])) | {args[1]})))
+            print("dispatch: %s is cancelled at the next tick and held until `tools/dispatch release %s`" % (args[1], args[1]))
+        else:
+            update_control(lambda c: c.update(release=sorted(set(c.get("release", [])) | {args[1]})))
+            print("dispatch: %s may be started again from the next tick" % args[1])
+        return 0
+    if verb == "plan" and len(args) >= 2:
+        add_inbox({"request": " ".join(args[1:])})
+        print("dispatch: the planner gets the request at the next tick")
+        return 0
+    if verb == "events" and (len(args) == 1 or (len(args) == 3 and args[1] == "-n" and args[2].isdigit())):
+        count = int(args[2]) if len(args) == 3 else 20
+        try:
+            with open(path("events.jsonl")) as f:
+                print("\n".join(f.read().splitlines()[-count:]))
+        except OSError:
+            pass
+        return 0
+    sys.stderr.write(__doc__.split("\n\nA tick")[0] + "\n")
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/findings-holdout <digest>: which review findings name a holdout probe (§7.4).
 
-The runner step of .claude/workflows/fix.js before it hands review findings to the implementer;
-the runner may read the holdout, the implementer may not. The findings are those the reviewer wrote
+The step of harness/flows/fix.js before it hands review findings to the implementer;
+the flow's driver may read the holdout, the implementer may not. The findings are those the reviewer wrote
 to the findings file of the current directory's worktree; <digest> is the digest of the findings
 the caller holds, 16 lowercase hex digits, and the script answers only when it is the digest of the
 findings it read, as harness/review-findings.md (version 3), the contract this script and fix.js

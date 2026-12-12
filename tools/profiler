@@ -10,7 +10,13 @@ Code's transcripts of this repository and /proc, and writes only its utilization
 ~/.cache/nashi-profiler/.
 
 Transcripts (DIR, by default ~/.claude/projects/<repo path with "/" and "." replaced by "-">):
-  <session>.jsonl                                       a session: the supervisor
+  <session>.jsonl                                       a session: the supervisor, or a worker that
+                                                        harness/agent-run started (its first line names
+                                                        its agent; the sessions of one item are one loop).
+                                                        The commands of a flow (build, oracle, land) are
+                                                        run by harness/run-flow and a Codex session keeps
+                                                        its transcript elsewhere: neither is counted here;
+                                                        harness/state/runs/<slug>/log has their times.
   <session>/subagents/workflows/wf_<run>/agent-<id>.jsonl   an agent of one workflow run
   <session>/subagents/agent-<id>.jsonl                  an agent the supervisor started itself, outside a
                                                         workflow (the planner, a one-off runner): counted in
@@ -156,6 +162,8 @@ class Agent:
         message = line.get("message") if isinstance(line.get("message"), dict) else {}
         content = message.get("content")
         blocks = [b for b in content if isinstance(b, dict)] if isinstance(content, list) else []
+        if kind == "agent-setting" and self.role == "supervisor" and line.get("agentSetting") not in (None, "nashi-supervisor"):
+            self.role = str(line["agentSetting"])  # a worker session of its own, started by harness/agent-run
         if ts is None or kind not in ("assistant", "user", "system", "attachment", "api-request"):
             return
         self.first = self.first or ts
@@ -360,7 +368,9 @@ class Profiler:
             groups, sessions = {}, []
             for path, a in self.agents.items():
                 rel = os.path.relpath(path, self.projects).split(os.sep)
-                if len(rel) == 1:
+                if len(rel) == 1 and a.role != "supervisor" and a.item:
+                    groups.setdefault(a.item, []).append(a)  # the sessions of one item's flow
+                elif len(rel) == 1:
                     sessions.append(a)
                 elif "workflows" in rel:
                     groups.setdefault(rel[rel.index("workflows") + 1], []).append(a)
@@ -370,7 +380,7 @@ class Profiler:
             loops = []
             for run, agents in groups.items():
                 item = next((a.item for a in agents if a.item), None)
-                loops.append(self.summary(f"{item} ({run})" if item else run, agents, now))
+                loops.append(self.summary(f"{item} ({run})" if item and item != run else run, agents, now))
             loops = sorted((l for l in loops if l["start"]), key=lambda l: -l["start"])
             recent = loops[:RECENT]
             since = min((l["start"] for l in recent), default=None)

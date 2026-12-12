@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The nightly: the full run of every probe on main (PROMPT.md §4.2).
 
-  tools/nightly <date>   run it (from the root checkout, by the runner, through harness/long-run)
+  tools/nightly <date>   run it (from the root checkout, by the flow harness/flows/nightly.js)
   tools/nightly --due    print "due" when main has advanced past the last run and that run ended
                          more than about 24 hours ago (or none has run), otherwise "not due"
 

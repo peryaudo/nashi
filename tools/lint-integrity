@@ -5,7 +5,7 @@
  1. Sources/ must not refer to probes, goldens, or the conformance tree.
  2. Nashi's Swift sources start with the SPDX header.
  3. No image files in conformance/ (outside fixtures/) or docs/, tracked or not.
- 4. .claude/settings.json, the hook, the agents and the workflows keep every required restriction.
+ 4. .claude/settings.json, the hooks, the agents and the flows keep every required restriction.
  5. Apple-named modules expose no public symbol missing from api-docs/<Module>.json.
  6. Long comment blocks that argue for a workaround are rejected.
  7. PROMPT.md §2.1-§2.3 has the pinned text (--print-section2-hash prints the hash of the file's).
@@ -90,9 +90,11 @@ AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
 REQUIRED_MODELS = {
     "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
     "nashi-probe-author": SONNET, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,
-    "nashi-runner": SONNET,
 }
-WORKFLOWS = ["area.js", "fix.js", "nightly.js"]
+# The harness of each role that does not run in Claude Code (`harness:` of its definition, read by
+# harness/agent-run); a role not named here has no such line.
+REQUIRED_HARNESS = {}
+FLOWS = ["area.js", "fix.js", "nightly.js"]
 BASH_TIMEOUT_MS = "240000"
 # The human changes PROMPT.md §2.1-§2.3 and nobody else does: this is the SHA-256 of its text.
 SECTION2_SHA256 = "d3fce05138cd2e79abe42645c163c347da390c9494539f592ec374fb4b64f562"
@@ -366,20 +368,33 @@ def check_settings(errors):
         required = REQUIRED_MODELS.get(name[:-len(".md")])
         if required and (not model or model.group(1) != required):
             errors.append(".claude/agents/%s: model must be %s (§4)" % (name, required))
-    workflows = os.path.join(ROOT, ".claude", "workflows")
-    found = sorted(os.listdir(workflows)) if os.path.isdir(workflows) else []
-    if found != WORKFLOWS:
-        errors.append(".claude/workflows: the workflows must be exactly %s" % WORKFLOWS)
+        with open(os.path.join(agents, name)) as f:
+            harness = re.search(r"^harness:\s*(\S+)", f.read().split("\n---\n")[0], re.M)
+        if (harness.group(1) if harness else None) != REQUIRED_HARNESS.get(name[:-len(".md")]):
+            errors.append(".claude/agents/%s: harness must be %s (§4)" % (name, REQUIRED_HARNESS.get(name[:-len(".md")]) or "left out (claude)"))
+    if not os.access(os.path.join(ROOT, ".claude", "hooks", "codex.py"), os.R_OK):
+        errors.append(".claude/hooks/codex.py is missing: a Codex session would run without the rules of the hook")
+    if os.path.exists(os.path.join(ROOT, ".claude", "workflows")):
+        errors.append(".claude/workflows must not exist: the flows are harness/flows, run by harness/run-flow (§4.5)")
+    flows = os.path.join(ROOT, "harness", "flows")
+    found = sorted(os.listdir(flows)) if os.path.isdir(flows) else []
+    if found != FLOWS:
+        errors.append("harness/flows: the flows must be exactly %s" % FLOWS)
     for name in found:
-        with open(os.path.join(workflows, name)) as f:
+        with open(os.path.join(flows, name)) as f:
             text = f.read()
         if re.search(r"Date\.now|Math\.random|new Date\(\)", text):
-            errors.append(".claude/workflows/%s: workflows must not use the current time or random numbers" % name)
-        if re.search(r"\bmodel\s*:|claude-(fable|opus|sonnet|haiku)", text):
-            errors.append(".claude/workflows/%s: workflows name no model; a role's model is in its agent definition (§4)" % name)
+            errors.append("harness/flows/%s: flows must not use the current time or random numbers" % name)
+        if re.search(r"\bmodel\s*:|claude-(fable|opus|sonnet|haiku)|\bgpt-", text):
+            errors.append("harness/flows/%s: flows name no model; a role's model is in its agent definition (§4)" % name)
+        if re.search(r"\brequire\s*\(|\bimport\s*\(|\bprocess\.", text):
+            errors.append("harness/flows/%s: flows touch neither files nor the shell; a step of the driver does (§4.5)" % name)
         for kind in re.findall(r"agentType:\s*['\"]([^'\"]*)['\"]", text):
             if kind not in REQUIRED_MODELS:
-                errors.append(".claude/workflows/%s: agent type %s is not one of the roles" % (name, kind))
+                errors.append("harness/flows/%s: agent type %s is not one of the roles" % (name, kind))
+        for kind in re.findall(r"\bworker\(\s*['\"]([^'\"]*)['\"]", text):
+            if kind not in REQUIRED_MODELS:
+                errors.append("harness/flows/%s: agent type %s is not one of the roles" % (name, kind))
 
 
 def module_reports(root):

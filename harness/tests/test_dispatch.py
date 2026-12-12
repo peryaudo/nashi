@@ -1,0 +1,488 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of the loop without a model, run by `make check`: harness/run-flow, harness/agent-run,
+.claude/hooks/codex.py and tools/dispatch.
+
+A scratch repository gets the real tools/dispatch, tools/next-work, harness/run-flow, harness/item,
+harness/land, harness/commit-main and harness/flows, a Makefile whose build and check succeed, and
+stand-ins for what needs a model or the machine: harness/agent-run (answers by role from
+scenario.json, the implementer committing a file in the item worktree), harness/push-main,
+tools/load and tools/nightly. An item then really runs from the backlog line to the commit on main.
+"""
+import json
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import unittest
+
+HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(HARNESS)
+COPIED = ["tools/dispatch", "tools/next-work", "harness/run-flow", "harness/item", "harness/land", "harness/commit-main",
+          "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js"]
+ITEM = "Foundation/Demo"
+# The path of a file in the holdout that does not exist, put together here so that this file names none.
+HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
+LINE = "- [ ] fix %s -- make the demo true" % ITEM
+
+AGENT_RUN = r'''#!/usr/bin/env python3
+import json, os, re, subprocess, sys
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+role, task = sys.argv[1], sys.stdin.read()
+with open(os.path.join(root, "scenario.json")) as f:
+    how = json.load(f).get(role, {})
+with open(os.path.join(root, ".git", "agent-calls.jsonl"), "a") as f:
+    f.write(json.dumps({"role": role, "task": task, "argv": sys.argv[1:], "nashi_item": os.environ.get("NASHI_ITEM")}) + "\n")
+if how.get("fail"):
+    sys.stderr.write("stand-in: %s fails\n" % role)
+    sys.exit(1)
+item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [""])[-1]
+wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
+if role == "implementer":
+    path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "a") as f:
+        f.write("x\n")
+    if not how.get("uncommitted"):
+        subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
+        subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
+    print(json.dumps({"summary": "s", "probeFindings": [], "cappedCommand": ""}))
+elif role == "reviewer":
+    print(json.dumps({"findings": []}))
+elif role == "planner":
+    if how.get("add"):
+        with open(os.path.join(root, "BACKLOG.md"), "a") as f:
+            f.write(how["add"] + "\n")
+        subprocess.run([os.path.join(root, "harness", "commit-main"), "BACKLOG.md", "-m", "plan"], check=True)
+    print(json.dumps("added: " + (how.get("add") or "nothing")))
+else:
+    print(json.dumps("done"))
+'''
+
+
+def git(where, *argv):
+    return subprocess.run(["git", "-C", where, *argv], check=True, capture_output=True, text=True).stdout
+
+
+def write(path, text, mode=None):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(text)
+    if mode:
+        os.chmod(path, mode)
+
+
+class Scratch(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.realpath(self.tmp.name)
+        git(self.root, "init", "-q", "-b", "main")
+        git(self.root, "config", "user.email", "t@example.invalid")
+        git(self.root, "config", "user.name", "t")
+        for name in COPIED:
+            os.makedirs(os.path.dirname(os.path.join(self.root, name)), exist_ok=True)
+            shutil.copy2(os.path.join(ROOT, name), os.path.join(self.root, name))
+        write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
+        write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
+        write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
+        write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
+        write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
+        write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
+        write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
+        write(os.path.join(self.root, ".gitignore"), "harness/state/\n.worktrees/\nscenario.json\n")
+        git(self.root, "add", "-A")
+        git(self.root, "commit", "-q", "-m", "first")
+        self.scenario({})
+        self.daemon = None
+        self.addCleanup(self.stop)
+
+    def scenario(self, how):
+        write(os.path.join(self.root, "scenario.json"), json.dumps(how))
+
+    def calls(self):
+        try:
+            with open(os.path.join(self.root, ".git", "agent-calls.jsonl")) as f:
+                return [json.loads(line) for line in f]
+        except OSError:
+            return []
+
+    def backlog(self):
+        with open(os.path.join(self.root, "BACKLOG.md")) as f:
+            return f.read()
+
+    def flow(self, name, args):
+        ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
+                             capture_output=True, text=True, timeout=120)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        return json.loads(ran.stdout.strip().splitlines()[-1])
+
+    # -- the dispatcher, as a process
+    def dispatch(self, *argv):
+        return subprocess.run([os.path.join(self.root, "tools/dispatch"), *argv], cwd=self.root, capture_output=True, text=True, timeout=60)
+
+    def start(self):
+        env = dict(os.environ, NASHI_DISPATCH_TICK_S="0.2", NASHI_DISPATCH_RETRY_HOLD_S="0.5")
+        self.daemon = subprocess.Popen([os.path.join(self.root, "tools/dispatch"), "run"], cwd=self.root, env=env,
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+
+    def stop(self):
+        if self.daemon and self.daemon.poll() is None:
+            self.daemon.terminate()
+            self.daemon.wait(timeout=30)
+
+    def events(self):
+        try:
+            with open(os.path.join(self.root, "harness/state/dispatch/events.jsonl")) as f:
+                return [json.loads(line) for line in f]
+        except OSError:
+            return []
+
+    def wait_for(self, what, seconds=90):
+        """The first event what() accepts; fails when none comes in time."""
+        end = time.time() + seconds
+        while time.time() < end:
+            for line in self.events():
+                if what(line):
+                    return line
+            time.sleep(0.1)
+        self.fail("no such event within %d s; events: %s" % (seconds, self.events()))
+
+
+ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
+
+
+class RunFlowTest(Scratch):
+    def test_a_fix_item_lands_on_main_through_the_real_steps(self):
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(git(self.root, "show", "--name-only", "--format=", "main").strip(), "Sources/demo.txt")
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
+        self.assertTrue(all(call["task"].rstrip().endswith("ITEM: " + ITEM) for call in self.calls()))
+        self.assertEqual({call["nashi_item"] for call in self.calls()}, {ITEM})
+        with open(os.path.join(self.root, "harness/state/runs/Foundation_Demo/result.json")) as f:
+            self.assertEqual(json.load(f), result)
+
+    def test_the_schema_of_the_flow_reaches_the_agent(self):
+        self.flow("fix", ARGS)
+        argv = self.calls()[0]["argv"]
+        self.assertEqual(argv[:2], ["implementer", "--schema"])
+        self.assertIn("probeFindings", json.loads(argv[2])["properties"])
+
+    def test_an_implementer_that_commits_a_probe_ends_the_run_stuck(self):
+        for how in ({"write": "conformance/probes/Foundation/Demo/p.swift"},
+                    {"write": "conformance/probes/Foundation/Demo/new.swift", "uncommitted": True},
+                    {"write": "conformance/goldens/Foundation/Demo/p.json"},
+                    {"write": "conformance/PASSING.txt"},
+                    {"write": "harness/land"},
+                    {"write": "CLAUDE.md"}):
+            with self.subTest(how=how):
+                self.scenario({"implementer": how})
+                result = self.flow("fix", ARGS)
+                self.assertEqual(result["status"], "stuck", result)
+                self.assertIn("the implementer changed paths it may not change: " + how["write"], result["reason"])
+                self.assertEqual(git(self.root, "log", "--oneline", "main").count("\n"), 1)
+                subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_an_item_under_harness_may_change_a_tool_but_no_probe(self):
+        args = dict(ARGS, id="harness/demo")
+        write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n- [ ] fix harness/demo -- repair the tool\n")
+        git(self.root, "commit", "-q", "-am", "queue")
+        self.scenario({"implementer": {"write": "tools/demo"}})
+        self.assertEqual(self.flow("fix", args)["status"], "landed")
+        self.scenario({"implementer": {"write": "conformance/probes/Foundation/Demo/p.swift"}})
+        self.assertEqual(self.flow("fix", args)["status"], "stuck")
+
+    def test_an_agent_without_an_answer_ends_the_run_stuck(self):
+        for role in ("implementer", "reviewer"):
+            with self.subTest(role=role):
+                self.scenario({role: {"fail": True}})
+                result = self.flow("fix", ARGS)
+                self.assertEqual(result["status"], "stuck", result)
+                self.assertIn("the %s gave no answer" % role, result["reason"])
+                self.assertEqual(git(self.root, "log", "--oneline", "main").count("\n"), 1)
+                subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_a_command_step_gives_exit_status_json_and_tail(self):
+        write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho noise\necho '{\"status\": \"clean\", \"areas\": []}'\n", 0o755)
+        self.assertEqual(self.flow("nightly", {"date": "2026-12-12"}), {"status": "clean", "areas": []})
+        write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho broken >&2\nexit 3\n", 0o755)
+        result = self.flow("nightly", {"date": "2026-12-12"})
+        self.assertEqual((result["status"], result["reason"]), ("failed", "broken"))
+
+    def test_a_bad_command_line_is_refused(self):
+        for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})]):
+            ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, capture_output=True, text=True, timeout=60)
+            self.assertEqual(ran.returncode, 2, argv)
+
+
+class DispatchTest(Scratch):
+    def test_an_item_is_started_landed_and_its_line_deleted(self):
+        self.start()
+        ended = self.wait_for(lambda e: e["event"] == "item-ended")
+        self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
+        self.assertNotIn(ITEM, self.backlog())
+        self.assertEqual(git(self.root, "status", "--porcelain"), "")
+        self.assertNotIn("Foundation_Demo", os.listdir(os.path.join(self.root, "harness/state/runs")))
+        self.assertEqual(len([e for e in self.events() if e["event"] == "item-started"]), 1)
+
+    def test_a_stuck_item_is_parked_and_marked(self):
+        self.scenario({"implementer": {"write": "conformance/PASSING.txt"}})
+        self.start()
+        ended = self.wait_for(lambda e: e["event"] == "item-ended")
+        self.assertEqual(ended["status"], "stuck")
+        self.assertIn("- [!] fix %s -- make the demo true -- stuck: the implementer changed paths" % ITEM, self.backlog())
+        self.assertIn("item/Foundation_Demo", git(self.root, "branch", "--list"))
+        self.assertNotIn(".worktrees", git(self.root, "worktree", "list"))
+        time.sleep(1)
+        self.assertEqual(len([e for e in self.events() if e["event"] == "item-started"]), 1)
+
+    def test_runs_that_end_without_a_result_requeue_and_then_mark_the_item_stuck(self):
+        write(os.path.join(self.root, "harness/run-flow"), "#!/bin/sh\nexit 1\n", 0o755)
+        git(self.root, "commit", "-q", "-am", "a driver that dies")
+        self.start()
+        first = self.wait_for(lambda e: e["event"] == "item-ended")
+        self.assertEqual(first["status"], "requeued")
+        self.assertIn(LINE, self.backlog())
+        self.wait_for(lambda e: e["event"] == "item-ended" and e["status"] == "stuck")
+        time.sleep(1.5)
+        self.assertEqual([e["status"] for e in self.events() if e["event"] == "item-ended"], ["requeued", "requeued", "stuck"], (self.events(), self.backlog()))
+        self.assertIn("- [!] fix %s" % ITEM, self.backlog())
+
+    def test_paused_starts_nothing_and_resume_starts_it(self):
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.start()
+        self.wait_for(lambda e: e["event"] == "dispatcher-started")
+        time.sleep(1.5)
+        self.assertEqual([e for e in self.events() if e["event"] == "item-started"], [])
+        self.assertIn(LINE, self.backlog())
+        self.dispatch("resume")
+        self.assertEqual(self.wait_for(lambda e: e["event"] == "item-ended")["status"], "landed")
+
+    def test_cancel_stops_the_run_parks_the_item_and_holds_it(self):
+        write(os.path.join(self.root, "Makefile"), "build:\n\tsleep 600\ncheck:\n\ttrue\n")
+        git(self.root, "commit", "-q", "-am", "a slow build")
+        self.start()
+        started = self.wait_for(lambda e: e["event"] == "item-started")
+        end = time.time() + 30
+        while not os.path.isdir(os.path.join(self.root, ".worktrees/Foundation_Demo")) and time.time() < end:
+            time.sleep(0.1)
+        self.dispatch("cancel", ITEM)
+        self.wait_for(lambda e: e["event"] == "item-cancelled")
+        with self.assertRaises(OSError):
+            os.kill(started["pid"], 0)
+        self.assertNotIn(".worktrees", git(self.root, "worktree", "list"))
+        self.assertIn(LINE, self.backlog())
+        time.sleep(1)
+        self.assertEqual(len([e for e in self.events() if e["event"] == "item-started"]), 1)
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["held"], {ITEM: "until released"})
+
+    def test_the_planner_runs_when_nothing_is_runnable_and_not_again_until_the_backlog_changes(self):
+        write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n")
+        git(self.root, "commit", "-q", "-am", "empty")
+        self.start()
+        self.wait_for(lambda e: e["event"] == "planner-ended")
+        time.sleep(1.5)
+        self.assertEqual(len([e for e in self.events() if e["event"] == "planner-started"]), 1)
+        self.assertEqual([c["role"] for c in self.calls()], ["planner"])
+        self.assertIn("The backlog has no runnable item.", self.calls()[0]["task"])
+
+    def test_a_request_of_the_human_reaches_the_planner_and_its_item_runs(self):
+        write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n")
+        git(self.root, "commit", "-q", "-am", "empty")
+        self.scenario({"planner": {"add": LINE}})
+        self.assertEqual(self.dispatch("plan", "queue", "the", "demo").returncode, 0)
+        self.start()
+        ended = self.wait_for(lambda e: e["event"] == "item-ended")
+        self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
+        self.assertIn("The human asks:\n- queue the demo", self.calls()[0]["task"])
+        self.assertEqual(json.loads(self.dispatch("status", "--json").stdout)["planner_inbox"], 0)
+
+    def test_a_worktree_left_over_is_parked_or_removed_on_start(self):
+        self.dispatch("pause")
+        subprocess.run([os.path.join(self.root, "harness/item"), "start", "Foundation/Empty"], cwd=self.root, check=True, capture_output=True)
+        kept = subprocess.run([os.path.join(self.root, "harness/item"), "start", "Foundation/Kept"], cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+        write(os.path.join(kept, "Sources/k.txt"), "k\n")
+        git(kept, "add", "Sources/k.txt")
+        git(kept, "commit", "-q", "-m", "work")
+        self.start()
+        self.wait_for(lambda e: e["event"] == "worktree-left-over" and e["slug"] == "Foundation_Kept")
+        self.wait_for(lambda e: e["event"] == "worktree-left-over" and e["slug"] == "Foundation_Empty")
+        branches = git(self.root, "branch", "--list")
+        self.assertIn("item/Foundation_Kept", branches)
+        self.assertNotIn("item/Foundation_Empty", branches)
+        self.assertNotIn(".worktrees", git(self.root, "worktree", "list"))
+
+    def test_only_one_loop_runs(self):
+        self.dispatch("pause")
+        self.start()
+        self.wait_for(lambda e: e["event"] == "dispatcher-started")
+        second = self.dispatch("run")
+        self.assertNotEqual(second.returncode, 0)
+        self.assertIn("already running", second.stderr)
+
+
+class AgentRunTest(unittest.TestCase):
+    """The command line of each harness, from a copy of the script beside definitions made here."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.realpath(self.tmp.name)
+        os.makedirs(os.path.join(self.root, "harness"))
+        shutil.copy2(os.path.join(HARNESS, "agent-run"), os.path.join(self.root, "harness/agent-run"))
+        write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
+        write(os.path.join(self.root, ".claude/agents/nashi-implementer.md"), "---\nname: nashi-implementer\nmodel: gpt-6.3-astra\nharness: codex\neffort: high\n---\n\nImplement.\n")
+        write(os.path.join(self.root, "CLAUDE.md"), "rules\n")
+
+    def run_it(self, *argv, env=None, stdin=""):
+        home = os.path.join(self.root, "home")
+        os.makedirs(home, exist_ok=True)
+        base = {k: v for k, v in os.environ.items() if k != "NASHI_CODEX_SANDBOX"}
+        return subprocess.run([os.path.join(self.root, "harness/agent-run"), *argv], input=stdin, capture_output=True, text=True,
+                              env=dict(base, HOME=home, **(env or {})), timeout=60)
+
+    def command(self, *argv, env=None):
+        ran = self.run_it(*argv, "--print-command", env=env)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        return json.loads(ran.stdout)
+
+    def test_a_claude_role_is_a_session_of_its_definition_that_starts_no_agent(self):
+        shown = self.command("reviewer", "--schema", '{"type": "object"}')
+        command = shown["command"]
+        self.assertEqual(command[:4], ["claude", "-p", "--agent", "nashi-reviewer"])
+        self.assertEqual(command[command.index("--permission-mode") + 1], "auto")
+        denied = command[command.index("--disallowedTools") + 1].split(",")
+        for tool in ("Agent", "Task", "Workflow", "CronCreate"):
+            self.assertIn(tool, denied)
+        self.assertNotIn("--model", command)
+        self.assertNotIn("--dangerously-skip-permissions", command)
+        self.assertEqual(json.loads(command[command.index("--json-schema") + 1]), {"type": "object"})
+        self.assertEqual(shown["cwd"], self.root)
+
+    def test_a_codex_role_runs_its_model_under_the_hook_with_the_sandbox_on(self):
+        shown = self.command("implementer")
+        command = shown["command"]
+        self.assertEqual(command[:2], ["codex", "exec"])
+        self.assertEqual(command[command.index("-m") + 1], "gpt-6.3-astra")
+        self.assertEqual(shown["env"], {"NASHI_ROLE": "implementer"})
+        hooks = [word for word in command if word.startswith("hooks.PreToolUse=")]
+        self.assertEqual(len(hooks), 1)
+        self.assertIn(os.path.join(self.root, ".claude/hooks/codex.py"), hooks[0])
+        self.assertIn('matcher="*"', hooks[0])
+        self.assertEqual(command[command.index("-s") + 1], "workspace-write")
+        self.assertNotIn("--dangerously-bypass-approvals-and-sandbox", command)
+        self.assertIn('model_reasoning_effort="high"', command)
+
+    def test_the_sandbox_is_off_only_where_the_human_said_so(self):
+        for env, home_line in (({"NASHI_CODEX_SANDBOX": "off"}, None), ({}, "export NASHI_CODEX_SANDBOX=off\n")):
+            with self.subTest(env=env, home_line=home_line):
+                if home_line:
+                    write(os.path.join(self.root, "home/.nashi.env"), home_line)
+                command = self.command("implementer", env=env)["command"]
+                self.assertIn("--dangerously-bypass-approvals-and-sandbox", command)
+                self.assertNotIn("-s", command)
+                self.assertEqual(len([word for word in command if word.startswith("hooks.PreToolUse=")]), 1)
+        self.assertNotEqual(self.run_it("implementer", "--print-command", env={"NASHI_CODEX_SANDBOX": "maybe"}).returncode, 0)
+
+    def test_a_bad_command_line_or_definition_is_refused(self):
+        self.assertEqual(self.run_it().returncode, 2)
+        self.assertEqual(self.run_it("Implementer").returncode, 2)
+        self.assertNotEqual(self.run_it("planner", "--print-command").returncode, 0)
+        self.assertNotEqual(self.run_it("reviewer", "--schema", "{", "--print-command").returncode, 0)
+        self.assertNotEqual(self.run_it("reviewer", stdin="").returncode, 0)
+        write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: m\nharness: other\n---\n\nReview.\n")
+        self.assertNotEqual(self.run_it("reviewer", "--print-command").returncode, 0)
+
+    def test_the_schema_given_to_codex_requires_every_property(self):
+        import importlib.util
+        from importlib.machinery import SourceFileLoader
+        loader = SourceFileLoader("agent_run", os.path.join(HARNESS, "agent-run"))
+        module = importlib.util.module_from_spec(importlib.util.spec_from_loader("agent_run", loader))
+        loader.exec_module(module)
+        schema = {"type": "object", "properties": {"a": {"type": "string"}, "b": {"type": "array", "items": {"type": "object", "properties": {"c": {"type": "integer"}}}}}, "required": ["a"]}
+        made = module.strict(schema)
+        self.assertEqual(made["required"], ["a", "b"])
+        self.assertIs(made["additionalProperties"], False)
+        self.assertEqual(made["properties"]["b"]["items"]["required"], ["c"])
+        self.assertEqual(schema["required"], ["a"])
+
+
+class CodexHookTest(unittest.TestCase):
+    """.claude/hooks/codex.py gives a Codex session the rules of pretool.py for its role."""
+    HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
+    WT = os.path.join(ROOT, ".worktrees", "Foundation_Demo")
+
+    def hook(self, event, role="implementer"):
+        env = {k: v for k, v in os.environ.items() if k != "NASHI_ROLE"}
+        if role is not None:
+            env["NASHI_ROLE"] = role
+        text = event if isinstance(event, str) else json.dumps(event)
+        return subprocess.run([sys.executable, self.HOOK], input=text, capture_output=True, text=True, env=env, timeout=60)
+
+    def bash(self, command, cwd=ROOT):
+        return {"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": command}, "cwd": cwd}
+
+    def patch(self, *headers, cwd=WT):
+        text = "*** Begin Patch\n" + "".join("*** %s\n+x\n" % header for header in headers) + "*** End Patch"
+        return {"hook_event_name": "PreToolUse", "tool_name": "apply_patch", "tool_input": {"command": text}, "cwd": cwd}
+
+    def test_allowed_calls_pass(self):
+        for event in (self.bash("ls Sources/Foundation"), self.patch("Add File: Sources/Foundation/Zed.swift"),
+                      self.patch("Update File: Sources/Foundation/Zed.swift"),
+                      {"tool_name": "update_plan", "tool_input": {"plan": []}, "cwd": ROOT}):
+            with self.subTest(event=event):
+                ran = self.hook(event)
+                self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+
+    def test_what_the_rules_forbid_the_implementer_is_rejected_with_status_2(self):
+        cases = [
+            (self.bash("cat " + HELD), "holdout"),
+            (self.bash("grep -r count conformance"), "holdout"),
+            (self.bash("git push origin main"), "REJECTED"),
+            (self.bash("echo x >> CLAUDE.md"), "REJECTED"),
+            (self.patch("Update File: conformance/probes/Demo/Zed/zz_none.swift"), "must not change probes"),
+            (self.patch("Add File: Sources/Foundation/Zed.swift", "Delete File: conformance/probes/Demo/Zed/zz_none.swift"), "must not change probes"),
+            (self.patch("Update File: Sources/Foundation/A.swift", "Move to: conformance/probes/Demo/Zed/zz_other.swift"), "must not change probes"),
+            (self.patch("Add File: conformance/goldens/Demo/Zed/zz_none.json"), "goldens"),
+            (self.patch("Add File: harness/land"), "REJECTED"),
+            (self.patch("Add File: Sources/Foundation/Zed.swift", cwd=ROOT), "only inside their item worktree"),
+            ({"tool_name": "mcp__files__read", "tool_input": {}, "cwd": ROOT}, "starts no agent"),
+            ({"tool_name": "spawn_agent", "tool_input": {}, "cwd": ROOT}, "starts no agent"),
+        ]
+        for event, word in cases:
+            with self.subTest(event=event):
+                ran = self.hook(event)
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertIn(word, ran.stderr)
+
+    def test_the_hook_fails_closed(self):
+        cases = [
+            ("not json", "implementer"), (json.dumps([1]), "implementer"),
+            (self.bash("ls"), None), (self.bash("ls"), ""), (self.bash("ls"), "supervisor"), (self.bash("ls"), "runner"),
+            ({"tool_name": "Bash", "tool_input": {}, "cwd": ROOT}, "implementer"),
+            ({"tool_name": "Bash", "tool_input": {"command": ""}, "cwd": ROOT}, "implementer"),
+            ({"tool_name": "apply_patch", "tool_input": {"command": "*** Begin Patch\n*** End Patch"}, "cwd": ROOT}, "implementer"),
+            ({"tool_name": "apply_patch", "tool_input": {}, "cwd": ROOT}, "implementer"),
+        ]
+        for event, role in cases:
+            with self.subTest(event=event, role=role):
+                ran = self.hook(event, role)
+                self.assertEqual(ran.returncode, 2, ran.stderr)
+                self.assertTrue(ran.stderr.startswith("REJECTED"), ran.stderr)
+
+    def test_a_shell_command_given_as_words_is_checked_as_its_text(self):
+        event = {"tool_name": "shell", "tool_input": {"command": ["cat", HELD]}, "cwd": ROOT}
+        self.assertEqual(self.hook(event).returncode, 2)
+
+    def test_another_role_is_held_to_its_own_rules(self):
+        self.assertEqual(self.hook(self.bash("make build"), "reviewer").returncode, 2)
+        self.assertEqual(self.hook(self.patch("Update File: conformance/probes/Demo/Zed/zz_none.swift"), "probe-author").returncode, 0)
+
+
+if __name__ == "__main__":
+    if not shutil.which("node"):
+        raise SystemExit("test_dispatch: node is needed to run harness/run-flow and was not found")
+    unittest.main()

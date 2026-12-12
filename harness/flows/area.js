@@ -11,8 +11,7 @@ const slug = id.replaceAll('/', '_')
 const wt = `.worktrees/${slug}`
 const result = (status, reason) => ({ status, item: id, branch: `item/${slug}`, reason })
 const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
-const run = (name, dir, command, phase) => agent(`Run one command and report how it ended.\nNAME: ${slug}-${name}\nDIR: ${dir}\nRUN: ${command}\nITEM: ${id}`,
-  { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
+const run = (name, dir, command, phase) => shell({ name: `${slug}-${name}`, dir, command, phase })
 const baseline = kind === 'baseline'
 // What the probe author is told of a quarantined probe, here and after every oracle step of fix.js.
 const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'

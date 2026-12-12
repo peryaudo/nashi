@@ -9,6 +9,5 @@ export const meta = {
 const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
 const id = `nightly-${args.date}`
 phase('Nightly')
-const ran = await agent(`Run one command and report how it ended.\nNAME: ${id}\nDIR: .\nRUN: tools/nightly ${args.date}\nITEM: ${id}`,
-  { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase: 'Nightly', label: id })
+const ran = await shell({ name: id, dir: '.', command: `tools/nightly ${args.date}`, phase: 'Nightly' })
 try { return JSON.parse(ran.json) } catch { return { status: 'failed', item: id, reason: ran ? ran.tail.slice(-300) : 'no answer' } }

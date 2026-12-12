@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Pre-tool-use hook of a Codex session that harness/agent-run starts: it holds the session to the
+rules of .claude/hooks/pretool.py, the one place they are written.
+
+Reads Codex's PreToolUse event on stdin. The role is that of the environment variable NASHI_ROLE,
+which harness/agent-run sets and a command of the session cannot change. A shell command is checked
+as that role's Bash call; an apply_patch call as one Write or Edit for every file its patch adds,
+updates, deletes or moves. A call that starts another agent or reaches an MCP server is refused.
+Exit 0 allows the call; exit 2 rejects it with the reason on stderr. Codex runs the tool when a hook
+fails in any other way, so every failure here ends with 2.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.realpath(os.path.join(HERE, "..", ".."))
+PRETOOL = os.path.join(HERE, "pretool.py")
+ROLES = {"implementer", "probe-author", "spec-author", "reviewer", "planner"}
+PATCH_FILE = re.compile(r"^\*\*\* (Add File|Update File|Delete File|Move to): (.+?)\s*$")
+SHELL_TOOLS = {"Bash", "shell", "exec_command", "local_shell", "unified_exec"}
+PATCH_TOOLS = {"apply_patch", "Edit", "Write"}
+REFUSED = re.compile(r"^(mcp__|Agent$|spawn_agent$|Task$)")
+
+
+def deny(reason):
+    sys.stderr.write("REJECTED by .claude/hooks/codex.py: " + reason + "\n")
+    sys.exit(2)
+
+
+def patch_files(patch):
+    """[(verb, path)] of every file header of an apply_patch text; refuses a patch that has none."""
+    found = [m.groups() for m in map(PATCH_FILE.match, patch.splitlines()) if m]
+    if not found:
+        deny("the patch names no file (*** Add File / Update File / Delete File); failing closed.")
+    return found
+
+
+def pretool(event):
+    """Runs the rules on one event of the shape Claude Code gives; ends the hook when they refuse it."""
+    done = subprocess.run([sys.executable, PRETOOL], input=json.dumps(event), capture_output=True, text=True,
+                          env=dict(os.environ, CLAUDE_PROJECT_DIR=ROOT), timeout=50)
+    if done.returncode == 0:
+        return
+    sys.stderr.write(done.stderr or "REJECTED by .claude/hooks/pretool.py (exit %d)\n" % done.returncode)
+    sys.exit(2)
+
+
+def main():
+    try:
+        event = json.load(sys.stdin)
+        if not isinstance(event, dict):
+            raise ValueError
+    except ValueError:
+        deny("hook input was not valid JSON; failing closed.")
+    role = (os.environ.get("NASHI_ROLE") or "").strip()
+    if role not in ROLES:
+        deny("NASHI_ROLE names no role; a Codex session of this repository is started by harness/agent-run alone.")
+    tool = str(event.get("tool_name") or "")
+    inp = event.get("tool_input")
+    cwd = event.get("cwd") or ROOT
+    base = {"cwd": cwd, "hook_event_name": "PreToolUse", "agent_type": "nashi-" + role}
+    if REFUSED.search(tool):
+        deny("a worker starts no agent and reaches no MCP server (PROMPT.md §4).")
+    if tool in SHELL_TOOLS:
+        command = inp.get("command") if isinstance(inp, dict) else None
+        if isinstance(command, list):
+            command = " ".join(str(word) for word in command)
+        if not isinstance(command, str) or not command.strip():
+            deny("the shell call carries no command text; failing closed.")
+        pretool(dict(base, tool_name="Bash", tool_input={"command": command}))
+    elif tool in PATCH_TOOLS:
+        patch = inp.get("command") if isinstance(inp, dict) else None
+        if not isinstance(patch, str):
+            deny("the patch call carries no patch text; failing closed.")
+        for verb, path in patch_files(patch):
+            pretool(dict(base, tool_name="Write" if verb in ("Add File", "Move to") else "Edit", tool_input={"file_path": path}))
+    sys.exit(0)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except SystemExit:
+        raise
+    except BaseException as error:  # a bug in the hook must not open the gate
+        sys.stderr.write("REJECTED by .claude/hooks/codex.py: the hook failed (%s: %s); failing closed.\n" % (type(error).__name__, error))
+        sys.exit(2)

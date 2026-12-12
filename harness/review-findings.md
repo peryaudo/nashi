@@ -1,8 +1,8 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # The review findings file, version 3
 
-The contract (`.claude/agents/nashi-implementer.md` R51) between `.claude/workflows/fix.js`, the
-`nashi-reviewer` it starts, and `harness/findings-holdout`, which the runner runs before any
+The contract (`.claude/agents/nashi-implementer.md` R51) between `harness/flows/fix.js`, the
+`nashi-reviewer` it starts, and `harness/findings-holdout`, which the flow runs before any
 must-fix finding is handed on (PROMPT.md §7.4). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
 unit of work as the code that follows it. Version 3 orders keys by UTF-16 code units (version 2
@@ -26,7 +26,7 @@ order, with the same keys and values.
 
 ## The command
 
-`../../harness/findings-holdout <digest>`, run by the runner in the item worktree, where
+`../../harness/findings-holdout <digest>`, run by the flow in the item worktree, where
 `<digest>` is the digest (below) of the findings of the reviewer's answer: 16 lowercase hex
 digits, so the command has the same short length whatever the findings hold.
 
@@ -52,7 +52,7 @@ taken whole, written as 16 lowercase hex digits.
 exits 0, `count` is the number of findings of that answer, every index is one of them, and
 `digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run
 stuck, with a reason that carries the end of the script's stderr (which holds no finding text), so
-a missing file, a digest that differs and a failure of the runner read differently. The indexes
+a missing file, a digest that differs and a failure of the step read differently. The indexes
 then mean the same findings on both sides, and the must-fix findings routed are among those checked.
 
 ## Example
