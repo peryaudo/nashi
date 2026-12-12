@@ -356,7 +356,8 @@ Only three passes put or keep a probe on either list. A previously listed probe 
 passes in some runs and fails in others varies. One that never passes regresses.
 In a target area a single pass suffices, and a listed failure gets one retry of its area
 before it counts as a regression. Quarantined probes leave the lists without a regression.
-A runner failure or unusable observation stops the record before any list is changed.
+A missing or stale golden counts as `NO_GOLDEN` and earns no pass. A runner failure
+or unusable input to a required comparison stops the record before any list is changed.
 
 Version 1 of the `nightly` object in the comparator's JSON report has integer `version`
 equal to 1 and two sorted arrays of distinct area names, `regressed` and `varying`.

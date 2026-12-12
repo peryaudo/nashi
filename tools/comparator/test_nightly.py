@@ -42,8 +42,8 @@ class Record(Case):
         for kind in (PUBLIC, HOLDOUT):
             self.tree.listing(kind, [])
 
-    def probe(self, name, outcomes, listed=False, kind=PUBLIC):
-        self.tree.probe(name, kind, actual=None)
+    def probe(self, name, outcomes, listed=False, kind=PUBLIC, *, golden=1):
+        self.tree.probe(name, kind, golden=golden, actual=None)
         self.script[kind, name] = iter(outcomes)
         if listed:
             self.tree.listing(kind, self.tree.listed(kind) + [name])
@@ -108,6 +108,16 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), ["M/A/steady", "T/B/fine"])
         self.assertEqual(self.tree.listed(HOLDOUT), [])
         self.assertEqual(self.tree.status()["modules"]["M"]["areas"]["D"]["public"]["fail"], 1)
+
+    def test_missing_and_stale_goldens_do_not_block_recording_a_varying_probe(self):
+        self.probe("M/A/mixed", "PFP", listed=True)
+        self.probe("M/C/pending", "PPP", golden=None)
+        self.probe("M/C/changed", "PPP")
+        self.tree.write(self.tree.source("M/C/changed"), "// revised probe\n")
+        self.assertEqual(self.decision(), {"version": 1, "regressed": [], "varying": ["M/A"]})
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        counts = self.tree.status()["modules"]["M"]["areas"]["C"]["public"]
+        self.assertEqual((counts["total"], counts["no_golden"]), (2, 2))
 
     def test_target_failures_get_one_retry_and_only_a_confirmed_loss_regresses(self):
         self.probe("T/B/fine", "PP")

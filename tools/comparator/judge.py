@@ -643,7 +643,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     areas whose results were written, in the run that is judged, by the build for the Nashi
     target (PROMPT.md §6.3): a run that writes marks exactly those of them it judged
     in full, and nothing else is done with them. The nightly requires a usable
-    observation for each probe outside quarantine before changing the lists."""
+    observation for each verdict except QUARANTINED and NO_GOLDEN before changing the lists."""
     if isinstance(target_areas, (str, bytes)) or not all(type(area) is str and AREA.match(area) for area in target_areas):
         raise ConformError("the areas judged on the build for the Nashi target are given as <Module>/<Area>, each one an area")
     target_areas = frozenset(target_areas)
@@ -783,7 +783,7 @@ def write_atomically(path, text):
 def observed_probe(root, kind, probe_id, quarantine, results_dir):
     """A broken input to a nightly run cannot be evidence of variation or regression."""
     result, details, observed = examine(root, kind, probe_id, quarantine, results_dir)
-    if not observed and result != QUARANTINED:
+    if not observed and result not in (QUARANTINED, NO_GOLDEN):
         name = probe_id if kind == PUBLIC else "a holdout probe of " + area_of(probe_id)
         raise ConformError("no usable observation for %s (%s)" % (name, result))
     return result, details
