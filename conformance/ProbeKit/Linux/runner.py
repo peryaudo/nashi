@@ -1651,7 +1651,8 @@ class Runner:
         outputs and primary sources taken away, given every source of the module as primary
         sources, a share to each of as many frontends at once as the build had CPUs (those
         tools/build gave the build of a slot, those asked for, or every one). None when the
-        log holds no such job, so that no frontend ran; nothing when a frontend was ended."""
+        log holds no such job, so that no frontend ran; nothing when a frontend was
+        ended. A share whose sources give an error in no file names nothing."""
         job = self.stage_job(answer.get("log"))
         if job is None:
             return None
@@ -1678,25 +1679,44 @@ class Runner:
         every = os.path.join(work, "sources")
         self.replace(every, ("\n".join(sources) + "\n").encode())
         count = max(1, min(len(sources), self.slot_cpus or self.cpus or len(os.sched_getaffinity(0))))
-        commands = []
-        for index in range(count):
-            mine = os.path.join(work, "primary-%d" % index)
-            self.replace(mine, ("\n".join(sources[index::count]) + "\n").encode())
-            commands.append(self.limiter + base + ["-diagnostic-style", "llvm", "-filelist", every, "-primary-filelist", mine])
-        done = self.tools_at_once(commands, TYPE_CHECK_TIMEOUT, cwd=self.root)
-        items, ended = [], False
-        for index, (status, err) in enumerate(done):
+
+        def command(name, primaries):
+            mine = os.path.join(work, name)
+            self.replace(mine, ("\n".join(primaries) + "\n").encode())
+            return self.limiter + base + ["-diagnostic-style", "llvm", "-filelist", every, "-primary-filelist", mine]
+
+        def was_ended(status, err):
             lines = [COLOR.sub("", line) for line in err.splitlines()]
-            if status < 0 or status in (128 + 9, 128 + 15) or any(LIMIT_REACHED.match(line) or KILLED.search(line) for line in lines):
+            return status < 0 or status in (128 + 9, 128 + 15) or any(LIMIT_REACHED.match(line) or KILLED.search(line) for line in lines)
+
+        def unplaced(status, err):
+            return status == 1 and not any(item["severity"] == "error" for item in self.log_diagnostics(err))
+
+        done = self.tools_at_once([command("primary-%d" % index, sources[index::count]) for index in range(count)], TYPE_CHECK_TIMEOUT, cwd=self.root)
+        # An error in no file is of the command line when the frontend gives one for a source that
+        # compiles too, and else of the sources of its share, which the builds go on to search.
+        refused = False
+        if any(not was_ended(*answer) and unplaced(*answer) for answer in done):
+            compiles = os.path.join(self.stage, *next(probe for probe in staged if probe.id == "%s/%s/ok" % (SELF_MODULE, SELF_AREA)).staged_parts())
+            answer = self.tools_at_once([command("primary-own", [compiles])], TYPE_CHECK_TIMEOUT, cwd=self.root)[0]
+            refused = not was_ended(*answer) and (answer[0] not in (0, 1) or unplaced(*answer))
+        items, ended, silent = [], False, 0
+        for index, (status, err) in enumerate(done):
+            if was_ended(status, err):
                 ended = True
                 continue
             found = self.log_diagnostics(err)
-            if status not in (0, 1) or (status == 1 and not any(item["severity"] == "error" for item in found)):
+            if unplaced(status, err) and not refused:
+                silent += 1
+            elif status not in (0, 1) or unplaced(status, err):
                 said = os.path.join(*self.kept_parts(), "type-check", "said-%d.txt" % index)
                 self.replace(os.path.join(self.root, said), err.encode("utf-8", "replace"))
                 raise Stop(FAILED, "the type-check of the stage after build %d ended with status %d%s; what it said is in %s"
                            % (self.builds, status, "" if status != 1 else " and named no error in a file", said))
             items += found
+        if silent:
+            sys.stderr.write("conform: %d of the %d frontends of the type-check of the stage of build %d gave an error in no file; the builds find its source\n"
+                             % (silent, count, self.builds))
         if ended:
             sys.stderr.write("conform: a frontend of the type-check of the stage of build %d was ended; the build names what it named\n" % self.builds)
             return {}

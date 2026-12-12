@@ -296,9 +296,15 @@ line on standard error gives the number the type-check added, and no name; its f
 `type-check/` of the directory of `excluded.json`.
 
 A frontend that a signal or the memory limit of its scope ended is said on standard error, and
-the type-check names nothing; the builds go on as without it. A frontend that ends with another
-status than 0 or 1, or with 1 and no error in a file (as when it refuses its command line), ends the run (status 3) with a message that names the
-file below `type-check/` where what it said is kept. The type-check counts toward the seconds of
+the type-check names nothing; the builds go on as without it. A frontend that ends with status 1
+and no error in a file either refuses its command line or has an error the compiler places
+nowhere. Which one, the same command line says with the runner's own probe `ok` as its only
+primary source, which compiles: when that too ends with 1 and no error in a file, or with another
+status than 0 or 1, the command line is refused. Otherwise the error is of that frontend's share of
+the sources: the share names nothing, a line on standard error gives the number of such frontends,
+the others count, and the builds find the probe as any whose error is placed in no probe. A refused
+command line, and a frontend that ends with another status than 0 or 1, end the run (status 3) with
+a message that names the file below `type-check/` where what it said is kept. The type-check counts toward the seconds of
 the budget and is no build.
 
 Measured on `tools/conform --filter Foundation/NSURL` (632 probes, 89 of which do not compile,

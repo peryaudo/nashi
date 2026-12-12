@@ -35,7 +35,9 @@ import test_runner as stand  # noqa: E402
 # swift-frontend refuses outputs whose number is not that of the primary sources, one that holds an
 # option naming an output with an error in no file (status 1). In `frontend.mode`: `status 2` ends
 # with that status and no diagnostic, `signal` kills itself, `elsewhere` gives an error in a file
-# outside the stage and none of the primaries', `no file` an error in no file and status 1.
+# outside the stage and none of the primaries', `no file` an error in no file and status 1 whatever
+# the primary sources are, `share` the same only when UNPLACED is in one of them, and `share, then
+# signal` as `share` but that it kills itself when the runner's own `ok` is its only primary source.
 FRONTEND = r'''#!/usr/bin/env python3
 import json, os, signal, sys
 root = os.getcwd()
@@ -56,6 +58,12 @@ if any(word.startswith(("-emit-", "-serialize-", "-save-")) and word.endswith("-
 if mode == "no file":
     sys.stderr.write("error: no input files\n")
     sys.exit(1)
+if mode.startswith("share"):
+    if any("UNPLACED" in open(path).read() for path in primaries):
+        sys.stderr.write("<unknown>:0: error: an error without a place\n")
+        sys.exit(1)
+    if mode == "share, then signal" and len(primaries) == 1 and primaries[0].endswith("_ok.swift"):
+        os.kill(os.getpid(), signal.SIGKILL)
 if mode == "status 2":
     sys.exit(2)
 if mode == "signal":
@@ -261,6 +269,21 @@ class Settles(unittest.TestCase):
         self.assertEqual(stop.status, runner.FAILED)
         self.assertRegex(stop.message, r"\Athe type-check of the stage after build 1 ended with status 1 and named no error in a file; "
                                        r"what it said is in \.build/conform/conformance/holdout/type-check/said-\d+\.txt\Z")
+
+    def test_an_error_in_no_file_of_one_share_leaves_that_share_to_the_builds(self):
+        for mode in ("share", "share, then signal"):
+            with self.subTest(mode=mode):
+                tree, names, broken = self.small(mode)
+                tree.probe(broken[-1], extra="DOES_NOT_COMPILE UNPLACED thing")
+                made, stop, printed = self.run_tree(tree)
+                self.assertIsNone(stop, stop and stop.message)
+                shares = [words(call[call.index("-primary-filelist") + 1]) for call in self.frontend_calls(tree)]
+                self.assertEqual(printed.count("conform: 1 of the %d frontends of the type-check of the stage of build 1 gave an error in no file; "
+                                               "the builds find its source\n" % (len(shares) - 1)), 1)
+                self.assertEqual(len(shares[-1]), 1)
+                self.assertTrue(shares[-1][0].endswith("_ok.swift"), shares[-1])
+                self.assertIn("more probes that do not compile", printed)
+                self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
 
     def test_a_frontend_that_is_ended_names_nothing_and_the_builds_go_on_with_the_same_verdicts(self):
         tree, names, broken = self.small("signal")
