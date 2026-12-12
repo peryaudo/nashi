@@ -862,8 +862,10 @@ said.
   `.alwaysMapped` and `.uncached`, each alone, a file of 5 bytes reads back whole (goldens
   `f7_url_read_default_5`, `f7_url_read_mapped_if_safe_5`, `f7_url_read_always_mapped_5`,
   `f7_url_read_uncached_5`), and an empty file reads as an object of length 0 (golden
-  `f7_url_read_empty_file`). `f7_url_write_then_read` (6 bytes written and read by one URL)
-  has no golden; it answers nothing yet.
+  `f7_url_read_empty_file`). The bytes 0, 255, 128, 1, 2, 3 written with
+  `write(to:options:)` and read back by the same URL, both with no option, come back the same
+  without a throw, and what is read is equal to what was written (golden
+  `f7_url_write_then_read`).
 - F8. What is read is immutable or not: `NSData(contentsOfFile:)` cast with
   `as? NSMutableData` is `nil`, or not; `NSMutableData(contentsOfFile:)` is mutable (C10).
 - F9. The protection options on a missing file, each alone: `noFileProtection`,
@@ -1268,7 +1270,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `h3_one_zero_vs_two_zeros`, `h3_mutable_zero_append_nonempty`); the oracle's fifth run
   answered the fifteen `s5_bound_` probes and its sixth run the four H3 probes. After the sixth run the area gained six probes of C4 and thirteen
   of F4, F5 and F7 with a file URL; the oracle's seventh run answered all of them but
-  `f7_url_write_then_read`, which has no golden. Each probe's name begins with the
+  `f7_url_write_then_read`, whose source did not build: it passed an `NSData` where
+  `isEqual(to:)` takes `Data`. With the cast `as Data` written, the oracle's eighth run answered
+  it, and it passes on Linux against the toolchain's Foundation. Each probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (RULEBOOK R59), except E8 and S9, whose members do not build, and the
