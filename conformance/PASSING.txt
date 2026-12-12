@@ -14179,7 +14179,6 @@ Foundation/NSSet/c4_set_mutable_set
 Foundation/NSSet/c4_string_mutable_string
 Foundation/NSSet/c4_two_empty_arrays
 Foundation/NSSet/c4_two_nan
-Foundation/NSSet/c4_two_null
 Foundation/NSSet/c4_zero_negative_zero
 Foundation/NSSet/c5_buffer_count_0
 Foundation/NSSet/c5_buffer_count_1
@@ -14393,7 +14392,6 @@ Foundation/NSSet/l2_member_identity
 Foundation/NSSet/l3_composed_decomposed
 Foundation/NSSet/l3_nan_other_nan
 Foundation/NSSet/l3_nan_same_object
-Foundation/NSSet/l3_null_null
 Foundation/NSSet/l3_num1_bool
 Foundation/NSSet/l3_num1_double
 Foundation/NSSet/l3_num1_int8
@@ -14426,7 +14424,6 @@ Foundation/NSSet/m11_mutable_kind_set
 Foundation/NSSet/m12_member_hash_changed
 Foundation/NSSet/m1_add_absent
 Foundation/NSSet/m1_add_equal_not_identical
-Foundation/NSSet/m1_add_null
 Foundation/NSSet/m1_add_present
 Foundation/NSSet/m1_add_same_twice
 Foundation/NSSet/m2_counted_add_equal_not_identical
