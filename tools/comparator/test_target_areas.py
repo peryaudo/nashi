@@ -311,7 +311,7 @@ class NeverRemoved(Listed):
         self.git("merge", "-q", "--ff-only", branch)
 
     def test_a_line_a_branch_added_and_took_out_again_is_removed_before_and_after_it_lands(self):
-        # ADR-0072: the item's own commits are history, not only those it shares with main.
+        # The item's own commits are history, not only those it shares with main.
         self.git("checkout", "-q", "-b", "item/x")
         self.commit(HEAD + "M/A\nM/B\n", "list M/B on the branch")
         self.commit(HEAD + "M/A\n", "take it out again")

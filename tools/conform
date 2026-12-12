@@ -177,7 +177,7 @@ in every mode that judges.
 
 The history of the list. The list must hold every area that the file held in any commit of the
 history the tree is based on: every commit HEAD reaches, those of a branch beside main as well
-as those it shares with main (ADR-0072). A line a branch added and took out again is a line
+as those it shares with main. A line a branch added and took out again is a line
 removed, so the branch stops at its own `make check`, and the verdict of a tip is the same
 before and after harness/land moves main to it. A commit of main that HEAD does not reach is no
 part of the tree's history: a branch that is behind main is not missing the lines main has

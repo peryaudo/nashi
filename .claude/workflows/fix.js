@@ -88,7 +88,7 @@ async function namingHoldout(findings, phase) {
 }
 
 // A fix item whose branch changes Sources/ commits no probe, golden or memo of an area not in
-// conformance/TARGET_AREAS.txt (ADR-0055 (b) 2, ADR-0074 (c)): its where=probe findings of such an
+// conformance/TARGET_AREAS.txt (ADR-0055 (b) 2): its where=probe findings of such an
 // area go to the planner, who queues a baseline item of the area. A finding's area is that of the
 // probe, golden or memo its file lies in; any other file names no area (a fix item's id need not be
 // one), so such a finding is not of an unlisted area and goes to the probe author. The runner answers

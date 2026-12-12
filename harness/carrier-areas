@@ -3,7 +3,7 @@
 """harness/carrier-areas: what .claude/workflows/fix.js needs to keep probe findings out of a carrier.
 
 A fix item whose branch changes Sources/ commits no probe, golden or memo of an area that is not
-listed in conformance/TARGET_AREAS.txt (ADR-0055 (b) 2, ADR-0074 (c)); fix.js then returns such
+listed in conformance/TARGET_AREAS.txt (ADR-0055 (b) 2); fix.js then returns such
 review findings to the planner instead of handing them to a probe author. The runner runs this
 script in the item worktree, as `../../harness/carrier-areas`, with no argument.
 

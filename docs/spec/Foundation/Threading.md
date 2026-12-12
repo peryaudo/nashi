@@ -21,7 +21,7 @@ answered.
 
 The area was a baseline area until cycle 55 (PROMPT.md §7.6): a memo, the `api-docs`
 entries, the probes and their goldens, with nothing under `Sources/`. The unit of cycle 61 is
-its implementing line (BACKLOG.md, ADR-0057 (c), (h)): it declares and implements the area
+its implementing line (BACKLOG.md): it declares and implements the area
 under `Sources/Foundation/Threading/` for the Nashi target, takes the class `OperationQueue`
 over from `Sources/Foundation/Notification/`, makes `Foundation` export the module `Dispatch`,
 and lists the area in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), after which the ordinary gate

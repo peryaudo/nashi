@@ -133,7 +133,7 @@ copied; `NSEnumerator`, `NSFastEnumerationIterator` and `NSEnumerationOptions` a
 
 Each entry names a compile probe under `compileProbe`, as the entries of the earlier areas do;
 the probes themselves are the probe author's stage. Nothing is declared under `Sources/`: the
-area is a baseline area, and the declarations are owed by `Foundation/NSSetCarrier` (ADR-0074).
+area is a baseline area, and the declarations are owed by `Foundation/NSSetCarrier` (ADR-0055).
 
 ### Decisions taken from the pages
 

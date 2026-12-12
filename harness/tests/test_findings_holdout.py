@@ -16,7 +16,7 @@ Every prompt an implementer gets is checked for that probe's name. harness/findi
 is run on scratch worktrees, where a holdout file shares its name with a public probe.
 Also tested here: a fix item whose branch changes Sources/ gives no where=probe finding of an area
 outside conformance/TARGET_AREAS.txt to a probe author but returns it in forPlanner, holdout names
-kept out (ADR-0055 (b) 2, ADR-0074 (c)); the runner's stand-in runs harness/carrier-areas for real
+kept out (ADR-0055 (b) 2); the runner's stand-in runs harness/carrier-areas for real
 in the scratch worktree, whose branch starts from a commit of main, and that script is tested here.
 """
 import json
@@ -459,7 +459,7 @@ CARRIED_TOLD = [
 
 class ACarrierGivesNoProbeFindingToAProbeAuthorTest(Scratch):
     """fix.js returns the where=probe findings of an area not in TARGET_AREAS.txt in forPlanner when
-    the branch changes Sources/, and the item goes on without them (ADR-0055 (b) 2, ADR-0074 (c))."""
+    the branch changes Sources/, and the item goes on without them (ADR-0055 (b) 2)."""
 
     def change_sources(self):
         write(os.path.join(self.wt, "Sources/Foundation/NSSet.swift"), "// SPDX-License-Identifier: Apache-2.0\n")
