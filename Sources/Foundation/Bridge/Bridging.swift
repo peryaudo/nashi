@@ -38,7 +38,7 @@ extension String: _ObjectiveCBridgeable {
     }
 }
 
-/// A Substring bridges by way of the String of its text, as the overlay has it
+/// A Substring bridges by way of the String of its text, adapted from the overlay
 /// (stdlib/public/Darwin/Foundation/String.swift of swiftlang/swift, release 5.4).
 extension Substring: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSString

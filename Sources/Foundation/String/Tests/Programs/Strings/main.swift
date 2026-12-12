@@ -94,13 +94,17 @@ if CommandLine.arguments.count > 1 {
 
 // The objects of the cluster: content, copies and the hash, at lengths around the bound
 // between the two immutable classes and with text that is not one repeated letter.
+//
+// modelHash is adapted from __CFStrHashCharacters and HashNextFourUniChars in
+// Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation, rewritten in Swift;
+// the record is in THIRD_PARTY_NOTICES.md.
 func modelHash(_ units: [UInt16]) -> UInt {
     let count = units.count
     var sampled = units
     if count > 96 {
         sampled = Array(units[..<32]) + Array(units[((count >> 1) - 16)..<((count >> 1) + 16)]) + Array(units[(count - 32)...])
     }
-    // Four units at a time are first joined in 32 bits (HashNextFourUniChars of CFString.c).
+    // Four units at a time are first joined in 32 bits.
     var result = UInt(count)
     var index = 0
     while index + 4 <= sampled.count {

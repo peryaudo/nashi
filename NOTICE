@@ -80,7 +80,10 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (https://github.com/swiftlang/swift-corelibs-foundation),
   Copyright Apple Inc. and the Swift project authors.
   Apache License, Version 2.0, with the Runtime Library Exception
-  (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFNumber.c and
+  (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFString.c at
+  tag swift-6.4.3-RELEASE, for the hash of NSString in the test program
+  Sources/Foundation/String/Tests/Programs/Strings/main.swift;
+  Sources/CoreFoundation/CFNumber.c and
   Sources/CoreFoundation/include/ForFoundationOnly.h of branch main as
   fetched on 2026-12-02, for the stored type, the conversion to an
   integer and the hash of NSNumber; Sources/CoreFoundation/CFBasicHash.c
@@ -115,7 +118,11 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/Data.swift of the same tag, for the
   conversion between Data and NSData (Sources/Foundation/Data/NSData.swift);
   stdlib/public/Darwin/Foundation/NSSet.swift of the same tag, for the
-  conversion of NSSet to Set (Sources/Foundation/Bridge/Bridging.swift).
+  conversion of NSSet to Set (Sources/Foundation/Bridge/Bridging.swift);
+  stdlib/public/Darwin/Foundation/String.swift of the same tag, for the
+  bridging of Substring (Sources/Foundation/Bridge/Bridging.swift);
+  stdlib/public/Darwin/Foundation/NSRange.swift of the same tag, for the
+  conformances of NSRange (Sources/Foundation/String/NSRange.swift).
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),

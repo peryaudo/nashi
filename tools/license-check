@@ -87,8 +87,8 @@ Nashi's own when one of those files has it; a path, when one of them is or ends 
 between angle brackets is an include, not an upstream file.
 
 Where a sentence of a comment names an upstream file or a source (also as SOURCE_IN_WORDS has it)
-and says that the code is that file's (it takes it, ports it, has its body, or does as that file
-does: says_it_holds), only the first form will do, for every upstream file of the sentence or,
+and says that the code is that file's (it takes it, ports or adapts it, has its body, or does as
+that file does: says_it_holds), only the first form will do, for every upstream file of the sentence or,
 when it names none, for its source. A script's comments are its `#` comments and the strings
 between three quotes. Not seen are code, other strings, a file named without such a suffix, an
 upstream file that has the name of one of Nashi's own, and a wording that spans two sentences.
@@ -193,9 +193,9 @@ BUILT_HEADERS = ("Foundation/Foundation.h",)
 SOURCE_IN_WORDS = re.compile(r"(?<![A-Za-z0-9_./+-])(swift-corelibs-[a-z]+|swift-foundation(?:-icu)?|swift-collections|swift-syntax|llvm-project|objc4)(?![A-Za-z0-9_/+-])"
                              r"|\bFoundation(?:'s)? overlay\b|\boverlay of Foundation\b")
 # How a sentence says that Nashi's file holds the code of a file or source it names: it takes it,
-# ports it, has its body, or does "as <file> does" (says_it_holds).
+# ports or adapts it, has its body, or does "as <file> does" (says_it_holds).
 TAKES = re.compile(r"(?i)\b(?:take[ns]?|took|taking)\b")
-PORTS = re.compile(r"(?i)\b(?:ports|porting)\b|\bports? of\b")
+PORTS = re.compile(r"(?i)\b(?:ports|ported|porting|adapt(?:s|ed|ing|ations?))\b|\bports? of\b")
 BODY = re.compile(r"(?i)\b(?:body|bodies)\b")
 OF_IT = re.compile(r"(?i)\b(?:of|from) (?:it|them|there|that|this|those|these)\b")
 AS = re.compile(r"(?i)\bas\b")
@@ -204,7 +204,7 @@ DOES = re.compile(r"(?i)\b(?:does|do)\b")
 NOT_ADAPTED = "%s: says that it holds code of %s, but THIRD_PARTY_NOTICES.md does not record that as an adaptation"
 NOT_RECORDED = "%s: names %s, not of Nashi's own files, and no line of THIRD_PARTY_NOTICES.md records it as adapted or cited"
 # What just before such a wording denies it ("a fact read in it, not a text taken from it").
-DENIED = re.compile(r"(?i)\b(?:(?:not|never)(?: an?| the| any)?(?: (?:text|code))?|(?:nothing|no (?:text|code))(?: (?:is|was))?) $")
+DENIED = re.compile(r"(?i)\b(?:(?:not|never)(?: an?| the| any)?(?: (?:text|code))?|(?:nothing|no (?:text|code))(?: (?:is|was))?|no|without) $")
 SENTENCE_END = re.compile(r"(?<=[.!?])\s+|(?<=[.!?][)\"'`])\s+|\n")
 SCRIPT_COMMENT = re.compile(r"(?:(?<=\s)|^)#[^\n]*|\"\"\".*?\"\"\"|\'\'\'.*?\'\'\'", re.S)
 COMMENT_FRAME = re.compile(r"(?m)^[ \t]*(?:/{2,}!?<?|/\*+!?|\*+/?|#+)[ \t]?|\*+/[ \t]*$")
@@ -610,7 +610,8 @@ class OwnFiles:
 
 def says_it_holds(sentence):
     """Whether a sentence in which \x01 stands for each file it names and \x02 for each source says
-    that the code is theirs, in one clause: no colon or semicolon lies between the words."""
+    that the code is theirs, in one clause: no colon or semicolon lies between the words. The words
+    of PORTS say it wherever the sentence names the file or source."""
     for clause in re.split(r"[:;](?!\S)", sentence):
         def said(wording):
             return next((m for m in wording.finditer(clause) if not DENIED.search(clause[max(0, m.start() - 40):m.start()])), None)
@@ -809,9 +810,10 @@ def adaptations(root, rows, moved, errors):
                                   for name in ([f for f in of_sentence if not any(is_upstream_file(f, t) for t in taken)] if of_sentence
                                                else [r for r in repositories if r not in sources_taken]))
         unknown = [f for f in files if f not in unadapted and not any(is_upstream_file(f, k) for k in known)]
-        if unadapted:
+        unmarked = path in recorded or not any(mark.search(content) for mark in ADAPTED_MARKS)
+        if unadapted and unmarked:
             errors.append(NOT_ADAPTED % (path, ", ".join(unadapted)))
-        if path not in recorded and any(mark.search(content) for mark in ADAPTED_MARKS):
+        if not unmarked:
             errors.append("%s: says that it holds an adaptation, but THIRD_PARTY_NOTICES.md records none for it" % path)
         elif path not in recorded and path not in cited and named_sources(content):
             errors.append("%s: names %s, but THIRD_PARTY_NOTICES.md records neither an adaptation nor a citation of it for the file"
@@ -2013,6 +2015,27 @@ class SelfTest(unittest.TestCase):
         other = "adapted from corelibs (CFString): `Sources/CoreFoundation/CFString.c`"
         for lines in ((other,), (other, cites_formatter)):
             self.assertEqual(self.other(text, *lines), [NOT_ADAPTED % (self.OTHER, "CFDateFormatter.c")])
+
+    def test_adapted_file_that_says_it_is_adapted_from_another_file_is_recorded_for_it(self):
+        header = "// Follows CFString.c of swiftlang/swift-corelibs-foundation.\n"
+        first = "adapted from corelibs (CFString): `Sources/CoreFoundation/CFString.c`"
+        second = "`Sources/CoreFoundation/CFArray.c`"
+        cites = "cites without adapting: `swiftlang/swift-corelibs-foundation` (%s)" % second
+        for text in ("// The buckets are adapted from CFArray.c.\n", "// Ported from CFArray.c.\n", "// An adaptation\n// of CFArray.c.\n",
+                     "// Adaptations of CFArray.c follow.\n", "// It adapts the loop of CFArray.c.\n", "// CFArray.c: the loop, ported.\n",
+                     "// Not taken from the page, but adapted from CFArray.c.\n"):
+            with self.subTest(text=text):
+                self.assertEqual(self.other(header + text, first, cites), [NOT_ADAPTED % (self.OTHER, "CFArray.c")])
+                self.assertEqual(self.other(header + text, first), [NOT_ADAPTED % (self.OTHER, "CFArray.c")])
+                both = self.other(header + text, first + ", " + second)
+                self.assertEqual(both, ["NOTICE does not name Sources/CoreFoundation/CFArray.c, of the adaptation corelibs (CFString)"])
+        for text in ("// The buckets are not adapted from CFArray.c.\n", "// Nothing is ported from CFArray.c.\n", "// This is no adaptation of CFArray.c.\n",
+                     "// It follows CFArray.c without adapting it.\n", "// The buckets are adapted from it. CFArray.c calls them.\n"):
+            with self.subTest(text=text):
+                self.assertEqual(self.other(header + text, first, cites), [])
+        # The same of a source named without a file.
+        self.assertEqual(self.other(header + "// Ported from swiftlang/swift.\n", first, "cites without adapting: `swiftlang/swift`"),
+                         [NOT_ADAPTED % (self.OTHER, "swift")])
 
     def test_file_that_states_a_fact_of_an_upstream_file_may_cite_it(self):
         for text in ("// A fact read in NSArray.swift, not a text taken from it.\n",

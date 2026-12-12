@@ -2,8 +2,8 @@
 // The six functions on ranges and the conformances of NSRange, declared from
 // https://developer.apple.com/documentation/foundation/nsrange-swift.typealias and the pages
 // of the functions (docs/spec/Foundation/NSString.md, "What Nashi declares"). The structure,
-// its two fields and NSNotFound come from <Foundation/NSRange.h>. The conformances are written as
-// the overlay Apple published states them (stdlib/public/Darwin/Foundation/NSRange.swift of
+// its two fields and NSNotFound come from <Foundation/NSRange.h>. The conformances are
+// adapted from the overlay Apple published (stdlib/public/Darwin/Foundation/NSRange.swift of
 // swiftlang/swift at swift-5.4-RELEASE).
 
 import ObjectiveC

@@ -91,8 +91,8 @@ code from, one line that lists them, each with the files of it that the file nam
 that it cites them without adapting. A file that says it holds an adaptation, or names this
 file, needs a line of the first form. A file of such a source that a comment under `Sources/`
 names, with or without the source, must be in one of its lines, and in one of the first form
-when the comment says that the code takes, ports, has the body of, or does as that file does
-(ADR-0097 (a)); `tools/license-check` states the rule in full.
+when the comment says that the code takes, ports, adapts, has the body of, or does as that file
+does (ADR-0097 (a)); `tools/license-check` states the rule in full.
 
 New adaptations go into a directory of `ThirdParty/`, one for each source repository, and the
 files under `Sources/` move there (ADR-0099). A line of the first form then names the file
@@ -105,6 +105,7 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringHash.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `Sources/Foundation/String/Tests/Programs/Strings/main.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
 - `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
@@ -116,7 +117,8 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `Sources/Foundation/Bridge/NumberBridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSNumber.swift`
 - `Sources/Foundation/Notification/Notification.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Notification.swift`
-- `Sources/Foundation/Bridge/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSSet.swift`
+- `Sources/Foundation/Bridge/Bridging.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSSet.swift`, `stdlib/public/Darwin/Foundation/String.swift`
+- `Sources/Foundation/String/NSRange.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSRange.swift`
 - `Sources/Foundation/Bridge/StringCodeUnits.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/NSStringAPI.swift`
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift (Foundation overlay): `stdlib/public/Darwin/Foundation/Data.swift`
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
@@ -132,7 +134,7 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 
 - `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSArray.swift`)
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFArray.c`)
-- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`, `stdlib/public/Darwin/Foundation/String.swift`)
+- `Sources/Foundation/Bridge/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`)
 - `Sources/Foundation/Bridge/NSString.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
 - `Sources/Foundation/Bridge/NumberBridging.swift`: cites without adapting: `swiftlang/swift-evolution`
 - `Sources/Foundation/Bridge/StandardLibrary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`, `stdlib/public/core/StringStorageBridge.swift`, `stdlib/public/stubs/FoundationHelpers.mm`, `stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`)
@@ -155,9 +157,7 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
-- `Sources/Foundation/String/NSRange.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSRange.swift`)
 - `Sources/Foundation/String/NSString.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSStringAPI.swift`)
-- `Sources/Foundation/String/Tests/Programs/Strings/main.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFString.c`)
 - `Sources/ObjCRuntime/ObjectiveC.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/StringBridge.swift`)
 - `Sources/ObjCRuntime/build-frameworks`: cites without adapting: `swiftlang/swift` (`utils/availability-macros.def`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Data/Representations/Data+LegacyRepresentation.swift`)
 - `Sources/ObjCRuntime/include/objc/objc-api.h`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-api.h`)
@@ -184,6 +184,9 @@ it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation
   `CFUniCharGetConditionalCaseMappingFlags`.
 * `CFStringHash.m`: the hash of a string, from `__CFStrHashCharacters`, `__CFStrHashEightBit` and
   `CFStringHashNSString`.
+* `Sources/Foundation/String/Tests/Programs/Strings/main.swift`, the function `modelHash`, with
+  which the test program checks that hash: from `__CFStrHashCharacters` and
+  `HashNextFourUniChars`.
 
 swift-corelibs-foundation, branch `main` as fetched on 2026-12-02 (the source `[CFN]` of
 `docs/spec/Foundation/NSNumber.md`), Apache-2.0 WITH Swift-exception, Copyright Apple Inc. and
@@ -239,7 +242,11 @@ then. Nothing of it is vendored or linked. Adapted from it, rewritten in Swift:
   `init(characters:length:)` makes of the same units.
 * `Sources/Foundation/Bridge/Bridging.swift`, from `stdlib/public/Darwin/Foundation/NSSet.swift`
   of the same tag: the conversion of the members of an `NSSet` one by one when the element type
-  is not an object's.
+  is not an object's; and, from `stdlib/public/Darwin/Foundation/String.swift` of the same tag,
+  the conformance of `Substring` to `_ObjectiveCBridgeable` by way of `String`.
+* `Sources/Foundation/String/NSRange.swift`, from `stdlib/public/Darwin/Foundation/NSRange.swift`
+  of the same tag: the conformances of `NSRange` (equality and hash, the two descriptions, the
+  mirror and the coding in an unkeyed container).
 
 swift-foundation, the row above: `Sources/Foundation/String/StringPaths.swift` takes the list
 of characters a path extension may not hold from
