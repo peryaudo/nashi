@@ -423,7 +423,8 @@ The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and 
   these seven builds for iOS ("What the oracle's build refused"), so this statement has no
   observable part.
 - D44. `customPlaygroundQuickLook` is the `.text` case holding the date formatted by a
-  `DateFormatter` of medium date style and short time style [OSS-NT].
+  `DateFormatter` of medium date style and short time style [OSS-NT]. Implemented in
+  `ThirdParty/swift-overlay/Sources/Foundation/NSDateQuickLook.swift`, adapted from that file.
 - D45. A subclass must override the instance property `timeIntervalSinceReferenceDate` and
   `init(timeIntervalSinceReferenceDate:)`, in terms of the absolute reference date, and the
   copying and coding protocols; comparisons with other dates then work [NT]. The oracle's run

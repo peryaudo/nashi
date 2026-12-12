@@ -3,9 +3,10 @@
 // https://developer.apple.com/documentation/foundation/nstimeintervalsince1970, answering as
 // docs/spec/Foundation/ValueClasses.md records (below "memo"). The selectors are those of the
 // Objective-C side of the same pages; `compare(_:)` has none, since ComparisonResult is a Swift
-// type here. `description` is added in DateSupport.m. Every member reads the instant through
-// `timeIntervalSinceReferenceDate`, the primitive a subclass overrides (memo, D45, T13). A date
-// cannot change, and its copy is the receiver itself (docs/spec/Foundation/Date.md, A19).
+// type here. `description` is added in DateSupport.m, and `customPlaygroundQuickLook` in
+// ThirdParty/swift-overlay/Sources/Foundation/NSDateQuickLook.swift. Every member reads the instant
+// through `timeIntervalSinceReferenceDate`, the primitive a subclass overrides (memo, D45, T13). A
+// date cannot change, and its copy is the receiver itself (docs/spec/Foundation/Date.md, A19).
 
 import ObjectiveC
 import FoundationEssentials
@@ -175,18 +176,6 @@ open class NSDate: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     /// The value it bridges to.
     internal var value: Date {
         Date(timeIntervalSinceReferenceDate: timeIntervalSinceReferenceDate)
-    }
-}
-
-extension NSDate {
-    /// The date in the medium style and the time in the short one (memo, D44).
-    @available(*, deprecated, message: "PlaygroundQuickLook is leaving Swift; this member goes with it")
-    @nonobjc
-    public var customPlaygroundQuickLook: PlaygroundQuickLook {
-        let formatter = DateFormatter()
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .short
-        return .text(formatter.string(from: value))
     }
 }
 

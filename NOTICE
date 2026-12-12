@@ -152,7 +152,9 @@ THIRD_PARTY_NOTICES.md:
   stdlib/public/Darwin/Foundation/NSRange.swift, for the conformances, the
   union and the intersection of NSRange (NSRange.swift of the same
   directory); stdlib/public/Darwin/Foundation/Measurement.swift, for the
-  structure Measurement (Measurement.swift of the same directory); and
+  structure Measurement (Measurement.swift of the same directory);
+  stdlib/public/Darwin/Foundation/NSDate.swift, for what a playground shows
+  for an NSDate (NSDateQuickLook.swift of the same directory); and
   stdlib/public/Darwin/Foundation/NSError.swift, for the bridging between
   Error and NSError, the default user info of an error, the recovery
   attempter and the protocols CustomNSError and RecoverableError

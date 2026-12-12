@@ -41,6 +41,7 @@ It is in `Sources/Foundation/`, from `stdlib/public/Darwin/Foundation/` of upstr
   `NSIntersectionRange` from its `union(_:)` and `intersection(_:)`;
 - `Measurement.swift`, from `Measurement.swift`: the structure `Measurement` with its conversion,
   operators, comparisons, hash, descriptions, coding and bridging;
+- `NSDateQuickLook.swift`, from `NSDate.swift`: `NSDate.customPlaygroundQuickLook`;
 - `ErrorBridging.swift`, from `NSError.swift`: the two functions the compiler calls, the default user
   info of an error with the provider it sets, the recovery attempter, the conformances of `NSError`
   and `CFError` to `Error`, the protocols `CustomNSError` and `RecoverableError` with their default
@@ -61,8 +62,8 @@ from swift-foundation, not from the overlay, and are in
 `ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`.
 
 In `Sources/Foundation/`: the classes themselves (`Bridge/NSString.m`, `Array/`, `Dictionary/`,
-`Set/`, `IndexSets/`, `Error/`) with the members that take a block, an index set or a comparator;
-`Dictionary/Enumeration.swift`, the iterator `NSFastEnumerationIterator`; `ValueTypes/IndexSet.swift`,
+`Set/`, `IndexSets/`, `Date/NSDate.swift`, `Error/`) with the members that take a block, an index set
+or a comparator; `Dictionary/Enumeration.swift`, the iterator `NSFastEnumerationIterator`; `ValueTypes/IndexSet.swift`,
 the structure `IndexSet` over its list of ranges; `String/RangeFunctions.swift`, the other four
 functions on ranges; `Measurement/Units.swift` and `Measurement/NSMeasurement.swift`, the units and
 the class `Measurement` bridges to; and in `Error/NSError.swift` the object a user info is held in
