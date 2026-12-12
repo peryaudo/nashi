@@ -519,10 +519,8 @@ U22. Agreement with the neighbours that claim the same format.
 - Assigning `formatOptions` a value with a bit that no constant names (see "Ended the
   process"). Oracle observation: the
   probe `formatOptions_unlisted_bit_on_formatter` (the default options with bit 20 added)
-  ended the process in the simulator in oracle job `001795585648118-0ef9715b`, where the
-  setter raised an exception that says the value must be empty or made of the fourteen named
-  options only, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set
-  itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
+  ended the process in the simulator in oracle job `001795585648118-0ef9715b`, in the
+  setter, so it got no golden and was discarded (PROMPT.md §7.2 item 5). The option set itself keeps such a bit: `Options_init_rawValue_unlisted_bit`.
 - Thread safety, of which the pages say nothing.
 - The text of `description` beyond the yes/no facts named under U21.
 - `CVarArg`, `NSObjectProtocol`, and for `Options` `BitwiseCopyable` and `Sendable`, have a

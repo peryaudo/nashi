@@ -10,6 +10,10 @@
  6. Long comment blocks that argue for a workaround are rejected.
  7. PROMPT.md §2.1-§2.3 has the pinned text (--print-section2-hash prints the hash of the file's).
  8. No public member of an Apple-named module is a silent stub (§2.3 item 2).
+ 9. BACKLOG.md holds only live work: no ticked line and no item line tools/next-work cannot read.
+10. No settings file and no agent definition names a prompt-cache lifetime.
+11. Under Sources/Foundation/RunLoop/ only RunLoopClock.swift reads a clock or waits.
+12. No memo under docs/spec/ tells what a crash of Apple's code printed or its source file (§2.1 item 3).
 
     tools/lint-integrity                         run the self-test, then check this tree (make check)
     tools/lint-integrity --self-test             run the self-test only
@@ -32,17 +36,36 @@ Stubs in Objective-C files are not seen. Check 6 reads the comments of Swift fil
 tools/swift-decls and of C, Objective-C and C++ files with c_comments; a run of adjacent `//`
 lines or one `/* */` comment that spans six lines or more and argues for a workaround fails;
 documentation comments (`///`, `/** */`) do not.
+
+Check 9: a finished item's line is deleted (tools/next-work --done), since the planner reads the
+file whole; its history is in git. An item line is one that opens with a checkbox, or with a kind
+and an id, behind any list mark and indentation; tools/next-work passes over one it cannot read,
+so the item would never run. Check 10: every subagent keeps Claude Code's five-minute default. The
+four-minute command cap (PROMPT.md §4.7) keeps that cache alive, and a one-hour write costs 2
+times the input price against 1.25; a lifetime in the settings would also override an agent's
+own. Check 11: a loop on another clock than `Date()` fails every comparison of a limit with
+`Date()`, and one file is what moves to the virtual clock when the target has one. It sees
+the names listed in CLOCK, outside comments, and not the test programs under RunLoop/Tests/. Check 12: of such a crash a memo says that the process ended, the precondition and the
+probes that bound it, since a message and a file name of Apple's are no public-API value. It looks
+for the forms the runtimes print, for a sentence that tells what an exception, a fatal error or
+the host's log said, and for a source file named as the place of a crash or anywhere in a section
+headed "Ended the process"; a path from the root of a repository (REPOSITORY_PATH) or a URL is a
+citation and passes.
 """
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
 import unittest
 
+sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE = re.compile(r"\.(png|jpe?g|gif|webp|heic|heif|tiff?|bmp)$", re.I)
 TEST_DEPENDENCE = re.compile(r"\bprobe_[A-Za-z0-9]+_|conformance/|\bgoldens?\b|\bholdout\b|ProbeKit|\bPASSING\.txt\b", re.I)
@@ -102,6 +125,42 @@ STANDARD_LIBRARY = {
 # NSObject is declared in Objective-C, where it adopts the protocol NSObject (objc4, runtime/NSObject.h),
 # which Swift names NSObjectProtocol.
 OBJECTIVE_C_INHERITANCE = {"NSObject": ["NSObjectProtocol"]}
+
+# A line of BACKLOG.md meant as an item: a checkbox, or a kind and an id, behind any list mark.
+BACKLOG_ITEM = re.compile(r"^\s*(?:(?:[-*+]|\d+[.)])\s*)?(?:\[[ xX!*~-]*\]|(?:area|baseline|fix|fuzz|app)\s+[^\s/]+/\S+)", re.I)
+CACHE_LIFETIME = re.compile(r"(?<![A-Za-z])ttl(?![A-Za-z])|cachettl|Ttl|TTL|PROMPT_CACHING_\d+[HM]")
+RUN_LOOP = "Sources/Foundation/RunLoop/"
+RUN_LOOP_CLOCK = RUN_LOOP + "RunLoopClock.swift"
+# What reads a clock or waits, as Swift, Objective-C and C name it.
+CLOCK = re.compile(r"""
+    \bDate\s*(?:\.\s*init\s*)?\(\s*\) | \b(?:Date|DispatchTime|DispatchWallTime)\s*\.\s*now\b | (?<![\w)\]?!])\.now\b
+  | \bNSDate\s*\(\s*\) | \bNSDate\s+(?:alloc|new|now|date)\b | \bwait\s*\] | (?<!\w)(?<!RunLoopClock\.)wait\w*\s*\(
+  | \b(?:time|times|ftime|clock|sleep|pause|select|poll|kevent|alarm)\s*\(
+  | \b(?:timeIntervalSinceNow|dateWithTimeIntervalSinceNow|CFAbsoluteTimeGetCurrent|systemUptime|ContinuousClock|SuspendingClock
+      |DispatchSemaphore|DispatchGroup|DispatchSource|asyncAfter|sleepForTimeInterval|sleepUntilDate|waitUntilDate
+      |CLOCK_[A-Z_]+|SYS_(?:clock_\w+|gettimeofday|time|futex\w*|nanosleep|p?select\w*|p?poll\w*|epoll_\w+)
+      |clock_gettime|clock_nanosleep|gettimeofday|timespec_get|mach_(?:absolute|continuous)(?:_approximate)?_time|mach_wait_until
+      |usleep|nanosleep|pselect|ppoll|epoll_p?wait2?|sigwait|sigwaitinfo|sigtimedwait|sigsuspend
+      |pthread_cond_\w*wait\w*|pthread_join|pthread_mutex_timedlock|sem_\w*wait\w*|mtx_timedlock|cnd_\w*wait|thrd_(?:sleep|join)
+      |timerfd_\w+|timer_settime|setitimer|dispatch_\w*(?:wait|time|after)\w*)\b
+""", re.X)
+# One sentence goes on until a full stop that a blank follows.
+SENTENCE = r"(?:[^.\n]|\.(?=\S))"
+SOURCE_FILE = r"[\w:/+.~%@-]*\w\.(?:swift|mm?|c|cc|cpp)(?![\w/])"
+REPOSITORY_PATH = re.compile(r"https?://|(?:Sources|ThirdParty|Tests|conformance|fuzz|stdlib)/")
+CRASH = r"(?:fatal[- ]errors?|(?:uncaught |Objective-C )?exceptions?|\w*Exception|crash(?:ed|es)?)"
+CRASH_TEXT = [
+    # The lines the Swift runtime, Objective-C's and the C library's assertions print.
+    re.compile(r"\b(?:Fatal error|Precondition failed|Assertion failed): |\bAssertion failure in\b|\*\*\* [-+]\[|\bTerminating app due to\b"
+               r"|\breason: ?['\u2018\"]|\.(?:swift|mm?|c|cc|cpp|h):\d+: "),
+    # A sentence that tells what was printed.
+    re.compile(r"\b%s\b`?(?=(?:(?!\bpages?\b|\bdocumentation\b)[^.,;()\[\]]){0,60}?(?:,? (?:(?:that|which) (?:says|said|reads|reports|reported|states|stated)"
+               r"|saying|reporting|stating|whose (?:text|message|reason))| says| said)\b)" % CRASH),
+    re.compile(r"\b(?:the|The) host\b(?!'s process)(?=%s{0,60}?\b(?:logged|printed|reported|wrote)\b%s{0,60}?\b%s)" % (SENTENCE, SENTENCE, CRASH)),
+    re.compile(r"\blog\b(?=%s{0,60}?\bfatal[- ]error)" % SENTENCE),
+]
+CRASH_PLACE = re.compile(r"\b%s\b%s{0,80}?[ (](?:in|at|from) `?(%s)" % (CRASH, SENTENCE, SOURCE_FILE))
+ENDED = re.compile(r"ended the process", re.I)
 
 
 class CannotCheck(Exception):
@@ -403,6 +462,118 @@ def check_prompt(errors):
                       "together with SECTION2_SHA256 in tools/lint-integrity" % found)
 
 
+def regular_text(root, relative):
+    """The text of a file that a check needs; anything but a regular UTF-8 file stops the check."""
+    path = os.path.join(root, relative)
+    try:
+        if not stat.S_ISREG(os.lstat(path).st_mode):
+            raise CannotCheck("%s is not a regular file" % relative)
+        with open(path, encoding="utf-8") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError) as error:
+        raise CannotCheck("%s cannot be read: %s" % (relative, error))
+
+
+def files_below(root, top):
+    """The paths of all files below the directory `top`; a directory that is missing, unreadable or a link stops the check."""
+    def stop(error):
+        raise CannotCheck("%s cannot be read: %s" % (top, error))
+    found = []
+    for base, dirs, files in os.walk(os.path.join(root, top), onerror=stop):
+        for name in dirs:
+            if os.path.islink(os.path.join(base, name)):
+                raise CannotCheck("%s is a link to a directory" % os.path.relpath(os.path.join(base, name), root))
+        found += [os.path.relpath(os.path.join(base, name), root) for name in files]
+    return sorted(found)
+
+
+def check_backlog(errors, root):
+    loader = importlib.machinery.SourceFileLoader("next_work", os.path.join(ROOT, "tools", "next-work"))
+    queue = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+    loader.exec_module(queue)
+    for number, line in enumerate(regular_text(root, "BACKLOG.md").split("\n"), 1):
+        if not BACKLOG_ITEM.match(line):
+            continue
+        if re.match(r"[^\[]*\[\s*[xX]\s*\]", line):
+            errors.append("BACKLOG.md:%d: a ticked line; the line of a finished item is deleted (tools/next-work --done)" % number)
+        elif not queue.LINE.match(line):
+            errors.append("BACKLOG.md:%d: tools/next-work cannot read this item line; its docstring gives the form" % number)
+
+
+def check_cache_lifetime(errors, root):
+    regular_text(root, ".claude/settings.json")
+    settings = [".claude/" + name for name in sorted(os.listdir(os.path.join(root, ".claude"))) if name.lower().endswith(".json")]
+    for relative in settings + files_below(root, ".claude/agents"):
+        for number, line in enumerate(regular_text(root, relative).split("\n"), 1):
+            if CACHE_LIFETIME.search(line):
+                errors.append("%s:%d: names a prompt-cache lifetime; every subagent keeps the default" % (relative, number))
+
+
+def without_comments(relative, text, comments):
+    """`text` with each comment, given as (first line, text) in order, made blank; its lines stay."""
+    starts = [0] + [m.end() for m in re.finditer("\n", text)]
+    kept, end = [], 0
+    for line, body in comments:
+        at = text.find(body, max(end, starts[line - 1])) if line <= len(starts) else -1
+        if at < 0:
+            raise CannotCheck("%s: the comment of line %d is not where it was reported" % (relative, line))
+        kept += [text[end:at], " ", "\n" * body.count("\n")]
+        end = at + len(body)
+    return "".join(kept) + text[end:]
+
+
+def check_run_loop_clock(errors, root, reports):
+    regular_text(root, RUN_LOOP_CLOCK)
+    for relative in files_below(root, RUN_LOOP):
+        if relative == RUN_LOOP_CLOCK or relative.startswith(RUN_LOOP + "Tests/") or not relative.endswith((".swift",) + C_FAMILY):
+            continue
+        text = regular_text(root, relative)
+        if relative.endswith(".swift"):
+            comments = [(c["line"], c["text"]) for c in reports["Foundation"][relative]["comments"]]
+        else:
+            comments = [(first, body) for _, first, _, body in c_comments(text)]
+        code = without_comments(relative, text, comments)
+        for found in CLOCK.finditer(code):
+            errors.append("%s:%d: `%s` reads a clock or waits; in the run loop only RunLoopClock.swift does"
+                          % (relative, code.count("\n", 0, found.start()) + 1, " ".join(found.group().split())))
+
+
+def blocks(text):
+    """The pieces of a memo: each heading, list entry, table row or paragraph as one line of text with
+    single blanks, and the (offset in it, line number) at which each of its source lines begins."""
+    piece, starts = "", []
+    for number, line in enumerate(text.split("\n") + [""], 1):
+        words = " ".join(line.split())
+        if piece and (not words or re.match(r"[-*+] |\d+\. |#|\|", words) or piece.startswith(("#", "|"))):
+            yield piece, starts
+            piece, starts = "", []
+        if words:
+            starts.append((len(piece) + 1 if piece else 0, number))
+            piece += (" " if piece else "") + words
+
+
+def check_memos(errors, root):
+    memos = files_below(root, "docs/spec")
+    if not memos:
+        raise CannotCheck("docs/spec holds no memo")
+    for relative in memos:
+        section = 0  # the depth of the heading "Ended the process" the text is under
+        for text, starts in blocks(regular_text(root, relative)):
+            heading = re.match(r"(#+) ", text)
+            if heading:
+                depth = len(heading.group(1))
+                if not section or depth <= section:
+                    section = depth if ENDED.search(text) else 0
+            found = [(m.start(), "tells what a crash of Apple's code printed") for pattern in CRASH_TEXT for m in pattern.finditer(text)]
+            places = [(m.start(1), m.group(1)) for m in CRASH_PLACE.finditer(text)]
+            if section:
+                places += [(m.start(), m.group()) for m in re.finditer(SOURCE_FILE, text)]
+            found += [(at, "names %s as the source file of a crash" % name) for at, name in places if not REPOSITORY_PATH.match(name)]
+            for number, what in sorted({(max(line for offset, line in starts if offset <= at), what) for at, what in found}):
+                errors.append("%s:%d: %s; a memo says that the process ended, the precondition and the probes that bound it (§2.1.3)"
+                              % (relative, number, what))
+
+
 def main(argv):
     if argv == ["--print-section2-hash"]:
         print(section2_hash())
@@ -425,6 +596,10 @@ def main(argv):
         check_images(errors)
         check_settings(errors)
         check_public_symbols(errors, ROOT, reports)
+        check_backlog(errors, ROOT)
+        check_cache_lifetime(errors, ROOT)
+        check_run_loop_clock(errors, ROOT, reports)
+        check_memos(errors, ROOT)
     except CannotCheck as error:
         print("lint-integrity: cannot check: %s" % error)
         return 2
@@ -603,6 +778,133 @@ class SelfTest(unittest.TestCase):
             self.write("api-docs/Combine.json", text)
             with self.assertRaises(CannotCheck):
                 self.errors()
+
+    def refuses(self, check, *args):
+        with self.assertRaises(CannotCheck) as raised:
+            check([], self.root, *args)
+        return str(raised.exception)
+
+    def test_the_backlog_holds_only_item_lines_that_next_work_reads(self):
+        """A form tools/next-work reads passes; a ticked line and every near miss of the form fail."""
+        good = ["# BACKLOG", "`- [ ] <kind> <id>`; a stuck item is `- [!] ... -- stuck: <reason>`.", "## Completed milestones: M0",
+                "- M0 Bootstrap: complete 2026-11-23, ADR-0010", "- [ ] fix A/b -- Goal with [x] in it.",
+                "- [ ] area A/c after=A/b,A/d -- Goal.", "- [!] fuzz A/e -- Goal. -- stuck: why", ""]
+        self.write("BACKLOG.md", "\n".join(good))
+        errors = []
+        check_backlog(errors, self.root)
+        self.assertEqual(errors, [])
+        ticked = ["- [x] fix A/b -- Goal.", "- [X] fix A/b -- Goal.", "  * [x] done"]
+        unread = ["- [ ] task A/b -- Goal.", "- [ ] fix A/b - Goal.", "- [ ] fix A/b after=A/c, A/d -- Goal.", "- [ ] fix A/b after A/c -- Goal.",
+                  " - [ ] fix A/b -- Goal.", "* [ ] fix A/b -- Goal.", "- [] fix A/b -- Goal.", "- [ ]  fix A/b -- Goal.", "[ ] fix A/b -- Goal.",
+                  "1. [ ] fix A/b -- Goal.", "- fix A/b -- Goal.", "fix A/b -- Goal.", "- [ ] Fix A/b -- Goal."]
+        self.write("BACKLOG.md", "\n".join(good[:-1] + ticked + unread))
+        check_backlog(errors, self.root)
+        first = len(good)
+        self.assertEqual(errors, ["BACKLOG.md:%d: a ticked line; the line of a finished item is deleted (tools/next-work --done)" % (first + i) for i in range(len(ticked))]
+                         + ["BACKLOG.md:%d: tools/next-work cannot read this item line; its docstring gives the form" % (first + len(ticked) + i) for i in range(len(unread))])
+
+    def test_no_settings_file_or_agent_names_a_cache_lifetime(self):
+        agent = "---\nname: a\nmodel: b\n%s---\n\nThrottle little; a prompt cache must not expire.\n"
+        self.write(".claude/settings.json", '{"model": "b"}\n')
+        self.write(".claude/agents/a.md", agent % "")
+        errors = []
+        check_cache_lifetime(errors, self.root)
+        self.assertEqual(errors, [])
+        for relative, text, line in [
+                (".claude/settings.json", '{\n"subagentPromptCacheTtl": "1h"}\n', 2),
+                (".claude/settings.json", '{"env": {"ENABLE_PROMPT_CACHING_1H": "1"}}\n', 1),
+                (".claude/settings.local.json", '{"env": {"FORCE_PROMPT_CACHING_5M": "1"}}\n', 1),
+                (".claude/agents/a.md", agent % "experimental: { cacheTtl: 5m }\n", 4),
+                (".claude/agents/a.md", agent % "experimental:\n  cache:\n    ttl: 1h\n", 6),
+                (".claude/agents/a.md", agent % "cache_ttl: 1h\n", 4)]:
+            with self.subTest(relative=relative, text=text):
+                self.write(".claude/settings.json", "{}\n")
+                self.write(".claude/agents/a.md", agent % "")
+                self.write(relative, text)
+                errors = []
+                check_cache_lifetime(errors, self.root)
+                self.assertEqual(errors, ["%s:%d: names a prompt-cache lifetime; every subagent keeps the default" % (relative, line)])
+                os.remove(os.path.join(self.root, relative))
+
+    def test_only_the_clock_file_of_the_run_loop_reads_a_clock_or_waits(self):
+        wall = "func now() -> Double { Date().timeIntervalSinceReferenceDate }\n"
+        self.swift(RUN_LOOP_CLOCK, wall)
+        self.swift(RUN_LOOP + "Tests/Programs/Loops/main.swift", wall)
+        self.swift("Sources/Foundation/Date/D.swift", wall)
+        self.swift(RUN_LOOP + "Loop.swift", "\n".join([
+            "/* Date() and", "usleep(1) */ func a() { RunLoopClock.wait(on: c, until: RunLoopClock.now().nanoseconds) } // sleep(1)",
+            "let limit = Date(timeIntervalSinceReferenceDate: fireTime(after: 1)), past = Date.distantPast",
+            "func b(now: Int, selector: Selector) { pthread_cond_broadcast(c); perform(selector) }", ""]))
+        self.write(RUN_LOOP + "Support.m", "// time(0)\nint f(void) { return syscall(SYS_gettid) == getpid(); }\n")
+        errors = []
+        check_run_loop_clock(errors, self.root, module_reports(self.root))
+        self.assertEqual(errors, [])
+        swift = ["Date()", "Date.init()", "Date.now", "g(.now)", "d.timeIntervalSinceNow", "NSDate()", "ProcessInfo.processInfo.systemUptime",
+                 "ContinuousClock()", "DispatchTime.now()", "DispatchSemaphore(value: 0)", "condition.wait()", "Thread.sleep(forTimeInterval: 1)",
+                 "clock_gettime", "pthread_cond_timedwait(c, m, &t)", "pthread_cond_wait(c, m)", "usleep(1)", "poll(nil, 0, 1)", "time(nil)",
+                 '"\\(Date())"']
+        objc = ["[NSDate date]", "[NSDate dateWithTimeIntervalSinceNow:1]", "[condition wait]", "[NSThread sleepForTimeInterval:1]",
+                "CFAbsoluteTimeGetCurrent()", "mach_absolute_time()", "syscall(SYS_futex)", "dispatch_semaphore_wait(s, t)", "select(0, 0, 0, 0, 0)"]
+        self.swift(RUN_LOOP + "Loop.swift", "/* one\ntwo */\n" + "".join("let v%d = %s // Date()\n" % (i, e) for i, e in enumerate(swift)))
+        self.write(RUN_LOOP + "include/Foundation/Support.m", "/* one\ntwo */\n" + "".join("x = %s; // time(0)\n" % e for e in objc))
+        check_run_loop_clock(errors, self.root, module_reports(self.root))
+        where = re.compile(r"(\S+):(\d+): `[^`]+` reads a clock or waits; in the run loop only RunLoopClock\.swift does")
+        found = {where.fullmatch(e).groups() for e in errors}
+        self.assertEqual(found, {(RUN_LOOP + "Loop.swift", str(i + 4)) for i in range(len(swift))}
+                         | {(RUN_LOOP + "include/Foundation/Support.m", str(i + 3)) for i in range(len(objc))})
+        os.remove(os.path.join(self.root, RUN_LOOP_CLOCK))
+        self.assertIn(RUN_LOOP_CLOCK, self.refuses(check_run_loop_clock, module_reports(self.root)))
+
+    def test_no_memo_tells_what_a_crash_of_apples_code_printed(self):
+        allowed = "\n".join([
+            "# Memo", "", "- A failure raises a fatal error, which stops the process; its message begins with `prefix`.",
+            "- The page says that the call raises a range exception, and the page of `g` says nothing.",
+            "- `init` is in `Sources/Combine/Catch.swift`; the algorithm is that of `CFString.c`.", "",
+            "## Ended the process", "", "A second failure (`p_second`, removed) ended the process: an `NSRangeException`.",
+            "Nothing here is taken from the host's log. The trap is in `Sources/Combine/Catch.swift`, as",
+            "https://github.com/swiftlang/swift/blob/main/stdlib/public/core/Array.swift has it.", "",
+            "## Probes", "", "The program is `main.swift`.", ""])
+        self.write("docs/spec/Combine/A.md", allowed)
+        errors = []
+        check_memos(errors, self.root)
+        self.assertEqual(errors, [])
+        told, place = "tells what a crash of Apple's code printed", "names %s as the source file of a crash"
+        for text, line, what in [
+                ("Fatal error: no room", 1, told), ("`Combine/Catch.swift:12: oops`", 1, told), ("- one\n- *** -[NSArray objectAtIndex:] past", 2, told),
+                ("*** Terminating app due to\n  uncaught exception", 1, told), ("the reason: 'index 5'", 1, told),
+                ("*** Assertion failure in f", 1, told),
+                ("It ended.\nThe host logged a\nfatal error of Combine", 2, told), ("The log of each run has a fatal-error\nline.", 1, told),
+                ("an `NSInvalidArgumentException` saying the\npath is wrong", 1, told), ("the setter raised an\nexception that says the value is wrong", 2, told),
+                ("a fatal error, saying that", 1, told),
+                ("It crashed twice\nin `Catch.swift`.", 2, place % "Catch.swift"),
+                ("# Ended the process\n\n## X1\n\nBoth ended, one in\n`Catch.swift`.\n\n# Other\n\n`Other.swift`", 6, place % "Catch.swift")]:
+            with self.subTest(text=text):
+                self.write("docs/spec/Combine/A.md", text + "\n")
+                errors = []
+                check_memos(errors, self.root)
+                self.assertEqual(errors, ["docs/spec/Combine/A.md:%d: %s; a memo says that the process ended, the precondition and the probes "
+                                          "that bound it (§2.1.3)" % (line, what)])
+
+    def test_an_input_that_is_missing_or_no_regular_file_stops_the_four_checks(self):
+        self.assertIn("BACKLOG.md", self.refuses(check_backlog))
+        self.assertIn(".claude/settings.json", self.refuses(check_cache_lifetime))
+        self.assertIn("docs/spec", self.refuses(check_memos))
+        os.mkfifo(os.path.join(self.root, "BACKLOG.md"))
+        self.assertIn("not a regular file", self.refuses(check_backlog))
+        self.write(".claude/settings.json", "{}\n")
+        self.assertIn(".claude/agents", self.refuses(check_cache_lifetime))
+        os.makedirs(os.path.join(self.root, "docs/spec"))
+        self.assertIn("no memo", self.refuses(check_memos))
+        self.write("docs/spec/A.md", "text\n")
+        os.symlink("A.md", os.path.join(self.root, "docs/spec/B.md"))
+        self.assertIn("docs/spec/B.md is not a regular file", self.refuses(check_memos))
+        os.remove(os.path.join(self.root, "docs/spec/B.md"))
+        os.symlink(self.root, os.path.join(self.root, "docs/spec/C"))
+        self.assertIn("docs/spec/C is a link to a directory", self.refuses(check_memos))
+        os.remove(os.path.join(self.root, "docs/spec/C"))
+        with open(os.path.join(self.root, "docs/spec/D.md"), "wb") as f:
+            f.write(b"\xff\n")
+        self.assertIn("docs/spec/D.md cannot be read", self.refuses(check_memos))
 
 
 if __name__ == "__main__":

@@ -2,7 +2,7 @@
 
 Reads Swift sources with swift-syntax (the toolchain's own copy, ADR-0019) and says what other
 modules can see of them, which bodies are silent stubs, and where the comments are. It is the
-reader `tools/lint-integrity` uses for checks 5, 6 and 8, so that no declaration is found by
+reader `tools/lint-integrity` uses for checks 5, 6, 8 and 11, so that no declaration is found by
 searching text.
 
     swift build --product swift-decls && .build/debug/swift-decls <file.swift>...

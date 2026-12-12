@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// The one place where the run loop reads the time and waits for it (DECISIONS.md, ADR-0045).
+// The one place where the run loop reads the time and waits for it (tools/lint-integrity, check 11).
 // The reading is the clock `Date()` reads, taken the way `Date()` takes it, so that a date a
 // caller builds from `Date()` and a limit the loop waits for are on one scale. Everything of
-// RunLoop and Timer that depends on time goes through this file.
+// RunLoop and Timer that depends on time goes through this file, which moves to the virtual
+// clock together with `Date()` when the target has one.
 
 import FoundationEssentials
 import Glibc

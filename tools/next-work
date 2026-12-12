@@ -11,7 +11,8 @@ BACKLOG.md holds only live work. A line is `- [ ] <kind> <id> [after=<id>,...] -
 with kind one of area, baseline, fix, fuzz, app; a stuck one is
 `- [!] <kind> <id> [after=...] -- <goal> -- stuck: <reason>` (the planner decides what follows).
 A finished item has no line, so an after= id is satisfied once its line is gone. A `[x]` line
-left by hand counts as gone. Every other line of the file is ignored."""
+left by hand counts as gone. Every other line of the file is ignored here; tools/lint-integrity
+(check 9) fails for a `[x]` line and for an item line not of this form."""
 import json
 import os
 import re

@@ -968,21 +968,21 @@ the fourth run neither U+0000 in a string-taking member (F8) nor a byte 0x80 to 
 string (`f11_init_domain_high`, `f11_class_domain_high`) ended it.
 
 - F3. `NSURL.fileURL(withPath: "")`, the class method whose result is declared `URL` (probe
-  `f3_class_empty`, removed). The host reported no exception text. Precondition: the path is not
+  `f3_class_empty`, removed). Precondition: the path is not
   empty, as D8 requires. Bounded by `f3_init_empty` (one step short: the initializer on the same
   path, which gives the object without handing it out as a `URL`), `f3_empty_not_directory` and
   `f3_empty_directory` (the initializers with `isDirectory:`, which return), and `f3_class_dot`
   (the nearest other input, `.`).
 - G3. The property `fileSystemRepresentation` of `NSURL(string: "file:///nashi/a%00b")` (probe
-  `g3_property_file_nul_escape`, removed): an `NSInvalidArgumentException` saying the conversion
-  failed. Precondition: the URL's path converts to a file system representation, that is,
+  `g3_property_file_nul_escape`, removed): an `NSInvalidArgumentException`.
+  Precondition: the URL's path converts to a file system representation, that is,
   `getFileSystemRepresentation(_:maxLength:)` with room enough answers `true` (S6 states the same
   of [CF]). Bounded by `g3_get_file_nul_escape` (the same receiver through the method, which
   answers `false`), `g3_property_file_nul_escape_path` (one step short: the decoded path of the
   receiver) and `g3_property_file_soh_escape` (the nearest other input, `%01`).
 - X2. `NSURL(scheme: "http", host: "example.com", path: "")` and the same with `path: "a"`
-  (probes `x2_empty_path` and `x2_path_no_slash`, removed): an `NSInvalidArgumentException`
-  saying the path is not absolute. Precondition: the path starts with `/`. The call is the
+  (probes `x2_empty_path` and `x2_path_no_slash`, removed): an `NSInvalidArgumentException`.
+  Precondition: the path starts with `/`. The call is the
   probe's first step, so nothing lies one step short; bounded by the nearest absolute paths,
   `x2_path_root` (`/`) and `x2_path_slash_a` (`/a`), and by `x2_basic`.
 

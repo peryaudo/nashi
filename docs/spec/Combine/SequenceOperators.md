@@ -2617,13 +2617,13 @@ No behavior is observed by the holdout alone.
 
 Oracle observations of the public probes that ended the oracle host's process (R64 of
 `.claude/agents/nashi-probe-author.md`). The probes were discarded; the probes named beside each
-case have goldens and bound it. Where the log of the run carried no fatal-error line, none is
-described.
+case have goldens and bound it. Only that the process ended is recorded (R66 of
+`.claude/agents/nashi-spec-author.md`).
 
 1. Making a `Publishers.Output` from a negative position.
    - Calls: `output(at:)`, `output(in:)` with a half-open range, `prefix(_:)`, and
      `Publishers.Output.init(upstream:range:)`. The process ended inside the call, before a
-     publisher was returned; the log has no fatal-error line.
+     publisher was returned.
    - Receiver and state: the logging publisher of the probes, to which nothing had subscribed (for
      the initializer it is the `upstream` argument).
    - Inputs recorded: the index -1; the range -1 up to 2, for the operator and for the
@@ -2640,7 +2640,7 @@ described.
      `Output_init_negative_lower_made`, `prefix_negative_made`, `prefix_negative_elements`. The
      `_elements` probes made the same call and went no further than the `_made` ones.
 2. `output(at:)` with one of the two greatest indices.
-   - Call: `output(at:)`. The process ended inside the call; the log has no fatal-error line.
+   - Call: `output(at:)`. The process ended inside the call.
    - Receiver and state: the logging publisher, to which nothing had subscribed.
    - Inputs recorded: the greatest `Int`, and the `Int` one below it.
    - Precondition: the index is at most the greatest `Int` less two. The pages state none; the
@@ -2656,7 +2656,7 @@ described.
      subscribed with two elements and an end).
 3. Subscribing to a `Publishers.Drop` whose count is negative.
    - Call: `subscribe(_:)` on the publisher (which reaches its `receive(subscriber:)`). The
-     process ended inside the call; the log has no fatal-error line.
+     process ended inside the call.
    - Receiver and state: the `Publishers.Drop` that `dropFirst(_:)` returned, and the one
      `Publishers.Drop.init(upstream:count:)` returned, over the logging publisher, with no earlier
      subscriber. Making either publisher does not end the process.
@@ -2675,9 +2675,7 @@ described.
      an unlimited request at subscription, and a first element. All ended at the subscription.
 4. An element or a completion before a subscription, for `prefix(while:)` and `tryPrefix(while:)`.
    - Calls: `receive(_:)` and `receive(completion:)`, with `.finished` and with a failure, on the
-     subscriber that the operator handed to its upstream. The log of each run has a fatal-error
-     line that reports an invalid state: for the element, a value received before a subscription;
-     for the two completions, a completion received before a subscription.
+     subscriber that the operator handed to its upstream.
    - Receiver and state: the subscriber `Publishers.PrefixWhile` or `Publishers.TryPrefixWhile`
      gave to the logging publisher in `receive(subscriber:)`, to which the upstream had not yet
      handed a subscription; the operator had one subscriber, which had received nothing.
