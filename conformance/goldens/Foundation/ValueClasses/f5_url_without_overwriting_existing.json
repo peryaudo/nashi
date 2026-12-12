@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ValueClasses/f5_url_without_overwriting_existing",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 516
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e945d2ed710a634611019a48b616832afd73fc3b4c5168d00ba07b36d47906"
+}

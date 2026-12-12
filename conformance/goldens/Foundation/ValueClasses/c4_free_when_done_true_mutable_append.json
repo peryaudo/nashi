@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/c4_free_when_done_true_mutable_append",
+  "records": [
+    {
+      "key": "length_before",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "length_after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4b98a436d3f3350873de527746d6390c9250defd1b03a698defc792ca69de47"
+}

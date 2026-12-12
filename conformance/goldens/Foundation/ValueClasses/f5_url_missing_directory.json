@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/f5_url_missing_directory",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9df86d68e95015073670397a9f5bb99a8c869d8bbd2afe086154b7560fb7ecd1"
+}

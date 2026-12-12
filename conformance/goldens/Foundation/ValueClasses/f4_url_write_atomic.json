@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f4_url_write_atomic",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f602b09e24cc1a87d64888a1972e35d1f229ee0da34b45f835a81766a0f82776"
+}

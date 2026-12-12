@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c4_bytes_no_copy_length_0",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8de3de5eb4e7ccf60cd0274cbb79b5d282f52215a2b10c1671471b5836c9a3"
+}

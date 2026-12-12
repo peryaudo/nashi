@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/f7_url_read_default_5",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [4, 3, 2, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e8443bf888691b5796282cc194e926d65f78f2866927f61ecc3d49a851b4152"
+}

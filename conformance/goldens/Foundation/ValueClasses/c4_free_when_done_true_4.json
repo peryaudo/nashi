@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/c4_free_when_done_true_4",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [20, 21, 22, 23]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdbd1fa1ebbff07e6dc04806e8b91863de1c73d985928167c945e33a0d86ca2a"
+}

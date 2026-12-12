@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f4_url_write_roundtrip",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10402cef4195178511b18392c662060738759d805222839b11bdfe9019463a04"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ValueClasses/f4_url_write_empty",
+  "records": [
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0155f96a954a409f3bbc73eeacd5152db8616a9b80d2cefc4863b1d0a88bd89e"
+}

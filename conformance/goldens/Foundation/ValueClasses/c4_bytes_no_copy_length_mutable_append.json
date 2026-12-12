@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ValueClasses/c4_bytes_no_copy_length_mutable_append",
+  "records": [
+    {
+      "key": "length_before",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "length_after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b830dc842fbab733a3c6185b068028ab62586380f29886271b5bf7c1fefda8a"
+}
