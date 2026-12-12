@@ -537,7 +537,7 @@ def check_baseline(root, prefix):
     module = prefix.split("/")[0]
     if module in package_targets(root):
         raise ConformError("--baseline is refused: %s has a target named %s, so %s is judged by the gate without --baseline "
-                           "(a baseline area is one whose module has no target there)" % (PACKAGE_FILE, module, prefix))
+                           "(--baseline is refused for a module that has a target there)" % (PACKAGE_FILE, module, prefix))
 
 
 def empty_counts():

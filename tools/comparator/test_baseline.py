@@ -244,7 +244,7 @@ class Refuses(Baseline):
             with self.subTest(target=target):
                 self.package(OTHER, target)
                 out = self.refused(REFUSED)
-                self.assertIn("M/A is judged by the gate without --baseline (a baseline area is one whose module has no target there)", out)
+                self.assertIn("M/A is judged by the gate without --baseline (--baseline is refused for a module that has a target there)", out)
 
     def test_it_is_refused_whatever_the_probes_would_say(self):
         self.package('.target(name: "M")')
