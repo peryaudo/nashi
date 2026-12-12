@@ -104,7 +104,11 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   swift-6.4.3-RELEASE, for the cases of Formatter.Context
   (Sources/Foundation/ValueTypes/Essentials/FormatterContext.swift);
   Sources/Foundation/CGFloat.swift at tag swift-6.4.3-RELEASE, for how
-  a CGFloat is encoded (Sources/Foundation/Number/CGFloat.swift).
+  a CGFloat is encoded (Sources/Foundation/Number/CGFloat.swift);
+  Sources/CoreFoundation/CFError.c at tag swift-6.4.3-RELEASE, for the
+  localized description, the description, the lookup of keys, the
+  equality and the hash of NSError
+  (Sources/Foundation/Error/NSError.swift).
   swift (https://github.com/swiftlang/swift), Copyright Apple Inc. and
   the Swift project authors. Apache License, Version 2.0, with the
   Runtime Library Exception (Apache-2.0 WITH Swift-exception).
@@ -129,7 +133,9 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (Sources/Foundation/Measurement/Measurement.swift);
   stdlib/public/Darwin/Foundation/NSError.swift of the same tag, for the
   bridging between Error and NSError, the default user info of an error
-  and the recovery attempter (Sources/Foundation/Error/ErrorBridging.swift).
+  and the recovery attempter (Sources/Foundation/Error/ErrorBridging.swift),
+  and for the default members of CustomNSError and RecoverableError
+  (Sources/Foundation/Error/NSError.swift).
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
   Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),

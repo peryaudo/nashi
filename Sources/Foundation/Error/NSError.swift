@@ -8,9 +8,12 @@
 // LocalizedError is not here: the target takes it from FoundationEssentials.
 //
 // How the localized description and `description` are put together, the order in which the keys
-// are looked up, equality and the hash follow Core Foundation's error as Apple publishes it
-// (swiftlang/swift-corelibs-foundation, Sources/CoreFoundation/CFError.c), which the oracle's
-// answers agree with.
+// are looked up, equality and the hash are adapted from Core Foundation's error as Apple
+// publishes it (swiftlang/swift-corelibs-foundation, swift-6.4.3-RELEASE,
+// Sources/CoreFoundation/CFError.c); the oracle's answers agree with it. The default members of
+// CustomNSError and RecoverableError are adapted from the Foundation overlay as Apple published
+// it (swiftlang/swift, swift-5.4-RELEASE, stdlib/public/Darwin/Foundation/NSError.swift). The
+// record of both is in THIRD_PARTY_NOTICES.md.
 //
 // A member here may be working on the object the Swift runtime makes of a Swift error, whose
 // class answers `domain`, `code` and the user info itself; they are read by their messages.
