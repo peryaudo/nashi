@@ -17,6 +17,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -74,6 +75,14 @@ def write(path, text, mode=None):
         os.chmod(path, mode)
 
 
+def scratch_env():
+    """Keep the enclosing flow's output and executable overrides out of the scratch repository."""
+    env = os.environ.copy()
+    for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM"):
+        env.pop(key, None)
+    return env
+
+
 class Scratch(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
@@ -115,16 +124,17 @@ class Scratch(unittest.TestCase):
 
     def flow(self, name, args):
         ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), name, json.dumps(args)], cwd=self.root,
-                             capture_output=True, text=True, timeout=120)
+                             env=scratch_env(), capture_output=True, text=True, timeout=120)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout.strip().splitlines()[-1])
 
     # -- the dispatcher, as a process
     def dispatch(self, *argv):
-        return subprocess.run([os.path.join(self.root, "tools/dispatch"), *argv], cwd=self.root, capture_output=True, text=True, timeout=60)
+        return subprocess.run([os.path.join(self.root, "tools/dispatch"), *argv], cwd=self.root, env=scratch_env(),
+                              capture_output=True, text=True, timeout=60)
 
     def start(self):
-        env = dict(os.environ, NASHI_DISPATCH_TICK_S="0.2", NASHI_DISPATCH_RETRY_HOLD_S="0.5")
+        env = dict(scratch_env(), NASHI_DISPATCH_TICK_S="0.2", NASHI_DISPATCH_RETRY_HOLD_S="0.5")
         self.daemon = subprocess.Popen([os.path.join(self.root, "tools/dispatch"), "run"], cwd=self.root, env=env,
                                        stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
 
@@ -156,7 +166,13 @@ ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
 
 class RunFlowTest(Scratch):
     def test_a_fix_item_lands_on_main_through_the_real_steps(self):
-        result = self.flow("fix", ARGS)
+        outer = os.path.join(self.root, "harness/state/runs/outer")
+        write(os.path.join(outer, "result.json"), '{"item":"outer"}\n')
+        with patch.dict(os.environ, NASHI_RUN_DIR=outer):
+            result = self.flow("fix", ARGS)
+        self.assertEqual(os.listdir(outer), ["result.json"])
+        with open(os.path.join(outer, "result.json")) as f:
+            self.assertEqual(json.load(f), {"item": "outer"})
         self.assertEqual(result["status"], "landed", result)
         self.assertEqual(git(self.root, "show", "--name-only", "--format=", "main").strip(), "Sources/demo.txt")
         self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
@@ -224,7 +240,8 @@ class RunFlowTest(Scratch):
 
     def test_a_bad_command_line_is_refused(self):
         for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})]):
-            ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, capture_output=True, text=True, timeout=60)
+            ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, env=scratch_env(),
+                                 capture_output=True, text=True, timeout=60)
             self.assertEqual(ran.returncode, 2, argv)
 
 
