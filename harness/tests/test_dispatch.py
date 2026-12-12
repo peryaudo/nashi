@@ -165,6 +165,16 @@ class RunFlowTest(Scratch):
         with open(os.path.join(self.root, "harness/state/runs/Foundation_Demo/result.json")) as f:
             self.assertEqual(json.load(f), result)
 
+    def test_what_the_judge_measured_is_in_the_log_of_the_run(self):
+        self.flow("fix", ARGS)
+        with open(os.path.join(self.root, "harness/state/runs/Foundation_Demo/log")) as f:
+            lines = f.read().splitlines()
+        measured = [line.split(" land ", 1)[1] for line in lines if " land {" in line]
+        self.assertEqual(len(measured), 1, lines)
+        self.assertIsInstance(json.loads(measured[0]), dict)
+        self.assertLess(lines.index([line for line in lines if " land {" in line][0]),
+                        max(i for i, line in enumerate(lines) if " shell end " in line))
+
     def test_the_schema_of_the_flow_reaches_the_agent(self):
         self.flow("fix", ARGS)
         argv = self.calls()[0]["argv"]

@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests of what tools/profiler counts for a loop since ADR-0101, run by `make check`: the worker
+sessions harness/agent-run starts (Claude Code's transcripts and Codex's rollout files) and the
+commands harness/run-flow runs itself (its log), each from files written here in the shape the
+programs write them (the Codex lines are cut from a rollout of codex-cli 0.177.1)."""
+import importlib.util
+import json
+import os
+import tempfile
+import unittest
+from importlib.machinery import SourceFileLoader
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ITEM = "Foundation/Demo"
+
+
+def load():
+    loader = SourceFileLoader("nashi_profiler", os.path.join(ROOT, "tools", "profiler"))
+    module = importlib.util.module_from_spec(importlib.util.spec_from_loader("nashi_profiler", loader))
+    loader.exec_module(module)
+    return module
+
+
+def stamp(second):
+    return "2026-12-12T20:%02d:%02d.000Z" % divmod(second, 60)
+
+
+def write(path, lines):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.writelines((line if isinstance(line, str) else json.dumps(line)) + "\n" for line in lines)
+
+
+def rollout(cwd, task, model="gpt-6.3-astra"):
+    """A Codex session: the task at 0 s, a request ending at 10 s that calls a build until 70 s, a
+    request ending at 80 s with the answer."""
+    usage = lambda n: {"input_tokens": 1000 * n, "cached_input_tokens": 600 * n, "cache_write_input_tokens": 0,
+                       "output_tokens": 50 * n, "reasoning_output_tokens": 0, "total_tokens": 1050 * n}
+    return [
+        {"timestamp": stamp(0), "type": "session_meta", "payload": {"id": "s1", "cwd": cwd}},
+        {"timestamp": stamp(0), "type": "response_item", "payload": {"type": "message", "role": "developer", "content": [{"type": "input_text", "text": "rules"}]}},
+        {"timestamp": stamp(0), "type": "response_item", "payload": {"type": "message", "role": "user", "content": [{"type": "input_text", "text": task}]}},
+        {"timestamp": stamp(10), "type": "response_item", "payload": {"type": "custom_tool_call", "call_id": "c1", "name": "exec",
+                                                                       "input": "text(await tools.exec_command({cmd:\"make build\"}))\n"}},
+        {"timestamp": stamp(10), "type": "token_usage_record", "payload": {"response_id": "r1", "model": model, "usage": usage(1)}},
+        {"timestamp": stamp(70), "type": "response_item", "payload": {"type": "custom_tool_call_output", "call_id": "c1", "output": []}},
+        {"timestamp": stamp(70), "type": "event_msg", "payload": {"type": "token_count", "info": {}}},
+        {"timestamp": stamp(80), "type": "response_item", "payload": {"type": "message", "role": "assistant", "content": []}},
+        {"timestamp": stamp(80), "type": "token_usage_record", "payload": {"response_id": "r2", "model": model, "usage": usage(2)}},
+        {"timestamp": stamp(80), "type": "event_msg", "payload": {"type": "task_complete"}},
+    ]
+
+
+TASK = "You work in the Nashi repository.\n\n# Your role (nashi-implementer)\n\nImplement.\n\n# Task\n\nDo the item.\nITEM: %s\n" % ITEM
+
+
+class Sources(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = os.path.realpath(self.tmp.name)
+        self.module = load()
+        self.module.ROOT = os.path.join(self.root, "repo")
+        os.makedirs(self.module.ROOT)
+        self.projects, self.codex, self.state = (os.path.join(self.root, name) for name in ("projects", "codex", "state"))
+        for directory in (self.projects, self.codex, self.state):
+            os.makedirs(directory)
+
+    def data(self):
+        profiler = object.__new__(self.module.Profiler)
+        profiler.projects, profiler.codex, profiler.state = self.projects, self.codex, self.state
+        profiler.agents, profiler.owners = {}, {}
+        profiler.lock = __import__("threading").Lock()
+        profiler.machine = type("Machine", (), {"average": lambda self, a, b: None, "series": lambda self: []})()
+        return profiler.data()
+
+    def loop(self):
+        loops = self.data()["loops"]
+        self.assertEqual([l["name"] for l in loops], [ITEM])
+        return loops[0]
+
+    def test_a_codex_session_of_a_role_is_counted_in_its_items_loop(self):
+        write(os.path.join(self.codex, "2026/12/12/rollout-a.jsonl"), rollout(self.module.ROOT, TASK))
+        loop = self.loop()
+        self.assertEqual(loop["times"]["llm"], 20)      # 0-10 s and 70-80 s
+        self.assertEqual(loop["times"]["build"], 60)    # make build, 10-70 s
+        self.assertEqual(loop["by_role"], {"nashi-implementer": 80})
+        row = loop["models"]["astra"]
+        self.assertEqual(row["requests"], 2)
+        self.assertEqual((row["input_tokens"], row["cache_read_input_tokens"], row["output_tokens"], row["cache_creation_input_tokens"]),
+                         (1200, 1800, 150, 0))
+        self.assertEqual(loop["expiries"], [])
+        # OpenAI's list prices of gpt-6.3-astra: $8 input, $0.40 cached input, $40 output per million.
+        cost = loop["by_cost"]["astra"]
+        self.assertAlmostEqual(cost["input"], 1200 * 8.0 / 1e6)
+        self.assertAlmostEqual(cost["cache_read"], 1800 * 0.40 / 1e6)
+        self.assertAlmostEqual(cost["output"], 150 * 40.0 / 1e6)
+        self.assertEqual((cost["cache_write"], cost["unpriced"]), (0, 0))
+
+    def test_a_request_above_272k_input_tokens_is_billed_at_the_long_context_row(self):
+        lines = rollout(self.module.ROOT, TASK)
+        lines[4]["payload"]["usage"].update(input_tokens=300_000, cached_input_tokens=100_000, cache_write_input_tokens=10_000, output_tokens=1000)
+        write(os.path.join(self.codex, "rollout-a.jsonl"), lines[:6])
+        cost = self.loop()["by_cost"]["astra"]
+        self.assertAlmostEqual(cost["input"], 190_000 * 16.0 / 1e6)
+        self.assertAlmostEqual(cost["cache_read"], 100_000 * 0.80 / 1e6)
+        self.assertAlmostEqual(cost["cache_write"], 10_000 * 20.0 / 1e6)
+        self.assertAlmostEqual(cost["output"], 1000 * 60.0 / 1e6)
+
+    def test_a_model_without_a_listed_price_is_counted_as_unpriced(self):
+        write(os.path.join(self.codex, "rollout-a.jsonl"), rollout(self.module.ROOT, TASK, model="gpt-9-nova"))
+        self.assertEqual(self.loop()["by_cost"]["other"]["unpriced"], 2)
+
+    def test_codex_sessions_of_other_places_and_without_a_role_are_left_out(self):
+        write(os.path.join(self.codex, "rollout-elsewhere.jsonl"), rollout(os.path.join(self.root, "other"), TASK))
+        write(os.path.join(self.codex, "rollout-by-hand.jsonl"), rollout(self.module.ROOT, "fix the thing\nITEM: %s\n" % ITEM))
+        write(os.path.join(self.codex, "rollout-no-item.jsonl"), rollout(self.module.ROOT, "# Your role (nashi-implementer)\n\ndo it\n"))
+        write(os.path.join(self.codex, "notes.jsonl"), rollout(self.module.ROOT, TASK))
+        self.assertEqual(self.data()["loops"], [])
+
+    def test_a_request_is_counted_once_however_often_the_file_is_read(self):
+        path = os.path.join(self.codex, "rollout-a.jsonl")
+        lines = rollout(self.module.ROOT, TASK)
+        write(path, lines + [lines[4]])  # the first request's record, repeated
+        self.assertEqual(self.loop()["models"]["astra"]["requests"], 2)
+
+    def test_the_commands_of_a_flow_are_counted_for_the_role_flow(self):
+        args = json.dumps({"id": ITEM, "kind": "fix", "goal": "g", "milestone": 4})
+        land = "harness/land %s" % ITEM
+        write(os.path.join(self.state, "runs/Foundation_Demo/log"), [
+            "%s run fix %s" % (stamp(0), args),
+            "%s phase Start" % stamp(0),
+            "%s shell start [.] bash -c 'cd \"$(harness/item start %s)\" && make build'" % (stamp(0), ITEM),
+            "%s shell end 100s exit 0 [.] bash -c 'cd \"$(harness/item start %s)\" && make build'" % (stamp(100), ITEM),
+            "%s agent implementer start" % stamp(100),
+            "%s agent implementer end 100s ok" % stamp(200),
+            "%s shell start [.worktrees/Foundation_Demo] harness/oracle-request --area %s" % (stamp(200), ITEM),
+            "%s shell end 50s exit 0 [.worktrees/Foundation_Demo] harness/oracle-request --area %s" % (stamp(250), ITEM),
+            "%s shell start [.] %s" % (stamp(300), land),
+            "%s land %s" % (stamp(700), json.dumps({"build_s": 100, "unit_s": 200, "lint_s": 50, "probes_s": 50})),
+            "%s shell end 400s exit 0 [.] %s" % (stamp(700), land),
+            "%s result {\"status\": \"landed\"}" % stamp(700),
+        ])
+        loop = self.loop()
+        self.assertEqual(loop["times"]["build"], 100 + 100)   # the first build, and a quarter of the landing
+        self.assertEqual(loop["times"]["test"], 300)
+        self.assertEqual(loop["times"]["oracle"], 50)
+        self.assertEqual(loop["times"]["llm"], 0)
+        self.assertEqual(loop["by_role"], {"flow": 550})
+
+    def test_a_run_moved_to_the_history_is_still_counted_once(self):
+        args = json.dumps({"id": ITEM, "kind": "fix", "goal": "g", "milestone": 4})
+        write(os.path.join(self.state, "history/Foundation_Demo.17/log"), [
+            "%s run fix %s" % (stamp(0), args),
+            "%s shell start [.] make build" % stamp(0),
+            "%s shell end 30s exit 0 [.] make build" % stamp(30),
+        ])
+        self.assertEqual(self.loop()["times"]["build"], 30)
+
+    def test_claude_and_codex_sessions_and_the_flow_of_one_item_are_one_loop(self):
+        write(os.path.join(self.codex, "rollout-a.jsonl"), rollout(self.module.ROOT, TASK))
+        write(os.path.join(self.state, "runs/Foundation_Demo/log"), [
+            "%s run fix %s" % (stamp(100), json.dumps({"id": ITEM})),
+            "%s shell start [.] make build" % stamp(100),
+            "%s shell end 20s exit 0 [.] make build" % stamp(120),
+        ])
+        write(os.path.join(self.projects, "s-review.jsonl"), [
+            {"type": "agent-setting", "agentSetting": "nashi-reviewer", "sessionId": "s"},
+            {"type": "user", "timestamp": stamp(130), "message": {"role": "user", "content": "Review the item's diff.\nITEM: %s" % ITEM}},
+            {"type": "assistant", "timestamp": stamp(140), "message": {"id": "m1", "model": "claude-opus-5-5", "content": [],
+                                                                         "usage": {"input_tokens": 10, "output_tokens": 5}}},
+        ])
+        write(os.path.join(self.projects, "s-console.jsonl"), [
+            {"type": "agent-setting", "agentSetting": "nashi-supervisor", "sessionId": "c"},
+            {"type": "user", "timestamp": stamp(0), "message": {"role": "user", "content": "Start."}},
+            {"type": "assistant", "timestamp": stamp(5), "message": {"id": "m0", "model": "claude-opus-5-5", "content": [], "usage": {"input_tokens": 1, "output_tokens": 1}}},
+        ])
+        data = self.data()
+        self.assertEqual([l["name"] for l in data["loops"]], [ITEM])
+        loop = data["loops"][0]
+        self.assertEqual(loop["by_role"], {"nashi-implementer": 80, "flow": 20, "nashi-reviewer": 10})
+        self.assertEqual(sorted(loop["models"]), ["astra", "opus"])
+        self.assertEqual(data["supervisor"]["by_role"], {"supervisor": 5})
+
+
+if __name__ == "__main__":
+    unittest.main()

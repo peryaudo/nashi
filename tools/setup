@@ -18,6 +18,7 @@ else
 fi
 command -v claude >/dev/null || miss "the claude command"
 command -v node >/dev/null || miss "node (harness/run-flow runs the flows with it)"
+command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"
 if [ -f "$HOME/.nashi.env" ]; then
   [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"
 else

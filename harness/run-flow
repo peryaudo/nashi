@@ -125,6 +125,12 @@ function shell({ name: step, dir, command }) {
       fs.closeSync(out)
       const lines = fs.readFileSync(file, 'utf8').trimEnd().split('\n')
       const json = [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
+      // What the judge measured and wrote goes on with the run: the item's worktree is removed when it ends.
+      try {
+        const said = JSON.parse(json)
+        if (said.phases) note(`land ${JSON.stringify(said.phases)}`)
+        if (typeof said.output === 'string' && fs.statSync(said.output).isFile()) fs.copyFileSync(said.output, file.replace(/\.out$/, '.judge.out'))
+      } catch {}
       note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
       resolve({ exit, json, tail: lines.slice(-20).join('\n') })
     }
