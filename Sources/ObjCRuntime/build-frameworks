@@ -55,7 +55,9 @@ module whose name the directory below its Sources/ carries, together with Nashi'
 that module: <third-party>/<name>/Sources/<Module>/**/*.swift, where <Module> is Foundation,
 FoundationEssentials or FoundationInternationalization, and, where it is Foundation, **/*.m, which
 name the headers Foundation's parts share by their path below <foundation>
-(#import "Bridge/Collections.h"). A file there that is compiled into nothing fails the build.
+(#import "Bridge/Collections.h"). A file there that is compiled into nothing fails the build. The
+same holds for <third-party>/swift-foundation/Sources/Foundation: what Nashi's changes
+to swift-foundation add for the module Foundation.
 
 <foundation> is the directory of Foundation's parts, by default Sources/Foundation. With
 --value-types the value types are not built: the modules, the libraries and the C modules of them
@@ -139,7 +141,8 @@ VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Internationalization")}
 # The directories below <third-party> that hold code derived from another project, one for each
 # source repository, and the modules their sources are compiled into (derived_sources).
-DERIVED_DIRECTORIES = ("icu", "swift-corelibs-foundation", "swift-overlay", "ucd")
+DERIVED_DIRECTORIES = ("icu", "llvm-project", "swift-corelibs-foundation", "swift-overlay", "ucd")
+# Of swift-foundation, whose other sources are those of the value types, only Sources/Foundation is.
 DERIVED_MODULES = ("Foundation", "FoundationEssentials", "FoundationInternationalization")
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # Nashi's sources that are compiled into FoundationEssentials (value_type_steps), as directories
@@ -442,13 +445,13 @@ def tree_files(top, suffix=""):
 
 
 def derived_sources(third_party):
-    """The sources of the directories of DERIVED_DIRECTORIES by the module of DERIVED_MODULES they
-    are compiled into. Anything else below the Sources/ of one is an error: it would be left out
-    unseen."""
+    """The sources of the directories of DERIVED_DIRECTORIES, and those of swift-foundation for
+    Foundation, by the module of DERIVED_MODULES they are compiled into. Anything else below the
+    Sources/ of one is an error: it would be left out unseen."""
     found = {module: [] for module in DERIVED_MODULES}
-    for name in DERIVED_DIRECTORIES:
-        top = os.path.join(third_party, name, "Sources")
-        for relative in tree_files(top):
+    listed = [(os.path.join(third_party, name, "Sources"), None) for name in DERIVED_DIRECTORIES]
+    for top, only in listed + [(os.path.join(third_party, "swift-foundation", "Sources"), "Foundation")]:
+        for relative in tree_files(top) if only is None else [os.path.join(only, name) for name in tree_files(os.path.join(top, only))]:
             module = relative.split(os.sep)[0]
             if module not in found or not relative.endswith((".swift", ".m") if module == "Foundation" else ".swift"):
                 raise Failed("%s is no *.swift file below the directory of a module (%s), nor a *.m file below that of Foundation"

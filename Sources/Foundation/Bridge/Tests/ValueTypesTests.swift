@@ -123,7 +123,7 @@ final class ValueTypesTests: XCTestCase {
             var repositories: [Repository]
         }
         let pins = try JSONDecoder().decode(Pins.self, from: Data(contentsOf: repository.appendingPathComponent("toolchain/PINS.json")))
-        for name in ["swift-foundation", "swift-collections", "swift-corelibs-foundation"] {
+        for name in ["swift-foundation", "swift-collections", "swift-corelibs-foundation", "llvm-project"] {
             let pin = try XCTUnwrap(pins.repositories.first { $0.name == name }, name)
             let version = try String(contentsOf: repository.appendingPathComponent("ThirdParty/\(name)/VERSION"), encoding: .utf8)
             let lines = version.split(separator: "\n").map(String.init)
@@ -150,7 +150,7 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertEqual(all, widened, file.path)
             asked += widened
         }
-        XCTAssertEqual(files, 298)
+        XCTAssertEqual(files, 300)
         XCTAssertEqual(asked, 15)
     }
 
@@ -291,14 +291,16 @@ final class ValueTypesTests: XCTestCase {
     /// The code derived from other projects is compiled into the module its directory names: that
     /// of ThirdParty/icu into FoundationInternationalization, where Nashi's own sources and it use
     /// each other, and that of ThirdParty/ucd into Foundation, with its Objective-C sources, which
-    /// reach the headers of Foundation's parts.
+    /// reach the headers of Foundation's parts; of ThirdParty/swift-foundation, the sources below
+    /// the directory Foundation, which reach those of Foundation's parts.
     func testDerivedCodeIsCompiledIntoTheModuleItsDirectoryNames() throws {
         let stand = try StandIn(name: "derived")
         try "func nashiSupport() -> Int { 40 }\npublic func derivedInternational() -> Int { derivedRule() }\n"
             .write(to: stand.foundation.appendingPathComponent("Calendar/Internationalization/Support.swift"), atomically: true, encoding: .utf8)
         try "func derivedRule() -> Int { nashiSupport() + 2 }\n".write(to: stand.derivedInternational, atomically: true, encoding: .utf8)
         try "let derivedTable: [UInt16] = [5, 6, 7]\n".write(to: stand.derivedFoundation, atomically: true, encoding: .utf8)
-        try "public func derivedEntry() -> UInt16 { derivedTable[2] }\n"
+        try "func changeOffset() -> Int { Int(derivedTable[0]) }\n".write(to: stand.swiftFoundation, atomically: true, encoding: .utf8)
+        try "public func derivedEntry() -> UInt16 { derivedTable[2] }\npublic func changeEntry() -> Int { changeOffset() + 4 }\n"
             .write(to: stand.foundation.appendingPathComponent("Root/Entry.swift"), atomically: true, encoding: .utf8)
         try "int stand_derived_one(void);\nint stand_derived_two(void);\n#define STAND_SHARED 30\n"
             .write(to: stand.foundation.appendingPathComponent("Root/Shared.h"), atomically: true, encoding: .utf8)
@@ -313,7 +315,7 @@ final class ValueTypesTests: XCTestCase {
         try "__attribute__((visibility(\"default\"))) int stand_in_unused(void);\n"
             .write(to: stand.foundation.appendingPathComponent("Root/include/Foundation/Stand.h"), atomically: true, encoding: .utf8)
         try stand.build()
-        XCTAssertEqual(try clientAnswer(of: stand.out, printing: "derivedInternational(), derivedEntry(), stand_in_unused()", in: stand.top), "42 7 34\n")
+        XCTAssertEqual(try clientAnswer(of: stand.out, printing: "derivedInternational(), derivedEntry(), changeEntry(), stand_in_unused()", in: stand.top), "42 7 9 34\n")
     }
 
     /// What lies below the sources of a directory of derived code and is compiled into nothing
@@ -334,6 +336,10 @@ final class ValueTypesTests: XCTestCase {
             try refused("\(file.path) is no *.swift file below the directory of a module")
             try FileManager.default.removeItem(at: file)
         }
+        let header = stand.swiftFoundation.deletingLastPathComponent().appendingPathComponent("Table.h")
+        try "\n".write(to: header, atomically: true, encoding: .utf8)
+        try refused("\(header.path) is no *.swift file below the directory of a module")
+        try FileManager.default.removeItem(at: header)
         let linked = sources.appendingPathComponent("Foundation/Linked.swift")
         try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: stand.derivedFoundation)
         try refused("Linked.swift is neither a regular file nor a directory")
@@ -408,6 +414,7 @@ private final class StandIn {
     var essentials: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/FoundationEssentials/Inner/Essential.swift") }
     var derivedInternational: URL { thirdParty.appendingPathComponent("icu/Sources/FoundationInternationalization/Rules.swift") }
     var derivedFoundation: URL { thirdParty.appendingPathComponent("ucd/Sources/Foundation/Table.swift") }
+    var swiftFoundation: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/Foundation/Change.swift") }
     var shimHeader: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/_FoundationCShims/include/three.h") }
 
     init(name: String) throws {
@@ -424,6 +431,8 @@ private final class StandIn {
              "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
             (derivedInternational, "let derivedRuleCount = 1\n"),
             (derivedFoundation, "let derivedTableCount = 1\n"),
+            (swiftFoundation, "let changeCount = 1\n"),
+            (thirdParty.appendingPathComponent("llvm-project/Sources/Foundation/Bounds.swift"), "let derivedBoundCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-corelibs-foundation/Sources/Foundation/Text.swift"), "let derivedTextCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-overlay/Sources/Foundation/Bridged.swift"), "let derivedBridgeCount = 1\n"),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation

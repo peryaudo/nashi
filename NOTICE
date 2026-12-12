@@ -108,27 +108,16 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   and the recovery attempter (Sources/Foundation/Error/ErrorBridging.swift),
   and for the default members of CustomNSError and RecoverableError
   (Sources/Foundation/Error/NSError.swift).
-  llvm-project (https://github.com/swiftlang/llvm-project), part of the
-  LLVM Project, Copyright the LLVM Project contributors. Apache License,
-  Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
-  https://llvm.org/LICENSE.txt.
-  lldb/source/Plugins/Language/ObjC/NSString.cpp and
-  lldb/source/Plugins/Language/ObjC/Cocoa.cpp at tag swift-6.4.3-RELEASE,
-  for which numbers and strings are held in a tagged pointer
-  (Sources/Foundation/Notification/ObjectIdentity.swift).
   swift-foundation, the vendored release named above (ThirdParty/
   swift-foundation/), Apache-2.0 WITH Swift-exception.
-  Sources/FoundationEssentials/String/String+Path.swift, for the
-  characters a path extension may not hold (Sources/Foundation/String/
-  StringPaths.swift); Sources/FoundationEssentials/Data/Data+Bridging.swift,
-  for the conversion between Data and NSData (Sources/Foundation/Data/
-  NSData.swift); Sources/FoundationEssentials/String/String+Internals.swift,
+  Sources/FoundationEssentials/String/String+Internals.swift,
   for the order of combining marks in a decomposition (Sources/Foundation/
   String/StringNormalization.swift); Sources/FoundationEssentials/Date.swift,
   for the bridging of Date (Sources/Foundation/Date/DateBridging.swift).
 
 Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/,
-ThirdParty/swift-corelibs-foundation/ and ThirdParty/swift-overlay/:
+ThirdParty/swift-corelibs-foundation/, ThirdParty/swift-overlay/,
+ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   swift-corelibs-foundation
   (https://github.com/swiftlang/swift-corelibs-foundation),
   Copyright Apple Inc. and the Swift project authors. Apache License,
@@ -176,6 +165,26 @@ ThirdParty/swift-corelibs-foundation/ and ThirdParty/swift-overlay/:
   (StringCodeUnits.swift of the same directory); and
   stdlib/public/Darwin/Foundation/Data.swift, for the conversion between
   Data and NSData (DataBridging.swift of the same directory).
+
+  swift-foundation (https://github.com/swiftlang/swift-foundation), the
+  vendored release named above, Apache-2.0 WITH Swift-exception; its text
+  is in ThirdParty/swift-foundation/LICENSE.md.
+  Sources/FoundationEssentials/Data/Data+Bridging.swift, for the object a
+  Data converts to and the value taken back from it
+  (ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift);
+  and Sources/FoundationEssentials/String/String+Path.swift, for the
+  extension of a path, the characters it may not hold, and appending a
+  component (PathStrings.swift of the same directory).
+
+  llvm-project (https://github.com/swiftlang/llvm-project), part of the
+  LLVM Project, Copyright the LLVM Project contributors. Apache License,
+  Version 2.0, with the LLVM Exceptions (Apache-2.0 WITH LLVM-exception),
+  https://llvm.org/LICENSE.txt; its text is in
+  ThirdParty/llvm-project/LICENSE. At tag swift-6.4.3-RELEASE:
+  lldb/source/Plugins/Language/ObjC/NSString.cpp and
+  lldb/source/Plugins/Language/ObjC/Cocoa.cpp, for which numbers and
+  strings are held in a tagged pointer (ThirdParty/llvm-project/Sources/
+  Foundation/TaggedPointerBounds.swift).
 
   Unicode Character Database (UnicodeData.txt,
   https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt; the

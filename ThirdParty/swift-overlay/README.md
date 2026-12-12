@@ -35,6 +35,7 @@ In `Sources/Foundation/Notification/`, `NSNotification.swift`: the protocol `Ref
 and the class `NSNotification`; and `ObjectIdentity.swift`, whose `isSameObject` compares the objects
 of two notifications.
 
-In `Sources/Foundation/Data/NSData.swift`, the classes `NSData` and `NSMutableData`. That file also
-holds the object a `Data` converts to and the value taken back from it, which `DataBridging.swift`
-uses and which are adapted from swift-foundation, not from the overlay.
+In `Sources/Foundation/Data/NSData.swift`, the classes `NSData` and `NSMutableData`. The object a
+`Data` converts to and the value taken back from it, which `DataBridging.swift` uses, are adapted
+from swift-foundation, not from the overlay, and are in
+`ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`.

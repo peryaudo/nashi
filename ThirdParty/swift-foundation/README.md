@@ -306,3 +306,38 @@ made of it, such as the underlying error of a failed read or write, has the POSI
 number of the error, as on iOS (`Error/ErrorCodes+POSIX.swift`; `Foundation/ValueClasses`, F4 to F6).
 
 Files changed: `Sources/FoundationEssentials/Error/ErrorCodes+POSIX.swift`.
+
+### `data-reference-object`
+
+The object a `Data` converts to and the value taken back from it, for Nashi's module `Foundation`:
+`DataReference.swift` is written from `Sources/FoundationEssentials/Data/Data+Bridging.swift`
+(`__NSSwiftData`, `__DataStorage.bridgedReference(_:)`, `Data._bridgeToObjectiveCImpl()`,
+`Data._bridgeFromObjectiveCAdoptingNativeStorageOf(_:)`), which upstream compiles in Apple's
+framework build only and which stays as upstream has it. It reads the storage through the `package`
+members of `data-nashi-bridging`. `Sources/ObjCRuntime/build-frameworks` compiles
+`Sources/Foundation/` into the module `Foundation`, together with Nashi's own sources of it, and not
+into the modules of the value types; the files there are under this project's license.
+`THIRD_PARTY_NOTICES.md` records this one under the row swift-foundation (Data+Bridging).
+
+The class `NSData` is Nashi's own, in `Sources/Foundation/Data/NSData.swift` of the repository.
+
+Files changed: none.
+
+Files added: `Sources/Foundation/DataReference.swift`.
+
+### `path-strings`
+
+What the extension of a path is, the characters it may not hold, and how a component is appended to
+a path, for the path members of `NSString`: `PathStrings.swift` is written from
+`Sources/FoundationEssentials/String/String+Path.swift` (`invalidExtensionScalars`,
+`validatePathExtension(_:)`, `pathExtension`, `_appendingPathComponent(_:)`,
+`_standardizingSlashes`), whose own members are not visible outside their module and which stays as
+upstream has it. It is compiled into `Foundation`, as `DataReference.swift` is, and recorded under the
+row swift-foundation (String+Path).
+
+The other path members are Nashi's own, in `Sources/Foundation/String/StringPaths.swift` of the
+repository.
+
+Files changed: none.
+
+Files added: `Sources/Foundation/PathStrings.swift`.

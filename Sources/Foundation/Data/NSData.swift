@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The classes NSData and NSMutableData, the deallocator `virtualMemory` and the object a Data
-// converts to. The members are those of
+// The classes NSData and NSMutableData and the deallocator `virtualMemory`. The members are those of
 // https://developer.apple.com/documentation/foundation/nsdata,
 // https://developer.apple.com/documentation/foundation/nsmutabledata and the pages of the
 // members, with the selectors of the Objective-C side of the same pages; they answer as
@@ -8,10 +7,10 @@
 // The members that take a block have no selector, as in NSDictionary, nor have those that take a
 // URL, which has no class to stand for it in Objective-C here. What reads, writes, searches and
 // encodes is the value type's. `description` and `debugDescription` are added in DataSupport.m.
-// The object a Data converts to and the value taken back from it are adapted from
-// swiftlang/swift-foundation, Sources/FoundationEssentials/Data/Data+Bridging.swift (the vendored
-// release). The conformance to _ObjectiveCBridgeable, which uses both, and `init(referencing:)` are
-// in ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift.
+// The object a Data converts to and the value taken back from it are in
+// ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift; the conformance to
+// _ObjectiveCBridgeable, which uses both, and `init(referencing:)` are in
+// ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift.
 
 import ObjectiveC
 import FoundationEssentials
@@ -621,36 +620,6 @@ open class NSMutableData: NSData {
     }
 }
 
-/// The object a Data that is not held inline converts to: it holds the value, and with it the
-/// value's storage, and answers with the bytes of the value's range (Data+Bridging.swift).
-internal final class __NSSwiftData: NSData {
-    let value: Data
-    let storage: Data._BridgedStorage
-
-    init(value: Data, storage: Data._BridgedStorage) {
-        self.value = value
-        self.storage = storage
-        super.init()
-    }
-
-    required init?(coder: NSCoder) {
-        nashiUnimplemented("NSData.init(coder:)")
-    }
-
-    override var length: Int {
-        storage.range.count
-    }
-
-    override var bytes: UnsafeRawPointer {
-        storage.base!.advanced(by: storage.range.lowerBound)
-    }
-
-    /// Itself, unless the storage was made with the deallocator `.none`.
-    override func copy(with zone: NSZone? = nil) -> Any {
-        storage.copyWillRetain ? self : NSData(bytes: bytes, length: length)
-    }
-}
-
 extension Data.Deallocator {
     /// The memory of the Mach virtual-memory calls, which the target does not have: the value
     /// exists, and giving memory back with it is not implemented.
@@ -658,30 +627,5 @@ extension Data.Deallocator {
         .custom { _, _ in
             nashiUnimplemented("Data.Deallocator.virtualMemory")
         }
-    }
-}
-
-extension Data {
-    /// Shared by every empty value, as the framework's empty NSData is.
-    private static let emptyReference = NSData()
-
-    /// The object this value converts to.
-    internal func bridgedReference() -> NSData {
-        if isEmpty {
-            return Data.emptyReference
-        }
-        if let storage = _bridgedStorage {
-            return __NSSwiftData(value: self, storage: storage)
-        }
-        return withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
-    }
-
-    /// The value back from the object of one, nil for any other object: the value itself when its
-    /// range starts at 0 and a copy of the bytes otherwise, so that the result starts at index 0.
-    internal init?(adoptingStorageOf object: NSData) {
-        guard let swift = object as? __NSSwiftData else {
-            return nil
-        }
-        self = swift.storage.range.lowerBound == 0 ? swift.value : Data(swift.value)
     }
 }

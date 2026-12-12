@@ -11,8 +11,9 @@
 // NSData in `stdlib/public/Darwin/Foundation/Data.swift`. Changed by Nashi: a value that references
 // an object is the vendored Data over the bytes of the object's copy, which it holds; the object a
 // value converts to, and taking the value back from it, are `bridgedReference()` and
-// `init(adoptingStorageOf:)` of Sources/Foundation/Data/NSData.swift. What the conversions answer is
-// in docs/spec/Foundation/Data.md and docs/spec/Foundation/ValueClasses.md.
+// `init(adoptingStorageOf:)` of ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift.
+// What the conversions answer is in docs/spec/Foundation/Data.md and
+// docs/spec/Foundation/ValueClasses.md.
 
 import FoundationEssentials
 

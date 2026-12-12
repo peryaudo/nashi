@@ -272,7 +272,8 @@ Comparing [eq]
 
 `Sources/Foundation/Data/NSData.swift` and, for `Data.init(referencing:)`, the bridge and
 `_toCustomAnyHashable()`, which are adapted from [OV],
-`ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`. The 19 entries added to
+`ThirdParty/swift-overlay/Sources/Foundation/DataBridging.swift`; the object a `Data` converts to,
+adapted from [SF], is in `ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`. The 19 entries added to
 `api-docs` are these declarations; until 2026-12-08 every body was an unimplemented trap, and "How Nashi implements
 it" says what each does since.
 

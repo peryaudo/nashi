@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
 // Whether two objects are one object for a notification center and for the equality of
 // notifications (docs/spec/Foundation/NotificationCenter.md, D13): by identity, except that the
-// numbers and strings iOS holds in a tagged pointer compare as values. The bounds of those are
-// adapted from swiftlang/llvm-project at swift-6.4.3-RELEASE: the string lengths and the
-// alphabet from lldb/source/Plugins/Language/ObjC/NSString.cpp, the integer widths and the
-// four width bits from lldb/source/Plugins/Language/ObjC/Cocoa.cpp. The payload of 60 bits is
+// numbers and strings iOS holds in a tagged pointer compare as values. Which those are is in
+// ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift. The payload of 60 bits is
 // cited from runtime/objc-internal.h of apple-oss-distributions/objc4 (ThirdParty/objc4).
 
 import ObjectiveC
@@ -14,25 +12,19 @@ internal enum PointerHeldValue: Equatable {
     case integer(encoding: CChar, value: Int64)
     case text([UInt8])
 
-    private static let valueBits = 60 - 4
-    private static let alphabet = Array("eilotrm.apdnsIc ufkMShjTRxgC4013bDNvwyUL2O856P-B79AFKEWV_zGJ/HYX".utf8)
+    private static let payloadBits = 60
 
     init?(_ object: AnyObject) {
         if let number = object as? NSNumber {
             let encoding = number.objCType.pointee
-            let bound = Int64(1) << (PointerHeldValue.valueBits - 1)
-            guard !number.isBoolean, "csilq".utf8.contains(UInt8(bitPattern: encoding)),
-                  number.int64Value >= -bound, number.int64Value < bound else {
+            guard !number.isBoolean, TaggedPointerBounds.holdIntegers(encodedAs: encoding),
+                  TaggedPointerBounds.hold(number.int64Value, payloadBits: PointerHeldValue.payloadBits) else {
                 return nil
             }
             self = .integer(encoding: encoding, value: number.int64Value)
         } else if PointerHeldValue.isImmutableString(object), let string = object as? String {
             let text = Array(string.utf8)
-            let alphabet = PointerHeldValue.alphabet
-            guard text.allSatisfy({ $0 != 0 && $0 < 0x80 }),
-                  text.count <= 7
-                    || (text.count <= 9 && text.allSatisfy(alphabet.contains))
-                    || (text.count <= 11 && text.allSatisfy(alphabet[..<32].contains)) else {
+            guard TaggedPointerBounds.hold(text) else {
                 return nil
             }
             self = .text(text)
