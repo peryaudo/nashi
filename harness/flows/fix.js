@@ -57,7 +57,7 @@ function oraclePath(ran) {
 
 // One budget across the first area request, Work, review and landing retries.
 let repairsLeft = 2
-let lastOraclePath = args.initial ? oraclePath(args.initial.oracle) : undefined
+let lastOraclePaths = args.initial ? [oraclePath(args.initial.oracle)] : []
 const checkGoldens = phase => run(wt, 'tools/conform --goldens', phase, true)
 
 async function requireGoldens(phase, check) {
@@ -65,10 +65,12 @@ async function requireGoldens(phase, check) {
   if (check.exit === 0) return null
   // Only exit 1 reports missing goldens. Exit 2 means the tree could not be judged.
   if (check.exit !== 1 || !repairsLeft) return result('stuck', `tools/conform --goldens failed (exit ${check.exit}):\n${check.tail}`)
-  if (lastOraclePath === null) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
+  if (lastOraclePaths.includes(null)) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
 
   repairsLeft--
-  const source = lastOraclePath ? `Read the full oracle result (from the repository root): ${lastOraclePath}` : 'No oracle request has run yet.'
+  const source = lastOraclePaths.length
+    ? `Read the full oracle results (from the repository root):\n${lastOraclePaths.join('\n')}`
+    : 'No oracle request has run yet.'
   const repaired = await author(`Repair in place each unquarantined probe that crashed, timed out or did not build. Keep its id. Discard each quarantined probe from the request as directed below.
 Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.
 ${source}
@@ -80,7 +82,7 @@ ${check.output || check.tail}`, phase)
 async function requestGoldens(phase, areas = []) {
   if (!Array.isArray(areas) || !areas.every(a => typeof a === 'string' && /^[A-Za-z][A-Za-z0-9_]*\/[A-Za-z][A-Za-z0-9_]*$/.test(a))
       || new Set(areas).size !== areas.length) return result('stuck', 'invalid or duplicate oracle area from the probe author')
-  if (!areas.length) return requireGoldens(phase, await checkGoldens(phase))
+  const paths = []
   for (const area of areas) {
     const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase, true)
     if (!oracle) return result('stuck', 'the oracle run gave no answer')
@@ -89,11 +91,11 @@ async function requestGoldens(phase, areas = []) {
     // A parked item branch may predate the commit script. Use the root checkout's.
     const committed = await run(wt, `../../harness/commit-goldens ${milestone} ${area}`, phase)
     if (!committed || committed.exit !== 0) return result('stuck', `the goldens of ${area} could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
-    lastOraclePath = oraclePath(oracle)
-    const blocked = await requireGoldens(phase, await checkGoldens(phase))
-    if (blocked) return blocked
+    paths.push(oraclePath(oracle))
   }
-  return null
+  if (paths.length) lastOraclePaths = paths
+  // The check covers the whole tree, including every area in this batch.
+  return requireGoldens(phase, await checkGoldens(phase))
 }
 
 async function probes(findings, phase) {

@@ -246,11 +246,21 @@ class MissingGoldensTest(unittest.TestCase):
         self.assertEqual(result["status"], "stuck")
         self.assertIn("check 4", result["reason"])
 
-    def test_every_area_is_checked_and_the_outstanding_requests_can_finish(self):
+    def test_complete_batch_is_checked_once_after_all_commits_without_repair(self):
+        areas = [self.area, "Foundation/NSArray", "Foundation/NSDictionary"]
+        result, steps, _ = self.run_item("fix", [False], areas=areas)
+        batch = [step for area in areas for step in (ORACLE + area, COMMIT + "4 " + area)]
+        self.assertEqual(steps, [self.author] + batch + [CHECK] + self.finish)
+        self.assertEqual(result["status"], "landed")
+
+    def test_missing_golden_after_batch_repairs_only_the_requested_area(self):
         other = "Foundation/NSArray"
-        result, steps, _ = self.run_item("fix", [True, False, False], replies=[[self.area, other]])
-        self.assertEqual(steps, ([self.author] + self.request) * 2 +
-                         [ORACLE + other, COMMIT + "4 " + other, CHECK] + self.finish)
+        result, steps, prompts = self.run_item("fix", [True, False], replies=[[self.area, other], [self.area]])
+        self.assertEqual(steps, [self.author, ORACLE + self.area, COMMIT + "4 " + self.area,
+                                 ORACLE + other, COMMIT + "4 " + other, CHECK,
+                                 self.author] + self.request + self.finish)
+        for job in ("job-1", "job-2"):
+            self.assertIn("oracle/results/conformance/holdout/" + job + ".json", prompts[1])
         self.assertEqual(result["status"], "landed")
 
     def test_exit_zero_cannot_override_a_missing_golden(self):
