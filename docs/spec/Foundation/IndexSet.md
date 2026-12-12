@@ -634,6 +634,13 @@ encoding read it in its order, overlapping entries included.
   set -1..<0, `form_union_set_holding_negative_one`), and `IndexSet([5, 100])` with -1 is
   5..<6, -1..<0, 100..<101, equal with an equal hash to `[5, 100]` after `insert(-1)`
   (`equatable_insert_negative_one_against_union`).
+- `==` and `hash(into:)` on sets whose range lists differ while one holds -1: not yet observed
+  in full. Seven public probes (`equatable_negative_one_insert_against_*`,
+  `equatable_negative_one_union_against_insert_swapped`) record both operand orders, `!=`, hash
+  equality, ranges, members and counts for the differing range in the middle, last and first
+  (alone), for unequal numbers of ranges, for unequal counts and for equal counts with another
+  member. The implementation may not assume `==` compares the range lists until their goldens
+  state the rule; this paragraph is completed from them.
 - The four integer searches use the search of `contains(_:)` over the list as held: a range
   that holds the integer answers it; otherwise `integerGreaterThanOrEqualTo` answers the lower
   bound of the range where the search's lower end stopped and `integerLessThanOrEqualTo` the
