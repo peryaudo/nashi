@@ -962,3 +962,15 @@ Upstream's own code writes no lossy conversion, which the oracle records
 0x80 as U+00A0 where the simulator reads U+00C4, and its hand-off of Japanese EUC to ICU read
 no input as text on the target (memo, "Engines", and E15).
 `FoundationEssentials/String/StringProtocol+Essentials.swift`, `FoundationEssentials/String/String+IO.swift`.
+
+### `string-comparison-and-encoding`
+
+Nashi compiles two adaptations into the Foundation module. `StringUnlocalizedComparison.swift`
+uses `Sources/FoundationEssentials/String/String+Comparison.swift` and
+`Sources/FoundationEssentials/String/BidirectionalCollection.swift` for comparison and search
+without a locale. `StringPercentEncoding.swift` uses `Sources/FoundationEssentials/URL/URLEncoder.swift`
+and `Sources/FoundationEssentials/URL/URLParser.swift` for percent-encoding, decoding and URL
+character masks. Both are recorded under the row swift-foundation (String comparison).
+
+Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
+`Sources/Foundation/StringPercentEncoding.swift`.

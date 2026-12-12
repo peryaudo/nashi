@@ -25,7 +25,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-libdispatch | swift-6.4.3-RELEASE (commit 2017c8a7ed86a201604cec55cd648b725afadab5, `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | toolchain | https://github.com/swiftlang/swift-corelibs-libdispatch | The libdispatch of a Nashi process, a required library at run time: the target's `libswift_Concurrency.so` runs its jobs on it and loads it from its own directory. `toolchain/build` builds it for the host from the pinned checkout in `$NASHI_TOOLCHAIN_DIR`, unmodified, and copies `libdispatch.so` beside the target's libraries; no second one is built for the target (PROMPT.md §2.2 item 8, ADR-0031). Its headers (`dispatch/`, `os/`, with the generic `module.modulemap`) are placed in the compiler's `lib/swift`, and its Swift overlay, the module `Dispatch` with `libswiftDispatch.so` beside the target's libraries, is compiled for the target from a copy of the same commit with the patches of `toolchain/patches/swift-corelibs-libdispatch/` applied (modified: Objective-C object declarations of its shims follow `OS_OBJECT_USE_OBJC`, and the source types the libdispatch of Linux lacks are left out on the target) and linked against that `libdispatch.so` (`toolchain/README.md`, "The overlay of libdispatch"); the license is the one the checkout's `LICENSE` file states, Apache 2.0 with the Runtime Library Exception; neither its source nor the library is in the repository |
 | swift-foundation | swift-6.4.3-RELEASE | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/swiftlang/swift-foundation | The value types of the module `Foundation` (`Data`, `Date`, `URL`, `Locale`, `TimeZone`, `Calendar`, `JSONEncoder` and the rest; PROMPT.md §6.1, §2.2 item 8, ADR-0041): the sources of `FoundationEssentials`, `FoundationInternationalization` and `_FoundationCShims` at commit 5fa10afe2b806f979c8a888e8bdeef0b321bf33c, the commit of `toolchain/PINS.json`, built for the Nashi target by `Sources/ObjCRuntime/build-frameworks` as shared libraries of their own; what was taken, the files changed and the files Nashi added there, under its own Apache-2.0 or adapted from swift-foundation (the rows below), are recorded in `ThirdParty/swift-foundation/README.md`; `NOTICE.txt` there names the code upstream derived from others, and two files carry a license of their own, listed below |
 | swift-collections | 1.1.6 | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/apple/swift-collections | The collections `FoundationEssentials` is built on (the rope of `AttributedString`, ordered collections, the deque), as the one module `_FoundationCollections`, upstream's build for the toolchain; the sources of four modules at commit c11818f3cae0780656baa430b49e7f163f08dffd, the commit of `toolchain/PINS.json`, unchanged (`ThirdParty/swift-collections/README.md`); built by `Sources/ObjCRuntime/build-frameworks` as a shared library of its own |
-| swift-foundation-icu | as shipped in swift-toolchain 6.4.3 (swift-foundation-icu swift-6.4.3-RELEASE) | Unicode-3.0 | toolchain | The toolchain's `usr/lib/swift/linux/lib_FoundationICU.so` and `usr/lib/swift/_foundation_unicode` (upstream https://github.com/swiftlang/swift-foundation-icu) | ICU with its data, which `FoundationInternationalization` needs for locales, calendars, time zones and formatting, and which Nashi's `Foundation` uses to decode legacy property-list encodings (ADR-0134) and links for the transliteration, collation, boundaries, regular expressions, normalization, Shift JIS and localized numbers of the string members (`Sources/Foundation/String/StringICU.swift`); `Sources/ObjCRuntime/build-frameworks` copies the library and its headers from the official toolchain of the pinned release beside the libraries it builds, where a Nashi process loads it (PROMPT.md §2.2 item 8, ADR-0041); neither source nor library is in the repository |
+| swift-foundation-icu | as shipped in swift-toolchain 6.4.3 (swift-foundation-icu swift-6.4.3-RELEASE) | Unicode-3.0 | toolchain | The toolchain's `usr/lib/swift/linux/lib_FoundationICU.so` and `usr/lib/swift/_foundation_unicode` (upstream https://github.com/swiftlang/swift-foundation-icu) | ICU with its data, which `FoundationInternationalization` needs for locales, calendars, time zones and formatting, and which Nashi's `Foundation` uses to decode legacy property-list encodings (ADR-0134) and links for the transliteration, collation, boundaries, regular expressions, normalization and localized numbers of the string members (`ThirdParty/swift-corelibs-foundation/Sources/Foundation/StringICU.swift`); `Sources/ObjCRuntime/build-frameworks` copies the library and its headers from the official toolchain of the pinned release beside the libraries it builds, where a Nashi process loads it (PROMPT.md §2.2 item 8, ADR-0041); neither source nor library is in the repository |
 | swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c`, `CFUniChar.c` and `CFUnicodeDecomposition.c`; the folding, padding, normalization and localized format numbers of the String members from `CFString.c`, the comparison with a locale from `CFStringUtilities.c`, the transform identifiers from `CFStringTransform.c`, the Windows Latin 1 tables from `CFBuiltinConverters.c`, and the raw values of the enumeration options and transforms from `Sources/Foundation/NSString.swift` (ADR-0099) |
 | swift-foundation (String comparison) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The comparison and search of String without a locale, from `Sources/FoundationEssentials/String/String+Comparison.swift` and `Sources/FoundationEssentials/String/BidirectionalCollection.swift`; the percent-encoding and its URL masks, from `Sources/FoundationEssentials/URL/URLEncoder.swift` and `Sources/FoundationEssentials/URL/URLParser.swift` |
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0099) |
@@ -120,6 +120,8 @@ each upstream file, and say "Changed by Nashi"; its directory has the text of th
 without a row of a vendored kind holds recorded adaptations only. `tools/license-check` states the rules in full.
 
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUnicodeDecomposition.c`, `Sources/CoreFoundation/CFUniChar.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringMembers.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/Foundation/NSString.swift`, `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFUniChar.c`, `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFBuiltinConverters.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/StringICU.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFStringUtilities.c`, `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
 - `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringLocalizedFormat.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
@@ -154,6 +156,8 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
 - `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
+- `ThirdParty/swift-foundation/Sources/Foundation/StringUnlocalizedComparison.swift`: adapted from swift-foundation (String comparison): `Sources/FoundationEssentials/String/String+Comparison.swift`, `Sources/FoundationEssentials/String/BidirectionalCollection.swift`
+- `ThirdParty/swift-foundation/Sources/Foundation/StringPercentEncoding.swift`: adapted from swift-foundation (String comparison): `Sources/FoundationEssentials/URL/URLEncoder.swift`, `Sources/FoundationEssentials/URL/URLParser.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/StringNormalization.swift`: adapted from swift-foundation (String+Internals): `Sources/FoundationEssentials/String/String+Internals.swift`, `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/DateBridging.swift`: adapted from swift-foundation (Date): `Sources/FoundationEssentials/Date.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/URLComponentsBridging.swift`: adapted from swift-foundation (URLComponents): `Sources/FoundationEssentials/URL/URLComponents.swift`, `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`
@@ -211,13 +215,19 @@ swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH
 Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
 state; https://github.com/swiftlang/swift-corelibs-foundation, the files
-`Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c` and
-`Sources/CoreFoundation/CFUnicodeDecomposition.c`. Nothing of it is vendored or linked. Adapted from
+`Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`,
+`Sources/CoreFoundation/CFUnicodeDecomposition.c`, `Sources/CoreFoundation/CFStringUtilities.c`,
+`Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFBuiltinConverters.c` and
+`Sources/Foundation/NSString.swift`. Nothing of it is vendored or linked. Adapted from
 it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
 * `CFStringComparison.swift`: comparing and searching with options and the folding of a cluster of
   characters, from `CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale` and
   `__CFStringFoldCharacterClusterAtIndex`, and the order of its marks, from `CFUniCharPrioritySort`.
+* `CFStringMembers.swift` and `StringICU.swift` provide the options and transform constants,
+  padding, normalization, folding, localized comparison and number formatting, newline membership,
+  and Windows Latin 1 conversion. Turkic case folding in `CFStringComparison.swift` uses
+  `CFUniCharMapCaseTo` as its source.
 * `CFStringClusters.swift`: the range of a composed character sequence, from
   `CFStringGetRangeOfCharacterClusterAtIndex` and `_CFStringInlineBufferGetComposedRange`.
 * `CFStringCase.swift`: where a word begins when capitalizing and the
@@ -337,7 +347,8 @@ in Swift, in `ThirdParty/swift-overlay/Sources/Foundation/`, whose license text 
 
 swift-foundation, the row above, the vendored release. Adapted from it in
 `ThirdParty/swift-foundation/Sources/Foundation/`, as the changes `data-reference-object`,
-`path-strings`, `string-normalization`, `date-bridging`, `url-components-bridging` and `url-bridging` of
+`path-strings`, `string-normalization`, `date-bridging`, `url-components-bridging`,
+`url-bridging` and `string-comparison-and-encoding` of
 `ThirdParty/swift-foundation/README.md`:
 
 * `DataReference.swift`, from `Sources/FoundationEssentials/Data/Data+Bridging.swift`: the object a
@@ -352,6 +363,10 @@ swift-foundation, the row above, the vendored release. Adapted from it in
   component (`_appendingPathComponent(_:)`, `_standardizingSlashes`) or an extension
   (`appendingPathExtension(_:)`).
 
+* `StringUnlocalizedComparison.swift` implements comparison and search without a locale from
+  `String+Comparison.swift` and `BidirectionalCollection.swift`.
+* `StringPercentEncoding.swift` implements percent-encoding and decoding and URL character masks
+  from `URLEncoder.swift` and `URLParser.swift`.
 * `StringNormalization.swift`, from `_decomposed(_:as:into:nullTerminated:)` of
   `Sources/FoundationEssentials/String/String+Internals.swift` and `contains(_:)` of
   `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift`: the canonical decomposition of

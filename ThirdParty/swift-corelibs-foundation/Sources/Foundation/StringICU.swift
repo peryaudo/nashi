@@ -1,14 +1,14 @@
-// SPDX-License-Identifier: Apache-2.0
-// The parts of the string members that ICU does, each over UTF-16 code units: transliteration
-// (applyingTransform), boundaries of words and sentences (enumerateSubstrings), collation for a
-// comparison with a locale, regular expressions (the option regularExpression), normalization,
-// the pairwise composition of two characters, conversion to and from Shift JIS, and the number
-// formatter of a format string with a locale. Which ICU service each member uses, and how, follows
-// Core Foundation's sources in swiftlang/swift-corelibs-foundation (Sources/CoreFoundation/
-// CFStringTransform.c, CFStringUtilities.c, CFString.c), as the comments at each say; parts are
-// adapted from those files, Copyright Apple Inc. and the Swift project authors, Apache License
-// v2.0 with Runtime Library Exception, recorded in THIRD_PARTY_NOTICES.md. ICU is the library
-// swift-foundation's FoundationInternationalization uses (_FoundationICU).
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 1998-2019, Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// Adapted from swiftlang/swift-corelibs-foundation, tag swift-6.4.3-RELEASE,
+// `Sources/CoreFoundation/CFStringTransform.c`, `Sources/CoreFoundation/CFStringUtilities.c`
+// and `Sources/CoreFoundation/CFString.c`. Changed by Nashi to call the toolchain's
+// _FoundationICU from Swift over UTF-16 buffers for transforms, comparison, boundaries,
+// regular expressions, normalization and localized numbers.
 
 internal import _FoundationICU
 
@@ -292,13 +292,12 @@ enum ICU {
     // MARK: Normalization
 
     enum Form {
-        case nfd, nfc, nfkd, nfkc
+        case nfc, nfkd, nfkc
     }
 
     static func normalizer(_ form: Form) -> OpaquePointer? {
         var status = U_ZERO_ERROR
         switch form {
-        case .nfd: return swift_unorm2_getNFDInstance(&status)
         case .nfc: return swift_unorm2_getNFCInstance(&status)
         case .nfkd: return swift_unorm2_getNFKDInstance(&status)
         case .nfkc: return swift_unorm2_getNFKCInstance(&status)

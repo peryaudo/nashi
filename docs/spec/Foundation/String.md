@@ -667,9 +667,11 @@ resolves to there:
 - Already Nashi's: `init(format:_:)` and `init(format:arguments:)`
   (`Sources/Foundation/Bridge/StringFormat.swift`), and `CharacterSet` with `init()`,
   `init(charactersIn:)`, `whitespaces`, `whitespacesAndNewlines`, `decimalDigits`, `letters`
-  (`Foundation/NSString`, D74 of that memo).
+  (`Foundation/NSString`, D74 of that memo). Canonical decomposition
+  (`decomposedStringWithCanonicalMapping`) comes from
+  `ThirdParty/swift-foundation/Sources/Foundation/StringNormalization.swift` (Foundation/URL, N-E).
 - Declared and implemented by this item (`Sources/Foundation/String/StringProtocolMembers.swift`,
-  `CharacterSet.swift`):
+  `CharacterSet.swift`, `CFStringMembers.swift` and `StringPercentEncoding.swift`):
   - on `StringProtocol`: `components(separatedBy:)` with a `CharacterSet`,
     `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`,
     `rangeOfCharacter(from:options:range:)`, `padding(toLength:withPad:startingAt:)`,
@@ -677,7 +679,7 @@ resolves to there:
     `caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`,
     `commonPrefix(with:options:)`, `folding(options:locale:)`, `lengthOfBytes(using:)`,
     `maximumLengthOfBytes(using:)`, `canBeConverted(to:)`, `appending(_:)`,
-    `enumerateLines(invoking:)`, the four normalization properties,
+    `enumerateLines(invoking:)`, the other three normalization properties,
     `enumerateSubstrings(in:options:_:)`, `applyingTransform(_:reverse:)`;
   - on `String`: `init(format:locale:_:)`, `init(format:locale:arguments:)`;
   - `NSString.EnumerationOptions`, a struct conforming to `OptionSet`, `Sendable` and
@@ -728,7 +730,9 @@ no page of their own; api-docs cites the requirement of `RawRepresentable`.
 How the target's members work (2026-12-08). Each member works on the UTF-16 code units of the
 receiver, and its indexes are UTF-16 offsets from the receiver's start, as Apple's overlay of
 the string class has it (swiftlang/swift, `stdlib/public/Darwin/Foundation/NSStringAPI.swift`,
-release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY_NOTICES.md`.
+release 5.4); `THIRD_PARTY_NOTICES.md` records the sources. The shared comparison code,
+`CFStringMembers.swift` and `StringICU.swift` live under `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`.
+The unlocalized comparison and percent-encoding files live under `ThirdParty/swift-foundation/Sources/Foundation/`.
 
 - The string class's engines (`Foundation/NSString`): `components(separatedBy:)` with a set,
   `trimmingCharacters(in:)`, `replacingCharacters(in:with:)`, `rangeOfCharacter`,
@@ -745,9 +749,9 @@ release 5.4); the sources each part is adapted from are recorded in `THIRD_PARTY
 - ICU (`StringICU.swift`, linked from `_FoundationICU`): `applyingTransform` (each constant's
   raw value is its Core Foundation constant name and stands for the ICU identifier of
   `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
-  collator of a comparison with a locale (`__CompareTextDefault`), `regularExpression`, the four
-  normalization forms (each character with the marks after it normalized on its own, as
-  CFStringNormalize does), Shift JIS, and the numbers of a format with a locale
+  collator of a comparison with a locale (`__CompareTextDefault`), `regularExpression`, NFC, NFKC
+  and NFKD (each character with the marks after it normalized on its own, as
+  CFStringNormalize does), and the numbers of a format with a locale
   (`__CFStringFormatLocalizedNumber`).
 - Encodings: `lengthOfBytes`, `maximumLengthOfBytes` (the length in UTF-16 code units times 3
   for UTF-8, 2 for UTF-16, 4 for UTF-32, 6 for non-lossy ASCII, as

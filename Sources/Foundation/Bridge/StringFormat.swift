@@ -24,16 +24,6 @@ extension String {
         self = String.filled(format, from: arguments)
     }
 
-    // https://developer.apple.com/documentation/swift/string/init(format:locale:_:)
-    public init(format: String, locale: Locale?, _ arguments: any CVarArg...) {
-        self = String.filled(format, from: arguments, locale: locale)
-    }
-
-    // https://developer.apple.com/documentation/swift/string/init(format:locale:arguments:)
-    public init(format: String, locale: Locale?, arguments: [any CVarArg]) {
-        self = String.filled(format, from: arguments, locale: locale)
-    }
-
     /// The printf conversions that the C library formats, each from one argument.
     private static let conversionsOfC = Set("diouxXcsfFeEgGaAp".utf8)
 
@@ -209,7 +199,7 @@ extension String {
 
     /// The integer a variable argument list holds in `word`, narrowed to the size the length
     /// modifier names and extended by its sign when `signed`.
-    private static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
+    static func integer(signed: Bool, modifier: [UInt8], word: Int) -> Int64 {
         if modifier == Array("hh".utf8) {
             return signed ? Int64(Int8(truncatingIfNeeded: word)) : Int64(UInt8(truncatingIfNeeded: word))
         } else if modifier == Array("h".utf8) {

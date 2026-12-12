@@ -84,7 +84,7 @@ struct ComparisonFlags {
     var backwards = false
     var anchored = false
     /// The case of a Turkish or Azerbaijani locale: capital I folds to dotless small i, and
-    /// capital I with dot above to small i (CFUniCharMapCaseTo in CFUniChar.c).
+    /// capital I with dot above to small i (CFStringComparison.swift).
     var turkic = false
 
     /// `regularExpression` belongs to the area of regular expressions

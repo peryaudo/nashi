@@ -1,18 +1,14 @@
-// SPDX-License-Identifier: Apache-2.0
-// The comparison of compare(_:options:range:locale:) and the search of range(of:options:range:locale:)
-// without a locale. The oracle orders "\u{E4}" after "z" and U+1F600 after U+FF5E under `literal`,
-// and finds neither a mark alone nor one person of a joined emoji (docs/spec/Foundation/String.md,
-// compare_locale, compare_non_bmp, range_partial_grapheme, range_zwj_sequence), which the string
-// class, folding decomposed characters and comparing code units, does not give; swift-foundation's
-// Substring._unlocalizedCompare(other:options:) and Substring._range(of:options:) do: without
-// options, characters (Swift's String order); with `literal`, Unicode scalars one by one; under
-// the other options, elements folded where two differ. This file adapts those functions, _compare
-// and _range of FoundationEssentials/String/String+Comparison.swift and _range(of:anchored:backwards:)
-// of FoundationEssentials/String/BidirectionalCollection.swift in swiftlang/swift-foundation (tag
-// swift-6.4.3-RELEASE), Copyright Apple Inc. and the Swift project authors, Apache License v2.0
-// with Runtime Library Exception; the record is in THIRD_PARTY_NOTICES.md. The foldings the
-// framework build takes from Core Foundation are the string class's (StringComparison.swift,
-// StringWidthTable.swift).
+// SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
+// Copyright (c) 2023 Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See https://swift.org/LICENSE.txt for license information
+// See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
+// Adapted from swiftlang/swift-foundation, tag swift-6.4.3-RELEASE,
+// `Sources/FoundationEssentials/String/String+Comparison.swift` (_unlocalizedCompare,
+// _compare and _range) and `Sources/FoundationEssentials/String/BidirectionalCollection.swift`
+// (_range). Changed by Nashi to use the string class's foldings and return UTF-16 offsets.
+// See docs/spec/Foundation/String.md for comparison and partial grapheme search results.
 
 /// An element compared under options: a character or a Unicode scalar.
 private protocol ComparedElement: Comparable {

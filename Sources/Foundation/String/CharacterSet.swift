@@ -4,35 +4,8 @@
 // below (docs/spec/Foundation/NSString.md, D74; docs/spec/Foundation/String.md, "Declarations").
 // The members of the two sets of whitespace beyond the documented categories are the oracle's
 // answers (NSString.md, A19).
-// The newline characters are those of isNewline in Sources/CoreFoundation/CFUniChar.c of
-// swiftlang/swift-corelibs-foundation; the ASCII characters each URL set allows are the masks of
-// URLComponentAllowedMask in swiftlang/swift-foundation (FoundationEssentials/URL/URLParser.swift), which
-// addingPercentEncoding(withAllowedCharacters:) reads.
 
 public struct CharacterSet: Sendable {
-    /// The six sets of URL components, which percent-encoding treats by their kind.
-    enum URLComponent: Sendable {
-        case query, path, user, password, host, fragment
-
-        /// Bit n of the mask is set where ASCII character n is allowed; (high, low) are the bits
-        /// of 64 to 127 and of 0 to 63.
-        var mask: (high: UInt64, low: UInt64) {
-            switch self {
-            case .user, .password, .host: return (0x47ff_fffe_87ff_fffe, 0x2bff_7fd2_0000_0000)
-            case .path: return (0x47ff_fffe_87ff_ffff, 0x2fff_ffd2_0000_0000)
-            case .query, .fragment: return (0x47ff_fffe_87ff_ffff, 0xafff_ffd2_0000_0000)
-            }
-        }
-
-        func allows(_ scalar: UInt32) -> Bool {
-            guard scalar < 128 else {
-                return false
-            }
-            let (high, low) = mask
-            return scalar < 64 ? low >> scalar & 1 == 1 : high >> (scalar - 64) & 1 == 1
-        }
-    }
-
     private indirect enum Members: Sendable {
         case scalars(Set<UInt32>)
         case whitespaces, whitespacesAndNewlines, decimalDigits, letters, alphanumerics, newlines
@@ -54,7 +27,7 @@ public struct CharacterSet: Sendable {
             case .alphanumerics:
                 return isLetter(scalar) || isNumber(scalar)
             case .newlines:
-                return (scalar >= 0x0A && scalar <= 0x0D) || scalar == 0x85 || scalar == 0x2028 || scalar == 0x2029
+                return isNewlineScalar(scalar)
             case .url(let component):
                 return component.allows(scalar)
             case .inverted(let members):

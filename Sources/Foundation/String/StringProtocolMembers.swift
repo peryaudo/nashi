@@ -11,14 +11,10 @@
 // init(format:_:) and init(format:arguments:) are in Bridge/StringFormat.swift, the character sets
 // in CharacterSet.swift.
 //
-// As in Apple's overlay of the string class (stdlib/public/Darwin/Foundation/NSStringAPI.swift of
-// swiftlang/swift, release 5.4), a member works on the UTF-16 code units of the receiver, and an
-// index is the UTF-16 offset from the receiver's start; the engines are those of the string class
-// (StringComparison.swift, StringEncodings.swift, StringClusters.swift) and ICU (StringICU.swift).
-// The raw values of the enumeration options and of the transforms are those of
-// Sources/Foundation/NSString.swift of swiftlang/swift-corelibs-foundation, and the ICU
-// identifier of each transform constant that of __CFStringTransformNameMap in
-// Sources/CoreFoundation/CFStringTransform.c there.
+// Indexes use UTF-16 offsets from the receiver's start (swiftlang/swift, release 5.4,
+// stdlib/public/Darwin/Foundation/NSStringAPI.swift). The constants, padding and normalization
+// are in CFStringMembers.swift and StringNormalization.swift, the URL operations in
+// StringPercentEncoding.swift.
 
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
@@ -31,23 +27,6 @@ extension NSString {
         public init(rawValue: UInt) {
             self.rawValue = rawValue
         }
-
-        /// The kind of pieces is the low byte, a number; the flags are bits above it.
-        public static var byLines: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 0) }
-
-        public static var byParagraphs: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1) }
-
-        public static var byComposedCharacterSequences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 2) }
-
-        public static var byWords: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 3) }
-
-        public static var bySentences: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 4) }
-
-        public static var reverse: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 8) }
-
-        public static var substringNotRequired: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 9) }
-
-        public static var localized: NSString.EnumerationOptions { NSString.EnumerationOptions(rawValue: 1 << 10) }
     }
 }
 
@@ -64,61 +43,6 @@ public struct StringTransform: Hashable, RawRepresentable, Sendable {
 
     public init(rawValue: String) {
         self.rawValue = rawValue
-    }
-
-    public static var stripDiacritics: StringTransform { StringTransform(")kCFStringTransformStripDiacritics") }
-
-    public static var stripCombiningMarks: StringTransform { StringTransform(")kCFStringTransformStripCombiningMarks") }
-
-    public static var toLatin: StringTransform { StringTransform(")kCFStringTransformToLatin") }
-
-    public static var toXMLHex: StringTransform { StringTransform(")kCFStringTransformToXMLHex") }
-
-    public static var toUnicodeName: StringTransform { StringTransform(")kCFStringTransformToUnicodeName") }
-
-    public static var latinToKatakana: StringTransform { StringTransform(")kCFStringTransformLatinKatakana") }
-
-    public static var hiraganaToKatakana: StringTransform { StringTransform(")kCFStringTransformHiraganaKatakana") }
-
-    public static var fullwidthToHalfwidth: StringTransform { StringTransform(")kCFStringTransformFullwidthHalfwidth") }
-
-    public static var latinToArabic: StringTransform { StringTransform(")kCFStringTransformLatinArabic") }
-
-    public static var latinToCyrillic: StringTransform { StringTransform(")kCFStringTransformLatinCyrillic") }
-
-    public static var latinToGreek: StringTransform { StringTransform(")kCFStringTransformLatinGreek") }
-
-    public static var latinToHangul: StringTransform { StringTransform(")kCFStringTransformLatinHangul") }
-
-    public static var latinToHebrew: StringTransform { StringTransform(")kCFStringTransformLatinHebrew") }
-
-    public static var latinToHiragana: StringTransform { StringTransform(")kCFStringTransformLatinHiragana") }
-
-    public static var latinToThai: StringTransform { StringTransform(")kCFStringTransformLatinThai") }
-
-    public static var mandarinToLatin: StringTransform { StringTransform(")kCFStringTransformMandarinLatin") }
-
-    /// The ICU transliterator a value names: the one of a constant, else the raw value itself.
-    var icuIdentifier: String {
-        switch rawValue {
-        case ")kCFStringTransformStripCombiningMarks": return "NFD; [:Mn:] Remove; NFC"
-        case ")kCFStringTransformToLatin": return "Any-Latin"
-        case ")kCFStringTransformFullwidthHalfwidth": return "Fullwidth-Halfwidth"
-        case ")kCFStringTransformLatinKatakana": return "Latin-Katakana"
-        case ")kCFStringTransformHiraganaKatakana": return "Hiragana-Katakana"
-        case ")kCFStringTransformLatinHiragana": return "Latin-Hiragana"
-        case ")kCFStringTransformMandarinLatin": return "Han-Latin"
-        case ")kCFStringTransformLatinHangul": return "Latin-Hangul"
-        case ")kCFStringTransformLatinArabic": return "Latin-Arabic"
-        case ")kCFStringTransformLatinHebrew": return "Latin-Hebrew"
-        case ")kCFStringTransformLatinThai": return "Latin-Thai"
-        case ")kCFStringTransformLatinCyrillic": return "Latin-Cyrillic"
-        case ")kCFStringTransformLatinGreek": return "Latin-Greek"
-        case ")kCFStringTransformToXMLHex": return "[^[:ASCII:]-[:C:]]; Any-Hex/XML"
-        case ")kCFStringTransformToUnicodeName": return "[^[:ASCII:]-[:C:]]; Any-Name"
-        case ")kCFStringTransformStripDiacritics": return "NFD; [[[:Mn:]&[:Diacritic:]]-[:Grapheme_Link:]-[:ccc=0:]-[:ccc=8:]-[\\u0338]] Remove; NFC"
-        default: return rawValue
-        }
     }
 }
 
@@ -174,104 +98,6 @@ extension StringProtocol {
     public func rangeOfCharacter(from aSet: CharacterSet, options mask: String.CompareOptions = [],
                                  range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>? {
         nashiIndexes(nashiObject.rangeOfCharacter(from: aSet, options: mask, range: nashiNSRange(aRange)))
-    }
-
-    /// CFStringPad: a shorter length cuts code units off the end; a longer one appends code
-    /// units of the pad string from `padIndex` on, wrapping around. A pad index outside the pad
-    /// string raises an exception by the page, which is not implemented.
-    public func padding<T>(toLength newLength: Int, withPad padString: T, startingAt padIndex: Int) -> String
-    where T: StringProtocol {
-        let units = nashiUnits
-        guard newLength >= 0 else {
-            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
-        }
-        guard newLength > units.count else {
-            return String(decoding: units.prefix(newLength), as: UTF16.self)
-        }
-        let pad = Array(padString.utf16)
-        guard padIndex >= 0 && padIndex < pad.count else {
-            nashiUnimplemented("StringProtocol.padding(toLength:withPad:startingAt:)")
-        }
-        var result = units
-        var next = padIndex
-        while result.count < newLength {
-            result.append(pad[next])
-            next = (next + 1) % pad.count
-        }
-        return String(decoding: result, as: UTF16.self)
-    }
-
-    /// URLEncoder of swiftlang/swift-foundation (FoundationEssentials/URL/URLEncoder.swift): each UTF-8
-    /// byte outside the ASCII characters of the set is written as a percent sign and two
-    /// capital hexadecimal digits. The path set also escapes a colon before the first slash,
-    /// and the host set keeps the brackets around a host that is an IP literal.
-    public func addingPercentEncoding(withAllowedCharacters allowedCharacters: CharacterSet) -> String? {
-        let bytes = Array(String(self).utf8)
-        var output: [UInt8] = []
-        func write(_ byte: UInt8, allowed: Bool) {
-            if allowed {
-                output.append(byte)
-            } else {
-                let digits = Array("0123456789ABCDEF".utf8)
-                output += [UInt8(ascii: "%"), digits[Int(byte >> 4)], digits[Int(byte & 0xF)]]
-            }
-        }
-        var body = bytes[...]
-        var closing: UInt8?
-        switch allowedCharacters.urlComponent {
-        case .path:
-            while let byte = body.first, byte != UInt8(ascii: "/") {
-                write(byte, allowed: byte != UInt8(ascii: ":") && CharacterSet.URLComponent.path.allows(UInt32(byte)))
-                body = body.dropFirst()
-            }
-        case .host where bytes.count >= 2 && bytes.first == UInt8(ascii: "[") && bytes.last == UInt8(ascii: "]"):
-            output.append(UInt8(ascii: "["))
-            body = body.dropFirst().dropLast()
-            closing = UInt8(ascii: "]")
-            for byte in body {
-                // The set of a future IP literal is the user set and the colon.
-                write(byte, allowed: byte == UInt8(ascii: ":") || CharacterSet.URLComponent.user.allows(UInt32(byte)))
-            }
-            body = []
-        default:
-            break
-        }
-        for byte in body {
-            write(byte, allowed: byte < 0x80 && allowedCharacters.holds(UInt32(byte)))
-        }
-        if let closing {
-            output.append(closing)
-        }
-        return String(decoding: output, as: UTF8.self)
-    }
-
-    /// URLEncoder.percentDecode of swift-foundation: every percent sign must begin two
-    /// hexadecimal digits, and the decoded bytes must be UTF-8; otherwise nil.
-    public var removingPercentEncoding: String? {
-        let bytes = Array(String(self).utf8)
-        func hex(_ byte: UInt8) -> UInt8? {
-            switch byte {
-            case UInt8(ascii: "0")...UInt8(ascii: "9"): return byte - UInt8(ascii: "0")
-            case UInt8(ascii: "a")...UInt8(ascii: "f"): return byte - UInt8(ascii: "a") + 10
-            case UInt8(ascii: "A")...UInt8(ascii: "F"): return byte - UInt8(ascii: "A") + 10
-            default: return nil
-            }
-        }
-        var output: [UInt8] = []
-        var index = 0
-        while index < bytes.count {
-            guard bytes[index] == UInt8(ascii: "%") else {
-                output.append(bytes[index])
-                index += 1
-                continue
-            }
-            guard index + 2 < bytes.count, let high = hex(bytes[index + 1]), let low = hex(bytes[index + 2]) else {
-                return nil
-            }
-            output.append(high << 4 | low)
-            index += 3
-        }
-        return String(validating: output, as: UTF8.self)
     }
 
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
@@ -356,23 +182,6 @@ extension StringProtocol {
         return conversion.encode(nashiUnits, lossy: false, external: false)?.count ?? 0
     }
 
-    /// CFStringGetMaximumSizeForEncoding: the length in code units times 3 for UTF-8, 2 for
-    /// UTF-16 and Shift JIS (maximumLengthOfBytes_shift_jis), 3 for Japanese EUC
-    /// (maximumLengthOfBytes_euc_jp), 4 for UTF-32, 6 for non-lossy ASCII, and 1 for every
-    /// other encoding.
-    public func maximumLengthOfBytes(using encoding: String.Encoding) -> Int {
-        let count = utf16.count
-        switch StringConversion(encoding, for: "StringProtocol.maximumLengthOfBytes(using:)") {
-        case .standard(.utf8): return count * 3
-        case .standard(.utf16): return count * 2
-        case .standard(.utf32): return count * 4
-        case .standard, .windows1252: return count
-        case .shiftJIS: return count * 2
-        case .japaneseEUC: return count * 3
-        case .nonLossyASCII: return count * 6
-        }
-    }
-
     public func canBeConverted(to encoding: String.Encoding) -> Bool {
         let conversion = StringConversion(encoding, for: "StringProtocol.canBeConverted(to:)")
         switch conversion {
@@ -394,26 +203,6 @@ extension StringProtocol {
                 break
             }
         }
-    }
-
-    public var decomposedStringWithCanonicalMapping: String { normalized(.nfd) }
-
-    public var precomposedStringWithCanonicalMapping: String { normalized(.nfc) }
-
-    public var decomposedStringWithCompatibilityMapping: String { normalized(.nfkd) }
-
-    public var precomposedStringWithCompatibilityMapping: String { normalized(.nfkc) }
-
-    /// CFStringNormalize normalizes each character with the marks that follow it on its own,
-    /// so a mark that a compatibility mapping makes from a character of class zero is not
-    /// composed with the character before it.
-    private func normalized(_ form: ICU.Form) -> String {
-        let units = nashiUnits
-        var result: [UInt16] = []
-        for cluster in normalizationClusters(units) {
-            result += ICU.normalize(units[cluster], form)
-        }
-        return String(decoding: result, as: UTF16.self)
     }
 
     public func enumerateSubstrings<R>(in range: R, options opts: String.EnumerationOptions = [],
@@ -516,70 +305,6 @@ private func isTurkic(_ locale: Locale) -> Bool {
     return language.hasPrefix("tr") || language.hasPrefix("az")
 }
 
-/// Where a comparison with a locale begins in a text when the difference was found at
-/// `index`: the character before it, and before that every mark or punctuation character
-/// outside the CJK blocks (__extendLocationBackward in CFStringUtilities.c).
-private func localizedStart(_ units: [UInt16], _ index: Int, from lowerBound: Int) -> Int {
-    guard index > lowerBound else {
-        return index
-    }
-    var location = index - 1
-    while location > lowerBound {
-        let current = units[location]
-        let value: UInt32
-        let step: Int
-        if isLowSurrogate(UInt32(current)) && location - 1 >= lowerBound && isHighSurrogate(UInt32(units[location - 1])) {
-            value = scalarOfPair(UInt32(units[location - 1]), UInt32(current))
-            step = 2
-        } else {
-            value = UInt32(current)
-            step = 1
-        }
-        guard isMark(value) || isPunctuation(value), !(value >= 0x2E80 && value < 0xAC00) else {
-            break
-        }
-        location -= step
-    }
-    return location
-}
-
-private func isPunctuation(_ scalar: UInt32) -> Bool {
-    switch Unicode.Scalar(scalar)?.properties.generalCategory {
-    case .connectorPunctuation, .dashPunctuation, .openPunctuation, .closePunctuation, .initialPunctuation, .finalPunctuation, .otherPunctuation:
-        return true
-    default:
-        return false
-    }
-}
-
-/// The text with each cluster of characters replaced by what a comparison under the flags
-/// folds it to; ASCII outside the diacritic option and a Turkic locale only lowers capitals
-/// (CFStringFold in CFString.c).
-private func foldText(_ units: [UInt16], _ flags: ComparisonFlags) -> [UInt16] {
-    let text = StringUnits(units)
-    var result: [UInt16] = []
-    var index = 0
-    while index < units.count {
-        let unit = UInt32(units[index])
-        if !flags.turkic && unit < 0x80 && !flags.diacriticInsensitive {
-            result.append(flags.caseInsensitive && unit >= 0x41 && unit <= 0x5A ? UInt16(unit + 0x20) : UInt16(unit))
-            index += 1
-            continue
-        }
-        let folded = foldCluster(unit, text, index, flags)
-        guard !folded.characters.isEmpty else {
-            result.append(UInt16(unit))
-            index += 1
-            continue
-        }
-        for character in folded.characters {
-            appendUnits(of: character, to: &result)
-        }
-        index += folded.used
-    }
-    return result
-}
-
 /// The pieces a character ends a line (or a paragraph) at, as getLineStart(_:end:contentsEnd:for:)
 /// names them: LF, CR, CR LF, and for lines also U+0085 and U+2028; U+2029 ends both.
 func lines(of units: [UInt16], in range: Range<Int>, paragraphs: Bool) -> [(contents: Range<Int>, enclosing: Range<Int>)] {
@@ -640,34 +365,6 @@ private func substrings(of units: [UInt16], in range: Range<Int>, kind: UInt, lo
     }
 }
 
-/// The runs of code units CFStringNormalize treats one at a time: a character of combining
-/// class zero with the characters of other classes after it, and with each character of class
-/// zero that canonically composes with the one before it (memo, E16), and the conjoining jamo
-/// of one Hangul syllable, a leading consonant with its vowel and trailing consonant.
-private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
-    var result: [Range<Int>] = []
-    var start = 0
-    var index = 0
-    var previous: UInt32 = 0
-    while index < units.count {
-        let current = scalar(in: units, at: index)
-        let joins = ICU.combiningClass(current.value) != 0
-            || (current.value >= 0x1161 && current.value <= 0x1175 && previous >= 0x1100 && previous <= 0x1112)
-            || (current.value >= 0x11A8 && current.value <= 0x11C2 && previous >= 0x1161 && previous <= 0x1175 && index - start == 2)
-            || (index > start && ICU.composed(previous, current.value) != nil)
-        if index > start && !joins {
-            result.append(start..<index)
-            start = index
-        }
-        previous = current.value
-        index += current.count
-    }
-    if start < units.count {
-        result.append(start..<units.count)
-    }
-    return result
-}
-
 /// The matches of the ICU regular expression inside the range: the first with `first`, else
 /// every one; `anchored` keeps only matches that follow on from the start of the range.
 /// `backwards` does not change which match is found. A pattern ICU does not compile matches
@@ -717,8 +414,7 @@ private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units
 // MARK: Encodings
 
 /// The encodings of String.Encoding that the members of this file convert to: those of the
-/// string class, Windows Latin 1 (the tables of __CFConverterWinLatin1 in
-/// Sources/CoreFoundation/CFBuiltinConverters.c), Shift JIS and Japanese EUC (the oracle's
+/// string class, Windows Latin 1 (CFStringMembers.swift), Shift JIS and Japanese EUC (the oracle's
 /// tables, StringJapanese.swift), and the non-lossy ASCII, which writes every character. Any other encoding is not implemented.
 enum StringConversion {
     case standard(StringEncoding)
@@ -795,53 +491,6 @@ enum StringConversion {
             nashiUnimplemented("String.Encoding.nonLossyASCII")
         }
     }
-}
-
-/// The text with each character composed with the marks after it where that gives one
-/// character `encodable` accepts.
-private func precomposed(_ units: [UInt16], _ encodable: (UInt32) -> Bool) -> [UInt16] {
-    var result: [UInt16] = []
-    var index = 0
-    while index < units.count {
-        let current = scalar(in: units, at: index)
-        var character = current.value
-        var end = index + current.count
-        do {
-            var next = end
-            while next < units.count {
-                let mark = scalar(in: units, at: next)
-                guard ICU.combiningClass(mark.value) != 0, let combined = ICU.composed(character, mark.value) else {
-                    break
-                }
-                character = combined
-                next += mark.count
-            }
-            if encodable(character) {
-                end = next
-            } else {
-                character = current.value
-            }
-        }
-        appendUnits(of: character, to: &result)
-        index = end
-    }
-    return result
-}
-
-/// Bytes 0x80 to 0x9F of Windows Latin 1 as code units; U+FFFD marks a byte with no character.
-private let windows1252HighUnits: [UInt16] = [
-    0x20AC, 0xFFFD, 0x201A, 0x0192, 0x201E, 0x2026, 0x2020, 0x2021, 0x02C6, 0x2030, 0x0160, 0x2039, 0x0152, 0xFFFD, 0x017D, 0xFFFD,
-    0xFFFD, 0x2018, 0x2019, 0x201C, 0x201D, 0x2022, 0x2013, 0x2014, 0x02DC, 0x2122, 0x0161, 0x203A, 0x0153, 0xFFFD, 0x017E, 0x0178,
-]
-
-private func windows1252Byte(_ unit: UInt16) -> UInt8? {
-    if unit < 0x80 || (unit > 0x9F && unit <= 0xFF) {
-        return UInt8(unit)
-    }
-    guard unit != 0xFFFD, let offset = windows1252HighUnits.firstIndex(of: unit) else {
-        return nil
-    }
-    return UInt8(0x80 + offset)
 }
 
 /// swift-foundation sends the conversions it has no code for to this function, which

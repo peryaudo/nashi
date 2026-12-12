@@ -26,12 +26,20 @@ together with Nashi's own sources of it. `Tests/` is compiled into test programs
 It is in `Sources/Foundation/`, from `Sources/CoreFoundation/` of upstream, where nothing else is
 said.
 
-Of the row CFString, the string functions behind `NSString`:
+Of the row CFString, the string functions behind `NSString` and `StringProtocol`:
+
+- `CFStringMembers.swift` uses `Sources/Foundation/NSString.swift` for option and transform values,
+  `CFStringTransform.c` for ICU identifiers, `CFUniChar.c` for newlines, `CFString.c` for padding,
+  folding, normalization and formatting, `CFStringUtilities.c` for localized comparison and
+  `CFBuiltinConverters.c` for Windows Latin 1.
+- `StringICU.swift` uses `CFStringTransform.c`, `CFStringUtilities.c` and `CFString.c` for
+  transliteration, collation, normalization and localized number formatting.
 
 - `CFStringComparison.swift`, from `CFString.c` (`CFStringCompareWithOptionsAndLocale`,
   `CFStringFindWithOptionsAndLocale`, `__CFStringFoldCharacterClusterAtIndex`) and
   `CFUnicodeDecomposition.c` (`CFUniCharPrioritySort`): comparing and searching with options, the
-  folding of a cluster of characters and the order of its marks;
+  folding of a cluster of characters and the order of its marks, with Turkic case mapping from
+  `CFUniChar.c` (`CFUniCharMapCaseTo`);
 - `CFStringClusters.swift`, from `CFString.c` (`CFStringGetRangeOfCharacterClusterAtIndex`,
   `_CFStringInlineBufferGetComposedRange`): the range of a composed character sequence;
 - `CFStringCase.swift`, from `CFString.c` (`CFStringCapitalize`) and `CFUniChar.c`
