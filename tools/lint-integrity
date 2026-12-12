@@ -26,10 +26,12 @@ macros, at file scope, in types and in extensions, named as api-docs names them
 on a protocol or class its type inherits from: through the inheritance clauses of Sources/, the
 conformances api-docs lists, and the protocols of the standard library in STANDARD_LIBRARY. A
 silent stub is a body, of a function, a subscript or a property accessor, that has no statement
-or gives back one literal, and that neither the body nor the declaration says anything about in a
-comment. Check 6 reads the comments of Swift files from tools/swift-decls and of C, Objective-C
-and C++ files with c_comments; a run of adjacent `//` lines or one `/* */` comment that spans six
-lines or more and argues for a workaround fails; documentation comments (`///`, `/** */`) do not.
+or gives back one literal, unless a comment in it or at the declaration names where the answer
+comes from: a memo decision (`D26`), a memo path under docs/spec/ or a developer.apple.com page.
+Stubs in Objective-C files are not seen. Check 6 reads the comments of Swift files from
+tools/swift-decls and of C, Objective-C and C++ files with c_comments; a run of adjacent `//`
+lines or one `/* */` comment that spans six lines or more and argues for a workaround fails;
+documentation comments (`///`, `/** */`) do not.
 """
 import hashlib
 import json
@@ -55,7 +57,8 @@ REQUIRED_DENY = [
 ]
 FABLE, OPUS, SONNET, HAIKU = "claude-fable-5-2", "claude-opus-5-5", "claude-sonnet-5-5", "claude-haiku-5-5"
 AVAILABLE_MODELS = [FABLE, OPUS, SONNET, HAIKU]
-# Each role's model is written in one place, the model: field of its agent definition, and is this.
+# The models of PROMPT.md §4, which the human chose. Each role's is written in one place, the
+# model: field of its agent definition, and is this.
 REQUIRED_MODELS = {
     "nashi-planner": FABLE, "nashi-spec-author": OPUS, "nashi-reviewer": OPUS,
     "nashi-probe-author": SONNET, "nashi-implementer": OPUS, "nashi-supervisor": OPUS,

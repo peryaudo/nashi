@@ -13,7 +13,7 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 - **aarch64** stays supported in the tree and is not tested on any machine; you plan to add CI for it later.
 - **Installed on the Linux host:** the official Swift 6.4.3 from swift.org under `~/.local/toolchains` (signature verified), and the Ubuntu packages `make clang lld cmake ninja-build pkg-config nodejs fonts-morisawa-bizud-gothic libedit-dev systemtap-sdt-dev zip icu-devtools python3-setuptools python3-six swig` plus Swift's library prerequisites. No emulator. `~/.nashi.env` loads `~/.config/nashi/env`. apport is off. Nothing was installed or changed on the Mac.
 - **Pinned environment (ADR-0003):** Xcode 26.3 (17C529), iOS 26.2 (23C54), iPhone 17. The Mac's Xcode ships Swift 6.2.4 while Linux uses 6.4.3; probe source stays within Swift 6.2.
-- **Test fonts (ADR-0004):** BIZ UDGothic Regular/Bold, OFL 1.1, 9 MB in git.
+- **Test fonts:** BIZ UDGothic 1.05 Regular and Bold, OFL 1.1, in `conformance/fonts/` (9 MB in git; their row is in `THIRD_PARTY_NOTICES.md`).
 - **Screenshots are uploaded on your instruction.** The R2 token gets HTTP 403 on the bucket's lifecycle configuration, so the 30-day rule is not verified from here; `tools/r2 put` uploads on your word. If the bucket has no such rule, screenshots will not expire.
 - **The enforcement hook is a guard, not a sandbox.** Known ways around it are closed and tested (ADR-0008), but a shell-text hook cannot stop a determined agent. `make check` at landing and review are the second line.
 
