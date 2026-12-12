@@ -762,11 +762,15 @@ The names below use the abbreviations in the public probe index above.
 
 ## Not probed on the target
 
-- Additional inputs to settle behavior include an out-of-bounds range,
-  unnamed enum cases assigned to a formatter, nonfinite multipliers and
-  increments, and digit settings outside Int32. The implementation rejects
-  invalid ranges, keeps raw settings, rejects nonfinite scaled parse results
-  and omits nonfinite increments and out-of-range ICU integer overrides.
+- Out-of-bounds ranges, unnamed enum raw values, nonfinite multipliers
+  and increments, scaled parse overflow and digit settings beyond Int32
+  are settled by public probes `getObjectValue_range_out_of_bounds`,
+  `getObjectValue_range_at_end`, `numberStyle_unnamed_raw_value`,
+  `roundingMode_unnamed_raw_value`, `paddingPosition_unnamed_raw_value`,
+  `multiplier_nonfinite`, `multiplier_nonfinite_parse`,
+  `multiplier_scaled_parse_overflow`, `roundingIncrement_nonfinite`,
+  `fractionDigits_beyond_int32` and `integerDigits_beyond_int32`; their
+  goldens come from the oracle.
 - The coding probes check local round trips only. The keyed archive subset
   uses a binary property list for NumberFormatter settings. Cross-platform
   archive exchange, other root classes and non-scalar attribute values need
