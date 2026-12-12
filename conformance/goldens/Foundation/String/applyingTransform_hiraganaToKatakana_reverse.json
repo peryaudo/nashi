@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/applyingTransform_hiraganaToKatakana_reverse",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "かたかな"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42688e229397bf1929a3af561bdca6037a9472601bf56ee36d5f0d833dbd79bd"
+}

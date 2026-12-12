@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/applyingTransform_fullwidthToHalfwidth_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ABC123"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef49030928de9acc7cf9120d568e5a9f07f4e3384e0c57893129f433b08e6124"
+}

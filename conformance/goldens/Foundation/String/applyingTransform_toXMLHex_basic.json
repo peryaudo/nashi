@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/applyingTransform_toXMLHex_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a&#xE9;"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83f4fa76f82c29f72d9b625c80f790e0a6142c877b29e05adcb930bbce6e4ea6"
+}

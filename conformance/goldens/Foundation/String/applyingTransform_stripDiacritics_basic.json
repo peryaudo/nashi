@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/applyingTransform_stripDiacritics_basic",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "cafe Zoe"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94e620b3ca95a870ed752ece523d75fa9184c235691eeac5bb4ca2bec288e9ca"
+}
