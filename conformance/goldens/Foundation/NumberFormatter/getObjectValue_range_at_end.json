@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/getObjectValue_range_at_end",
+  "records": [
+    {
+      "key": "outcome",
+      "kind": "value",
+      "value": "threw"
+    },
+    {
+      "key": "number",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [3, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b14f238b26ac722c5dd3c9bf5e3795e865d6534796cb99acdabefdf28890dc9"
+}

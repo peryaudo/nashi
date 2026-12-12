@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_nonfinite",
+  "records": [
+    {
+      "key": "stored0",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "stored1",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "9,223,372,036,854,775,807"
+    },
+    {
+      "key": "stored2",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "-9,223,372,036,854,775,808"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4b818bfdbc32b53d187a7bd4489c11688c28f62bc47b8d9adb29f5a0348341a"
+}

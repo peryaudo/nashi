@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/numberStyle_unnamed_raw_value",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234.5"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f966e34dfb68a479124cc81cdcbb4d28768b97c32f39a068c37cfdab70e9b0b"
+}

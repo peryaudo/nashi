@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingIncrement_nonfinite",
+  "records": [
+    {
+      "key": "stored0",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stored1",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "stored2",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "1.23"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "215f3f726baa07a12ebcb613f81dbada715b5fd1d6f9c23b82d0dcee4fb96dc2"
+}

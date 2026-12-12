@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/roundingMode_unnamed_raw_value",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98316e34c403dc9393932e03a9af286a8d11443a9c8aeae6ee2665ff4b2158dc"
+}

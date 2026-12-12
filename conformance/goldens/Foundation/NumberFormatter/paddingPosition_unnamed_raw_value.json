@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/paddingPosition_unnamed_raw_value",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 99
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "12"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357eb106b51351439694053a2defcbf723ec3c3f2a30cb357e728b778b626729"
+}

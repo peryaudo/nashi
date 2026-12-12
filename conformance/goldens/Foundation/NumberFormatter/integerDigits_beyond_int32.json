@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/integerDigits_beyond_int32",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "kept"
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "1,234"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "textMin",
+      "kind": "value",
+      "value": "005"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "359aad9bed43b2ecf35378f83f6461d15cd1d1cd5c2fb8ba3a9da2a9c9756042"
+}

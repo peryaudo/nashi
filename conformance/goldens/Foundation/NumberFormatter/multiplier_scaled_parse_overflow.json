@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_scaled_parse_overflow",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "small",
+      "kind": "value",
+      "value": 9.999999999999999e+299
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8103ea37f31d68e0e533d7a8ab49daad38161f2085a8a89c44c426962584a4df"
+}
