@@ -9,9 +9,13 @@ internal import _FoundationICU
 final class NumberFormat {
     let settings: NumberSettings
     private let handle: UnsafeMutablePointer<UNumberFormat?>
+    private let validRounding: Bool
 
     init(_ settings: NumberSettings) {
         self.settings = settings
+        let increment = settings.increment?.number.doubleValue ?? 0
+        validRounding = settings.rounding <= NumberFormatter.RoundingMode.halfUp.rawValue
+            && (increment <= 0 || increment.isFinite)
         let style: UNumberFormatStyle
         switch settings.style {
         case .currency: style = UNUM_CURRENCY
@@ -63,24 +67,27 @@ final class NumberFormat {
                 setText(key, value)
             }
         }
-        if settings.rounding <= NumberFormatter.RoundingMode.halfUp.rawValue {
+        if validRounding {
             set(UNUM_ROUNDING_MODE, Int(settings.rounding))
+            if increment > 0 {
+                swift_unum_setDoubleAttribute(handle, UNUM_ROUNDING_INCREMENT, increment)
+            }
         }
         if settings.padding <= NumberFormatter.PadPosition.afterSuffix.rawValue {
             set(UNUM_PADDING_POSITION, Int(settings.padding))
+            if let width = settings[UNUM_FORMAT_WIDTH], width >= 0 { set(UNUM_FORMAT_WIDTH, width) }
+        } else {
+            set(UNUM_FORMAT_WIDTH, 0)
         }
         if settings[UNUM_GROUPING_USED] == 1 && swift_unum_getAttribute(handle, UNUM_GROUPING_SIZE) == 0 {
             set(UNUM_GROUPING_SIZE, 3)
         }
         for key in [UNUM_GROUPING_USED, UNUM_GROUPING_SIZE, UNUM_SECONDARY_GROUPING_SIZE,
-                    UNUM_MINIMUM_GROUPING_DIGITS, UNUM_DECIMAL_ALWAYS_SHOWN, UNUM_FORMAT_WIDTH,
+                    UNUM_MINIMUM_GROUPING_DIGITS, UNUM_DECIMAL_ALWAYS_SHOWN,
                     UNUM_MIN_INTEGER_DIGITS, UNUM_MAX_INTEGER_DIGITS, UNUM_MIN_FRACTION_DIGITS,
                     UNUM_MAX_FRACTION_DIGITS, UNUM_MIN_SIGNIFICANT_DIGITS, UNUM_MAX_SIGNIFICANT_DIGITS,
                     UNUM_SIGNIFICANT_DIGITS_USED] {
             if let value = settings[key], value >= 0 { set(key, value) }
-        }
-        if let increment = settings.increment?.number.doubleValue, increment.isFinite && increment > 0 {
-            swift_unum_setDoubleAttribute(handle, UNUM_ROUNDING_INCREMENT, increment)
         }
         if settings.multiplier != nil { set(UNUM_MULTIPLIER, 1) }
     }
@@ -148,19 +155,21 @@ final class NumberFormat {
     }
 
     func string(_ number: NSNumber) -> String? {
+        guard validRounding else { return nil }
         var value = number.doubleValue
         if value == 0, let zero = settings.zeroSymbol { return zero }
-        if let scale = settings.multiplier {
-            value *= scale.number.doubleValue
-        } else {
-            switch number.contents {
-            case .integer(let n):
-                return read { swift_unum_formatInt64(handle, n, $0, $1, nil, &$2) }
-            case .unsigned(let n):
-                let digits = String(n)
-                return read { swift_unum_formatDecimal(handle, digits, Int32(digits.utf8.count), $0, $1, nil, &$2) }
-            default: break
-            }
+        let scale = settings.multiplier?.number.doubleValue
+        switch number.contents {
+        case .integer(let n):
+            // Integer inputs stay integral after scaling, including NSNumber's
+            // truncation and saturation for products outside the signed range.
+            let scaled = scale.map { NSNumber(value: value * $0).int64Value } ?? n
+            return read { swift_unum_formatInt64(handle, scaled, $0, $1, nil, &$2) }
+        case .unsigned(let n) where scale == nil:
+            let digits = String(n)
+            return read { swift_unum_formatDecimal(handle, digits, Int32(digits.utf8.count), $0, $1, nil, &$2) }
+        default:
+            if let scale { value *= scale }
         }
         if value.isInfinite {
             return value.sign == .minus ? settings.negativeInfinitySymbol : settings.positiveInfinitySymbol

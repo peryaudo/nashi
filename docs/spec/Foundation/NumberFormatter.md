@@ -583,7 +583,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-857 probes: 688 public and 169 holdout (19.7%).
+699 public probes.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   class, member, case, initializer, and class conformance, and one per enumeration for its six
@@ -621,6 +621,11 @@ The names below use the abbreviations in the public probe index above.
   source [Sty] as exercised in `style_raw_values`, Behavior 0 and 1040,
   PadPosition 0 through 3 and RoundingMode 0 through 6 in the orders above.
   The target imports open C enums from NSNumberFormatter.h.
+- The three `*_unnamed_raw_value` probes assign 99 and read it back.
+  After decimal style, `numberStyle_unnamed_raw_value` still writes
+  1,234.5. With a width of eight, `paddingPosition_unnamed_raw_value`
+  writes 12 without padding. `roundingMode_unnamed_raw_value` returns
+  nil for 2.5 with zero fraction digits.
 - `defaultFormatterBehavior_initial`, `formatterBehavior_default` and both
   `*_set_default_case` observations give 1040, including after setting
   default. `formatterBehavior_keeps_configuration` retains the digit setting.
@@ -661,6 +666,11 @@ The names below use the abbreviations in the public probe index above.
   `string_from_bool` gives 1 and 0, `string_from_float` includes the
   Float approximation, and `string_from_negative_zero` retains the sign.
   `string_from_nan` and `string_from_infinities` give NaN, +∞ and -∞.
+  `string_from_decimal_number` gives 12,345,678,901,234,600,000 for
+  12345678901234567890.123456789 and `string_from_decimal_number_nan`
+  gives NaN. `string_for_number` formats NSNumber, Double and Int.
+  `string_for_non_number` returns nil for a numeric string and a date.
+  `nilSymbol_string_for_nil` follows the configured nil symbol.
   `zeroSymbol_rounded_to_zero` substitutes for both signs of exact zero
   but leaves a rounded zero numeric.
 - `number_from_invalid`, `number_from_signs`, `number_from_exponent`,
@@ -685,6 +695,8 @@ The names below use the abbreviations in the public probe index above.
   result, unchanged range and NSCocoaErrorDomain 2048. An empty range
   within text fails but the empty string returns nil without throwing
   (`getObjectValue_empty_range`, `getObjectValue_empty_string*`).
+  An empty range at the end of "123" throws, leaves a nil object and
+  keeps the range (3, 0) in `getObjectValue_range_at_end`.
   `generatesDecimalNumbers_default` is false. When true, decimal results
   include 0.1 and 12345678901234570000 for the longer fractional input
   (`generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`).
@@ -703,6 +715,9 @@ The names below use the abbreviations in the public probe index above.
   `roundingIncrement_negative` retains the negative value without rounding
   to that step. `roundingIncrement_with_rounding_mode` shows the mode
   selecting the adjacent multiple.
+  In `roundingIncrement_nonfinite`, the getter reports NaN and infinities.
+  Formatting 1.234 with two fraction digits returns nil for NaN and
+  positive infinity, and 1.23 for negative infinity.
 - The digit probes `*_above_maximum` and `*_below_minimum` move the
   opposite limit to the new one. The `*_negative` cases retain negative
   limits while formatting the samples as without the override. The two
@@ -713,6 +728,8 @@ The names below use the abbreviations in the public probe index above.
   `maximumSignificantDigits_zero`). Also contrary to [sig], minimum
   integer padding survives in `usesSignificantDigits_ignores_fraction_digits`.
   `usesSignificantDigits_true_formats` shows six significant digits.
+  `integerDigits_beyond_int32` retains a maximum of Int32.max + 1,
+  writes 1,234 and then writes 005 after a minimum of three is set.
 - `formattingContext_default` gives unknown. Sentence start, standalone
   and list item capitalize English words while mid-sentence leaves them
   lowercase (`formattingContext_spellOut_*`, `formattingContext_survives_style_change`).
@@ -727,6 +744,13 @@ The names below use the abbreviations in the public probe index above.
   give 100, and nil restores that factor (`multiplier_set_nil`).
   An explicit factor replaces it (`multiplier_one_on_percent`).
   Zero formats to zero and fails to parse (`multiplier_zero`).
+  `multiplier_fraction` writes integer 9 scaled by 0.5 as 4.
+  `multiplier_nonfinite` reports NaN and infinities on readback. Scaling
+  integer 5 by NaN, positive infinity and negative infinity gives grouped
+  zero, Int64.max and Int64.min respectively. The target uses NSNumber's
+  signed integer conversion on scaled signed integers. With a multiplier
+  of 1e-300, `multiplier_scaled_parse_overflow` rejects "1000000000"
+  and reads "1" as 9.999999999999999e+299.
 - `init_default_configuration` gives 41 # placeholders and a final 0
   for both patterns. `positiveFormat_changes_digit_properties`,
   `positiveFormat_grouping_pattern` and `positiveFormat_two_subpatterns`
@@ -762,19 +786,19 @@ The names below use the abbreviations in the public probe index above.
 
 ## Not probed on the target
 
-- Out-of-bounds ranges, unnamed enum raw values, nonfinite multipliers
-  and increments, scaled parse overflow and digit settings beyond Int32
-  are settled by public probes `getObjectValue_range_out_of_bounds`,
-  `getObjectValue_range_at_end`, `numberStyle_unnamed_raw_value`,
-  `roundingMode_unnamed_raw_value`, `paddingPosition_unnamed_raw_value`,
-  `multiplier_nonfinite`, `multiplier_nonfinite_parse`,
-  `multiplier_scaled_parse_overflow`, `roundingIncrement_nonfinite`,
-  `fractionDigits_beyond_int32` and `integerDigits_beyond_int32`; their
-  goldens come from the oracle.
+- Three public probes lack goldens. For `getObjectValue_range_out_of_bounds`
+  the target throws a formatting error for ranges extending past the text
+  or starting beyond it. For `fractionDigits_beyond_int32` it keeps the
+  maximum of Int32.max + 1 without passing it to ICU. For
+  `multiplier_nonfinite_parse` it divides "5" by positive infinity or
+  NaN and accepts only finite results. The missing records do not
+  establish whether any of these calls ended the process.
+- To distinguish decimal fallback from retaining the previous style,
+  assign an unnamed style after percent. The target uses decimal.
+  To check scaling outside the signed integer path, format a Double
+  and UInt64.max with an infinite multiplier. The target uses floating
+  point multiplication for these inputs.
 - The coding probes check local round trips only. The keyed archive subset
   uses a binary property list for NumberFormatter settings. Cross-platform
   archive exchange, other root classes and non-scalar attribute values need
   coverage in Foundation/NSCoding.
-- The target still needs API entries for Formatter.string(for:),
-  NSDecimalNumber.init(string:) and NSDecimalNumber.notANumber to expose
-  the inputs of the corresponding public probes.

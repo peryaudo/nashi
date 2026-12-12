@@ -44,7 +44,7 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
     internal static let yes = NSNumber(boolean: true)
     internal static let no = NSNumber(boolean: false)
 
-    private init(boolean value: Bool) {
+    internal init(boolean value: Bool) {
         var held: Int8 = value ? 1 : 0
         super.init(scalar: &held, size: 1, encoding: "c")
     }
