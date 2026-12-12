@@ -2,11 +2,9 @@
 // The head of the URL components class, declared from
 // https://developer.apple.com/documentation/foundation/nsurlcomponents and
 // https://developer.apple.com/documentation/foundation/nscopying/copy(with:)
-// (docs/spec/Foundation/URLComponents.md, "On the target"). As in Apple's framework, the head is
-// a class of Objective-C and the objects it makes are of its Swift subclass
-// `_NSSwiftURLComponents` (swift-foundation, Sources/FoundationEssentials/URL/URLComponents_ObjC.swift),
-// which holds the value (Sources/Foundation/URLComponents/URLComponents.swift). The rest of the
-// members are Swift's (NSURLComponentsMembers.swift).
+// (docs/spec/Foundation/URLComponents.md, A28 and A33). This Objective-C class allocates
+// instances of its Swift subclass `_NSSwiftURLComponents` (URLComponentsBridging.swift).
+// The other members are declared in NSURLComponentsMembers.swift.
 
 #ifndef _FOUNDATION_NSURLCOMPONENTS_H_
 #define _FOUNDATION_NSURLCOMPONENTS_H_

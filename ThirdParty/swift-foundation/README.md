@@ -382,4 +382,22 @@ in place of `.user` and `.password` to percent-encode and to validate a user and
 `.password` stay as upstream has them, so `addingPercentEncoding(withAllowedCharacters:)` with
 `.urlUserAllowed` or `.urlPasswordAllowed` still escapes `:` (`Foundation/String`,
 `percent_add_user_set` and `percent_add_password_set`).
-`FoundationEssentials/URL/URLParser.swift`.
+
+Files changed: `Sources/FoundationEssentials/URL/URLParser.swift`.
+
+### `url-components-bridging`
+
+The conversions of `URLComponents` and `URLQueryItem` to and from their reference types
+come from the framework-only part of `Sources/FoundationEssentials/URL/URLComponents.swift`.
+The concrete classes and their copies come from
+`Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`. The adaptation builds in
+`Foundation` with Nashi's `NSURLComponents` and `NSURLQueryItem` as base classes. The former's
+concrete subclass stores an immutable value. The latter keeps the item in the base class so
+its designated initializer can select the concrete class without changing the object layout.
+Conversion of a caller's own `NSURLComponents` subclass awaits its component accessors
+(`docs/spec/Foundation/URLComponents.md`, N10). The row swift-foundation (URLComponents)
+records this adaptation.
+
+Files changed: none.
+
+Files added: `Sources/Foundation/URLComponentsBridging.swift`.

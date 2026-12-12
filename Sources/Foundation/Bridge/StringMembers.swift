@@ -53,8 +53,10 @@ extension StringProtocol {
         guard !aString.isEmpty else {
             return nil
         }
-        let starts = indices[range]
-        for start in mask.contains(.backwards) ? Array(starts.reversed()) : Array(starts) {
+        let backwards = mask.contains(.backwards)
+        var start = backwards ? range.upperBound : range.lowerBound
+        while start != (backwards ? range.lowerBound : range.upperBound) {
+            if backwards { formIndex(before: &start) }
             var end = start
             var wanted = aString.startIndex
             while wanted < aString.endIndex, end < range.upperBound, self[end] == aString[wanted] {
@@ -64,6 +66,7 @@ extension StringProtocol {
             if wanted == aString.endIndex {
                 return start..<end
             }
+            if !backwards { formIndex(after: &start) }
         }
         return nil
     }

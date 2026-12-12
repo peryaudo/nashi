@@ -21,13 +21,13 @@ pages are cited by URL and not quoted. The pinned oracle is iOS 26.2 (`oracle/OR
 | OSS-objc | swift-foundation's `URLComponents_ObjC.swift` at the pinned commit, https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/URL/URLComponents_ObjC.swift , in the repository under `ThirdParty/swift-foundation` |
 | RFC | RFC 3986, which D-type names as the grammar the type follows: https://www.rfc-editor.org/rfc/rfc3986 |
 
-M1, before the first oracle run (historical)
+### M1, before the first oracle run (historical)
 
 No oracle observation exists yet for this area; every line marked "Unspecified" is to be settled
 by the golden of the probe named beside it, and where a golden and a page disagree the golden
 decides (PROMPT.md §3).
 
-M4
+### M4 oracle coverage
 
 The oracle has run for U1 to U30 and U32 (U31 has no probe yet). Every public probe under
 `conformance/probes/Foundation/URLComponents/` has a golden under
@@ -41,7 +41,7 @@ goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 the four `*_password_*_colon` probes of U29 and `NSStringFromClass_*`), and their holdout goldens under `conformance/goldens/_holdout/`, were
 written by the oracle into the item's worktree and are committed by the runner's golden-commit
 step, not by an author (§2.3.3). "Answered by the oracle run" states what the goldens record, item by item of
-"Unspecified"; where a golden and a page disagree the golden decides (RULEBOOK R2). What no
+"Unspecified"; where a golden and a page disagree the golden decides (PROMPT.md §3). What no
 public golden records is under "Not probed".
 
 ## Scope
@@ -576,7 +576,7 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
 
 ## Not probed
 
-No public golden records these; each stays open until a probe with the stated input has one.
+The following gaps include the answers from later runs where a public golden now exists.
 
 - N1 to N4 are now the items U22 to U25, which the oracle run answered (A22 to A25).
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
@@ -607,8 +607,9 @@ No public golden records these; each stays open until a probe with the stated in
   and is no `Int`, `String`, `URLComponents` or `NSURLComponents`
   (`NSURLComponents_subclass_copy_any_kinds`). Added for N9, through calls that never use the
   copy's class: `NSURLComponents_subclass_copy_any_payload_zero` and
-  `NSURLComponents_subclass_copy_optional_is_nil`, which the oracle answered: the copy is a
-  null reference, a nil `AnyObject?` inside the `Any` (A33). A null `AnyObject` put into an
+  `NSURLComponents_subclass_copy_optional_is_nil`. The oracle records a zero first word and
+  a non-nil conditional cast. The target models this as a nil `AnyObject?` inside the `Any`
+  (A33). A null `AnyObject` put into an
   `Any` by Swift code, which the target answered before, ended the target's host by signal 11
   in these probes, so the target's `copy(with:)` is the Objective-C method A33 describes. Still
   open: the class of the object `copied as? AnyObject` gives for that `Any` (the target's is
@@ -631,7 +632,7 @@ No public golden records these; each stays open until a probe with the stated in
   that calls `super.init()` keeps its object and its stored properties (the target's `tag` reads
   7), as the target test program checks. The conversion of either object to `URLComponents` is
   `nashiUnimplemented` in all three conversions: no golden records it, and swift-foundation reads
-  such an object's own properties, which Nashi does not declare; only an object of
+  such an object's own properties, whose bodies are unimplemented (T4); only an object of
   `_NSSwiftURLComponents` hands over its value. Settled by a golden of a probe that converts such
   an object and records `built` before and `converted` after the conversion, or by the oracle
   job's report of how the retired convert probes stopped.
@@ -650,7 +651,7 @@ No public golden records these; each stays open until a probe with the stated in
   and from the copy of a subclass of `NSURLComponents` (A28). Implemented: `NSURLQueryItem`'s
   `copy(with:)` answers the receiver, and `_NSSwiftURLQueryItem` overrides it with a new object.
   The designated case needs the type `NSCoder` to build; it is declared, without members, in
-  `Sources/Foundation/Number/NSCoding.swift` until the line `Foundation/NSCodingSources`.
+  `Sources/Foundation/ValueTypes/Essentials/NSCoding.swift` until the line `Foundation/NSCodingSources`.
   `NSURLQueryItem_subclass_copy_class_name` now masks the module and the private-discriminator
   hash as `NSStringFromClass_local_class` does; the oracle's fifth run rewrote its golden,
   which records the masked name `_TtCF<mangledModule>70probe_…FC8ProbeKit8RecorderT_L_3Sub`. `init?(coder:)` of
@@ -782,6 +783,7 @@ yet (N9). No public probe replaces the conversion probes; N10 stays open.
   longer see them); writing no declarations (step 3 would be skipped silently).
 - `api-docs/Foundation.json` is one file shared by every Foundation area. This unit's commit holds
   only this area's entries; units that merge in another order will meet in that file.
+
 ### M4 target
 
 The section "Module placement in M1" that stood here is superseded by ADR-0041: on the Nashi
@@ -795,15 +797,16 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   classes. [D-ref] gives `NSURLComponents` (iOS 7) and `NSURLQueryItem` (iOS 8) as subclasses of
   `NSObject` that conform to `NSCopying`, and each structure's page lists `ReferenceConvertible`.
   [OSS-pin] holds the conformances and the bridging members only in the part compiled for Apple's
-  own framework, so the target's build has neither. Declared in
-  `Sources/Foundation/URLComponents/URLComponents.swift`; the item "Implemented" below says which
-  of them have a body now, and the rest keep `nashiUnimplemented`:
+  own framework. Nashi declares the base classes in `Sources/Foundation/URLComponents/`.
+  The concrete classes and bridges adapted from [OSS-objc] and [OSS-pin] build into
+  `Foundation` from `ThirdParty/swift-foundation/Sources/Foundation/URLComponentsBridging.swift`
+  (ADR-0099, `url-components-bridging`).
   - `NSURLComponents`: the class and `copy(with:)`. Its initializers and properties are
     transcribed since T4.
   - `NSURLQueryItem`: the class, `init(name:value:)`, the read-only `name` and `value`, and
     `copy(with:)` [D-ref-item]. Its page also lists `NSSecureCoding` with `init(coder:)`; those
-    are not declared and not transcribed (`docs/known-gaps.md`): the target has no `NSCoder`
-    yet (the line `Foundation/NSCoding`), and a conformance would also make `init(coder:)` a
+    are not declared and not transcribed (`docs/known-gaps.md`). The target has only the names
+    of `NSCoder` and the coding protocols (N11). A conformance would also make `init(coder:)` a
     required initializer, which every subclass with a designated initializer of its own must
     then write (N11). Declaring it belongs with that line, together with a probe of a subclass.
   - `URLComponents` and `URLQueryItem`: `ReferenceType` and the four members of
@@ -812,7 +815,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     they do: a value converts to an object that carries it, an object converts back by its
     encoded components (scheme, encoded user, password, host, path, query, fragment, and the
     port), a `nil` object converts to an empty `URLComponents`, and a query item converts by name
-    and value. None of it is observed by a golden yet (U27).
+    and value. A27 records the round trips and dynamic casts. N10 covers the remaining
+    question about converting a caller's own subclass.
   - Implemented (cycle of the item `Foundation/URLComponents`): an `_NSSwiftURLComponents` holds a
     `URLComponents` and an `NSURLQueryItem` a `URLQueryItem`; the conversions hand over that value,
     so an object always converts back to the value it was made from. `NSURLComponents()`,
@@ -829,7 +833,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
-    The classes' other members are not declared.
+    T4 covers the other members of `NSURLComponents`.
   - `NSURL` is declared only by name so that the probes of N9 can test a copy with `is NSURL`
     (`Sources/Foundation/URLComponents/ReferenceClassNames.swift`). The page
     https://developer.apple.com/documentation/foundation/nsurl lists no `init()` of its own; the
@@ -867,8 +871,7 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   `ThirdParty/swift-foundation/README.md`, `url-oracle-behavior`. The area
   `Foundation/URL` is not in `conformance/TARGET_AREAS.txt`, so on the target's build only
   `url_password_unescaped_colon` and `url_password_escaped_colon` of this area judge that change
-  (and the holdout's copy of U29), once their goldens are committed; listing `Foundation/URL`
-  belongs to that area's own item.
+  in public probes (A29). Listing `Foundation/URL` belongs to that area's own item.
 - T4. The initializers and properties of `NSURLComponents` ([D-ref-members]) are transcribed
   into `api-docs` (32 entries, each with `compileProbe` null until its compile probe exists) and
   declared in `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` in an extension of

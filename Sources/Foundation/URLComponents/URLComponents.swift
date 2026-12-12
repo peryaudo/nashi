@@ -1,43 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// The Swift subclass of NSURLComponents (include/Foundation/NSURLComponents.h), the reference
-// type of URLQueryItem, and the conversion between each value and its object, declared from
-// https://developer.apple.com/documentation/foundation/nsurlcomponents,
-// https://developer.apple.com/documentation/foundation/nsurlqueryitem and its member pages,
-// https://developer.apple.com/documentation/foundation/nscopying/copy(with:) and
-// https://developer.apple.com/documentation/foundation/referenceconvertible
-// (docs/spec/Foundation/URLComponents.md, "On the target"). The two structures themselves are
-// swift-foundation's (Sources/Foundation/ValueTypes). The members of _ObjectiveCBridgeable have
-// no page: their names, types and what they do are those of swift-foundation
-// (Sources/FoundationEssentials/URL/URLComponents.swift, the part built for Apple's framework),
-// as is the name of the subclass `NSURLComponents()` answers with.
-//
-// An object holds its value: an `_NSSwiftURLComponents` the structure, an `NSURLQueryItem` the item.
+// https://developer.apple.com/documentation/foundation/nsurlqueryitem
+// The designated initializer preserves a caller's subclass. For the base class
+// it selects the concrete bridge class, which has the same instance layout
+// (docs/spec/Foundation/URLComponents.md, A28 and N11).
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
-
-/// The class of the objects `NSURLComponents()`, a copy and a conversion make
-/// (`NSURLComponents_class_name`, `bridge_value_to_object_class`); the head, NSURLComponents.m,
-/// allocates it.
-@objc(_NSSwiftURLComponents)
-internal final class _NSSwiftURLComponents: NSURLComponents {
-    internal let components: URLComponents
-
-    internal init(components: URLComponents) {
-        self.components = components
-        super.init()
-    }
-
-    override init() {
-        components = URLComponents()
-        super.init()
-    }
-
-    override func copy(with zone: NSZone? = nil) -> Any {
-        _NSSwiftURLComponents(components: components)
-    }
-}
 
 @objc(NSURLQueryItem)
 open class NSURLQueryItem: NSObject, NSCopying {
@@ -48,8 +16,7 @@ open class NSURLQueryItem: NSObject, NSCopying {
         super.init()
     }
 
-    /// The oracle answers an object of the class `_NSSwiftURLQueryItem`, which adds no storage
-    /// (`NSURLQueryItem_init_class_name`); a subclass of the program's own keeps its class.
+    /// Only a direct instance takes the concrete class name observed in A28.
     public init(name: String, value: String?) {
         item = URLQueryItem(name: name, value: value)
         super.init()
@@ -66,82 +33,8 @@ open class NSURLQueryItem: NSObject, NSCopying {
         item.value
     }
 
-    /// Reached only by an object of a program's own subclass, whose copy the oracle answers with
-    /// the receiver (`NSURLQueryItem_subclass_copy_type`).
+    /// A caller's subclass inherits identity copying (N11).
     open func copy(with zone: NSZone? = nil) -> Any {
         self
-    }
-}
-
-/// The class of the objects `NSURLQueryItem(name:value:)`, a copy and a conversion make
-/// (`NSURLQueryItem_init_class_name`, `URLQueryItem_bridge_to_object`).
-@objc(_NSSwiftURLQueryItem)
-internal final class _NSSwiftURLQueryItem: NSURLQueryItem {
-    /// A new object: the oracle's copy is not the receiver (`NSURLQueryItem_copy_identity`).
-    override func copy(with zone: NSZone? = nil) -> Any {
-        _NSSwiftURLQueryItem(item: item)
-    }
-}
-
-extension URLComponents: ReferenceConvertible {
-    public typealias ReferenceType = NSURLComponents
-
-    public func _bridgeToObjectiveC() -> NSURLComponents {
-        _NSSwiftURLComponents(components: self)
-    }
-
-    public static func _forceBridgeFromObjectiveC(_ source: NSURLComponents, result: inout URLComponents?) {
-        result = value(of: source, "URLComponents._forceBridgeFromObjectiveC")
-    }
-
-    public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLComponents, result: inout URLComponents?) -> Bool {
-        result = value(of: source, "URLComponents._conditionallyBridgeFromObjectiveC")
-        return true
-    }
-
-    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURLComponents?) -> URLComponents {
-        guard let source else {
-            return URLComponents()
-        }
-        return value(of: source, "URLComponents._unconditionallyBridgeFromObjectiveC")
-    }
-
-    /// The value an object of `_NSSwiftURLComponents` holds. The conversion of an object of a
-    /// program's own subclass is not implemented; the spec memo leaves it open (N10).
-    private static func value(of source: NSURLComponents, _ member: String) -> URLComponents {
-        guard let source = source as? _NSSwiftURLComponents else {
-            nashiUnimplemented(member)
-        }
-        return source.components
-    }
-}
-
-extension URLQueryItem: ReferenceConvertible {
-    public typealias ReferenceType = NSURLQueryItem
-
-    public func _bridgeToObjectiveC() -> NSURLQueryItem {
-        _NSSwiftURLQueryItem(item: self)
-    }
-
-    public static func _forceBridgeFromObjectiveC(_ source: NSURLQueryItem, result: inout URLQueryItem?) {
-        result = item(of: source)
-    }
-
-    public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLQueryItem, result: inout URLQueryItem?) -> Bool {
-        result = item(of: source)
-        return true
-    }
-
-    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURLQueryItem?) -> URLQueryItem {
-        guard let source else {
-            fatalError("URLQueryItem._unconditionallyBridgeFromObjectiveC(_:): the object must not be nil")
-        }
-        return item(of: source)
-    }
-
-    /// Read through `name` and `value`, which a program's own subclass may override
-    /// (`NSURLQueryItem_subclass_override_convert`).
-    private static func item(of source: NSURLQueryItem) -> URLQueryItem {
-        URLQueryItem(name: source.name, value: source.value)
     }
 }

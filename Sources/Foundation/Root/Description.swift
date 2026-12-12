@@ -3,10 +3,9 @@
 // between angle brackets, as `description` of NSObject in swiftlang/swift-corelibs-foundation
 // (Sources/Foundation/NSObject.swift) makes it; `debugDescription` answers the same there.
 //
-// The name of a class is what `class_getName` of apple-oss-distributions/objc4, vendored in
-// ThirdParty/objc4, answers: a top-level Swift class reads `Module.Class`, and every other Swift
-// class keeps its mangled name
-// (docs/spec/Foundation/URLComponents.md, A30).
+// `class_getName` in apple-oss-distributions/objc4 (runtime/objc-runtime-new.mm) gives
+// `Module.Class` for top-level Swift classes. The nested, local, private and generic
+// classes in docs/spec/Foundation/URLComponents.md, A30 keep their mangled names.
 
 import ObjectiveC
 

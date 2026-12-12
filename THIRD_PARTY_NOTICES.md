@@ -36,6 +36,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-foundation (String+Path) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The components of a path, the last one and the path without it, its extension, the characters that may not hold and the path without it, and how a component or an extension is appended to a path, from `Sources/FoundationEssentials/String/String+Path.swift` (ADR-0099) |
 | swift-foundation (String+Internals) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | How a run of combining marks is put in the order of their canonical combining classes in a canonical decomposition, from `Sources/FoundationEssentials/String/String+Internals.swift`, and how a character bitmap is read, from `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift` (ADR-0099) |
 | swift-foundation (Date) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The four requirements of `_ObjectiveCBridgeable` of `Date` and what an `NSDate` is inside `AnyHashable`, from `Sources/FoundationEssentials/Date.swift` (ADR-0099) |
+| swift-foundation (URLComponents) | swift-6.4.3-RELEASE, the vendored release of the row swift-foundation | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-foundation | The bridges of `URLComponents` and `URLQueryItem` and their concrete classes, from `Sources/FoundationEssentials/URL/URLComponents.swift` and `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift` (ADR-0099) |
 | swift-corelibs-foundation (CGFloat) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The structure `CGFloat` over its native value, its conformances and how it is encoded, from `Sources/Foundation/CGFloat.swift` (ADR-0099) |
 | swift-corelibs-foundation (CFError) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | How the localized description and the description of `NSError` are put together, the order in which its keys are looked up, its equality and its hash, from `Sources/CoreFoundation/CFError.c` (ADR-0099) |
 | swift-corelibs-foundation (CFPropertyList) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | What a property list is, writing the XML and binary forms and reading those and the old style, behind `PropertyListSerialization` and the file members of `NSArray` and `NSDictionary`, from `CFPropertyList.c`, `CFBinaryPList.c` and `CFOldStylePList.c` with what they use of `CFDate.c`, `CFNumber.c`, `CFStringScanner.c`, `CFBuiltinConverters.c`, `CFStringEncodingDatabase.c`, `CFStringUtilities.c` and `CFICUConverters.c` (ADR-0099) |
@@ -138,6 +139,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/StringNormalization.swift`: adapted from swift-foundation (String+Internals): `Sources/FoundationEssentials/String/String+Internals.swift`, `Sources/FoundationEssentials/String/BuiltInUnicodeScalarSet.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/DateBridging.swift`: adapted from swift-foundation (Date): `Sources/FoundationEssentials/Date.swift`
+- `ThirdParty/swift-foundation/Sources/Foundation/URLComponentsBridging.swift`: adapted from swift-foundation (URLComponents): `Sources/FoundationEssentials/URL/URLComponents.swift`, `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`
 - `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
 - `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
@@ -299,7 +301,7 @@ in Swift, in `ThirdParty/swift-overlay/Sources/Foundation/`, whose license text 
 
 swift-foundation, the row above, the vendored release. Adapted from it in
 `ThirdParty/swift-foundation/Sources/Foundation/`, as the changes `data-reference-object`,
-`path-strings`, `string-normalization` and `date-bridging` of
+`path-strings`, `string-normalization`, `date-bridging` and `url-components-bridging` of
 `ThirdParty/swift-foundation/README.md`:
 
 * `DataReference.swift`, from `Sources/FoundationEssentials/Data/Data+Bridging.swift`: the object a
@@ -320,6 +322,9 @@ swift-foundation, the row above, the vendored release. Adapted from it in
   a string, with the order of a run of combining marks and the reading of the character bitmap.
 * `DateBridging.swift`, from `Sources/FoundationEssentials/Date.swift`: the conformances of `Date` to
   `ReferenceConvertible` and `_ObjectiveCBridgeable`, and what an `NSDate` is inside `AnyHashable`.
+* `URLComponentsBridging.swift`, from `Sources/FoundationEssentials/URL/URLComponents.swift` and
+  `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`: the conversions of `URLComponents` and
+  `URLQueryItem` to and from objects and the two concrete subclasses that copy their values.
 
 swift-corelibs-foundation, tag swift-6.4.3-RELEASE as above, the files
 `Sources/Foundation/CGFloat.swift` and `Sources/CoreFoundation/CFError.c`. Nothing of it is vendored

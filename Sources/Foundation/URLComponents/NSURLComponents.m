@@ -2,8 +2,8 @@
 // https://developer.apple.com/documentation/foundation/nsurlcomponents: allocating the head itself
 // gives an object of `_NSSwiftURLComponents`, the class the oracle answers for `NSURLComponents()`
 // (docs/spec/Foundation/URLComponents.md, A28); a program's own subclass keeps its class. The
-// head's copy, which only an object of such a subclass reaches, is a null reference, as the
-// oracle records it (A33); `_NSSwiftURLComponents` copies its value.
+// head returns nil for a subclass copy, consistent with the zero payload and type checks
+// in A33. `_NSSwiftURLComponents` copies its value.
 
 #import <Foundation/NSURLComponents.h>
 #include <objc/runtime.h>
