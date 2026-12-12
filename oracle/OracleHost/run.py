@@ -1107,21 +1107,34 @@ def golden_file(out, identifier, holdout):
     return os.path.join(out, "conformance", "goldens", *((["_holdout"] if holdout else []) + [identifier + ".json"]))
 
 
-def quarantine_file(out):
-    """The path of conformance/quarantine.txt, or None when there is no such file yet."""
-    directory = enter(out, "conformance", False)
-    if directory is None:
-        return None
-    twins = [entry for entry in os.listdir(directory) if entry.lower() == "quarantine.txt" and entry != "quarantine.txt"]
+# The quarantine line of a holdout probe goes to the holdout's list, beside its list of passing
+# probes, below a name the hooks keep from implementers (PROMPT.md §7.4); every other line goes
+# to the public list (tools/comparator/README.md, "Documents").
+QUARANTINE_LISTS = {False: ("conformance", "quarantine.txt"), True: ("conformance", "goldens", "_holdout", "quarantine.txt")}
+
+
+def quarantine_path(out, holdout):
+    return os.path.join(out, *QUARANTINE_LISTS[holdout])
+
+
+def quarantine_file(out, holdout):
+    """The path of the quarantine list of a set, or None when there is no such file yet."""
+    parts = QUARANTINE_LISTS[holdout]
+    directory = out
+    for name in parts[:-1]:
+        directory = enter(directory, name, False)
+        if directory is None:
+            return None
+    twins = [entry for entry in os.listdir(directory) if entry.lower() == parts[-1] and entry != parts[-1]]
     if twins:
-        raise ValueError("%s: quarantine.txt is there in another letter case" % os.path.join(directory, twins[0]))
-    path = os.path.join(directory, "quarantine.txt")
+        raise ValueError("%s: %s is there in another letter case" % (os.path.join(directory, twins[0]), parts[-1]))
+    path = os.path.join(directory, parts[-1])
     return path if os.path.lexists(path) else None
 
 
-def quarantined(out):
-    """The bytes of conformance/quarantine.txt and the ids it lists."""
-    path = quarantine_file(out)
+def quarantined(out, holdout):
+    """The bytes of the quarantine list of a set and the ids it lists."""
+    path = quarantine_file(out, holdout)
     existing = read_regular(path, "the quarantine list") if path is not None else b""
     listed = set()
     for line in existing.decode("utf-8", "replace").splitlines():
@@ -1129,6 +1142,14 @@ def quarantined(out):
         if words:
             listed.add(words[0])
     return existing, listed
+
+
+def quarantine_listing(out, identifier):
+    """The path of the quarantine list that lists the id, of either set, or None."""
+    for holdout in (False, True):
+        if identifier in quarantined(out, holdout)[1]:
+            return quarantine_path(out, holdout)
+    return None
 
 
 def earlier_holdout_golden(out, identifier):
@@ -1170,10 +1191,11 @@ def write_golden(out, probe, data):
     probe the holdout golden of the same id, left from when the probe was in the holdout, is
     removed once the new golden is written, so that the id has one golden, in the set the probe
     is in; when it cannot be removed, the error says so and carries the golden written."""
-    if probe.id in quarantined(out)[1]:
-        raise ValueError("%s lists %s as quarantined, and this run would give it a golden; the list changes only by the "
-                         "quarantine rules of PROMPT.md §7.2; %s" % (os.path.join(out, "conformance", "quarantine.txt"), probe.id,
-                                                                     REPAIR_UNDER_NEW_NAME % probe.id))
+    listing = quarantine_listing(out, probe.id)
+    if listing is not None:
+        other_set = not probe.holdout and listing == quarantine_path(out, True)
+        raise (OtherSet if other_set else ValueError)("%s lists %s as quarantined, and this run would give it a golden; the list changes only by the "
+                         "quarantine rules of PROMPT.md §7.2; %s" % (listing, probe.id, REPAIR_UNDER_NEW_NAME % probe.id))
     earlier = None
     if probe.holdout:
         other = golden_file(out, probe.id, False)
@@ -1264,31 +1286,39 @@ def changed_golden(out, identifier, holdout, source):
     return path
 
 
-def quarantine(out, identifiers, replacing=None):
-    """Appends the probes to conformance/quarantine.txt, each once. A golden that an earlier
-    run left for one of them says the opposite of this outcome, and no tool may remove it:
-    nothing is appended then, and the error names the golden. `replacing` maps each probe whose
-    golden of another source the caller removes after the line is written (ADR-0059) to its set
-    and source; for those, changed_golden decides instead."""
+def quarantine(out, identifiers, replacing=None, *, holdout):
+    """Appends the probes to the quarantine lists, each once: those of `holdout`, the ids of
+    holdout probes, to the holdout's list, the others to conformance/quarantine.txt. An id that
+    either list holds already gets no line. A golden that an earlier run left for one of them
+    says the opposite of this outcome, and no tool may remove it: nothing is appended then, and
+    the error names the golden. `replacing` maps each probe whose golden of another source the
+    caller removes after the line is written (ADR-0059) to its set and source; for those,
+    changed_golden decides instead."""
     replacing = replacing or {}
     for identifier in identifiers:
         if identifier in replacing:
             changed_golden(out, identifier, *replacing[identifier])
             continue
-        for holdout in (False, True):
-            if os.path.lexists(golden_file(out, identifier, holdout)):
+        for held in (False, True):
+            if os.path.lexists(golden_file(out, identifier, held)):
                 raise ValueError("%s: a golden of an earlier run is there for a probe whose %d runs did not agree; a golden "
-                                 "changes only by an oracle run that makes one (PROMPT.md §2.3)" % (golden_file(out, identifier, holdout), RUNS))
-    existing, listed = quarantined(out)
-    path = os.path.join(enter(out, "conformance", True), "quarantine.txt")
-    added = "".join("%s %s\n" % (identifier, QUARANTINE_NOTE) for identifier in identifiers if identifier not in listed)
-    if not added:
-        return
-    if existing and not existing.endswith(b"\n"):
-        added = "\n" + added
-    fd = os.open(path, os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o644)
-    with os.fdopen(fd, "wb") as f:
-        f.write(added.encode("utf-8"))
+                                 "changes only by an oracle run that makes one (PROMPT.md §2.3)" % (golden_file(out, identifier, held), RUNS))
+    lists = {held: quarantined(out, held) for held in (False, True)}
+    listed = lists[False][1] | lists[True][1]
+    for held in (False, True):
+        added = "".join("%s %s\n" % (identifier, QUARANTINE_NOTE) for identifier in identifiers
+                        if (identifier in holdout) == held and identifier not in listed)
+        if not added:
+            continue
+        directory = out
+        for name in QUARANTINE_LISTS[held][:-1]:
+            directory = enter(directory, name, True)
+        existing = lists[held][0]
+        if existing and not existing.endswith(b"\n"):
+            added = "\n" + added
+        fd = os.open(os.path.join(directory, QUARANTINE_LISTS[held][-1]), os.O_WRONLY | os.O_APPEND | os.O_CREAT | os.O_NOFOLLOW, 0o644)
+        with os.fdopen(fd, "wb") as f:
+            f.write(added.encode("utf-8"))
 
 
 # ---- The run ----
@@ -1472,7 +1502,8 @@ def execute(args, probes_out, held):
             else:
                 agreed.append(probe)
     try:
-        listed = quarantined(args.out)[1]
+        listed = [(quarantine_path(args.out, kind), quarantined(args.out, kind)[1]) for kind in (False, True)]
+        listings = {probe.id: next((path for path, ids in listed if probe.id in ids), None) for probe in probes}
     except (ValueError, OSError) as error:
         raise Stop(EXIT_FAILED, "the quarantine list cannot be used, so no golden was written: %s" % error)
     for probe in probes:
@@ -1485,11 +1516,11 @@ def execute(args, probes_out, held):
         if probe.status in NO_GOLDEN and found:
             said = "this run gives the probe no golden (%s), and %s holds the golden of an earlier run%s; a golden changes only " \
                    "by an oracle run that makes one (PROMPT.md §2.3)" % (probe.status, found[0], ", and so does " + found[1] if len(found) > 1 else "")
-        elif probe in agreed and probe.id in listed:
+        elif probe in agreed and listings[probe.id] is not None:
             outcome = "the %d runs agreed" % RUNS
-            found = []
+            found = [listings[probe.id]]
             said = "the %d runs agreed, and %s lists the probe as quarantined; the list changes only by the quarantine rules " \
-                   "of PROMPT.md §7.2; %s" % (RUNS, os.path.join(args.out, "conformance", "quarantine.txt"), REPAIR_UNDER_NEW_NAME % probe.id)
+                   "of PROMPT.md §7.2; %s" % (RUNS, listings[probe.id], REPAIR_UNDER_NEW_NAME % probe.id)
         elif probe in agreed and probe.holdout and places[1] in found:
             outcome = "the %d runs agreed" % RUNS
             found = [places[1]]
@@ -1497,14 +1528,14 @@ def execute(args, probes_out, held):
                    % (RUNS, places[1], OTHER_SET)
         if said is not None:
             public = None
-            if not probe.holdout and golden_file(args.out, probe.id, True) in found:
-                held.seal()  # the place named is one of the holdout's goldens
+            if not probe.holdout and (golden_file(args.out, probe.id, True) in found or quarantine_path(args.out, True) in found):
+                held.seal()  # the place named is one of the holdout's goldens or its quarantine list
                 public = WITHHELD_EARLIER % outcome
             probe.overrule(said, public)
     disagreeing = [probe.id for probe in probes if probe.status == "quarantined"]
     if disagreeing:
         try:
-            quarantine(args.out, disagreeing)
+            quarantine(args.out, disagreeing, holdout={probe.id for probe in probes if probe.holdout})
         except (ValueError, OSError) as error:
             raise Stop(EXIT_FAILED, "the quarantine list cannot be used, so no golden was written: %s" % error)
     for probe in agreed:

@@ -609,8 +609,8 @@ class ChangedProbe(DaemonCase):
         self.machine.setdefault("probes", {})[identifier] = {"values": [1, 1, 1, 1, 2, 1]}
         return first
 
-    def quarantine_text(self, worktree=None):
-        path = os.path.join(worktree or self.root, "conformance", "quarantine.txt")
+    def quarantine_text(self, worktree=None, held=False):
+        path = os.path.join(worktree or self.root, "conformance", *((["goldens", "_" + HELD] if held else []) + ["quarantine.txt"]))
         return self.read(path).decode() if os.path.lexists(path) else None
 
     def test_the_golden_of_the_earlier_source_goes_and_the_line_is_appended_in_both_sets(self):
@@ -623,7 +623,8 @@ class ChangedProbe(DaemonCase):
                 self.assertNotIn("golden", self.probe_entry(identifier))
                 self.assertFalse(os.path.lexists(self.golden_file(identifier, held)))
                 self.assertFalse(os.path.lexists(self.golden_file(identifier, not held)))
-                self.assertIn(self.LINE % identifier + "\n", self.quarantine_text())
+                self.assertEqual(self.quarantine_text(held=held), self.LINE % identifier + "\n")
+                self.assertNotIn(identifier + " ", self.quarantine_text(held=not held) or "")
                 self.assertEqual("holdout_result" in self.public, held)
 
     def test_the_replay_from_the_cache_does_the_same_in_another_worktree(self):
@@ -878,6 +879,41 @@ class HeldBack(DaemonCase):
         self.assertEqual(self.ask(self.k), 1, self.stderr + self.daemon_log())
         self.assert_held_back(1)
         self.assertEqual((self.probe_entry(self.k)["cached"], self.sent()), (True, 1))
+
+    def test_the_quarantine_line_of_a_holdout_probe_is_only_where_implementers_do_not_read(self):
+        a = self.probe("Foundation/Data/count")
+        q = self.probe("Foundation/Data/unstable")
+        self.machine["probes"] = {self.k: {"values": [1, 2, 1]}, q: {"values": [1, 2, 1]}}
+        held_list = os.path.join(self.root, "conformance", "goldens", "_" + HELD, "quarantine.txt")
+        public_list = os.path.join(self.root, "conformance", "quarantine.txt")
+        for cached in (False, True):
+            with self.subTest(cached=cached):
+                if cached:
+                    os.remove(held_list)
+                    os.remove(public_list)
+                self.assertEqual(self.ask(a, q, self.k), 1, self.stderr + self.daemon_log())
+                self.assertIn("holdout_result", self.public)
+                self.assertNotIn("kept_apart", self.stdout + self.stderr)
+                self.assertEqual(self.exposed("kept_apart"), [])
+                self.assertEqual({p["id"]: (p["status"], p["cached"]) for p in self.result["probes"]},
+                                 {a: ("golden", cached), q: ("quarantined", cached), self.k: ("quarantined", cached)})
+                self.assertRegex(os.path.relpath(held_list, self.root), self.kept_from_implementers)
+                self.assertEqual(self.read(held_list).decode(), "%s oracle: 3 runs did not agree\n" % self.k)
+                self.assertEqual(self.read(public_list).decode(), "%s oracle: 3 runs did not agree\n" % q)
+                self.assertFalse(os.path.lexists(self.golden_file(self.k, True)))
+
+    def test_a_public_probe_the_holdouts_quarantine_list_names_is_refused_only_there(self):
+        a = self.probe("Foundation/Data/count")
+        listing = os.path.join(self.root, "conformance", "goldens", "_" + HELD, "quarantine.txt")
+        os.makedirs(os.path.dirname(listing), exist_ok=True)
+        with open(listing, "w") as f:
+            f.write(a + " an earlier note\n")
+        self.assertEqual(self.ask(a), 4, self.stderr + self.daemon_log())
+        self.assertIn("holdout_result", self.public)
+        self.assertNotIn("_" + HELD, self.stdout)
+        self.assertIn("the golden cannot be written: %s lists %s as quarantined" % (listing, a), self.probe_entry(a)["detail"])
+        self.assertFalse(os.path.lexists(self.golden_file(a)))
+        self.assertEqual(self.read(listing).decode(), a + " an earlier note\n")
 
     def test_what_stops_a_job_with_a_holdout_probe_is_only_there_too(self):
         said = "OracleHost does not build: let %s = 1" % self.MARKER

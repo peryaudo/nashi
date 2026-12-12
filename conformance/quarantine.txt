@@ -1,7 +1,6 @@
 Foundation/RunLoop/c7_mode_during_limitDate oracle: 3 runs did not agree
 Foundation/RunLoop/f10_set_fire_date_restart_schedule oracle: 3 runs did not agree
 Foundation/RunLoop/f9_repeating_schedule_kept oracle: 3 runs did not agree
-Foundation/RunLoop/f9_repeating_schedule_kept_other oracle: 3 runs did not agree
 Foundation/RunLoop/t1_limitDate_fires_due oracle: 3 runs did not agree
 Foundation/RunLoop/t2_limitDate_due_nonrepeating oracle: 3 runs did not agree
 Foundation/RunLoop/t2_limitDate_repeating_past oracle: 3 runs did not agree

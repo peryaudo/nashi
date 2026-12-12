@@ -8,8 +8,10 @@ held to the rule here: the probe author's definition, every prompt the workflows
 author (each workflow is run under node with stand-ins for agent(), parallel(), phase() and
 workflow(), as test_oracle_goldens.py does), and the refusal of a golden that the oracle daemon
 passes on from oracle/OracleHost/run.py, both where the daemon writes a golden (write_golden) and
-where a run on the Mac agrees for a listed probe.
+where a run on the Mac agrees for a listed probe. The daemon's quarantine line of a holdout probe
+goes to the holdout's own list and never to conformance/quarantine.txt.
 """
+import importlib.machinery
 import importlib.util
 import json
 import os
@@ -82,6 +84,31 @@ def load_run():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+def load_daemon():
+    loader = importlib.machinery.SourceFileLoader("nashi_oracle_daemon_repair_test", os.path.join(HARNESS, "oracle-daemon"))
+    spec = importlib.util.spec_from_loader(loader.name, loader)
+    module = importlib.util.module_from_spec(spec)
+    loader.exec_module(module)
+    return module
+
+
+class QuarantineListsTest(unittest.TestCase):
+    """PROMPT.md §7.4: every role reads conformance/quarantine.txt, so no holdout id is written there."""
+
+    def test_the_daemon_writes_each_line_to_the_list_of_the_probes_set(self):
+        daemon, run = load_daemon(), load_run()
+        with tempfile.TemporaryDirectory() as out:
+            os.makedirs(os.path.join(out, "conformance"))
+            probes = [daemon.Probe("Foundation/NSSet/w1_open", False, "a" * 64), daemon.Probe("Foundation/NSSet/w2_apart", True, "b" * 64)]
+            for probe in probes:
+                probe.status = "quarantined"
+            self.assertIsNone(daemon.quarantine_into(run, out, probes, {"holdout": True}))
+            self.assertEqual([probe.status for probe in probes], ["quarantined", "quarantined"])
+            for probe, parts in zip(probes, (("quarantine.txt",), ("goldens", "_holdout", "quarantine.txt"))):
+                with open(os.path.join(out, "conformance", *parts)) as f:
+                    self.assertEqual(f.read(), "%s %s\n" % (probe.id, run.QUARANTINE_NOTE))
 
 
 class QuarantinedProbeRepairTest(unittest.TestCase):

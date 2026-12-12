@@ -264,7 +264,8 @@ def quarantine_into(run, worktree, probes, seen):
         return None
     try:
         run.quarantine(worktree, [probe.id for probe in kept],
-                       {probe.id: (probe.holdout, probe.digest) for probe in kept if removing[probe.id] is not None})
+                       {probe.id: (probe.holdout, probe.digest) for probe in kept if removing[probe.id] is not None},
+                       holdout={probe.id for probe in kept if probe.holdout})
     except (ValueError, OSError) as error:
         return "the quarantine list cannot be appended to, so no golden was written: %s" % error
     for probe in kept:

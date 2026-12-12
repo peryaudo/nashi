@@ -47,7 +47,7 @@ judged on the build for the Nashi target, so no file had to be written again.
 | Holdout probe | `conformance/holdout/<id>.swift` |
 | Golden | `conformance/goldens/<id>.json`, holdout `conformance/goldens/_holdout/<id>.json` |
 | Linux result | `<results>/<id>.json`, holdout `<results>/_holdout/<id>.json`; `<results>` is `.build/conform/results` or `--results` |
-| Quarantine | `conformance/quarantine.txt`: one probe id as the first word of a line, anything after it is a note; `#` starts a comment |
+| Quarantine | `conformance/quarantine.txt`, holdout `conformance/goldens/_holdout/quarantine.txt`: one probe id as the first word of a line, anything after it is a note; `#` starts a comment |
 | Passing probes | `conformance/PASSING.txt`, holdout `conformance/goldens/_holdout/PASSING.txt`: sorted ids, same format |
 | Counts | `conformance/STATUS.json` |
 
@@ -87,11 +87,12 @@ Nothing is judged, nothing is written, and the exit code is 2 when:
 - `conformance`, `conformance/goldens`, or `conformance/goldens/_holdout` is a symbolic link or,
   being there, not a directory; or one of them holds an entry that differs only in letter case
   from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`,
-  `PASSING.txt`, `STATUS.json`; `_holdout`; the holdout's `PASSING.txt`);
+  `PASSING.txt`, `STATUS.json`; `_holdout`; the holdout's `PASSING.txt` and `quarantine.txt`);
 - `quarantine.txt`, a list of passing probes, or `STATUS.json` is there and is not a regular file
   (next section);
 - `quarantine.txt` or a list of passing probes cannot be read, has a first word that is not a probe
-  id, or lists an id twice. A missing `quarantine.txt` excuses no probe;
+  id, or lists an id twice; or the two quarantine lists list an id alike (the diagnostic gives
+  how many, no id). A missing `quarantine.txt` excuses no probe;
 - `STATUS.json` is not exactly what the comparator writes, or it exists and a list of passing probes
   that the run it records wrote is gone. With neither file, no run has been recorded and nothing is
   listed;
@@ -224,7 +225,7 @@ Elsewhere `rootFrame` is ignored.
 
 ## Results
 
-Decided in this order: `QUARANTINED` (listed in `quarantine.txt`); `NO_GOLDEN` (no golden, or one
+Decided in this order: `QUARANTINED` (listed in either quarantine list); `NO_GOLDEN` (no golden, or one
 of another version of the probe source); `FAIL` (the golden or the probe source is unreadable or
 malformed, or a name on the golden's path has another spelling beside it or in its place, which
 comes before `NO_GOLDEN`; there is no result, or its path has such a spelling, or it is
@@ -281,12 +282,14 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
 
 - **`--discard <Module>/<Area>/<name>`**: discards one quarantined probe, the other outcome PROMPT.md
   §7.6 step 5 names for a probe whose runs on the Mac do not agree, and the one deletion of a probe
-  §2.3 item 3 allows. It is the only thing that takes a line out of `quarantine.txt`. In this
+  §2.3 item 3 allows. It is the only thing that takes a line out of `quarantine.txt`. (`--move-quarantine`
+  moves a line to the holdout's list, and the probe stays quarantined.) In this
   order it has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the
   oracle cache holds for the id, removes the probe source (and its area and module directories
-  when that empties them), and removes the id's line from `quarantine.txt`, leaving every other
+  when that empties them), and removes the id's line from the quarantine list that holds it,
+  `quarantine.txt` or the holdout's, leaving every other
   byte of the list as it is. It is refused with exit code 2, and nothing is changed, when the id
-  is not listed in `quarantine.txt`; when anything is there at the path of its golden in either
+  is listed in neither quarantine list; when anything is there at the path of its golden in either
   set, or at another spelling of a name on that path, even a golden of an older source; when it
   is listed as passing in either set; or when the tree cannot be judged. When the cache cannot be
   cleared or a file cannot be removed the exit code is 5: the line is removed last, so the probe is
@@ -296,6 +299,17 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   code 2), and never prints the id, which may be the holdout's. `STATUS.json` is not touched: it
   counts the probe until the next recorded run replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
   to any count: the modes and the verification of the judges count the probes that exist.
+
+- **`--move-quarantine`**: moves each line of `conformance/quarantine.txt` whose id is a holdout
+  probe's, as an oracle that wrote every quarantine line there left them, to
+  `conformance/goldens/_holdout/quarantine.txt`, where the oracle writes the line of a holdout
+  probe (PROMPT.md §7.4): the line is appended there as it is, unless that list has the id already,
+  and then leaves the public list, whose other bytes stay as they are. The holdout's list is
+  written first, so a move that stopped half-way leaves the id in both lists, which no mode
+  judges, and running the command again carries it on. It prints how many lines moved and never
+  an id, exits 0 when that is done or nothing is to be moved and 2, writing nothing, when the tree
+  or a list cannot be used, takes no other option than `--root`, and builds, runs, and judges
+  nothing.
 
 - **`--retract-chance-passes --holdout --adr <n>`** (ADR-0056 (b)): the one way a line leaves a list
   of passing probes outside quarantine, run only by `harness/merge-request --retract-chance-passes

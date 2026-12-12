@@ -63,10 +63,18 @@ Usage:
       probe is a ratchet violation. Exits 0 only if all three hold. Writes nothing.
   tools/conform --discard <Module>/<Area>/<name>
       Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): remove what the
-      oracle cache holds for it, its source, and its line of conformance/quarantine.txt.
+      oracle cache holds for it, its source, and its line of conformance/quarantine.txt, or
+      of conformance/goldens/_holdout/quarantine.txt, the holdout's list.
       Refused with exit code 2, and nothing is changed, for a probe that is not quarantined,
       that has a golden, or that is listed as passing. Builds and runs nothing, judges nothing,
       and leaves STATUS.json to the next recorded run. --root and --oracle-daemon go together.
+  tools/conform --move-quarantine [--root <tree>]
+      Move each line of conformance/quarantine.txt that names a holdout probe to the holdout's
+      list, conformance/goldens/_holdout/quarantine.txt, where the oracle writes the line of a
+      holdout probe (PROMPT.md §7.4): appended there as it is, unless that list has the id
+      already, and then taken out of the public list. Prints how many lines moved and no id.
+      Exits 0 when that is done or nothing is to be moved, 2 for a tree or a list that cannot
+      be used, and writes nothing then. Builds, runs, and judges nothing.
   tools/conform --retract-chance-passes --holdout --adr <n> [--timeout <seconds>]
       The one way a line leaves a list of passing probes outside quarantine (ADR-0056 (b)), run
       only by harness/merge-request in its worktree, before the unit's `make check`, when the
@@ -553,7 +561,7 @@ def discard(args):
         return DISCARD_FAILED
     print("conform: the quarantined probe is discarded: %s, its line of %s is removed, and the oracle cache held %d %s of it; "
           "STATUS.json counts it until the next recorded run"
-          % ("its source is removed" if done["source"] else "its source was gone already", "/".join(judge.QUARANTINE_FILE),
+          % ("its source is removed" if done["source"] else "its source was gone already", "/".join(done["list"]),
              done["cache"], "entry" if done["cache"] == 1 else "entries"))
     return 0
 
@@ -1137,7 +1145,7 @@ def would_record(root, report, home):
         os.makedirs(os.path.join(home, *parts[:-1]), exist_ok=True)
         if os.path.isfile(os.path.join(root, *parts)):
             shutil.copyfile(os.path.join(root, *parts), os.path.join(home, *parts))
-    quarantine = judge.read_id_list(root, judge.QUARANTINE_FILE) or set()
+    quarantine = judge.read_quarantine(root)
     probes = {kind: judge.discover(root, kind) for kind in (judge.PUBLIC, judge.HOLDOUT)}
     judge.record(home, report, None, [judge.PUBLIC, judge.HOLDOUT], quarantine, probes, report.target_areas)
     kept = {}
@@ -1378,6 +1386,8 @@ def main(argv=None):
     parser.add_argument("--verify-judges", action="store_true", help="the verification of the judges (PROMPT.md §9.1 M1)")
     parser.add_argument("--selftest", action="store_true")
     parser.add_argument("--discard", metavar="PROBE", help="discard one quarantined probe (PROMPT.md §7.6 step 5)")
+    parser.add_argument("--move-quarantine", action="store_true",
+                        help="move the lines of conformance/quarantine.txt that name holdout probes to the holdout's list")
     parser.add_argument("--oracle-daemon", help="with --discard --root: the oracle daemon whose cache holds that tree's runs; the comparator's own tests use this")
     parser.add_argument("--results", help="directory of Linux result documents (default: .build/conform/results)")
     parser.add_argument("--root", help="judge another tree; the comparator's own tests use this")
@@ -1403,6 +1413,24 @@ def main(argv=None):
     parser.add_argument("--area", metavar="MODULE/AREA", help="with --changed: the item's area, held to the overfit rule")
     parser.add_argument("--same-as-serial", action="store_true", help="run every probe serially and at once and compare what each settles")
     args = parser.parse_args(argv)
+    if args.move_quarantine:
+        others = [name for name in ("fuzz", "filter", "results", "discard", "oracle_daemon", "timeout", "seeds", "input", "output", "modules", "adr",
+                                    "changed", "smoke", "area") if getattr(args, name) is not None]
+        others += [name for name in ("holdout", "ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "rebaseline", "verbose",
+                                     "check", "json", "regressions", "target_areas", "retract_chance_passes", "same_as_serial") if getattr(args, name)]
+        if others:
+            parser.error("--move-quarantine moves lines of the tree's quarantine lists and nothing else; it takes --root, not --%s" % others[0].replace("_", "-"))
+        try:
+            moved = judge.move_quarantine(os.path.abspath(args.root) if args.root else os.path.dirname(HERE))
+        except judge.ConformError as error:
+            print("conform: %s" % one_line(error), file=sys.stderr)
+            return 2
+        except OSError as error:
+            print("conform: the conformance tree cannot be read or written: %s" % error.strerror, file=sys.stderr)
+            return 2
+        print("conform: %d %s of %s named holdout probes and moved to %s" % (
+            moved, "line" if moved == 1 else "lines", "/".join(judge.QUARANTINE_FILES[judge.PUBLIC]), "/".join(judge.QUARANTINE_FILES[judge.HOLDOUT])))
+        return 0
     if args.retract_chance_passes or args.adr is not None:
         others = [name for name in ("fuzz", "filter", "results", "root", "discard", "oracle_daemon", "seeds", "input", "output", "modules") if getattr(args, name) is not None]
         others += [name for name in ("ratchet", "gate", "baseline", "verify_judges", "selftest", "no_write", "record", "verbose", "check", "json",

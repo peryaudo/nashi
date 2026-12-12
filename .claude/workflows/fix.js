@@ -38,7 +38,7 @@ const run = (dir, command, phase) => agent(`Run one command and report how it en
   { agentType: 'nashi-runner', schema: RUN, effort: 'low', phase, label: `run: ${command.slice(0, 40)}` })
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
 // What the probe author is told of a quarantined probe, the same text as in area.js.
-const QUARANTINED = 'A probe listed in conformance/quarantine.txt is never edited in place: the oracle refuses a golden for an id the list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
+const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
 
 // Probe findings go to a fresh probe author, then the oracle answers, then a fresh implementer (who may not edit probes).

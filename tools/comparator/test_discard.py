@@ -75,9 +75,11 @@ class Case(unittest.TestCase):
         return relative
 
     def quarantined(self, probe_id, kind=PUBLIC):
-        """A probe as the oracle leaves one whose three runs differed: a source, a line, no golden."""
+        """A probe as the oracle leaves one whose three runs differed: a source, a line in the
+        quarantine list of its set, no golden."""
         self.tree.probe(probe_id, kind, golden=None, actual=1)
-        path = self.tree.path(*judge.QUARANTINE_FILE)
+        path = self.tree.path(*judge.QUARANTINE_FILES[kind])
+        os.makedirs(os.path.dirname(path), exist_ok=True)
         with open(path, "a") as f:
             f.write(probe_id + NOTE)
 
@@ -166,8 +168,23 @@ class Discard(Case):
         self.assertNotIn(SECRET, out)
         self.assertFalse(os.path.lexists(self.tree.source("M/A/" + SECRET, HOLDOUT)))
         self.assertTrue(os.path.isfile(self.tree.source("M/A/kept", HOLDOUT)))
-        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILES[HOLDOUT]), "")
+        self.assertFalse(os.path.lexists(self.tree.path(*judge.QUARANTINE_FILE)))
         self.assertEqual((os.path.lexists(os.path.join(self.cache, held)), os.path.lexists(os.path.join(self.cache, kept))), (False, True))
+        self.assertEqual(out, "conform: the quarantined probe is discarded: its source is removed, its line of "
+                              "conformance/goldens/_holdout/quarantine.txt is removed, and the oracle cache held 1 entry of it; "
+                              "STATUS.json counts it until the next recorded run\n")
+
+    def test_a_holdout_line_an_earlier_oracle_left_in_the_public_list_is_discarded_from_there(self):
+        self.tree.probe("M/A/kept", HOLDOUT)
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, golden=None)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/other" + NOTE + "M/A/" + SECRET + NOTE)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), "M/A/kept" + NOTE)
+        code, out = self.discard("M/A/" + SECRET)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "M/A/other" + NOTE)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILES[HOLDOUT]), "M/A/kept" + NOTE)
+        self.assertFalse(os.path.lexists(self.tree.source("M/A/" + SECRET, HOLDOUT)))
 
     def test_verification_a_holds_once_the_quarantined_probe_is_discarded(self):
         self.tree.probe("M/A/agrees")
@@ -212,6 +229,14 @@ class Refusals(Case):
         with open(self.tree.path(*judge.QUARANTINE_FILE), "a") as f:
             f.write("M/A/p2 M/A/p\n# M/A/p\nM/A/P\n")
         self.refused("M/A/p", NOT_QUARANTINED)
+
+    def test_a_line_in_the_list_of_the_other_set_quarantines_the_probe_too(self):
+        # A probe moved from the holdout keeps the line its oracle run wrote to the holdout's list.
+        self.tree.probe("M/A/p", golden=None)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), "M/A/p" + NOTE)
+        self.assertEqual(self.discard("M/A/p")[0], 0)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILES[HOLDOUT]), "")
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "M/A/other" + NOTE)
 
     def test_a_tree_without_a_quarantine_list(self):
         self.tree.probe("M/A/p", golden=None)

@@ -27,6 +27,9 @@ GOLDEN_DIRS = {PUBLIC: ("conformance", "goldens"), HOLDOUT: ("conformance", "gol
 PASSING_FILES = {PUBLIC: ("conformance", "PASSING.txt"), HOLDOUT: ("conformance", "goldens", "_holdout", "PASSING.txt")}
 RESULT_DIRS = {PUBLIC: (), HOLDOUT: ("_holdout",)}
 QUARANTINE_FILE = ("conformance", "quarantine.txt")
+# The quarantine lines of holdout probes, which the oracle writes there and never into
+# QUARANTINE_FILE: their ids describe what is withheld (§7.4; README.md, "Documents").
+QUARANTINE_FILES = {PUBLIC: QUARANTINE_FILE, HOLDOUT: ("conformance", "goldens", "_holdout", "quarantine.txt")}
 STATUS_FILE = ("conformance", "STATUS.json")
 DEFAULT_RESULTS = (".build", "conform", "results")
 # The versions of the conventions tools/comparator/README.md states ("Versions").
@@ -48,7 +51,7 @@ SHA256 = re.compile(r"[0-9a-f]{64}")
 FIXED_NAMES = {
     ("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json"),
     ("conformance", "goldens"): ("_holdout",),
-    ("conformance", "goldens", "_holdout"): ("PASSING.txt",),
+    ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt"),
 }
 OVERFIT_POINTS = 10
 # No document or list the comparator reads comes near this size; a larger file is not read.
@@ -203,6 +206,18 @@ def read_id_list(root, parts, secret=False):
             raise ConformError("%s:%d:%s is listed twice" % (label, number, shown))
         ids.add(words[0])
     return ids
+
+
+def read_quarantine(root):
+    """The ids of both quarantine lists. An id that both list is an error, named by neither the
+    word nor the line, since one of the two lists is the holdout's."""
+    public = read_id_list(root, QUARANTINE_FILES[PUBLIC]) or set()
+    held = read_id_list(root, QUARANTINE_FILES[HOLDOUT], secret=True) or set()
+    if public & held:
+        raise ConformError("%s and %s list %d %s alike; a probe has one quarantine line" % (
+            "/".join(QUARANTINE_FILES[PUBLIC]), "/".join(QUARANTINE_FILES[HOLDOUT]), len(public & held),
+            "id" if len(public & held) == 1 else "ids"))
+    return public | held
 
 
 # ---- what has been read ----
@@ -611,8 +626,8 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     if results_dir is not None and not os.path.isdir(results_dir):
         raise ConformError("the results directory %s does not exist" % results_dir)
     results_dir = results_dir or os.path.join(root, *DEFAULT_RESULTS)
-    # Without a quarantine.txt no probe is excused; the oracle creates it with its first entry.
-    quarantine = read_id_list(root, QUARANTINE_FILE) or set()
+    # Without a quarantine list no probe is excused; the oracle creates each with its first entry.
+    quarantine = read_quarantine(root)
     status = read_status(root)
     # The ratchet needs no probe tree: a listed probe that cannot be found violates it.
     probes = {kind: discover(root, kind, required=mode != "ratchet") for kind in (PUBLIC, HOLDOUT)}
@@ -863,12 +878,14 @@ def render_status(areas):
 def discard(root, probe_id, forget):
     """Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): what the oracle cache
     holds for it (`forget(probe_id)`, which returns the number of entries it removed and raises
-    DiscardFailed), then its source, then its line of quarantine.txt. Raises ConformError,
+    DiscardFailed), then its source, then its line of the quarantine list that holds it (the
+    public one or the holdout's). Raises ConformError,
     having changed nothing, for a probe that is not quarantined, has a golden in either set, or
     is listed as passing in either set. The line goes last, so a discard that stopped half-way
     is still one of a quarantined probe and is carried on by running it again; its source may
     then be gone already. No message names the probe: it may be one of the holdout's.
-    Returns {"source": whether a source was removed, "cache": what `forget` returned}."""
+    Returns {"source": whether a source was removed, "cache": what `forget` returned, "list":
+    the parts of the path of the list its line left}."""
     if type(probe_id) is not str or not PROBE_ID.match(probe_id):
         raise ConformError("--discard takes one probe id <Module>/<Area>/<name>")
     check_layout(root)
@@ -876,9 +893,11 @@ def discard(root, probe_id, forget):
     lock = os.open(os.path.join(root, "conformance"), os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if probe_id not in (read_id_list(root, QUARANTINE_FILE) or set()):
-            raise ConformError("the probe is not discarded: %s does not list it, and only a quarantined probe may be deleted "
-                               "(PROMPT.md §2.3 item 3)" % "/".join(QUARANTINE_FILE))
+        if probe_id not in read_quarantine(root):
+            raise ConformError("the probe is not discarded: %s does not list it, nor does %s, and only a quarantined probe may be "
+                               "deleted (PROMPT.md §2.3 item 3)" % tuple("/".join(QUARANTINE_FILES[kind]) for kind in (PUBLIC, HOLDOUT)))
+        listing = next(QUARANTINE_FILES[kind] for kind in (PUBLIC, HOLDOUT)
+                       if probe_id in (read_id_list(root, QUARANTINE_FILES[kind], secret=kind == HOLDOUT) or set()))
         holders = [kind for kind in (PUBLIC, HOLDOUT) if probe_id in discover(root, kind)]
         if len(holders) > 1:
             raise ConformError("the probe is not discarded: its id exists in both the public set and the holdout")
@@ -902,12 +921,52 @@ def discard(root, probe_id, forget):
                         if error.errno not in (errno.ENOTEMPTY, errno.EEXIST):
                             raise
                         break
-            lines = read_text(root, QUARANTINE_FILE).split("\n")
+            lines = read_text(root, listing).split("\n")
             kept = [line for line in lines if line.split("#", 1)[0].split()[:1] != [probe_id]]
-            write_atomically(os.path.join(root, *QUARANTINE_FILE), "\n".join(kept))
+            write_atomically(os.path.join(root, *listing), "\n".join(kept))
         except (OSError, ValueError) as error:
             raise DiscardFailed("the discard stopped half-way (%s); the probe is still quarantined, and running the command "
                                 "again carries it on" % (getattr(error, "strerror", None) or error))
     finally:
         os.close(lock)
-    return {"source": bool(holders), "cache": forgotten}
+    return {"source": bool(holders), "cache": forgotten, "list": listing}
+
+
+def move_quarantine(root):
+    """Moves the lines of conformance/quarantine.txt that name holdout probes, as an oracle that
+    wrote every quarantine line there left them, to the holdout's quarantine list (§7.4): each
+    line is appended there as it is, unless that list holds its id already, and then leaves the
+    public list. The holdout's list is written first, so a move that stopped half-way leaves the
+    line in both lists, and running it again carries it on. Returns how many lines left the
+    public list; no message names one."""
+    check_layout(root)
+    lock = os.open(os.path.join(root, "conformance"), os.O_RDONLY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        held = set(discover(root, HOLDOUT, required=False))
+        # Its words may be the holdout's: no diagnostic quotes one.
+        read_id_list(root, QUARANTINE_FILES[PUBLIC], secret=True)
+        listed = read_id_list(root, QUARANTINE_FILES[HOLDOUT], secret=True) or set()
+        try:
+            public = read_text(root, QUARANTINE_FILES[PUBLIC])
+            secret = read_text(root, QUARANTINE_FILES[HOLDOUT]) or ""
+        except (OSError, ValueError) as error:
+            raise ConformError("a quarantine list cannot be read: %s" % (getattr(error, "strerror", None) or error))
+        if public is None:
+            return 0
+        first = lambda line: (line.split("#", 1)[0].split() or [None])[0]
+        lines = public.split("\n")
+        moving = [line for line in lines if first(line) in held]
+        if not moving:
+            return 0
+        added = [line for line in moving if first(line) not in listed]
+        try:
+            if added:
+                write_atomically(os.path.join(root, *QUARANTINE_FILES[HOLDOUT]),
+                                 secret + ("\n" if secret and not secret.endswith("\n") else "") + "".join(line + "\n" for line in added))
+            write_atomically(os.path.join(root, *QUARANTINE_FILES[PUBLIC]), "\n".join(line for line in lines if first(line) not in held))
+        except OSError as error:
+            raise ConformError("the move stopped half-way (%s); running the command again carries it on" % error.strerror)
+    finally:
+        os.close(lock)
+    return len(moving)

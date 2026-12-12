@@ -235,7 +235,7 @@ class Tree:
             raise judge.ConformError("the results directory %s does not exist" % results)
         self.root, self.results = root, results
         judge.check_layout(root)
-        self.quarantine = judge.read_id_list(root, judge.QUARANTINE_FILE) or set()
+        self.quarantine = judge.read_quarantine(root)
         self.probes = [(kind, probe_id) for kind in SETS for probe_id in judge.discover(root, kind)]
         self._clean = None
         self._worked = False
@@ -495,9 +495,10 @@ def broken_probes(tree, command):
                             (tree.result(key), judge.DEFAULT_RESULTS + judge.RESULT_DIRS[kind] + document_parts(probe_id))):
             if data is not None:
                 write(copy, parts, data)
-    quarantine = read(tree.root, judge.QUARANTINE_FILE)
-    if quarantine is not None:
-        write(copy, judge.QUARANTINE_FILE, quarantine)
+    for parts in judge.QUARANTINE_FILES.values():
+        quarantine = read(tree.root, parts)
+        if quarantine is not None:
+            write(copy, parts, quarantine)
 
     def all_fail(problem):
         for result in results:

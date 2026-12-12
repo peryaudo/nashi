@@ -568,7 +568,7 @@ class Lists(Case):
         self.tree.probe("M/A/" + SECRET, HOLDOUT)
 
     def paths(self):
-        return (judge.PASSING_FILES[PUBLIC], judge.PASSING_FILES[HOLDOUT], judge.QUARANTINE_FILE)
+        return (judge.PASSING_FILES[PUBLIC], judge.PASSING_FILES[HOLDOUT], judge.QUARANTINE_FILE, judge.QUARANTINE_FILES[HOLDOUT])
 
     def test_a_word_that_is_not_a_probe_id_is_an_error(self):
         for parts in self.paths():
@@ -590,6 +590,10 @@ class Lists(Case):
         self.tree.write(self.tree.path(*judge.PASSING_FILES[PUBLIC]), "M/A/visible.swift\n")
         os.remove(self.tree.path(*judge.PASSING_FILES[HOLDOUT]))
         self.unusable("'M/A/visible.swift' is not a probe id")
+        os.remove(self.tree.path(*judge.PASSING_FILES[PUBLIC]))
+        for text in ("M/A/%s.swift\n" % SECRET, "M/A/%s\nM/A/%s\n" % (SECRET, SECRET)):
+            self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), text)
+            self.unusable("_holdout/quarantine.txt:")
 
     def test_a_list_that_cannot_be_read_is_an_error(self):
         for parts in self.paths():
@@ -633,6 +637,187 @@ class Lists(Case):
         self.assertEqual(self.tree.conform()[0], 1)
         self.assertEqual(self.tree.listed(), [])
         self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+
+class HoldoutQuarantine(Case):
+    """The holdout's quarantine list (PROMPT.md §7.4): the oracle writes the line of a holdout
+    probe there and never into conformance/quarantine.txt, and the comparator reads both."""
+
+    NOTE = " oracle: 3 runs did not agree\n"
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe("M/A/p")
+        self.tree.probe("M/A/unstable", actual=2)
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, actual=2)
+        self.tree.probe("M/A/kept", HOLDOUT)
+
+    def held_list(self, text):
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), text)
+
+    def public_list(self, text):
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), text)
+
+    def test_the_list_is_beside_the_holdouts_list_of_passing_probes_where_implementers_do_not_read(self):
+        self.assertEqual(judge.QUARANTINE_FILES[HOLDOUT][:-1], judge.PASSING_FILES[HOLDOUT][:-1])
+        self.assertEqual(judge.QUARANTINE_FILES[PUBLIC], judge.QUARANTINE_FILE)
+        hook = os.path.join(os.path.dirname(os.path.dirname(HERE)), ".claude", "hooks", "pretool.py")
+        with open(hook) as f:
+            text = f.read()
+        pattern = __import__("re").search(r'(?m)^HOLDOUT_PATH = re\.compile\(r"(.*)"\)$', text).group(1)
+        self.assertRegex("/".join(judge.QUARANTINE_FILES[HOLDOUT]), pattern)
+        self.assertNotRegex("/".join(judge.QUARANTINE_FILE), pattern)
+
+    def test_a_line_of_the_holdouts_list_quarantines_its_probe(self):
+        self.held_list("M/A/" + SECRET + self.NOTE)
+        self.assertEqual(self.tree.results_by_id(holdout=True), {"M/A/p": "PASS", "M/A/unstable": "FAIL", "M/A/" + SECRET: "QUARANTINED", "M/A/kept": "PASS"})
+        self.public_list("M/A/unstable" + self.NOTE)
+        self.assertEqual(self.tree.results_by_id(holdout=True), {"M/A/p": "PASS", "M/A/unstable": "QUARANTINED", "M/A/" + SECRET: "QUARANTINED", "M/A/kept": "PASS"})
+        code, out = self.tree.conform("--holdout")
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(SECRET, out)
+        self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/kept"])
+
+    def test_a_line_in_either_list_quarantines_a_probe_of_either_set(self):
+        # A probe that moved out of the holdout keeps the line its oracle run wrote there.
+        self.held_list("M/A/unstable" + self.NOTE)
+        self.assertEqual(self.tree.results_by_id()["M/A/unstable"], "QUARANTINED")
+        self.held_list("")
+        self.public_list("M/A/" + SECRET + self.NOTE)
+        self.assertEqual(self.tree.results_by_id(holdout=True)["M/A/" + SECRET], "QUARANTINED")
+
+    def test_a_listed_holdout_probe_leaves_the_list_of_passing_probes_when_quarantined_there(self):
+        self.tree.probe("M/A/" + SECRET, HOLDOUT)
+        self.assertEqual(self.tree.conform("--holdout")[0], 1)
+        self.assertIn("M/A/" + SECRET, self.tree.listed(HOLDOUT))
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, actual=2)
+        self.assertNotEqual(self.tree.conform("--ratchet")[0], 0)
+        self.held_list("M/A/" + SECRET + self.NOTE)
+        code, out = self.tree.conform("--ratchet")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.tree.conform("--holdout", "--filter", "M/A/kept")[0], 0)
+        self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/kept"])
+
+    def test_an_id_in_both_lists_is_an_error_that_names_no_id(self):
+        self.held_list("M/A/" + SECRET + self.NOTE)
+        self.public_list("M/A/unstable" + self.NOTE + "M/A/" + SECRET + self.NOTE)
+        self.unusable("conformance/quarantine.txt and conformance/goldens/_holdout/quarantine.txt list 1 id alike")
+        self.held_list("M/A/" + SECRET + self.NOTE + "M/A/unstable\n")
+        self.unusable("list 2 ids alike")
+
+    def test_another_spelling_of_the_holdouts_list_is_an_error(self):
+        self.held_list("")
+        self.tree.write(self.tree.path("conformance", "goldens", "_holdout", "Quarantine.txt"), "")
+        self.unusable("differs only in case from quarantine.txt")
+
+
+class MoveQuarantine(Case):
+    """tools/conform --move-quarantine: the lines an oracle wrote for holdout probes into
+    conformance/quarantine.txt go to the holdout's list, and no holdout id stays in the public one."""
+
+    NOTE = " oracle: 3 runs did not agree\n"
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe("M/A/p", golden=None)
+        self.tree.probe("M/A/q", golden=None)
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, golden=None)
+        self.tree.probe("M/B/" + SECRET, HOLDOUT, golden=None)
+        self.tree.probe("M/A/kept", HOLDOUT)
+
+    def held(self):
+        path = self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT])
+        return self.tree.read(*judge.QUARANTINE_FILES[HOLDOUT]) if os.path.lexists(path) else None
+
+    def move(self, *more):
+        code, out = self.tree.conform("--move-quarantine", *more)
+        self.assertNotIn(SECRET, out)
+        return code, out
+
+    def test_the_holdout_lines_move_and_every_other_byte_stays(self):
+        public = ("# kept as it is\nM/A/p" + self.NOTE + "M/A/%s" % SECRET + self.NOTE + "\n  M/B/%s note # c\n" % SECRET
+                  + "M/A/q" + self.NOTE + "M/A/gone" + self.NOTE)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), public)
+        self.assertEqual(self.move(), (0, "conform: 2 lines of conformance/quarantine.txt named holdout probes and moved to "
+                                          "conformance/goldens/_holdout/quarantine.txt\n"))
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "# kept as it is\nM/A/p" + self.NOTE + "\n" + "M/A/q" + self.NOTE + "M/A/gone" + self.NOTE)
+        self.assertEqual(self.held(), "M/A/%s" % SECRET + self.NOTE + "  M/B/%s note # c\n" % SECRET)
+        self.assertNotIn(SECRET, self.tree.read(*judge.QUARANTINE_FILE))
+        self.assertEqual(self.tree.results_by_id(holdout=True), {"M/A/p": "QUARANTINED", "M/A/q": "QUARANTINED", "M/A/" + SECRET: "QUARANTINED",
+                                                                 "M/B/" + SECRET: "QUARANTINED", "M/A/kept": "PASS"})
+        # Again, nothing is left to move, and nothing changes.
+        before = self.tree.files()
+        self.assertEqual(self.move(), (0, "conform: 0 lines of conformance/quarantine.txt named holdout probes and moved to "
+                                          "conformance/goldens/_holdout/quarantine.txt\n"))
+        self.assertEqual(self.tree.files(), before)
+
+    def test_lines_are_appended_to_the_holdouts_list_and_an_id_it_has_is_not_added_twice(self):
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), "# held\nM/B/%s first" % SECRET)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/%s" % SECRET + self.NOTE + "M/B/%s" % SECRET + self.NOTE)
+        self.assertEqual(self.move()[0], 0)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+        self.assertEqual(self.held(), "# held\nM/B/%s first\nM/A/%s" % (SECRET, SECRET) + self.NOTE)
+        # Judged: 1, since M/A/p and M/A/q have no golden and no line.
+        self.assertEqual(self.tree.conform("--holdout")[0], 1)
+        self.assertEqual({k: v for k, v in self.tree.results_by_id(holdout=True).items() if SECRET in k}, {"M/A/" + SECRET: "QUARANTINED", "M/B/" + SECRET: "QUARANTINED"})
+
+    def test_a_tree_without_holdout_lines_or_without_a_list_is_left_as_it_is(self):
+        before = self.tree.files()
+        self.assertEqual(self.move()[0], 0)
+        self.assertEqual(self.tree.files(), before)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/p" + self.NOTE)
+        before = self.tree.files()
+        self.assertEqual(self.move()[0], 0)
+        self.assertEqual(self.tree.files(), before)
+        self.assertIsNone(self.held())
+
+    def test_an_unusable_list_or_tree_stops_it_and_nothing_is_written(self):
+        cases = ((judge.QUARANTINE_FILE, "M/A/%s\nnot-an-id\n" % SECRET, "conformance/quarantine.txt:2:"),
+                 (judge.QUARANTINE_FILE, "M/A/%s\nM/A/%s\n" % (SECRET, SECRET), "listed twice"),
+                 (judge.QUARANTINE_FILES[HOLDOUT], "M/A/%s.swift\n" % SECRET, "_holdout/quarantine.txt:1:"))
+        for parts, text, expect in cases:
+            with self.subTest(expect=expect):
+                for listed in judge.QUARANTINE_FILES.values():
+                    if os.path.lexists(self.tree.path(*listed)):
+                        os.remove(self.tree.path(*listed))
+                if parts != judge.QUARANTINE_FILE:
+                    self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/%s\n" % SECRET)
+                self.tree.write(self.tree.path(*parts), text)
+                before = self.tree.files()
+                code, out = self.move()
+                self.assertEqual(code, 2, out)
+                self.assertIn(expect, out)
+                self.assertEqual(self.tree.files(), before)
+        os.remove(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]))
+        self.tree.write(self.tree.source("M/A/p", HOLDOUT), "// twice\n")
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/%s\n" % SECRET)
+        os.symlink("p.swift", self.tree.source("M/A/link", HOLDOUT))
+        before = self.tree.files()
+        code, out = self.move()
+        self.assertEqual(code, 2, out)
+        self.assertEqual(self.tree.files(), before)
+
+    def test_a_move_that_stopped_half_way_is_carried_on(self):
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), "M/A/%s" % SECRET + self.NOTE)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/p" + self.NOTE + "M/A/%s" % SECRET + self.NOTE)
+        self.assertEqual(self.tree.conform("--holdout")[0], 2)
+        self.assertEqual(self.move()[0], 0)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "M/A/p" + self.NOTE)
+        self.assertEqual(self.held(), "M/A/%s" % SECRET + self.NOTE)
+        # Judged again: 1, since the probes without a line have no golden.
+        self.assertEqual(self.tree.conform("--holdout")[0], 1)
+        self.assertEqual(self.tree.results_by_id(holdout=True)["M/A/" + SECRET], "QUARANTINED")
+
+    def test_it_goes_with_no_other_option_but_root(self):
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILE), "M/A/%s\n" % SECRET)
+        before = self.tree.files()
+        for more in (("--holdout",), ("--filter", "M/A"), ("--ratchet",), ("--no-write",), ("--record",), ("--json",), ("--discard", "M/A/p"),
+                     ("--modules", "M"), ("--changed", "M"), ("--regressions",), ("--target-areas",), ("--selftest",), ("--timeout", "5")):
+            with self.subTest(more=more):
+                code, out = self.move(*more)
+                self.assertEqual(code, 2, out)
+                self.assertIn("--move-quarantine moves lines of the tree's quarantine lists and nothing else", out)
+                self.assertEqual(self.tree.files(), before)
 
 
 class Status(Case):

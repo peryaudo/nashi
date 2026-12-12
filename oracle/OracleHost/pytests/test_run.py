@@ -356,6 +356,80 @@ class Quarantine(OracleRunCase):
         self.assertEqual(self.run_oracle(a, b), 1, self.stderr)
         self.assertEqual(self.quarantine_lines(), expected)
 
+    def held_quarantine_lines(self):
+        with open(os.path.join(self.out, "conformance", "goldens", "_" + HELD, "quarantine.txt")) as f:
+            return f.read().splitlines()
+
+    def test_the_line_of_a_holdout_probe_goes_to_the_holdouts_list_and_never_to_the_public_one(self):
+        """PROMPT.md §7.4: conformance/quarantine.txt is read by every role, so no holdout id is written there."""
+        a = self.probe("Foundation/Data/flaky")
+        h = self.probe("Foundation/Data/held_flaky", held=True)
+        k = self.probe("Foundation/Data/held_steady", held=True)
+        self.machine["probes"] = {a: {"values": [1, 2, 3]}, h: {"values": [1, 2, 3]}}
+        self.assertEqual(self.run_oracle(a, h, k), 1, self.stderr)
+        self.assertEqual(self.statuses(), {a: "quarantined", h: "quarantined", k: "golden"})
+        self.assertEqual(self.quarantine_lines(), ["Foundation/Data/flaky oracle: 3 runs did not agree"])
+        self.assertEqual(self.held_quarantine_lines(), ["Foundation/Data/held_flaky oracle: 3 runs did not agree"])
+        public_list = os.path.join("conformance", "quarantine.txt")
+        held_list = os.path.join("conformance", "goldens", "_" + HELD, "quarantine.txt")
+        self.assertEqual(self.written(), sorted([self.golden(k, True), public_list, held_list]))
+        self.assertNotIn("held_", "\n".join(self.quarantine_lines()))
+        # Once more: each list has its line once, and a holdout run alone makes no public list.
+        os.remove(os.path.join(self.state, "counts.json"))
+        self.assertEqual(self.run_oracle(a, h, k), 1, self.stderr)
+        self.assertEqual(self.held_quarantine_lines(), ["Foundation/Data/held_flaky oracle: 3 runs did not agree"])
+        self.reset()
+        h = self.probe("Foundation/Data/held_flaky", held=True)
+        self.machine["probes"] = {h: {"values": [1, 2, 3]}}
+        self.assertEqual(self.run_oracle(h), 1, self.stderr)
+        self.assertEqual(self.written(), [held_list])
+
+    def test_a_line_in_either_list_keeps_a_probe_of_either_set_from_a_golden(self):
+        public_list = os.path.join(self.out, "conformance", "quarantine.txt")
+        held_list = os.path.join(self.out, "conformance", "goldens", "_" + HELD, "quarantine.txt")
+        for index, (listing, held) in enumerate(((public_list, True), (held_list, False), (held_list, True))):
+            with self.subTest(listing=os.path.relpath(listing, self.out), held=held):
+                identifier = "Foundation/Data/listed_%d" % index
+                self.reset()
+                a = self.probe(identifier, held=held)
+                os.makedirs(os.path.dirname(listing), exist_ok=True)
+                with open(listing, "w") as f:
+                    f.write(identifier + " an earlier note\n")
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(self.statuses(), {a: "error"})
+                self.assertIn("the 3 runs agreed, and %s lists the probe as quarantined" % listing, self.entry(a)["detail"])
+                self.assertEqual(self.written(), [os.path.relpath(listing, self.out)])
+                self.assertNotIn("_" + HELD, json.dumps(self.elsewhere))
+                if (listing, held) == (held_list, False):  # that the holdout's list names it is in the whole report only
+                    self.assertRegex(self.elsewhere["probes"][0]["detail"], WITHHELD_EARLIER)
+                # A run that disagrees adds no second line, in either list.
+                self.reset()
+                a = self.probe(identifier, held=held)
+                os.makedirs(os.path.dirname(listing), exist_ok=True)
+                with open(listing, "w") as f:
+                    f.write(identifier + " an earlier note\n")
+                self.machine["probes"] = {a: {"values": [1, 2, 3]}}
+                self.assertEqual(self.run_oracle(a), 1, self.stderr)
+                self.assertEqual(self.written(), [os.path.relpath(listing, self.out)])
+                with open(listing) as f:
+                    self.assertEqual(f.read(), identifier + " an earlier note\n")
+
+    def test_a_holdout_quarantine_list_that_is_not_a_regular_file_stops_before_any_golden(self):
+        for make in (os.mkfifo, os.mkdir, lambda path: os.symlink(os.path.join(self.tmp, "elsewhere.txt"), path)):
+            with self.subTest(make=make):
+                self.reset()
+                a = self.probe("Foundation/Data/steady")
+                h = self.probe("Foundation/Data/held_flaky", held=True)
+                self.machine["probes"] = {h: {"values": [1, 2, 3]}}
+                directory = os.path.join(self.out, "conformance", "goldens", "_" + HELD)
+                os.makedirs(directory)
+                make(os.path.join(directory, "quarantine.txt"))
+                self.assertEqual(self.run_oracle(a, h), 4, self.stderr)
+                self.assertIn("quarantine", self.report["error"])
+                self.assertFalse(os.path.lexists(os.path.join(self.out, self.golden(a))))
+                self.assertFalse(os.path.lexists(os.path.join(self.tmp, "elsewhere.txt")))
+                self.assertFalse(os.path.lexists(os.path.join(self.out, "conformance", "quarantine.txt")))
+
     def test_a_quarantine_list_that_is_not_a_regular_file_stops_before_any_golden(self):
         def link(path):
             os.symlink(os.path.join(self.tmp, "elsewhere.txt"), path)
@@ -754,7 +828,12 @@ class ProbesThatFail(OracleRunCase):
                 before = self.written()
                 self.assertEqual(self.run_oracle(a), 4, self.stderr)
                 self.assertEqual(self.statuses(), {a: "error"})
-                self.assertIn("golden cannot be written", self.entry(a)["detail"])
+                if make is goldens_is_link:
+                    # The holdout's quarantine list lies below it, so whether it lists the probe cannot be told.
+                    self.assertRegex(self.report["error"], r"^the quarantine list cannot be used, so no golden was written: .*goldens: not a directory$")
+                    self.assertEqual(self.entry(a)["detail"], "the run stopped before this probe was decided")
+                else:
+                    self.assertIn("golden cannot be written", self.entry(a)["detail"])
                 self.assertEqual(os.listdir(elsewhere), [])
                 self.assertEqual(self.written(), before)
 
@@ -1320,8 +1399,8 @@ def load_source(name, path):
 class HeldApart(OracleRunCase):
     """PROMPT.md §7.4: what a run says of a holdout probe is in files below a path the hooks keep
     implementers from reading; everything else has the failed areas and that path. README
-    "Holdout probes" states the three places this holds for only once the oracle daemon and the
-    comparator read them elsewhere: standard output, the screenshots, and a line of quarantine.txt."""
+    "Holdout probes" states the two places this holds for only once the oracle daemon reads them
+    elsewhere: standard output and the screenshots. The quarantine line is kept apart too."""
 
     MARKER = "zebra_marker_of_the_source"
     NAME = "kept_apart"
@@ -1364,7 +1443,7 @@ class HeldApart(OracleRunCase):
         said = "cannot find '%s' in scope" % self.MARKER
         kinds = {
             "golden": ({}, {}, 0, []),
-            "quarantined": ({"values": [1, 2, 3]}, {}, 1, ["conformance/quarantine.txt"]),
+            "quarantined": ({"values": [1, 2, 3]}, {}, 1, []),
             "build_error": ({}, {"build_errors": {self.k: said}}, 1, []),
             "crash": ({"crash_on": [2]}, {}, 1, []),
             "timeout": ({"timeout_on": [1]}, {}, 1, []),
@@ -1385,6 +1464,10 @@ class HeldApart(OracleRunCase):
                 with open(os.path.join(self.work, "conformance", HELD, "report.json")) as f:
                     whole = {p["id"]: p for p in json.load(f)["probes"]}[self.k]
                 self.assertEqual(whole["status"], status)
+                if status == "quarantined":
+                    with open(os.path.join(self.out, "conformance", "goldens", "_" + HELD, "quarantine.txt")) as f:
+                        self.assertEqual(f.read(), "%s oracle: 3 runs did not agree\n" % self.k)
+                    self.assertFalse(os.path.lexists(os.path.join(self.out, "conformance", "quarantine.txt")))
                 if status == "build_error":
                     self.assertIn(said, whole["detail"])
                 if status == "crash":
@@ -1951,9 +2034,9 @@ class LeftOver(OracleRunCase):
                 place = os.path.join(self.out, self.golden(probe.id, held))
                 self.assertEqual(run.write_golden(self.out, probe, b"first\n"), (self.golden(probe.id, held), None))
                 with self.assertRaisesRegex(ValueError, re.escape(place) + ": a golden of an earlier run is there"):
-                    run.quarantine(self.out, ["Foundation/Data/other", probe.id])
+                    run.quarantine(self.out, ["Foundation/Data/other", probe.id], holdout=set())
                 self.assertEqual(self.written(), [self.golden(probe.id, held)])
-                run.quarantine(self.out, ["Foundation/Data/other"])
+                run.quarantine(self.out, ["Foundation/Data/other"], holdout=set())
                 other = run.Probe("Foundation/Data/other", held, b"source")
                 with self.assertRaisesRegex(ValueError, r"quarantine\.txt lists Foundation/Data/other as quarantined"):
                     run.write_golden(self.out, other, b"second\n")
@@ -2011,11 +2094,11 @@ class LeftOver(OracleRunCase):
                     f.write(body)
                 if refused is None:
                     self.assertEqual(run.changed_golden(self.out, identifier, False, source), place)
-                    run.quarantine(self.out, [identifier], {identifier: (False, source)})
+                    run.quarantine(self.out, [identifier], {identifier: (False, source)}, holdout=set())
                     self.assertEqual(self.quarantine_lines(), ["%s oracle: 3 runs did not agree" % identifier])
                 else:
                     with self.assertRaisesRegex(ValueError, re.escape(place) + ".*" + refused):
-                        run.quarantine(self.out, [identifier], {identifier: (False, source)})
+                        run.quarantine(self.out, [identifier], {identifier: (False, source)}, holdout=set())
                     self.assertEqual(self.written(), [self.golden(identifier, other_set)])
                 with open(place, "rb") as f:
                     self.assertEqual(f.read(), body)

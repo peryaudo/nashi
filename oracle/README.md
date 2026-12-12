@@ -60,7 +60,9 @@ The daemon holds `harness/state/oracle.lock`, which holds its process id.
    the key is there (status 0; a status other than 0 or 1 is a `screenshot_error`), to `shots/mac/<oracle_env_sha256>/<probe id>/<source_sha256>/<key>.png`. The
    image exists on Linux only inside the archive and, while it is uploaded, as one file; both are
    below `oracle/cache/` and are removed when the job ends, however it ends.
-6. Appends the quarantine lines to the worktree's `conformance/quarantine.txt`, then writes the
+6. Appends the quarantine lines to the worktree's `conformance/quarantine.txt`, for a holdout probe
+   to `conformance/goldens/_holdout/quarantine.txt`, which the hooks keep from implementers
+   (PROMPT.md §7.4), so that no holdout id is ever in the public list; then writes the
    goldens to `conformance/goldens/<id>.json`, for a holdout probe
    `conformance/goldens/_holdout/<id>.json`, with the writers of `run.py` and so by its rules on
    entries that are in the way. When the quarantine lines cannot be written, no golden is. A

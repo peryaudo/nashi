@@ -171,14 +171,16 @@ the logs, the staged sources, the table, and the build. `<work>/report.json` and
 then say of the holdout only which areas have a holdout probe without a golden and where the whole
 report is ("Report").
 
-Three places are shared with another unit and name a holdout probe outside such a path as long as
+Two places are shared with another unit and name a holdout probe outside such a path as long as
 that unit reads them where they are:
 
 - the report on standard output, which `harness/oracle-daemon` takes as the result of the run
   (`oracle/README.md`, "What the daemon does" 3);
-- `<work>/shots/<id>/`, which the daemon fetches and names by that form (the same section, 3 and 5);
-- the probe's line in `<out>/conformance/quarantine.txt`, the one quarantine list
-  `tools/comparator/README.md` ("Where things are") has.
+- `<work>/shots/<id>/`, which the daemon fetches and names by that form (the same section, 3 and 5).
+
+The quarantine line of a holdout probe is in `<out>/conformance/goldens/_holdout/quarantine.txt`,
+below such a path, and never in `<out>/conformance/quarantine.txt` ("What is written"); the
+comparator reads both lists (`tools/comparator/README.md`, "Where things are").
 
 ## Exit statuses
 
@@ -259,7 +261,7 @@ line `[...]`; the first line of an `error` that names what an earlier run left i
 | `status` | Meaning | `detail` |
 |---|---|---|
 | `golden` | three runs recorded the same; the golden was written | empty, or the lines that say it replaced the holdout golden of the same id ("What is written") |
-| `quarantined` | the three runs did not record the same; a line was appended to `quarantine.txt` | |
+| `quarantined` | the three runs did not record the same; a line was appended to `quarantine.txt`, or the holdout's list for a holdout probe ("What is written") | |
 | `build_error` | the probe does not compile, or the host does not build with it; an API name or type in it is wrong | the compiler's diagnostics about the probe, or all it printed after a line that says no error is placed in the probe ("What the run does", step 3) |
 | `crash` | the host died while the probe ran | what the host printed from the probe's start on |
 | `timeout` | the probe ran longer than `--timeout` | the same |
@@ -270,9 +272,11 @@ line `[...]`; the first line of an `error` that names what an earlier run left i
 - `<out>/conformance/goldens/<id>.json`, for a holdout probe
   `<out>/conformance/goldens/_holdout/<id>.json`: the bytes the host wrote, unchanged.
 - `<out>/conformance/quarantine.txt`: one line `<id> oracle: 3 runs did not agree` appended per
-  quarantined probe that the file does not list yet; the file is created when it is not there.
-  The quarantine lines are written before any golden, and a run that cannot read or write the
-  list stops with status 4 and writes no golden.
+  quarantined public probe that neither quarantine list lists yet; the file is created when it is
+  not there. The line of a holdout probe goes, in the same form and by the same rule, to
+  `<out>/conformance/goldens/_holdout/quarantine.txt` and never to `quarantine.txt`, whose words
+  every role reads (PROMPT.md §7.4). The quarantine lines are written before any golden, and a run
+  that cannot read or write either list stops with status 4 and writes no golden.
 - `<work>/shots/<id>/<key>.png`: the screenshots of the first run, for the daemon to move to the
   bucket (PROMPT.md §7.8). Nothing below `--out` is an image. `<work>/shots` is there after
   every run, empty when the run kept none.
@@ -297,16 +301,17 @@ What an earlier run left (`.claude/agents/nashi-implementer.md` R57):
   probe no golden (`quarantined`, `build_error`, `crash`, `timeout`) and a golden of an earlier run
   is in `--out`, the golden stays as it is, no quarantine line is appended, and the probe is
   `error` with a `detail` that names the golden and the outcome. When the three runs agreed and
-  `quarantine.txt` lists the probe, the list stays as it is, no golden is written, and the probe
-  is `error` with a `detail` that names the list. A probe is in one set, so the golden of the same
+  either quarantine list lists the probe, the list stays as it is, no golden is written, and the probe
+  is `error` with a `detail` that names the list; for a public probe that the holdout's list names,
+  only the whole report names it ("Report"). A probe is in one set, so the golden of the same
   id in the other set (`conformance/goldens/<id>.json` for a holdout probe,
   `conformance/goldens/_holdout/<id>.json` for a public one), left from when the probe was there,
   counts in both cases as a golden of an earlier run. For a holdout probe it also stands in the
   way of a new golden, since a probe that is or was public never moves into the holdout: when the
   three runs agreed and it is there, no golden is written and the probe is `error` with a
   `detail` that names it. A public probe is one that was moved out of the holdout when its holdout
-  was drawn again (ADR-0043), with its source unchanged: when its three runs agreed and the
-  quarantine list does not name it, the run writes its public golden from this run's document
+  was drawn again (ADR-0043), with its source unchanged: when its three runs agreed and
+  neither quarantine list names it, the run writes its public golden from this run's document
   and then removes the holdout golden of that id, so that the id has one golden, in the set the
   probe is in, and the probe is `golden` with the `detail` that "Report" gives. Nothing is
   removed before the new golden is written: when the write fails, the holdout golden stays and
@@ -342,15 +347,15 @@ What an earlier run left (`.claude/agents/nashi-implementer.md` R57):
   with a `detail` that starts `no quarantine line was appended:` and names its golden; the other
   probes of the job get their lines, goldens, and removals, so the result names every refused
   probe. A public probe refused for a golden in the holdout makes the result one of the holdout
-  ("Result" of `oracle/README.md`). Only a `quarantine.txt` that cannot be appended to still holds
+  ("Result" of `oracle/README.md`). Only a quarantine list that cannot be appended to still holds
   back every golden and line of the job. `harness/commit-goldens` commits the removal beside the
   line. `run.py` itself, on the Mac, writes into an `--out` of its own and does not do this.
 
 Nothing is written through an entry that is not what it should be. A component of a golden's path
 that is a symbolic link or not a directory, a golden's name taken by something that is not a
 regular file, and a name on the path that is there in another letter case make that probe `error`;
-the same for `quarantine.txt` (a link, a directory, a FIFO, another letter case) stops the run with
-status 4. `ORACLE_ENV.json`, a probe source, a test font, a journal, and a result document are read
+the same for either quarantine list or a directory on its path (a link, a directory, a FIFO,
+another letter case) stops the run with status 4. `ORACLE_ENV.json`, a probe source, a test font, a journal, and a result document are read
 only when they are regular files of at most 16 MiB.
 
 ## Plan

@@ -102,7 +102,7 @@ class WhereThingsAre(Contract):
         self.assertEqual(table["Golden"], "`conformance/goldens/<id>.json`, holdout `conformance/goldens/_holdout/<id>.json`")
         self.assertTrue(table["Linux result"].startswith("`<results>/<id>.json`, holdout `<results>/_holdout/<id>.json`; `<results>` is "
                                                          "`.build/conform/results` or `--results`"))
-        self.assertTrue(table["Quarantine"].startswith("`conformance/quarantine.txt`:"))
+        self.assertTrue(table["Quarantine"].startswith("`conformance/quarantine.txt`, holdout `conformance/goldens/_holdout/quarantine.txt`:"))
         self.assertTrue(table["Passing probes"].startswith("`conformance/PASSING.txt`, holdout `conformance/goldens/_holdout/PASSING.txt`:"))
         self.assertEqual(table["Counts"], "`conformance/STATUS.json`")
         # A tree laid out by those paths, written here letter by letter, and judged.
@@ -132,11 +132,14 @@ class WhereThingsAre(Contract):
         self.tree.write(os.path.join(root, "conformance", "quarantine.txt"), "Combine/Operators/map_basic\n")
         code, out = self.tree.conform("--holdout", "--no-write")
         self.assertIn("1 QUARANTINED", out)
+        self.tree.write(os.path.join(root, "conformance", "goldens", "_holdout", "quarantine.txt"), "Combine/Operators/held\n")
+        code, out = self.tree.conform("--holdout", "--no-write")
+        self.assertIn("2 QUARANTINED", out)
 
     def test_the_line_format_of_a_list(self):
         table = self.table()
-        self.assertEqual(table["Quarantine"], "`conformance/quarantine.txt`: one probe id as the first word of a line, anything after it is a note; "
-                                              "`#` starts a comment")
+        self.assertEqual(table["Quarantine"], "`conformance/quarantine.txt`, holdout `conformance/goldens/_holdout/quarantine.txt`: one probe id "
+                                              "as the first word of a line, anything after it is a note; `#` starts a comment")
         self.assertTrue(table["Passing probes"].endswith(": sorted ids, same format"))
         self.tree.probe("M/A/p", actual=2)
         self.tree.probe("M/A/q", actual=2)
@@ -145,6 +148,9 @@ class WhereThingsAre(Contract):
         self.tree.write(self.tree.path("conformance", "quarantine.txt"), text)
         self.assertEqual(self.tree.results_by_id(), {"M/A/p": "QUARANTINED", "M/A/q": "QUARANTINED", "M/A/r": "FAIL"})
         os.remove(self.tree.path("conformance", "quarantine.txt"))
+        self.tree.write(self.tree.path("conformance", "goldens", "_holdout", "quarantine.txt"), text)
+        self.assertEqual(self.tree.results_by_id(), {"M/A/p": "QUARANTINED", "M/A/q": "QUARANTINED", "M/A/r": "FAIL"})
+        os.remove(self.tree.path("conformance", "goldens", "_holdout", "quarantine.txt"))
         self.tree.write(self.tree.path("conformance", "PASSING.txt"), text)
         report = judge.run(self.tree.root, mode="ratchet", write=False)
         self.assertEqual(sorted(v["id"] for v in report.ratchet), ["M/A/p", "M/A/q", "M/A/zz"])
@@ -191,10 +197,10 @@ class WhereThingsAre(Contract):
 
     def test_the_fixed_names_are_those_the_document_lists(self):
         self.stated("from a name the comparator reads there (`probes`, `holdout`, `goldens`, `quarantine.txt`, `PASSING.txt`, `STATUS.json`; "
-                    "`_holdout`; the holdout's `PASSING.txt`)")
+                    "`_holdout`; the holdout's `PASSING.txt` and `quarantine.txt`)")
         self.assertEqual(judge.FIXED_NAMES, {("conformance",): ("probes", "holdout", "goldens", "quarantine.txt", "PASSING.txt", "STATUS.json"),
                                              ("conformance", "goldens"): ("_holdout",),
-                                             ("conformance", "goldens", "_holdout"): ("PASSING.txt",)})
+                                             ("conformance", "goldens", "_holdout"): ("PASSING.txt", "quarantine.txt")})
 
     def test_the_outcomes_of_entries_that_are_not_regular_files_are_the_table(self):
         """The table itself; test_entries.py drives each row."""
@@ -376,7 +382,7 @@ class Documents(Contract):
             self.assertEqual(verdict(literal, literal), "PASS", literal)
 
     def test_the_results_are_decided_in_the_stated_order(self):
-        self.stated("Decided in this order: `QUARANTINED` (listed in `quarantine.txt`); `NO_GOLDEN` (no golden, or one of another version of the "
+        self.stated("Decided in this order: `QUARANTINED` (listed in either quarantine list); `NO_GOLDEN` (no golden, or one of another version of the "
                     "probe source); `FAIL`")
         self.tree.probe("M/A/p", golden=None, actual=None)
         self.assertEqual(self.result("M/A/p")[0], "NO_GOLDEN")
