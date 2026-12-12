@@ -352,7 +352,11 @@ Each item is followed by the public probes that record it.
   `e`, giving `e\u{301}o`.
 
 `replacingCharacters(in:with:)`
-- A range whose bounds lie inside a grapheme cluster: `replacingCharacters_inside_grapheme`.
+- Replacement affects only the selected scalars. Replacing the base leaves U+0301 in place
+  (`replacingCharacters_inside_grapheme`). Removing the base can leave U+0303 at the start,
+  and removing the final U+0323 keeps the base (`replacingCharacters_remove_trailing_mark`).
+  In `"pe\u{301}r"`, removing the accent yields `"per"` and replacing it with U+0300 leaves
+  separate U+0065 and U+0300 (`replacingCharacters_remove_leading_mark`).
 - Range expressions other than `Range`: `replacingCharacters_closed_range`,
   `replacingCharacters_partial_ranges`.
 - Indices of the base string used on a `Substring`: `replacingCharacters_substring_receiver`.
@@ -408,9 +412,8 @@ Each item is followed by the public probes that record it.
 - What lossy conversion writes for an accented letter, a character with no near equivalent, a
   scalar outside the BMP (one substitute or two), and a combining sequence: `data_ascii_lossy`,
   `data_ascii_lossy_non_bmp`, `data_ascii_lossy_decomposed`.
-- Whether the substitute lossy conversion writes is the same in an encoding other than ASCII,
-  and whether a letter with a diacritic outside that encoding loses the diacritic or is
-  substituted: `data_iso_latin1_lossy`.
+- Lossy ISO Latin 1 substitutes `?` even for an accented letter outside the encoding
+  (`data_iso_latin1_lossy`, E6).
 - The bytes of `nonLossyASCII`: `data_non_lossy_ascii`.
 - Whether `unicode` is the same encoding as `utf16`: `data_unicode_same_as_utf16`.
 - Whether UTF-8 output is normalized: `data_utf8_no_normalization`.
@@ -434,8 +437,8 @@ Each item is followed by the public probes that record it.
   the encoding cannot hold: `maximumLengthOfBytes_utf8`, `maximumLengthOfBytes_utf16`,
   `maximumLengthOfBytes_utf32`, `maximumLengthOfBytes_single_byte`,
   `maximumLengthOfBytes_content_independent`, `maximumLengthOfBytes_unconvertible`.
-- Whether a combining sequence counts as convertible to an encoding that has the precomposed
-  letter: `canBeConverted_decomposed`, `lengthOfBytes_decomposed`.
+- `"e\u{301}"` converts to ISO Latin 1 in one byte and cannot convert to ASCII
+  (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`).
 - `nonLossyASCII`: `canBeConverted_non_lossy_ascii`.
 
 `caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`
@@ -449,7 +452,7 @@ Each item is followed by the public probes that record it.
 - `diacriticInsensitive`, `widthInsensitive`, and `forcedOrdering`, which [cmp] does not list:
   `compare_diacritic_insensitive`, `compare_width_insensitive`, `compare_forced_ordering`.
 - An empty range: `compare_range_empty`.
-- Whether `nil` orders like a German or like a Swedish locale: `compare_locale`.
+- Without a locale, ä sorts after z as it does in Swedish (`compare_locale`, E7).
 - A scalar outside the BMP against a BMP character above the surrogates: `compare_non_bmp`.
 
 `commonPrefix(with:options:)`
@@ -496,17 +499,17 @@ Normalization
 - Whether Swift's `==` sees the results as equal to the receiver: `normalization_swift_equality`.
 
 `enumerateSubstrings(in:options:_:)`
-- An empty option set (once with the range, as the Swift page says, or by lines):
-  `enumerateSubstrings_no_options`, `enumerateSubstrings_default_options`.
-- What counts as a word (apostrophe, hyphen, underscore, decimal point, at sign), and input
-  without any word: `enumerateSubstrings_words_apostrophe_hyphen`, `enumerateSubstrings_no_words`.
-- Where sentences end: `enumerateSubstrings_sentences`.
-- A range that cuts a word, an empty range, the empty string:
-  `enumerateSubstrings_range_cuts_word`, `enumerateSubstrings_empty_range`,
-  `enumerateSubstrings_empty_string`.
-- The enclosing ranges under `reverse`: `enumerateSubstrings_reverse_words`.
-- Whether CR LF is one composed character sequence:
-  `enumerateSubstrings_composed_characters`.
+- An empty option set enumerates lines (`enumerateSubstrings_no_options`, E1).
+- `can't`, `a_b` and `3.5` each form one word. The hyphen splits `re-do` and the at sign
+  splits `x@y.z` into `x` and `y.z` (`enumerateSubstrings_words_apostrophe_hyphen`).
+  Input without words gives no calls (`enumerateSubstrings_no_words`).
+- Sentences include trailing whitespace in both ranges (`enumerateSubstrings_sentences`, E2).
+- The range can cut words at both ends (`enumerateSubstrings_range_cuts_word`). An empty
+  range or empty string gives no calls (`enumerateSubstrings_empty_range`,
+  `enumerateSubstrings_empty_string`).
+- Under `reverse` the enclosing ranges still include following separators
+  (`enumerateSubstrings_reverse_words`, E2).
+- CR and LF form separate pieces (`enumerateSubstrings_composed_characters`).
 
 `applyingTransform(_:reverse:)`
 - An identifier ICU does not know: `transform_unknown_identifier`,
@@ -574,14 +577,6 @@ Format initializers
 
 ## Not probed
 
-Lossy conversion to Shift JIS, Japanese EUC and Windows Latin 1 was unrecorded; the public
-probes `data_lossy_shift_jis`, `data_lossy_euc_jp` and `data_lossy_windows_1252` now ask, and
-the oracle answer, not E6, decides. Whole domains with no generating rule are asked by public
-probes (R68): `shift_jis_*`, `euc_jp_*` and `windows_1252_*` (every byte, every lead and trail
-pair, every scalar of U+0000 to U+FFFF), `maximumLengthOfBytes_every_encoding`, and for the
-percent sets `percent_path_colon_*` and `percent_host_bracket*` (the colon positions and the
-bracketed host of X11).
-
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
@@ -605,6 +600,10 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
+Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_1252_*` and
+`macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6 and E15
+give the lossy conversion results.
+
 The public set has 630 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, the input classes the
 holdout covered alone, and the localized format conversions listed above). Every one of the 41
@@ -623,7 +622,7 @@ that use several members together.
 
 Conventions of the probes:
 
-- A compile probe records one value because a probe that records nothing stops the run.
+- A compile probe records at least one value because a probe that records nothing stops the run.
 - Text outside ASCII is written with `\u{...}` escapes, and results whose normalization form or
   code points matter are recorded as the list of their scalar values in hexadecimal, so that
   neither the source file nor the JSON document can change the form.
@@ -772,6 +771,9 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `enumerationOptions_raw_combination`). So `[]` is by lines: `enumerateSubstrings_no_options` records two lines,
   and `enumerateSubstrings_default_options` one call with the line `"b c"`; the Swift page's
   "once with the range" is the by-lines piece of a text without a terminator.
+  `compile_option_typealiases_other_members` compiles with both namespaces in use alongside
+  `String.Encoding.utf16` and `StringTransform.toLatin`. It records 68 for `[.numeric, .backwards]`
+  and 516 for `[.bySentences, .substringNotRequired]`.
 - E2. Pieces are found in the text of the range alone, and the enclosing range of the first
   piece starts at the range's start, of a word ends at the next word
   (`enumerateSubstrings_range`, `_range_cuts_word`, `_words_enclosing`, `_paragraphs_range`,
@@ -780,6 +782,16 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (`enumerateSubstrings_sentences`); CR LF is two composed character sequences
   (`enumerateSubstrings_composed_characters`); words are ICU's words, numbers and `a_b` included
   (`enumerateSubstrings_words_apostrophe_hyphen`).
+  - In `enumerateSubstrings_words_punctuation_other` the words are `one`, `two`, `three` and
+    `four`. The enclosing ranges are `0..<7`, `7..<13`, `13..<23` and `23..<28`. The first includes
+    the opening bracket, the second includes the quote before `three` and the third includes
+    the hyphen before `four`.
+  - The sentence and enclosing ranges coincide. Both include the full runs of one, two and
+    three spaces after `!`, `?` and `.` respectively (`enumerateSubstrings_sentences_exclaim`)
+    and the newline after `?` (`enumerateSubstrings_sentences_blank_runs`).
+  - Setting `stop` in reverse order ends enumeration with that call. The first sentence
+    alone is `"Three."` and the first two words are `"Three"` and `"Two"`
+    (`enumerateSubstrings_stop_reverse_sentences`).
 - E3. `regularExpression` ignores `backwards` (`range_regex_backwards`: the first match), finds
   an empty match (`range_regex_empty_match`), replaces every empty match
   (`replacing_regex_empty_match`), with `anchored` replaces only matches that follow on from the
@@ -794,18 +806,26 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   `URLEncoder.percentEncode(path:)` in swift-foundation `URLEncoder.swift`, which escapes every
   `:` before the first `/` and writes the rest by the mask. The host set, for a string that
   starts with `[` and ends with `]`, keeps the two brackets and writes what is between them by
-  the user set and `:` (`percentEncode(host:)`, `hostIPvFuture` of `URLParser.swift`). Both rules
-  come from that source, not from a golden: no probe records a `:` after a `/` for the path set
-  or a bracketed host for the host set (X11).
+  the user set and `:` (`percentEncode(host:)`, `hostIPvFuture` of `URLParser.swift`). The oracle
+  confirms both rules (formerly X11). `a:b/c:d` becomes `a%3Ab/c:d`, `a/b:c` stays unchanged
+  and `a:b:c` becomes `a%3Ab%3Ac` (`percent_path_colon_before_slash`,
+  `percent_path_colon_after_slash`, `percent_path_colon_without_slash`). The host set keeps
+  `[::1]`, turns `[[x]]` into `[%5Bx%5D]` and turns `[::1` into `%5B%3A%3A1`
+  (`percent_host_bracketed`, `percent_host_brackets_unpaired`).
 - E5. `precomposedStringWithCompatibilityMapping` does not compose U+FF76 U+FF9E to U+30AC and
   is not idempotent (`precomposedCompatibility_voiced_kana`, `normalization_idempotent`).
-- E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`); a lossy
-  conversion to Windows Latin 1 or Shift JIS writes `?` too (taken from Core Foundation's
-  substitute for Latin 1; see "Not probed" until the oracle answers `data_lossy_*`).
+- E6. Lossy ISO Latin 1 writes `?` for U+0159 and U+4E2D (`data_iso_latin1_lossy`), U+0416
+  and U+FB01 (`data_isoLatin1_lossy_cyrillic_ligature`). In `data_latin1_lossy_other`
+  `"\u{153}x\u{2122}\u{E9}"` gives bytes [63, 120, 63, 233], preserving the encodable
+  characters and substituting once each for U+0153 and U+2122. Strict conversion of
+  `"\u{153}x"` returns nil. Windows Latin 1 also writes `?` for the unencodable BMP
+  characters and two for the emoji (`data_lossy_windows_1252`). See E15 for Japanese encodings.
 - E7. With `tr_TR`, capital I folds to dotless small i and a case-insensitive search for U+0131
   finds the I at UTF-16 offset 1 of `"DIYARBAKIR"`; with `en_US` and without a locale it does neither
   (`folding_locale_turkish`, `range_locale_turkish`); which other locales do so is X8.
-  `de_DE` orders `"\u{E4}"` before `"z"` and `sv_SE` after it (`compare_locale`).
+  Both ä and å sort after z with no locale or with `sv_SE`, and before z with `en_US`
+  (`compare_locale_swedish_a_umlaut`, `compare_locale_swedish_a_ring`). With `de_DE`,
+  ä sorts before z (`compare_locale`).
 - E8. A format with a locale groups the integer digits and uses the locale's digits and
   separators (`format_locale_integer_grouping`, `format_locale_digits`,
   `format_locale_decimal_separator`), and `%@` of a number uses the locale
@@ -845,7 +865,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (`"\u{3042}a"` gives 2) (`maximumLengthOfBytes_shift_jis`). Nashi now takes these answers.
 - E13. `canBeConverted(to: .japaneseEUC)`: Oracle answers: true for `"\u{3042}\u{30AB}"`
   (JIS X 0208 kana), U+03B1 (JIS X 0208 Greek) and `"abc"`, false for U+00E9
-  (`canBeConverted_euc_jp_kana`). U+00E9 is in JIS X 0212 alone, so the simulator's Japanese EUC
+  (`canBeConverted_euc_jp_kana`). U+30A2 and `"abc"` are convertible, U+1F600 is not
+  (`canBeConverted_japanese_euc_other`). U+00E9 is in JIS X 0212 alone, so the simulator's Japanese EUC
   does not write code set 3; Nashi writes the code sets 0 to 2 only. That code set 2 (JIS X 0201
   kana, byte 0x8E) is written is settled by E14.
 
@@ -930,10 +951,6 @@ assumes least, and the probe that would settle it:
   2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
   settles it.
-- X11. `addingPercentEncoding` with `urlPathAllowed` of a `:` after a `/`, and with
-  `urlHostAllowed` of a string that starts with `[` and ends with `]` (E4): Nashi follows
-  `URLEncoder.swift`; probes recording `"a/b:c"` with the path set and `"[::1 x]"` with the host
-  set settle them.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -1006,12 +1023,3 @@ Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_0
 `range_locale_turkish_i_combining_dot`); a precomposed Hangul syllable plus trailing jamo and
 canonical pairs of two starters (`precomposedCanonical_hangul_syllable_trailing`,
 `precomposedCanonical_starter_pair`).
-
-Added so every member, option and class of input the holdout set exercises also has a public
-probe with inputs of its own (8 probes, goldens still to come from the oracle; this memo states
-no observed value for them yet): Japanese EUC convertibility of katakana, an emoji and ASCII;
-`compare(_:locale:)` of a-umlaut against `z` under no locale, `sv_SE` and `en_US`; the option and
-transform spellings across the `String` and `NSString` namespaces with other members; lossy
-Latin-1 data of non-Latin-1 letters beside the strict result; sentence enumeration over mixed
-terminators and blank runs; stopping a reversed sentence and word enumeration; word
-enumeration over brackets, quotes, colons and hyphens; replacing a lone combining scalar.
