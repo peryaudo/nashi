@@ -1,367 +1,394 @@
 // SPDX-License-Identifier: Apache-2.0
-// The class NumberFormatter and its enumerations Style, Behavior, PadPosition and RoundingMode,
-// from https://developer.apple.com/documentation/foundation/numberformatter and the pages of its
-// members and cases (docs/spec/Foundation/NumberFormatter.md). The raw values of the cases are
-// the oracle's (style_raw_values, behavior_raw_values, padPosition_raw_values,
-// roundingMode_raw_values). The initializers, NSCoding and NSCopying are Formatter's.
+// https://developer.apple.com/documentation/foundation/numberformatter
+// See docs/spec/Foundation/NumberFormatter.md for the oracle observations.
 
 import ObjectiveC
 import FoundationEssentials
+internal import _FoundationICU
+internal import Synchronization
 internal import NashiRuntime
 
 @objc(NSNumberFormatter)
 open class NumberFormatter: Formatter, @unchecked Sendable {
-    @frozen
-    public enum Style: UInt, Sendable, BitwiseCopyable {
-        case none = 0
-        case decimal = 1
-        case currency = 2
-        case percent = 3
-        case scientific = 4
-        case spellOut = 5
-        case ordinal = 6
-        case currencyISOCode = 8
-        case currencyPlural = 9
-        case currencyAccounting = 10
+    public typealias Style = __NSNumberFormatterStyle
+    public typealias Behavior = __NSNumberFormatterBehavior
+    public typealias PadPosition = __NSNumberFormatterPadPosition
+    public typealias RoundingMode = __NSNumberFormatterRoundingMode
+
+    private static let defaultBehavior = Mutex(Behavior.behavior10_4)
+    private let state = Mutex(NumberFormatState())
+
+    public override init() {
+        super.init()
+        formatterBehavior = NumberFormatter.defaultFormatterBehavior()
     }
 
-    @frozen
-    public enum Behavior: UInt, Sendable, BitwiseCopyable {
-        case `default` = 0
-        case behavior10_4 = 1040
+    @objc(initWithCoder:)
+    public required init?(coder: NSCoder) {
+        guard let input = coder as? NSKeyedUnarchiver, let decoded = input.numberFormat else { return nil }
+        super.init()
+        state.withLock { $0 = decoded }
     }
 
-    @frozen
-    public enum PadPosition: UInt, Sendable, BitwiseCopyable {
-        case beforePrefix = 0
-        case afterPrefix = 1
-        case beforeSuffix = 2
-        case afterSuffix = 3
+    @objc(encodeWithCoder:)
+    open override func encode(with coder: NSCoder) {
+        guard let output = coder as? NSKeyedArchiver else {
+            nashiUnimplemented("NumberFormatter.encode(with:)")
+        }
+        output.numberFormat = state.withLock { $0 }
     }
 
-    @frozen
-    public enum RoundingMode: UInt, Sendable, BitwiseCopyable {
-        case ceiling = 0
-        case floor = 1
-        case down = 2
-        case up = 3
-        case halfEven = 4
-        case halfDown = 5
-        case halfUp = 6
+    open override func copy(with zone: NSZone? = nil) -> Any {
+        let result = NumberFormatter()
+        let snapshot = state.withLock { $0 }
+        result.state.withLock { $0 = snapshot }
+        return result
     }
 
-    open class func setDefaultFormatterBehavior(_ behavior: NumberFormatter.Behavior) {
-        nashiUnimplemented("NumberFormatter.setDefaultFormatterBehavior(_:)")
+    open class func setDefaultFormatterBehavior(_ behavior: Behavior) {
+        defaultBehavior.withLock { $0 = behavior == .default ? .behavior10_4 : behavior }
     }
 
-    open class func defaultFormatterBehavior() -> NumberFormatter.Behavior {
-        nashiUnimplemented("NumberFormatter.defaultFormatterBehavior()")
+    open class func defaultFormatterBehavior() -> Behavior {
+        defaultBehavior.withLock { $0 }
     }
 
-    open class func localizedString(from num: NSNumber, number nstyle: NumberFormatter.Style) -> String {
-        nashiUnimplemented("NumberFormatter.localizedString(from:number:)")
+    open class func localizedString(from num: NSNumber, number nstyle: Style) -> String {
+        let formatter = NumberFormatter()
+        formatter.numberStyle = nstyle
+        return formatter.string(from: num)!
     }
 
-    open func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String, range rangep: UnsafeMutablePointer<NSRange>?) throws {
-        nashiUnimplemented("NumberFormatter.getObjectValue(_:for:range:)")
+    private var format: NumberFormat {
+        NumberFormat(state.withLock { $0.settings })
+    }
+
+    open func getObjectValue(_ obj: AutoreleasingUnsafeMutablePointer<AnyObject?>?, for string: String,
+                             range rangep: UnsafeMutablePointer<NSRange>?) throws {
+        let text = Array(string.utf16)
+        let start = rangep?.pointee.location ?? 0
+        let length = rangep?.pointee.length ?? text.count
+        obj?.pointee = nil
+        if text.isEmpty && start == 0 && length == 0 { return }
+        guard start >= 0, start <= text.count, length >= 0, length <= text.count - start,
+              let (number, used) = format.parse(Array(text[start..<(start + length)]), entire: false) else {
+            throw CocoaError(.formatting)
+        }
+        rangep?.pointee.length = used
+        obj?.pointee = number
     }
 
     open func number(from string: String) -> NSNumber? {
-        nashiUnimplemented("NumberFormatter.number(from:)")
+        format.parse(Array(string.utf16), entire: true)?.0
     }
 
     open func string(from number: NSNumber) -> String? {
-        nashiUnimplemented("NumberFormatter.string(from:)")
+        format.string(number)
     }
 
-    open var formatterBehavior: NumberFormatter.Behavior {
-        get { nashiUnimplemented("NumberFormatter.formatterBehavior") }
-        set { nashiUnimplemented("NumberFormatter.formatterBehavior") }
+    open var formatterBehavior: Behavior {
+        get { state.withLock { Behavior(rawValue: $0.settings.behavior)! } }
+        set {
+            let behavior = newValue == .default ? NumberFormatter.defaultFormatterBehavior() : newValue
+            state.withLock { $0.settings.behavior = behavior.rawValue }
+        }
     }
 
-    open var numberStyle: NumberFormatter.Style {
-        get { nashiUnimplemented("NumberFormatter.numberStyle") }
-        set { nashiUnimplemented("NumberFormatter.numberStyle") }
-    }
-
-    open var generatesDecimalNumbers: Bool {
-        get { nashiUnimplemented("NumberFormatter.generatesDecimalNumbers") }
-        set { nashiUnimplemented("NumberFormatter.generatesDecimalNumbers") }
+    open var numberStyle: Style {
+        get { state.withLock { $0.settings.style } }
+        set { state.withLock { $0.settings.styleValue = newValue.rawValue } }
     }
 
     open var locale: Locale! {
-        get { nashiUnimplemented("NumberFormatter.locale") }
-        set { nashiUnimplemented("NumberFormatter.locale") }
-    }
-
-    open var roundingIncrement: NSNumber! {
-        get { nashiUnimplemented("NumberFormatter.roundingIncrement") }
-        set { nashiUnimplemented("NumberFormatter.roundingIncrement") }
-    }
-
-    open var roundingMode: NumberFormatter.RoundingMode {
-        get { nashiUnimplemented("NumberFormatter.roundingMode") }
-        set { nashiUnimplemented("NumberFormatter.roundingMode") }
-    }
-
-    open var minimumIntegerDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.minimumIntegerDigits") }
-        set { nashiUnimplemented("NumberFormatter.minimumIntegerDigits") }
-    }
-
-    open var maximumIntegerDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.maximumIntegerDigits") }
-        set { nashiUnimplemented("NumberFormatter.maximumIntegerDigits") }
-    }
-
-    open var minimumFractionDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.minimumFractionDigits") }
-        set { nashiUnimplemented("NumberFormatter.minimumFractionDigits") }
-    }
-
-    open var maximumFractionDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.maximumFractionDigits") }
-        set { nashiUnimplemented("NumberFormatter.maximumFractionDigits") }
-    }
-
-    open var usesSignificantDigits: Bool {
-        get { nashiUnimplemented("NumberFormatter.usesSignificantDigits") }
-        set { nashiUnimplemented("NumberFormatter.usesSignificantDigits") }
-    }
-
-    open var minimumSignificantDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.minimumSignificantDigits") }
-        set { nashiUnimplemented("NumberFormatter.minimumSignificantDigits") }
-    }
-
-    open var maximumSignificantDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.maximumSignificantDigits") }
-        set { nashiUnimplemented("NumberFormatter.maximumSignificantDigits") }
+        get { state.withLock { $0.settings.locale } }
+        set { state.withLock { $0.settings.locale = newValue ?? .current } }
     }
 
     open var formattingContext: Formatter.Context {
-        get { nashiUnimplemented("NumberFormatter.formattingContext") }
-        set { nashiUnimplemented("NumberFormatter.formattingContext") }
+        get { state.withLock { $0.settings.context } }
+        set { state.withLock { $0.settings.contextValue = newValue.rawValue } }
     }
 
-    open var formatWidth: Int {
-        get { nashiUnimplemented("NumberFormatter.formatWidth") }
-        set { nashiUnimplemented("NumberFormatter.formatWidth") }
+    open var roundingMode: RoundingMode {
+        get { state.withLock { RoundingMode(rawValue: $0.settings.rounding)! } }
+        set { state.withLock { $0.settings.rounding = newValue.rawValue } }
     }
 
-    open var negativeFormat: String! {
-        get { nashiUnimplemented("NumberFormatter.negativeFormat") }
-        set { nashiUnimplemented("NumberFormatter.negativeFormat") }
+    open var paddingPosition: PadPosition {
+        get { state.withLock { PadPosition(rawValue: $0.settings.padding)! } }
+        set { state.withLock { $0.settings.padding = newValue.rawValue } }
     }
 
-    open var positiveFormat: String! {
-        get { nashiUnimplemented("NumberFormatter.positiveFormat") }
-        set { nashiUnimplemented("NumberFormatter.positiveFormat") }
+    open var roundingIncrement: NSNumber! {
+        get { state.withLock { $0.settings.increment?.number ?? 0 } }
+        set {
+            let value = newValue.map(StoredNumber.init)
+            state.withLock { $0.settings.increment = value }
+        }
     }
 
     open var multiplier: NSNumber? {
-        get { nashiUnimplemented("NumberFormatter.multiplier") }
-        set { nashiUnimplemented("NumberFormatter.multiplier") }
+        get { format.multiplier }
+        set {
+            let value = newValue.map(StoredNumber.init)
+            state.withLock { $0.settings.multiplier = value }
+        }
     }
 
-    open var percentSymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.percentSymbol") }
-        set { nashiUnimplemented("NumberFormatter.percentSymbol") }
+    open var positiveFormat: String! {
+        get { format.positivePattern }
+        set { state.withLock { $0.settings.positive = newValue } }
     }
 
-    open var perMillSymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.perMillSymbol") }
-        set { nashiUnimplemented("NumberFormatter.perMillSymbol") }
-    }
-
-    open var minusSign: String! {
-        get { nashiUnimplemented("NumberFormatter.minusSign") }
-        set { nashiUnimplemented("NumberFormatter.minusSign") }
-    }
-
-    open var plusSign: String! {
-        get { nashiUnimplemented("NumberFormatter.plusSign") }
-        set { nashiUnimplemented("NumberFormatter.plusSign") }
-    }
-
-    open var exponentSymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.exponentSymbol") }
-        set { nashiUnimplemented("NumberFormatter.exponentSymbol") }
-    }
-
-    open var zeroSymbol: String? {
-        get { nashiUnimplemented("NumberFormatter.zeroSymbol") }
-        set { nashiUnimplemented("NumberFormatter.zeroSymbol") }
-    }
-
-    open var nilSymbol: String {
-        get { nashiUnimplemented("NumberFormatter.nilSymbol") }
-        set { nashiUnimplemented("NumberFormatter.nilSymbol") }
-    }
-
-    open var notANumberSymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.notANumberSymbol") }
-        set { nashiUnimplemented("NumberFormatter.notANumberSymbol") }
-    }
-
-    open var negativeInfinitySymbol: String {
-        get { nashiUnimplemented("NumberFormatter.negativeInfinitySymbol") }
-        set { nashiUnimplemented("NumberFormatter.negativeInfinitySymbol") }
-    }
-
-    open var positiveInfinitySymbol: String {
-        get { nashiUnimplemented("NumberFormatter.positiveInfinitySymbol") }
-        set { nashiUnimplemented("NumberFormatter.positiveInfinitySymbol") }
-    }
-
-    open var currencySymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.currencySymbol") }
-        set { nashiUnimplemented("NumberFormatter.currencySymbol") }
-    }
-
-    open var currencyCode: String! {
-        get { nashiUnimplemented("NumberFormatter.currencyCode") }
-        set { nashiUnimplemented("NumberFormatter.currencyCode") }
-    }
-
-    open var internationalCurrencySymbol: String! {
-        get { nashiUnimplemented("NumberFormatter.internationalCurrencySymbol") }
-        set { nashiUnimplemented("NumberFormatter.internationalCurrencySymbol") }
-    }
-
-    open var currencyGroupingSeparator: String! {
-        get { nashiUnimplemented("NumberFormatter.currencyGroupingSeparator") }
-        set { nashiUnimplemented("NumberFormatter.currencyGroupingSeparator") }
-    }
-
-    open var positivePrefix: String! {
-        get { nashiUnimplemented("NumberFormatter.positivePrefix") }
-        set { nashiUnimplemented("NumberFormatter.positivePrefix") }
-    }
-
-    open var positiveSuffix: String! {
-        get { nashiUnimplemented("NumberFormatter.positiveSuffix") }
-        set { nashiUnimplemented("NumberFormatter.positiveSuffix") }
-    }
-
-    open var negativePrefix: String! {
-        get { nashiUnimplemented("NumberFormatter.negativePrefix") }
-        set { nashiUnimplemented("NumberFormatter.negativePrefix") }
-    }
-
-    open var negativeSuffix: String! {
-        get { nashiUnimplemented("NumberFormatter.negativeSuffix") }
-        set { nashiUnimplemented("NumberFormatter.negativeSuffix") }
-    }
-
-    open var textAttributesForNegativeValues: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForNegativeValues") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForNegativeValues") }
-    }
-
-    open var textAttributesForPositiveValues: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForPositiveValues") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForPositiveValues") }
-    }
-
-    open var textAttributesForZero: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForZero") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForZero") }
-    }
-
-    open var textAttributesForNil: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForNil") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForNil") }
-    }
-
-    open var textAttributesForNotANumber: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForNotANumber") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForNotANumber") }
-    }
-
-    open var textAttributesForPositiveInfinity: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForPositiveInfinity") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForPositiveInfinity") }
-    }
-
-    open var textAttributesForNegativeInfinity: [String : Any]? {
-        get { nashiUnimplemented("NumberFormatter.textAttributesForNegativeInfinity") }
-        set { nashiUnimplemented("NumberFormatter.textAttributesForNegativeInfinity") }
-    }
-
-    open var groupingSeparator: String! {
-        get { nashiUnimplemented("NumberFormatter.groupingSeparator") }
-        set { nashiUnimplemented("NumberFormatter.groupingSeparator") }
-    }
-
-    open var usesGroupingSeparator: Bool {
-        get { nashiUnimplemented("NumberFormatter.usesGroupingSeparator") }
-        set { nashiUnimplemented("NumberFormatter.usesGroupingSeparator") }
-    }
-
-    open var decimalSeparator: String! {
-        get { nashiUnimplemented("NumberFormatter.decimalSeparator") }
-        set { nashiUnimplemented("NumberFormatter.decimalSeparator") }
-    }
-
-    open var alwaysShowsDecimalSeparator: Bool {
-        get { nashiUnimplemented("NumberFormatter.alwaysShowsDecimalSeparator") }
-        set { nashiUnimplemented("NumberFormatter.alwaysShowsDecimalSeparator") }
-    }
-
-    open var currencyDecimalSeparator: String! {
-        get { nashiUnimplemented("NumberFormatter.currencyDecimalSeparator") }
-        set { nashiUnimplemented("NumberFormatter.currencyDecimalSeparator") }
-    }
-
-    open var groupingSize: Int {
-        get { nashiUnimplemented("NumberFormatter.groupingSize") }
-        set { nashiUnimplemented("NumberFormatter.groupingSize") }
-    }
-
-    open var secondaryGroupingSize: Int {
-        get { nashiUnimplemented("NumberFormatter.secondaryGroupingSize") }
-        set { nashiUnimplemented("NumberFormatter.secondaryGroupingSize") }
-    }
-
-    open var paddingCharacter: String! {
-        get { nashiUnimplemented("NumberFormatter.paddingCharacter") }
-        set { nashiUnimplemented("NumberFormatter.paddingCharacter") }
-    }
-
-    open var paddingPosition: NumberFormatter.PadPosition {
-        get { nashiUnimplemented("NumberFormatter.paddingPosition") }
-        set { nashiUnimplemented("NumberFormatter.paddingPosition") }
-    }
-
-    open var allowsFloats: Bool {
-        get { nashiUnimplemented("NumberFormatter.allowsFloats") }
-        set { nashiUnimplemented("NumberFormatter.allowsFloats") }
+    open var negativeFormat: String! {
+        get { format.negativePattern }
+        set { state.withLock { $0.settings.negative = newValue } }
     }
 
     open var minimum: NSNumber? {
-        get { nashiUnimplemented("NumberFormatter.minimum") }
-        set { nashiUnimplemented("NumberFormatter.minimum") }
+        get { state.withLock { $0.settings.minimum?.number } }
+        set {
+            let value = newValue.map(StoredNumber.init)
+            state.withLock { $0.settings.minimum = value }
+        }
     }
 
     open var maximum: NSNumber? {
-        get { nashiUnimplemented("NumberFormatter.maximum") }
-        set { nashiUnimplemented("NumberFormatter.maximum") }
+        get { state.withLock { $0.settings.maximum?.number } }
+        set {
+            let value = newValue.map(StoredNumber.init)
+            state.withLock { $0.settings.maximum = value }
+        }
     }
 
-    open var isLenient: Bool {
-        get { nashiUnimplemented("NumberFormatter.isLenient") }
-        set { nashiUnimplemented("NumberFormatter.isLenient") }
+    open var zeroSymbol: String? {
+        get { state.withLock { $0.settings.zeroSymbol } }
+        set { state.withLock { $0.settings.zeroSymbol = newValue } }
+    }
+
+    open var nilSymbol: String {
+        get { state.withLock { $0.settings.nilSymbol } }
+        set { state.withLock { $0.settings.nilSymbol = newValue } }
+    }
+
+    open var positiveInfinitySymbol: String {
+        get { state.withLock { $0.settings.positiveInfinitySymbol } }
+        set { state.withLock { $0.settings.positiveInfinitySymbol = newValue } }
+    }
+
+    open var negativeInfinitySymbol: String {
+        get { state.withLock { $0.settings.negativeInfinitySymbol } }
+        set { state.withLock { $0.settings.negativeInfinitySymbol = newValue } }
+    }
+
+    open var generatesDecimalNumbers: Bool {
+        get { state.withLock { $0.settings.generatesDecimalNumbers } }
+        set { state.withLock { $0.settings.generatesDecimalNumbers = newValue } }
+    }
+
+    open var allowsFloats: Bool {
+        get { state.withLock { $0.settings.allowsFloats } }
+        set { state.withLock { $0.settings.allowsFloats = newValue } }
     }
 
     open var isPartialStringValidationEnabled: Bool {
-        get { nashiUnimplemented("NumberFormatter.isPartialStringValidationEnabled") }
-        set { nashiUnimplemented("NumberFormatter.isPartialStringValidationEnabled") }
+        get { state.withLock { $0.settings.isPartialStringValidationEnabled } }
+        set { state.withLock { $0.settings.isPartialStringValidationEnabled = newValue } }
+    }
+
+    open var isLenient: Bool {
+        get { state.withLock { $0.settings.isLenient } }
+        set { state.withLock { $0.settings.isLenient = newValue } }
+    }
+
+    open var percentSymbol: String! {
+        get { format.symbol(UNUM_PERCENT_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_PERCENT_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var perMillSymbol: String! {
+        get { format.symbol(UNUM_PERMILL_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_PERMILL_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var minusSign: String! {
+        get { format.symbol(UNUM_MINUS_SIGN_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_MINUS_SIGN_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var plusSign: String! {
+        get { format.symbol(UNUM_PLUS_SIGN_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_PLUS_SIGN_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var exponentSymbol: String! {
+        get { format.symbol(UNUM_EXPONENTIAL_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_EXPONENTIAL_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var notANumberSymbol: String! {
+        get { format.symbol(UNUM_NAN_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_NAN_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var currencySymbol: String! {
+        get { format.symbol(UNUM_CURRENCY_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_CURRENCY_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var internationalCurrencySymbol: String! {
+        get { format.symbol(UNUM_INTL_CURRENCY_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_INTL_CURRENCY_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var currencyGroupingSeparator: String! {
+        get { format.symbol(UNUM_MONETARY_GROUPING_SEPARATOR_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_MONETARY_GROUPING_SEPARATOR_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var currencyDecimalSeparator: String! {
+        get { format.symbol(UNUM_MONETARY_SEPARATOR_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_MONETARY_SEPARATOR_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var decimalSeparator: String! {
+        get { format.symbol(UNUM_DECIMAL_SEPARATOR_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_DECIMAL_SEPARATOR_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var groupingSeparator: String! {
+        get { format.symbol(UNUM_GROUPING_SEPARATOR_SYMBOL) }
+        set { state.withLock { $0.settings.symbols[Int(UNUM_GROUPING_SEPARATOR_SYMBOL.rawValue)] = newValue } }
+    }
+
+    open var currencyCode: String! {
+        get { format.text(UNUM_CURRENCY_CODE) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_CURRENCY_CODE.rawValue)] = newValue } }
+    }
+
+    open var positivePrefix: String! {
+        get { format.text(UNUM_POSITIVE_PREFIX) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_POSITIVE_PREFIX.rawValue)] = newValue } }
+    }
+
+    open var negativePrefix: String! {
+        get { format.text(UNUM_NEGATIVE_PREFIX) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_NEGATIVE_PREFIX.rawValue)] = newValue } }
+    }
+
+    open var positiveSuffix: String! {
+        get { format.text(UNUM_POSITIVE_SUFFIX) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_POSITIVE_SUFFIX.rawValue)] = newValue } }
+    }
+
+    open var negativeSuffix: String! {
+        get { format.text(UNUM_NEGATIVE_SUFFIX) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_NEGATIVE_SUFFIX.rawValue)] = newValue } }
+    }
+
+    open var paddingCharacter: String! {
+        get { format.text(UNUM_PADDING_CHARACTER) }
+        set { state.withLock { $0.settings.texts[Int(UNUM_PADDING_CHARACTER.rawValue)] = newValue } }
+    }
+
+    open var minimumIntegerDigits: Int {
+        get { format.attribute(UNUM_MIN_INTEGER_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MIN_INTEGER_DIGITS, newValue) } }
+    }
+
+    open var maximumIntegerDigits: Int {
+        get { format.attribute(UNUM_MAX_INTEGER_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MAX_INTEGER_DIGITS, newValue) } }
+    }
+
+    open var minimumFractionDigits: Int {
+        get { format.attribute(UNUM_MIN_FRACTION_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MIN_FRACTION_DIGITS, newValue) } }
+    }
+
+    open var maximumFractionDigits: Int {
+        get { format.attribute(UNUM_MAX_FRACTION_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MAX_FRACTION_DIGITS, newValue) } }
+    }
+
+    open var minimumSignificantDigits: Int {
+        get { format.attribute(UNUM_MIN_SIGNIFICANT_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MIN_SIGNIFICANT_DIGITS, newValue) } }
+    }
+
+    open var maximumSignificantDigits: Int {
+        get { format.attribute(UNUM_MAX_SIGNIFICANT_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MAX_SIGNIFICANT_DIGITS, newValue) } }
+    }
+
+    open var usesSignificantDigits: Bool {
+        get { format.attribute(UNUM_SIGNIFICANT_DIGITS_USED) != 0 }
+        set { state.withLock { $0.settings.set(UNUM_SIGNIFICANT_DIGITS_USED, newValue ? 1 : 0) } }
+    }
+
+    open var usesGroupingSeparator: Bool {
+        get { format.attribute(UNUM_GROUPING_USED) != 0 }
+        set { state.withLock { $0.settings.set(UNUM_GROUPING_USED, newValue ? 1 : 0) } }
+    }
+
+    open var alwaysShowsDecimalSeparator: Bool {
+        get { format.attribute(UNUM_DECIMAL_ALWAYS_SHOWN) != 0 }
+        set { state.withLock { $0.settings.set(UNUM_DECIMAL_ALWAYS_SHOWN, newValue ? 1 : 0) } }
+    }
+
+    open var groupingSize: Int {
+        get { format.attribute(UNUM_GROUPING_SIZE) }
+        set { state.withLock { $0.settings.set(UNUM_GROUPING_SIZE, newValue) } }
+    }
+
+    open var secondaryGroupingSize: Int {
+        get { format.attribute(UNUM_SECONDARY_GROUPING_SIZE) }
+        set { state.withLock { $0.settings.set(UNUM_SECONDARY_GROUPING_SIZE, newValue) } }
+    }
+
+    open var formatWidth: Int {
+        get { format.attribute(UNUM_FORMAT_WIDTH) }
+        set { state.withLock { $0.settings.set(UNUM_FORMAT_WIDTH, newValue) } }
     }
 
     @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, *)
     open var minimumGroupingDigits: Int {
-        get { nashiUnimplemented("NumberFormatter.minimumGroupingDigits") }
-        set { nashiUnimplemented("NumberFormatter.minimumGroupingDigits") }
+        get { format.attribute(UNUM_MINIMUM_GROUPING_DIGITS) }
+        set { state.withLock { $0.settings.set(UNUM_MINIMUM_GROUPING_DIGITS, newValue) } }
+    }
+
+    open var textAttributesForNegativeValues: [String: Any]? {
+        get { state.withLock { $0.attributes["NegativeValues"] } }
+        set { state.withLock { $0.attributes["NegativeValues"] = newValue } }
+    }
+
+    open var textAttributesForPositiveValues: [String: Any]? {
+        get { state.withLock { $0.attributes["PositiveValues"] } }
+        set { state.withLock { $0.attributes["PositiveValues"] = newValue } }
+    }
+
+    open var textAttributesForZero: [String: Any]? {
+        get { state.withLock { $0.attributes["Zero"] } }
+        set { state.withLock { $0.attributes["Zero"] = newValue } }
+    }
+
+    open var textAttributesForNil: [String: Any]? {
+        get { state.withLock { $0.attributes["Nil"] } }
+        set { state.withLock { $0.attributes["Nil"] = newValue } }
+    }
+
+    open var textAttributesForNotANumber: [String: Any]? {
+        get { state.withLock { $0.attributes["NotANumber"] } }
+        set { state.withLock { $0.attributes["NotANumber"] = newValue } }
+    }
+
+    open var textAttributesForPositiveInfinity: [String: Any]? {
+        get { state.withLock { $0.attributes["PositiveInfinity"] } }
+        set { state.withLock { $0.attributes["PositiveInfinity"] = newValue } }
+    }
+
+    open var textAttributesForNegativeInfinity: [String: Any]? {
+        get { state.withLock { $0.attributes["NegativeInfinity"] } }
+        set { state.withLock { $0.attributes["NegativeInfinity"] = newValue } }
     }
 }

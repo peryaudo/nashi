@@ -210,7 +210,7 @@ Enumerations [Sty], [Beh], [Pad], [RM]
 - Each is `RawRepresentable` with `init?(rawValue: UInt)`, `Equatable`, `Hashable`, `Sendable`,
   `SendableMetatype`, and `BitwiseCopyable`.
 
-## Unspecified: confirm with a probe
+## Unspecified by the pages: public probe index
 
 Each item is followed by the public probes that record it. `<S>` stands for each of the ten
 style cases, `<M>` for each of the seven rounding modes, `<P>` for each of the four pad
@@ -611,26 +611,166 @@ Conformances (no member pages under [NF])
   probe named in its section above. No claim is made here that the rest of the holdout was
   checked probe by probe against the public set.
 
-## Declarations
+## Oracle answers used by the target
 
-The target's Foundation now declares this area (PROMPT.md §7.6 step 2):
+The names below use the abbreviations in the public probe index above.
 
-- `Sources/Foundation/Formatter/NumberFormatter.swift`: the class `NumberFormatter`
-  (`@objc(NSNumberFormatter)`, a subclass of `Formatter`, `@unchecked Sendable`), its 58
-  properties and 6 methods with the types `api-docs` records, each body
-  `nashiUnimplemented("NumberFormatter.<member>")`, and the four enumerations with raw type `UInt`.
-  `@NSCopying` is dropped from `roundingIncrement`, `multiplier`, `minimum` and `maximum` while
-  they are computed; the implementation copies the number it is given.
-- The raw values of the cases are oracle answers, not documentation: `Style` none 0, decimal 1,
-  currency 2, percent 3, scientific 4, spellOut 5, ordinal 6, currencyISOCode 8,
-  currencyPlural 9, currencyAccounting 10 (golden `style_raw_values`); `Behavior` default 0,
-  behavior10_4 1040 (`behavior_raw_values`); `PadPosition` 0 to 3 in the order beforePrefix,
-  afterPrefix, beforeSuffix, afterSuffix (`padPosition_raw_values`); `RoundingMode` 0 to 6 in
-  the order ceiling, floor, down, up, halfEven, halfDown, halfUp (`roundingMode_raw_values`).
-- The initializers, `init(coder:)`, `encode(with:)` and `copy(with:)` are inherited from
-  `Formatter` and not declared again; `NSCoding` and `NSCopying` come from it, `Equatable`,
-  `Hashable`, the two description protocols, `CVarArg` and `NSObjectProtocol` from `NSObject`.
-- `Sources/Foundation/Number/NSDecimalNumber.swift`: the class `NSDecimalNumber`
-  (`@objc(NSDecimalNumber)`, a subclass of `NSNumber`) with no members of its own.
-- Not declared here, and needed by three probes that use it as an input: `Formatter.string(for:)`
-  (area of `Formatter`, see "Scope").
+- All four open enums preserve unnamed raw values, including the large ones
+  in the four `*_init_raw_value_unknown` probes. The `*_raw_values` probes
+  give Style 0 through 6 then 8 through 10 in the order listed in Scope's
+  source [Sty] as exercised in `style_raw_values`, Behavior 0 and 1040,
+  PadPosition 0 through 3 and RoundingMode 0 through 6 in the orders above.
+  The target imports open C enums from NSNumberFormatter.h.
+- `defaultFormatterBehavior_initial`, `formatterBehavior_default` and both
+  `*_set_default_case` observations give 1040, including after setting
+  default. `formatterBehavior_keeps_configuration` retains the digit setting.
+  `locale_default_is_current` and `locale_set_nil` give the current locale.
+  The `localizedString_matches_*` results agree with instance formatting.
+- `numberStyle_default` gives none. All ten styles read back
+  (`numberStyle_set_get_each`). In `style_<S>_digit_defaults` the en_US
+  integer and fraction limits and grouping are as follows.
+
+| Style | Integer | Fraction | Group size |
+|---|---|---|---|
+| none | 1–42 | 0–0 | off, 0 |
+| decimal | 1–2000000000 | 0–3 | 3 |
+| percent | 1–2000000000 | 0–0 | 3 |
+| currency, currencyISOCode, currencyAccounting | 1–2000000000 | 2–2 | 3 |
+| scientific | 1–1 | 0–0 | off, 0 |
+| currencyPlural, spellOut, ordinal | 0–0 | 0–0 | off, 0 |
+
+- This contradicts [dig]'s minimum of zero (`minimumIntegerDigits_default`).
+  The last row describes getters only. The texts in `style_<S>_en_US` and
+  `style_<S>_fr_FR` include words, ordinal suffixes and grouped currency.
+  Unlike [Sty]'s example, `style_currencyISOCode_en_US` has U+00A0
+  between USD and the digits. French groups use U+202F and currency and
+  percent suffixes use U+00A0. `style_currencyPlural_singular` uses US
+  dollars even for 1.00. `currencyCode_plural_style` still prints US dollars.
+  `style_ordinal_fraction` gives 2nd for 2.5 and uses U+2212 for negative
+  three. `style_<S>_round_trip` reads back the displayed value.
+- `numberStyle_resets_fraction_digits`, `numberStyle_reassign_same_style`,
+  `numberStyle_keeps_custom_symbol`, `multiplier_reset_by_style`,
+  `roundingIncrement_reset_by_style` and `currencyCode_before_style`
+  preserve the explicit settings. Locale changes update unmodified currency
+  and separators but retain digit overrides and custom strings
+  (`locale_change_*`, `locale_changes_separators`, `<Y>_kept_after_locale_change`).
+  `currencyCode_changes_symbol` and `currencyCode_fraction_digits` show
+  the symbol and precision following the currency. Lowercase codes read
+  back unchanged (`currencyCode_lowercase`).
+- `string_from_integer_widths` preserves every digit through UInt64.max.
+  `string_from_bool` gives 1 and 0, `string_from_float` includes the
+  Float approximation, and `string_from_negative_zero` retains the sign.
+  `string_from_nan` and `string_from_infinities` give NaN, +∞ and -∞.
+  `zeroSymbol_rounded_to_zero` substitutes for both signs of exact zero
+  but leaves a rounded zero numeric.
+- `number_from_invalid`, `number_from_signs`, `number_from_exponent`,
+  `number_from_other_digits`, `number_from_percent` and `number_from_currency`
+  qualify [num]. Minus signs including U+2212, exponents, Arabic-Indic
+  and fullwidth digits, and style affixes can parse. A leading plus and
+  trailing letters fail. Missing currency and percent signs fail in the
+  strict cases. `isLenient_true_parses` accepts missing and spaced currency
+  symbols but still rejects trailing letters. `number_from_spaces` and
+  `number_from_other_whitespace` accept surrounding spaces, a leading tab
+  and trailing NBSP but reject a trailing newline. `number_from_nonfinite_text`
+  and `notANumberSymbol_custom_round_trip` reject NaN and bare infinity
+  but accept the signed infinities. `zeroSymbol_parse` accepts the zero
+  string and numeric zero. `number_from_result_kind` gives integer text
+  even for 42.0. `number_from_large` preserves Int64.max and rejects the
+  401-digit input.
+- `getObjectValue_subrange`, `getObjectValue_partial_match` and
+  `getObjectValue_leading_space_range` preserve the location and report
+  the consumed length including leading spaces. Nil pointers are allowed
+  (`getObjectValue_nil_pointers`, `getObjectValue_nil_range`).
+  `getObjectValue_failure` and `getObjectValue_error_details` show a nil
+  result, unchanged range and NSCocoaErrorDomain 2048. An empty range
+  within text fails but the empty string returns nil without throwing
+  (`getObjectValue_empty_range`, `getObjectValue_empty_string*`).
+  `generatesDecimalNumbers_default` is false. When true, decimal results
+  include 0.1 and 12345678901234570000 for the longer fractional input
+  (`generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`).
+- `allowsFloats_false_parses` rejects decimal points for full input.
+  `allowsFloats_false_get_object_value` consumes just the integer prefix.
+  `allowsFloats_false_exponent_and_grouping` accepts an integral exponent
+  result and grouped integers. The minimum and maximum probes
+  `*_equal_to_bound`, `*_with_multiplier`, `*_formatting_unaffected`
+  and `*_get_object_value_error` show inclusive bounds after scaling,
+  no effect on output and the same formatting error. Partial validation
+  defaults off and leaves conversion unchanged
+  (`isPartialStringValidationEnabled_default`, `isPartialStringValidationEnabled_conversion_unaffected`).
+- `roundingMode_default_by_style` gives half-even throughout. The
+  `roundingMode_<M>_*` probes exercise the directions in [RM].
+  `roundingIncrement_default` and `roundingIncrement_set_nil` give zero.
+  `roundingIncrement_negative` retains the negative value without rounding
+  to that step. `roundingIncrement_with_rounding_mode` shows the mode
+  selecting the adjacent multiple.
+- The digit probes `*_above_maximum` and `*_below_minimum` move the
+  opposite limit to the new one. The `*_negative` cases retain negative
+  limits while formatting the samples as without the override. The two
+  significant limits initially read -1 (`minimumSignificantDigits_default`,
+  `maximumSignificantDigits_default`). Setting either enables significant
+  digits (`usesSignificantDigits_set_by_limits`). Both zero limits become
+  one, contrary to [sig] for the maximum (`minimumSignificantDigits_zero`,
+  `maximumSignificantDigits_zero`). Also contrary to [sig], minimum
+  integer padding survives in `usesSignificantDigits_ignores_fraction_digits`.
+  `usesSignificantDigits_true_formats` shows six significant digits.
+- `formattingContext_default` gives unknown. Sentence start, standalone
+  and list item capitalize English words while mid-sentence leaves them
+  lowercase (`formattingContext_spellOut_*`, `formattingContext_survives_style_change`).
+  `formatWidth_default` gives -1. Zero and negative widths do not pad
+  (`formatWidth_zero_after_set`, `formatWidth_negative`). Padding defaults
+  to space before the prefix and takes the first character, counting a
+  supplementary character once (`paddingPosition_default`,
+  `paddingCharacter_default`, `paddingCharacter_multiple_characters`,
+  `paddingCharacter_non_bmp`). `paddingPosition_<P>_*` shows padding
+  on the selected side of an affix.
+- `multiplier_default` gives nil, both `multiplier_percent_*` cases
+  give 100, and nil restores that factor (`multiplier_set_nil`).
+  An explicit factor replaces it (`multiplier_one_on_percent`).
+  Zero formats to zero and fails to parse (`multiplier_zero`).
+- `init_default_configuration` gives 41 # placeholders and a final 0
+  for both patterns. `positiveFormat_changes_digit_properties`,
+  `positiveFormat_grouping_pattern` and `positiveFormat_two_subpatterns`
+  show the pattern determining digit settings, grouping and negative
+  affixes. Without a second pattern the positive one also reads back as
+  negative (`positiveFormat_applies_to_negative_numbers`).
+  `negativeFormat_custom_format` changes the affixes without changing
+  positive precision. `positiveFormat_invalid_pattern` retains the input
+  pattern while formatting as before. `positiveFormat_reflects_property_changes`
+  quotes a literal plus in the generated pattern.
+- The `<Y>_default`, `<Y>_custom_format`, `<Y>_empty` and listed
+  `*_set_nil` cases distinguish an explicit empty string from restoring
+  locale and style defaults. The currency separators are independent of
+  the ordinary ones (`decimalSeparator_currency_style`,
+  `groupingSeparator_currency_style`), as are the infinity strings
+  (`infinitySymbols_independent`). The seven `<A>_*` families start
+  nil, distinguish empty from nil and leave plain text unchanged.
+  `textAttributes_independent` and `textAttributes_survive_style_change`
+  show independent storage across style changes.
+- `usesGroupingSeparator_true_without_style` enables groups of three.
+  `groupingSize_zero` suppresses grouping. `secondaryGroupingSize_set_formats`
+  changes the groups left of the first, and `secondaryGroupingSize_zero_after_set`
+  restores the primary size. `minimumGroupingDigits_default` gives one
+  and `minimumGroupingDigits_locale_default_es_ES` gives two.
+  `alwaysShowsDecimalSeparator_true_formats` and
+  `alwaysShowsDecimalSeparator_scientific_style` include a separator
+  even with no fractional part.
+- `copy_is_independent`, `copy_keeps_configuration` and `copy_keeps_locale`
+  show separate objects retaining settings. `equal_copy` and
+  `equal_same_configuration` show identity equality. `coding_round_trip`
+  and `coding_round_trip_symbols` preserve the selected digit limit,
+  locale and custom strings. `coding_secure_coding_required` throws.
+
+## Not probed on the target
+
+- Additional inputs to settle behavior include an out-of-bounds range,
+  unnamed enum cases assigned to a formatter, nonfinite multipliers and
+  increments, and digit settings outside Int32. The implementation rejects
+  invalid ranges, keeps raw settings, rejects nonfinite scaled parse results
+  and omits nonfinite increments and out-of-range ICU integer overrides.
+- The coding probes check local round trips only. The keyed archive subset
+  uses a binary property list for NumberFormatter settings. Cross-platform
+  archive exchange, other root classes and non-scalar attribute values need
+  coverage in Foundation/NSCoding.
+- The target still needs API entries for Formatter.string(for:),
+  NSDecimalNumber.init(string:) and NSDecimalNumber.notANumber to expose
+  the inputs of the corresponding public probes.
