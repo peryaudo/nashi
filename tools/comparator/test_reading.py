@@ -30,6 +30,14 @@ def later():
     return time.time_ns() + SETTLED
 
 
+def unsettled(root):
+    """The clock as it is, held short of two seconds (README.md, "One reading") after the oldest
+    entry below `root` changed: however slowly a test runs, nothing there is old enough to be kept."""
+    paths = [root] + [os.path.join(top, name) for top, directories, files in os.walk(root) for name in directories + files]
+    oldest = min(max(status.st_mtime_ns, status.st_ctime_ns) for status in map(os.lstat, paths))
+    return lambda: min(time.time_ns(), oldest + 2 * 10 ** 9 - 1)
+
+
 def load():
     loader = importlib.machinery.SourceFileLoader("conform_for_reading", CONFORM)
     command = importlib.util.module_from_spec(importlib.util.spec_from_loader("conform_for_reading", loader))
@@ -203,11 +211,11 @@ class OneReading(ReadingCase):
         self.assertNotIn((PUBLIC, "M/A/differs"), after)
 
     def test_a_file_changed_right_after_it_was_read_is_not_taken_for_the_one_read(self):
-        """With the clock as it is: a file just written may change again within the same tick
-        of the file system's clock, which leaves size, inode, and times as they were, so it is
-        not kept."""
-        judge.KEPT = judge.Reading()
+        """With the clock as it is (`unsettled`): a file just written may change again within the
+        same tick of the file system's clock, which leaves size, inode, and times as they were,
+        so it is not kept."""
         self.tree.probe("M/A/passes")
+        judge.KEPT = judge.Reading(clock=unsettled(self.tree.root))
         path = self.tree.result_path("M/A/passes")
         with open(path) as f:
             text = f.read()
