@@ -813,7 +813,7 @@ account of them is written under the protected paths only.
 
 ## Probes
 
-435 probes: 348 public and 87 holdout (20.0%).
+434 probes: 347 public and 87 holdout (20.0%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -899,6 +899,15 @@ With the goldens of the fourth run of 2026-12-08 (`make conform FILTER=Foundatio
 2026-12-08): 335 of the 348 public probes pass, every one with a golden but the quarantined
 `codable_json_key_order`; twelve have no golden (the six above and the six of "Ended the
 process" of the fourth run).
+
+With the goldens of the oracle run of 2026-12-11: 342 of the 347 public probes have a golden. The
+five without are the quarantined `codable_json_key_order` and the four replacements of "Corrections
+of the probes that end the process" that have none (`insert_negative_five_then_100`,
+`form_union_empty_after_overlapping_insert`, `remove_empty_range_after_overlapping_insert`,
+`shift_by_0_after_overlapping_insert`). They are not in the quarantine list, and
+`tools/conform --discard` refuses a probe that list does not hold, so they stay in the tree until
+the oracle quarantines them; they are then discarded without a replacement, by the rule above.
+The earlier line "335 of the 348" predates this.
 
 ## Declarations
 
