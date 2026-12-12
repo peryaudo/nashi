@@ -14,7 +14,7 @@ and Foundation; it is the code of the toolchain's Foundation on Linux and is no 
 the simulator. "Unspecified" marks what the pages do not say; each item states the inputs that
 make the open answers differ and the value that tells them apart (`nashi-probe-author.md` R59). The
 oracle's goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
-probes in 969b38249 and e8c400a3c, under `conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
+probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12, under `conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
 golden disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
@@ -550,6 +550,12 @@ recorded only through reading back (B8).
   ASCII gives the string `a`; a refused name gives the error record. swift-corelibs-foundation's
   `CFPropertyList.c` and `CFStringEncodingDatabase.c` refuse all four: Mac Roman, whose value is
   0 there, with the failure to determine the encoding, and the two parts as unknown encodings.
+  Answered: the simulator refuses all four as the open source does, each with code 3840 of the
+  Cocoa domain and the format pointee left as preset (`.binary`). The debug description is
+  "Could not determine the encoding of the XML data" for `macintosh` and `cp10000`
+  (`r10_declared_macintosh`, `r10_declared_cp10000`) and "Encountered unknown encoding (<name>)",
+  the name as declared, for the two parts (`r10_declared_iso8859_0`,
+  `r10_declared_iso8859_17`).
 
 ### P. The XML parser
 
@@ -794,6 +800,10 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
+- N10. Declared encoding names next to those of R10: other names of Mac Roman (`windows-10000`,
+  `mac_intosh`) and an ISO 8859 part that fits no integer (`ISO-8859-9223372036854775808`).
+  Nashi follows the open source and refuses them as R10's names are refused; R10's document
+  declaring each would settle it.
 
 ## Ended the process
 
