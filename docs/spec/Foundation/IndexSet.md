@@ -184,8 +184,10 @@ Text and encoded forms
   `codable_decode_overlapping`, `codable_decode_unsorted`, and a holdout probe; decoding a
   range whose length is negative, whose location is negative, or whose end passes `Int.max`
   (whether it throws, with which kind of `DecodingError`, or what set it gives):
-  `codable_decode_negative_length`, `codable_decode_negative_location`,
-  `codable_decode_overflowing_end`.
+  `codable_decode_negative_location`; a negative length and an end past `Int.max` end the
+  process ("Ended the process").
+- What the inputs one step short of those that end the process give: the probes of "Corrections
+  of the probes that end the process".
 - What a negative location or length does, decoded and given to `insert(integersIn:)`: the
   probes of "Negative locations and lengths" under "Not probed".
 - The children of the custom mirror: their labels `mirror_children`, the type and contents of
@@ -713,10 +715,9 @@ probes of "Negative locations and lengths" and none for these four, each one inp
   -70 and -100 ending at 2, 64 and 50, goldens of the third run of 2026-12-08, which did not
   end it.
 
-The four probes stay in the tree: a probe is removed only under the quarantine rules (PROMPT.md
-§2.3 item 3), and the runner does that once the oracle logs confirm the process ended. The probes
-one step short (location -1, lengths 0 to 65) and the nearest other input (-2 with length 3)
-are public.
+The probes one step short (location -1, lengths 0 to 65) and the nearest other input (-2 with
+length 3) are public; what replaces the four is under "Corrections of the probes that end the
+process".
 
 The implementation traps on that precondition in `insert(integersIn:)`, with a message that
 names the member, and the decode reaches it through that call; it throws no `DecodingError`.
@@ -736,7 +737,69 @@ public probes (each one input alone) while it wrote one for every other probe of
   source bounds these: `formUnion` of `IndexSet(integer: 5)` and -1, which inserts 5..<6 into the
   set holding -1, and `insert(-1)` into -1..<65 did not end the process. Any rule drawn from
   these five inputs alone would be sized to them, so the implementation does not trap on them
-  and gives what the rule above computes; they are under "Not probed".
+  and gives what the rule above computes; they are under "Not probed". What the goldens do bound
+  is the step: the state of the last three is built and searched without ending the process
+  (`integer_greater_than_after_overlapping_insert`), and a set of the same two ranges, built in
+  the other order, is also read whole (`insert_negative_one_into_range_from_negative_one`). So
+  the last call of each, or the reading of what that call made, ended it.
+
+### Corrections of the probes that end the process
+
+A probe that ends the process on the simulator is an error of the probe (PROMPT.md §7.2 item 5),
+so none of the twelve above stays in the tree: each is discarded, its input and precondition
+staying recorded in this section, and the probe beside it in the table asks the nearest input
+that the recorded goldens give reason to think the process survives. The names are proposals;
+no name of a discarded probe is used again for another input.
+
+| Discarded probe | Public probe that replaces it |
+|---|---|
+| `codable_decode_negative_length` | `codable_decode_length_0`: decode of (1, 0), the smallest length that forms a range |
+| `codable_decode_overflowing_end` | `codable_decode_end_at_int_max`: decode of (`Int.max - 1`, 1), whose end is `Int.max`, the largest sum that does not overflow |
+| `codable_decode_location_minus_2` | `codable_decode_location_minus_2_end_0`: decode of (-2, 2), the shortest range from -2 that does not end below 0 |
+| `codable_decode_location_minus_64` | `codable_decode_location_minus_64_end_0`: decode of (-64, 64), the same for -64 |
+| `insert_range_location_minus_2` | none needed: `insert_range_location_minus_2_end_0` has its golden |
+| `insert_range_location_minus_64` | `insert_range_location_minus_64_end_0`: -64..<0 into the empty set |
+| `insert_range_int_min_to_64` | `insert_range_length_int_max_end_64`: (`Int.min` + 65)..<64 into the empty set, the longest range ending at 64 whose length fits in `Int` |
+| `insert_range_0_3_into_set_holding_negative_one` | `insert_range_5_6_into_set_holding_negative_one`: `insert(-1)`, then `insert(integersIn: 5..<6)` |
+| `insert_range_minus_2_to_64_into_set_holding_negative_five` | `insert_negative_five_then_100`: `insert(-5)`, then `insert(100)`, without the third call |
+| `form_union_after_overlapping_insert` | `form_union_empty_after_overlapping_insert`: `insert(-1)`, `insert(integersIn: -1..<65)`, then `formUnion(IndexSet())` |
+| `remove_range_after_overlapping_insert` | `remove_empty_range_after_overlapping_insert`: the same set, then `remove(integersIn: 10..<10)` |
+| `shift_after_overlapping_insert` | `shift_by_0_after_overlapping_insert`: the same set, then `shift(startingAt: 5, by: 0)` |
+
+Unspecified: confirm with a probe. Each replacement records what the probe it replaces records
+(for the first two the `DecodingError` kind or "none", and the ranges; for the two other decodes
+also what the decodes of "Negative locations and lengths" record). The open answers each one
+tells apart:
+- `codable_decode_length_0`: the empty set with no error, as (-1, 0) gives
+  (`codable_decode_negative_location_length_0`); or a `DecodingError`.
+- `codable_decode_end_at_int_max`: the one range (`Int.max - 1`)..<`Int.max`, as
+  `init?(integersIn:)` of a `RangeSet` reaching `Int.max` holds its last member
+  (`init_rangeset_reaching_max`); or an error; or the empty set.
+- The decode of (-2, 2): 62..<64, as `insert(integersIn:)` gives
+  (`insert_range_location_minus_2_end_0`); or another set, and then the decode does not reach
+  that call for this input.
+- -64..<0, decoded and inserted: 0..<64 by the rule observed (the run starts at -64 modulo 64,
+  which is 0, and holds 64 integers); or the empty set, or -64..<0 as given, and then the rule
+  does not hold for a negative lower bound that is a multiple of 64, of which no public golden
+  yet speaks.
+- (`Int.min` + 65)..<64: 1..<64, `count` 63, by the rule observed; or the range as given with
+  `count` `Int.max`, and then the rule fails for a length near `Int.max` when the end is not 0.
+  It is recorded with `members` only when `count` is at most 256, so the cost is bounded.
+- 5..<6 into the set holding -1: the ranges 5..<6 then -1..<0, as
+  `form_union_set_holding_negative_one` gives; or another order, and then `formUnion(_:)` does
+  not insert as `insert(integersIn:)` does.
+- `insert(-5)` then `insert(100)`: 100..<101 then -5..<-4 by the placing rule, with
+  `contains(100)` true; or ascending order.
+- The three calls that ask for no change, on -1..<0 then -1..<65: the same two overlapping
+  ranges with `count` 67; or the merged range -1..<65 with `count` 66, and then the member
+  rebuilds the set even when nothing is asked of it.
+
+A replacement that itself ends the process is an answer too: its input is added to the list
+above with the golden nearest to it, and the probe is discarded in the same way with no further
+replacement, so that no probe without a golden is left. `codable_json_key_order` is none of
+these: its process did not end, the quarantine list holds it, and it stays. The holdout probes
+of the area without a golden are corrected by the same rule, with inputs of their own; the
+account of them is written under the protected paths only.
 
 ## Probes
 
