@@ -10,7 +10,7 @@ nothing is quoted. "Unspecified" marks what the sources do not say; each such it
 inputs that make the open answers differ and the value that tells them apart. What the oracle
 has answered so far is under "Observed" and "Ended the process", and nowhere else: the
 statements under "Documented behavior" stay what the sources say, and where "Observed" differs
-from one of them the observation decides (RULEBOOK R2).
+from one of them the observation decides (PROMPT.md §3).
 
 The area was a baseline unit (cycle 45: this memo, the `api-docs` entries, the probes, and their
 goldens). The unit that implements it under `Sources/Foundation/Error/` added the declarations
@@ -113,7 +113,7 @@ state of an overlay that has since left that repository: the simulator's Foundat
 changed since. [Std] and [RT] are the runtime of one toolchain release, not necessarily the one
 in the oracle's simulator. Every statement taken from these four is therefore repeated under
 "Unspecified" as an item for the oracle, and where the simulator disagrees the simulator decides
-(RULEBOOK R2).
+(PROMPT.md §3).
 
 ## Scope
 
@@ -212,7 +212,7 @@ documentation page were added for the last point below.
   https://developer.apple.com/documentation/corefoundation/cferror, alone and without a
   function: the runtime finds the conformance of an `NSError` to `Error` under that type's name
   [RT].
-- **Without a documentation page** (PROMPT_AMENDMENTS item 28; `ErrorBridging.swift` names the
+- **Without a documentation page** (PROMPT.md §2.3a; `ErrorBridging.swift` names the
   file each is known from, and `api-docs` has an entry for each with that file as its URL): the
   requirements of `Error` that [Std] shows (`_domain`, `_code`, `_userInfo`,
   `_getEmbeddedNSError()`) as `NSError` and a `CustomNSError` answer them; the two functions the
@@ -281,10 +281,10 @@ documentation page were added for the last point below.
 - The toll-free bridging to `CFError` [E]: CoreFoundation.
 - `_domain`, `_code`, `_userInfo`, and `_getEmbeddedNSError()`, the requirements of `Error`
   that [Std] shows, and the protocols `_ObjectiveCBridgeableError`, `_BridgedNSError`, and
-  `_BridgedStoredNSError` of [Ovl]: they have no documentation page and get no entry (RULEBOOK
-  R6); probes reach them only through `as`, `as?`, `is`, `throw`, and `catch`. The unit that
-  implements this area under `Sources/Foundation/` will need them, known from [Std], [RT], and
-  [Ovl] (PROMPT_AMENDMENTS item 28).
+  `_BridgedStoredNSError` of [Ovl]: they have no documentation page and get no entry
+  (`nashi-spec-author.md` R6); probes reach them only through `as`, `as?`, `is`, `throw`, and
+  `catch`. The unit that implements this area under `Sources/Foundation/` will need them, known from
+  [Std], [RT], and [Ovl] (PROMPT.md §2.3a).
 - Presenting an error (alerts, sheets, the layout of buttons [Eloc], [Guide]): UIKit and AppKit.
 
 ## Documented behavior
@@ -503,7 +503,7 @@ statement about Apple's behavior.
   building, not from this memo.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
-  RULEBOOK R64 if it does end the process.
+  `nashi-probe-author.md` R64 if it does end the process.
 
 ## Unspecified: confirm with a probe
 
@@ -604,8 +604,8 @@ no provider set for it.
   are recorded as texts, and beside them, apart from the texts, the facts that hold in any
   language: whether the description equals that of the code `987654321` of the same domain
   with the one number replaced, and whether the failure reason and the suggestion are `nil`.
-  An error that ends the process on one of these reads is handled by RULEBOOK R64, the code
-  being the input.
+  An error that ends the process on one of these reads is handled by `nashi-probe-author.md` R64,
+  the code being the input.
   - (a) `NSCocoaErrorDomain`, every code to which [CEC] gives a name and [SFC] a number. [CEC]
     lists the names and no numbers; [SFC] gives a number to 48 of the names that are not
     deprecated, and these are the 48 inputs: `4`; `255` to `264`, each; `512`, `513`, `514`,
@@ -1510,8 +1510,8 @@ are those of the language the oracle's process ran in (N4).
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - N1. A forced cast that fails (`plainError as! E`), and the recovery attempter of D34 handed an
   error that is not a `RecoverableError` (by [Ovl] a forced cast): the program stops, and
@@ -1574,7 +1574,7 @@ R62).
   traps. For a code that no golden answers, each domain below says what is answered and from
   which recorded codes that is taken; where the goldens around such a code do not agree with
   each other, the member is unimplemented for it and traps, naming the member that was read
-  (RULEBOOK R8). With the goldens of P11 (h) no code of any of the four domains is in that
+  (PROMPT.md §2.3 item 2). With the goldens of P11 (h) no code of any of the four domains is in that
   case, and none traps.
   - Cocoa. The 43 codes of P11 (a) with a text answer as recorded. Every other number gets
     the default description and `nil`, as recorded for 987654321, for the 14 numbers of (b),
@@ -1708,7 +1708,7 @@ R62).
 
 Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
 host's process during the call named; the probe was removed and the probes named beside the
-case bound it (RULEBOOK R64).
+case bound it (`nashi-probe-author.md` R64).
 
 - Reading a localized member of a plain `NSError` whose `userInfo` holds, under the member's
   key, a value that is not of the member's Swift type: `localizedDescription` with `5` and with
@@ -1750,7 +1750,8 @@ case bound it (RULEBOOK R64).
   `localizedDescription`. `domain` of an `NSError` made by `init()` is item X8.
 
 Source: the oracle's run of the items P16 and X8 (cycle 52). Each probe below ended the oracle
-host's process; it was removed and the probes named beside the case bound it (RULEBOOK R64).
+host's process; it was removed and the probes named beside the case bound it
+(`nashi-probe-author.md` R64).
 
 - Reading a member of a plain `NSError` with no provider whose `userInfo` holds `5`, a number,
   under a failure key that the member reads (P16): `localizedFailureReason` with only

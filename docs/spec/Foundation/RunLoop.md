@@ -159,7 +159,7 @@ an imported Objective-C class is.
   no part of the API. It goes when the class can be named as on the Mac.
 - **Nothing else is public** in the files of the area: no type alias for a mode beyond
   `RunLoop.Mode`, no public type for an invocation beyond the one name above, no function of
-  Core Foundation. `tools/api-coverage` and RULEBOOK R13 hold the module to `api-docs`.
+  Core Foundation. `tools/api-coverage` and PROMPT.md §7.5 hold the module to `api-docs`.
 
 Neither recorded nor declared:
 
@@ -168,7 +168,7 @@ Neither recorded nor declared:
   declaration and nothing else, name no Objective-C counterpart, and their page data identifies
   each as synthesized from the same Objective-C initializer as `init(fire:…)` and
   `init(fireAt:…)`. The Mac's compiler rejects both spellings (K2, "Reported by the oracle
-  before"), so by RULEBOOK R28 they are no entries of `api-docs`, and no probe names them.
+  before"), so by PROMPT.md §7.5 they are no entries of `api-docs`, and no probe names them.
 
 ### What the area needed outside its own files
 
@@ -396,9 +396,9 @@ statement about Apple's behavior.
   of its own in the mode whose fire date is a far-future constant so that the mode is never
   empty (the pattern of ProbeKit's `ProbeRunLoop`, which does the same for the default mode).
 - **The thread.** No probe records anything that depends on which thread the host calls it on
-  (RULEBOOK R67). `RunLoop.current` is used as "the loop the probe can run"; whether it is the
-  main loop is asked only inside a block that the probe queued on `RunLoop.main` and that it
-  saw run, and only if ProbeKit states that the probe's body runs on the main thread.
+  (`nashi-probe-author.md` R67). `RunLoop.current` is used as "the loop the probe can run"; whether
+  it is the main loop is asked only inside a block that the probe queued on `RunLoop.main` and that
+  it saw run, and only if ProbeKit states that the probe's body runs on the main thread.
 - **Values.** Record `Bool`, `Int`, `String`, `Double` built from constants, and arrays of them.
   Never hand a `RunLoop`, a `Timer`, a `Port`, a `RunLoop.Mode`, or a `Date` read from the clock
   to the recorder. A mode is recorded as its `rawValue`; a date as a `Bool` of a comparison or,
@@ -669,10 +669,10 @@ Every item uses a mode of the probe's own; "the limit" is the date given to the 
   default mode, and whether in a run of a mode of the probe's own.
 - B5. `perform(inModes:block:)` with an empty array ends the process ("Reported by the oracle
   before"), so the call is not made. What bounds it instead is the nearest input, an array of
-  one element (RULEBOOK R64): a block queued with `[.default]`, the count of its calls before a
-  run, after a run of the default mode, and after a second one. B3 gives one mode and two modes
-  of the probe's own, B4 `[.common]`. A probe that stops short of the call records something
-  the API answers or is not written: one that calls nothing of the area bounds nothing.
+  one element (`nashi-probe-author.md` R64): a block queued with `[.default]`, the count of its
+  calls before a run, after a run of the default mode, and after a second one. B3 gives one mode and
+  two modes of the probe's own, B4 `[.common]`. A probe that stops short of the call records
+  something the API answers or is not written: one that calls nothing of the area bounds nothing.
 - B6. Whether a queued block alone makes a mode runnable: a mode of the probe's own that holds
   nothing, one block queued for it; the result of `run(mode:before:)` with a limit 0.05
   seconds ahead and whether the block ran during the call (D9 speaks of sources and timers
@@ -706,7 +706,7 @@ Every item uses a mode of the probe's own; "the limit" is the date given to the 
   scheduled for `[.common]`, whether it is sent in a run of the default mode; scheduled for an
   empty array, whether it is ever sent. The last case is asked alone, with nothing else
   recorded beside it: the block form ends the process on an empty array (B5), no source says
-  whether this form does, and if it does the case is recorded as RULEBOOK R64 says.
+  whether this form does, and if it does the case is recorded as `nashi-probe-author.md` R64 says.
 - S3. Order (D23): three messages scheduled with the orders 2, 0, 1 are sent 0, 1, 2. Two
   messages of the same order: in the order scheduled or the reverse (no source). The orders
   -1, 0, 1 and `Int.max`, `Int.min`: the sequence sent (the Objective-C parameter is unsigned,
@@ -965,8 +965,8 @@ This unit ran once before and was reverted with its probes and goldens (the comm
 2026-12-01 that carry `Item: Foundation/RunLoop`; the probe stage of that run is commit
 21813175). Two things the oracle reported for probes it rejected are kept here, because without
 them the same probes would be written and rejected again. Neither rests on a golden that exists
-now; a statement of this section is an oracle observation in the sense of RULEBOOK R1, and the
-goldens of the probes that bound B5 confirm or contradict it in the run to come.
+now; a statement of this section is an oracle observation in the sense of PROMPT.md §2.1 item 4, and
+the goldens of the probes that bound B5 confirm or contradict it in the run to come.
 
 - K2. The Mac's compiler rejected `Timer(fireDate:interval:repeats:block:)` and
   `Timer(fireDate:interval:target:selector:userInfo:repeats:)`, naming
@@ -1032,8 +1032,8 @@ above.
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - X1. The two members of `Timer` that take an `NSInvocation`: the class has no Swift
   declaration [Inv], so no probe can make the argument. They would be settled by an
@@ -1213,7 +1213,7 @@ Not a statement about Apple's behavior.
   for a set `main-queue` of no file.
 - The loop keeps its timers and its limits by the time `Date()` gives on the target and waits
   by it, in one file (`RunLoopClock.swift`), so that a date a probe builds from `Date()` and a
-  limit the loop waits for are on one scale; RULEBOOK R17's virtual clock replaces that one
-  source when the target has one.
+  limit the loop waits for are on one scale; the virtual clock of `nashi-implementer.md` R17
+  replaces that one source when the target has one.
 - An item whose answer three runs of the oracle do not agree on is quarantined by the oracle
   (PROMPT.md §7.2); X13 lists the six.

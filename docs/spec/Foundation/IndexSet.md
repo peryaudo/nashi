@@ -6,7 +6,7 @@ Spec memo for the value type `IndexSet` with its nested types `IndexSet.Index` a
 cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 names the probe that asks the oracle. Probe names are relative to
 `conformance/probes/Foundation/IndexSet/`; holdout probes are counted but never named here
-(RULEBOOK R56), so an item may have more probes than it lists.
+(PROMPT.md §7.4), so an item may have more probes than it lists.
 
 ## Sources
 
@@ -519,7 +519,7 @@ Decodes, each a JSON object of one `indexes` array (names proposed for the publi
 - the generic form with the `ClosedRange` -1...1: `insert_generic_negative_closed`.
 
 The holdout twins of these probes use other negative locations and lengths in the same shapes;
-they are not named here (RULEBOOK R56).
+they are not named here (PROMPT.md §7.4).
 
 The answers the probes tell apart:
 - (a) Plain arithmetic: location -1 length L holds -1 through L - 2. Contradicted for L = 3 by

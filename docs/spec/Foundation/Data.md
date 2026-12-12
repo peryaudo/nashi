@@ -5,10 +5,10 @@ Spec memo for the value type `Data` with its nested types `Data.Deallocator` and
 (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
 quoted. "Unspecified" marks what the pages do not say; each such item names the public probe
 that asks the oracle. Probe names are relative to `conformance/probes/Foundation/Data/`; holdout
-probes are counted but never named here (RULEBOOK R56), so an item may have more probes than it
+probes are counted but never named here (PROMPT.md §7.4), so an item may have more probes than it
 lists. The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`).
 
-`Foundation/Data` was written as a baseline area (PROMPT_AMENDMENTS item 24): a memo, `api-docs`
+`Foundation/Data` was written as a baseline area (PROMPT.md §7.6): a memo, `api-docs`
 entries, probes and goldens, judged against the toolchain's Foundation on Linux. Since 2026-12-07
 it is an area of the Nashi target. There the value type is the `Data` of Apple's swift-foundation,
 vendored under `ThirdParty/swift-foundation` (ADR-0041), built without the Objective-C layer, and
@@ -52,7 +52,7 @@ each symbol is in `api-docs/Foundation.json` under `url`.
 | [req] | https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype (fetched), and the requirement pages under https://developer.apple.com/documentation/swift/ that the earlier Foundation memos cite and whose declarations are the same for every type: `customreflectable/custommirror`, `encodable/encode(to:)`, `decodable/init(from:)`, `iteratorprotocol/next()` |
 
 Facts that come from the oracle and not from a page are marked "Oracle observation" where they
-stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
+stand. Where a golden and a page disagree, the golden decides (PROMPT.md §3).
 
 ## Scope
 
@@ -137,8 +137,8 @@ Creating [init]
   still in scope (`init_bytes_no_copy_custom_called`, `init_bytes_no_copy_zero_count`), a copy
   that outlives the first value does not delay it (`init_bytes_no_copy_custom_copy_keeps_alive`),
   and a write to the only value does not reach the given memory
-  (`init_bytes_no_copy_mutation_unique`). By R2 that is the behavior for those counts. Whether
-  a larger count is kept as the page says, and from which count on, is under "Unspecified".
+  (`init_bytes_no_copy_mutation_unique`). By PROMPT.md §3 that is the behavior for those counts.
+  Whether a larger count is kept as the page says, and from which count on, is under "Unspecified".
 - `init(_:)` with contiguous bytes that are a sequence of bytes, `init(_:)` with a `Data`,
   `init(bytes:)` with an `Array` or an `ArraySlice`, and the deprecated generic `init(bytes:)`:
   the pages give the declarations and no description.
@@ -196,9 +196,9 @@ Underlying memory [mem] [CB]
 - `withUnsafeMutableBytes(_:)` with a raw mutable buffer pointer: its page declares typed throws
   (the method throws exactly the error type of its closure). Oracle observation disagrees: the
   compiler of the pinned Xcode rejected a call from a function with a typed `throws`, because the
-  call throws `any Error`. By R2 the method is recorded in `api-docs` as rethrowing, like the
-  other forms; the clause of the page that lets the result be noncopyable is kept as documented
-  and is not confirmed by a probe.
+  call throws `any Error`. By PROMPT.md §7.5 the method is recorded in `api-docs` as rethrowing,
+  like the other forms; the clause of the page that lets the result be noncopyable is kept as
+  documented and is not confirmed by a probe.
 - `copyBytes(to:count:)` copies that many bytes to a pointer, and `copyBytes(to:from:)` with a
   pointer the bytes of a range; neither checks the room at the destination.
 - `copyBytes(to:from:)` with a buffer of any element type returns the number of bytes copied.
@@ -526,8 +526,8 @@ an implementation follows them (PROMPT.md §3).
   Probes: `init_referencing_large_same_address`, `bridge_from_nsdata_large_same_address`,
   `init_referencing_large_mutable_later_change`.
 - N9. The raw values of the constants this area uses. They are one number per constant and no
-  rule gives them, so the domain is recorded whole (RULEBOOK R68): `mappedIfSafe`, `uncached`,
-  `alwaysMapped`; `atomic`, `withoutOverwriting`; `lineLength64Characters`,
+  rule gives them, so the domain is recorded whole (`nashi-probe-author.md` R68): `mappedIfSafe`,
+  `uncached`, `alwaysMapped`; `atomic`, `withoutOverwriting`; `lineLength64Characters`,
   `lineLength76Characters`, `endLineWithCarriageReturn`, `endLineWithLineFeed`;
   `ignoreUnknownCharacters`; `backwards`, `anchored`. [SF] states them for its own structs as
   1, 2, 8; 1, 2; 1, 2, 16, 32; 1; 1, 2.
@@ -826,8 +826,9 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64). The
-probe was removed; the precondition is stated as a property, and the probes of N13 bound it.
+Each case below ended the oracle host's process on the area's first run
+(`nashi-probe-author.md` R64). The probe was removed; the precondition is stated as a property, and
+the probes of N13 bound it.
 
 - `subscript(_:)` set (`mapped[0] = 200`) on a `var` `Data` that is the only value holding the
   bytes of `Data(contentsOf:options:)` with `.alwaysMapped`, and the same with `.mappedIfSafe`,
@@ -891,11 +892,11 @@ probe was removed; the precondition is stated as a property, and the probes of N
   `.unmap` and `.virtualMemory` (see "Not probed").
 - The holdout holds every fifth behavior probe or so of each group of members. The probes at
   the end of the public set with names such as `*_of_slice` and `*_slice_target` were written
-  as public twins of holdout behaviors (RULEBOOK R60), and each holdout probe of memory given
-  without copying has a public probe of the same behavior with another count. The twinning is
-  not complete: the review of this area found holdout probes without a public twin, namely for
-  a capacity above four memory pages, a file of tens of thousands of bytes, white space after
-  valid Base-64 padding without the ignore option, NUL bytes under `.ignoreUnknownCharacters`,
+  as public twins of holdout behaviors (`nashi-probe-author.md` R60), and each holdout probe of
+  memory given without copying has a public probe of the same behavior with another count. The
+  twinning is not complete: the review of this area found holdout probes without a public twin,
+  namely for a capacity above four memory pages, a file of tens of thousands of bytes, white space
+  after valid Base-64 padding without the ignore option, NUL bytes under `.ignoreUnknownCharacters`,
   and slices of buffers of some hundred bytes through `enumerateBytes(_:)`, the raw
   `withUnsafeBytes(_:)`, and the iterator. Their public twins were written on 2026-12-07 with
   other inputs: `init_capacity_40000`, `file_write_40000_round_trip`,
@@ -923,7 +924,7 @@ probe was removed; the precondition is stated as a property, and the probes of N
 `tools/conform --no-write --holdout --filter Foundation/Data` built and ran the probes on Linux
 against the toolchain's Foundation on 2026-11-24, to see that the sources compile and end. That
 run is no judgment (there are no goldens yet). No probe was changed to make it build or pass
-there (PROMPT_AMENDMENTS item 24); what does not build or end on Linux is left as it is for the
+there (PROMPT.md §2.3 item 3); what does not build or end on Linux is left as it is for the
 oracle to settle, and is listed here:
 
 - Three probes do not build on Linux, each for something the toolchain's Foundation lacks:

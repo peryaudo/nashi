@@ -12,12 +12,12 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 quoted. "What Apple's open source says" summarizes Apple's official open-source CoreFoundation
 and Foundation; it is the code of the toolchain's Foundation on Linux and is no statement about
 the simulator. "Unspecified" marks what the pages do not say; each item states the inputs that
-make the open answers differ and the value that tells them apart (RULEBOOK R59). The oracle's
-goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
+make the open answers differ and the value that tells them apart (`nashi-probe-author.md` R59). The
+oracle's goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
 probes in 969b38249 and e8c400a3c, under `conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
-goldens answer probe by probe (RULEBOOK R70). Where a page or the open source and a golden
-disagree, the golden decides (RULEBOOK R2), and the statement is then marked so.
+goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
+golden disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
 
 This is a baseline area (PROMPT.md §7.6 "Baseline areas"): it is not listed in
 `conformance/TARGET_AREAS.txt`, `import Foundation` in a probe is the toolchain's module, and the
@@ -302,7 +302,7 @@ statement about Apple's behavior.
   `InputStream(data:)`. `streamStatus.rawValue` is recorded where an item asks for the state.
 - **Identity** is asked with `===` only of arrays and dictionaries, both alive at that point.
 - **"May end the process"** marks a call that an item suspects of ending the process; it is
-  alone in a public probe and never in the holdout (RULEBOOK R64).
+  alone in a public probe and never in the holdout (`nashi-probe-author.md` R64).
 - **Cost**: the inputs of the nesting-depth items (P14, B9, V7) are built by loops with the
   stated bound; any script that builds larger ones runs through `harness/limited`.
 
@@ -312,7 +312,7 @@ statement about Apple's behavior.
 
 - T1. The raw values of `openStep`, `xml`, `binary`. Record the three `rawValue`s. The pages
   give none; A2 gives 1, 100, 200. **The domain is three points and is recorded whole**
-  (RULEBOOK R68).
+  (`nashi-probe-author.md` R68).
 - T2. `PropertyListFormat(rawValue:)` for 0, 1, 2, 99, 100, 101, 200, 201 and `UInt.max`:
   `nil`, or which case. An imported enumeration may accept any number or only the three.
   Record `nil`-ness and, where not `nil`, the `rawValue` read back and which case `==` it.
@@ -323,8 +323,8 @@ statement about Apple's behavior.
   value read back (kept or masked).
 - T5. The values of the seven constants of D21, and the `Bool`s
   `NSPropertyListErrorMinimum <= c && c <= NSPropertyListErrorMaximum` for each of the five
-  codes. **The domain is seven points and is recorded whole** (RULEBOOK R68); A2 gives four of
-  them and none of write-invalid, minimum and maximum.
+  codes. **The domain is seven points and is recorded whole** (`nashi-probe-author.md` R68); A2
+  gives four of them and none of write-invalid, minimum and maximum.
 - T6. The conformances of the class [PLS]: two references to the class object compared with
   `==` are not what the conformances are about; a compile probe per conformance binds the
   metatype's instance type to the protocol and nothing is run.
@@ -462,9 +462,9 @@ element names (D7) and one example whose DOCTYPE differs from A4's; nothing else
   part, the sign of zero, and whether a `Float` shows its own digits or those of the widened
   double. **No rule in the sources generates these texts; every input above is recorded, and
   an implementation is held only to the recorded points and the rule they show**
-  (RULEBOOK R68).
+  (`nashi-implementer.md` R68).
 - X10. Non-finite reals: `Double.nan`, `+infinity`, `-infinity`, `-Double.nan`: the text of each
-  (three or four points recorded whole, RULEBOOK R68), or a throw.
+  (three or four points recorded whole, `nashi-probe-author.md` R68), or a throw.
 - X11. Dates, `Date(timeIntervalSinceReferenceDate:)` of 0, 0.5, 0.999, 59.999, -0.5 (cut
   toward zero gives the reference instant, a floor gives the second before), -1, 86399,
   252423993600 (the start of year 10000), -63113904000 and -63145526400 (the starts of year 1
@@ -721,9 +721,9 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
   any of them is decided by those records together.
 - E3. The debug description and `localizedDescription` of each failure. **The texts are one
   datum per kind of fault and no rule generates them: every failing input of the items named
-  in E2 has its texts recorded, and the set is recorded whole, not sampled** (RULEBOOK R68).
-  Where a text holds a line number, the inputs of P9 and P12 are also given with two leading
-  line feeds inside the document, so that the number is seen to move.
+  in E2 has its texts recorded, and the set is recorded whole, not sampled**
+  (`nashi-probe-author.md` R68). Where a text holds a line number, the inputs of P9 and P12 are also
+  given with two leading line feeds inside the document, so that the number is seen to move.
 - E4. The keys of the user info of a read error and of a write error (the debug description
   key alone, or others), and for the stream errors the underlying error's domain.
 
@@ -765,8 +765,8 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 ## Not probed
 
 Each case is left unobserved on purpose; the inputs that would settle it are named
-(RULEBOOK R70). An item of "Unspecified" whose probe has no golden (the holdout probes, and a
-probe that is quarantined) is also unobserved until the oracle answers it.
+(`nashi-spec-author.md` R70). An item of "Unspecified" whose probe has no golden (the holdout
+probes, and a probe that is quarantined) is also unobserved until the oracle answers it.
 
 - N1. Mutating a level of a result that the option does not document as mutable (adding to the
   root of a read with `[]`): the pages promise immutability, so the call is a misuse whose
@@ -845,7 +845,7 @@ request lowers every name of the area and finds no repeat.
 - Errors are recorded through one helper per file: domain, code, the five comparisons with the
   codes of D21, the sorted user-info keys, the debug description and `localizedDescription`,
   each text with every run of hexadecimal digits after `0x` replaced by `?`, so that no address
-  is recorded (RULEBOOK R67).
+  is recorded (`nashi-probe-author.md` R67).
 - Every value read is recorded as a tagged shape: string, data as hexadecimal digits, date as
   its interval, arrays and dictionaries nested, a number as the XML element the writer gives it
   with its `int64Value` and `doubleValue` ("Means of observation").
@@ -872,6 +872,6 @@ Not a statement about Apple's behavior.
   the two obsolete methods are among them, and `docs/known-gaps.md` lists the rest once the
   Linux results exist.
 - Section "What Apple's open source says" may guide an implementation only where a golden
-  agrees with it; where they differ the golden decides (RULEBOOK R2).
+  agrees with it; where they differ the golden decides (PROMPT.md §3).
 - A call that ended the oracle's process becomes a trap on its stated precondition, never on a
-  probe's inputs (RULEBOOK R64).
+  probe's inputs (`nashi-implementer.md` R64).

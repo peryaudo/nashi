@@ -12,7 +12,7 @@ is quoted. "Unspecified" marks what the sources do not say; each such item state
 that make the open answers differ and the value that tells them apart. No statement of this memo
 rests on an observation.
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
+This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
 `Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
 and nothing under `Sources/`.
 
@@ -60,10 +60,10 @@ of each symbol is in `api-docs/Foundation.json` under `url`.
 [Ovl] is one of Apple's official open-source repositories (PROMPT.md §2.1 item 4). It is the last
 published state of an overlay that has since left that repository: the simulator's Foundation
 may have changed since. Every statement taken from it is therefore repeated under "Unspecified"
-as an item for the oracle, and where the simulator disagrees the simulator decides (RULEBOOK
-R2). The guide [G-*] predates the block-based method, Swift, and the value type; what it says of
-observers registered with a selector is taken to hold for blocks only where an Unspecified item
-says so.
+as an item for the oracle, and where the simulator disagrees the simulator decides (PROMPT.md §3).
+The guide [G-*] predates the block-based method, Swift, and the value type; what it says of
+observers registered with a selector is taken to hold for blocks only where an Unspecified item says
+so.
 
 The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `hashvalue`, and
 `referencetype` under [N], and `rawvalue` under [Name], do not exist (the site answers 404).
@@ -313,8 +313,8 @@ statement about Apple's behavior.
 - To record what a delivery did, give each block its own tag and append the tag to the shared
   log; record the log as it is where the item asks for the order, and sorted where it does
   not. Where an item says the order of several observers is open, the record of every other
-  item must not depend on it (RULEBOOK R65): record counts, or sorted logs, or one log per
-  block.
+  item must not depend on it (`nashi-probe-author.md` R65): record counts, or sorted logs, or one
+  log per block.
 - A text of `description` that holds an address (an object that is a class instance, an
   `NSNotification`, a center) is never recorded whole: record whether it contains the name's
   raw value. Objects whose description is recorded are `Int`, `String`, or `nil`; a
@@ -341,7 +341,7 @@ statement about Apple's behavior.
   `harness/build-request`, not from this memo.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
-  RULEBOOK R64 if it does end the process.
+  `nashi-probe-author.md` R64 if it does end the process.
 
 ## Unspecified: confirm with a probe
 
@@ -700,8 +700,8 @@ above.
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - X1. Everything `addObserver(_:selector:name:object:)` does (D17, D18): BACKLOG.md leaves it
   for the stage in which Foundation has its target, since a probe needs an `@objc` method and

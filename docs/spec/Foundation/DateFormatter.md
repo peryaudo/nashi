@@ -699,8 +699,8 @@ its results after a failure, reads a default other than `gregorianStartDate` and
 `defaultFormatterBehavior`, decides between a style and a format or follows a locale change,
 or uses an empty, non-letter, literal-text, or nonzero-options template. Open: holdout probes
 for those groups.
-It was read probe by probe against the public set (RULEBOOK R60). The behaviors that only the
-holdout observed got a public probe with other inputs: minutes in the short `X`/`x` fields
+It was read probe by probe against the public set (`nashi-probe-author.md` R60). The behaviors that
+only the holdout observed got a public probe with other inputs: minutes in the short `X`/`x` fields
 (`string_from_zone_offsets_minutes`), era text of the Japanese calendar as input
 (`date_from_japanese_era_text`), hour 12 with AM and PM as input (`date_from_hour_twelve_am`,
 `date_from_hour_twelve_pm`), a lenient value below its range (`isLenient_day_below_range`), a

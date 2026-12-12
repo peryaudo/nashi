@@ -398,8 +398,8 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
-the compiler, not of the pages, and the compiler decides what source can use.
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings. Each is a
+fact of the compiler, not of the pages, and the compiler decides what source can use.
 
 - `init(string:relativeToURL:)`, `init(fileURLWithPath:relativeToURL:)`,
   `init(fileURLWithPath:isDirectory:relativeToURL:)`,
@@ -957,11 +957,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64). The
-probe was removed; the precondition is stated as a property of the receiver and the inputs, and
-the probes named bound the case. Of the other calls marked "May end the process" (C8, F8 with a
-NUL, F11 with bytes that are not UTF-8, E3, B9 with a space) none ended it. B9 with empty
-Data, without and with a base, is probed alone (`b9_empty_data_no_base_as_url`,
+Each case below ended the oracle host's process on the area's first run
+(`nashi-probe-author.md` R64). The probe was removed; the precondition is stated as a property of
+the receiver and the inputs, and the probes named bound the case. Of the other calls marked "May end
+the process" (C8, F8 with a NUL, F11 with bytes that are not UTF-8, E3, B9 with a space) none ended
+it. B9 with empty Data, without and with a base, is probed alone (`b9_empty_data_no_base_as_url`,
 `b9_empty_data_with_base_as_url`), and so is each host delimiter of X2
 (`x2_host_delimiter_<name>`); on the third run none ended it (B9 and X2 give the values). On
 the fourth run neither U+0000 in a string-taking member (F8) nor a byte 0x80 to 0xFF in a C

@@ -13,16 +13,16 @@ that tells them apart. An earlier run of this area reached the oracle in cycle 4
 reverted, probes and goldens with it. What that run observed is cited as [Or47] and only where
 it decides something the pages cannot: the build of K8, the two calls under "Ended the process",
 and the documented statements the simulator contradicted, each marked "Contradicted" in place
-(D24, D28, D33, D41 to D44, D52; RULEBOOK R2, R63). The second run of the area recorded the
-public goldens that are on main; it is cited as [Or]. It gave every statement marked
-"Contradicted [Or47]" the same answer again, and "Observed" below states by item what it
-recorded. Where [Or] and a page disagree, [Or] decides (R2).
+(D24, D28, D33, D41 to D44, D52; PROMPT.md §3, `nashi-implementer.md` R63). The second run of the
+area recorded the public goldens that are on main; it is cited as [Or]. It gave every statement
+marked "Contradicted [Or47]" the same answer again, and "Observed" below states by item what it
+recorded. Where [Or] and a page disagree, [Or] decides (PROMPT.md §3).
 
-The area was a baseline unit (PROMPT_AMENDMENTS item 24) until this run. It is now implemented
+The area was a baseline unit (PROMPT.md §7.6) until this run. It is now implemented
 under `Sources/Foundation/`: "What Nashi declares" lists the declarations, "Observed" the
 answers of [Or], and "A: asked after the run" the items that those answers leave open or that
-RULEBOOK R68 asks to be recorded whole before the implementation can hold them. A30 to A33
-were added after the third run for four points that "Not probed" had held (N26 to N28); the
+`nashi-probe-author.md` R68 asks to be recorded whole before the implementation can hold them. A30
+to A33 were added after the third run for four points that "Not probed" had held (N26 to N28); the
 fourth run answered them (O-U), the fifth answered A34, every scalar Unicode 17.0 added (O-V),
 and the sixth A35 and A36 (O-W), the seventh A37 (O-X).
 
@@ -102,7 +102,7 @@ for `https://developer.apple.com/documentation/foundation/nsstring/`, `MS/` for
 They are the last published state of an overlay that has since left that repository: they say
 how these members were written then, and the simulator's Foundation may have changed since.
 Every statement taken from them is therefore repeated under "Unspecified" as an item for the
-oracle, and where the simulator disagrees the simulator decides (RULEBOOK R2). The archived
+oracle, and where the simulator disagrees the simulator decides (PROMPT.md §3). The archived
 guides date from 2014 and are treated the same way wherever a reference page says otherwise.
 
 ## Scope
@@ -239,8 +239,9 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
   range (`Foundation/NSNumber`).
 - The members [OvlR] gives `NSRange` that have no documentation page (`lowerBound`, `upperBound`,
   `contains(_:)`, `union(_:)`, `intersection(_:)`, `init(_:)` from a range expression,
-  `init(_:in:)`, and the `Range` initializers that take an `NSRange`): no entry (RULEBOOK R6),
-  and probes do not call them (R29). The functions of [Rf] cover the same ground.
+  `init(_:in:)`, and the `Range` initializers that take an `NSRange`): no entry
+  (`nashi-spec-author.md` R6), and probes do not call them (R29). The functions of [Rf] cover the
+  same ground.
 - The toll-free bridging to `CFString` [S], [M]: CoreFoundation. With it go `CFStringGetTypeID()`
   and `CFGetTypeID(_:)`: CoreFoundation has no area, no `api-docs` file and no memo, and Nashi
   declares the two functions in no header, so no probe of this area can call them (R29); the
@@ -614,7 +615,7 @@ statement about Apple's behavior.
 
 - Record Swift values only: `Bool`, `Int`, `String`, arrays and string-keyed dictionaries of
   them. Never hand an `NSString`, an `NSMutableString`, an `NSRange`, a `Data`, or a
-  `ComparisonResult` to the recorder (RULEBOOK R58).
+  `ComparisonResult` to the recorder (`nashi-probe-author.md` R58).
 - The content of a string object is recorded as its code units: an array of `Int` built with
   `length` and `character(at:)`. This is the only form that shows a lone surrogate, an embedded
   NUL, and the difference between a precomposed and a decomposed spelling; a `String` made from
@@ -646,8 +647,8 @@ statement about Apple's behavior.
   passes the text through a `String`: `init(string:)` of a bridged `String` changes a text
   that begins with U+FEFF (O-S), and a `String` replaces a lone surrogate (B4). A probe of
   A31 to A33 does not make its receiver with `NSString(string: String(scalar))`.
-- Identity is observed with `===` on two objects that are both alive at that point (RULEBOOK
-  R67); the items that use it say so.
+- Identity is observed with `===` on two objects that are both alive at that point
+  (`nashi-probe-author.md` R67); the items that use it say so.
 - A character set is built in the probe from the characters the item names
   (`CharacterSet(charactersIn:)`) or is one of `.whitespaces`, `.whitespacesAndNewlines`,
   `.decimalDigits`, `.letters`; an item never depends on the full membership of a predefined
@@ -657,7 +658,7 @@ statement about Apple's behavior.
 - Nothing in this area reads the user's locale, the time zone, the file system, or the home
   directory. The path members get only literal text.
 - On Linux the probes of the area are built for the Nashi target against the declarations
-  under "What Nashi declares" once the area is listed (PROMPT_AMENDMENTS item 31). A probe may
+  under "What Nashi declares" once the area is listed (PROMPT.md §6.3). A probe may
   use of `CharacterSet` only the six members D74 names, and of other areas only what the
   target's Foundation already declares; whether a statement builds is found with
   `harness/build-request`, not from this memo. The forms `x as Any as? NSString` and
@@ -669,13 +670,13 @@ statement about Apple's behavior.
   recorded as -1 or as an empty array, as the item says.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: such a
   call is observed alone, after every other value of its case has been recorded, and is
-  handled by RULEBOOK R64 if it does end the process. The calls under "Ended the process" are
-  not made at all.
+  handled by `nashi-probe-author.md` R64 if it does end the process. The calls under "Ended the
+  process" are not made at all.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   option, one member on one kind of receiver) is a behavior of its own with an answer of its
   own, and the cases of one item often have open answers that do not depend on each other;
-  PROMPT.md §7.1 and RULEBOOK R19 apply to the case, not to the item. The inputs an item
-  names are the classes of input the area has: nothing is to be observed with a class of input
+  PROMPT.md §7.1 and `nashi-probe-author.md` R19 apply to the case, not to the item. The inputs an
+  item names are the classes of input the area has: nothing is to be observed with a class of input
   that no item names (an encoding, a notation, a kind of malformed byte sequence, a kind of
   space), and a class one item names is named for every member the item covers.
 
@@ -1215,10 +1216,10 @@ statement about Apple's behavior.
 ### A: asked after the run
 
 Items that the answers of [Or] ("Observed") leave open, or whose answer is one datum for each
-point of a domain that no rule known to this memo generates. For the second kind RULEBOOK R68
-applies: the domain is recorded whole in public probes, and until it is, the implementation
-of that member is not finished. Such items say "whole" and name the domain. A hypothesis
-stated here is a way to choose inputs, not a statement about Apple's behavior.
+point of a domain that no rule known to this memo generates. For the second kind
+`nashi-probe-author.md` R68 applies: the domain is recorded whole in public probes, and until it is,
+the implementation of that member is not finished. Such items say "whole" and name the domain. A
+hypothesis stated here is a way to choose inputs, not a statement about Apple's behavior.
 
 - A1. `NSString()` (D5): its length (0), `isEqual(to: "")`, its `hash` against that of a
   literal `""`, and `NSString() is NSMutableString` (A22).
@@ -1689,8 +1690,8 @@ compile probe is `compile_String_init_utf16CodeUnits_count`.
 
 ## Observed
 
-What [Or] recorded, by the items above; every sentence is an oracle observation (R1). An
-answer the pages already gave is repeated only where an item called it open. Inputs are those
+What [Or] recorded, by the items above; every sentence is an oracle observation (PROMPT.md §2.1 item
+4). An answer the pages already gave is repeated only where an item called it open. Inputs are those
 the item names unless stated.
 
 - O-K. K1 and K2 built and gave the stated types and equal results with and without
@@ -2040,8 +2041,9 @@ the item names unless stated.
 
 ## Ended the process
 
-Source: [Or47]. Recorded as RULEBOOK R64 and R66 require: the call, its receiver, the inputs,
-the precondition, and the cases that bound it. Nothing of what the host printed is kept.
+Source: [Or47]. Recorded as `nashi-probe-author.md` R64, `nashi-spec-author.md` R66 require: the
+call, its receiver, the inputs, the precondition, and the cases that bound it. Nothing of what the
+host printed is kept.
 
 - The call: `rangeOfComposedCharacterSequence(at:)`.
 - The receiver: an immutable `NSString` made with `init(string:)` from a `String`.
@@ -2064,8 +2066,8 @@ the precondition, and the cases that bound it. Nothing of what the host printed 
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - N1. The calls the pages say raise an exception (D3, D4, D14, D26, D30, D37, D63): an index at
   or beyond the length for `character(at:)`, a range that reaches beyond the length for

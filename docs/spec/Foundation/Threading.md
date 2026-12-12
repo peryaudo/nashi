@@ -19,21 +19,21 @@ rest on the oracle runs of cycles 55 and 61, and each names the public probe who
 ended run shows it. "Observed" states, item by item, what the public goldens of those runs
 answered.
 
-The area was a baseline area until cycle 55 (PROMPT_AMENDMENTS item 24): a memo, the `api-docs`
+The area was a baseline area until cycle 55 (PROMPT.md §7.6): a memo, the `api-docs`
 entries, the probes and their goldens, with nothing under `Sources/`. The unit of cycle 61 is
 its implementing line (BACKLOG.md, ADR-0057 (c), (h)): it declares and implements the area
 under `Sources/Foundation/Threading/` for the Nashi target, takes the class `OperationQueue`
 over from `Sources/Foundation/Notification/`, makes `Foundation` export the module `Dispatch`,
-and lists the area in `conformance/TARGET_AREAS.txt` (item 31), after which the ordinary gate
-of item 14 judges it. "What Nashi declares" says what is declared and where. The same unit
+and lists the area in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), after which the ordinary gate
+(PROMPT.md §4.2) judges it. "What Nashi declares" says what is declared and where. The same unit
 asked the oracle the questions the first run left open: the items marked "(cycle 61)" under
 "Unspecified", which the run of cycle 61 answered ("Observed"). The run of cycle 63 continues
 that unit: the memo asks again, under "S", the one question the oracle has not answered (steps
 4 and 5 of the priority scale, X25), in a form in which no thread competes with another; its
 answers are under "Observed" (S): step 5 is returned from, and three runs did not agree on step 4,
-whose answer the memo therefore takes as decided by the host (S, RULEBOOK R67). The run after
-cycle 63 continues the same unit: S4 states, as an item of its own, what is asked of an input
-of step 4 (only what the API decides), and for which inputs and routes it is asked. The third
+whose answer the memo therefore takes as decided by the host (S, `nashi-probe-author.md` R67). The
+run after cycle 63 continues the same unit: S4 states, as an item of its own, what is asked of an
+input of step 4 (only what the API decides), and for which inputs and routes it is asked. The third
 run added to S4's form a record of whether the call returned or the block began; the oracle's
 three runs did not agree on it for any of the four public inputs, so S4 does not ask it and
 says so (ADR-0059). The two step-4 probes of S1 and S2 whose goldens of three agreeing runs
@@ -42,7 +42,7 @@ the code, is under "Observed" (S) and X25. The run of cycle 66 continues the sam
 the commits of the fourth run, which stopped at review: no statement of a behavior, no
 declaration and no `api-docs` entry changed, and it asks the oracle nothing new. It adds
 X28 to X30 under "Not probed", three cases the review of cycle 61 found decided by the code
-and named nowhere as unobserved (RULEBOOK R62).
+and named nowhere as unobserved (`nashi-implementer.md` R62).
 
 The reference pages say what each lock method returns, that `NSLock` is not recursive and must
 be unlocked by the thread that locked it, how a condition releases and retakes its lock around a
@@ -295,7 +295,7 @@ How they are declared:
 ## Documented behavior
 
 A statement that the simulator contradicts carries "Observed otherwise" with what the oracle
-recorded; the simulator decides (RULEBOOK R2), and "Observed" names the golden.
+recorded; the simulator decides (PROMPT.md §3), and "Observed" names the golden.
 
 ### Locks
 
@@ -529,8 +529,8 @@ statement about Apple's behavior.
   (`conformance/ProbeKit/README.md`, "API for hosts"). An item that needs the probe's thread
   to be the main thread (marked "(main)") first records `Thread.isMainThread` under a key of
   its own as a guard, and when that is `false` records nothing more. No other item records
-  anything that depends on which thread runs the probe (RULEBOOK R67): threads are compared
-  with `===` and recorded as `Bool`s.
+  anything that depends on which thread runs the probe (`nashi-probe-author.md` R67): threads are
+  compared with `===` and recorded as `Bool`s.
 - **Never block the main thread on the main queue.** The main queue runs only while the main
   run loop runs (D52). A probe that put work on `OperationQueue.main` never waits for it with
   `waitUntilAllOperationsAreFinished()`, `waitUntilFinished()`, `addOperations(_:
@@ -550,8 +550,8 @@ statement about Apple's behavior.
   `waitUntilFinished()` of an operation, for their own waiting.
   Waiting for a queue of the probe's own is done with `waitUntilAllOperationsAreFinished()`
   or `waitUntilFinished()`, called from the probe's thread, whenever the item does not ask
-  about them. No probe sleeps to let time pass (RULEBOOK R21); the calls of `Thread.sleep` are
-  items of their own with intervals of at most 0.05 seconds (T22).
+  about them. No probe sleeps to let time pass (`nashi-probe-author.md` R21); the calls of
+  `Thread.sleep` are items of their own with intervals of at most 0.05 seconds (T22).
 - **States that a thread reaches after it signals.** A thread whose body has signaled may not
   yet be marked finished. To read `isFinished` of a thread of the probe's own, wait as above
   with the predicate `t.isFinished` itself (read in the loop between waits, each wait a few
@@ -562,9 +562,10 @@ statement about Apple's behavior.
   the probe acts first increments a counter under the condition's lock and then waits, so that
   once the probe holds the lock and sees the counter, the worker is inside `wait` (or inside
   its predicate loop after a spurious return, D11). The order in which concurrent threads ran
-  is never recorded: record counts, or logs sorted, or one log per thread (RULEBOOK R65).
-  Where an item records an order, the item's inputs make the order a documented one (a queue
-  of one operation at a time, dependencies, priorities on a suspended queue).
+  is never recorded: record counts, or logs sorted, or one log per thread
+  (`nashi-probe-author.md` R65). Where an item records an order, the item's inputs make the order a
+  documented one (a queue of one operation at a time, dependencies, priorities on a suspended
+  queue).
 - **Leaving nothing behind.** Before a probe returns, every thread it started has finished or
   is known to be about to finish (its body has signaled its last step and touches nothing
   shared after it); every lock it holds is unlocked; every queue of its own is empty (it waited
@@ -579,7 +580,7 @@ statement about Apple's behavior.
   not `Sendable`: a thread object a block must compare is put in that class, and compared with
   `===` there.
 - **Identity.** Objects are compared with `===`. Every object whose identity matters is kept in
-  a constant until the end of the probe, so that no address is reused (RULEBOOK R67).
+  a constant until the end of the probe, so that no address is reused (`nashi-probe-author.md` R67).
 - **Values.** Record `Bool`, `Int`, `String`, `Double` built from constants or read from the
   API where the item says so, and arrays of them. Never hand a `Thread`, a lock, an operation,
   a queue or a `Date` read from the clock to the recorder. A case of `QualityOfService` or
@@ -596,9 +597,9 @@ statement about Apple's behavior.
   `isMultiThreaded()` only after the probe has started a thread of its own.
 - **May end the process.** Items so marked can raise an Objective-C exception, which Swift
   cannot catch, or trap. Each is alone in its probe, records every other value before the call
-  in question, and is handled by RULEBOOK R64 if it ends the process.
+  in question, and is handled by `nashi-probe-author.md` R64 if it ends the process.
 - **Building on Linux.** Once the area is listed in `conformance/TARGET_AREAS.txt` its probes
-  are built for the Nashi target against `Sources/Foundation/` (PROMPT_AMENDMENTS item 31); a
+  are built for the Nashi target against `Sources/Foundation/` (PROMPT.md §6.3); a
   probe that does not build there is FAIL. The names and types a probe may use are those the
   oracle's build accepts, never those the target happens to have.
 - **Masking addresses.** An item that asks for a text that holds an address (a description, a
@@ -921,9 +922,9 @@ cycle 61; every other item was answered by the run of cycle 55. "Observed" gives
   `Thread()` and of a new `OperationQueue()` set to `QualityOfService(rawValue:)` of it and
   read back; the six `rawValue`s read (kept, or moved to a case as E3 moves a priority).
   Since no page gives the service levels, the answer is a datum for each point of the raw
-  values and the code may hold only what is recorded whole (RULEBOOK R68): the same is asked of
-  each class in a probe of its own, one new object per value, for every integer from -2 to 40
-  (the five cases among them), and in another probe of its own for values far outside it:
+  values and the code may hold only what is recorded whole (`nashi-implementer.md` R68): the same is
+  asked of each class in a probe of its own, one new object per value, for every integer from -2 to
+  40 (the five cases among them), and in another probe of its own for values far outside it:
   `Int.min`, `Int32.min - 1`, `Int32.min`, -1000, -100, -3, 41, 48, 63, 64, 100, 255, 256, 1000,
   `Int32.max`, `Int32.max + 1` and `Int.max`, recorded as decimal strings.
 
@@ -1202,9 +1203,9 @@ What the answers of cycle 55 left open and the code has to hold.
   halves of a step: 0.001, 0.005, 0.008, 0.01, 0.012, 0.015, 1/62, 0.02, 0.03, 0.05, and 0.5,
   1.5, 2.5, 15.5, 30.5, 31.5, 60.5 and 61.5 sixty-seconds. The same for the inputs between
   step 3 and step 6: 3.5, 4, 4.5, 5, 5.5 and 6 sixty-seconds, and 0.06, 0.07, 0.08 and 0.09.
-  No page gives the mapping, and the lists are what the code may hold of it (RULEBOOK R68).
-  The third list gave no golden (three runs did not agree); S1 asks its inputs again, each
-  alone (cycle 63).
+  No page gives the mapping, and the lists are what the code may hold of it
+  (`nashi-implementer.md` R68). The third list gave no golden (three runs did not agree); S1 asks
+  its inputs again, each alone (cycle 63).
 - A5. The same through the instance property before `start()`, which is how T13 set it: for
   each of 0.0, 0.1, 0.4, 0.6, 0.9 and 1.0 a `Thread(block:)` of its own with `threadPriority`
   set before `start()`, whose block records `Thread.threadPriority()`; the list of the values
@@ -1305,9 +1306,9 @@ else is recorded: no time, no count of waits, no order between threads.
     for each of the four public inputs: 4/62 and 3.5/62 through the call, 4/62 and 0.07
     through the property. No golden of that second design was written and the probes are
     back at the text above (ADR-0059). The value is one the scheduling of the host decides
-    and the API does not (RULEBOOK R67; PROMPT.md §3, a behavior that is nondeterministic on
-    the simulator), and the question is closed: it is not asked a third time, under these
-    names or under new ones.
+    and the API does not (`nashi-probe-author.md` R67; PROMPT.md §3, a behavior that is
+    nondeterministic on the simulator), and the question is closed: it is not asked a third time,
+    under these names or under new ones.
   - What the `Bool` of S4 tells apart: of the four open answers of S ("does not return",
     "returns `true` and reads step 4", "returns `false`", "returns and reads another value")
     a `true` shows one of the last two in some run; `false` in all three runs leaves the first
@@ -1319,7 +1320,7 @@ else is recorded: no time, no count of waits, no order between threads.
     The two probes of the common form that S1 keeps at step 4 (0.07 through the call, 3.5/62
     through the property) are not of S4's form: they have goldens of three agreeing runs that
     record the steps reached, and a golden binds the code whatever the memo thinks of how the
-    agreement came about (RULEBOOK R2, PROMPT.md §2.3 items 3 and 4). "Observed" (S) says
+    agreement came about (PROMPT.md §3 and §2.3 items 3 and 4). "Observed" (S) says
     what they hold and X25 what that leaves of the choice.
 
 What the answers decide. If the three oracle runs of a probe of S1 or S2 agree, its golden is
@@ -1327,8 +1328,8 @@ the answer for that input, and the answers together give the step at which the c
 return and the direction of the halves below step 6. If three runs again do not agree for an
 input although its thread is the only one the probe made, the simulator gives that input no
 single answer: what is recorded is then decided by the scheduling of the host and not by the
-API (RULEBOOK R67), the probe is quarantined by the rule of PROMPT.md §7.2, and the memo
-records the input under "Not probed" as one the oracle does not answer the same way twice.
+API (`nashi-probe-author.md` R67), the probe is quarantined by the rule of PROMPT.md §7.2, and the
+memo records the input under "Not probed" as one the oracle does not answer the same way twice.
 Whether the unit can be finished with such an input is not for this memo to say (X25, R68;
 PROMPT.md §3).
 
@@ -1443,8 +1444,8 @@ Added in cycle 63:
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - X1. `lock()` of an `NSLock` the thread already holds: D2 says it blocks for good, and a probe
   that blocks cannot end. It would be settled by a thread of the probe's own that is never
@@ -1472,8 +1473,8 @@ R62).
 - X7. `isMultiThreaded()` before any thread was started, for the reason of X5.
 - X8. Whether the thread of `init(target:selector:object:)` releases its target and argument
   when it exits (D15): a weak reference read after the thread finished depends on when that
-  thread's autorelease pool drains (RULEBOOK R67). It would be settled by a target whose
-  `deinit` signals the probe's condition, waited for with a bound.
+  thread's autorelease pool drains (`nashi-probe-author.md` R67). It would be settled by a target
+  whose `deinit` signals the probe's condition, waited for with a bound.
 - X9. Whether a thread's stack size or priority has the effect D21 and D22 describe (the real
   size of the stack, the scheduling): only the property values are probed.
 - X10. The format of each element of `callStackSymbols` and the values of
@@ -1522,10 +1523,10 @@ R62).
   text.
 - X25. Steps 4 and 5 of the priority scale, the inputs above 0.05 and below 0.1 (3.5/62 to
   5.5/62): the goldens of cycle 61 show that steps 0 to 3 are not returned from and step 6 is.
-  These points are of the kind RULEBOOK R68 names. A4's and A5's third lists asked them with
-  ten threads against one limit; three oracle runs did not agree, both probes are quarantined
-  and neither has a golden. S1 to S3 asked them again, one input on one thread per probe (cycle
-  63): step 5 is returned from; of step 4 four probes were quarantined, three runs not
+  These points are of the kind `nashi-probe-author.md` R68 names. A4's and A5's third lists asked
+  them with ten threads against one limit; three oracle runs did not agree, both probes are
+  quarantined and neither has a golden. S1 to S3 asked them again, one input on one thread per probe
+  (cycle 63): step 5 is returned from; of step 4 four probes were quarantined, three runs not
   agreeing although each made one thread, and two had runs that agreed ("Observed", S). S4's
   form with a record of the return or of the start of the block was then asked for the four
   public inputs, and the three runs did not agree for any of them (S4, ADR-0059). By the
@@ -1547,11 +1548,11 @@ R62).
   again for that source (commit dc5dd4e2), record for 0.07 through the call that the body began and the
   call had not returned at the limit, and for 3.5/62 through the property that the block had
   not begun ("Observed", S). R62 chooses only where no golden decides, and here two do: of
-  the two behaviors only the second meets them, and a rule stated by step, as RULEBOOK R10
-  requires (never by the two inputs), that meets every golden of step 4 is that a thread at
-  step 4 is not returned to within the limit, on both routes, as at steps 0 to 3. That is a
-  statement about what the gate compares, not about what the simulator always does: in
-  other runs of the same question it returned (the quarantined probes). Nashi takes that rule
+  the two behaviors only the second meets them, and a rule stated by step, as
+  `nashi-implementer.md` R10 requires (never by the two inputs), that meets every golden of step 4
+  is that a thread at step 4 is not returned to within the limit, on both routes, as at steps 0
+  to 3. That is a statement about what the gate compares, not about what the simulator always does:
+  in other runs of the same question it returned (the quarantined probes). Nashi takes that rule
   again (steps 0 to 4 stop, step 5 and above run), as from commit 0e1d9bd2 until 4639989e.
   Should a later oracle run rewrite those two goldens otherwise, the two behaviors are both
   met again and the choice of R62 is the first.
@@ -1575,8 +1576,8 @@ R62).
   the members by their Swift names only.
 - X28. A service level whose raw value lies below -2 or above 40 and is not one of the far
   values E6 lists: E6's goldens hold every integer from -2 to 40 and the far samples, and the
-  domain is every `Int`, which no set of probes records whole (RULEBOOK R68). No page says
-  what a level that is no case reads back as (D26). The far samples all read `default`, and
+  domain is every `Int`, which no set of probes records whole (`nashi-probe-author.md` R68). No page
+  says what a level that is no case reads back as (D26). The far samples all read `default`, and
   the rule the code may hold is the one that assumes no further exception: outside -2 to 40
   every value reads `default` on an operation, a thread and a queue. It would be settled, for
   any one value, by E6's probes with that value added.
@@ -1603,8 +1604,8 @@ R62).
   property is the class method, the stop of X25 included. Set from another thread on a thread
   whose `start()` has returned and that has not finished, the value goes onto the scale as the class method puts it, and that thread runs
   on at every step, step 4 and below included: no source says a running thread stops, the
-  stop of X25 rests on goldens the host's scheduler may decide (S4, RULEBOOK R67), and
-  stopping a thread from outside at a point it does not choose could leave a lock it holds
+  stop of X25 rests on goldens the host's scheduler may decide (S4, `nashi-probe-author.md` R67),
+  and stopping a thread from outside at a point it does not choose could leave a lock it holds
   taken for good.
 - X30. One operation given twice in the array of `addOperations(_:waitUntilFinished:)`: D42
   has the call raise for any operation of the array that is in a queue, executes or has
@@ -1613,7 +1614,7 @@ R62).
   already in the queue. P7's precondition, as stated there, is met by the second occurrence
   once the first has been taken, so the choice of R62 is that the call ends as P7's does and
   the operation is never held twice. It would be settled by a probe of its own, handled as
-  RULEBOOK R64 says: a suspended queue of the probe's own, `addOperations([op, op],
+  `nashi-probe-author.md` R64 says: a suspended queue of the probe's own, `addOperations([op, op],
   waitUntilFinished: false)` with one `BlockOperation`, and `operationCount` recorded after
   the call if it returns.
 
@@ -1622,7 +1623,8 @@ R62).
 Source: the public goldens of the oracle runs of cycle 55 and of cycle 61 (iOS 26.2), each
 named in backquotes; `_other` after a name means that the golden of that name with the suffix
 shows the same with other inputs. Where a documented statement and the simulator disagree the
-simulator decides (R2). The answers of the items of cycle 61 are under "Cycle 61" at the end.
+simulator decides (PROMPT.md §3). The answers of the items of cycle 61 are under "Cycle 61" at the
+end.
 
 Where the simulator contradicts a documented statement:
 

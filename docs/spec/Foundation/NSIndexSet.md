@@ -125,7 +125,7 @@ pages were not fetched again.
   `IndexSet._unconditionallyBridgeFromObjectiveC(_:)`,
   `NSIndexSet:_HasCustomAnyHashableRepresentation`, `NSIndexSet._toCustomAnyHashable()`. No
   probe calls them by name; they are what makes `as`, `as?`, `as!` and `AnyHashable` work, and
-  the implementing line needs them (PROMPT_AMENDMENTS item 28). They carry no compile probe.
+  the implementing line needs them (PROMPT.md §2.3a). They carry no compile probe.
 
 Every other entry names a compile probe under `compileProbe`
 (`Foundation/NSIndexSet/compile_<Type>_<member>`, a second overload with `_2`, a conformance as
@@ -653,23 +653,24 @@ them as checks:
 
 ## What the oracle's build refused
 
-The oracle's first run left no golden for these probes, which the build did not accept (RULEBOOK
-R28); no diagnostic text is kept in the repository, so the memo states only that they were
-removed. K3: `NSIndexSet(indexesInRange:)` and `NSMutableIndexSet(indexesInRange:)` (probes
-`k3_indexesInRange_immutable`, `k3_indexesInRange_mutable`, `compile_NSIndexSet_init_indexesInRange`,
-`compile_NSIndexSet_init_indexesInRange_2`, removed): the Swift spelling is `init(indexesIn:)`,
-which has goldens (`c3_`, `compile_NSIndexSet_init_indexesIn`); the two entries
-`NSIndexSet.init(indexesInRange:)` are removed from `api-docs`. K5: `NSIndexSet` and
-`NSMutableIndexSet` where `Sendable` is required (`k5_nsindexset_sendable`,
-`compile_NSMutableIndexSet_conforms_sendable`, removed), as for the mutable collections of the
-earlier areas; the entry `NSMutableIndexSet:Sendable` is removed. `SendableMetatype` has goldens
-(`k5_nsindexset_sendablemetatype`, `compile_NSMutableIndexSet_conforms_sendablemetatype`).
+The oracle's first run left no golden for these probes, which the build did not accept
+(PROMPT.md §7.2 step 1); no diagnostic text is kept in the repository, so the memo states only that
+they were removed. K3: `NSIndexSet(indexesInRange:)` and `NSMutableIndexSet(indexesInRange:)`
+(probes `k3_indexesInRange_immutable`, `k3_indexesInRange_mutable`,
+`compile_NSIndexSet_init_indexesInRange`, `compile_NSIndexSet_init_indexesInRange_2`, removed): the
+Swift spelling is `init(indexesIn:)`, which has goldens (`c3_`,
+`compile_NSIndexSet_init_indexesIn`); the two entries `NSIndexSet.init(indexesInRange:)` are removed
+from `api-docs`. K5: `NSIndexSet` and `NSMutableIndexSet` where `Sendable` is required
+(`k5_nsindexset_sendable`, `compile_NSMutableIndexSet_conforms_sendable`, removed), as for the
+mutable collections of the earlier areas; the entry `NSMutableIndexSet:Sendable` is removed.
+`SendableMetatype` has goldens (`k5_nsindexset_sendablemetatype`,
+`compile_NSMutableIndexSet_conforms_sendablemetatype`).
 
 ## Ended the process
 
 Each case below produced no golden on the area's first run, which is how the run showed that the
-oracle host's process ended (RULEBOOK R64). The probe was removed; the nearest other inputs and
-the call one step short are public probes with goldens.
+oracle host's process ended (`nashi-probe-author.md` R64). The probe was removed; the nearest other
+inputs and the call one step short are public probes with goldens.
 
 - C2. `NSIndexSet(index: NSNotFound)` (probe `c2_index_notfound`, removed). Precondition: the
   index is less than `NSNotFound`. Bounded by `c2_index_values` (0, 5, `NSNotFound - 1`).

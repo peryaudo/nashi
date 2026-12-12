@@ -186,7 +186,7 @@ The constants [Oc]
 ## Unspecified: confirm with a probe
 
 Each item states the answers the pages leave open and the public probes whose recorded value
-tells them apart. Where a page contradicts another, the golden decides (RULEBOOK R2).
+tells them apart. Where a page contradicts another, the golden decides (PROMPT.md §3).
 
 U1. How an offset of zero is written. The table of [fo] shows `+00:00` for the internet form;
   RFC 3339 also allows `Z`.

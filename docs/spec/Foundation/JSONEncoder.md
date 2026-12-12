@@ -6,13 +6,13 @@ strategy enumerations (PROMPT.md §7.6 step 2). Every statement is an own-words 
 cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 names the public probes that ask the oracle. Probe names are relative to
 `conformance/probes/Foundation/JSONEncoder/`; holdout probes are counted but never named here
-(RULEBOOK R56), so an item may have more probes than it lists. The pinned oracle is iOS 26.2
+(PROMPT.md §7.4), so an item may have more probes than it lists. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
-`Foundation/JSONEncoder` was written as a baseline area (PROMPT_AMENDMENTS item 24): the memo,
+`Foundation/JSONEncoder` was written as a baseline area (PROMPT.md §7.6): the memo,
 the `api-docs` entries, the probes and their goldens, judged against the toolchain's Foundation
 with nothing under `Sources/`. The unit of 2026-12-07 brings it to the Nashi target
-(`conformance/TARGET_AREAS.txt`, PROMPT_AMENDMENTS item 31); what the area has there and what
+(`conformance/TARGET_AREAS.txt`, PROMPT.md §6.3); what the area has there and what
 it lacks is "On the target", and what is declared for it is "Declarations". The pages, the
 entries, the probes and the goldens of this area are unchanged by that unit, and no page was
 fetched for this memo; the `CGFloat` the unit declares has its own memo, whose Sources table
@@ -56,7 +56,7 @@ for `https://developer.apple.com/documentation/foundation/jsonencoder/`.
 | [NE] | https://developer.apple.com/documentation/network/networkencoder |
 
 Facts that come from the oracle and not from a page are marked "Oracle observation" where they
-stand. Where a golden and a page disagree, the golden decides (RULEBOOK R2).
+stand. Where a golden and a page disagree, the golden decides (PROMPT.md §3).
 
 ## Scope
 
@@ -177,7 +177,7 @@ Data [dataP] [dataE] [dataCus]
   function throws, the encoder uses an empty container in place of the data. Oracle observation
   (goldens of `data_custom_throws`, `data_custom_throws_in_struct`,
   `data_custom_throws_after_writing`, iOS 26.2): the function's own error propagates out of
-  `encode(_:)` and there is no output, as on the date page; the golden decides (R2).
+  `encode(_:)` and there is no output, as on the date page; the golden decides (PROMPT.md §3).
 
 Exceptional numbers [floatP] [floatE]
 - `nonConformingFloatEncodingStrategy` defaults to `.throw`, which throws when it meets an
@@ -416,7 +416,8 @@ the documentation permits (PROMPT.md §3):
 - Closures of the `custom` cases are `@Sendable`; a probe that counts their calls uses a class
   with a lock.
 - The holdout holds about every fifth behavior probe of each group. Each holdout probe repeats
-  a behavior that a public probe of the same group records, with other inputs (RULEBOOK R60).
+  a behavior that a public probe of the same group records, with other inputs
+  (`nashi-probe-author.md` R60).
 - No probe depends on the clock, the default locale, the default time zone, the network, or
   the file system. Dates are built from fixed intervals.
 
@@ -425,7 +426,7 @@ the documentation permits (PROMPT.md §3):
 `tools/conform --no-write --holdout --filter Foundation/JSONEncoder` built and ran the probes on
 Linux against the toolchain's Foundation on 2026-11-24, to see that the sources compile and
 end. That run was no judgment (it came before the goldens). What does not build or end on Linux
-is left as it is for the oracle to settle (PROMPT_AMENDMENTS item 24), with the exception noted
+is left as it is for the oracle to settle (PROMPT.md §7.6), with the exception noted
 below, and is listed here:
 
 - First run, all 413 probes: 407 built and ran to their end, five did not build, one ended the

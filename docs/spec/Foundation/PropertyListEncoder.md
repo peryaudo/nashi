@@ -5,12 +5,12 @@ Spec memo for the class `PropertyListEncoder` (PROMPT.md §7.6 step 2). Every st
 own-words summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do
 not say; each such item names the public probes that ask the oracle. Probe names are relative
 to `conformance/probes/Foundation/PropertyListEncoder/`; holdout probes are counted but never
-named here (RULEBOOK R56). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). Each of
+named here (PROMPT.md §7.4). The pinned oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`). Each of
 the 280 public probes has a golden; the statements marked "Observed" are taken from those
-goldens and name the one they rest on (RULEBOOK R1). An item of "Unspecified" without such a
-statement is answered by the goldens of the probes it names and by nothing in this memo.
+goldens and name the one they rest on (PROMPT.md §2.1 item 4). An item of "Unspecified" without such
+a statement is answered by the goldens of the probes it names and by nothing in this memo.
 
-The area was written as a baseline area (PROMPT_AMENDMENTS item 24), judged against the
+The area was written as a baseline area (PROMPT.md §7.6), judged against the
 toolchain's Foundation. Since 2026-12-07 it is being brought to the Nashi target
 (`conformance/TARGET_AREAS.txt`, ADR-0042): "What Nashi declares" says where the eight symbols
 come from there, and "For the implementer" what the probes need of the target beyond them. The
@@ -56,7 +56,7 @@ the tag `swift-6.4.3-RELEASE`:
 [alias] and [PF] were fetched again on 2026-12-07 for the direction of the type alias (see
 "For the implementer").
 
-Where a golden and a page disagree, the golden decides (RULEBOOK R2); the same holds between a
+Where a golden and a page disagree, the golden decides (PROMPT.md §3); the same holds between a
 golden and an open source.
 
 ## Scope
@@ -101,7 +101,7 @@ Encoding [enc] [EE] [EC]
   `error_from_dictionary_value`, `error_from_nested_value`, `configuration_instance_error`,
   `configuration_type_error`): the error a value throws does not come out of `encode(_:)` as
   itself, as [enc] reads; the call throws `invalidValue` with an empty coding path. The
-  golden decides (RULEBOOK R2). What that error keeps of the value's own error is U43.
+  golden decides (PROMPT.md §3). What that error keeps of the value's own error is U43.
 
 Encoding with a configuration [encP] [encV]
 - Two overloads for values of `EncodableWithConfiguration` types, both iOS 17.0, both returning
@@ -410,9 +410,9 @@ that is recorded.
 - `text` of XML output is the output itself as UTF-8. `text` of binary output is not the
   encoder's: the probe has `PropertyListSerialization` read the output and write what it read
   as XML, so that the kinds of the values (integer, real, boolean, string, date, data) show as
-  element names without the probe asking an `NSNumber` what it is (RULEBOOK R58). Such a probe
-  therefore also depends on those two methods; the `binary_bytes_*` probes do not, they record
-  the output as hexadecimal digits. Only the `binary_bytes_*` probes are evidence of what the
+  element names without the probe asking an `NSNumber` what it is (`nashi-probe-author.md` R58).
+  Such a probe therefore also depends on those two methods; the `binary_bytes_*` probes do not, they
+  record the output as hexadecimal digits. Only the `binary_bytes_*` probes are evidence of what the
   encoder stored (widths, bit patterns, the order of keys); a `binary_*` probe without `bytes`
   in its name shows which values and kinds a reader finds in the output, and a failure of one
   may lie in `PropertyListSerialization`.
@@ -436,8 +436,8 @@ that is recorded.
   other key names, another date with the same fraction, another provider with another factor,
   another optional type for a nil, one element more in an array, the same assignments in
   another order). No holdout probe calls a member or uses a format that its public probe does
-  not (RULEBOOK R60). The public probes that have such a counterpart include boundary and
-  "Unspecified" cases: `outputFormat` and `userInfo` read back, also after a whole dictionary
+  not (`nashi-probe-author.md` R60). The public probes that have such a counterpart include boundary
+  and "Unspecified" cases: `outputFormat` and `userInfo` read back, also after a whole dictionary
   was assigned; two references to one encoder; nil in an array, in a dictionary, through
   `encodeNil`, through `encodeIfPresent`, as a struct member, as the whole value, and in the
   binary bytes; values that are not containers, in both formats, and the details and the
@@ -467,7 +467,7 @@ compile and end. That run was no judgment: it came before the goldens, and the c
 answered `NO_GOLDEN` for all 326 probes (259 public, 67 holdout). The runner wrote a result
 document with status `ran` for each of the 326; none failed to build and none ended the
 process. No probe was changed after that run. What the toolchain's Foundation recorded is not
-a source of this memo (RULEBOOK R1) and nothing above is taken from it.
+a source of this memo (PROMPT.md §2.1 item 4) and nothing above is taken from it.
 
 ## After the first review
 
@@ -503,7 +503,7 @@ Two findings, neither marked must-fix.
 ## Observed after the reviews
 
 The goldens of the probes the reviews added, read 2026-12-07. Each line names its golden and
-says no more than that golden records (RULEBOOK R70).
+says no more than that golden records (`nashi-spec-author.md` R70).
 
 - U1: `init_default_output_format` records the case `binary` and the raw value 200.
 - U3: `format_openstep_error_underlying_array` records that the underlying error of the
@@ -536,13 +536,14 @@ says no more than that golden records (RULEBOOK R70).
 The texts of the descriptions are one sentence per kind of fragment (boolean, number, string,
 date) and one for a value that encoded nothing, with the type's name set in; [OSS-E] has the
 five. The domain of the underlying description is these five cases, and the public probes
-record it whole (RULEBOOK R68): number (`top_level_error_underlying_int`, `_int_binary`),
-string (`_string`, `_nil`), date (`_date`), boolean (`top_level_error_underlying_bool`) and
-encoded nothing (`top_level_error_underlying_encodes_nothing`). The last two were added after
-the third review; their goldens, read 2026-12-07, record each an underlying `invalidValue` with
-an empty path and no further error: `top_level_error_underlying_bool` with a description that
-names the type `Bool` and a boolean fragment, `top_level_error_underlying_encodes_nothing` with
-one that names the probe's type `Nothing` and says it encoded no values. Both agree with [OSS-E].
+record it whole (`nashi-probe-author.md` R68): number (`top_level_error_underlying_int`,
+`_int_binary`), string (`_string`, `_nil`), date (`_date`), boolean
+(`top_level_error_underlying_bool`) and encoded nothing
+(`top_level_error_underlying_encodes_nothing`). The last two were added after the third review;
+their goldens, read 2026-12-07, record each an underlying `invalidValue` with an empty path and no
+further error: `top_level_error_underlying_bool` with a description that names the type `Bool` and a
+boolean fragment, `top_level_error_underlying_encodes_nothing` with one that names the probe's type
+`Nothing` and says it encoded no values. Both agree with [OSS-E].
 
 ## What Nashi declares
 

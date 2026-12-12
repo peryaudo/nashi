@@ -16,8 +16,8 @@ make the open answers differ and the value that tells them apart. The only oracl
 written here are those of "What the oracle's build refused" and "Ended the process" (the
 oracle's first run of this area), and the documented statements the goldens contradict, each marked
 "contradicted by" with the probe whose golden shows it; every other answer is in the golden of
-the probe that observes it and is not restated here (RULEBOOK R70). Where a documented statement
-and a golden disagree, the golden decides.
+the probe that observes it and is not restated here (`nashi-spec-author.md` R70). Where a documented
+statement and a golden disagree, the golden decides.
 
 This is a baseline area (PROMPT.md §7.6 "Baseline areas"): the area is not listed in
 `conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
@@ -320,10 +320,11 @@ how a probe treats X1 to X5.
 
 Each item below has public probes (named under "Boundaries and interactions of each symbol")
 with goldens from the oracle's runs; the answers are in those goldens and are not restated here
-(RULEBOOK R70). This baseline item writes nothing under `Sources/` and so uses no answer; the
-later `area` item that implements the area states each answer it uses with its probe (R63).
-Each item gives the inputs and the recorded value that tell the open answers apart. In the inputs, `k` and `j` are keys made with
-made-up raw values, and a string written `"abcdef"` has `len` 6 under every candidate unit.
+(`nashi-spec-author.md` R70). This baseline item writes nothing under `Sources/` and so uses no
+answer; the later `area` item that implements the area states each answer it uses with its probe
+(R63). Each item gives the inputs and the recorded value that tell the open answers apart. In the
+inputs, `k` and `j` are keys made with made-up raw values, and a string written `"abcdef"` has `len`
+6 under every candidate unit.
 
 ### Characters and creation
 
@@ -503,8 +504,8 @@ made-up raw values, and a string written `"abcdef"` has `len` 6 under every cand
 The pages say X1 to X5 raise an Objective-C exception. A Swift probe cannot catch
 one, so what a probe can record of such a call is that the process ended (the result `TRAP`),
 never a message. For each precondition the probes come in pairs that bound it, the last input
-that returns and the first that does not (RULEBOOK R66); the first of each pair is an ordinary
-value probe, the second a probe of one call. With `len` 6 (`"abcdef"`):
+that returns and the first that does not (`nashi-spec-author.md` R66); the first of each pair is an
+ordinary value probe, the second a probe of one call. With `len` 6 (`"abcdef"`):
 
 | Precondition | Returns (documented or expected) | Ends the process (documented) | Open, record which |
 |---|---|---|---|
@@ -525,16 +526,17 @@ process"; the others returned, and their goldens hold what they returned.
 
 Each case below ended the oracle host's process on the area's first run, with an uncaught
 Objective-C exception (`NSRangeException` for all but one, `NSInvalidArgumentException` for the
-deletion) (RULEBOOK R64, R66). The probe was removed; the precondition is stated as a property of
-the receiver and the inputs, and the probes named bound the case. In X1, X2 and U17 the receiver
-is `NSAttributedString(string: "abcdef", attributes: [k: 1])`, an immutable string of length 6
-with one attribute over the whole of it; in X3 to X5 it is the plain string `"abcdef"` (immutable
-for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe builds the same receiver
-and stops one step short of the removed call by changing only the index or range. The six
-bounding probes added after the first run (`x1_attributes_index5`, `x1_attribute_index5`,
-`x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`, `x5_insert_index0`)
-have their goldens in `conformance/goldens/Foundation/NSAttributedString/` (321 goldens for the
-321 public probes); a bound below that names one of them rests on that recorded golden.
+deletion) (`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed; the
+precondition is stated as a property of the receiver and the inputs, and the probes named bound the
+case. In X1, X2 and U17 the receiver is `NSAttributedString(string: "abcdef", attributes: [k: 1])`,
+an immutable string of length 6 with one attribute over the whole of it; in X3 to X5 it is the plain
+string `"abcdef"` (immutable for X3, `NSMutableAttributedString` for X4 and X5). Each bounding probe
+builds the same receiver and stops one step short of the removed call by changing only the index or
+range. The six bounding probes added after the first run (`x1_attributes_index5`,
+`x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`,
+`x5_insert_index0`) have their goldens in `conformance/goldens/Foundation/NSAttributedString/` (321
+goldens for the 321 public probes); a bound below that names one of them rests on that recorded
+golden.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
@@ -580,8 +582,8 @@ owed by the later `area` item.
 ## A domain to be recorded whole
 
 No member of this area answers with one datum per point of a domain that no rule generates
-(RULEBOOK R68): there is no table of codes or names here. The nearest thing is `description`
-(U26), whose format is one rule to be found from a handful of inputs, not a table.
+(`nashi-probe-author.md` R68): there is no table of codes or names here. The nearest thing is
+`description` (U26), whose format is one rule to be found from a handful of inputs, not a table.
 
 ## Boundaries and interactions of each symbol
 
@@ -634,12 +636,12 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
   Q (6), M (26), K (7), O (4), U (135) and X (11). Every item of "Unspecified" has at least one
-  public probe whose inputs make the answers it leaves open differ (RULEBOOK R59). The compile
-  probe of `NSMutableAttributedString:Sendable` and nine probes of single calls were removed
-  after the oracle's first run ("What the oracle's build refused", "Ended the process"). Items without
-  a probe of their own: L3 (bounded by `l1_longest_last_index` and the `x2_` probes), M1 (the
-  primitives are observed through M2 and M3), M11 (no probe changes a value after setting it),
-  P1 (observed through U25), Q2 (through U23), O2 (through U30) and X6 (no Swift call can pass
+  public probe whose inputs make the answers it leaves open differ (`nashi-probe-author.md` R59).
+  The compile probe of `NSMutableAttributedString:Sendable` and nine probes of single calls were
+  removed after the oracle's first run ("What the oracle's build refused", "Ended the process").
+  Items without a probe of their own: L3 (bounded by `l1_longest_last_index` and the `x2_` probes),
+  M1 (the primitives are observed through M2 and M3), M11 (no probe changes a value after setting
+  it), P1 (observed through U25), Q2 (through U23), O2 (through U30) and X6 (no Swift call can pass
   `nil`).
 - "Ends the process": each cell of the column "Open, record which" that returned on the
   oracle's first run has a probe that holds that one call: `x1_attributes_empty_index0`,
@@ -660,8 +662,8 @@ recorded). The column "Returns" is
   403): 14 compile probes that reach a declaration in another form than its public compile
   probe (a direct call in place of a function reference), and 68 probes of the groups C (4),
   S (2), A (4), L (3), E (5), Q (2), M (13), K (1), O (1) and U (33). Each holdout probe has a
-  public probe that observes the same case of the same item with other inputs (RULEBOOK R60);
-  no item and no case is observed by the holdout alone, and
+  public probe that observes the same case of the same item with other inputs
+  (`nashi-probe-author.md` R60); no item and no case is observed by the holdout alone, and
   no call that may end the process is in the holdout. The holdout has no probe of A3, A5, C4,
   C5, E4, K2, K3, S1, U2, U5, U7, U13, U14, U16, U17, U29, U39, U40 or of X1 to X5: those have
   public probes only.

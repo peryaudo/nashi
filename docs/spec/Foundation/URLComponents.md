@@ -19,7 +19,7 @@ pages are cited by URL and not quoted. The pinned oracle is iOS 26.2 (`oracle/OR
 
 No oracle observation exists yet for this area; every line marked "Unspecified" is to be settled
 by the golden of the probe named beside it, and where a golden and a page disagree the golden
-decides (RULEBOOK R2).
+decides (PROMPT.md §3).
 
 ## Scope
 
@@ -234,10 +234,10 @@ holdout set.
 
 - Situation: step 3 of §7.6 asks for public declarations with `nashiUnimplemented` bodies. §6.4
   puts them in `Sources/Foundation/`, but until M2 the package is built with the unmodified
-  toolchain (§6.3, R16), whose own `Foundation` module is what ProbeKit, the hosts, and every
-  probe import. `Package.swift` has no `Foundation` target, a target of that name would shadow the
-  toolchain's module for the whole package, and `Package.swift` is a critical path this role does
-  not edit.
+  toolchain (before M2 only pure Swift was to be written), whose own `Foundation` module is what
+  ProbeKit, the hosts, and every probe import. `Package.swift` has no `Foundation` target, a target
+  of that name would shadow the toolchain's module for the whole package, and `Package.swift` is a
+  critical path this role does not edit.
 - Decision: the declarations are written to `Sources/Foundation/URLComponents.swift` in the shape
   §6.4 and R8 ask for, checked by `tools/lint-integrity` against `api-docs/Foundation.json`, and
   left outside every target. `harness/build-request` builds the package without compiling them.

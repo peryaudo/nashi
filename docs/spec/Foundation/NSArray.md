@@ -19,12 +19,12 @@ says "the oracle answered", "Answer" or names a golden (in D13, D21, D27, D29, D
 items F8, G7, G8, G9, I7, I13, S8, T6, T8 and T10); everything else rests on the cited pages. Where the memo names what the
 oracle found for `Foundation/NSDictionary`, it says so, and that is a fact about the dictionary
 classes only; for arrays it is a reason to keep a case apart, not an answer. Where a documented
-statement and a golden later disagree, the golden decides (RULEBOOK R2), and the statement is
+statement and a golden later disagree, the golden decides (PROMPT.md §3), and the statement is
 then marked so.
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): the area is not listed in
-`conformance/TARGET_AREAS.txt` (item 31), so the unit is this memo, the `api-docs` entries, the
-probes, and their goldens, and nothing under `Sources/`. `Foundation/NSDictionary`,
+This is a baseline area (PROMPT.md §7.6): the area is not listed in
+`conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so the unit is this memo, the `api-docs` entries,
+the probes, and their goldens, and nothing under `Sources/`. `Foundation/NSDictionary`,
 `Foundation/NSCoding` and `Foundation/NSError` name working arrays in their probes (ADR-0047,
 ADR-0055), which is why the area is taken now.
 
@@ -180,8 +180,8 @@ the probe author's stage.
   Swift 3 (`docs/spec/Foundation/NSDictionary.md`, "What the oracle's build refused"); that is
   not a fact about arrays, so the three entries here are as the pages give them, and each such
   spelling is built in a compile probe of its own, apart from everything else, so that a
-  refusal costs one probe and corrects one entry (RULEBOOK R28). The oracle's build refused all
-  three, as for the dictionary classes; the entries are corrected ("What the oracle's build
+  refusal costs one probe and corrects one entry (PROMPT.md §7.2 step 1). The oracle's build refused
+  all three, as for the dictionary classes; the entries are corrected ("What the oracle's build
   refused").
 - [NAm] gives the subscript one page with two declarations, one read-only and one with a
   setter, and [NM] has no subscript page although its overview describes subscripting. Both
@@ -297,7 +297,7 @@ the probe author's stage.
   `init(contentsOfURL:)` of `NSMutableArray`, whose result is a mutable array. The pages of
   `NSArray` list `NSString`, `NSData`, `NSArray` and `NSDictionary` as the property list
   objects; the page of `NSMutableArray` adds `NSDate` and `NSNumber`.
-  The simulator contradicts the immutability (RULEBOOK R2; the golden decides): for every
+  The simulator contradicts the immutability (PROMPT.md §3; the golden decides): for every
   reading initializer, `NSArray(contentsOfFile:)` and `NSMutableArray`'s `init(contentsOf:)`
   and `init(contentsOfFile:)` alike, the archive readings of F8 (goldens `f8_archive_nsarray`,
   `f8_archive_mutable_contentsOf`, `f8_archive_mutable_contentsOfFile`, against the controls
@@ -358,7 +358,7 @@ the probe author's stage.
   default serially from the first to the last of them, and its page says it answers the lowest
   index whose element passes, `NSNotFound` when none does [NAm]. The page does not repeat what
   the page of D26 says of `.reverse` (item I7). The simulator contradicts "lowest" under
-  `.reverse` (RULEBOOK R2): with the set {0, 1, 2, 3}, the test "even" and `.reverse` it
+  `.reverse` (PROMPT.md §3): with the set {0, 1, 2, 3}, the test "even" and `.reverse` it
   answers 3, handing only index 3 to the block (golden `i7_at_options_reverse`), so the option
   acts as in D26: the highest passing index of the set is answered.
 - D28. `indexesOfObjects(passingTest:)`, `indexesOfObjects(options:passingTest:)` and
@@ -376,7 +376,7 @@ the probe author's stage.
   equal elements, with `.lastEqual` the highest index of the equal elements (as the page words
   it); for an object that is not found, the index of the least element greater than it, or the
   end of the array (of the range) when it is greater than all [NAm]. The simulator contradicts
-  the `.lastEqual` case (item I13, RULEBOOK R2): on 1, 3, 5, 5, 5, 7, 9, searching for 5 with
+  the `.lastEqual` case (item I13, PROMPT.md §3): on 1, 3, 5, 5, 5, 7, 9, searching for 5 with
   `[.insertionIndex, .lastEqual]` answers 5, the place after the last equal element, not 4
   (golden `i13_insertion_last_5`).
 - D30. The binary search raises: a range exception when the range's location plus its length
@@ -463,7 +463,7 @@ the probe author's stage.
   `description(withLocale:indent:)`, that is called; otherwise, if it responds to
   `description(withLocale:)`, that is called; otherwise its `description`. The page says of the
   level that 0 indents with four spaces and 1 with a tab [NAm].
-  The simulator contradicts both statements (RULEBOOK R2). No level produces a tab: on the
+  The simulator contradicts both statements (PROMPT.md §3). No level produces a tab: on the
   strings `a`, `b`, level 0 puts the brackets at the margin and the elements four spaces in,
   level 1 puts four spaces before the brackets and eight before the elements, level 2 eight and
   twelve (goldens `t6_indent_0_flat`, `t6_indent_1_flat`, `t6_indent_2_flat`; the nested forms
@@ -565,9 +565,9 @@ statement about Apple's behavior.
 
 - **Record Swift values only.** `Bool`, `Int`, `String`, `Double`, and arrays and string-keyed
   dictionaries of them. Never hand an `NSArray`, an `NSString`, an `NSNumber`, an `IndexSet`, an
-  `AnyHashable` or a value of type `Any` to the recorder (RULEBOOK R58). An element is recorded
-  by converting it in the probe: `as? String` for a string, `(x as? NSNumber)?.intValue` or
-  `.doubleValue` for a number, `is NSNull` as a `Bool`; an absent value as `nil` through an
+  `AnyHashable` or a value of type `Any` to the recorder (`nashi-probe-author.md` R58). An element
+  is recorded by converting it in the probe: `as? String` for a string, `(x as? NSNumber)?.intValue`
+  or `.doubleValue` for a number, `is NSNull` as a `Bool`; an absent value as `nil` through an
   optional, or, where an item asks, as a `Bool` "is nil" first. An `IndexSet` is recorded as the
   array of its members in ascending order. The contents of an array are recorded in the array's
   own order, which is defined (D1); nothing is sorted before it is recorded unless an item says
@@ -589,9 +589,9 @@ statement about Apple's behavior.
   probe records the name of such a class.
 - **Identity** is observed with `===` on two `AnyObject`s that are both alive at that point;
   every object whose identity matters is kept in a constant to the end of the probe, and an
-  object meant to differ from another is made while the other still lives (RULEBOOK R67).
-  Identity is asked only of objects of the probe's own classes and of arrays; never of strings
-  or numbers that came from Swift values (N6).
+  object meant to differ from another is made while the other still lives
+  (`nashi-probe-author.md` R67). Identity is asked only of objects of the probe's own classes and of
+  arrays; never of strings or numbers that came from Swift values (N6).
 - **Hash values** are recorded as equalities between two hashes or with a count, never as
   numbers.
 - **Class and mutability** of a result are recorded only through `isKind(of:)` or `is` with a
@@ -626,7 +626,7 @@ statement about Apple's behavior.
   also as the array of its UTF-16 code units where an item involves a tab, a line break or
   anything outside ASCII. Text outside ASCII is written in the probe with `\u{...}` escapes.
 - **Locales** are passed explicitly (`Locale(identifier: "en_US_POSIX")`, `"de_DE"`, or `nil`);
-  nothing depends on the user's locale or time zone (RULEBOOK R20).
+  nothing depends on the user's locale or time zone (`nashi-probe-author.md` R20).
 - **Files.** A probe that writes takes its place from `FileManager.default.temporaryDirectory`
   with one file name per probe made from its id, removes the file before and after, and records
   neither the path nor anything derived from it. A file's first bytes are recorded as a string
@@ -636,8 +636,9 @@ statement about Apple's behavior.
 - **Dates** are recorded as `timeIntervalSinceReferenceDate`.
 - **Blocks.** The calls of a block are counted in a local variable, and the indexes it is handed
   are appended to a local array. With `.concurrent` the probe guards its collection with an
-  `NSLock` and records only counts and sorted contents, never the thread or the order (RULEBOOK
-  R67). The number of calls of a comparator is never recorded: no source bounds it.
+  `NSLock` and records only counts and sorted contents, never the thread or the order
+  (`nashi-probe-author.md` R67). The number of calls of a comparator is never recorded: no source
+  bounds it.
 - **C functions and pointers.** The comparison function of `sortedArray(_:context:)` is a
   closure that captures nothing; a context is passed as a pointer the probe gets from
   `withUnsafeMutablePointer(to:)` and is read back inside the function. The C array of
@@ -645,22 +646,22 @@ statement about Apple's behavior.
   `withUnsafeBufferPointer`.
 - **May end the process.** Items so marked can raise an Objective-C exception, which Swift
   cannot catch, or trap. Each such call is alone in its probe, made after every other value of
-  its case has been recorded, and handled by RULEBOOK R64 if it ends the process. A loop that
-  might not end (an enumerator of an array that grows) is bounded by the probe at 100 turns. The
-  calls that the pages say raise are not made at all (see "Not probed").
+  its case has been recorded, and handled by `nashi-probe-author.md` R64 if it ends the process. A
+  loop that might not end (an enumerator of an array that grows) is bounded by the probe at 100
+  turns. The calls that the pages say raise are not made at all (see "Not probed").
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently (`#selector` with `sortedArray(using:)`,
   `sortedArrayHint`, `pathsMatchingExtensions(_:)`, the deprecated members, `Comparator`) are
   found with `harness/build-request`, not from this memo.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
-  RULEBOOK R19 apply to the case, not to the item.
+  `nashi-probe-author.md` R19 apply to the case, not to the item.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
-the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2). The
-probes that held them were removed.
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings. Each is a
+fact of the compiler, not of the pages, and the compiler decides what source can use
+(PROMPT.md §7.5). The probes that held them were removed.
 
 - `init(contentsOfURL:)` of `NSArray` and of `NSMutableArray`, and `init(contentsOfURL:error:)`
   of `NSArray`: each is refused as obsoleted in Swift 3 and renamed to `init(contentsOf:)` or
@@ -1362,7 +1363,7 @@ probes that held them were removed.
   `true`) but not strings (both controls answer `true` for the string). For the array, the
   nested array and the dictionary read with `NSArray(contentsOfFile:)` the archive reading
   answered `true`, the same as for `NSMutableArray`'s initializers: the simulator hands back
-  mutable containers where D13 says immutable ones (RULEBOOK R2; the golden decides). The string
+  mutable containers where D13 says immutable ones (PROMPT.md §3; the golden decides). The string
   level is read another way, for the same three readers and the same two controls: whether the
   string's `classForKeyedArchiver` and `classForCoder` are `NSMutableString` or `NSString`
   (compared by identity), and whether archiving the string alone and unarchiving it allowing
@@ -1525,8 +1526,8 @@ is not a symbol of this area's entries and is listed so that its cases are not l
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - N1. The exceptions the pages document. An index equal to or beyond the count in
   `object(at:)`, the subscript, `removeObject(at:)` and `replaceObject(at:with:)` (D16, D59,
@@ -1578,7 +1579,7 @@ R62).
   message through the Objective-C runtime, which these probes do not do.
 
 - N14. The order in which the binary search probes a range is recorded whole by the sweeps `i12_sweep_*` and
-  `i13_sweep_*` (RULEBOOK R68); no rule is assumed, and none may be taken from the final indices of I13 alone.
+  `i13_sweep_*` (`nashi-probe-author.md` R68); no rule is assumed, and none may be taken from the final indices of I13 alone.
   `*_distinct_*` (one per option set: `[]`, `.insertionIndex`, `.firstEqual`, `.lastEqual`): distinct numbers 0, 2, 4, ...
   with lengths 1 to 17, every target from -1 to twice the length (present and absent), searched over the whole array
   and over a sub-range after three leading elements, recording the index and every pair the comparator received.
@@ -1602,11 +1603,11 @@ R62).
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
-probe was removed; the precondition is stated as a property of the receiver and the inputs, and
-the probes named bound the case. The other calls marked "May end the process" (C3 with the `nil`
-pointer, I3, I16, E9, W4, S10, T7, M7, M25 at the count) did not end it and have goldens; M14
-has no probe (K6).
+Each case below ended the oracle host's process on the area's first run
+(`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed; the precondition
+is stated as a property of the receiver and the inputs, and the probes named bound the case. The
+other calls marked "May end the process" (C3 with the `nil` pointer, I3, I16, E9, W4, S10, T7, M7,
+M25 at the count) did not end it and have goldens; M14 has no probe (K6).
 
 - C11. `NSMutableArray(capacity: -1)`, the class itself (probe `c11_capacity_negative`,
   removed). Precondition: the capacity is not negative; the parameter is an `Int` and no page
@@ -1658,13 +1659,13 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `api-docs` entries name, and 582 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `i13_`), and each case of an item that a section above
   lists has its own probe; every item of "Unspecified" has at least one public probe whose inputs
-  make the answers it leaves open differ (RULEBOOK R59): K (45), C (35), G (26), I (75), E (42),
-  Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X (10), except
-  the cases the oracle's first run answered without a golden: the spellings of K1, K2, K6 and K7
-  that did not build ("What the oracle's build refused"), with them M13 and M14, which call a
-  member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that ended
-  the process ("Ended the process"), whose probes were removed and which the probes named there
-  bound. B12, X9 and X10 have no probe yet: they are queued to the probe author, and until
+  make the answers it leaves open differ (`nashi-probe-author.md` R59): K (45), C (35), G (26), I
+  (75), E (42), Q (30), W (18), S (38), T (64), V (8), M (88), B (42), F (50), R (7), O (4) and X
+  (10), except the cases the oracle's first run answered without a golden: the spellings of K1, K2,
+  K6 and K7 that did not build ("What the oracle's build refused"), with them M13 and M14, which
+  call a member that does not build, and the calls of C11, I11, M5, M11, M19, M24, T12 and V2 that
+  ended the process ("Ended the process"), whose probes were removed and which the probes named
+  there bound. B12, X9 and X10 have no probe yet: they are queued to the probe author, and until
   their goldens exist D68, D71 and the `CVarArg` and `NSObjectProtocol` rows of the table rest
   on the pages alone. The spellings of K1, K2, K6 and K7 that build are each in a probe that holds nothing
   else, and the other calls marked "May end the process" are each alone in a public probe.
@@ -1672,9 +1673,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   31 compile probes that reach a declaration in another form than its public compile probe, and
   150 probes of the groups K (8), C (7), G (8), I (16), E (11), Q (9), W (5), S (12), T (15),
   V (3), M (22), B (13), F (13), R (2), O (1) and X (5). Each holdout probe has a public probe
-  that observes the same case of the same item with other inputs (RULEBOOK R60); no item and no
-  case is observed by the holdout alone, and no call marked "May end the process" is in the
-  holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
+  that observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no
+  item and no case is observed by the holdout alone, and no call marked "May end the process" is in
+  the holdout. The holdout has a probe in every group but not of every item: B6, B8, C1, C5, C7,
   C8, E4, E5, F7, I8, K2, K6, K7, K11, M27, O1, Q8, R3, R4, S5, V2, W5, X2, X4 and X8 have
   public probes only, and of F8 the holdout holds the `isKind(of:)` and `copy()` readings and
   the string-level class reading, not the archive reading.
@@ -1688,7 +1689,7 @@ Not a statement about Apple's behavior.
   unit of this area (ADR-0055), which are judged by the goldens of these probes.
 - The documented exceptions of N1 are preconditions the pages state; an implementation traps on
   them as the pages word them (an index not below the count, a range whose end exceeds the
-  count), never on the inputs of a probe (RULEBOOK R10, R64).
+  count), never on the inputs of a probe (`nashi-implementer.md` R10, R64).
 - Where a source and a golden disagree (D13 with F8; D21 with G7; D27 with I7; D29 with I13;
   D50 with T6 and T8) the golden decides, and each of those statements is marked with the
-  golden's answer (RULEBOOK R2, R63).
+  golden's answer (PROMPT.md §3, `nashi-implementer.md` R63).

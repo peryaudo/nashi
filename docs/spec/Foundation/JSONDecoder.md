@@ -261,14 +261,14 @@ FILTER=Foundation/JSONDecoder` reports which pass (470 of 470 on 2026-12-08).
   (Chinese) or the current era (Japanese), no two-digit start is set, and no year is read
   against 1950 afterwards; ICU takes a two-digit year of those calendars literally. [CF] reads
   the current era from the clock; Nashi takes the last era ICU's Japanese calendar knows (Reiwa),
-  which is the era of every clock from 1 May 2019 on, so no clock is read (RULEBOOK R17).
-  `date_formatted_two_digit_year_calendar_japanese` (UTC, `yy-MM-dd`, years 00, 01, 49, 50, 51,
-  99 on 06-15) records 2018-06-15, 2019-06-15, 2067, 2068, 2069 and 2117-06-15: Reiwa year n
-  is Gregorian 2018 + n, the year 00 included. Why the simulator accepts year 0 is not explained by [CF]'s
-  sources: ICU's strict Japanese calendar holds the year to 1 and up, and the toolchain's
-  Foundation, which runs [CF] on that ICU, returns nil for year 0. The public probes
-  `date_formatted_japanese_year_zero_y` (`y-MM-dd`; 0, 1, 2, 31, 32 on 06-15) and `..._yyyy`
-  (`yyyy-MM-dd`; 0000, 0001, 0002, 0031, 0032) record 2018-06-15, 2019, 2020, 2049 and
+  which is the era of every clock from 1 May 2019 on, so no clock is read
+  (`nashi-implementer.md` R17). `date_formatted_two_digit_year_calendar_japanese` (UTC, `yy-MM-dd`,
+  years 00, 01, 49, 50, 51, 99 on 06-15) records 2018-06-15, 2019-06-15, 2067, 2068, 2069 and
+  2117-06-15: Reiwa year n is Gregorian 2018 + n, the year 00 included. Why the simulator accepts
+  year 0 is not explained by [CF]'s sources: ICU's strict Japanese calendar holds the year to 1 and
+  up, and the toolchain's Foundation, which runs [CF] on that ICU, returns nil for year 0. The
+  public probes `date_formatted_japanese_year_zero_y` (`y-MM-dd`; 0, 1, 2, 31, 32 on 06-15) and
+  `..._yyyy` (`yyyy-MM-dd`; 0000, 0001, 0002, 0031, 0032) record 2018-06-15, 2019, 2020, 2049 and
   2050-06-15 for both: year 0 is accepted with every year width and is the year before the
   era's first. Nashi resolves the era and year leniently to their Gregorian year and has the
   strict calendar check that year with every other field but the day of the month, which is

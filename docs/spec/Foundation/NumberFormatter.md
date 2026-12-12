@@ -576,7 +576,7 @@ Conformances (no member pages under [NF])
   belongs to `Formatter`.
 - Partial string validation itself: the `isPartialStringValid` methods belong to `Formatter`.
 - The text `localizedString(from:number:)` returns and the identifier of the default locale:
-  they depend on the device's locale (RULEBOOK R20).
+  they depend on the device's locale (`nashi-probe-author.md` R20).
 - A probe that ends the process gets no golden (PROMPT.md §7.2); if the oracle shows that one
   of the boundary probes above does (a negative digit limit, a nil symbol), it is discarded and
   the item moves here.
@@ -613,7 +613,6 @@ Conformances (no member pages under [NF])
 
 ## Declarations
 
-`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT_AMENDMENTS
-item 24, ADR-0018): nothing under `Sources/` declares this API, the probes judge the
-toolchain's Foundation on Linux, and the oracle's build and run decide the names, the types,
-and every value.
+`Package.swift` has no `Foundation` target, so this is a baseline area (PROMPT.md §7.6, ADR-0018):
+nothing under `Sources/` declares this API, the probes judge the toolchain's Foundation on Linux,
+and the oracle's build and run decide the names, the types, and every value.

@@ -37,7 +37,7 @@ against any page and against any source (CLAUDE.md).
 
 The goldens of the probes in `conformance/goldens/Foundation/URL/` are the oracle observations
 [O] of this area; every line marked "Unspecified" is settled by the golden of the probes named
-beside it, and where a golden and a page disagree the golden decides (RULEBOOK R2); the
+beside it, and where a golden and a page disagree the golden decides (PROMPT.md §3); the
 disagreements found so far are noted under the page's statement. No Apple OSS was read for the
 sections written in M1 ("Behavior the documentation states", "Unspecified", "Probes"); [SF] was
 read on 2026-12-07 for "What Nashi declares" only, and nothing in "Observed" rests on it. No page

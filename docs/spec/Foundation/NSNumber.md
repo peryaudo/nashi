@@ -9,13 +9,14 @@ type, `stringValue` and `description(withLocale:)`, `compare(_:)`, `isEqual(to:)
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart, and, since the oracle ran, the
-answer after "Answer" with the public probes whose goldens show it (RULEBOOK R63). Where the
-simulator contradicts a documented statement the item says so, and the simulator decides (R2).
+answer after "Answer" with the public probes whose goldens show it (`nashi-implementer.md` R63).
+Where the simulator contradicts a documented statement the item says so, and the simulator decides
+(PROMPT.md §3).
 
-The area was first written as a baseline area (PROMPT_AMENDMENTS item 24; cycle 44): this memo,
+The area was first written as a baseline area (PROMPT.md §7.6; cycle 44): this memo,
 the `api-docs` entries, the probes, and their goldens. It is now implemented under
 `Sources/Foundation/Number/` and `Sources/Foundation/Bridge/NumberBridging.swift` for the Nashi
-target and listed in `conformance/TARGET_AREAS.txt` (PROMPT_AMENDMENTS item 31). "What Nashi
+target and listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3). "What Nashi
 declares" describes the implementation; the labelled initializers are unavailable (K3).
 
 The pages say little. For `NSNumber` they give: one initializer per C type, one accessor per C
@@ -75,7 +76,7 @@ named under "Not probed".
 the last published state of an overlay that has since left that repository: it says how the
 bridging was written then, and the simulator's Foundation may have changed since. Every statement
 taken from [Ovl] is therefore repeated under "Unspecified" as an item for the oracle, and where
-the simulator disagrees the simulator decides (RULEBOOK R2).
+the simulator disagrees the simulator decides (PROMPT.md §3).
 
 ## Scope
 
@@ -190,7 +191,7 @@ protocols on `NSNumber`.
   and the conformance of `NSNumber` to `_HasCustomAnyHashableRepresentation` (D33). Neither
   protocol has a documentation page (their members are entries of `api-docs` with the URL of
   [Ovl], since a public declaration needs one); both are known from [Ovl] and [SE170] and
-  needed by the casts of K5, B9, B10, and X3 (PROMPT_AMENDMENTS item 28). The probes cast `Int8`, `UInt64`,
+  needed by the casts of K5, B9, B10, and X3 (PROMPT.md §2.3a). The probes cast `Int8`, `UInt64`,
   and `Float` as well as the three types of this area, and [Ovl] bridges all thirteen alike.
   Their public `init(truncating:)`, `init(exactly:)`, and `init(_:)` are declared for `Int`,
   `Double`, and `Bool` only, the entries of this area.
@@ -235,7 +236,7 @@ Not declared, though `api-docs` records them:
 - `Sendable` and `SendableMetatype` are listed for `NSNumber` and not for `NSValue`.
 - The pages of the 13 labelled initializers [Ninit2] state the availability of the class and no
   deprecation, and the oracle's compiler refuses every one of them as removed from the language
-  (K3). Where the two disagree the compiler decides what source can use (RULEBOOK R2, R28): the
+  (K3). Where the two disagree the compiler decides what source can use (PROMPT.md §7.5): the
   entries carry `null` availability for every platform and `"deprecated": false`, the form
   `api-docs` uses for a symbol a page lists and no platform has, and name no compile probe.
 - [N] lists the three literal conformances without a version of their own. Their entries carry
@@ -271,9 +272,9 @@ Not declared, though `api-docs` records them:
   `Foundation/NSArray` and `Foundation/NSDictionary`. X3 below asks only what a single number
   does inside `AnyHashable`.
 - The protocol `_ObjectiveCBridgeable`, through which [Ovl] makes `as` work for `Int`, `Double`,
-  and `Bool`, has no documentation page and gets no entry (RULEBOOK R6); probes reach it only
-  through `as`, `as?`, and `is`. The conformances are implemented from [Ovl]
-  (PROMPT_AMENDMENTS item 28; "What Nashi declares").
+  and `Bool`, has no documentation page and gets no entry (`nashi-spec-author.md` R6); probes reach
+  it only through `as`, `as?`, and `is`. The conformances are implemented from [Ovl]
+  (PROMPT.md §2.3a; "What Nashi declares").
 
 ## Documented behavior
 
@@ -442,7 +443,7 @@ What a probe needs in order to record these behaviors on both platforms; nothing
 statement about Apple's behavior.
 
 - Record Swift values only: `Bool`, `Int`, `String`, arrays and string-keyed dictionaries of
-  them. Never hand an `NSNumber` or an `NSValue` to the recorder (RULEBOOK R58).
+  them. Never hand an `NSNumber` or an `NSValue` to the recorder (`nashi-probe-author.md` R58).
 - The recorder rounds floating-point numbers to 6 decimal places. Where the digits beyond that
   decide an item (a `float` widened to `double`, a large integer read as `double`), record the
   Swift description of the value (`String(x)`) or its `bitPattern` in hexadecimal as a string.
@@ -479,7 +480,7 @@ statement about Apple's behavior.
   through a dynamic cast and are separate items (B9) for that reason.
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
-  RULEBOOK R64 if it does end the process.
+  `nashi-probe-author.md` R64 if it does end the process.
 
 ## Unspecified: confirm with a probe
 
@@ -1251,8 +1252,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - N1. A forced cast that fails (`NSNumber(value: 1.5) as! Int`): D32 says the program stops.
   Nothing else can be recorded from it.
@@ -1360,7 +1361,7 @@ R62).
 
 Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
 host's process during the call named; the probe was removed and the probes named beside the
-case bound it (RULEBOOK R64).
+case bound it (`nashi-probe-author.md` R64).
 
 - `getValue(_:size:)` on an `NSValue` created with `init(bytes:objCType:)` from an `Int64`
   0x0102030405060708 with `"q"` (8 bytes), called with size 4 into an 8-byte buffer (probe

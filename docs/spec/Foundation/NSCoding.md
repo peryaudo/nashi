@@ -20,11 +20,11 @@ the oracle's build refused" and "Ended the process" rest on the oracle's first r
 (its build diagnostics and the probes it reported as ending the process), and those under "Where
 the goldens contradict the pages" on the goldens of the public probes named there; no other
 statement rests on an observation. Where a documented statement and a golden disagree, the
-golden decides (RULEBOOK R2), and the statement says so.
+golden decides (PROMPT.md §3), and the statement says so.
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
-`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (item 31), so the
-unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
+This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
+`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so
+the unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
 `Sources/`.
 
 The reference pages say which coding methods a subclass must override, what a keyed unarchiver
@@ -430,9 +430,9 @@ statement about Apple's behavior.
   a decoded object is recorded only through `isKind(of:)` or `is` with a public class the probe
   names, never through its name or `type(of:)`, which give private class names.
 - **Identity.** Objects are compared with `===` on `AnyObject`. Every object whose identity
-  matters is kept in a constant until the end of the probe (RULEBOOK R67). Identity is asked of
-  objects of the probe's own classes and of `NSMutableString` and `NSMutableArray` only; the
-  identity of decoded immutable strings and numbers is not recorded, except where an item asks
+  matters is kept in a constant until the end of the probe (`nashi-probe-author.md` R67). Identity
+  is asked of objects of the probe's own classes and of `NSMutableString` and `NSMutableArray` only;
+  the identity of decoded immutable strings and numbers is not recorded, except where an item asks
   for it by name.
 - **The probe's own classes.** A probe that needs a class of its own declares a `final class`
   that inherits from `NSObject` and adopts `NSSecureCoding` (with `static var
@@ -456,9 +456,9 @@ statement about Apple's behavior.
   a constant `errorDomain` and `errorCode`, so that its domain does not contain the module name.
 - **May end the process.** Items so marked can raise an Objective-C exception, which Swift cannot
   catch, or trap. Each is alone in its probe, records every other value before the call in
-  question, and is handled by RULEBOOK R64 if it ends the process. A probe that sets the policy
-  `setErrorAndReturn` on an unarchiver made with a deprecated initializer sets it before its
-  first decode.
+  question, and is handled by `nashi-probe-author.md` R64 if it ends the process. A probe that sets
+  the policy `setErrorAndReturn` on an unarchiver made with a deprecated initializer sets it before
+  its first decode.
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently (the `@nonobjc` decoders, the two
   `...minimumLength:` decoders, `NSCoder.DecodingFailurePolicy`, the CoreGraphics forms) are found
@@ -467,8 +467,9 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
-the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2).
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings. Each is a
+fact of the compiler, not of the pages, and the compiler decides what source can use
+(PROMPT.md §7.5).
 
 - `init(forWritingWithMutableData:)` of `NSKeyedArchiver` and `init(forReadingFromData:)` and
   `init(forReadingWithData:)` of `NSKeyedUnarchiver`: each is refused as obsoleted in Swift 3 and
@@ -614,7 +615,7 @@ the compiler, not of the pages, and the compiler decides what source can use (RU
 - P12. `encodeCInt(_:forKey:)` and `decodeCInt(forKey:)` called through a receiver whose static
   type is `NSCoder` (`let c: NSCoder = archiver`, as inside `encode(with:)` and `init(coder:)`),
   which the oracle's build has not been asked to accept (see "What the oracle's build refused"):
-  whether the call builds (a build refusal is the answer, RULEBOOK R28), and if it does,
+  whether the call builds (a build refusal is the answer, PROMPT.md §7.2 step 1), and if it does,
   `c.encodeCInt(123, forKey: "c")` on an archiver from `init(requiringSecureCoding: true)` read
   back by `(unarchiver as NSCoder).decodeCInt(forKey: "c")` (123), `c.encodeCInt(-7, forKey:
   "n")` read with `decodeInt64(forKey:)` (-7 by D25), `Int64(5)` read with `decodeCInt` (5 by
@@ -948,7 +949,7 @@ its own the name of each overridden method called and the type code it receives 
 - X6. `decodeBytes(withReturnedLength:)` on a `RecordingCoder` whose `decodeValue(ofObjCType:at:)`
   logs the type code, writes the length 3 for the type code `I` and three known bytes for `[3c]`,
   and writes nothing for any other type code, so that no value NSCoder reads comes from memory
-  the probe left unwritten (RULEBOOK R67): the log (D5), the length, and the bytes.
+  the probe left unwritten (`nashi-probe-author.md` R67): the log (D5), the length, and the bytes.
 - X7. `NSCoder` default answers on a `RecordingCoder`: `systemVersion` (a number),
   `decodingFailurePolicy` (by case name), `requiresSecureCoding`, `allowedClasses` (`nil` or not),
   `error` (`nil` or not). May end the process (the base class may raise for what a subclass does
@@ -1032,9 +1033,9 @@ and `unarchiveObject(withFile:)` are under "Not probed".
 
 ## Ended the process
 
-Each case below ended the oracle host's process on its first run (RULEBOOK R64, R66). The
-precondition is stated as a property of the receiver and the inputs; the probes named take the
-place of the one that ended.
+Each case below ended the oracle host's process on its first run (`nashi-probe-author.md` R64,
+`nashi-spec-author.md` R66). The precondition is stated as a property of the receiver and the
+inputs; the probes named take the place of the one that ended.
 
 - A6. Setting `outputFormat` of an `NSKeyedArchiver` from `init(requiringSecureCoding: false)`
   to `.openStep`. Precondition: the format set is `.xml` or `.binary`, the two the pages offer.
@@ -1071,8 +1072,8 @@ place of the one that ended.
 ## Where the goldens contradict the pages
 
 Each statement below is what the oracle recorded in the public probe named, where it differs from
-a documented statement above (RULEBOOK R2, R63). The items that still give the documented answer
-as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
+a documented statement above (PROMPT.md §3, `nashi-implementer.md` R63). The items that still give
+the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
 
 - D11, F5: `error` is not the first error met. Two `failWithError(_:)` calls in one
   `init(coder:)` (codes 42 and 43) leave `error` with code 43, the second, and a later
@@ -1101,12 +1102,12 @@ as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - Y1. `archiveRootObject(_:toFile:)` and `unarchiveObject(withFile:)`: they take a path, and a
-  probe may not use absolute paths (RULEBOOK R20). They would be settled by a probe that writes
-  to and reads from a file in a temporary directory, recording only the results, and by
+  probe may not use absolute paths (`nashi-probe-author.md` R20). They would be settled by a probe
+  that writes to and reads from a file in a temporary directory, recording only the results, and by
   `unarchiveObject(withFile:)` of a path where no file is (`nil` by D27).
 - Y2. The documented exceptions (D15, D25, D27, D28): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, `requiresSecureCoding` set to
@@ -1121,7 +1122,7 @@ R62).
 - Y5. `decodeArray(ofObjCType:count:at:)` and `decodeValue(ofObjCType:at:...)` with the type code
   `@` (objects through the value methods), which [Com] says not to do; and the value methods
   with a type code of more than one type. They would be settled by those calls on a keyed
-  archiver, with RULEBOOK R64 if the process ends.
+  archiver, with `nashi-probe-author.md` R64 if the process ends.
 - Y6. The deprecated `decodeValue(ofObjCType:at:)` without a size: it writes through a pointer of
   unknown capacity. It would be settled by a call with a buffer large enough for the type code
   `i`, compared with the sized form of U2.

@@ -16,11 +16,11 @@ make the open answers differ and the value that tells them apart. The statements
 observation are those of "What the oracle's build refused", "Ended the process" and the answers
 added to K1, K2, K5, K6, C9, L4 and O2, all from the oracle's first run of this area; the goldens
 answer the rest. Where a documented statement and a
-golden later disagree, the golden decides (RULEBOOK R2), and the statement is then marked so.
+golden later disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
 
-This is a baseline area (PROMPT_AMENDMENTS item 24, RULEBOOK R61): `Foundation` has no target in
-`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (item 31), so the
-unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
+This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
+`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so
+the unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
 `Sources/`. The implementing line that follows it in BACKLOG.md is needed by
 `Foundation/Threading`, whose `threadDictionary` is an `NSMutableDictionary` read and written by
 subscript and `removeObject(forKey:)` (ADR-0054).
@@ -366,10 +366,11 @@ statement about Apple's behavior.
 
 - **Record Swift values only.** `Bool`, `Int`, `String`, `Double`, and arrays and string-keyed
   dictionaries of them. Never hand an `NSDictionary`, an `NSString`, an `NSNumber`, an
-  `NSArray`, an `AnyHashable` or a value of type `Any` to the recorder (RULEBOOK R58). A key or
-  value is recorded by converting it in the probe: `as? String` for a string, `(x as?
-  NSNumber)?.intValue` or `.doubleValue` for a number, `is NSNull` as a `Bool`; an absent
-  value as `nil` through an optional, or, where an item asks, as a `Bool` "is nil" first.
+  `NSArray`, an `AnyHashable` or a value of type `Any` to the recorder
+  (`nashi-probe-author.md` R58). A key or value is recorded by converting it in the probe:
+  `as? String` for a string, `(x as? NSNumber)?.intValue` or `.doubleValue` for a number,
+  `is NSNull` as a `Bool`; an absent value as `nil` through an optional, or, where an item asks, as
+  a `Bool` "is nil" first.
 - **Order.** The order of keys, values and enumeration is undefined (D18, D36). Wherever an item
   does not ask about order, a probe sorts what it records (strings by `<`, numbers by value).
   The items that ask about order (A2, A3) record it as it comes; an order that varies between
@@ -381,7 +382,8 @@ statement about Apple's behavior.
   (B-group items say which dictionaries are bridged).
 - **Hash values** are recorded as equalities between two hashes, never as numbers.
 - **Identity** is observed with `===` on two `AnyObject`s that are both alive at that point; every
-  object whose identity matters is kept in a constant to the end of the probe (RULEBOOK R67).
+  object whose identity matters is kept in a constant to the end of the probe
+  (`nashi-probe-author.md` R67).
 - **The probe's own classes.** A key class of the probe is a `final class` inheriting from
   `NSObject` and adopting `NSCopying`, with `isEqual(_:)` and `hash` overridden to compare and
   hash one stored integer, and a counter of `copy(with:)` calls kept in the instance (or in a box
@@ -398,7 +400,7 @@ statement about Apple's behavior.
   array of its UTF-16 code units where an item involves anything outside ASCII. Text outside
   ASCII is written in the probe with `\u{...}` escapes.
 - **Locales** are passed explicitly (`Locale(identifier: "en_US_POSIX")`, `"de_DE"`, or
-  `nil`); nothing depends on the user's locale or time zone (RULEBOOK R20).
+  `nil`); nothing depends on the user's locale or time zone (`nashi-probe-author.md` R20).
 - **Files.** A probe that writes takes its place from `FileManager.default.temporaryDirectory`
   with one file name per probe made from its id, removes the file before and after, and records
   neither the path nor anything derived from it. A file's first bytes are recorded as a string
@@ -408,23 +410,24 @@ statement about Apple's behavior.
 - **Dates** are recorded as `timeIntervalSinceReferenceDate`.
 - **Blocks.** The number of calls of a block is counted in a local variable; with `.concurrent`
   the probe guards its collection with an `NSLock` and records only counts and sorted contents,
-  never the thread or the order (RULEBOOK R67).
+  never the thread or the order (`nashi-probe-author.md` R67).
 - **May end the process.** Items so marked can raise an Objective-C exception, which Swift cannot
   catch, or trap. Each such call is alone in its probe, made after every other value of its case
-  has been recorded, and handled by RULEBOOK R64 if it ends the process. The calls that the pages
-  say raise are not made at all (see "Not probed").
+  has been recorded, and handled by `nashi-probe-author.md` R64 if it ends the process. The calls
+  that the pages say raise are not made at all (see "Not probed").
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently (the `NSCopying` subscripts, `#selector`
   with `keysSortedByValue(using:)`, the file-attribute accessors, the deprecated members) are
   found with `harness/build-request`, not from this memo.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own; PROMPT.md §7.1 and
-  RULEBOOK R19 apply to the case, not to the item.
+  `nashi-probe-author.md` R19 apply to the case, not to the item.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
-the compiler, not of the pages, and the compiler decides what source can use (RULEBOOK R2).
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings. Each is a
+fact of the compiler, not of the pages, and the compiler decides what source can use
+(PROMPT.md §7.5).
 
 - `init(contentsOfURL:)` of `NSDictionary` and of `NSMutableDictionary`, and
   `init(contentsOfURL:error:)` of `NSDictionary`: each is refused as obsoleted in Swift 3 and
@@ -857,8 +860,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 
 ## Not probed
 
-Each case is left unobserved on purpose; the inputs that would settle it are named (RULEBOOK
-R62).
+Each case is left unobserved on purpose; the inputs that would settle it are named
+(`nashi-implementer.md` R62).
 
 - N1. The exceptions the pages document: `init(objects:forKeys:)` with arrays of different
   lengths (D7), `init(objects:forKeys:count:)` with a `nil` element or a count larger than the
@@ -884,9 +887,9 @@ R62).
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
-probe was removed; the precondition is stated as a property of the receiver and the inputs, and
-the probes named bound the case.
+Each case below ended the oracle host's process on the area's first run
+(`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed; the precondition
+is stated as a property of the receiver and the inputs, and the probes named bound the case.
 
 - C9. `NSMutableDictionary(capacity: -1)`, the class itself (probe `c9_capacity_negative`,
   removed). Precondition: the capacity is not negative; the parameter is an `Int` and no page
@@ -911,18 +914,18 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 - Public probes are in `conformance/probes/Foundation/NSDictionary/`: the 144 compile probes the
   `api-docs` entries name, and 308 probes of the items above. Each probe's name begins with the
   item it observes in lower case (`c1_`, `t2_`), and each case of an item that a section above
-  lists has its own probe; every item of "Unspecified" has at least one public probe (RULEBOOK
-  R59), except the cases the oracle's first run answered without a golden: the spellings of K1,
-  K2 and K6 that did not build ("What the oracle's build refused") and the calls of C9, L4 and O2
-  that ended the process ("Ended the process"), whose probes were removed; O2 is bounded by
-  `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone in a
-  public probe.
+  lists has its own probe; every item of "Unspecified" has at least one public probe
+  (`nashi-probe-author.md` R59), except the cases the oracle's first run answered without a golden:
+  the spellings of K1, K2 and K6 that did not build ("What the oracle's build refused") and the
+  calls of C9, L4 and O2 that ended the process ("Ended the process"), whose probes were removed; O2
+  is bounded by `k5_nsenumerator_init`. The other calls marked "May end the process" are each alone
+  in a public probe.
 - The holdout, in `conformance/holdout/Foundation/NSDictionary/`, holds 117 probes (20.6% of
   569): 39 compile probes that reach a declaration in another form than its public compile probe, and
   78 probes of the groups K (2), C (6), L (6), Y (4), V (2), A (2), E (7), S (4), M (9), Q (6),
   B (6), T (11), F (10), R (1), O (1) and X (1). Each holdout probe has a public probe that
-  observes the same case of the same item with other inputs (RULEBOOK R60); no item and no case
-  is observed by the holdout alone.
+  observes the same case of the same item with other inputs (`nashi-probe-author.md` R60); no item
+  and no case is observed by the holdout alone.
 
 ## For the implementer
 

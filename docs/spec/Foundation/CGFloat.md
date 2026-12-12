@@ -55,8 +55,9 @@ official OSS) because Nashi declares them publicly. None of the three has a comp
 Not in this area:
 
 - `init(_: Float80)` is listed in `api-docs` but has no compile probe: `Float80` exists only on
-  x86 targets, and whether the oracle's simulator is one is the host's to decide (RULEBOOK R67).
-  It stays without `compileProbe` until a probe can ask without depending on the host.
+  x86 targets, and whether the oracle's simulator is one is the host's to decide
+  (`nashi-probe-author.md` R67). It stays without `compileProbe` until a probe can ask without
+  depending on the host.
 - `init(_: NSNumber)`, `init(exactly:)`, `init(truncating:)` of [C]: NSNumber bridging, for the
   NSNumber area (M4, needs the Objective-C layer).
 - The conformances to `Animatable`, `VectorArithmetic` (SwiftUI) and
@@ -99,7 +100,7 @@ Floating-point members [FP], [BFP]
 ## Unspecified: confirm with a probe
 
 Each item names the public probe whose inputs make the possible answers come out differently
-(RULEBOOK R59), and the value that tells them apart.
+(`nashi-probe-author.md` R59), and the value that tells them apart.
 
 - Text of `description` for a whole number: the native's `"1.0"`, or `"1"`:
   `description_one` (`description`). The shortest text that reads back, `"0.1"`, or a longer
@@ -226,7 +227,7 @@ has not run them, and only an oracle run can write it.
   zeros, subnormals, infinities, NaN, the limits; an interaction: a member through a coder, a
   collection, `String(format:)`, a stride); `tools/api-coverage Foundation` lists none of the
   area under fewer than three.
-- The holdout repeats behaviors of the public groups with other inputs (RULEBOOK R60); the table
-  gives its counts only.
+- The holdout repeats behaviors of the public groups with other inputs
+  (`nashi-probe-author.md` R60); the table gives its counts only.
 - No probe depends on the clock, locale, time zone, network or file system; `String(format:)` is
   called without a locale.

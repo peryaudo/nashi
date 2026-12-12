@@ -466,9 +466,9 @@ statement about Apple's behavior.
 
 ## What the oracle's build refused
 
-The oracle's first build of this area (RULEBOOK R28) refused these spellings. Each is a fact of
-the compiler, not of the pages, and the compiler decides what source can use. The probes were
-removed; nothing else of their items depended on them.
+The oracle's first build of this area (PROMPT.md §7.2 step 1) refused these spellings. Each is a
+fact of the compiler, not of the pages, and the compiler decides what source can use. The probes
+were removed; nothing else of their items depended on them.
 
 - K3. `NSSet`, `NSMutableSet` and `NSCountedSet` where `Sendable` is required (probes
   `k3_sendable_nsset`, `k3_sendable_nsmutableset`, `k3_sendable_nscountedset`,
@@ -953,11 +953,11 @@ run answered".
 ## What the first run answered
 
 The answers of each item of "Unspecified" as the goldens of the oracle's first run record them
-(RULEBOOK R59, R63, R70). Each is named by the prefix of its public probes (`c4_` is every public
-probe whose name begins so); the golden of each named probe holds the values, and where this
-summary and a golden differ, the golden decides. One run is one observation: an order or a count
-that a later run of the oracle answers otherwise is quarantined under PROMPT.md §7.2, not
-re-read here.
+(`nashi-probe-author.md` R59, `nashi-implementer.md` R63, `nashi-spec-author.md` R70). Each is named
+by the prefix of its public probes (`c4_` is every public probe whose name begins so); the golden of
+each named probe holds the values, and where this summary and a golden differ, the golden decides.
+One run is one observation: an order or a count that a later run of the oracle answers otherwise is
+quarantined under PROMPT.md §7.2, not re-read here.
 
 - K1 (`k1_`): `NSNull()` builds and `is NSNull`.
 - K2 (`k2_`): all five literals build. `["a", "b"]` has 2 members, `[1, "a", 2.5]` 3, `[]` 0;
@@ -1333,14 +1333,17 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   every member then held, the one just added included (after insert 45 the calls are 6 for
   members 1 to 4, 5 for 5 to 8, 4 for 9 to 13, 3 for 14 to 21, 2 for 22 to 34, 1 for 35 to
   45). It agrees with `n12_hash_calls_per_insert` at 1, 13 and 30. Past 45 inserts no golden
-  says when the next such insert comes; no rule is to be fitted to the five (RULEBOOK R68), and
-  a probe of more inserts is what the area lacks for them. On main, with the toolchain's
-  `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its insert).
-  `n12_isequal_removes_member` still has no golden after the oracle's run of 2026-12-08, and
-  no result names it as ended, quarantined or left out, so the memo states no answer for it. The first records, for the `add(_:)` of the third member only, whether the
-  first member (the remover) was sent `isEqual(_:)`, so a set that never sends it to the first
-  member is told apart from one that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
-  0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
+  says when the next such insert comes; no rule is to be fitted to the five
+  (`nashi-implementer.md` R68), and a probe of more inserts is what the area lacks for them. On
+  main, with the toolchain's `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its
+  insert). `n12_isequal_removes_member` still has no golden after the oracle's run of 2026-12-08,
+  and no result names it as ended, quarantined or left out, so the memo states no answer for it. The
+  first records, for the `add(_:)` of the third member only, whether the first member (the remover)
+  was sent `isEqual(_:)`, so a set that never sends it to the first member is told apart from one
+  that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two
+  `NSNull()`; its golden records 0 sets whose count is not 1 and 200 pairs of equal hash values, the
+  kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200
+  sets whose count is not 1, 0 pairs of equal hash values).
 - B14 (settled). An `NSMutableDictionary` member read through `as! Set<AnyHashable>` is a
   Swift `Dictionary` as `base` of its `AnyHashable`, which is also an `NSDictionary`, and it is not
   the original object: the golden of `b14_dictionary_member_base` records `base is [AnyHashable: Any]`
@@ -1446,11 +1449,11 @@ build did) sends no `isEqual(_:)` at all there.
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (RULEBOOK R64, R66). The
-probe was removed; the precondition is stated as a property of the receiver and the inputs, and
-the probes named bound the case. The other calls marked "May end the process" did not end it
-and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
-(`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
+Each case below ended the oracle host's process on the area's first run
+(`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed; the precondition
+is stated as a property of the receiver and the inputs, and the probes named bound the case. The
+other calls marked "May end the process" did not end it and have goldens: M3 (`m3_remove_absent`,
+`m3_remove_on_empty`), V3 (`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
 
 - C9. `NSMutableSet(capacity: -1)` and `NSCountedSet(capacity: -1)`, each class itself (probes
   `c9_mutableset_capacity_negative` and `c9_countedset_capacity_negative`, removed).
@@ -1478,9 +1481,9 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   the `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
   and 516 probes of the items above. Each probe's name begins with the item it observes in lower
   case (`c1_`, `t2_`), each case an item lists has a probe of its own, and every item of
-  "Unspecified" has at least one public probe (RULEBOOK R59), except the cases the oracle's first
-  run answered without a golden: the spellings of K3 and K10 that did not build ("What the
-  oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
+  "Unspecified" has at least one public probe (`nashi-probe-author.md` R59), except the cases the
+  oracle's first run answered without a golden: the spellings of K3 and K10 that did not build
+  ("What the oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
   process"), whose probes were removed. N12 is a "Not probed" item that now has probes
   (`n12_hash_calls_per_insert`, `n12_hash_calls_every_insert`, `n12_isequal_removes_member`), the
   last without a golden. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
