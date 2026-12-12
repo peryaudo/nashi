@@ -54,14 +54,7 @@ if CommandLine.arguments.count > 1 {
     let what = CommandLine.arguments[1]
     let a = strs(["a", "b", "c"])
     let m = mstrs(["a", "b", "c"])
-    let url = URL(fileURLWithPath: "/nonexistent/arrays.plist")
     switch what {
-    case "write-url": try? a.write(to: url)
-    case "write-url-atomically": _ = a.write(to: url, atomically: true)
-    case "write-file": _ = a.write(toFile: url.path, atomically: false)
-    case "contents-url": _ = NSArray(contentsOf: url)
-    case "contents-url-error": _ = try? NSArray(contentsOf: url, error: ())
-    case "contents-file": _ = NSArray(contentsOfFile: url.path)
     case "debug-description": _ = a.debugDescription
     case "value-for-key": _ = nums([1]).value(forKey: "length")
     case "index-at-count": _ = a.object(at: 3)
@@ -242,6 +235,57 @@ check(texts(subscripted) == ["a", "b"], "m25_subscript_set_at_count")
 // Bridging (B5).
 let swift: [String] = ["a", "b"]
 check((swift as NSArray) as? [String] == swift && (mstrs(["a"]) as! [String]) == ["a"], "an Array to an NSArray and back")
+
+// Property lists in files (F1 to F9).
+func code(_ body: () throws -> Void) -> Int? {
+    do {
+        try body()
+        return nil
+    } catch {
+        return (error as NSError).domain == NSCocoaErrorDomain ? (error as NSError).code : -1
+    }
+}
+
+func fileChecks() {
+    let place = "/tmp/nashi-arrays-\(UInt64.random(in: 0...UInt64.max)).plist"
+    let url = URL(fileURLWithPath: place), missing = URL(fileURLWithPath: "/nonexistent/nashi-arrays.plist")
+    defer { try? FileManager.default.removeItem(at: url) }
+    func texts(at url: URL) -> [String]? { NSArray(contentsOf: url).map { textsOf($0 as! [Any]) } }
+
+    let list = NSArray(array: ["s", 7, 2.5, true, ["x", "y"], ["k": "v"]] as [Any])
+    check(code { try list.write(to: url) } == nil && (try? Data(contentsOf: url))?.starts(with: Array("<?xml ve".utf8)) == true, "f1_write_read: write(to:) writes XML")
+    check((try? NSArray(contentsOf: url, error: ())) == list, "f1_write_read: init(contentsOf:error:) reads it")
+    check(strs(["a", "b"]).write(to: url, atomically: false) && texts(at: url) == ["a", "b"], "f2_write_to_false")
+    check(strs(["c"]).write(to: url, atomically: true) && texts(at: url) == ["c"], "f2_write_to_true")
+    check(strs(["d"]).write(toFile: place, atomically: false) && NSArray(contentsOfFile: place) == ["d"], "f2_write_toFile_false")
+    check(strs(["e"]).write(toFile: place, atomically: true) && NSArray(contentsOfFile: place) == ["e"], "f2_write_toFile_true")
+
+    let invalid = NSArray(object: NSNull())
+    check(code { try invalid.write(to: url) } == 3851 && !invalid.write(to: url, atomically: true) && !invalid.write(toFile: place, atomically: false)
+          && texts(at: url) == ["e"], "f4_top_null: an array that is no property list leaves the file as it was")
+    check(code { try list.write(to: missing) } == 4 && !list.write(to: missing, atomically: true) && !list.write(toFile: missing.path, atomically: false),
+          "f5_unwritable")
+    check(code { _ = try NSArray(contentsOf: missing, error: ()) } == 260 && NSArray(contentsOf: missing) == nil && NSArray(contentsOfFile: missing.path) == nil,
+          "f6_missing")
+    for (what, contents) in [("f6_hello", "hello"), ("f6_empty", ""), ("f6_dict_root", "{a = b;}")] {
+        try! Data(contents.utf8).write(to: url)
+        check(code { _ = try NSArray(contentsOf: url, error: ()) } == 259 && NSArray(contentsOf: url) == nil && NSArray(contentsOfFile: place) == nil
+              && NSMutableArray(contentsOfFile: place) == nil, what)
+    }
+    try! Data("(a, b, \"c d\")".utf8).write(to: url)
+    check(texts(at: url) == ["a", "b", "c d"], "f7_old_style")
+
+    check(code { try NSArray(array: [["x"], ["k": "v"], "s"] as [Any]).write(to: url) } == nil, "an array of containers")
+    for (what, read) in [("f8_mutability_nsarray", NSArray(contentsOf: url)), ("f8_mutability_mutable_contentsOf", NSMutableArray(contentsOf: url)),
+                         ("f8_mutability_mutable_contentsOfFile", NSMutableArray(contentsOfFile: place))] {
+        check(read != nil && isMutable(read!) && isMutable(read![0] as AnyObject) && read![1] is NSMutableDictionary && !(read![2] is NSMutableString), what)
+    }
+    check(NSArray().write(toFile: place, atomically: true) && NSArray(contentsOfFile: place)?.count == 0, "f9_empty_toFile_contentsOfFile")
+    let grown = NSMutableArray(contentsOfFile: place)
+    grown?.add("a")
+    check(grown == ["a"], "a mutable array from an empty one grows")
+}
+fileChecks()
 
 ATObjectiveCChecks()
 print("checks: \(ATChecks())")

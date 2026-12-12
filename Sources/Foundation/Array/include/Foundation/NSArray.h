@@ -9,8 +9,9 @@
 // What Objective-C cannot express here is Swift's own (Sources/Foundation/Array/Array.swift):
 // the members that take a block, an IndexSet, a Comparator or Data, the members the pages give
 // only to Swift (`init(arrayLiteral:)`, `init(objects:)`, `init(array:)` of an NSArray,
-// `makeIterator()`), the members that need NSString's path and text members, and the members
-// that wait for classes the target lacks (the property-list files, `init(coder:)`).
+// `makeIterator()`), the members that need NSString's path and text members, the members
+// that write and read property-list files, and `init(coder:)`, which waits for a class the target
+// lacks.
 //
 // The option set of the binary search is declared from
 // https://developer.apple.com/documentation/foundation/nsbinarysearchingoptions; Swift imports
@@ -53,6 +54,9 @@ __attribute__((swift_bridge("Swift.Array")))
 - (nonnull instancetype)initWithObject:(nonnull ObjectType)anObject;
 - (nonnull instancetype)initWithArray:(nonnull NSArray<ObjectType> *)array;
 - (nonnull instancetype)initWithArray:(nonnull NSArray<ObjectType> *)array copyItems:(BOOL)flag;
+// The array a file holds, for the initializers of Swift that read one: an NSArray is `contents`
+// itself, and an instance of any other class gets its elements. No public declaration.
+- (nonnull instancetype)initWithNashiContents:(nonnull id)contents __attribute__((swift_private));
 
 - (BOOL)containsObject:(nonnull ObjectType)anObject __attribute__((swift_name("contains(_:)")));
 @property (nullable, nonatomic, readonly) ObjectType firstObject;

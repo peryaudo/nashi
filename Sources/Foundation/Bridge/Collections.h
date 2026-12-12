@@ -6,6 +6,7 @@
 #define NASHI_FOUNDATION_COLLECTIONS_H
 
 #import <Foundation/NSArray.h>
+#import <Foundation/NSDictionary.h>
 #import <Foundation/NSSet.h>
 #include <stdint.h>
 
@@ -23,6 +24,18 @@ NSString *_Nonnull _NashiDescriptionOfArray(NSArray *_Nonnull array, id _Nullabl
 // The description of `set` with `locale`, `level` levels in; autoreleased (NSDictionary.m).
 __attribute__((visibility("hidden")))
 NSString *_Nonnull _NashiDescriptionOfSet(NSSet *_Nonnull set, id _Nullable locale, NSUInteger level);
+
+// Sets the value of a key of a dictionary that `NSMutableDictionary()` made: the entry of an equal
+// key keeps its key, and any other key is retained, not copied (NSDictionary.m, for the codec of
+// property lists, whose keys may be mutable strings).
+__attribute__((visibility("hidden")))
+void _NashiDictionarySetRetainingKey(NSMutableDictionary *_Nonnull dictionary, id _Nonnull key, id _Nonnull value);
+
+// A new dictionary of the entries, of which the first of equal keys stays, each key retained, not
+// copied; the caller owns it (NSDictionary.m, for the same).
+__attribute__((visibility("hidden")))
+NSDictionary *_Nonnull _NashiNewDictionaryRetainingKeys(const id _Nonnull *_Nullable keys, const id _Nonnull *_Nullable values,
+                                                        NSUInteger count, BOOL isMutable);
 
 // What the key-value coding of the root class answers to `valueForKey:` with `key`, sent to
 // `object` as an instance of the root class (NSDictionary.m); the target has none yet.

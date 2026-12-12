@@ -5,8 +5,9 @@
 // text, and the type alias Comparator. The array literal, the variadic initializer, the class as a
 // Sequence, the mirror and the AnyHashable form are in
 // ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the two classes is
-// NSArray.m. Writing to and reading from a property list waits for Foundation/PropertyList, and
-// `init(coder:)` and `encode(with:)` wait for NSCoder, which the target does not declare yet.
+// NSArray.m. The members that write and read a file do it through
+// Sources/Foundation/PropertyList; `init(coder:)` and `encode(with:)` wait for NSCoder, which the
+// target does not declare yet.
 //
 // The options `.concurrent` of NSEnumerationOptions and NSSortOptions are hints that may be
 // ignored ([EO], [SO] of the memo), and are: every block runs on the caller's thread, in order.
@@ -345,26 +346,32 @@ extension NSMutableArray {
 
 extension NSArray {
     public func write(to url: URL) throws {
-        nashiUnimplemented("NSArray.write(to:)")
+        try fileContents(of: self).write(to: url, options: .atomic)
     }
 
     public func write(to url: URL, atomically: Bool) -> Bool {
-        nashiUnimplemented("NSArray.write(to:atomically:)")
+        (try? fileContents(of: self).write(to: url, options: atomically ? .atomic : [])) != nil
     }
 
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool {
-        nashiUnimplemented("NSArray.write(toFile:atomically:)")
+        (try? fileContents(of: self)._write(toFile: path, options: useAuxiliaryFile ? .atomic : [])) != nil
     }
 
     public convenience init?(contentsOf url: URL) {
-        nashiUnimplemented("NSArray.init(contentsOf:)")
+        guard let contents = try? container(NSArray.self, in: Data(contentsOf: url)) else {
+            return nil
+        }
+        self.init(__nashiContents: contents)
     }
 
     public convenience init(contentsOf url: URL, error: ()) throws {
-        nashiUnimplemented("NSArray.init(contentsOf:error:)")
+        self.init(__nashiContents: try container(NSArray.self, in: Data(contentsOf: url)))
     }
 
     public convenience init?(contentsOfFile path: String) {
-        nashiUnimplemented("NSArray.init(contentsOfFile:)")
+        guard let contents = try? container(NSArray.self, in: Data(_contentsOfFile: path, options: [])) else {
+            return nil
+        }
+        self.init(__nashiContents: contents)
     }
 }

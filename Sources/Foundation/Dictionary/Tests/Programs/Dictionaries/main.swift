@@ -69,15 +69,8 @@ struct Plain {
 }
 
 if CommandLine.arguments.count > 1 {
-    let url = URL(fileURLWithPath: "/nonexistent/nashi-dictionaries.plist")
     let d = native([("a", num(1))])
     switch CommandLine.arguments[1] {
-    case "write-url": try? d.write(to: url)
-    case "write-url-atomically": _ = d.write(to: url, atomically: true)
-    case "write-file": _ = d.write(toFile: url.path, atomically: false)
-    case "contents-url": _ = NSDictionary(contentsOf: url)
-    case "contents-url-error": _ = try? NSDictionary(contentsOf: url, error: ())
-    case "contents-file": _ = NSDictionary(contentsOfFile: url.path)
     case "value-at": _ = d.value(forKey: "@count")
     case "enumerator": _ = NSEnumerator().nextObject()
     case "capacity": _ = NSMutableDictionary(capacity: -1)
@@ -512,6 +505,51 @@ do {
         stop.pointee = ObjCBool(stopped == 2)
     }
     check(stopped == 2 && sub.lookups > lookups, "block enumeration of a subclass stops at the flag and reads through objectForKey:")
+}
+
+// F1 to F8: property lists in files.
+func code(_ body: () throws -> Void) -> Int? {
+    do {
+        try body()
+        return nil
+    } catch {
+        return (error as NSError).domain == NSCocoaErrorDomain ? (error as NSError).code : -1
+    }
+}
+
+do {
+    let place = "/tmp/nashi-dictionaries-\(UInt64.random(in: 0...UInt64.max)).plist"
+    let url = URL(fileURLWithPath: place), missing = URL(fileURLWithPath: "/nonexistent/nashi-dictionaries.plist")
+    defer { try? FileManager.default.removeItem(at: url) }
+
+    let list: NSDictionary = ["s": "a", "n": 7, "b": true, "inner": ["k": ["x"]] as [String: Any]]
+    check(code { try list.write(to: url) } == nil && (try? Data(contentsOf: url))?.starts(with: Array("<?xml ve".utf8)) == true, "f2_first_bytes: write(to:) writes XML")
+    check((try? NSDictionary(contentsOf: url, error: ())) == list, "f1_write_read_round_trip")
+    check(NSDictionary(object: num(1), forKey: str("a")).write(to: url, atomically: false) && NSDictionary(contentsOf: url) == ["a": 1], "f5_write_url_atomic_false")
+    check(NSDictionary(object: num(2), forKey: str("a")).write(to: url, atomically: true) && NSDictionary(contentsOf: url) == ["a": 2], "f5_write_url_atomic_true")
+    check(NSDictionary(object: num(3), forKey: str("a")).write(toFile: place, atomically: false) && NSDictionary(contentsOfFile: place) == ["a": 3], "f5_write_file_atomic_false")
+    check(NSDictionary(object: num(4), forKey: str("a")).write(toFile: place, atomically: true) && NSDictionary(contentsOfFile: place) == ["a": 4], "f5_write_file_atomic_true")
+
+    let invalid = NSDictionary(object: str("a"), forKey: num(1))
+    check(code { try invalid.write(to: url) } == 3851 && !invalid.write(to: url, atomically: true) && !invalid.write(toFile: place, atomically: false)
+          && NSDictionary(contentsOf: url) == ["a": 4], "f4_write_number_key: a dictionary that is no property list leaves the file as it was")
+    check(code { try list.write(to: missing) } == 4 && !list.write(to: missing, atomically: true) && !list.write(toFile: missing.path, atomically: false),
+          "a directory that is not there")
+    check(code { _ = try NSDictionary(contentsOf: missing, error: ()) } == 260 && NSDictionary(contentsOf: missing) == nil && NSDictionary(contentsOfFile: missing.path) == nil,
+          "f7_missing")
+    for (what, contents) in [("f7_hello", "hello"), ("f7_array_root", "(a)")] {
+        try! Data(contents.utf8).write(to: url)
+        check(code { _ = try NSDictionary(contentsOf: url, error: ()) } == 259 && NSDictionary(contentsOf: url) == nil && NSDictionary(contentsOfFile: place) == nil
+              && NSMutableDictionary(contentsOfFile: place) == nil, what)
+    }
+    check(code { try list.write(to: url) } == nil, "the list again")
+    for (what, read) in [("f8_mutable_contentsOf", NSMutableDictionary(contentsOf: url)), ("the same of an NSDictionary", NSDictionary(contentsOfFile: place))] {
+        check(read is NSMutableDictionary && read?["inner"] is NSMutableDictionary && !(read?["s"] is NSMutableString), what)
+    }
+    check(NSDictionary().write(toFile: place, atomically: true) && NSDictionary(contentsOfFile: place)?.count == 0, "an empty dictionary")
+    let grown = NSMutableDictionary(contentsOfFile: place)
+    grown?.setObject("b", forKey: str("a"))
+    check(grown == ["a": "b"], "a mutable dictionary from an empty one grows")
 }
 
 DTObjectiveCChecks()

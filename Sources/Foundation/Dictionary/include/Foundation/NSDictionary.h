@@ -10,7 +10,7 @@
 // are Swift types (the comparator of `keysSortedByValue`, the set of `keysOfEntries`, the file
 // accessors that answer Date and String), the members the pages give only to Swift
 // (`init(dictionaryLiteral:)`, the subscripts with a key of type Any, `makeIterator()`), and
-// the members that wait for classes the target lacks (`write`, `init(contentsOf:)`).
+// the members that write and read property-list files.
 //
 // Swift converts between NSDictionary and Dictionary by the conformance of Dictionary to
 // _ObjectiveCBridgeable (ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift); `swift_bridge` makes the
@@ -44,6 +44,9 @@ __attribute__((swift_bridge("Swift.Dictionary")))
 - (nonnull instancetype)initWithObject:(nonnull ObjectType)object forKey:(nonnull KeyType <NSCopying>)key;
 - (nonnull instancetype)initWithDictionary:(nonnull NSDictionary<KeyType, ObjectType> *)otherDictionary;
 - (nonnull instancetype)initWithDictionary:(nonnull NSDictionary<KeyType, ObjectType> *)otherDictionary copyItems:(BOOL)flag;
+// The dictionary a file holds, for the initializers of Swift that read one: an NSDictionary is
+// `contents` itself, and an instance of any other class gets its entries. No public declaration.
+- (nonnull instancetype)initWithNashiContents:(nonnull id)contents __attribute__((swift_private));
 
 + (nonnull id)sharedKeySetForKeys:(nonnull NSArray<KeyType <NSCopying>> *)keys;
 

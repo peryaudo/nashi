@@ -15,6 +15,7 @@ upstream. The version each row was taken at:
 | swift-corelibs-foundation (CFDateFormatter) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 | swift-corelibs-foundation (CGFloat) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 | swift-corelibs-foundation (CFError) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
+| swift-corelibs-foundation (CFPropertyList) | the tag and commit `VERSION` names, swift-6.4.3-RELEASE |
 
 `Sources/ObjCRuntime/build-frameworks` compiles `Sources/<Module>/` into the module of that name,
 together with Nashi's own sources of it. `Tests/` is compiled into test programs alone, by
@@ -93,6 +94,28 @@ Of the row CFError, what `NSError` answers:
   up, the localized description, the failure reason and the recovery suggestion, equality, the hash
   and the description.
 
+Of the row CFPropertyList, the codec of property lists:
+
+- `CFPropertyList.swift`, from `CFPropertyList.c` (`__CFPropertyListCreateError`,
+  `__CFPropertyListIsValidAux`, `_appendEscapedString`, `_plistAppendCharacters`,
+  `_XMLPlistAppendDataUsingBase64`, `_CFAppendXML0`, `_CFGenerateXMLPropertyListToData`,
+  `encodingForXMLData`, `_CFPropertyListCreateFromUTF8Data`, `_CFPropertyListCreateWithData`),
+  `CFNumber.c` (`__CFNumberCreateFormattingDescriptionAsFloat64`) and `CFDate.c`
+  (`__CFYMDFromAbsolute`, `__CFAbsoluteFromYMD`, `CFAbsoluteTimeGetGregorianDate`,
+  `CFGregorianDateGetAbsoluteTime`): what a property list is, its XML form, and the reading of data in
+  whichever form it has;
+- `CFPropertyListXML.swift`, from `CFPropertyList.c` (the functions from `lineNumber` to
+  `parseXMLPropertyList`), `CFStringScanner.c` (`__CFStringScanDouble`) and
+  `include/ForFoundationOnly.h` (`__CFIsWhitespace`): the parser of the XML form;
+- `CFOldStylePList.swift`, from `CFOldStylePList.c` and `CFBuiltinConverters.c`
+  (`NSToPrecompUnicodeTable`): the parser of the old style and of strings files;
+- `CFBinaryPList.swift`, from `CFBinaryPList.c` (the functions its header names) and `CFNumber.c`
+  (`CFNumberCreate`): the binary form, written and read;
+- `CFStringEncodingNames.swift`, from `CFStringEncodingDatabase.c`
+  (`__CFStringEncodingGetFromCanonicalName`, `__CFStringEncodingGetFromWindowsCodePage` and the tables
+  they use) and `CFStringUtilities.c` (`CFStringConvertIANACharSetNameToEncoding`): the encoding the
+  declaration of XML data names.
+
 ## What is Nashi's own
 
 In `Sources/Foundation/String/`, what the Swift files here use: `StringComparison.swift` (the code
@@ -121,3 +144,9 @@ declare it, whose members hand to `DateFormatterState`, the behaviors, and
 In `Sources/Foundation/Error/`, `NSError.swift`: the members and the keys of the class, the values a
 user info holds and how they are printed and compared, and the table of providers; and
 `SystemErrorDomains.swift`: what the four domains of the system answer. `CFError.swift` uses both.
+
+In `Sources/Foundation/PropertyList/PropertyListSerialization.swift`, the class, its errors for what
+cannot be written, the names of the types in them, and what the members of `NSArray` and `NSDictionary`
+that read and write a file share; in `Sources/Foundation/Dictionary/NSDictionary.m`, the two functions
+that put a key into a dictionary without copying it; and in
+`Sources/Foundation/Notification/ObjectIdentity.swift`, which equal objects are one object.

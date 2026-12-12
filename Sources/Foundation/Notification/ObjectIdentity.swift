@@ -1,16 +1,18 @@
 // SPDX-License-Identifier: Apache-2.0
-// Whether two objects are one object for a notification center and for the equality of
-// notifications (docs/spec/Foundation/NotificationCenter.md, D13): by identity, except that the
-// numbers and strings iOS holds in a tagged pointer compare as values. Which those are is in
+// Whether two objects are one object for a notification center, for the equality of notifications
+// (docs/spec/Foundation/NotificationCenter.md, D13) and for the references of a binary property list
+// (docs/spec/Foundation/PropertyList.md): by identity, except that the numbers, strings and dates
+// iOS holds in a tagged pointer compare as values. Which those are is in
 // ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift. The payload of 60 bits is
 // cited from runtime/objc-internal.h of apple-oss-distributions/objc4 (ThirdParty/objc4).
 
 import ObjectiveC
 
 /// The value of an object that iOS holds in the pointer itself, or nil for an allocated object.
-internal enum PointerHeldValue: Equatable {
+internal enum PointerHeldValue: Hashable {
     case integer(encoding: CChar, value: Int64)
     case text([UInt8])
+    case date(bits: UInt64)
 
     private static let payloadBits = 60
 
@@ -28,6 +30,11 @@ internal enum PointerHeldValue: Equatable {
                 return nil
             }
             self = .text(text)
+        } else if type(of: object) == NSDate.self, let date = object as? NSDate {
+            guard TaggedPointerBounds.hold(date: date.timeIntervalSinceReferenceDate) else {
+                return nil
+            }
+            self = .date(bits: date.timeIntervalSinceReferenceDate.bitPattern)
         } else {
             return nil
         }

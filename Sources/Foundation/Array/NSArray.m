@@ -137,6 +137,11 @@ static NSInteger compareBySelector(id one, id other, void *context) {
     return self;
 }
 
+- (instancetype)initWithNashiContents:(id)contents {
+    [self release];
+    return [contents retain];
+}
+
 - (NSUInteger)count {
     return _count;
 }
@@ -341,6 +346,10 @@ static NSArray *newArrayOf(id *objects, NSUInteger count) {
 
 - (instancetype)init {
     return [super init];
+}
+
+- (instancetype)initWithNashiContents:(id)contents {
+    return [self initWithArray:contents];
 }
 
 // A subclass that has elements of its own overrides this initializer (D4).

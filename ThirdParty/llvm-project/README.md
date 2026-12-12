@@ -18,10 +18,11 @@ It is in `Sources/Foundation/`, from `lldb/source/Plugins/Language/ObjC/` of ups
 - `TaggedPointerBounds.swift`, from `NSString.cpp` (`NSTaggedString_SummaryProvider`): the lengths of
   the strings iOS holds in a tagged pointer and the alphabet of 64 characters; and from `Cocoa.cpp`
   (`NSNumberSummaryProvider`): the types of the integers it holds there, and the four bits that hold
-  the type.
+  the type; and from the same file (`decodeTaggedTimeInterval`, `decodeExponent`): the dates it holds
+  there.
 
 ## What is Nashi's own
 
 In `Sources/Foundation/Notification/ObjectIdentity.swift`, the value `PointerHeldValue` of an object
 iOS holds in the pointer, the 60 bits of a payload, and when two objects are one for a notification
-center and for the equality of notifications.
+center, for the equality of notifications and for the references of a binary property list.

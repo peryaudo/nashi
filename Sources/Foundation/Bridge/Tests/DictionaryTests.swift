@@ -16,19 +16,15 @@ private let dictionaryPrograms = repository.appendingPathComponent("Sources/Foun
 final class DictionaryTests: XCTestCase {
     /// The order of the keys, creating, copying, looking up, changing, enumerating, sorting,
     /// equality, the descriptions, the bridging in both directions, the hash of a bridged
-    /// String, the file attributes, and the Objective-C side.
+    /// String, the file attributes, the property lists in files, and the Objective-C side.
     func testDictionariesAnswerAsTheOracleDoes() throws {
-        try expectChecks(145, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
+        try expectChecks(161, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
     }
 
-    /// The members that wait for the property-list codec, the key-value coding of the root class
-    /// and the exceptions the pages document are unimplemented and say so.
+    /// The members that wait for the key-value coding of the root class and the exceptions the pages document are unimplemented and say so.
     func testWhatWaitsForAnotherAreaIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms)
-        for (argument, api) in [("write-url", "NSDictionary.write(to:)"), ("write-url-atomically", "NSDictionary.write(to:atomically:)"),
-                                ("write-file", "NSDictionary.write(toFile:atomically:)"), ("contents-url", "NSDictionary.init(contentsOf:)"),
-                                ("contents-url-error", "NSDictionary.init(contentsOf:error:)"), ("contents-file", "NSDictionary.init(contentsOfFile:)"),
-                                ("value-at", "NSObject.value(forKey:)"), ("enumerator", "NSEnumerator.nextObject()"),
+        for (argument, api) in [("value-at", "NSObject.value(forKey:)"), ("enumerator", "NSEnumerator.nextObject()"),
                                 ("capacity", "NSMutableDictionary.init(capacity:)"), ("objects-keys-lengths", "NSDictionary.init(objects:forKeys:)"),
                                 ("shared-key-set", "NSMutableDictionary.init(sharedKeySet:)"), ("bare-count", "NSDictionary.count"),
                                 ("bare-object", "NSDictionary.object(forKey:)"), ("bare-keys", "NSDictionary.keyEnumerator()"),

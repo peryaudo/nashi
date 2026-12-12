@@ -5,8 +5,8 @@
 // file-attribute accessors with the bridging of their keys. The dictionary literal, the subscripts
 // with a key of type Any, the class as a Sequence of its entries, the mirror and the AnyHashable
 // form are in ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the
-// two classes is NSDictionary.m. Writing to and reading from a property list waits for
-// Foundation/PropertyList, and `init(coder:)` and `encode(with:)` wait for NSCoder, which the
+// two classes is NSDictionary.m. The members that write and read a file do it through
+// Sources/Foundation/PropertyList; `init(coder:)` and `encode(with:)` wait for NSCoder, which the
 // target does not declare yet.
 
 import ObjectiveC
@@ -77,27 +77,33 @@ extension NSDictionary {
 
 extension NSDictionary {
     public func write(to url: URL) throws {
-        nashiUnimplemented("NSDictionary.write(to:)")
+        try fileContents(of: self).write(to: url, options: .atomic)
     }
 
     public func write(to url: URL, atomically: Bool) -> Bool {
-        nashiUnimplemented("NSDictionary.write(to:atomically:)")
+        (try? fileContents(of: self).write(to: url, options: atomically ? .atomic : [])) != nil
     }
 
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool {
-        nashiUnimplemented("NSDictionary.write(toFile:atomically:)")
+        (try? fileContents(of: self)._write(toFile: path, options: useAuxiliaryFile ? .atomic : [])) != nil
     }
 
     public convenience init?(contentsOf url: URL) {
-        nashiUnimplemented("NSDictionary.init(contentsOf:)")
+        guard let contents = try? container(NSDictionary.self, in: Data(contentsOf: url)) else {
+            return nil
+        }
+        self.init(__nashiContents: contents)
     }
 
     public convenience init(contentsOf url: URL, error: ()) throws {
-        nashiUnimplemented("NSDictionary.init(contentsOf:error:)")
+        self.init(__nashiContents: try container(NSDictionary.self, in: Data(contentsOf: url)))
     }
 
     public convenience init?(contentsOfFile path: String) {
-        nashiUnimplemented("NSDictionary.init(contentsOfFile:)")
+        guard let contents = try? container(NSDictionary.self, in: Data(_contentsOfFile: path, options: [])) else {
+            return nil
+        }
+        self.init(__nashiContents: contents)
     }
 }
 

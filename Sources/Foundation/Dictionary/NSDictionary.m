@@ -93,8 +93,8 @@ static void addIfAbsent(Table *table, id key, id value, BOOL copyKey) {
 }
 
 // Sets the value of a key: an equal key that is there stays and gets the value, any other key
-// is copied in, and the table searched again when copying changed it.
-static void setEntry(Table *table, id key, id value) {
+// is copied in or retained, and the table searched again when that changed it.
+static void setEntry(Table *table, id key, id value, BOOL copyKey) {
     // Retained before the search, so that nothing the table does not own runs between the search
     // and the store but the copy, after which a changed table is searched again.
     [value retain];
@@ -107,11 +107,11 @@ static void setEntry(Table *table, id key, id value) {
             [old release];
             return;
         }
-        id copy = [key copyWithZone:NULL];
-        if (_NashiTableInsert(table, &place, copy, value)) {
+        id owned = copyKey ? [key copyWithZone:NULL] : [key retain];
+        if (_NashiTableInsert(table, &place, owned, value)) {
             return;
         }
-        [copy release];
+        [owned release];
     }
 }
 
@@ -291,7 +291,7 @@ static void makeEmptyDictionary(void) {
 }
 
 // A new immutable dictionary of the entries, in their order: the keys are copied or retained.
-static id newImmutable(id *keys, id *values, NSUInteger count, BOOL copyKeys) {
+static id newImmutable(const id *keys, const id *values, NSUInteger count, BOOL copyKeys) {
     if (count == 0) {
         pthread_once(&emptyOnce, makeEmptyDictionary);
         return [emptyDictionary retain];
@@ -304,7 +304,7 @@ static id newImmutable(id *keys, id *values, NSUInteger count, BOOL copyKeys) {
     return dictionary;
 }
 
-static id newMutable(id *keys, id *values, NSUInteger count) {
+static id newMutable(const id *keys, const id *values, NSUInteger count) {
     _NashiMutableDictionary *dictionary = [[_NashiMutableDictionary alloc] initWithCapacity:count];
     for (NSUInteger index = 0; index < count; index++) {
         addIfAbsent(&dictionary->_table, keys[index], values[index], NO);
@@ -336,6 +336,11 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
         addIfAbsent(&_table, keys[index], objects[index], YES);
     }
     return self;
+}
+
+- (instancetype)initWithNashiContents:(id)contents {
+    [self release];
+    return [contents retain];
 }
 
 - (NSUInteger)count {
@@ -461,7 +466,7 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
         NASHI_UNIMPLEMENTED("NSMutableDictionary.setObject(_:forKey:)");
     }
     _mutations++;
-    setEntry(&_table, aKey, anObject);
+    setEntry(&_table, aKey, anObject, YES);
 }
 
 - (void)removeObjectForKey:(id)aKey {
@@ -506,6 +511,19 @@ static id newMutable(id *keys, id *values, NSUInteger count) {
 }
 
 @end
+
+#pragma mark - What a property list is read into
+
+// Swift gives the concrete dictionary it made itself, so its table is at hand.
+void _NashiDictionarySetRetainingKey(NSMutableDictionary *dictionary, id key, id value) {
+    _NashiMutableDictionary *concrete = (_NashiMutableDictionary *)dictionary;
+    concrete->_mutations++;
+    setEntry(&concrete->_table, key, value, NO);
+}
+
+NSDictionary *_NashiNewDictionaryRetainingKeys(const id *keys, const id *values, NSUInteger count, BOOL isMutable) {
+    return isMutable ? newMutable(keys, values, count) : newImmutable(keys, values, count, NO);
+}
 
 #pragma mark - Text
 
@@ -776,6 +794,10 @@ static NSInteger compareUnits(NSString *one, NSString *other);
 }
 
 // With `flag` each value is replaced by its copy (D11).
+- (instancetype)initWithNashiContents:(id)contents {
+    return [self initWithDictionary:contents];
+}
+
 - (instancetype)initWithDictionary:(NSDictionary *)otherDictionary copyItems:(BOOL)flag {
     id *keys, *values;
     NSUInteger count = entriesOf(otherDictionary, &keys, &values);

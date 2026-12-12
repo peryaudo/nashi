@@ -110,7 +110,15 @@ THIRD_PARTY_NOTICES.md:
   of DateFormatterState.swift); Sources/Foundation/CGFloat.swift, for the
   structure CGFloat, its conformances and how it is encoded
   (ThirdParty/swift-corelibs-foundation/Sources/Foundation/CGFloat.swift);
-  and Sources/CoreFoundation/CFError.c, for the localized description, the
+  Sources/CoreFoundation/CFPropertyList.c, CFBinaryPList.c and
+  CFOldStylePList.c of the same directory, with what they use of
+  CFDate.c, CFNumber.c, CFStringScanner.c, include/ForFoundationOnly.h,
+  CFBuiltinConverters.c, CFStringEncodingDatabase.c and
+  CFStringUtilities.c there, for the property lists that
+  PropertyListSerialization, NSArray and NSDictionary write and read
+  (CFPropertyList.swift, CFPropertyListXML.swift, CFOldStylePList.swift,
+  CFBinaryPList.swift and CFStringEncodingNames.swift of the directory of
+  CGFloat.swift); and Sources/CoreFoundation/CFError.c, for the localized description, the
   failure reason, the recovery suggestion, the description, the lookup of
   keys, the equality and the hash of NSError (CFError.swift of the
   directory of CGFloat.swift). Of branch main as fetched on 2026-12-02:
@@ -182,8 +190,8 @@ THIRD_PARTY_NOTICES.md:
   https://llvm.org/LICENSE.txt; its text is in
   ThirdParty/llvm-project/LICENSE. At tag swift-6.4.3-RELEASE:
   lldb/source/Plugins/Language/ObjC/NSString.cpp and
-  lldb/source/Plugins/Language/ObjC/Cocoa.cpp, for which numbers and
-  strings are held in a tagged pointer (ThirdParty/llvm-project/Sources/
+  lldb/source/Plugins/Language/ObjC/Cocoa.cpp, for which numbers,
+  strings and dates are held in a tagged pointer (ThirdParty/llvm-project/Sources/
   Foundation/TaggedPointerBounds.swift).
 
   Unicode Character Database (UnicodeData.txt,
