@@ -830,6 +830,15 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
     The classes' other members are not declared.
+  - `NSURL` is declared only by name so that the probes of N9 can test a copy with `is NSURL`
+    (`Sources/Foundation/URLComponents/ReferenceClassNames.swift`). The page
+    https://developer.apple.com/documentation/foundation/nsurl lists no `init()` of its own; the
+    class inherits that of `NSObject`
+    (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()), and the
+    override the declaration needs is recorded in `api-docs` as `NSURL.init()` with that page and
+    no compile probe, its body `nashiUnimplemented("NSURL.init()")`. When the area `Foundation/URL`
+    or `Foundation/NSURL` declares the class with its members, this declaration goes and the entry
+    moves to that area.
   - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
     spells the members `initWithName:value:`, `name`, `value`, and `copyWithZone:` is
     `NSCopying`'s; attaching them is the implementer's, where the target's bridge of `String`
