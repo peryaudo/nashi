@@ -1,0 +1,43 @@
+// SPDX-License-Identifier: Apache-2.0
+// N12: add(_:) of a third member of one hash while the first member's isEqual only reads the set's count.
+import Foundation
+import ProbeKit
+
+nonisolated(unsafe) private var holder: NSMutableSet?
+
+/// A member of one hash; the one flagged `remover` acts on the set once when asked `isEqual`.
+private final class Box: NSObject {
+    let v: Int
+    var remover = false
+    var victim: Box?
+    var equalCalls = 0
+    init(_ v: Int) {
+        self.v = v
+        super.init()
+    }
+    override var hash: Int { 7 }
+    override func isEqual(_ object: Any?) -> Bool {
+        equalCalls += 1
+        if remover, let holder { _ = holder.count }
+        guard let o = object as? Box else { return false }
+        return o.v == v
+    }
+}
+
+func probe_Foundation_NSSet_n12_isequal_reads_count(_ r: Recorder) {
+    let a = Box(1), b = Box(2), c = Box(3)
+    let m = NSMutableSet()
+    holder = m
+    m.add(a)
+    m.add(b)
+    a.remover = true
+    a.victim = b
+    a.equalCalls = 0
+    m.add(c)
+    holder = nil
+    r.record("count", m.count)
+    r.record("contains_a", m.contains(a))
+    r.record("contains_b", m.contains(b))
+    r.record("contains_c", m.contains(c))
+    r.record("a_equal_calls_during_add_c_positive", a.equalCalls > 0)
+}

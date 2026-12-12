@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// N12: add(_:) of a third member of one hash while the first member's isEqual removes the second.
+// N12: add(_:) of a third member of one hash while the first member's isEqual removes the second, once.
 import Foundation
 import ProbeKit
 
 nonisolated(unsafe) private var holder: NSMutableSet?
 
-/// A member of one hash; the one flagged `remover` removes `victim` from the set when asked `isEqual`.
+/// A member of one hash; the one flagged `remover` acts on the set once when asked `isEqual`.
 private final class Box: NSObject {
     let v: Int
     var remover = false
@@ -18,7 +18,7 @@ private final class Box: NSObject {
     override var hash: Int { 7 }
     override func isEqual(_ object: Any?) -> Bool {
         equalCalls += 1
-        if remover, let victim { holder?.remove(victim) }
+        if remover, let victim { remover = false; holder?.remove(victim) }
         guard let o = object as? Box else { return false }
         return o.v == v
     }
