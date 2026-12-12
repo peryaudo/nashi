@@ -214,7 +214,7 @@ and the case `formatted(_:)` of `JSONDecoder.DateDecodingStrategy` and its branc
 are compiled under `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`; the
 build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compiles Nashi's
 `DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of both cases
-(ADR-0086, ADR-0091). Nothing else of these files changes for this.
+(ADR-0091, ADR-0092). Nothing else of these files changes for this.
 
 Files changed: `Sources/FoundationEssentials/JSON/JSONEncoder.swift`,
 `Sources/FoundationEssentials/JSON/JSONDecoder.swift`.
@@ -249,7 +249,7 @@ Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
 ### `jsondecoder-framework-build`
 
 What the framework build makes for three things the `Foundation/JSONDecoder` area observes
-(ADR-0089, `docs/spec/Foundation/JSONDecoder.md`, "What Nashi implements"):
+(ADR-0091, `docs/spec/Foundation/JSONDecoder.md`, "What Nashi implements"):
 
 - `Decimal` is the C structure `NSDecimal`, declared in the new header
   `_FoundationCShims/include/decimal_shims.h` (Nashi's, Apache-2.0) with the fields and

@@ -549,9 +549,9 @@ https://developer.apple.com/documentation/foundation/dateformatter and below it 
   (`Sources/Foundation/ValueTypes/Essentials/`) into FoundationEssentials,
   where the enumeration is declared, and by enabling the upstream case and its branch under the
   build flag `NASHI_DATE_FORMATTER` (`ThirdParty/swift-foundation/README.md`, `json-date-formatter`;
-  ADR-0086).
+  ADR-0091, ADR-0092).
   FoundationEssentials is now built after the module ObjectiveC, which it imports for `NSObject`.
-  The case of `JSONDecoder.DateDecodingStrategy` stays out.
+  The case of `JSONDecoder.DateDecodingStrategy` is compiled under the same flag.
 - `string(from:)` hands the pattern, the locale with the calendar's identifier as ICU's keyword
   `calendar`, the time zone's identifier, and the calendar's first weekday and minimum days in
   the first week to ICU's date format (UTS #35 [DFG]); a change made to the formatter after the

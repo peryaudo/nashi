@@ -10,7 +10,7 @@
 //
 // Compiled into FoundationEssentials (Sources/ObjCRuntime/build-frameworks, ESSENTIALS_SOURCES),
 // where the payload of `JSONEncoder.DateEncodingStrategy.formatted(_:)` and
-// `JSONDecoder.DateDecodingStrategy.formatted(_:)` is declared (ADR-0086, ADR-0092).
+// `JSONDecoder.DateDecodingStrategy.formatted(_:)` is declared (ADR-0092).
 
 import ObjectiveC
 import _NashiFormatterTypes

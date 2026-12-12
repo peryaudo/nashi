@@ -785,7 +785,7 @@ CFDateFormatter). What is adapted from it lies in
 `DateFormatter.swift` (the class), `CalendarICUName.swift` (the calendars ICU has) and
 `FormatterCapitalization.swift` (what ICU is given for a context) of
 `Sources/Foundation/ValueTypes/Essentials/`. All are compiled into FoundationEssentials, whose `JSONEncoder` and `JSONDecoder` take the class as the payload
-of `formatted(_:)` (ADR-0086, ADR-0092): it is the one `DateFormatter` of the target. The two
+of `formatted(_:)` (ADR-0092): it is the one `DateFormatter` of the target. The two
 enumerations, `Formatter.Context` and the `NSRange` that `getObjectValue(_:for:range:)` takes
 are the C types of `ThirdParty/swift-foundation/Sources/_FoundationCShims/include/NashiFormatterTypes.h`
 (README `date-formatter-types`), which Foundation's `NSRange.h` includes. The error of a failed

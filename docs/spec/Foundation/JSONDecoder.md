@@ -107,7 +107,7 @@ Since ADR-0091 (2026-12-08) Nashi declares nothing of this area in its own modul
 FoundationEssentials carries the ABI name `Foundation`, Nashi's module declares no type and no
 global whose name a public declaration of FoundationEssentials or FoundationInternationalization
 has. So `Sources/Foundation/JSON/JSONDecoder.swift`, which held a forwarding class with a second
-set of the four strategy enumerations (ADR-0089 (a), now amended), is deleted, and no other file
+set of the four strategy enumerations, is deleted, and no other file
 under `Sources/` declares a `JSONDecoder`, a `JSONDecoder.*` type, or an extension that adds one
 of the 35 entries.
 
@@ -121,9 +121,9 @@ vendored copy, recorded in `ThirdParty/swift-foundation/README.md`:
    `FoundationEssentials/JSON/JSONDecoder.swift` read
    `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`, the flag and the README
    entry `json-date-formatter` that `Foundation/JSONEncoder` added for the encoder's case
-   (ADR-0086); the entry then names both files. The payload type is the `DateFormatter` that the
+   (ADR-0091 (a)); the entry names both files. The payload type is the `DateFormatter` that the
    build compiles into FoundationEssentials from `Sources/Foundation/ValueTypes/Essentials/`
-   (Nashi's, Apache-2.0, ADR-0086), the one `DateFormatter` of the target. Without the case the
+   (Nashi's, Apache-2.0, ADR-0092), the one `DateFormatter` of the target. Without the case the
    enumeration has five cases and source that writes the pattern `.formatted` does not build.
 2. The underlying error of the `dataCorrupted` error for data that is not valid JSON: inside the
    condition it is an `NSError` made from the scanner's error, outside it there is none [SF].
@@ -178,12 +178,12 @@ subclass of the `Formatter` declared beside it; unchecked `Sendable`, which the 
 of a `Sendable` enumeration needs), the four properties the public probes set (`dateFormat`,
 `calendar`, `locale`, `timeZone`), and `date(from:)`, which the branch of point 1 calls.
 `date(from:)` moved there from the branch's `Sources/Foundation/Formatter/DateFormatter.swift`,
-which is removed, with the parse stated under "What Nashi implements" (ADR-0089 (b)), calling
+which is removed, with the parse stated under "What Nashi implements", calling
 ICU by the `swift_` names FoundationEssentials sees (Foundation is no longer compiled with
-`ImportMacroAliases` for it, ADR-0089 as amended); a second `DateFormatter`
+`ImportMacroAliases` for it); a second `DateFormatter`
 declared in Nashi's module would be the same clash as above. Being compiled into
 FoundationEssentials, the parse may name only what that module and the modules it imports
-declare (ICU's date format through `_FoundationICU`, ADR-0086), not a type of Nashi's module
+declare (ICU's date format through `_FoundationICU`, ADR-0092), not a type of Nashi's module
 `Foundation`. `DateFormatter()` is the initializer the class inherits, so
 `date_strategy_set_get_formatted`, `date_formatted_payload_is_same_formatter` and
 `compile_case_DateDecodingStrategy_formatted` need no member of the formatter; the eight probes
@@ -199,7 +199,7 @@ neither declares nor extends.
 
 ## What Nashi implements
 
-Since 2026-12-08 (ADR-0089) the area is listed in `conformance/TARGET_AREAS.txt` and judged
+Since 2026-12-08 the area is listed in `conformance/TARGET_AREAS.txt` and judged
 on the target. It has 470 public probes, each with a golden of the oracle; `make conform
 FILTER=Foundation/JSONDecoder` reports which pass (470 of 470 on 2026-12-08).
 
@@ -213,7 +213,7 @@ FILTER=Foundation/JSONDecoder` reports which pass (470 of 470 on 2026-12-08).
   formatter's `date(from:)` at the time of the decode; no date is `dataCorrupted` at the value's
   path with [SF]'s text (O-F1 to O-F5). The strategy reads back as set, `formatted` with the same
   formatter object. Before ADR-0091 a forwarding class of Nashi's module did this, handing
-  `formatted` on as a `custom` function (ADR-0089 (a), amended).
+  `formatted` on as a `custom` function.
 - Point 2: [SF]'s scanner error becomes the underlying error as a `CocoaError` with the code and
   user info [SFS] gives the framework build's `NSError`. `CocoaError` states that domain and code
   to the runtime, and Nashi's `_getErrorDefaultUserInfo` adds its user info, so the bridged
