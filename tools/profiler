@@ -36,8 +36,9 @@ item's loop, by COMMANDS; harness/land is split into build and test by the "phas
 
 The dispatcher starts the planner through harness/agent-run. The planner row counts every
 nashi-planner session, including Codex sessions without an item and older Claude subagents.
-The console row counts supervisor sessions and their other direct subagents. Both rows cover
-the time since the oldest loop in Totals, or all sessions when there are no loops.
+The console row counts supervisor sessions, their other direct subagents and top-level Claude
+workers without an item, excluding planners. Both rows cover the time since the oldest loop
+in Totals, or all sessions when there are no loops.
 
 A loop is one item: the sessions that harness/agent-run started for it and the commands of its
 flows. Before ADR-0101 a loop was one workflow run: the directory wf_<run> groups its agents (verified on this host), so
@@ -524,7 +525,7 @@ class Profiler:
                     planners.append(a)
                 elif a.role in ("supervisor", "nashi-supervisor"):
                     console.append(a)
-                elif isinstance(a, (CodexAgent, FlowLog)) or len(rel) == 1:
+                elif isinstance(a, (CodexAgent, FlowLog)) or (len(rel) == 1 and a.item):
                     if a.item and a.first and a.role != "unknown-codex":
                         groups.setdefault(a.item, []).append(a)
                 elif "workflows" in rel:

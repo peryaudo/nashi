@@ -185,6 +185,20 @@ class Sources(unittest.TestCase):
         self.assertEqual(data["console"]["by_role"], {"supervisor": 5})
         self.assertEqual(data["planner"]["by_role"], {})
 
+    def test_top_level_claude_worker_without_an_item_counts_in_console(self):
+        write(os.path.join(self.projects, "review.jsonl"), [
+            {"type": "agent-setting", "agentSetting": "nashi-reviewer", "sessionId": "review"},
+            {"type": "user", "timestamp": stamp(10), "message": {"role": "user", "content": "Review the diff."}},
+            {"type": "assistant", "timestamp": stamp(17), "message": {"id": "m1", "model": "claude-opus-5-5",
+                "content": [], "usage": {"input_tokens": 12, "output_tokens": 5}}},
+        ])
+        data = self.data()
+        self.assertEqual(data["loops"], [])
+        self.assertEqual(data["planner"]["by_role"], {})
+        self.assertEqual(data["console"]["by_role"], {"nashi-reviewer": 7})
+        model = data["console"]["models"]["opus"]
+        self.assertEqual((model["requests"], model["input_tokens"], model["output_tokens"]), (1, 12, 5))
+
     def test_planner_and_console_count_separate_sessions_since_the_oldest_recent_loop(self):
         def claude(name, role, start, end, task="Start."):
             path = os.path.join(self.projects, name)
