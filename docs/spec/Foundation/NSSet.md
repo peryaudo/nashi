@@ -13,9 +13,10 @@ Every statement under "Documented behavior" is an own-words summary of the cited
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
 make the open answers differ and the value that tells them apart. The statements that rest on an
 observation are those of "What the oracle's build refused", "Ended the process" and "What the
-first run answered", all from the oracle's first run of this area (the goldens of
-`conformance/goldens/Foundation/NSSet/`); each names the public probes whose goldens it rests
-on. Where the memo names what the oracle found for `Foundation/NSDictionary` or
+first run answered", from the oracle's first run of this area unless a line names a later one
+(the goldens of `conformance/goldens/Foundation/NSSet/`), and the goldens cited under "Not
+probed" and "Construction orders"; each names the public probes whose goldens it rests on.
+Where the memo names what the oracle found for `Foundation/NSDictionary` or
 `Foundation/NSArray`, it says so, and that is a fact about those classes only; for sets it is a
 reason to keep a case apart, not an answer. Where a documented statement and a golden disagree,
 the golden decides, and the statement is then marked so.
@@ -483,6 +484,13 @@ were removed; nothing else of their items depended on them.
   refused, `NSSet` not being convertible to `Set<AnyHashable>` without a forced cast. The form
   with `as!` builds (`k10_union_nsset_forced`), and literals build for the four members
   (`k10_union_literal`, `k10_minus_literal`, `k10_intersect_literal`, `k10_setset_literal`).
+- A2, a later run (2026-12-08). `mutablecopy()`, all in lower case, on an `NSCountedSet` (probes
+  `a2_counted_added{12,13,21}_removed_to{7,3,4}_mutablecopy_order`): refused, the class having no
+  member of that name. It is an error of the probes, not a fact about the API: the member is
+  `mutableCopy()` (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablecopy(),
+  whose address alone is in lower case), which `a2_counted_mutablecopy_7_order` calls on the same
+  class and builds. These probes are corrected by the spelling, not removed; what they ask is
+  open ("Construction orders").
 
 ## Unspecified: confirm with a probe
 
@@ -1312,14 +1320,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   hashing and has no answer that holds between runs.
 - N12. A member whose `hash` or `isEqual(_:)` reads or changes the set that holds it, and how
   often a set sends `hash` to a member (once when it goes in, or again whenever the table
-  grows). No page says either, and the goldens of this area settle only the first: the simulator
-  sends `hash` again to every member when the table grows (the numbers below), so a set that keeps
-  each member's hash and never re-sends it disagrees with the oracle. Whether a set searches again
-  when an `isEqual(_:)` it sent changed the table is unsettled: `n12_isequal_removes_member` has
-  no golden, so no answer for it is stated here and no behavior is asked of an implementation.
-  The second case would be settled by a class whose `isEqual(_:)` removes another member of the
-  same set during `add(_:)`, with the count and the members after; the first, as below.
-  Probes `n12_hash_calls_per_insert` and `n12_isequal_removes_member` are those two.
+  grows). No page says either, and the goldens of this area settle only how often `hash` is
+  sent: the simulator sends it again to every member when the table grows (the numbers below), so
+  a set that keeps each member's hash and never re-sends it disagrees with the oracle. Probes
+  `n12_hash_calls_per_insert` and `n12_hash_calls_every_insert` are those of this case.
   The golden of `n12_hash_calls_per_insert` records, after 1, 13 and 30 distinct members were
   added one by one: the count (1, 13, 30); the `hash` calls of the first member (1, 4, 5), of
   the member just added (1, 2, 1), and of all members added so far (1, 38, 76). So the simulator
@@ -1334,16 +1338,30 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   members 1 to 4, 5 for 5 to 8, 4 for 9 to 13, 3 for 14 to 21, 2 for 22 to 34, 1 for 35 to
   45). It agrees with `n12_hash_calls_per_insert` at 1, 13 and 30. Past 45 inserts no golden
   says when the next such insert comes; no rule is to be fitted to the five
-  (`nashi-implementer.md` R68), and a probe of more inserts is what the area lacks for them. On
-  main, with the toolchain's `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its
-  insert). `n12_isequal_removes_member` still has no golden after the oracle's run of 2026-12-08,
-  and no result names it as ended, quarantined or left out, so the memo states no answer for it. The
-  first records, for the `add(_:)` of the third member only, whether the first member (the remover)
-  was sent `isEqual(_:)`, so a set that never sends it to the first member is told apart from one
-  that does and tolerates the removal. `z3_swift_set_repeated` repeats Z3 over 200 sets of two
-  `NSNull()`; its golden records 0 sets whose count is not 1 and 200 pairs of equal hash values, the
-  kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200
-  sets whose count is not 1, 0 pairs of equal hash values).
+  (`nashi-implementer.md` R68), and a probe of more inserts is what the area lacks for them. On main, with the toolchain's
+  `NSSet`, both `n12_hash_` probes fail (a member gets 2 calls on its insert).
+  Unspecified: confirm with a probe: what a set does when an `isEqual(_:)` it sent during
+  `add(_:)` removes another member of the same set. The probe `n12_isequal_removes_member` asked
+  it and ended the process ("Ended the process"), but in a form that cannot tell why: its member
+  removes the victim every time it is asked, and the victim has the same hash, so the search that
+  `remove(_:)` itself makes may ask the same member again, which removes again, without an end. The
+  corrected probe has the member disarm itself before it calls `remove(_:)`, so that at most one
+  removal is made. With members a, b, c of one hash and distinct values, a and b in the set, a
+  armed to remove b, and c added, it records the count, whether the set contains each of the
+  three, and whether a was sent `isEqual(_:)` during that `add(_:)`. The open answers differ so:
+  a was not asked, and the count is 3 with all three in; a was asked, the removal holds and c goes
+  in (count 2, a and c); a was asked and the count or the membership disagrees with that (b still
+  found, c lost, or a count that does not match the members found); the process ends.
+  Two bounding probes tell the last answer from a fault of the construction: the same set and the
+  same armed member without the last `add(_:)` (one step short of the call; a disarmed before the
+  records are made, so that asking `contains(_:)` removes nothing), and the same `add(_:)` with an
+  `isEqual(_:)` that reads the set's `count` and changes nothing. If the corrected probe ends the
+  process too, it is removed, the two bounding probes stay, and the precondition is that no
+  `isEqual(_:)` a set sends changes that set. Until a golden is cited here no answer is stated and
+  no behavior is asked of an implementation. Every holdout probe of the same construction needs
+  the same correction.
+  `z3_swift_set_repeated` repeats Z3 over 200 sets of two `NSNull()`; its golden records
+  0 sets whose count is not 1 and 200 pairs of equal hash values, the kept branch reported the same on its build; on main, with the toolchain's `NSSet`, it fails (200 sets whose count is not 1, 0 pairs of equal hash values).
 - B14 (settled). An `NSMutableDictionary` member read through `as! Set<AnyHashable>` is a
   Swift `Dictionary` as `base` of its `AnyHashable`, which is also an `NSDictionary`, and it is not
   the original object: the golden of `b14_dictionary_member_base` records `base is [AnyHashable: Any]`
@@ -1426,9 +1444,24 @@ The oracle's run of 2026-12-08 answered the cells that had no golden:
   The goldens, not that rule, are the answer at these counts; holdout probes ask others.
 - `copy()` of a counted set after removals is a counted set in a table sized by its count
   (`a2_counted_added13_removed_to3_copy_order`: 12, 13, 11, the order of 3 buckets, where the
-  source lists 13, 12, 11). `a2_counted_added{12,13,21}_removed_to*_mutablecopy_order` still have
-  no golden after that run, so no answer is stated for `mutableCopy()` of a counted set after
-  removals; the build gives the order of its `copy()`.
+  source lists 13, 12, 11).
+
+Unspecified: confirm with a probe: the order of `mutableCopy()` of a counted set after removals.
+The probes `a2_counted_added{12,13,21}_removed_to{7,3,4}_mutablecopy_order` have no golden because
+they misspelled the member ("What the oracle's build refused"); with `mutableCopy()` they tell the
+open answers apart, since at each of the three counts the goldens of the source and of its
+`copy()` differ:
+
+| Sequence | The source's order (`..._order`) | The order of its `copy()` (`..._copy_order`) |
+|---|---|---|
+| 1 to 12 added, 1 to 5 removed | 11, 9, 7, 12, 10, 8, 6 | 9, 10, 6, 11, 7, 12, 8 |
+| 1 to 13 added, 1 to 10 removed | 13, 12, 11 | 12, 13, 11 |
+| 1 to 21 added, 1 to 17 removed | 18, 19, 20, 21 | 21, 20, 19, 18 |
+
+The order of `copy()` means a table sized by the count, as `copy()` makes; the source's order
+means that the size of the source's table is kept; any other order is a third rule and is stated
+by the golden alone. The build gives the order of `copy()`; that is no answer of the oracle. Every
+holdout probe with the same misspelling needs the same correction.
 
 Not probed: whether a mutable copy of a mutable set that was made with a large capacity, or that
 had members removed, keeps the size of its source's table (the build keeps it, as for `copy()`;
@@ -1449,11 +1482,12 @@ build did) sends no `isEqual(_:)` at all there.
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run
-(`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed; the precondition
-is stated as a property of the receiver and the inputs, and the probes named bound the case. The
-other calls marked "May end the process" did not end it and have goldens: M3 (`m3_remove_absent`,
-`m3_remove_on_empty`), V3 (`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
+Each case below ended the oracle host's process, on the area's first run unless a date is given
+(`nashi-probe-author.md` R64, `nashi-spec-author.md` R66). The probe was removed, N12's excepted, which is corrected;
+the precondition is stated as a property of the receiver and the inputs, and
+the probes named bound the case. The other calls marked "May end the process" did not end it
+and have goldens: M3 (`m3_remove_absent`, `m3_remove_on_empty`), V3
+(`v3_value_forkey_at_count`) and Z9 (`z9_null_value_forkey`).
 
 - C9. `NSMutableSet(capacity: -1)` and `NSCountedSet(capacity: -1)`, each class itself (probes
   `c9_mutableset_capacity_negative` and `c9_countedset_capacity_negative`, removed).
@@ -1472,21 +1506,27 @@ other calls marked "May end the process" did not end it and have goldens: M3 (`m
   with a key its member answers), `v5_value_forkey_unknown_empty` and
   `v5_setvalue_unknown_empty` (the same key on a set with no member to ask), and V1, V2 and V4
   (members that answer every key, `NSDictionary` and `NSMutableDictionary`).
+- N12, the runs of 2026-12-08. `add(_:)` of a third member of one hash to an `NSMutableSet` of two,
+  while the first member's `isEqual(_:)` removes the second from that set whenever it is asked
+  (probe `n12_isequal_removes_member`, both versions of its source). Precondition, as far as it is
+  known: no `isEqual(_:)` sent by a set removes a member of that set each time it is asked. Whether
+  a single removal also ends the process is open, and the corrected probe and its two bounding
+  probes are named under N12 ("Not probed").
 
 ## Probes
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/NSSet/`: 630 files, the 114 compile probes
-  the `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
-  and 516 probes of the items above. Each probe's name begins with the item it observes in lower
+- Public probes are in `conformance/probes/Foundation/NSSet/`: the 114 compile probes the
+  `api-docs` entries name (`compile_<Class>_<member>`, `compile_<Class>_conforms_<protocol>`)
+  and the probes of the items above. Each probe's name begins with the item it observes in lower
   case (`c1_`, `t2_`), each case an item lists has a probe of its own, and every item of
   "Unspecified" has at least one public probe (`nashi-probe-author.md` R59), except the cases the
   oracle's first run answered without a golden: the spellings of K3 and K10 that did not build
   ("What the oracle's build refused") and the calls of C9 and V5 that ended the process ("Ended the
   process"), whose probes were removed. N12 is a "Not probed" item that now has probes
   (`n12_hash_calls_per_insert`, `n12_hash_calls_every_insert`, `n12_isequal_removes_member`), the
-  last without a golden. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
+  last without a golden until it is corrected as N12 says. The four `t2_quoting_` probes and `t2_quoting_beyond_ascii` record the
   one-character domain of T2 whole, one table per probe, keyed by the code point (`U+0041`);
   strings of several units are sampled only, by the `t2_control_` probes, nine of them and twelve more that put three NULs alone, adjacent
   NULs beside text, a raw control beside a carriage return, tab, quote or backslash, a raw
@@ -1497,7 +1537,8 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `z9_null_value_forkey`.
 - The five `v5_` probes bound the V5 calls that ended the process; they were added after the
   first run and have the goldens of the oracle's second run of the area.
-- The holdout, `conformance/holdout/Foundation/NSSet/`, holds 174 files (21.6% of the 804): 37
+- The holdout, `conformance/holdout/Foundation/NSSet/`, held 174 files when its items were last listed
+  here (2026-12-08, before the later probes of N13 and A2): 37
   compile probes that reach a declaration by a direct call with a typed result, or require a
   conformance of a value, and 137 probes of items K2, K4 to K10, C1 to C13, L1 to L8, A1 to A3,
   E1 to E9, Q1 to Q10, W1 to W4, T1, T2, T4 to T8, N12, V1, V2, V4, M1 to M12, B2 to B11, B13, R1, R3,
