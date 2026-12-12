@@ -19,7 +19,7 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
  1. Record every run that ended, from the one JSON line its flow returned (harness/run-flow):
     landed -> tools/next-work --done; stuck -> harness/item park and tools/next-work --stuck;
     waiting-for-oracle -> park, and the item is held for an hour; root-dirty at landing, or no
-    result at all -> park, the item stays queued and is held for five minutes, and after three
+    result for this item -> park, the item stays queued and is held for five minutes, and after three
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
     Nothing is recorded while the planner runs, since both write BACKLOG.md.
  2. Unless paused or short of disk space (less than 10% free): start the first runnable item of
@@ -201,6 +201,9 @@ class Loop:
         if meta.get("flow") == "nightly":
             event("nightly-ended", result=result if isinstance(result, dict) else None)
             return True
+        if isinstance(result, dict) and result.get("item") != item:
+            event("result-mismatch", item=item, result_item=result.get("item"))
+            result = None
         status = result.get("status") if isinstance(result, dict) else None
         reason = str(result.get("reason") or "") if isinstance(result, dict) else "the run ended without a result"
         if status == "landed":

@@ -17,6 +17,8 @@ import sys
 import tempfile
 import time
 import unittest
+from contextlib import contextmanager
+from pathlib import Path
 from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -81,6 +83,20 @@ def scratch_env():
     for key in ("NASHI_RUN_DIR", "NASHI_STATE_DIR", "NASHI_FLOWS_DIR", "NASHI_AGENT_RUN", "NASHI_ITEM"):
         env.pop(key, None)
     return env
+
+
+@contextmanager
+def inherited_run(test):
+    """The enclosing land step has its own run, outside the scratch repository."""
+    with tempfile.TemporaryDirectory() as parent:
+        run = Path(parent)
+        files = {"result.json": b'{"item":"harness/parent","status":"landed"}\n',
+                 "pid": b"12345", "log": b"parent log\n"}
+        for name, data in files.items():
+            (run / name).write_bytes(data)
+        with patch.dict(os.environ, NASHI_RUN_DIR=parent, NASHI_ITEM="harness/parent"):
+            yield
+        test.assertEqual({p.name: p.read_bytes() for p in run.iterdir()}, files)
 
 
 class Scratch(unittest.TestCase):
@@ -246,6 +262,46 @@ class RunFlowTest(Scratch):
 
 
 class DispatchTest(Scratch):
+    def test_direct_and_dispatched_flows_leave_the_inherited_run_untouched(self):
+        with inherited_run(self):
+            result = self.flow("fix", dict(ARGS, id="harness/demo"))
+            self.assertEqual((result["item"], result["status"]), ("harness/demo", "landed"))
+            run = Path(self.root, "harness/state/runs/harness_demo")
+            self.assertEqual(json.loads((run / "result.json").read_bytes()), result)
+            self.assertTrue((run / "log").read_bytes())
+            self.assertGreater(int((run / "pid").read_text()), 0)
+            self.assertTrue(list(run.glob("*.out")))
+            self.start()
+            ended = self.wait_for(lambda e: e["event"] == "item-ended")
+            self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
+            self.wait_for(lambda e: e["event"] == "planner-ended")
+            self.stop()
+        self.assertEqual([c["nashi_item"] for c in self.calls()], ["harness/demo", "harness/demo", ITEM, ITEM, None])
+
+    def test_another_items_landing_counts_as_a_run_without_a_result(self):
+        foreign = {"item": "harness/demo", "status": "landed", "forPlanner": {"item": "harness/demo"}}
+        write(os.path.join(self.root, "harness/run-flow"), """#!/bin/sh
+set -e
+harness/item start Foundation/Demo
+echo '%s' > "$NASHI_RUN_DIR/result.json"
+""" % json.dumps(foreign), 0o755)
+        git(self.root, "commit", "-q", "-am", "a driver returning another item's result")
+        self.start()
+        first = self.wait_for(lambda e: e["event"] == "item-ended")
+        self.assertEqual(first["status"], "requeued")
+        self.assertIn(LINE, self.backlog().splitlines())
+        self.wait_for(lambda e: e["event"] == "item-ended" and e["status"] == "stuck")
+        self.stop()
+        events = self.events()
+        self.assertEqual([(e["item"], e["result_item"]) for e in events if e["event"] == "result-mismatch"],
+                         [(ITEM, foreign["item"])] * 3)
+        self.assertEqual([e["status"] for e in events if e["event"] == "item-ended"], ["requeued", "requeued", "stuck"])
+        reason = "3 runs in a row ended without landing or a verdict, the last with: the run ended without a result"
+        self.assertIn(LINE.replace("[ ]", "[!]") + " -- stuck: " + reason, self.backlog().splitlines())
+        self.assertFalse(os.path.exists(os.path.join(self.root, ".worktrees/Foundation_Demo")))
+        self.assertEqual(git(self.root, "branch", "--list", "item/Foundation_Demo").strip(), "item/Foundation_Demo")
+        self.assertFalse(os.path.exists(os.path.join(self.root, "harness/state/dispatch/inbox.jsonl")))
+
     def test_an_item_is_started_landed_and_its_line_deleted(self):
         self.start()
         ended = self.wait_for(lambda e: e["event"] == "item-ended")
@@ -367,14 +423,26 @@ class AgentRunTest(unittest.TestCase):
     def run_it(self, *argv, env=None, stdin=""):
         home = os.path.join(self.root, "home")
         os.makedirs(home, exist_ok=True)
-        base = {k: v for k, v in os.environ.items() if k != "NASHI_CODEX_SANDBOX"}
+        base = scratch_env()
+        base.pop("NASHI_CODEX_SANDBOX", None)
         return subprocess.run([os.path.join(self.root, "harness/agent-run"), *argv], input=stdin, capture_output=True, text=True,
-                              env=dict(base, HOME=home, **(env or {})), timeout=60)
+                              env=dict(base, HOME=home, NASHI_RUN_DIR=self.root, **(env or {})), timeout=60)
 
     def command(self, *argv, env=None):
         ran = self.run_it(*argv, "--print-command", env=env)
         self.assertEqual(ran.returncode, 0, ran.stderr)
         return json.loads(ran.stdout)
+
+    def test_an_agent_step_leaves_the_inherited_run_untouched(self):
+        write(os.path.join(self.root, "claude"), """#!/bin/sh
+echo '{"result":"reviewed"}'
+""", 0o755)
+        with inherited_run(self):
+            ran = self.run_it("reviewer", stdin="Review.", env={"PATH": self.root + os.pathsep + os.environ["PATH"]})
+            self.assertEqual(ran.returncode, 0, ran.stderr)
+            self.assertEqual(json.loads(ran.stdout), "reviewed")
+        step = json.loads(Path(self.root, "steps.jsonl").read_bytes())
+        self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
 
     def test_a_claude_role_is_a_session_of_its_definition_that_starts_no_agent(self):
         shown = self.command("reviewer", "--schema", '{"type": "object"}')
