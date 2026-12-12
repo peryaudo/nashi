@@ -131,22 +131,26 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   for the conversion between Data and NSData (Sources/Foundation/Data/
   NSData.swift).
 
-Data adapted into Nashi's own files under Sources/:
+Data and code adapted into files under ThirdParty/ucd/ and ThirdParty/icu/:
   Unicode Character Database (UnicodeData.txt,
   https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt; the
   mappings taken are equal to those of version 15.0.0), Copyright Unicode,
   Inc. Unicode License V3 (Unicode-3.0), whose copyright and permission
   notice, as https://www.unicode.org/license.txt states it, is reproduced
   in full below. The <wide> and <narrow> decomposition mappings of U+FF00
-  to U+FFEF in Sources/Foundation/String/StringWidthTable.swift.
+  to U+FFEF in ThirdParty/ucd/Sources/Foundation/
+  HalfwidthFullwidthForms.swift.
 
   ICU of Apple (https://github.com/apple-oss-distributions/ICU), tag
   ICU-76142.2, Copyright Unicode, Inc. and others, under the same Unicode
   License V3 (Unicode-3.0) reproduced below.
   icu/icu4c/source/i18n/hinducal.cpp, hinducal.h, astro.cpp, astro.h,
   calendar.cpp and unicode/calendar.h, for the Hindu calendars
-  (Sources/Foundation/Calendar/Internationalization/HinduAstronomy.swift,
-  HinduCalendars.swift and HinduCalendarEngine.swift).
+  (ThirdParty/icu/Sources/FoundationInternationalization/
+  HinduAstronomy.swift, HinduCalendars.swift and
+  HinduCalendarEngine.swift). These files also state Copyright (C)
+  1996-2023, International Business Machines Corporation and others; the
+  ICU License for versions up to 57.1 is in ThirdParty/icu/LICENSE.
 
   ----------------------------------------------------------------------
   UNICODE LICENSE V3

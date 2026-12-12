@@ -82,8 +82,8 @@ opens ICU's Chinese calendar and formats with its symbols.
 `_CalendarICU` makes its `ucal_*` calls on a calendar engine instead of a UCalendar: the
 toolchain's UCalendar for every identifier but the nine Hindu ones, which the toolchain's ICU
 computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
-(`Sources/Foundation/Calendar/Internationalization/`, compiled into this module by
-`Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
+(`ThirdParty/icu/`, behind the engine of `Sources/Foundation/Calendar/Internationalization/`,
+both compiled into this module by `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
 creations, and the UCalendar handed to the daylight-saving search change.
 `FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 

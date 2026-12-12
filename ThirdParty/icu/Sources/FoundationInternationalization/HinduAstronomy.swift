@@ -1,26 +1,21 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unicode-3.0
+// © 2016 and later: Unicode, Inc. and others.
+// License & terms of use: http://www.unicode.org/copyright.html
+// Copyright (C) 1996-2012, International Business Machines Corporation and others.
+// All Rights Reserved.
+//
 // The astronomy of the Hindu calendars of iOS, adapted from apple-oss-distributions/ICU at the tag
-// ICU-76142.2 (`icu/icu4c/source/i18n/astro.cpp` and `astro.h`, the functions of
-// CalendarAstronomer that `hinducal.cpp` calls, with their tables). The source is
-// Copyright Unicode, Inc. and others, under the Unicode License V3; the record is in
-// THIRD_PARTY_NOTICES.md. Every computation is the source's, with the C conversions it makes
-// (a double stored in an int32_t is truncated toward zero, an int divided by an int is an int).
+// ICU-76142.2: `icu/icu4c/source/i18n/astro.cpp` and `icu/icu4c/source/i18n/astro.h`.
+// Changed by Nashi: only the functions of CalendarAstronomer that the Hindu calendars call, with
+// their constants and tables, written in Swift with other names. Every computation is the source's,
+// with the C conversions it makes (a double stored in an int32_t is truncated toward zero, an int
+// divided by an int is an int).
 
 #if canImport(Glibc)
 import Glibc
 #elseif canImport(Darwin)
 import Darwin
 #endif
-
-/// A double stored in an `int32_t`, as the C sources do: truncated toward zero; NaN is 0 and a
-/// value out of range saturates, as the conversion instruction of arm64 gives.
-@inline(__always)
-func _hinduInt32(_ value: Double) -> Int {
-    if value.isNaN { return 0 }
-    if value >= 2147483647.0 { return Int(Int32.max) }
-    if value <= -2147483648.0 { return Int(Int32.min) }
-    return Int(value)
-}
 
 enum _HinduAstronomy {
     static let epochYear = -1132959                 // HINDU_EPOCH_YEAR

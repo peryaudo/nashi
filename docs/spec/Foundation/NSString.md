@@ -284,7 +284,8 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   `String.init(_:)`; and the representation of a string object inside `AnyHashable` (D72).
   The work of the members is in the files beside it: `StringEncodings.swift` with
   `StringEncodingTables.swift` (the bytes of Mac OS Roman from A3, the lossy ASCII
-  spellings from A5), `StringComparison.swift` with `StringWidthTable.swift`,
+  spellings from A5), `StringComparison.swift` with `StringWidth.swift`
+  (its table is `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`),
   `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
   that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
   `StringPaths.swift`.

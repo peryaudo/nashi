@@ -288,6 +288,47 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: broken.out.appendingPathComponent("flags.json").path))
     }
 
+    /// The code derived from other projects is compiled into the module its directory names: that
+    /// of ThirdParty/icu into FoundationInternationalization, where Nashi's own sources and it use
+    /// each other, and that of ThirdParty/ucd into Foundation.
+    func testDerivedCodeIsCompiledIntoTheModuleItsDirectoryNames() throws {
+        let stand = try StandIn(name: "derived")
+        try "func nashiSupport() -> Int { 40 }\npublic func derivedInternational() -> Int { derivedRule() }\n"
+            .write(to: stand.foundation.appendingPathComponent("Calendar/Internationalization/Support.swift"), atomically: true, encoding: .utf8)
+        try "func derivedRule() -> Int { nashiSupport() + 2 }\n".write(to: stand.derivedInternational, atomically: true, encoding: .utf8)
+        try "let derivedTable: [UInt16] = [5, 6, 7]\n".write(to: stand.derivedFoundation, atomically: true, encoding: .utf8)
+        try "public func derivedEntry() -> UInt16 { derivedTable[2] }\n"
+            .write(to: stand.foundation.appendingPathComponent("Root/Entry.swift"), atomically: true, encoding: .utf8)
+        try stand.build()
+        XCTAssertEqual(try clientAnswer(of: stand.out, printing: "derivedInternational(), derivedEntry()", in: stand.top), "42 7\n")
+    }
+
+    /// What lies below the sources of a directory of derived code and is compiled into nothing
+    /// fails the build with its name, and so does a directory that is not there; nothing is built.
+    func testDerivedCodeThatIsCompiledIntoNothingFailsTheBuild() throws {
+        let stand = try StandIn(name: "derived-unused")
+        let sources = stand.thirdParty.appendingPathComponent("ucd/Sources")
+        func refused(_ said: String, line: UInt = #line) throws {
+            let ended = try stand.run()
+            XCTAssertEqual(ended.status, 1, ended.everything, line: line)
+            XCTAssertTrue(ended.errors.contains(said), ended.errors, line: line)
+            XCTAssertFalse(FileManager.default.fileExists(atPath: stand.out.path), line: line)
+        }
+        for name in ["Foundation/Table.m", "Elsewhere/Table.swift", "Table.swift", "Foundation.swift"] {
+            let file = sources.appendingPathComponent(name)
+            try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try "\n".write(to: file, atomically: true, encoding: .utf8)
+            try refused("\(file.path) is no *.swift file below the directory of a module")
+            try FileManager.default.removeItem(at: file)
+        }
+        let linked = sources.appendingPathComponent("Foundation/Linked.swift")
+        try FileManager.default.createSymbolicLink(at: linked, withDestinationURL: stand.derivedFoundation)
+        try refused("Linked.swift is neither a regular file nor a directory")
+        try FileManager.default.removeItem(at: linked)
+        try FileManager.default.removeItem(at: sources)
+        try refused("\(sources.path): No such file or directory")
+    }
+
     /// ICU comes from the official toolchain of the pinned release: with a swiftc that is not
     /// its compiler there is no build and no directory (status 3).
     func testWithoutTheOfficialToolchainThereIsNoBuild() throws {
@@ -352,6 +393,8 @@ private final class StandIn {
     var foundation: URL { top.appendingPathComponent("foundation") }
     var out: URL { top.appendingPathComponent("out") }
     var essentials: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/FoundationEssentials/Inner/Essential.swift") }
+    var derivedInternational: URL { thirdParty.appendingPathComponent("icu/Sources/FoundationInternationalization/Rules.swift") }
+    var derivedFoundation: URL { thirdParty.appendingPathComponent("ucd/Sources/Foundation/Table.swift") }
     var shimHeader: URL { thirdParty.appendingPathComponent("swift-foundation/Sources/_FoundationCShims/include/three.h") }
 
     init(name: String) throws {
@@ -366,6 +409,8 @@ private final class StandIn {
             (sources.appendingPathComponent("FoundationEssentials/Other.swift"), "public func other() -> Int { essential() }\n"),
             (sources.appendingPathComponent("FoundationInternationalization/International.swift"),
              "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
+            (derivedInternational, "let derivedRuleCount = 1\n"),
+            (derivedFoundation, "let derivedTableCount = 1\n"),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
             // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
             // four bytes of the version: the pointer is to the whole tuple, as one to its first element

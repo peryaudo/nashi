@@ -74,8 +74,8 @@ their headers.
 ## Code and data adapted into Nashi's own files
 
 None of this is built or linked: it is source of Apple's official OSS and data of the Unicode
-Character Database that files under `Sources/` were written from (PROMPT.md §2.2 items 7 and 8,
-§2.3a). Each row of kind `adapted` above is one source; the lines
+Character Database that files under `Sources/` and `ThirdParty/` were written from (PROMPT.md
+§2.2 items 7 and 8, §2.3a). Each row of kind `adapted` above is one source; the lines
 below, which `tools/license-check` reads, name each Nashi file that holds an adaptation, the
 row it is adapted from, and the files of that source it was written from. Each such file
 carries Nashi's SPDX line and names, in its comments, the source and those files; `NOTICE`
@@ -114,10 +114,10 @@ a vendored kind holds recorded adaptations only. `tools/license-check` states th
 - `Sources/Foundation/Data/NSData.swift`: adapted from swift-foundation (Data+Bridging): `Sources/FoundationEssentials/Data/Data+Bridging.swift`
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: adapted from llvm-project (LLDB): `lldb/source/Plugins/Language/ObjC/NSString.cpp`, `lldb/source/Plugins/Language/ObjC/Cocoa.cpp`
 - `Sources/Foundation/String/StringPaths.swift`: adapted from swift-foundation (String+Path): `Sources/FoundationEssentials/String/String+Path.swift`
-- `Sources/Foundation/String/StringWidthTable.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
-- `Sources/Foundation/Calendar/Internationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
-- `Sources/Foundation/Calendar/Internationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
-- `Sources/Foundation/Calendar/Internationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
+- `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
+- `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
+- `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
+- `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
 
 - `Sources/Foundation/Array/Array.swift`: cites without adapting: `swiftlang/swift`
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation`
@@ -223,17 +223,20 @@ of characters a path extension may not hold from
 
 Unicode Character Database, `UnicodeData.txt`, Unicode-3.0, Copyright Unicode, Inc.;
 https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt, described by
-https://www.unicode.org/reports/tr44/. `Sources/Foundation/String/StringWidthTable.swift` holds
+https://www.unicode.org/reports/tr44/.
+`ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift` (compiled into `Foundation`) holds
 the `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, 240 entries, equal to
 those of version 15.0.0 of the database; it serves the option `widthInsensitive` of comparing
 and searching. The copyright and permission notice of Unicode License V3, which the license
 requires to appear with copies of the data or in associated documentation, is reproduced in
-full in `NOTICE`.
+full in `NOTICE` and is `ThirdParty/ucd/LICENSE`.
 
 ICU of Apple, tag ICU-76142.2, Unicode-3.0, Copyright Unicode, Inc. and others;
 https://github.com/apple-oss-distributions/ICU. The three files
-`Sources/Foundation/Calendar/Internationalization/Hindu*.swift` are written from its
+`ThirdParty/icu/Sources/FoundationInternationalization/Hindu*.swift` are written from its
 `icu/icu4c/source/i18n/hinducal.cpp`, `astro.cpp` and `calendar.cpp` (the tags ICU-76133,
 ICU-76142.2 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp`); they are compiled
 into `FoundationInternationalization` (`Sources/ObjCRuntime/build-frameworks`). The same
-Unicode License V3 notice in `NOTICE` covers them.
+Unicode License V3 notice in `NOTICE` covers them; `ThirdParty/icu/LICENSE` is the license file of
+that tag, with the earlier ICU License of International Business Machines Corporation and others,
+whose copyright the upstream files also state.

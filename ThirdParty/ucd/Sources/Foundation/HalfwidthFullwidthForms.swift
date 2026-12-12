@@ -1,11 +1,12 @@
-// SPDX-License-Identifier: Apache-2.0
-// The compatibility decompositions of the halfwidth and fullwidth forms U+FF00 to U+FFEF, from
-// the Unicode Character Database (UnicodeData.txt, the mappings tagged <wide> and <narrow>;
-// https://www.unicode.org/reports/tr44/). Zero stands for a character without one.
-// The data is Unicode's, Copyright Unicode, Inc., under the Unicode License V3; the record is
-// in THIRD_PARTY_NOTICES.md.
+// SPDX-License-Identifier: Unicode-3.0
+// Copyright © 1991-2026 Unicode, Inc.
+//
+// The compatibility decompositions of the halfwidth and fullwidth forms U+FF00 to U+FFEF, adapted
+// from the Unicode Character Database, version 15.0.0: the mappings of `UnicodeData.txt` tagged
+// <wide> and <narrow> (https://www.unicode.org/reports/tr44/). Changed by Nashi: of that file only
+// these mappings, as a Swift array that U+FF00 begins; zero stands for a character without one.
 
-private let narrowForms: [UInt16] = [
+let narrowForms: [UInt16] = [
     0x0000, 0x0021, 0x0022, 0x0023, 0x0024, 0x0025, 0x0026, 0x0027, 0x0028, 0x0029, 0x002A, 0x002B,
     0x002C, 0x002D, 0x002E, 0x002F, 0x0030, 0x0031, 0x0032, 0x0033, 0x0034, 0x0035, 0x0036, 0x0037,
     0x0038, 0x0039, 0x003A, 0x003B, 0x003C, 0x003D, 0x003E, 0x003F, 0x0040, 0x0041, 0x0042, 0x0043,
@@ -27,11 +28,3 @@ private let narrowForms: [UInt16] = [
     0x0000, 0x0000, 0x3161, 0x3162, 0x3163, 0x0000, 0x0000, 0x0000, 0x00A2, 0x00A3, 0x00AC, 0x00AF,
     0x00A6, 0x00A5, 0x20A9, 0x0000, 0x2502, 0x2190, 0x2191, 0x2192, 0x2193, 0x25A0, 0x25CB, 0x0000,
 ]
-
-/// The character a halfwidth or fullwidth form stands for, or the character itself.
-func narrowForm(_ scalar: UInt32) -> UInt32 {
-    guard scalar >= 0xFF00 && scalar <= 0xFFEF, narrowForms[Int(scalar - 0xFF00)] != 0 else {
-        return scalar
-    }
-    return UInt32(narrowForms[Int(scalar - 0xFF00)])
-}

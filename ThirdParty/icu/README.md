@@ -1,0 +1,29 @@
+# ICU in Nashi
+
+Code adapted from Apple's ICU at the tag `VERSION` names. Nothing here is a copy of an upstream
+file: each source is written in Swift from the C++ files it names, says what Nashi changed, and is
+under the license of ICU. `LICENSE` is `icu/LICENSE` of the tag, unchanged: the Unicode License V3
+(Unicode-3.0), with the ICU License of the versions up to 57.1 and the notices of components of
+ICU that are not here. `THIRD_PARTY_NOTICES.md` records each file and its upstream files.
+
+`Sources/ObjCRuntime/build-frameworks` compiles `Sources/<Module>/` into the module of that name,
+together with Nashi's own sources of it.
+
+## What was taken
+
+The nine Hindu calendars of iOS, which the ICU of the Swift toolchain computes otherwise
+(ADR-0083). In `Sources/FoundationInternationalization/`, from `icu/icu4c/source/i18n/`:
+
+- `HinduAstronomy.swift`, from `astro.cpp` and `astro.h`: the functions of `CalendarAstronomer`
+  the Hindu calendars call, their constants, and the tables of month starts and day corrections;
+- `HinduCalendars.swift`, from `hinducal.cpp` and `hinducal.h`: the rules of each calendar and the
+  tables of month starts of the solar ones;
+- `HinduCalendarEngine.swift`, from `calendar.cpp`, `hinducal.cpp` and `unicode/calendar.h`: the
+  machinery of `Calendar` that turns the rules into fields and instants.
+
+## What is Nashi's own
+
+In `Sources/Foundation/Calendar/Internationalization/`: `HinduSupport.swift`, which the files here
+use (the conversion of a double to an `int32_t`, and the time zone, week data and weekend), and
+`CalendarEngine.swift`, which `_CalendarICU` of swift-foundation drives and which uses the files
+here.

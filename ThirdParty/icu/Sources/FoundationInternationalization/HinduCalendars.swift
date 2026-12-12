@@ -1,10 +1,15 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unicode-3.0
+// © 2016 and later: Unicode, Inc. and others.
+// License & terms of use: http://www.unicode.org/copyright.html
+// Copyright (C) 2007-2023, International Business Machines Corporation and others.
+// All Rights Reserved.
+//
 // The rules of the nine Hindu calendars of iOS (bangla, gujarati, kannada, malayalam, marathi,
-// odia, tamil, telugu, vikram), adapted from apple-oss-distributions/ICU at the tag ICU-76142.2
-// (`icu/icu4c/source/i18n/hinducal.cpp` and `hinducal.h`: the conversions between a day and a
-// Hindu date, the month starts, the limits, the regional offsets and the tables of month
-// starts). The source is Copyright Unicode, Inc. and others, under the Unicode License V3; the
-// record is in THIRD_PARTY_NOTICES.md. A "julian day" here is ICU's (2440588 is 1970-01-01).
+// odia, tamil, telugu, vikram), adapted from apple-oss-distributions/ICU at the tag ICU-76142.2:
+// `icu/icu4c/source/i18n/hinducal.cpp` and `icu/icu4c/source/i18n/hinducal.h` (the conversions
+// between a day and a Hindu date, the month starts, the regional offsets and the tables of month
+// starts). Changed by Nashi: written in Swift, with one structure of rules in
+// place of a class for each calendar. A "julian day" here is ICU's (2440588 is 1970-01-01).
 
 #if canImport(Glibc)
 import Glibc

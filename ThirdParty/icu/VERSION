@@ -1,0 +1,4 @@
+repository: https://github.com/apple-oss-distributions/ICU
+tag: ICU-76142.2
+commit: 9e80977766f830c93e3cdae3d5628997e1a61b63
+tree: 3e3e879eb8734ab474221fec32f29320907b8f54

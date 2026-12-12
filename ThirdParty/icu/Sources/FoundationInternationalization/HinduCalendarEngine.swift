@@ -1,15 +1,18 @@
-// SPDX-License-Identifier: Apache-2.0
+// SPDX-License-Identifier: Unicode-3.0
+// © 2016 and later: Unicode, Inc. and others.
+// License & terms of use: http://www.unicode.org/copyright.html
+// Copyright (C) 1997-2016, 2007-2023, International Business Machines Corporation and others.
+// All Rights Reserved.
+//
 // The ICU calendar of the nine Hindu identifiers, as the ICU of iOS computes it: the generic
 // machinery of ICU's Calendar (fields with their stamps, the resolution of fields to a julian
 // day, the time fields, the week fields, add, roll, the field difference and the actual
 // limits) with the overrides of the Hindu calendars, adapted from apple-oss-distributions/ICU at
-// the tag ICU-76142.2 (`icu/icu4c/source/i18n/calendar.cpp`, `hinducal.cpp`, and
-// `icu/icu4c/source/i18n/unicode/calendar.h`). The source is Copyright Unicode, Inc. and others,
-// under the Unicode License V3; the record is in THIRD_PARTY_NOTICES.md. The toolchain's ICU
-// has no such calendars and exports no C++ class to derive them from, so _CalendarICU drives
-// this engine through the same ucal_* calls it gives ICU (CalendarEngine.swift). The time
-// zone, the week data of the locale and the weekend are those of a Gregorian ICU calendar of the
-// same zone and locale, which ICU's Calendar asks of the same zone and locale data.
+// the tag ICU-76142.2: `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`
+// and `icu/icu4c/source/i18n/unicode/calendar.h`. Changed by Nashi: written in Swift as one
+// structure for the nine calendars; the time zone, the week data of the locale and the weekend,
+// which ICU's Calendar asks of its zone and locale data, come from the _HinduZoneCalendar of
+// Sources/Foundation/Calendar/Internationalization/HinduSupport.swift.
 
 internal import _FoundationICU
 
@@ -19,8 +22,6 @@ import Glibc
 import Darwin
 #endif
 
-/// The field index of the repeated-day flag in the ICU of iOS, which the toolchain's ICU lacks.
-let _nashiRepeatedDayField: Int32 = 24
 private let fieldCount = 25
 
 private let kUnset = 0
@@ -84,53 +85,6 @@ private let hinduDatePrecedence: ResolutionTable = [
 private let monthPrecedence: ResolutionTable = [[[F.month], [F.ordinalMonth]]]
 private let dowPrecedence: ResolutionTable = [[[F.dayOfWeek], [F.dowLocal]]]
 private let yearPrecedence: ResolutionTable = [[[F.year], [F.extendedYear], [F.yearWOY, F.weekOfYear]]]
-
-/// The zone, week data and weekend of the calendar: a Gregorian ICU calendar of the same zone
-/// and locale. Each use sets all the state it reads.
-final class _HinduZoneCalendar {
-    let ucalendar: UnsafeMutablePointer<UCalendar?>
-
-    init(_ ucalendar: UnsafeMutablePointer<UCalendar?>) {
-        self.ucalendar = ucalendar
-    }
-
-    deinit {
-        ucal_close(ucalendar)
-    }
-
-    /// TimeZone::getOffset(millis, false, raw, dst).
-    func offsets(at millis: Double, _ status: inout UErrorCode) -> (raw: Int, dst: Int) {
-        ucal_setMillis(ucalendar, millis, &status)
-        let raw = ucal_get(ucalendar, UCAL_ZONE_OFFSET, &status)
-        let dst = ucal_get(ucalendar, UCAL_DST_OFFSET, &status)
-        return (Int(raw), Int(dst))
-    }
-
-    /// The instant of a wall time, `millis` (the julian day's midnight in milliseconds) plus
-    /// `millisInDay`, as Calendar::computeTime finds it for a lenient calendar whose repeated
-    /// and skipped wall times are UCAL_WALLTIME_LAST.
-    func instant(julianDay: Int, millisInDay: Double, _ status: inout UErrorCode) -> Double {
-        let carried = floor(millisInDay / oneDay)
-        let day = julianDay + Int(carried)
-        let inDay = millisInDay - carried * oneDay
-        ucal_clear(ucalendar)
-        ucal_set(ucalendar, UCAL_JULIAN_DAY, Int32(truncatingIfNeeded: day))
-        ucal_set(ucalendar, UCAL_MILLISECONDS_IN_DAY, Int32(inDay))
-        return ucal_getMillis(ucalendar, &status)
-    }
-
-    func isWeekend(_ date: UDate, _ status: inout UErrorCode) -> Bool {
-        ucal_isWeekend(ucalendar, date, &status).boolValue
-    }
-
-    func attribute(_ attribute: UCalendarAttribute) -> Int {
-        Int(ucal_getAttribute(ucalendar, attribute))
-    }
-
-    func setAttribute(_ attribute: UCalendarAttribute, _ value: Int32) {
-        ucal_setAttribute(ucalendar, attribute, value)
-    }
-}
 
 /// The state of an ICU Calendar of a Hindu calendar; a copy is ICU's clone().
 struct _HinduICUCalendar {

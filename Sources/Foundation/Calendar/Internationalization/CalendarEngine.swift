@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The calendar that _CalendarICU (swift-foundation, Calendar_ICU.swift) drives: ICU's own for
-// every identifier the toolchain's ICU computes as iOS does, the Hindu engine
-// (HinduCalendarEngine.swift) for the nine Hindu identifiers it does not. _CalendarICU makes the
+// every identifier the toolchain's ICU computes as iOS does, the Hindu engine (ThirdParty/icu,
+// HinduCalendarEngine.swift) for the nine Hindu identifiers it does not. _CalendarICU makes the
 // same ucal_* calls on either: the overloads below take the engine in place of the UCalendar.
 // These files are compiled into FoundationInternationalization (Sources/ObjCRuntime/build-frameworks),
 // whose package-internal declarations they use.
@@ -16,6 +16,9 @@ internal import _FoundationICU
 /// The repeated-day field of the ICU of iOS; the toolchain's ICU has 24 fields and no such one.
 let UCAL_IS_REPEATED_DAY = UCalendarDateFields(rawValue: 24)
 #endif
+
+/// The field index of the repeated-day flag in the ICU of iOS, which the toolchain's ICU lacks.
+let _nashiRepeatedDayField: Int32 = 24
 
 protocol _UCalendarEngine: AnyObject {
     /// The UCalendar whose time zone is the calendar's, for the transitions of the zone.
