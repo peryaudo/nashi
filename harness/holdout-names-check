@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/holdout-names-check [--tree]: which files name a holdout probe (PROMPT.md §7.4, ADR-0097 (c)).
+
+A lint of `make check`: fails when a line the change adds to a file outside conformance/holdout/
+and conformance/goldens/_holdout/ names a holdout probe, by the definition of
+harness/holdout_names.py, with the probes of this worktree. The change is what differs between the
+merge base of HEAD with main and the working tree, with the files git neither tracks nor ignores;
+a renamed file is a new one, all of whose lines are added. A symbolic link holds one line, its
+target.
+
+Prints a line `<path>: <area>[, <area>...]` for each such file and never the name: that, with the
+line number, goes to conformance/holdout/.holdout-names-change.txt. A path that itself names a
+probe is not printed either. A quoted path whose area the holdout does not have is said to be of no
+area. Exits 0 when no line names a probe, 1 when one does, 2, printing why to stderr, when the
+check could not run.
+
+--tree, for the planner, reads every line of every file git lists (tracked, or untracked and not
+ignored) outside the two directories, prints `<count of such lines> <path>: <areas>` for each file
+with such a line and then the number of files read (the count of every other one is 0), writes
+conformance/holdout/.holdout-names-tree.txt, and exits 0, or 2 as above.
+
+Each run removes the file an earlier run of its mode left, so one that is there is the last run's.
+"""
+import ast
+import os
+import re
+import stat
+import subprocess
+import sys
+
+from holdout_names import HOLDOUT, HoldoutNames, fail
+
+SEALED = [HOLDOUT, os.path.join("conformance", "goldens", "_holdout")]
+PATHSPECS = ["--", "."] + [":(top,exclude,literal)" + path for path in SEALED]
+HUNK = re.compile(rb"@@ -\d+(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+HEADERS = (b"diff --git ", b"index ", b"old mode ", b"new mode ", b"new file mode ", b"deleted file mode ", b"--- ")
+
+
+def git(top, command, *args):
+    ran = subprocess.run(["git", "-C", top, "-c", "core.quotePath=true", command, *args], stdin=subprocess.DEVNULL, capture_output=True)
+    if ran.returncode != 0:
+        fail("git %s ended with status %d" % (command, ran.returncode))
+    return ran.stdout
+
+
+def paths(top, *options):
+    return [os.fsdecode(path) for path in git(top, "ls-files", "-z", *options, *PATHSPECS).split(b"\0") if path]
+
+
+def shown(names, path):
+    """The path as it may be printed: not at all when it names a probe."""
+    if names.named(path):
+        return "a path that itself names a holdout probe"
+    return path if path.isascii() and path.isprintable() else ascii(path)
+
+
+def lines_of(names, top, path):
+    """[(number, line)] of a file of the working tree; none of a tracked file that was deleted."""
+    full = os.path.join(top, path)
+    try:
+        mode = os.lstat(full).st_mode
+        if stat.S_ISLNK(mode):
+            data = os.fsencode(os.readlink(full))
+        elif stat.S_ISREG(mode):
+            with open(full, "rb") as f:
+                data = f.read()
+        else:
+            fail("neither a regular file nor a symbolic link: %s" % shown(names, path))
+    except (FileNotFoundError, NotADirectoryError):
+        return []
+    except OSError as error:
+        fail("cannot read %s: %s" % (shown(names, path), error.strerror))
+    return list(enumerate(data.split(b"\n"), 1))
+
+
+def added_lines(patch):
+    """{path: [(number, line)]} of the lines a patch of git without context adds."""
+    added, path, lines, i = {}, None, patch.split(b"\n"), 0
+    while i < len(lines):
+        line = lines[i]
+        i += 1
+        hunk = HUNK.match(line)
+        if hunk:
+            removed, first, count = (int(n) if n is not None else 1 for n in hunk.groups())
+            for sign, number in ((b"-", removed), (b"+", count)):
+                body = lines[i:i + number]
+                if len(body) != number or not all(text.startswith(sign) for text in body):
+                    fail("git diff answered a hunk of another length than its header says")
+                if sign == b"+" and body:
+                    added.setdefault(path, []).extend((first + n, text[1:]) for n, text in enumerate(body))
+                i += number
+                if i < len(lines) and lines[i].startswith(b"\\ "):
+                    i += 1
+        elif line.startswith(b"+++ "):
+            name = line[4:]
+            # Between quotes git writes the escapes of C, which those of a Python bytes literal include.
+            name = ast.literal_eval("b" + name.decode("ascii")) if name.startswith(b'"') else name.removesuffix(b"\t")
+            path = os.fsdecode(name.removeprefix(b"b/"))
+        elif line and not line.startswith(HEADERS):
+            fail("git diff answered a line this check does not know")
+    return added
+
+
+def change(names, top):
+    """(path, [(number, line)]) of each file the change adds a line to."""
+    base = git(top, "merge-base", "main", "HEAD").decode("ascii").strip()
+    added = added_lines(git(top, "diff", "--text", "--unified=0", "--inter-hunk-context=0", "--no-color", "--no-ext-diff",
+                            "--no-textconv", "--no-renames", "--no-relative", "--submodule=short", "--diff-filter=d",
+                            "--src-prefix=a/", "--dst-prefix=b/", base, *PATHSPECS))
+    for path in paths(top, "--others", "--exclude-standard"):
+        added[path] = lines_of(names, top, path)
+    return sorted(added.items())
+
+
+def tree(names, top):
+    """(path, [(number, line)]) of each file git lists, read when it is asked for."""
+    for path in sorted(set(paths(top, "--cached", "--others", "--exclude-standard"))):
+        yield path, lines_of(names, top, path)
+
+
+def holding(names, lines):
+    """(number, named) of each line that names a probe. The lines are read at once first: few files
+    hold a name, and no name or quoted path spans two lines."""
+    if not names.named(b"\n".join(line for _, line in lines).decode("utf-8", "replace")):
+        return []
+    read = ((number, names.named(line.decode("utf-8", "replace"))) for number, line in lines)
+    return [(number, named) for number, named in read if named]
+
+
+def main(argv):
+    if argv not in ([], ["--tree"]):
+        fail("usage: harness/holdout-names-check [--tree]")
+    top = subprocess.run(["git", "rev-parse", "--show-toplevel"], capture_output=True)
+    if top.returncode != 0:
+        fail("not in a worktree")
+    top = os.fsdecode(top.stdout.removesuffix(b"\n"))
+    names = HoldoutNames(top)
+    report = os.path.join(HOLDOUT, ".holdout-names-tree.txt" if argv else ".holdout-names-change.txt")
+    if os.path.lexists(os.path.join(top, report)):
+        os.remove(os.path.join(top, report))
+    read, held, details = 0, 0, []
+    for path, lines in tree(names, top) if argv else change(names, top):
+        read += 1
+        found = holding(names, lines)
+        if not found:
+            continue
+        held += 1
+        areas = sorted({area for _, named in found for which in named.values() for area in which or {"no area of the holdout"}})
+        print("%s%s: %s" % ("%d " % len(found) if argv else "", shown(names, path), ", ".join(areas)))
+        details += ["%s:%d: %s" % (ascii(path), number, ", ".join(map(ascii, sorted(named)))) for number, named in found]
+    if details:
+        with open(os.path.join(top, report), "x", encoding="ascii") as f:
+            f.write("\n".join(details) + "\n")
+    print("holdout-names-check: %d of the %d files %s name a holdout probe%s" % (
+        held, read, "git lists" if argv else "the change adds lines to", "; which, and where: " + report if held else ""))
+    return 1 if held and not argv else 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except OSError as error:
+        fail("cannot run: %s" % error.strerror)

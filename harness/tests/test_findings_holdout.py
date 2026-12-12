@@ -168,6 +168,7 @@ class Scratch(unittest.TestCase):
         self.root = os.path.realpath(self.tmp.name)
         os.makedirs(os.path.join(self.root, "harness"))
         shutil.copy2(SCRIPT, os.path.join(self.root, "harness", "findings-holdout"))
+        shutil.copy2(os.path.join(HARNESS, "holdout_names.py"), os.path.join(self.root, "harness", "holdout_names.py"))
         self.wt = os.path.join(self.root, ".worktrees", "Foundation_NSSet")
         os.makedirs(self.wt)
         git(self.wt, "init", "-q", "-b", "main")

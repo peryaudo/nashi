@@ -6,6 +6,8 @@ apps/*/src/
 oracle/results/
 oracle/cache/
 harness/state/
+# What harness/holdout-names-check found, which names holdout probes.
+/conformance/holdout/.holdout-names-*.txt
 *.pyc
 __pycache__/
 # Image bodies never go into git (PROMPT.md §7.8); self-made fixtures are the only exception.
