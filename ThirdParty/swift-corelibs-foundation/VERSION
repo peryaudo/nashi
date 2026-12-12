@@ -1,0 +1,4 @@
+repository: https://github.com/swiftlang/swift-corelibs-foundation
+tag: swift-6.4.3-RELEASE
+commit: 8ddfb630bbb581f71fba5960a821dbbd9215a70e
+tree: cc82529067b1b46767f944b147d0efb8daf4072c

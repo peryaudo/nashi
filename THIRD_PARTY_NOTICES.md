@@ -25,7 +25,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-foundation | swift-6.4.3-RELEASE | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/swiftlang/swift-foundation | The value types of the module `Foundation` (`Data`, `Date`, `URL`, `Locale`, `TimeZone`, `Calendar`, `JSONEncoder` and the rest; PROMPT.md §6.1, §2.2 item 8, ADR-0041): the sources of `FoundationEssentials`, `FoundationInternationalization` and `_FoundationCShims` at commit 5fa10afe2b806f979c8a888e8bdeef0b321bf33c, the commit of `toolchain/PINS.json`, built for the Nashi target by `Sources/ObjCRuntime/build-frameworks` as shared libraries of their own; what was taken, the files changed and the files Nashi added there under its own Apache-2.0 are recorded in `ThirdParty/swift-foundation/README.md`; `NOTICE.txt` there names the code upstream derived from others, and two files carry a license of their own, listed below |
 | swift-collections | 1.1.6 | Apache-2.0 WITH Swift-exception | vendored-apple-oss | https://github.com/apple/swift-collections | The collections `FoundationEssentials` is built on (the rope of `AttributedString`, ordered collections, the deque), as the one module `_FoundationCollections`, upstream's build for the toolchain; the sources of four modules at commit c11818f3cae0780656baa430b49e7f163f08dffd, the commit of `toolchain/PINS.json`, unchanged (`ThirdParty/swift-collections/README.md`); built by `Sources/ObjCRuntime/build-frameworks` as a shared library of its own |
 | swift-foundation-icu | as shipped in swift-toolchain 6.4.3 (swift-foundation-icu swift-6.4.3-RELEASE) | Unicode-3.0 | toolchain | The toolchain's `usr/lib/swift/linux/lib_FoundationICU.so` and `usr/lib/swift/_foundation_unicode` (upstream https://github.com/swiftlang/swift-foundation-icu) | ICU with its data, which `FoundationInternationalization` needs for locales, calendars, time zones and formatting; `Sources/ObjCRuntime/build-frameworks` copies the library and its headers from the official toolchain of the pinned release beside the libraries it builds, where a Nashi process loads it (PROMPT.md §2.2 item 8, ADR-0041); neither source nor library is in the repository |
-| swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c` and `CFUniChar.c` (ADR-0052) |
+| swift-corelibs-foundation (CFString) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | Comparing, searching, character clusters, case mapping and the hash of `NSString`, from `CFString.c`, `CFUniChar.c` and `CFUnicodeDecomposition.c` (ADR-0099) |
 | swift-corelibs-foundation (CFNumber) | branch `main` as fetched on 2026-12-02 (the source `[CFN]` of `docs/spec/Foundation/NSNumber.md`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The stored type, the conversion to an integer of 128 bits and the hash of `NSNumber`, from `CFNumber.c` and `ForFoundationOnly.h` (ADR-0052) |
 | swift-corelibs-foundation (CFBasicHash) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The numbers of buckets and the capacities of a hash table by the index of its size, and when the table of `NSDictionary` and the set classes grows and shrinks by them, from `CFBasicHash.c` (ADR-0052) |
 | swift-corelibs-foundation (CFDateFormatter) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | The ICU date pattern of the options of `ISO8601DateFormatter`, and how its ICU date format is set up, formats and parses (the locale, the calendar's week rules, the strict parse, the start year 12000 and the two-digit years), from `CFDateFormatter.c` (ADR-0052); how the ICU date format of a `DateFormatter` is set up from its settings, formats, parses (the cleared calendar of a parse, its two-digit start, the default two-digit start and the reading of an ambiguous year), reads its symbols and turns a template into a pattern, from `CFDateFormatter.c`; what the formatter keeps, when it forgets an assigned format and the rule that only whitespace may be left unread, from `Sources/Foundation/DateFormatter.swift`; the cases of `Formatter.Context`, from `Sources/Foundation/Formatter.swift` (ADR-0089, ADR-0092) |
@@ -94,10 +94,10 @@ the source and the whole path of each upstream file, and say "Changed by Nashi";
 has the text of that license and a `README.md` of what was taken. A directory without a row of
 a vendored kind holds recorded adaptations only. `tools/license-check` states the rules in full.
 
-- `Sources/Foundation/String/StringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
-- `Sources/Foundation/String/StringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
-- `Sources/Foundation/String/StringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
-- `Sources/Foundation/Bridge/NSString.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringComparison.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUnicodeDecomposition.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringClusters.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringCase.swift`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c`
+- `ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringHash.m`: adapted from swift-corelibs-foundation (CFString): `Sources/CoreFoundation/CFString.c`
 - `Sources/Foundation/Number/NSNumber.swift`: adapted from swift-corelibs-foundation (CFNumber): `Sources/CoreFoundation/CFNumber.c`, `Sources/CoreFoundation/include/ForFoundationOnly.h`
 - `Sources/Foundation/Bridge/HashTable.m`: adapted from swift-corelibs-foundation (CFBasicHash): `Sources/CoreFoundation/CFBasicHash.c`
 - `Sources/Foundation/Formatter/ISO8601Pattern.swift`: adapted from swift-corelibs-foundation (CFDateFormatter): `Sources/CoreFoundation/CFDateFormatter.c`
@@ -150,18 +150,19 @@ swift-corelibs-foundation, tag swift-6.4.3-RELEASE (commit
 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`), Apache-2.0 WITH
 Swift-exception, Copyright Apple Inc. and the Swift project authors, with the years its files
 state; https://github.com/swiftlang/swift-corelibs-foundation, the files
-`Sources/CoreFoundation/CFString.c` and `Sources/CoreFoundation/CFUniChar.c`. Nothing of it is
-vendored or linked. Adapted from it, rewritten in Swift and Objective-C:
+`Sources/CoreFoundation/CFString.c`, `Sources/CoreFoundation/CFUniChar.c` and
+`Sources/CoreFoundation/CFUnicodeDecomposition.c`. Nothing of it is vendored or linked. Adapted from
+it, rewritten in Swift and Objective-C, in `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`:
 
-* `Sources/Foundation/String/StringComparison.swift`: comparing and searching with options and
-  the folding of a cluster of characters, from `CFStringCompareWithOptionsAndLocale`,
-  `CFStringFindWithOptionsAndLocale` and `__CFStringFoldCharacterClusterAtIndex`.
-* `Sources/Foundation/String/StringClusters.swift`: the range of a composed character sequence,
-  from `CFStringGetRangeOfCharacterClusterAtIndex` and `_CFStringInlineBufferGetComposedRange`.
-* `Sources/Foundation/String/StringCase.swift`: where a word begins when capitalizing and the
+* `CFStringComparison.swift`: comparing and searching with options and the folding of a cluster of
+  characters, from `CFStringCompareWithOptionsAndLocale`, `CFStringFindWithOptionsAndLocale` and
+  `__CFStringFoldCharacterClusterAtIndex`, and the order of its marks, from `CFUniCharPrioritySort`.
+* `CFStringClusters.swift`: the range of a composed character sequence, from
+  `CFStringGetRangeOfCharacterClusterAtIndex` and `_CFStringInlineBufferGetComposedRange`.
+* `CFStringCase.swift`: where a word begins when capitalizing and the
   condition of the final sigma, from `CFStringCapitalize` and
   `CFUniCharGetConditionalCaseMappingFlags`.
-* `Sources/Foundation/Bridge/NSString.m`, the method `hash`: from `__CFStrHashCharacters` and
+* `CFStringHash.m`: the hash of a string, from `__CFStrHashCharacters`, `__CFStrHashEightBit` and
   `CFStringHashNSString`.
 
 swift-corelibs-foundation, branch `main` as fetched on 2026-12-02 (the source `[CFN]` of

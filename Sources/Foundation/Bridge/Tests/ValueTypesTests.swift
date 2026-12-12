@@ -123,7 +123,7 @@ final class ValueTypesTests: XCTestCase {
             var repositories: [Repository]
         }
         let pins = try JSONDecoder().decode(Pins.self, from: Data(contentsOf: repository.appendingPathComponent("toolchain/PINS.json")))
-        for name in ["swift-foundation", "swift-collections"] {
+        for name in ["swift-foundation", "swift-collections", "swift-corelibs-foundation"] {
             let pin = try XCTUnwrap(pins.repositories.first { $0.name == name }, name)
             let version = try String(contentsOf: repository.appendingPathComponent("ThirdParty/\(name)/VERSION"), encoding: .utf8)
             let lines = version.split(separator: "\n").map(String.init)
@@ -290,7 +290,8 @@ final class ValueTypesTests: XCTestCase {
 
     /// The code derived from other projects is compiled into the module its directory names: that
     /// of ThirdParty/icu into FoundationInternationalization, where Nashi's own sources and it use
-    /// each other, and that of ThirdParty/ucd into Foundation.
+    /// each other, and that of ThirdParty/ucd into Foundation, with its Objective-C sources, which
+    /// reach the headers of Foundation's parts.
     func testDerivedCodeIsCompiledIntoTheModuleItsDirectoryNames() throws {
         let stand = try StandIn(name: "derived")
         try "func nashiSupport() -> Int { 40 }\npublic func derivedInternational() -> Int { derivedRule() }\n"
@@ -299,8 +300,20 @@ final class ValueTypesTests: XCTestCase {
         try "let derivedTable: [UInt16] = [5, 6, 7]\n".write(to: stand.derivedFoundation, atomically: true, encoding: .utf8)
         try "public func derivedEntry() -> UInt16 { derivedTable[2] }\n"
             .write(to: stand.foundation.appendingPathComponent("Root/Entry.swift"), atomically: true, encoding: .utf8)
+        try "int stand_derived_one(void);\nint stand_derived_two(void);\n#define STAND_SHARED 30\n"
+            .write(to: stand.foundation.appendingPathComponent("Root/Shared.h"), atomically: true, encoding: .utf8)
+        try "#include <Foundation/Stand.h>\n#include \"Shared.h\"\nint stand_in_unused(void) { return stand_derived_one() + stand_derived_two(); }\n"
+            .write(to: stand.foundation.appendingPathComponent("Root/Stand.m"), atomically: true, encoding: .utf8)
+        // One name in two directories: neither object takes the place of the other.
+        for (file, text) in [("Same.m", "int stand_derived_one(void) { return STAND_SHARED; }\n"), ("Inner/Same.m", "int stand_derived_two(void) { return 4; }\n")] {
+            let source = stand.derivedFoundation.deletingLastPathComponent().appendingPathComponent(file)
+            try FileManager.default.createDirectory(at: source.deletingLastPathComponent(), withIntermediateDirectories: true)
+            try ("#include \"Root/Shared.h\"\n" + text).write(to: source, atomically: true, encoding: .utf8)
+        }
+        try "__attribute__((visibility(\"default\"))) int stand_in_unused(void);\n"
+            .write(to: stand.foundation.appendingPathComponent("Root/include/Foundation/Stand.h"), atomically: true, encoding: .utf8)
         try stand.build()
-        XCTAssertEqual(try clientAnswer(of: stand.out, printing: "derivedInternational(), derivedEntry()", in: stand.top), "42 7\n")
+        XCTAssertEqual(try clientAnswer(of: stand.out, printing: "derivedInternational(), derivedEntry(), stand_in_unused()", in: stand.top), "42 7 34\n")
     }
 
     /// What lies below the sources of a directory of derived code and is compiled into nothing
@@ -314,7 +327,7 @@ final class ValueTypesTests: XCTestCase {
             XCTAssertTrue(ended.errors.contains(said), ended.errors, line: line)
             XCTAssertFalse(FileManager.default.fileExists(atPath: stand.out.path), line: line)
         }
-        for name in ["Foundation/Table.m", "Elsewhere/Table.swift", "Table.swift", "Foundation.swift"] {
+        for name in ["Foundation/Table.c", "Foundation/Table.h", "FoundationInternationalization/Table.m", "Elsewhere/Table.m", "Elsewhere/Table.swift", "Table.swift", "Foundation.swift"] {
             let file = sources.appendingPathComponent(name)
             try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
             try "\n".write(to: file, atomically: true, encoding: .utf8)
@@ -411,6 +424,7 @@ private final class StandIn {
              "import FoundationEssentials\npublic func international() -> Int { essential() * 2 }\n"),
             (derivedInternational, "let derivedRuleCount = 1\n"),
             (derivedFoundation, "let derivedTableCount = 1\n"),
+            (thirdParty.appendingPathComponent("swift-corelibs-foundation/Sources/Foundation/Text.swift"), "let derivedTextCount = 1\n"),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
             // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
             // four bytes of the version: the pointer is to the whole tuple, as one to its first element

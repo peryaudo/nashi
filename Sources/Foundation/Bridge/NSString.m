@@ -126,40 +126,6 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
     return string;
 }
 
-enum { HashedUnits = 96, HashedPart = 32 };
-
-// The hash of a string of `length` units of which `units` holds the ones read: all of them, or,
-// of a string of more than HashedUnits units, the first, the middle and the last HashedPart (the
-// method `hash` of NSString below).
-static NSUInteger hashOfUnits(const unichar *units, NSUInteger length) {
-    NSUInteger count = length <= HashedUnits ? length : HashedUnits;
-    NSUInteger result = length, index = 0;
-    for (; index + 4 <= count; index += 4) {
-        result = result * 67503105U + ((units[index] * 257U + units[index + 1]) * 257U + units[index + 2]) * 257U + units[index + 3];
-    }
-    for (; index < count; index++) {
-        result = result * 257U + units[index];
-    }
-    return result + (result << (length & 31));
-}
-
-NSUInteger _NashiHashOfASCII(const uint8_t *bytes, NSUInteger length) {
-    unichar units[HashedUnits];
-    if (length <= HashedUnits) {
-        for (NSUInteger index = 0; index < length; index++) {
-            units[index] = bytes[index];
-        }
-    } else {
-        NSUInteger middle = (length >> 1) - HashedPart / 2;
-        for (NSUInteger index = 0; index < HashedPart; index++) {
-            units[index] = bytes[index];
-            units[HashedPart + index] = bytes[middle + index];
-            units[2 * HashedPart + index] = bytes[length - HashedPart + index];
-        }
-    }
-    return hashOfUnits(units, length);
-}
-
 @implementation NSString
 
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
@@ -273,24 +239,11 @@ NSUInteger _NashiHashOfASCII(const uint8_t *bytes, NSUInteger length) {
 }
 
 // https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash
-// Equal strings have equal hashes. The value is the one CoreFoundation computes for the code
-// units of a string (__CFStrHashCharacters and CFStringHashNSString in
-// Sources/CoreFoundation/CFString.c of swiftlang/swift-corelibs-foundation): of a string of
-// more than 96 units only the first, the middle and the last 32 are read, which is what the
-// oracle shows (docs/spec/Foundation/NSString.md, A10). The method is adapted from those
-// functions, Copyright Apple Inc. and the Swift project authors, Apache License v2.0 with Runtime
-// Library Exception; the record is in THIRD_PARTY_NOTICES.md.
+// Equal strings have equal hashes: CoreFoundation's hash of the code units, which the oracle shows
+// (docs/spec/Foundation/NSString.md, A10), from ThirdParty/swift-corelibs-foundation
+// (CFStringHash.m).
 - (NSUInteger)hash {
-    unichar units[HashedUnits];
-    NSUInteger length = [self length];
-    if (length <= HashedUnits) {
-        [self getCharacters:units range:(NSRange){0, length}];
-    } else {
-        [self getCharacters:units range:(NSRange){0, HashedPart}];
-        [self getCharacters:units + HashedPart range:(NSRange){(length >> 1) - HashedPart / 2, HashedPart}];
-        [self getCharacters:units + 2 * HashedPart range:(NSRange){length - HashedPart, HashedPart}];
-    }
-    return hashOfUnits(units, length);
+    return _NashiHashOfString(self);
 }
 
 #pragma mark - Members the Swift standard library sends that the header does not declare yet

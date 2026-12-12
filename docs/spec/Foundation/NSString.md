@@ -288,7 +288,10 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   (its table is `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`),
   `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
   that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
-  `StringPaths.swift`.
+  `StringPaths.swift`. What is adapted from Apple's CoreFoundation is in
+  `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`: `CFStringComparison.swift`,
+  `CFStringClusters.swift`, `CFStringCase.swift` (the final sigma, capitalizing) and
+  `CFStringHash.m`, which use what those files of Nashi hold.
 - `Sources/Foundation/String/NSRange.swift`: the six functions and the conformances of
   `NSRange` to `Equatable`, `Hashable`, `CustomStringConvertible`,
   `CustomDebugStringConvertible`, `CustomReflectable`, `Decodable` and `Encodable`.
@@ -2037,7 +2040,7 @@ the item names unless stated.
     1 or 230 orders it. A mark of class 0 after a mark of a higher class moves before it, as
     `CFUniCharPrioritySort` of `CFUnicodeDecomposition.c` (swiftlang/swift-corelibs-foundation)
     sorts every character after the leading ones of class 0; Nashi's ordering does the same
-    (`StringComparison.swift`). Unicode's canonical ordering, which never moves a character
+    (`CFStringComparison.swift`). Unicode's canonical ordering, which never moves a character
     across one of class 0, is not what the target does.
 
 ## Ended the process

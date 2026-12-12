@@ -122,9 +122,11 @@ __attribute__((visibility("hidden")))
 NSUInteger _NashiTableRead(const NashiTable *_Nonnull table, NSUInteger *_Nonnull next, id _Nullable *_Nullable keys,
                            void *_Nullable *_Nullable values, NSUInteger length);
 
-// The hash of a string of `length` bytes of ASCII, the same number as `hash` of an NSString of
-// those characters (NSString.m).
+// The hash of a string, which `hash` of NSString answers, from its object or from `length` bytes of
+// ASCII (CFStringHash.m in ThirdParty/swift-corelibs-foundation).
 __attribute__((visibility("hidden")))
 NSUInteger _NashiHashOfASCII(const uint8_t *_Nonnull bytes, NSUInteger length);
+__attribute__((visibility("hidden")))
+NSUInteger _NashiHashOfString(NSString *_Nonnull string);
 
 #endif

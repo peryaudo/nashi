@@ -53,8 +53,9 @@ Code derived from another project lies in a directory of its own for each source
 repository, <third-party>/<name> for the names of DERIVED_DIRECTORIES, and is compiled into the
 module whose name the directory below its Sources/ carries, together with Nashi's own sources of
 that module: <third-party>/<name>/Sources/<Module>/**/*.swift, where <Module> is Foundation,
-FoundationEssentials or FoundationInternationalization. A file there that is compiled into nothing
-fails the build.
+FoundationEssentials or FoundationInternationalization, and, where it is Foundation, **/*.m, which
+name the headers Foundation's parts share by their path below <foundation>
+(#import "Bridge/Collections.h"). A file there that is compiled into nothing fails the build.
 
 <foundation> is the directory of Foundation's parts, by default Sources/Foundation. With
 --value-types the value types are not built: the modules, the libraries and the C modules of them
@@ -138,7 +139,7 @@ VALUE_TYPE_LIBRARIES = VALUE_TYPE_MODULES + ("_FoundationICU",)
 NASHI_VALUE_TYPE_SOURCES = {"FoundationInternationalization": ("Calendar", "Internationalization")}
 # The directories below <third-party> that hold code derived from another project, one for each
 # source repository, and the modules their sources are compiled into (derived_sources).
-DERIVED_DIRECTORIES = ("icu", "ucd")
+DERIVED_DIRECTORIES = ("icu", "swift-corelibs-foundation", "ucd")
 DERIVED_MODULES = ("Foundation", "FoundationEssentials", "FoundationInternationalization")
 ICU_HEADERS, SHIM_HEADERS = "_foundation_unicode", "_FoundationCShims"
 # Nashi's sources that are compiled into FoundationEssentials (value_type_steps), as directories
@@ -449,8 +450,9 @@ def derived_sources(third_party):
         top = os.path.join(third_party, name, "Sources")
         for relative in tree_files(top):
             module = relative.split(os.sep)[0]
-            if module not in found or not relative.endswith(".swift"):
-                raise Failed("%s is no *.swift file below the directory of a module (%s)" % (os.path.join(top, relative), ", ".join(DERIVED_MODULES)))
+            if module not in found or not relative.endswith((".swift", ".m") if module == "Foundation" else ".swift"):
+                raise Failed("%s is no *.swift file below the directory of a module (%s), nor a *.m file below that of Foundation"
+                             % (os.path.join(top, relative), ", ".join(DERIVED_MODULES)))
             found[module].append(os.path.join(top, relative))
     return found
 
@@ -698,6 +700,11 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
              "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
              "-Xlinker", "--no-undefined", *extra, *sources, "-o", os.path.join(lib, "lib%s.so" % library)], timeout)
 
+    def compiled(source, target, *extra):
+        """The command that compiles an Objective-C or assembly source."""
+        return [clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
+                *extra, "-isystem", include, "-c", source, "-o", target]
+
     def objective_c(directory, prefix):
         """The commands that compile the Objective-C sources of `directory` and its assembly for the
         machine, and the objects they make."""
@@ -705,8 +712,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         commands, made = [], []
         for source in regular_files(directory, ".m") + assembly:
             target = os.path.join(objects, "%s-%s.o" % (prefix, os.path.basename(source)))
-            commands.append([clang, "-target", triple, "-fPIC", "-O2", "-fno-objc-arc", "-fblocks", "-fvisibility=hidden", "-Wall", "-Werror",
-                             "-isystem", include, "-c", source, "-o", target])
+            commands.append(compiled(source, target))
             made.append(target)
         return commands, made
 
@@ -714,7 +720,14 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
         return [Step(lambda command=command: run(command, timeout), 1, after) for command in commands]
 
     runtime_commands, runtime_objects = objective_c(HERE, "ObjectiveC")
-    foundation_swift, foundation_commands, foundation_objects = list(derived["Foundation"]), [], []
+    foundation_swift = [source for source in derived["Foundation"] if source.endswith(".swift")]
+    foundation_commands, foundation_objects = [], []
+    for source in derived["Foundation"]:
+        if source.endswith(".m"):
+            target = os.path.join(objects, "derived", os.path.relpath(source, third_party) + ".o")
+            os.makedirs(os.path.dirname(target), exist_ok=True)
+            foundation_commands.append(compiled(source, target, "-iquote", foundation_sources))
+            foundation_objects.append(target)
     for part in parts(foundation_sources):
         foundation_swift += regular_files(part, ".swift")
         commands, made = objective_c(part, "Foundation-%s" % os.path.basename(part))

@@ -80,10 +80,7 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   (https://github.com/swiftlang/swift-corelibs-foundation),
   Copyright Apple Inc. and the Swift project authors.
   Apache License, Version 2.0, with the Runtime Library Exception
-  (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFString.c
-  and Sources/CoreFoundation/CFUniChar.c at tag swift-6.4.3-RELEASE, for
-  the string comparison, character clusters, case mapping and hash of
-  NSString; Sources/CoreFoundation/CFNumber.c and
+  (Apache-2.0 WITH Swift-exception). Sources/CoreFoundation/CFNumber.c and
   Sources/CoreFoundation/include/ForFoundationOnly.h of branch main as
   fetched on 2026-12-02, for the stored type, the conversion to an
   integer and the hash of NSNumber; Sources/CoreFoundation/CFBasicHash.c
@@ -131,7 +128,21 @@ and data adapted into Nashi's own files" of THIRD_PARTY_NOTICES.md:
   for the conversion between Data and NSData (Sources/Foundation/Data/
   NSData.swift).
 
-Data and code adapted into files under ThirdParty/ucd/ and ThirdParty/icu/:
+Data and code adapted into files under ThirdParty/ucd/, ThirdParty/icu/ and
+ThirdParty/swift-corelibs-foundation/:
+  swift-corelibs-foundation
+  (https://github.com/swiftlang/swift-corelibs-foundation),
+  Copyright Apple Inc. and the Swift project authors, at tag
+  swift-6.4.3-RELEASE. Apache License, Version 2.0, with the Runtime
+  Library Exception (Apache-2.0 WITH Swift-exception); its text is in
+  ThirdParty/swift-corelibs-foundation/LICENSE.
+  Sources/CoreFoundation/CFString.c, Sources/CoreFoundation/CFUniChar.c
+  and Sources/CoreFoundation/CFUnicodeDecomposition.c, for the string
+  comparison, character clusters, case mapping and hash of NSString
+  (ThirdParty/swift-corelibs-foundation/Sources/Foundation/
+  CFStringComparison.swift, CFStringClusters.swift, CFStringCase.swift
+  and CFStringHash.m).
+
   Unicode Character Database (UnicodeData.txt,
   https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt; the
   mappings taken are equal to those of version 15.0.0), Copyright Unicode,
