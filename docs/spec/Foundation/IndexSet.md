@@ -962,7 +962,8 @@ other is the quarantined one (`make conform FILTER=Foundation/IndexSet`, 2026-12
 ## Declarations
 
 `Sources/Foundation/ValueTypes/IndexSet.swift` and, for `IndexSet.Index`, the members that make and
-move a position and the union, `ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`
+move a position, the union and the coding (`Codable` with `init(from:)`, `encode(to:)` and their
+private keys), `ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`
 (adapted from [OvI]) declare the area for the target, where the
 module `Foundation` is Nashi's own and swift-foundation, which it exports, holds no `IndexSet`.
 
@@ -977,5 +978,6 @@ module `Foundation` is Nashi's own and swift-foundation, which it exports, holds
   `docs/spec/Foundation/NSIndexSet.md`, "On the target"). The set's ranges are held in an
   immutable `NSIndexSet`, the object it bridges to; a change makes a new one. The area is listed
   in `conformance/TARGET_AREAS.txt` again, and `compile_conformances_IndexSet` builds there.
-- Every declared member is implemented, written from this memo and the goldens; nothing is
-  adapted from swift-corelibs-foundation. The set is held as its maximal ranges, ascending.
+- Every declared member is implemented. Those of `Sources/` are written from this memo and the
+  goldens; those of `IndexSetMembers.swift` are adapted from [OvI], and nothing is adapted from
+  swift-corelibs-foundation. The set is held as its maximal ranges, ascending.

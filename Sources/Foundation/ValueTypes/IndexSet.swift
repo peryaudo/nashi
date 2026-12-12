@@ -4,8 +4,8 @@
 // the oracle answers of docs/spec/Foundation/IndexSet.md (each symbol's page is in
 // api-docs/Foundation.json). swift-foundation does not hold this type, so the module
 // Foundation declares it itself.
-// IndexSet.Index with the members that make one and move it, the union, the conformance to
-// ReferenceConvertible and the bridge are in
+// IndexSet.Index with the members that make one and move it, the union, the coding, the
+// conformance to ReferenceConvertible and the bridge are in
 // ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift.
 //
 // The set is held as a list of ranges, the one the range view, every index, `first`, `last`,
@@ -17,7 +17,7 @@
 // of the set makes a new one, and every empty set holds the same one
 // (docs/spec/Foundation/NSIndexSet.md, B2, B9).
 
-public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, ExpressibleByArrayLiteral,
+public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, ExpressibleByArrayLiteral,
                         CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable, @unchecked Sendable {
     public typealias Element = Int
     public typealias ArrayLiteralElement = Int
@@ -132,27 +132,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
         self.init()
         for element in elements {
             insert(element)
-        }
-    }
-
-    private enum CodingKeys: String, CodingKey {
-        case indexes
-    }
-
-    private enum RangeCodingKeys: String, CodingKey {
-        case location
-        case length
-    }
-
-    public init(from decoder: any Decoder) throws {
-        self.init()
-        let container = try decoder.container(keyedBy: CodingKeys.self)
-        var list = try container.nestedUnkeyedContainer(forKey: .indexes)
-        while !list.isAtEnd {
-            let item = try list.nestedContainer(keyedBy: RangeCodingKeys.self)
-            let location = try item.decode(Int.self, forKey: .location)
-            let length = try item.decode(Int.self, forKey: .length)
-            insert(integersIn: location..<(location + length))
         }
     }
 
@@ -481,16 +460,6 @@ public struct IndexSet: SetAlgebra, BidirectionalCollection, Hashable, Codable, 
             return false
         }
         return leftWord == rightWord && lhs.wrappingCount == rhs.wrappingCount
-    }
-
-    public func encode(to encoder: any Encoder) throws {
-        var container = encoder.container(keyedBy: CodingKeys.self)
-        var list = container.nestedUnkeyedContainer(forKey: .indexes)
-        for r in ranges {
-            var item = list.nestedContainer(keyedBy: RangeCodingKeys.self)
-            try item.encode(r.lowerBound, forKey: .location)
-            try item.encode(r.count, forKey: .length)
-        }
     }
 
     // Helpers

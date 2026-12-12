@@ -180,7 +180,7 @@ open class NSDate: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
 extension NSDate {
     /// The date in the medium style and the time in the short one (memo, D44).
-    @available(*, deprecated, message: "NSDate.customPlaygroundQuickLook will be removed in a future Swift version")
+    @available(*, deprecated, message: "PlaygroundQuickLook is leaving Swift; this member goes with it")
     @nonobjc
     public var customPlaygroundQuickLook: PlaygroundQuickLook {
         let formatter = DateFormatter()

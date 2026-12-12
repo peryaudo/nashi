@@ -146,7 +146,8 @@ THIRD_PARTY_NOTICES.md:
   (CollectionMembers.swift of the same directory);
   stdlib/public/Darwin/Foundation/IndexSet.swift and
   stdlib/public/Darwin/Foundation/NSIndexSet.swift, for the positions, the
-  union and the bridging of IndexSet and the iterator of NSIndexSet
+  union, the coding and the bridging of IndexSet and the iterator of
+  NSIndexSet
   (IndexSetMembers.swift of the same directory);
   stdlib/public/Darwin/Foundation/NSRange.swift, for the conformances, the
   union and the intersection of NSRange (NSRange.swift of the same

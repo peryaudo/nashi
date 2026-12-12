@@ -4,8 +4,9 @@
 // See https://swift.org/LICENSE.txt for license information
 // See https://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
 //
-// Of IndexSet, the positions (IndexSet.Index and the members that make one and move it), the union
-// and the conversions from and to NSIndexSet; of NSIndexSet, the iterator and the AnyHashable form.
+// Of IndexSet, the positions (IndexSet.Index and the members that make one and move it), the union,
+// the coding with its private keys and the conversions from and to NSIndexSet; of NSIndexSet, the
+// iterator and the AnyHashable form.
 // Adapted from swiftlang/swift, tag swift-5.4-RELEASE: these members of IndexSet and NSIndexSet in
 // `stdlib/public/Darwin/Foundation/IndexSet.swift`, and NSIndexSetIterator with `makeIterator()` in
 // `stdlib/public/Darwin/Foundation/NSIndexSet.swift`. Changed by Nashi: the ranges are read from the
@@ -111,6 +112,39 @@ extension IndexSet {
 
     public mutating func formUnion(_ other: IndexSet) {
         self = union(other)
+    }
+}
+
+extension IndexSet: Codable {
+    private enum CodingKeys: String, CodingKey {
+        case indexes
+    }
+
+    private enum RangeCodingKeys: String, CodingKey {
+        case location
+        case length
+    }
+
+    public init(from decoder: any Decoder) throws {
+        self.init()
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        var list = try container.nestedUnkeyedContainer(forKey: .indexes)
+        while !list.isAtEnd {
+            let item = try list.nestedContainer(keyedBy: RangeCodingKeys.self)
+            let location = try item.decode(Int.self, forKey: .location)
+            let length = try item.decode(Int.self, forKey: .length)
+            insert(integersIn: location..<(location + length))
+        }
+    }
+
+    public func encode(to encoder: any Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        var list = container.nestedUnkeyedContainer(forKey: .indexes)
+        for r in ranges {
+            var item = list.nestedContainer(keyedBy: RangeCodingKeys.self)
+            try item.encode(r.lowerBound, forKey: .location)
+            try item.encode(r.count, forKey: .length)
+        }
     }
 }
 

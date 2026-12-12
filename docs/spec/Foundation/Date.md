@@ -803,7 +803,7 @@ stays a trap:
 | `NSTimeZone.swift` | `NSTimeZone`, a subclass of `NSObject`; `class var default: TimeZone { get set }` | the twenty-five public probes that set the default zone |
 | `../ValueTypes/Essentials/DateFormatter.swift`, `../ValueTypes/Essentials/Formatter.swift` (in FoundationEssentials, where `Foundation/JSONEncoder` puts them) | `Formatter` and `DateFormatter`; `DateFormatter.timeZone` reads `NSTimeZone.default` while no zone is set (A18, A27); the members those files leave undeclared belong to the area `Foundation/DateFormatter` | `nstimezone_default_followed_by_date_formatter`, `nstimezone_default_followed_by_earlier_date_formatter`, `nstimezone_default_followed_by_date_formatter_nil_zone` (the cross-area probes; see "Probes"); the last needs the `timeZone` setter with `nil` |
 | `ThirdParty/swift-foundation/Sources/Foundation/DateBridging.swift`, adapted from [OSS] | `extension Date: ReferenceConvertible` with `ReferenceType = NSDate` and the four bridging members; what an `NSDate` is inside `AnyHashable` | `compile_conforms_reference_convertible` |
-| `DatePlayground.swift` | `customPlaygroundQuickLook`, deprecated with the message [OSS] gives | `compile_customPlaygroundQuickLook` |
+| `DatePlayground.swift` | `customPlaygroundQuickLook`, deprecated with a message of Nashi's own | `compile_customPlaygroundQuickLook` |
 
 Not declared: the conformance of `Date` to the standard library's deprecated
 `_CustomPlaygroundQuickLookable`, which [OSS] states for the framework (`docs/known-gaps.md`);

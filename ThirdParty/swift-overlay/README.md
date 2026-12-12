@@ -34,7 +34,7 @@ It is in `Sources/Foundation/`, from `stdlib/public/Darwin/Foundation/` of upstr
   these classes and `NSEnumerator` as sequences, their mirrors, what each and an `NSString` is inside
   `AnyHashable`, and the `String` of an `NSString`;
 - `IndexSetMembers.swift`, from `IndexSet.swift` and `NSIndexSet.swift`: `IndexSet.Index` with the
-  members that make a position and move it, the union, the conformances of `IndexSet` to
+  members that make a position and move it, the union, the coding, the conformances of `IndexSet` to
   `ReferenceConvertible` and `_ObjectiveCBridgeable`, what an `NSIndexSet` is inside `AnyHashable`,
   and `NSIndexSetIterator`;
 - `NSRange.swift`, from `NSRange.swift`: the conformances of `NSRange`, and `NSUnionRange` and

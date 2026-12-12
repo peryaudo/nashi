@@ -6,7 +6,7 @@ import FoundationEssentials
 internal import NashiRuntime
 
 extension Date {
-    @available(*, deprecated, message: "Date.customPlaygroundQuickLook will be removed in a future Swift version")
+    @available(*, deprecated, message: "PlaygroundQuickLook is leaving Swift; this member goes with it")
     public var customPlaygroundQuickLook: PlaygroundQuickLook {
         nashiUnimplemented("Date.customPlaygroundQuickLook")
     }
