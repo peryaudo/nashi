@@ -327,16 +327,18 @@ Files added: `Sources/Foundation/DataReference.swift`.
 
 ### `path-strings`
 
-What the extension of a path is, the characters it may not hold, and how a component is appended to
-a path, for the path members of `NSString`: `PathStrings.swift` is written from
-`Sources/FoundationEssentials/String/String+Path.swift` (`invalidExtensionScalars`,
-`validatePathExtension(_:)`, `pathExtension`, `_appendingPathComponent(_:)`,
-`_standardizingSlashes`), whose own members are not visible outside their module and which stays as
+The components of a path, the last one and the path without it, its extension and the path without
+it, the characters an extension may not hold, and how a component or an extension is appended, for
+the path members of `NSString`: `PathStrings.swift` is written from
+`Sources/FoundationEssentials/String/String+Path.swift` (`pathComponents`,
+`deletingLastPathComponent()`, `_appendingPathComponent(_:)`, `lastPathComponent`,
+`invalidExtensionScalars`, `deletingPathExtension()`, `validatePathExtension(_:)`,
+`appendingPathExtension(_:)`, `pathExtension`, `_standardizingSlashes`), whose own members are not visible outside their module and which stays as
 upstream has it. It is compiled into `Foundation`, as `DataReference.swift` is, and recorded under the
 row swift-foundation (String+Path).
 
-The other path members are Nashi's own, in `Sources/Foundation/String/StringPaths.swift` of the
-repository.
+`path(withComponents:)` and `isAbsolutePath`, which have no counterpart in that file, are Nashi's
+own, in `Sources/Foundation/String/StringPaths.swift` of the repository.
 
 Files changed: none.
 

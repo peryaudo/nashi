@@ -288,7 +288,7 @@ without a selector is not reachable from Objective-C and a subclass cannot overr
   (its table is `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`),
   `StringClusters.swift`, `StringCase.swift` with `StringCaseTables.swift` (the characters
   that are passed over and the cased letters, from A11 and A29), `StringNumbers.swift`,
-  `StringPaths.swift` (what an extension is and how a component is appended are in
+  `StringPaths.swift` (`path(withComponents:)` and `isAbsolutePath`; the other path members are in
   `ThirdParty/swift-foundation/Sources/Foundation/PathStrings.swift`). What is adapted from Apple's
   CoreFoundation is in
   `ThirdParty/swift-corelibs-foundation/Sources/Foundation/`: `CFStringComparison.swift`,
@@ -325,8 +325,8 @@ Where the rules come from. The oracle's answers decide every case it recorded. B
 beyond them the implementation follows Apple's open sources, which is recorded in each file:
 comparing, searching, the hash, capitalizing and the range of a composed character sequence
 follow `Sources/CoreFoundation/CFString.c` of swiftlang/swift-corelibs-foundation, the path
-members follow `Sources/FoundationEssentials/String/String+Path.swift` of
-swiftlang/swift-foundation, and the properties of characters (categories, case mappings,
+members except `path(withComponents:)` and `isAbsolutePath` follow
+`Sources/FoundationEssentials/String/String+Path.swift` of swiftlang/swift-foundation, and the properties of characters (categories, case mappings,
 canonical decompositions, combining classes, grapheme breaking) are the standard library's
 for the characters version 16.0 of the Unicode Character Database assigns; a later character
 is unassigned (O-U, A32). CoreFoundation reads its own tables of character properties, which are data files of the

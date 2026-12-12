@@ -173,8 +173,10 @@ ThirdParty/swift-foundation/ and ThirdParty/llvm-project/:
   Data converts to and the value taken back from it
   (ThirdParty/swift-foundation/Sources/Foundation/DataReference.swift);
   and Sources/FoundationEssentials/String/String+Path.swift, for the
-  extension of a path, the characters it may not hold, and appending a
-  component (PathStrings.swift of the same directory).
+  components of a path, the last one and the path without it, its
+  extension, the characters that may not hold and the path without it, and
+  appending a component or an extension (PathStrings.swift of the same
+  directory).
 
   llvm-project (https://github.com/swiftlang/llvm-project), part of the
   LLVM Project, Copyright the LLVM Project contributors. Apache License,
