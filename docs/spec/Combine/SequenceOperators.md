@@ -13,7 +13,7 @@ put the elements of two publishers one after the other (`first()`, `first(where:
 page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item names the
 public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/SequenceOperators/`; holdout probes are counted but never named here
-(RULEBOOK R56).
+(PROMPT.md §7.4).
 
 The oracle has run: every public probe named below has a golden under
 `conformance/goldens/Combine/SequenceOperators/` except the three that
@@ -24,7 +24,7 @@ process" and the statement taken from `DECISIONS.md` ADR-0030, that the simulato
 of one `PassthroughSubject` in an order that varies between runs; the answers to the Unspecified
 items are in the goldens, and "Answers of the oracle run" below states, per operator, the ones the
 implementation under `Sources/Combine/` uses, each with a public probe whose golden shows it
-(RULEBOOK R63).
+(R63 of `.claude/agents/nashi-implementer.md`).
 
 ## Sources
 
@@ -285,14 +285,14 @@ it; "and a holdout probe" marks the items whose probe has a sibling in the holdo
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over a
 `PassthroughSubject`. Which of the two sinks the subject serves first varies between runs of the
-simulator (ADR-0030), so these probes record nothing that depends on it (RULEBOOK R65): each sink
-appends to a log of its own, recorded under its own key (`first`, `second`); for the operators
-that take a closure, the lines the closure logs while only the first sink is subscribed are
-recorded in order under a third key, and the lines logged once both are subscribed are recorded
-sorted under a fourth.
+simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+`.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
+own key (`first`, `second`); for the operators that take a closure, the lines the closure logs while
+only the first sink is subscribed are recorded in order under a third key, and the lines logged once
+both are subscribed are recorded sorted under a fourth.
 
-The pages do not say that the process survives the following probes, and RULEBOOK R64 applies to
-any of them that ends the oracle host's process:
+The pages do not say that the process survives the following probes, and R64 of
+`.claude/agents/nashi-probe-author.md` applies to any of them that ends the oracle host's process:
 - the probes of a negative count and of the greatest bounds that still have a golden:
   `drop_first_count_negative_made`, `Drop_init_count_negative_made`,
   `output_at_int_max_minus_two_made`, `Output_init_upper_int_max_made`,
@@ -2415,7 +2415,7 @@ Equality
 What the goldens of the public probes show and the implementation follows. "The battery" means
 the probes named above for the operator; a probe is named when one golden settles the point.
 
-Documented statements the simulator contradicts (RULEBOOK R2):
+Documented statements the simulator contradicts (PROMPT.md §3):
 - [first] says the upstream is asked for an unlimited number once the subscriber requested at
   least one; the simulator asks for it when the subscriber receives its subscription, before any
   request (`first_demand_in_steps`; the same for `last()` and the four closure forms,
@@ -2615,9 +2615,10 @@ No behavior is observed by the holdout alone.
 
 ## Ended the process
 
-Oracle observations of the public probes that ended the oracle host's process (RULEBOOK R64). The
-probes were discarded; the probes named beside each case have goldens and bound it. Where the log
-of the run carried no fatal-error line, none is described.
+Oracle observations of the public probes that ended the oracle host's process (R64 of
+`.claude/agents/nashi-probe-author.md`). The probes were discarded; the probes named beside each
+case have goldens and bound it. Where the log of the run carried no fatal-error line, none is
+described.
 
 1. Making a `Publishers.Output` from a negative position.
    - Calls: `output(at:)`, `output(in:)` with a half-open range, `prefix(_:)`, and
@@ -2748,9 +2749,9 @@ of the run carried no fatal-error line, none is described.
   two elements and an end.
 - A negative position reached another way than the cases of "Ended the process": `output(in:)`
   with a closed or a partial range whose bounds are negative, and a range that is negative and
-  empty. These are reached only by analogy (R64). Inputs that would settle it:
-  `source.output(in: (-2)...(-1))`, `source.output(in: ...(-1))`, `source.output(in: (-1)..<(-1))`,
-  each stopping after the call.
+  empty. These are reached only by analogy (which leaves them not probed). Inputs that would settle
+  it: `source.output(in: (-2)...(-1))`, `source.output(in: ...(-1))`,
+  `source.output(in: (-1)..<(-1))`, each stopping after the call.
 - Whether `last()`, `last(where:)`, and `tryLast(where:)` keep one element or all of them while the
   upstream runs (no public API shows it).
 - A `cancel()` between the result and the first request for `tryFirst(where:)`, `last()`,
@@ -2775,8 +2776,8 @@ of the run carried no fatal-error line, none is described.
 - `!=` of the six `Equatable` types beyond the `_equal_same` and `_equal_different_*` probes, and
   `==` over upstreams whose own `==` has side effects. Inputs that would settle it: an upstream of
   the probe whose `==` logs its operands.
-- Choices the implementation makes where no golden decides (RULEBOOK R62), each the reading that
-  assumes the least:
+- Choices the implementation makes where no golden decides (R62 of
+  `.claude/agents/nashi-implementer.md`), each the reading that assumes the least:
   - `dropFirst(0)` with a subscriber that has requested nothing asks the upstream for nothing when
     it hands over its subscription. Inputs that would settle it: `source.dropFirst(0)` with
     `initial: nil`, recording the events after subscribing.

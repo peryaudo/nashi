@@ -8,7 +8,7 @@ with the `objectWillChange` a conforming class gets without declaring one, and t
 the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 names the public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/Published/`; holdout probes are counted but never named here
-(RULEBOOK R56).
+(PROMPT.md §7.4).
 
 The oracle has run every public probe of this area and each has a golden (commit 8b4e25a5). Each
 Unspecified item below states the answer the goldens give and the public probe that shows it;
@@ -307,8 +307,8 @@ Setting the `$` property
 
 ## Not probed
 
-No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
-R62).
+No golden will decide the cases below. Each names the inputs that would settle it (R62 of
+`.claude/agents/nashi-implementer.md`).
 
 - Thread safety of any member; every probe runs on one thread. What can be recorded is a
   count: two threads each set one published property 1000 times while a subscriber counts, and
@@ -344,7 +344,7 @@ R62).
   discarded in step 5; its item then moves here. The oracle run gave every public probe a
   golden, so none moved.
 - Choices of the implementation that no golden decides, each taken as the least the pages
-  permit (RULEBOOK R62):
+  permit (R62 of `.claude/agents/nashi-implementer.md`):
   - The subscriber of `assign(to:)` cancels a subscription it receives after the property's
     `Published` instance is gone. Settled by a publisher that hands over its subscription only
     after the object was released, with a logging subscription.

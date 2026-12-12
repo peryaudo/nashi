@@ -10,8 +10,8 @@ publishers they return (`Publishers.Collect`, `CollectByCount`, `IgnoreOutput`, 
 `TryContainsWhere`, `AllSatisfy`, `TryAllSatisfy`) (PROMPT.md §7.6 step 2). Every statement is an
 own-words summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do not
 say; each such item names the public probe that asks the oracle. Probe names are relative to
-`conformance/probes/Combine/Reducing/`; holdout probes are counted but never named here (RULEBOOK
-R56).
+`conformance/probes/Combine/Reducing/`; holdout probes are counted but never named here
+(PROMPT.md §7.4).
 
 The oracle has run: every public probe of the area has a golden, except the one under "Ended the
 process". The answer to each Unspecified item is stated under "Answers from the oracle run", with
@@ -301,22 +301,23 @@ has a sibling in the holdout.
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over a
 `PassthroughSubject`. Which of the two sinks the subject serves first varies between runs of the
-simulator (ADR-0030), so these probes record nothing that depends on it (RULEBOOK R65): each sink
-appends to a log of its own, recorded under its own key (`first`, `second`); the lines the closure
-of the operator, or the `<` and `==` of the elements, log while only the first sink is subscribed
-are recorded in order under a third key; and the lines logged once both are subscribed are recorded
-sorted under a fourth, so that the record holds which calls were made for the two sinks together
-and not which sink they were made for first. The order of the calls for one subscriber is what the
-probes over the logging publisher record.
+simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+`.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
+own key (`first`, `second`); the lines the closure of the operator, or the `<` and `==` of the
+elements, log while only the first sink is subscribed are recorded in order under a third key; and
+the lines logged once both are subscribed are recorded sorted under a fourth, so that the record
+holds which calls were made for the two sinks together and not which sink they were made for first.
+The order of the calls for one subscriber is what the probes over the logging publisher record.
 
 Three groups of probes re-enter an operator or hand it an input the pages do not mention, and the
 pages do not say that the process survives them: `<operator>_closure_sends_element` and
 `<operator>_closure_finishes_upstream` (the closure calls the logging publisher, which calls the
 operator again on the same thread before the closure has returned), and the probes of `collect(_:)`
-with a count below one. If the oracle host's process ends in one of them, RULEBOOK R64 applies.
-The probes of the last group bound each other: `collect_by_count_count_zero` (count zero, a request
-of three, no element), `collect_by_count_count_zero_elements` (count zero, an unlimited request, two
-elements), `collect_by_count_count_negative` (negative count, an unlimited request, no element),
+with a count below one. If the oracle host's process ends in one of them, R64 of
+`.claude/agents/nashi-probe-author.md` applies. The probes of the last group bound each other:
+`collect_by_count_count_zero` (count zero, a request of three, no element),
+`collect_by_count_count_zero_elements` (count zero, an unlimited request, two elements),
+`collect_by_count_count_negative` (negative count, an unlimited request, no element),
 `collect_by_count_count_negative_elements` (the same with two elements),
 `collect_by_count_count_negative_no_request` (negative count, no request, no element),
 `collect_by_count_count_negative_request_after_end` and
@@ -2107,7 +2108,8 @@ No behavior is observed by the holdout alone.
 ## Ended the process
 
 One public probe ended the oracle host's process and has no golden; it is discarded (PROMPT.md §7.6
-step 5, RULEBOOK R64) and the three probes named below take its place.
+step 5, R64 of `.claude/agents/nashi-probe-author.md`) and the three probes named below take its
+place.
 
 - Call: `request(_:)` on the subscription that a subscriber of `collect(_:)` received, made by the
   subscriber inside its `receive(subscription:)`.
@@ -2217,8 +2219,9 @@ step 5, RULEBOOK R64) and the three probes named below take its place.
   upstream is still live, and a first request made later than `receive(subscription:)`. Inputs
   that would settle them: `collect_by_count_count_negative` with
   `subscriber.subscription?.request(.max(3))` before the end, and
-  `collect_by_count_count_negative_no_request` with that request before the end. By RULEBOOK R64 these are cases
-  reached by analogy, and the precondition of "Ended the process" is not stated for them.
+  `collect_by_count_count_negative_no_request` with that request before the end. A precondition
+  covers no case reached only by analogy, which stays not probed: these are cases reached by
+  analogy, and the precondition of "Ended the process" is not stated for them.
 - A completion before a subscription when the subscriber requested nothing, and a second
   completion before the subscription. Inputs that would settle it:
   `<operator>_completion_before_subscription` with `initial: nil`, and with

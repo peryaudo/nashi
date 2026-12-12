@@ -872,15 +872,16 @@ and the interaction with another API are these.
 
 ## Probes per item
 
-Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+Written by the probe author from the items above (PROMPT.md §4.4); no statement of a
 behavior above was changed. Probe names are relative to `conformance/probes/Combine/Connectable/`.
-Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
-holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
-holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The probes
-asked for as "last step, alone" record `before`, make that one call, and then record only what the
-call left; each makes one such call. The separate probes M18 and U17 ask for
-(`make_connectable_connect_twice_deliver`, `multicast_connect_twice_deliver`) hand over the
-subscriptions and deliver one element after the second `connect()`, as those items say.
+Each Unspecified item names the public probes whose goldens are to settle it (R59 of
+`.claude/agents/nashi-probe-author.md`); "and a holdout probe" marks an item one of whose named
+public probes has a sibling in the holdout, as the holdout files name it. Holdout probes are counted
+but never named here (PROMPT.md §7.4). The probes asked for as "last step, alone" record `before`,
+make that one call, and then record only what the call left; each makes one such call. The separate
+probes M18 and U17 ask for (`make_connectable_connect_twice_deliver`,
+`multicast_connect_twice_deliver`) hand over the subscriptions and deliver one element after the
+second `connect()`, as those items say.
 
 How the probes realize "Means of observation": every probe that uses them carries in its own source
 the manual upstream (`Source`, whose subscriptions `UpSub` are named `up subscription 0`, `1`, ...
@@ -895,7 +896,8 @@ saw`, `conn saw`, or in the subject's log line; no identifier itself is recorded
 mirror, and playground description of a subscription are recorded only where it conforms to the
 protocol concerned. Where two downstreams are attached, each has its own log under its own key, and
 the shared log and the list of subscribers seen are recorded sorted (`events sorted`, `upstream saw
-sorted`), so that no recorded value depends on which subscriber was served first (RULEBOOK R65).
+sorted`), so that no recorded value depends on which subscriber was served first (R65 of
+`.claude/agents/nashi-probe-author.md`).
 
 - K1: answered by the oracle's build; the probe records only `compiles`:
   `compile_make_connectable_init_failing`.
@@ -1077,14 +1079,14 @@ probes bound ("Ended the process").
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
 the same order with other inputs (elements raised by 100, the other error case, other strings). The
 51 siblings are of 51 different public probes, each named above under its item or its symbol, so no
-behavior is observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the
-items ask for as "last step, alone".
+behavior is observed by the holdout alone (R60 of `.claude/agents/nashi-probe-author.md`). No
+holdout probe makes a call that the items ask for as "last step, alone".
 
 ## Ended the process
 
 Source: the oracle run of 2026-11-28 (cycle 34) of this area. The public probe below ended the
-oracle host's process; it was removed, and the probes named beside it bound the case (RULEBOOK
-R64).
+oracle host's process; it was removed, and the probes named beside it bound the case (R64 of
+`.claude/agents/nashi-probe-author.md`).
 
 - `subscribe(_:)` of `Publishers.Autoconnect` called while that same autoconnect publisher's call
   of its upstream's `connect()` has not returned: the manual connectable, inside the `connect()`

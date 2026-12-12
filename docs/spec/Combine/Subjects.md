@@ -9,7 +9,7 @@ of the cited page, except the one bullet marked "Oracle:", which records where a
 contradicts the page; nothing is quoted. "Unspecified" marks what the pages do not say; each such
 item names the public probe that asks the oracle and states the answer its golden records.
 Probe names are relative to `conformance/probes/Combine/Subjects/`; holdout probes are counted
-but never named here (RULEBOOK R56).
+but never named here (PROMPT.md §7.4).
 
 ## Sources
 
@@ -32,10 +32,10 @@ as the page data the documentation site renders
 The oracle has run the probes of the area, and every public probe has a golden in
 `conformance/goldens/Combine/Subjects/`. Where a golden settles an item the documentation
 leaves open, the item below names the public probe and states its answer, and that golden is
-the source (RULEBOOK R1, R63). Statements about `Subscriptions.empty`, `CombineIdentifier`,
-`AnySubscriber`, and the other `subscribe(_:)` rest on `docs/spec/Combine/Protocols.md`;
-statements about `Just`, `Empty`, `Fail`, `AnyCancellable`, and the sink and assign methods
-rest on `docs/spec/Combine/Sink.md`.
+the source (PROMPT.md §2.1 item 4 and R63 of `.claude/agents/nashi-implementer.md`). Statements
+about `Subscriptions.empty`, `CombineIdentifier`, `AnySubscriber`, and the other `subscribe(_:)`
+rest on `docs/spec/Combine/Protocols.md`; statements about `Just`, `Empty`, `Fail`,
+`AnyCancellable`, and the sink and assign methods rest on `docs/spec/Combine/Sink.md`.
 
 ## Scope
 
@@ -91,7 +91,7 @@ rest on `docs/spec/Combine/Sink.md`.
   (`current_value_value_after_send_after_finished` records 1 after `send(1)`, `.finished`,
   `send(2)`; `current_value_value_after_send_after_failure` records the initial 0), while
   setting `value` after `.finished` still changes it (`current_value_value_set_after_finished`
-  records 1). Nashi does what the simulator does (RULEBOOK R2). Setting `value` after a failure
+  records 1). Nashi does what the simulator does (PROMPT.md §3). Setting `value` after a failure
   is not probed; see "Not probed".
 
 `AnyPublisher` [AnyP]
@@ -440,13 +440,13 @@ in `receive(subscription:)`, a `PassthroughSubject` is sent 1, 2, ... and a
 
 No golden decides the cases below. Where the implementation must still behave some way, the
 case says what it does, which is the reading that assumes the least, and the inputs that would
-settle it (RULEBOOK R62).
+settle it (R62 of `.claude/agents/nashi-implementer.md`).
 
 - Thread safety of any member; every probe runs on one thread. The implementation takes no
   lock. A log of values sent from two threads has no fixed order, so it gives no stable golden
-  (RULEBOOK R19, R20); what can be recorded is a count: two threads each send 1000 values to
-  one subject whose subscriber counts what it receives, and the probe records the count after
-  both threads have joined (2000 if sends are serialized).
+  (R19 and R20 of `.claude/agents/nashi-probe-author.md`); what can be recorded is a count: two
+  threads each send 1000 values to one subject whose subscriber counts what it receives, and the
+  probe records the count after both threads have joined (2000 if sends are serialized).
 - The order in which several subscribers of one subject receive one value, and the order in
   which a subject asks several subscriptions it was sent: no page promises one, so probes with
   two subscribers give each its own log, and `*_two_upstream_subscriptions` records the sorted

@@ -234,10 +234,10 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   value sent to the subject; when the subject is then sent a failure, the process stops.
 - `Output` is the upstream's output; `Failure` is `Never`.
 - `upstream`, `prefix`, `file`, and `line` hold what the initializer was given under those names.
-- Precondition for the implementation (stated by the pages, so not a case of RULEBOOK R64): the
-  upstream of a live subscription delivers `.failure`. No probe sends a failure through
-  `assertNoFailure` while its subscription is live: the pages say the process stops, so such a
-  probe could have no golden.
+- Precondition for the implementation (stated by the pages, so not a case of R64 of
+  `.claude/agents/nashi-probe-author.md`): the upstream of a live subscription delivers `.failure`.
+  No probe sends a failure through `assertNoFailure` while its subscription is live: the pages say
+  the process stops, so such a probe could have no golden.
 
 What the pages state and a probe can record directly:
 - The example of [catch] as written: the sink receives exactly -1 and `.finished`.
@@ -320,8 +320,8 @@ only the vocabulary of the items):
   that a process that ends shows by the last record which call ended it.
 - **Outstanding demand** of a subscriber: everything it requested and returned from
   `receive(_:)`, less the elements delivered to it.
-- RULEBOOK R65: an item with two subscribers gives each its own log and key, and none uses two
-  subscribers of one subject where the order between them could show.
+- R65 of `.claude/agents/nashi-probe-author.md`: an item with two subscribers gives each its own log
+  and key, and none uses two subscribers of one subject where the order between them could show.
 
 A constraint on every probe of `retry`: an upstream that fails again as soon as it is subscribed
 to (a `Fail`, a subject that has already failed, a sequence through a throwing `tryMap`) is used
@@ -330,19 +330,20 @@ a count whose meaning is the question (R12, R13), the upstream is a logging publ
 only when the probe says so, and the probe sends a bounded number of failures; otherwise an
 answer of "without limit" would never return.
 
-The pages do not say that the process survives the following, and RULEBOOK R64 applies to any of
-them that ends the oracle host's process. Earlier runs recorded that `request(.none)` ended the
-process on the subscriptions of `flatMap`, `switchToLatest`, and `Just`, that an element beyond
-the demand and a completion before a subscription ended it for `switchToLatest`, and that a
-limited request ended it for a `collect` with a negative count; before the oracle run none of
-these was known of the four operators here (what the run showed is under "Ended the process"). The calls: `request(.none)` through the subscription the subscriber received
-(C19, T12, R19, A9); an element the subscriber has no outstanding demand for (C8, R8, A5); an
-element or a completion from a publisher that has not handed over a subscription, a second
-subscription, or an event after an end (C20, C21, R20, R21, A10, A11); a negative count of
-`retry` (R13); a failure sent through `assertNoFailure` after `cancel()` or after `.finished`
-(A12); a call back into the operator from inside the subscriber or the closure (C22, R22). Each
-such call is the last step of whatever observes it, is made once, and is the only such call
-there; each item names the nearest inputs the pages or other items cover, which bound it.
+The pages do not say that the process survives the following, and R64 of
+`.claude/agents/nashi-probe-author.md` applies to any of them that ends the oracle host's process.
+Earlier runs recorded that `request(.none)` ended the process on the subscriptions of `flatMap`,
+`switchToLatest`, and `Just`, that an element beyond the demand and a completion before a
+subscription ended it for `switchToLatest`, and that a limited request ended it for a `collect` with
+a negative count; before the oracle run none of these was known of the four operators here (what the
+run showed is under "Ended the process"). The calls: `request(.none)` through the subscription the
+subscriber received (C19, T12, R19, A9); an element the subscriber has no outstanding demand for
+(C8, R8, A5); an element or a completion from a publisher that has not handed over a subscription, a
+second subscription, or an event after an end (C20, C21, R20, R21, A10, A11); a negative count of
+`retry` (R13); a failure sent through `assertNoFailure` after `cancel()` or after `.finished` (A12);
+a call back into the operator from inside the subscriber or the closure (C22, R22). Each such call
+is the last step of whatever observes it, is made once, and is the only such call there; each item
+names the nearest inputs the pages or other items cover, which bound it.
 
 ### catch
 
@@ -903,8 +904,9 @@ assertNoFailure (A1 to A16)
 Source: the oracle run of 2026-11-28 (cycle 31) of this area. Each public probe below ended the
 oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended it
 is the one its prefix does not share with a probe that has a golden. The probes were removed, and
-the probes named beside each case bound it (RULEBOOK R64). "Outstanding demand" is as defined
-under "Unspecified" (requested plus returned from `receive(_:)`, less delivered).
+the probes named beside each case bound it (R64 of `.claude/agents/nashi-probe-author.md`).
+"Outstanding demand" is as defined under "Unspecified" (requested plus returned from `receive(_:)`,
+less delivered).
 
 - catch and tryCatch, `request(.none)`: the subscriber of `up.catch(...)` or `up.tryCatch(...)`
   (a logging upstream that handed over its subscription), having requested `.max(1)`, calls
@@ -982,11 +984,12 @@ under "Unspecified" (requested plus returned from `receive(_:)`, less delivered)
 
 The one end of the process the pages state is the fatal error of `assertNoFailure` when the
 upstream of a live subscription fails ("Documented behavior"). It is a documented precondition
-and not a record in the sense of RULEBOOK R64.
+and not a record in the sense of R64 of `.claude/agents/nashi-probe-author.md`.
 
 ## Not probed
 
-What the items above leave out, with the inputs that would settle each (RULEBOOK R62):
+What the items above leave out, with the inputs that would settle each (R62 of
+`.claude/agents/nashi-implementer.md`):
 
 - The fatal error of `assertNoFailure` itself: that a failure through a live subscription stops
   the process, and the text of the message (the place of `prefix`, `file`, and `line` in it, the
@@ -1029,10 +1032,10 @@ What the items above leave out, with the inputs that would settle each (RULEBOOK
 - More than two replacements in a chain and more than three attempts of a retry with elements in
   each. Inputs: C24 with four `catch` in a row; R5 with `retry(5)`.
 - The states next to the cases of "Ended the process" that no probe reaches and that the stated
-  preconditions cover only by analogy (RULEBOOK R64): an element of the upstream of `catch` or
-  `tryCatch` at zero outstanding demand after some demand was used up, after `cancel()`, or after
-  the failure (inputs: `request(.max(1))`, `up` sends 1, then 2; the same after `cancel()` with
-  nothing requested; after the switch with the demand used up, `up` sends 9); an element of
+  preconditions cover only by analogy (which leaves them not probed): an element of the upstream of
+  `catch` or `tryCatch` at zero outstanding demand after some demand was used up, after `cancel()`,
+  or after the failure (inputs: `request(.max(1))`, `up` sends 1, then 2; the same after `cancel()`
+  with nothing requested; after the switch with the demand used up, `up` sends 9); an element of
   `retry` at zero outstanding demand after `cancel()` (taken: dropped, as with demand), and one
   from a failed attempt while the next one is live or between the failure and the next handover
   (taken: the process ends, as for the current attempt, since the goldens show no attempt told

@@ -8,10 +8,11 @@ Spec memo for the protocols `Publisher`, `Subscriber`, `Subscription`, `Cancella
 quoted. "Unspecified" marks what the pages do not say; an item that the run of 2026-11-25
 answered names the public probe that asked the oracle. Probe names are relative to
 `conformance/probes/Combine/Protocols/`; holdout probes are counted but never named here
-(RULEBOOK R56). The items N1 to N9 and the cases B1 to B13 were written on 2026-12-06, when the
-area was sent back under RULEBOOK R64; their public probes are listed under "Probes": the calls that ended the simulator's
-process are recorded under "Ended the process" with the preconditions P and Q they meet, and
-each call no run had tried was probed instead of being assumed.
+(PROMPT.md §7.4). The items N1 to N9 and the cases B1 to B13 were written on 2026-12-06, when the
+area was sent back under R64 of `.claude/agents/nashi-probe-author.md`; their public probes are
+listed under "Probes": the calls that ended the simulator's process are recorded under "Ended the
+process" with the preconditions P and Q they meet, and each call no run had tried was probed instead
+of being assumed.
 
 ## Sources
 
@@ -115,7 +116,8 @@ Demand [Dem] [Art]
 - [Oracle] contradicts the pages on a result below zero: in eight of these operator forms the
   simulator ends the process where a finite demand would go below zero. The calls, the
   precondition they share, and the cases that bound it are under "Ended the process"; by
-  RULEBOOK R2 the simulator decides, and by R64 it decides for that precondition only.
+  PROMPT.md §3 the simulator decides, and by R64 of `.claude/agents/nashi-implementer.md` it decides
+  for that precondition only.
 - Comparison with an integer (`==`, `!=`, `<`, `<=`, `>`, `>=`, either side): `unlimited` equals
   no integer, is greater than every integer, and no integer is greater than or equal to it;
   otherwise the demand's `max` is compared with the integer.
@@ -330,7 +332,7 @@ every one of its runs, so none of them has a golden. The fault was not in the pr
 each made the one call below and would have recorded the `max` of the result and whether the
 result equals `unlimited` (the probes of `max(_:)` also its `description`). The probes were
 removed. Of the failure nothing is recorded but that the process ended inside the call
-(RULEBOOK R64, R66).
+(R64 of `.claude/agents/nashi-probe-author.md` and R66 of `.claude/agents/nashi-spec-author.md`).
 
 Every case but E9 and E10 is one call of an operator of `Subscribers.Demand`. The receiver is
 the left operand; a demand has no state but its count, so "receiver and state" is that value.
@@ -373,7 +375,7 @@ over all the integers, without wrapping: `n - m` for a finite demand operand wit
   `max(0)` (`demand_max_zero`) and that of `max(Int.max)` contradict nothing.
 - No golden contradicts P: in every golden of a recorded form with a finite receiver `v` is zero
   or more, and a `v` of exactly zero is recorded as `max(0)`.
-- The pages do not state P; they state the opposite or nothing (RULEBOOK R2 decides for the
+- The pages do not state P; they state the opposite or nothing (PROMPT.md §3 decides for the
   simulator). The pages of `-` and `-=` of two demands and of `-=` of an integer say such a
   result becomes `max(0)`; the page of `-` of an integer says a negative demand is possible;
   the pages of `+` of an integer and of `*` say nothing of a result below zero [Dem].
@@ -447,7 +449,7 @@ table above.
 ## Not probed
 
 These stay open; for each the implementation takes the behavior the documentation permits that
-assumes the least (RULEBOOK R62):
+assumes the least (R62 of `.claude/agents/nashi-implementer.md`):
 
 - The message a failure under "Ended the process" prints, which no public API returns.
 - The `debugDescription` and the coding path of the error a failed decoding of a demand
@@ -553,8 +555,9 @@ golden from the oracle's run of the same day.
 `Sources/Combine/` declares every entry of the area, one file per type, and implements each
 one by the behavior above and the goldens; `make conform FILTER=Combine/Protocols` gave 356 of
 356 public probes PASS on 2026-11-25. Choices that no page or probe settles follow; the first
-two were brought up to date after the run of 2026-12-06 of N3 to N9 (RULEBOOK R63), when
-`make conform FILTER=Combine/Protocols` gave 413 of 413 public probes PASS:
+two were brought up to date after the run of 2026-12-06 of N3 to N9 (R63 of
+`.claude/agents/nashi-implementer.md`), when `make conform FILTER=Combine/Protocols` gave 413 of 413
+public probes PASS:
 
 - A demand holds its count as an unsigned integer, with `unlimited` one above `Int.max`, which
   is the number the oracle encoded for it. Decoding reads an unsigned integer and takes any

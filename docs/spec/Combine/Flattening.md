@@ -10,9 +10,10 @@ the open answers differ and the value that tells them apart.
 
 The oracle ran the public probes of this area on 2026-11-28 (cycle 29), and every public probe
 has a golden. The answers the implementation uses are under "Answers of the oracle run", each
-with the public probe whose golden shows it (RULEBOOK R63); the items below keep the questions as
-they were asked. The area ran once before (cycle 28) and was sent back and reverted; what that
-run reported is under "Reported by the run of cycle 28", and the run of cycle 29 bore it out.
+with the public probe whose golden shows it (R63 of `.claude/agents/nashi-implementer.md`); the
+items below keep the questions as they were asked. The area ran once before (cycle 28) and was sent
+back and reverted; what that run reported is under "Reported by the run of cycle 28", and the run of
+cycle 29 bore it out.
 
 ## Sources
 
@@ -222,13 +223,14 @@ only the vocabulary of the items):
   subject, or records only what does not depend on the order (the number of elements, the set of
   them sorted).
 
-The pages do not say that the process survives the following, and RULEBOOK R64 applies to any of
-them that ends the oracle host's process: `maxPublishers` of `.none` (F8); `request(.none)`
-through the subscription the subscriber received (F27, S23); an inner publisher that sends an
-element the subscriber has no demand for (F13, S10); a publisher that sends an element or an end
-before it handed over a subscription, hands over a second subscription, or sends after it ended
-(F28, F29, S24, S25); a call back into the operator from inside the subscriber or the closure
-(F31, S27). Each of these items names the nearest inputs that the pages do cover, which bound it.
+The pages do not say that the process survives the following, and R64 of
+`.claude/agents/nashi-probe-author.md` applies to any of them that ends the oracle host's process:
+`maxPublishers` of `.none` (F8); `request(.none)` through the subscription the subscriber received
+(F27, S23); an inner publisher that sends an element the subscriber has no demand for (F13, S10); a
+publisher that sends an element or an end before it handed over a subscription, hands over a second
+subscription, or sends after it ended (F28, F29, S24, S25); a call back into the operator from
+inside the subscriber or the closure (F31, S27). Each of these items names the nearest inputs that
+the pages do cover, which bound it.
 
 ### Reported by the run of cycle 28
 
@@ -241,11 +243,11 @@ Orders that differed between runs of one probe
 - The order in which flatMap cancels two or more inner publishers that are active at once, by one
   `cancel()` of the subscriber and by one failure of the upstream, did not agree between three
   runs of the same probe. Whatever one event does to several inner publishers of flatMap (cancels
-  them, asks them for more) is therefore recorded as RULEBOOK R65 asks for several subscribers:
-  each inner publisher has a log of its own, recorded under its own key, the upstream and the
-  subscriber have theirs, and no value recorded depends on which inner publisher was served
-  first. This holds for F14 (what each is asked for), F22 with three inner publishers, F23, F24,
-  F26, and F31 wherever two or more are active.
+  them, asks them for more) is therefore recorded as R65 of `.claude/agents/nashi-probe-author.md`
+  asks for several subscribers: each inner publisher has a log of its own, recorded under its own
+  key, the upstream and the subscriber have theirs, and no value recorded depends on which inner
+  publisher was served first. This holds for F14 (what each is asked for), F22 with three inner
+  publishers, F23, F24, F26, and F31 wherever two or more are active.
 - What a single log may still show: the same event with exactly one inner publisher active. The
   order of that one inner publisher's cancellation, the upstream's cancellation, and the
   subscriber's `receive(completion:)` is asked with one inner publisher in one log, and with two
@@ -273,8 +275,9 @@ What follows for the items, whether or not the reports hold again:
   subscriber's outstanding demand, and lets no inner publisher end before it handed over its
   subscription. The inputs of S9, S11, S14, S27, and S28 below are stated that way. An item of
   flatMap that sends without demand (F13 to F16, F19, F24) says so itself.
-- For a call that ends the process again, RULEBOOK R64 asks for the record under "Ended the
-  process" and for the bounding observations; the items name them ("Bounded by").
+- For a call that ends the process again, R64 of `.claude/agents/nashi-probe-author.md` asks for the
+  record under "Ended the process" and for the bounding observations; the items name them ("Bounded
+  by").
 
 ### flatMap
 
@@ -870,11 +873,12 @@ switchToLatest
 
 ## Probes per item
 
-Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+Written by the probe author from the items above (PROMPT.md §4.4); no statement of a
 behavior above was changed. Probe names are relative to `conformance/probes/Combine/Flattening/`.
-Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
-holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
-holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56).
+Each Unspecified item names the public probes whose goldens are to settle it (R59 of
+`.claude/agents/nashi-probe-author.md`); "and a holdout probe" marks an item one of whose named
+public probes has a sibling in the holdout, as the holdout files name it. Holdout probes are counted
+but never named here (PROMPT.md §7.4).
 
 - F1: `flat_map_properties_operator`, `flat_map_properties_init`, `flat_map_made_not_subscribed`.
 - F2: `flat_map_first_calls`, `flat_map_late_upstream_subscription`.
@@ -1003,10 +1007,10 @@ holdout files name it. Holdout probes are counted but never named here (RULEBOOK
 - S34: `switch_to_latest_release_after_finish`, `switch_to_latest_release_after_failure`,
   `switch_to_latest_release_after_cancel`, `switch_to_latest_release_replaced_inner`.
 
-The calls the memo names under RULEBOOK R64 that ended the process in the oracle run (F27, S23
-(a) and (b), S10 (a) and (b), S25 (b) and (c)) have no probe of their own any more; they are
-recorded under "Ended the process". The public probes that bound them and the other R64 items with
-the nearest inputs the pages cover: F8 by
+The calls the memo names under R64 of `.claude/agents/nashi-probe-author.md` that ended the process
+in the oracle run (F27, S23 (a) and (b), S10 (a) and (b), S25 (b) and (c)) have no probe of their
+own any more; they are recorded under "Ended the process". The public probes that bound them and the
+other R64 items with the nearest inputs the pages cover: F8 by
 `prop_FlatMap_maxPublishers_boundary`, `flat_map_upstream_demand_max1`, and
 `flat_map_upstream_beyond_max`; F13 by `flat_map_returned_demand_max1` (`.max(1)` requested, then
 one element); F27 by `flat_map_value_without_demand` and `flat_map_first_calls` (no request, then
@@ -1125,22 +1129,22 @@ initializers, the properties, the aliases, the conformances, and `receive(subscr
 least three public probes besides their compile probe. The probes use the logging publisher and
 subscriber of the vocabulary above, written into each probe; where one publisher is needed in two
 places they use a logging publisher that serves one subscriber at a time, never a subject, and a
-second subscriber logs to a log of its own (RULEBOOK R65).
+second subscriber logs to a log of its own (R65 of `.claude/agents/nashi-probe-author.md`).
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
 the same order with other inputs (each element raised by 100, each element a closure of the probe
 compares with raised by 100, and the other error case); some also take another limit or demand, and
 two of those send one further element that the larger demand covers. The 61 siblings are of 61
 different public probes, each named above under its item, its documented statement, or its symbol,
-so no behavior is observed by the holdout alone (RULEBOOK R60).
+so no behavior is observed by the holdout alone (R60 of `.claude/agents/nashi-probe-author.md`).
 
 ## Ended the process
 
 Source: the oracle run of 2026-11-28 (cycle 29) of this area. Each public probe below ended the
 oracle host's process in every run; the oracle keeps no record of a probe that ends, so the call
 that ended it is the one its prefix does not share with a probe that has a golden. The probes were
-removed, and the probes named beside each case bound it (RULEBOOK R64). The reports of cycle 28
-above are borne out.
+removed, and the probes named beside each case bound it (R64 of
+`.claude/agents/nashi-probe-author.md`). The reports of cycle 28 above are borne out.
 
 - flatMap, `request(.none)`: the subscriber of `up.flatMap(...)` (a logging upstream that has
   handed over its subscription, no element yet), having requested nothing, calls
@@ -1187,7 +1191,8 @@ above are borne out.
 
 ## Not probed
 
-What the items above leave out, with the inputs that would settle each (RULEBOOK R62):
+What the items above leave out, with the inputs that would settle each (R62 of
+`.claude/agents/nashi-implementer.md`):
 
 - Elements, ends, requests, and cancellations from more than one thread at a time. Every item is
   stated for one thread. Inputs: F12 and S8 with the inner publishers sending from two queues.

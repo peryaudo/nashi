@@ -580,13 +580,13 @@ says otherwise.
 
 ## Probes per item
 
-Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+Written by the probe author from the items above (PROMPT.md §4.4); no statement of a
 behavior above was changed. Probe names are relative to `conformance/probes/Combine/Schedulers/`.
-Each Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
-holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
-holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The items
-asked "last step, alone" are the last calls of their probes, after a record `before`, and each probe
-makes one such call.
+Each Unspecified item names the public probes whose goldens are to settle it (R59 of
+`.claude/agents/nashi-probe-author.md`); "and a holdout probe" marks an item one of whose named
+public probes has a sibling in the holdout, as the holdout files name it. Holdout probes are counted
+but never named here (PROMPT.md §7.4). The items asked "last step, alone" are the last calls of
+their probes, after a record `before`, and each probe makes one such call.
 
 - K1: answered by the build of the oracle, not by a golden. Three compile probes passed
   `ImmediateScheduler.shared`, `ImmediateScheduler.shared.now`, and
@@ -1014,13 +1014,13 @@ Unspecified item has at least one public probe ("Probes per item"); every entry 
 least three public probes besides its compile probe. The probes use the scheduler, options, time,
 stride, upstream, and downstream of "Means of observation", written into each probe; where two
 subscribers are attached each has a log of its own, recorded under its own key, and only the number
-of scheduler calls in all is recorded (RULEBOOK R65).
+of scheduler calls in all is recorded (R65 of `.claude/agents/nashi-probe-author.md`).
 
 Every holdout probe is the sibling of one public probe and names it in its header: the same calls in
 the same order with other inputs (elements raised by 100, options 9 in place of 7, the other error
 case, and other dates, intervals, tolerances, counts, and literal values). The 68 siblings are of 68
 different public probes, each named above under its item, its documented statement, or its symbol,
-so no behavior is observed by the holdout alone (RULEBOOK R60).
+so no behavior is observed by the holdout alone (R60 of `.claude/agents/nashi-probe-author.md`).
 
 ## Ended the process
 
@@ -1047,7 +1047,7 @@ S13 in "Probes per item" take their place. The receiver is a value of
 What the goldens of the public probes of 2026-11-28 show, per item, as the implementation uses it.
 "Handed back" is what `receive(_:)` returns to the upstream.
 
-Documented statements the simulator contradicts or narrows (RULEBOOK R2):
+Documented statements the simulator contradicts or narrows (PROMPT.md §3):
 - [Stride] and [Interval] describe the five conversions as turning a count of seconds,
   milliseconds, microseconds, or nanoseconds into a stride. For
   `ImmediateScheduler.SchedulerTimeType.Stride` every one of them gives a stride whose `magnitude`

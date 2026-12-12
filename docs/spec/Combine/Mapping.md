@@ -8,8 +8,8 @@ nine publishers they return (`Publishers.Map`, `TryMap`, `MapError`, `MapKeyPath
 for themselves (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited
 page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item names the
 public probe that asks the oracle. Probe names are relative to
-`conformance/probes/Combine/Mapping/`; holdout probes are counted but never named here (RULEBOOK
-R56).
+`conformance/probes/Combine/Mapping/`; holdout probes are counted but never named here
+(PROMPT.md §7.4).
 
 The oracle has run: 418 of the 420 public probes have a golden. `scan_state_per_subscriber`
 and `try_scan_state_per_subscriber` were quarantined (their runs did not agree) and settle
@@ -963,7 +963,7 @@ behavior of the overloads whose pages have no text.
   `set_failure_type_equal_operator_and_init`.
 
 Documented statements the probes also test, because the simulator decides where the two differ
-(RULEBOOK R2): the example of [replaceNil] prints optionals (`replace_nil_output_type` and
+(PROMPT.md §3): the example of [replaceNil] prints optionals (`replace_nil_output_type` and
 `replace_nil_values` record what is delivered); the example of [scan] cannot show whether the
 initial result is published (`scan_initial_result_not_first`, `scan_values`).
 
@@ -1061,8 +1061,8 @@ Fused overloads, initializers, and properties
 
 ## Not probed
 
-No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
-R62).
+No golden will decide the cases below. Each names the inputs that would settle it (R62 of
+`.claude/agents/nashi-implementer.md`).
 
 - Thread safety of any member; every probe runs on one thread. The implementation takes the
   least: the subscriber of `tryMap` and `tryScan`, which is also the subscription the downstream

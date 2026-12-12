@@ -228,7 +228,7 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
   passes the downstream's requests on to the upstream [byRequest]. The simulator contradicts this:
   the buffer asks the upstream for `unlimited` when the subscription arrives and passes none of the
   downstream's requests on (`buffer_by_request_initial_request`, `buffer_requests_empty_by_request`);
-  the implementation does what the simulator does (R2).
+  the implementation does what the simulator does (PROMPT.md §3).
 - `dropNewest`: with the buffer full, the element that has just arrived is discarded [BScases].
 - `dropOldest`: with the buffer full, the oldest element in the buffer is discarded [BScases].
 - `customError`: with the buffer full, the closure is run to supply an error [BScases]. [article]

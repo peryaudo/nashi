@@ -686,7 +686,7 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
   and the completion were delivered, after `cancel()`, or with demand already outstanding
   (inputs: `request(.max(1))`, the promise called with 7, then `request(.none)`; the same after
   `cancel()`). Taken by analogy with the two cases under "Ended the process": the process ends,
-  on the same precondition (RULEBOOK R64).
+  on the same precondition (R64 of `.claude/agents/nashi-implementer.md`).
 - The values of the four mirror children of a future's subscription: only the labels are
   recorded (F30). Nashi gives the future (or nothing once let go) for `parent` and `subject`, the
   downstream (or nothing), and a Boolean for `hasAnyDemand`. Inputs that would settle it: the
@@ -702,7 +702,8 @@ Source: the oracle run of 2026-11-28 (cycle 35) of this area. Each public probe 
 oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended it
 is the one its prefix does not share with a probe that has a golden (both probes recorded their
 first marker before the call, and nothing of them came back). The probes were removed, and the
-probes named beside each case bound it (RULEBOOK R64). This answers item F29.
+probes named beside each case bound it (R64 of `.claude/agents/nashi-probe-author.md`). This answers
+item F29.
 
 - `request(.none)` on the subscription of a pending future: the downstream of a
   `Future<Int, TheError>` whose promise has not been called, having requested nothing, calls

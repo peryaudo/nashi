@@ -841,13 +841,13 @@ are the counters of `now` and `minimumTolerance`.
 
 ## Probes per item
 
-Written by the probe author from the items above (PROMPT_AMENDMENTS item 27); no statement of a
+Written by the probe author from the items above (PROMPT.md §4.4); no statement of a
 behavior above was changed. Probe names are relative to `conformance/probes/Combine/Timing/`. Each
-Unspecified item names the public probes whose goldens are to settle it (RULEBOOK R59); "and a
-holdout probe" marks an item one of whose named public probes has a sibling in the holdout, as the
-holdout files name it. Holdout probes are counted but never named here (RULEBOOK R56). The items
-asked "last step, alone" make that call after a record `before` and observe nothing else after it;
-each such probe makes one such call.
+Unspecified item names the public probes whose goldens are to settle it (R59 of
+`.claude/agents/nashi-probe-author.md`); "and a holdout probe" marks an item one of whose named
+public probes has a sibling in the holdout, as the holdout files name it. Holdout probes are counted
+but never named here (PROMPT.md §7.4). The items asked "last step, alone" make that call after a
+record `before` and observe nothing else after it; each such probe makes one such call.
 
 How the probes realize "Means of observation": every probe that uses the clock scheduler carries it
 in its own source (`Clock`, with `PTime`, `PStride`, `Opt`, the manual upstream `Source`, and the
@@ -862,8 +862,8 @@ runs at the `now` it finds; it runs at most 100 actions in one advance and logs 
 that a repeating action with a period of zero or less cannot hang the probe. Running by hand ignores
 the date and the cancellation. Where two subscribers are attached, each has its own log under its
 own key, and of the scheduler only the number of calls and the call lines sorted are recorded
-(RULEBOOK R65). D13 and H12 take a `PassthroughSubject` as the upstream, so that no element is sent
-without the operator's demand.
+(R65 of `.claude/agents/nashi-probe-author.md`). D13 and H12 take a `PassthroughSubject` as the
+upstream, so that no element is sent without the operator's demand.
 
 - K1: answered by the oracle's build; the probe records only `compiles`: `compile_strides_clock`,
   `compile_strides_immediate`.
@@ -1044,8 +1044,8 @@ Every holdout probe is the sibling of one public probe and names it in its heade
 the same order with other inputs (other lengths, dates, start times, and demands; elements raised by
 100, options 9 in place of 3, the other error case, the other value of `latest`). The 64 siblings
 are of 64 different public probes, each named above under its item or its symbol, so no behavior is
-observed by the holdout alone (RULEBOOK R60). No holdout probe makes a call that the items ask for
-as "last step, alone".
+observed by the holdout alone (R60 of `.claude/agents/nashi-probe-author.md`). No holdout probe
+makes a call that the items ask for as "last step, alone".
 
 ## Ended the process
 

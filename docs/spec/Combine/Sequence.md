@@ -8,17 +8,17 @@ operator overloads the first three declare for themselves (PROMPT.md §7.6 step 
 statement is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks what
 the pages do not say; each such item names the public probe that asks the oracle. Probe names
 are relative to `conformance/probes/Combine/Sequence/`; holdout probes are counted but never
-named here (RULEBOOK R56).
+named here (PROMPT.md §7.4).
 
 The oracle has run every public probe; each Unspecified item below is settled by the golden of
 the public probe it names, and "Answers of the oracle run" states what those goldens show and
 the implementation uses. Every body of this area under `Sources/Combine/` is implemented.
 
-The regeneration of cycle 41 (RULEBOOK R64) asked the oracle, with the items B1 to B12 at the
-end of "Unspecified", for the cases around the probe that ended the oracle host's process. The
-oracle has run them: the probes of B9 and B10 have goldens, and those of the other items ended
-the process too and were discarded. "Ended the process" records every such case and the one
-precondition they all meet, which the implementation traps on.
+The regeneration of cycle 41 (R64 of `.claude/agents/nashi-probe-author.md`) asked the oracle, with
+the items B1 to B12 at the end of "Unspecified", for the cases around the probe that ended the
+oracle host's process. The oracle has run them: the probes of B9 and B10 have goldens, and those of
+the other items ended the process too and were discarded. "Ended the process" records every such
+case and the one precondition they all meet, which the implementation traps on.
 
 ## Sources
 
@@ -755,13 +755,14 @@ The operator overloads of `Result.Publisher`. Probe names start with `result_op_
 `output(in:)` of `Optional.Publisher` around the case under "Ended the process". The page of
 the overload ([Opt], `output(in:)`) gives the signature alone: any `RangeExpression` over `Int`,
 and the result type `Optional<Wrapped>.Publisher`. It states no precondition and no behavior. Each
-of the items B1 to B12 had a public probe of its own (RULEBOOK R59, R64). Each made the call
-with the result annotated as `Optional<Int>.Publisher`, recorded one value right after the call
-returned (so that a golden shows the call survived), and went no further than the item says.
-Where an item subscribed, the subscriber logged every call it received. The oracle run answered
-every item: B9 and B10 got goldens, and the probes of all other items ended the oracle host's
-process and were discarded; their cases are under "Ended the process" (cases 2 to 4), and the
-answer stated with each item below is what the run showed.
+of the items B1 to B12 had a public probe of its own (R59 and R64 of
+`.claude/agents/nashi-probe-author.md`). Each made the call with the result annotated as
+`Optional<Int>.Publisher`, recorded one value right after the call returned (so that a golden shows
+the call survived), and went no further than the item says. Where an item subscribed, the subscriber
+logged every call it received. The oracle run answered every item: B9 and B10 got goldens, and the
+probes of all other items ended the oracle host's process and were discarded; their cases are under
+"Ended the process" (cases 2 to 4), and the answer stated with each item below is what the run
+showed.
 
 One step short of the recorded case (the same receiver and the same range, `Optional<Int>`
 with a value and a `PartialRangeFrom<Int>` that starts at zero):
@@ -806,7 +807,7 @@ Another receiver, the same range:
   `optional_op_output_in_nil_from_zero_subscribed` were discarded.
 
 A documented statement the probes also test, because the simulator decides where the two
-differ (RULEBOOK R2): [Seq] says the publisher finishes with the request after the last
+differ (PROMPT.md §3): [Seq] says the publisher finishes with the request after the last
 element. `sequence_demand_equals_count`, `sequence_demand_in_steps`, and
 `sequence_demand_reaches_end_in_two_requests` record whether the completion comes with the
 last element or with the next request. The simulator contradicts [Seq]: the completion comes
@@ -908,10 +909,11 @@ What the goldens of the public probes show, which the implementation follows.
 
 ## Ended the process
 
-Oracle observations of public probes that ended the oracle host's process (RULEBOOK R64). Such a
-probe gets no golden (PROMPT.md §7.2) and was discarded. Only that the process ended is recorded,
-never what the host's log said (RULEBOOK R66). The four cases below share one call and one
-precondition, stated after them.
+Oracle observations of public probes that ended the oracle host's process (R64 of
+`.claude/agents/nashi-probe-author.md`). Such a probe gets no golden (PROMPT.md §7.2) and was
+discarded. Only that the process ended is recorded, never what the host's log said (R66 of
+`.claude/agents/nashi-spec-author.md`). The four cases below share one call and one precondition,
+stated after them.
 
 Call, in every case: `Optional.Publisher.output(in:)` ([Opt]) with a `RangeExpression` over
 `Int`, on a publisher with no earlier subscriber.
@@ -946,7 +948,7 @@ Call, in every case: `Optional.Publisher.output(in:)` ([Opt]) with a `RangeExpre
   holds (B1, B11, B12).
 - What the implementation does: `output(in:)` ends the process with a trap for exactly the
   ranges that break the precondition, and for nothing else. It never tests for the recorded
-  values themselves (RULEBOOK R10).
+  values themselves (R10 of `.claude/agents/nashi-implementer.md`).
 - Bounded by: the goldens of `optional_op_output_in_through_zero`,
   `optional_op_output_in_up_to_one`, `optional_op_output_in_zero_through_zero`, and the
   existing goldens of the overload with ranges that have both bounds.
@@ -955,8 +957,8 @@ Call, in every case: `Optional.Publisher.output(in:)` ([Opt]) with a `RangeExpre
 
 ## Not probed
 
-No golden will decide the cases below. Each names the inputs that would settle it (RULEBOOK
-R62).
+No golden will decide the cases below. Each names the inputs that would settle it (R62 of
+`.claude/agents/nashi-implementer.md`).
 
 - Thread safety of any member; every probe runs on one thread. Settled by two threads that each
   request from one subscription of a sequence publisher 1000 times while the subscriber counts.
@@ -1015,14 +1017,14 @@ R62).
   and `record_encode_json_failure` will show; the round-trip probes decode what was encoded.
 - `output(in:)` of an optional publisher with a range that ends after three and before the
   greatest `Int` less one (resolved as under "Ended the process"): no golden says whether the
-  process survives. The implementation does not trap there (RULEBOOK R62, R64): it returns the
-  receiver when the range holds position zero and a publisher without a value otherwise.
-  Settled by `Optional<Int>.Publisher(5).output(in: 0..<4)`, `0..<(Int.max / 2)`, and
-  `0..<(Int.max - 2)`, each with a record after the call, if the process survives. Also not
-  probed: a range that starts below zero and ends within that span (settled by the half-open
-  range from -1 up to 1), and the same ranges for `Result.Publisher`, which has no `output(in:)`
-  of its own ([Res] lists none) and so reaches the operator of `Publisher`, where the
-  implementation does not trap.
+  process survives. The implementation does not trap there (R62 and R64 of
+  `.claude/agents/nashi-implementer.md`): it returns the receiver when the range holds position zero
+  and a publisher without a value otherwise. Settled by `Optional<Int>.Publisher(5).output(in:
+  0..<4)`, `0..<(Int.max / 2)`, and `0..<(Int.max - 2)`, each with a record after the call, if the
+  process survives. Also not probed: a range that starts below zero and ends within that span
+  (settled by the half-open range from -1 up to 1), and the same ranges for `Result.Publisher`,
+  which has no `output(in:)` of its own ([Res] lists none) and so reaches the operator of
+  `Publisher`, where the implementation does not trap.
 - Which subscription an empty sequence publisher or an empty record hands over: the
   implementation hands over `Subscriptions.empty`, as `Empty` does. Settled by a probe that
   compares the `combineIdentifier` of the subscription `[Int]().publisher` hands over with that

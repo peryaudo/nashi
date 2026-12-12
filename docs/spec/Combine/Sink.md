@@ -8,13 +8,13 @@ publishers `Just`, `Empty`, and `Fail` (PROMPT.md §7.6 step 2). Every statement
 summary of the cited page; nothing is quoted. "Unspecified" marks what the pages do not say;
 each such item names the public probe that asks the oracle. Probe names are relative to
 `conformance/probes/Combine/Sink/`; holdout probes are counted but never named here
-(RULEBOOK R56).
+(PROMPT.md §7.4).
 
-The area was merged in cycle 20 and is run again in cycle 43 for one thing (RULEBOOK R64): the
-probe of a request for no elements on the subscription of `Just` ended the oracle host's
-process and was deleted with nothing in its place. The record of that case and its
-precondition are under "Ended the process", and the cases that bound it are the items Z1 to
-Z8 under "Unspecified: a request for no elements", each with what the oracle answered in
+The area was merged in cycle 20 and is run again in cycle 43 for one thing (R64 of
+`.claude/agents/nashi-probe-author.md`): the probe of a request for no elements on the subscription
+of `Just` ended the oracle host's process and was deleted with nothing in its place. The record of
+that case and its precondition are under "Ended the process", and the cases that bound it are the
+items Z1 to Z8 under "Unspecified: a request for no elements", each with what the oracle answered in
 cycle 43, except Z6, which no probe can reach. Beside those two sections, the run changed the
 lines of "Not probed", "Probes", and "Declarations" that speak of these cases; the counts under
 "Probes" are those of the run of cycle 20 with the probes of cycle 43 added.
@@ -341,8 +341,8 @@ Means of observation, the same for every item:
 The open answers of every item are the same three, and the log tells them apart: the call
 returns and the subscriber gets nothing more (nothing between the last line before the call
 and `after`); the call returns and delivers something (a `value`, `finished`, or `failure`
-line before `after`); the process ends (no golden; RULEBOOK R64 then asks for the record under
-"Ended the process").
+line before `after`); the process ends (no golden; R64 of `.claude/agents/nashi-probe-author.md`
+then asks for the record under "Ended the process").
 
 `Just`, the states next to the recorded one
 - Z1. After the value and the end: `Just(5)` subscribed with a subscriber that requests
@@ -396,14 +396,14 @@ The subscriptions of `Empty` and `Fail`
 
 Every item of this section but Z6 was asked of the oracle by a public probe. Z7 and Z8 have
 goldens; the probes of Z1 to Z5 ended the process on the Mac and were deleted, and their
-record is under "Ended the process" (RULEBOOK R64).
+record is under "Ended the process" (R64 of `.claude/agents/nashi-probe-author.md`).
 
 ## Ended the process
 
 Sources: the oracle runs of 2026-11-26 (cycle 20) and 2026-11-30 (cycle 43) of this area. The
 public probes below ended the oracle host's process and got no golden; the oracle keeps no
 record of a probe that ends. The probe of cycle 20 was deleted in that cycle without a record
-of this form, which this section supplies (RULEBOOK R64).
+of this form, which this section supplies (R64 of `.claude/agents/nashi-probe-author.md`).
 
 - `Just`, `request(.none)` on a live subscription. Receiver: the subscription that
   `Just<Int>(5)` handed to a subscriber of the probe; no page gives it a public type.
@@ -459,7 +459,7 @@ of this form, which this section supplies (RULEBOOK R64).
 - A probe that ends the process on the Mac gets no golden (PROMPT.md §7.2); the call, the
   state, the inputs, and a precondition are then recorded under "Ended the process", and
   probes one step short and with the nearest other inputs and states take its place
-  (RULEBOOK R64).
+  (R64 of `.claude/agents/nashi-probe-author.md`).
 - A request after `request(.none)` on a live subscription of `Just` (Z6), which no probe can
   reach while the first call ends the process.
 - `request(.none)` on the subscriptions of `Empty` and `Fail` in the states no golden shows:
@@ -467,10 +467,10 @@ of this form, which this section supplies (RULEBOOK R64).
   subscription of `Fail` is live), and after `cancel()`. The goldens of Z7 and Z8 show only a
   live `Empty` after `subscribe(_:)` returned and both after their completion; for `Just`
   the states inside `receive(subscription:)` and after `cancel()` were probed apart (Z2, Z3),
-  so analogy settles nothing. The implementation takes what assumes the least (RULEBOOK R62):
-  the call returns and delivers nothing, as in Z7 and Z8. Inputs that would settle it: a
-  subscriber of `Fail<Int, E>(error:)` or `Empty<Int, Never>()` that calls
-  `request(.none)` first in `receive(subscription:)`; `Empty<Int, Never>(completeImmediately:
+  so analogy settles nothing. The implementation takes what assumes the least (R62 of
+  `.claude/agents/nashi-implementer.md`): the call returns and delivers nothing, as in Z7 and Z8.
+  Inputs that would settle it: a subscriber of `Fail<Int, E>(error:)` or `Empty<Int, Never>()` that
+  calls `request(.none)` first in `receive(subscription:)`; `Empty<Int, Never>(completeImmediately:
   false)` subscribed, then `cancel()`, then `request(.none)`.
 - `request(.none)` on the subscription of `Just` from a second thread while the first
   delivers the value.

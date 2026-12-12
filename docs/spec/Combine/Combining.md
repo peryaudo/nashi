@@ -8,15 +8,15 @@ publishers they return (`Publishers.CombineLatest`, `CombineLatest3`, `CombineLa
 publishers declare for themselves (PROMPT.md §7.6 step 2). Every statement is an own-words summary
 of the cited page; nothing is quoted. "Unspecified" marks what the pages do not say; each such item
 names the public probe that asks the oracle. Probe names are relative to
-`conformance/probes/Combine/Combining/`; holdout probes are counted but never named here (RULEBOOK
-R56).
+`conformance/probes/Combine/Combining/`; holdout probes are counted but never named here
+(PROMPT.md §7.4).
 
 The oracle has run: every public probe named below has a golden under
 `conformance/goldens/Combine/Combining/` except `combine_latest_same_subject`, which
 `conformance/quarantine.txt` lists because its three runs did not agree. No public probe ended the
 oracle host's process. The answers to the Unspecified items are in the goldens, and "Answers of the
 oracle run" below states, per operator, the ones the implementation under `Sources/Combine/` uses,
-each with a public probe whose golden shows it (RULEBOOK R63).
+each with a public probe whose golden shows it (R63 of `.claude/agents/nashi-implementer.md`).
 
 ## Sources
 
@@ -280,14 +280,14 @@ inputs are chosen so that the open answers differ in the log:
 
 The `<operator>_subject_two_sinks` probes attach two sinks to one publisher over
 `PassthroughSubject`s. Which of two subscribers of one subject is served first varies between runs
-of the simulator (ADR-0030), so these probes record nothing that depends on it (RULEBOOK R65): each
-sink appends to a log of its own, recorded under its own key (`first`, `second`). No other probe
-attaches two subscribers to one publisher or subject; `<operator>_same_subject` gives one subject
-in every place of one operator, and its record depends on the order in which the operator itself
-subscribed, which is one of the open answers of the item.
+of the simulator (ADR-0030), so these probes record nothing that depends on it (R65 of
+`.claude/agents/nashi-probe-author.md`): each sink appends to a log of its own, recorded under its
+own key (`first`, `second`). No other probe attaches two subscribers to one publisher or subject;
+`<operator>_same_subject` gives one subject in every place of one operator, and its record depends
+on the order in which the operator itself subscribed, which is one of the open answers of the item.
 
-The pages do not say that the process survives the following probes, and RULEBOOK R64 applies to
-any of them that ends the oracle host's process:
+The pages do not say that the process survives the following probes, and R64 of
+`.claude/agents/nashi-probe-author.md` applies to any of them that ends the oracle host's process:
 - `merge_many_no_publishers`, which subscribes to a `MergeMany` of no publishers; the probes
   `MergeMany_init_variadic_none_made`, `MergeMany_init_sequence_boundary`, and
   `MergeMany_merge_with_boundary` stop after the publisher was made and bound the case;
@@ -1938,7 +1938,7 @@ What the goldens of the public probes show and the implementation follows. The b
 operator with three or more publishers shows the same as the one with two wherever both have a
 probe of the name; a probe is named when one golden settles the point.
 
-Documented statements the simulator contradicts or narrows (RULEBOOK R2):
+Documented statements the simulator contradicts or narrows (PROMPT.md §3):
 - The pages of `combineLatest` say it never finishes when a publisher never publishes; the
   simulator finishes the subscriber once all publishers have finished, whether or not each sent an
   element (`combine_latest_empty`, `combine_latest_last_finishes_without_element`).
@@ -2176,13 +2176,15 @@ No behavior is observed by the holdout alone.
 
 ## Ended the process
 
-Nothing is recorded: every public probe listed for RULEBOOK R64 under "Unspecified" ran to its end
-and has a golden (`merge_many_no_publishers` included); `combine_latest_same_subject` did not end
-the process and is quarantined only because its three runs disagreed.
+Nothing is recorded: every public probe listed for R64 of `.claude/agents/nashi-probe-author.md`
+under "Unspecified" ran to its end and has a golden (`merge_many_no_publishers` included);
+`combine_latest_same_subject` did not end the process and is quarantined only because its three runs
+disagreed.
 
 ## Not probed
 
-What no probe of the area observes, with the inputs that would settle each (RULEBOOK R62):
+What no probe of the area observes, with the inputs that would settle each (R62 of
+`.claude/agents/nashi-implementer.md`):
 
 - A request of `.none` through the subscription a subscriber receives. The pages state no
   precondition and none of the probes makes that call. Inputs: any `<operator>_demand_in_steps`
@@ -2243,8 +2245,8 @@ What no probe of the area observes, with the inputs that would settle each (RULE
 - `!=`, beyond the value `unequal` that the `_equal_same` and `_equal_different_*` probes record.
 - The values of `description`, the mirror, and the playground description of the fourteen
   structures themselves; no page lists such a conformance for them.
-- Choices the implementation makes where no golden decides (RULEBOOK R62), each the reading that
-  assumes the least:
+- Choices the implementation makes where no golden decides (R62 of
+  `.claude/agents/nashi-implementer.md`), each the reading that assumes the least:
   - All three operators cancel a subscription a publisher hands over after the subscriber called
     `cancel()`. Inputs that would settle it: `cancel()` and then `a.subscription?(a.link)` over
     `handsOver: false`, for each operator.

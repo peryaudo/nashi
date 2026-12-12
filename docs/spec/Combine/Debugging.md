@@ -204,7 +204,8 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - That example cannot be the literal output of its code: it shows one value line for a range of
   two elements, and the text it shows for the subscription is a half-open range that ends before
   the second element. The shapes of the lines are taken as documented; the texts between the
-  parentheses and the number of lines are for the simulator to decide (R2; items P2, P4, P22).
+  parentheses and the number of lines are for the simulator to decide (PROMPT.md §3; items P2, P4,
+  P22).
 - The pages show no line for a failure, a cancellation, a finite demand, or an empty prefix.
 
 ### breakpoint, breakpointOnError, and Publishers.Breakpoint

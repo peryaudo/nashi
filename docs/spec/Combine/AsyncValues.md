@@ -660,7 +660,7 @@ it; an iterator and its conformance share the items of `next()`.
 Source: the oracle run of 2026-11-29 (cycle 38) of this area. Each public probe below ended the
 oracle host's process; the oracle keeps no record of a probe that ends, so the call that ended
 it is the one its prefix does not share with a probe that has a golden. The probes were removed,
-and the probes named beside each case bound it (RULEBOOK R64).
+and the probes named beside each case bound it (R64 of `.claude/agents/nashi-probe-author.md`).
 
 Precondition, for every case: the manual upstream calls `receive(_:)` on the subscriber of an
 `AsyncPublisher` iterator while that subscriber's outstanding demand (what it requested, plus

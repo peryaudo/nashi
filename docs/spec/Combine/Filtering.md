@@ -9,12 +9,12 @@ Spec memo for the filtering operators of `Publisher` (`filter`, `tryFilter`, `co
 for themselves (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page;
 nothing is quoted. "Unspecified" marks what the pages do not say; each such item names the public
 probe that asks the oracle. Probe names are relative to `conformance/probes/Combine/Filtering/`;
-holdout probes are counted but never named here (RULEBOOK R56).
+holdout probes are counted but never named here (PROMPT.md §7.4).
 
 The oracle has run: every probe of the area has a golden. Two kinds of call ended the
 simulator's process and so have no golden; they are under "Ended the process", each with every call of that
 kind the oracle reached, its precondition, and the public probes whose goldens bound it
-(RULEBOOK R64). The answer to each
+(R64 of `.claude/agents/nashi-probe-author.md`). The answer to each
 Unspecified item above them is stated under "Answers from the oracle run", with the public probe
 whose golden shows it; the implementation under `Sources/Combine/` follows those answers.
 
@@ -93,7 +93,7 @@ To be lifted into `DECISIONS.md` by the supervisor; a unit does not edit that fi
 - `Publishers.TryCompactMap.compactMap(_:)` is declared with a closure that can throw, as its page
   declares it, although the method of the same name on `CompactMap` takes one that cannot.
   `compile_TryCompactMap_compact_map` passes a throwing closure, so the Mac build settles whether
-  the page is right (RULEBOOK R28).
+  the page is right (R28 of `.claude/agents/nashi-probe-author.md`).
 - `ReplaceEmpty` and `ReplaceError` are `Equatable` where the upstream and the upstream's output
   both are: the page of `==` states the two conditions; the type pages list the conformance without
   them.
@@ -1277,9 +1277,9 @@ written to bound those cases where they reached a call of the same kind, and the
 Each call below
 ended the oracle host's process, so the oracle kept no golden of it, and the probe that reached
 it was rewritten to stop short of the call or removed. Nothing here is taken from the host's log
-(RULEBOOK R66). The preconditions are written as properties of the operator's state and of the
-call, never as the recorded values, and an implementation stops the process on exactly that
-precondition (RULEBOOK R64).
+(R66 of `.claude/agents/nashi-spec-author.md`). The preconditions are written as properties of the
+operator's state and of the call, never as the recorded values, and an implementation stops the
+process on exactly that precondition (R64 of `.claude/agents/nashi-implementer.md`).
 
 The logging publisher and logging subscriber are those of the probe battery described under
 "Unspecified": the publisher, of output `Int` (or the probe's `Tag` for `removeDuplicates()`) and
