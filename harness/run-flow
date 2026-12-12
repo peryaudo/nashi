@@ -9,7 +9,8 @@
 //                                      the answer; a session that gave none ends the run stuck
 //   shell({name, dir, command})        the command, run here by bash in dir (relative to the root
 //                                      checkout) however long it takes: {exit, json, tail}, json
-//                                      the last line of its output that is a JSON object
+//                                      the last line of its output that is a JSON object.
+//                                      With capture, output holds all lines (e.g. pretty JSON).
 //                                      asImplementer checks the role's hook and protected paths;
 //                                      a denied command returns {refusal} without starting bash
 //   workflow(name, args)               another flow, in this process
@@ -139,7 +140,7 @@ async function shell(step) {
   return ran
 }
 
-function runShell({ name: step, dir, command, asImplementer }) {
+function runShell({ name: step, dir, command, asImplementer, capture }) {
   return new Promise(resolve => {
     const file = path.join(runDir, `${String(step).replace(/[^A-Za-z0-9._-]/g, '_')}.out`)
     const out = fs.openSync(file, 'w')
@@ -152,7 +153,8 @@ function runShell({ name: step, dir, command, asImplementer }) {
       clearTimeout(cap)
       children.delete(child)
       fs.closeSync(out)
-      const lines = fs.readFileSync(file, 'utf8').trimEnd().split('\n')
+      const output = fs.readFileSync(file, 'utf8').trimEnd()
+      const lines = output.split('\n')
       // A worker's output is feedback for that role, never a judge's file to copy.
       const json = asImplementer ? '' : [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
       // What the judge measured and wrote goes on with the run: the item's worktree is removed when it ends.
@@ -162,7 +164,7 @@ function runShell({ name: step, dir, command, asImplementer }) {
         if (typeof said.output === 'string' && fs.statSync(said.output).isFile()) fs.copyFileSync(said.output, file.replace(/\.out$/, '.judge.out'))
       } catch {}
       note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
-      resolve({ exit, json, tail: lines.slice(-20).join('\n') })
+      resolve({ exit, json, tail: lines.slice(-20).join('\n'), ...(capture ? { output } : {}) })
     }
     child.on('error', error => { fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`); done(-1) })
     child.on('close', code => done(code === null ? -1 : code))

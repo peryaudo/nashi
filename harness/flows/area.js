@@ -10,8 +10,7 @@ const { id, kind, goal, milestone } = args
 const slug = id.replaceAll('/', '_')
 const wt = `.worktrees/${slug}`
 const result = (status, reason) => ({ status, item: id, branch: `item/${slug}`, reason })
-const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
-const run = (name, dir, command, phase) => shell({ name: `${slug}-${name}`, dir, command, phase })
+const run = (name, dir, command, phase) => shell({ name: `${slug}-${name}`, dir, command, phase, capture: phase === 'Oracle' })
 const baseline = kind === 'baseline'
 // What the probe author is told of a quarantined probe, here and after every oracle step of fix.js.
 const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
@@ -43,5 +42,6 @@ if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refus
 const committed = await run('goldens', wt, `../../harness/commit-goldens ${milestone} ${id}`, 'Oracle')
 if (!committed || committed.exit !== 0) return result('stuck', `the goldens could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
 
-// The review and its findings are fix.js's: a finding that names a holdout probe goes to the probe author alone.
-return await workflow('fix', { id, kind, goal, milestone, started: true, baseline })
+// The initial check and any later findings share fix.js's two repair rounds.
+const check = await run('check', wt, 'tools/conform --goldens', 'Oracle')
+return await workflow('fix', { id, kind, goal, milestone, started: true, baseline, initial: { oracle, check } })

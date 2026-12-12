@@ -61,6 +61,8 @@ if role == "implementer":
     print(json.dumps({"summary": "s", "probeFindings": how.get("probeFindings", []), "cappedCommand": how.get("cappedCommand", "")}))
 elif role == "reviewer":
     print(json.dumps({"findings": []}))
+elif role == "probe-author":
+    print(json.dumps({"summary": "s", "areas": how.get("areas", [])}))
 elif role == "planner":
     if how.get("add"):
         with open(os.path.join(root, "BACKLOG.md"), "a") as f:
@@ -121,6 +123,7 @@ class Scratch(unittest.TestCase):
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
         write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
+        write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ]\n', 0o755)
         write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
@@ -279,6 +282,37 @@ class RunFlowTest(Scratch):
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho broken >&2\nexit 3\n", 0o755)
         result = self.flow("nightly", {"date": "2026-12-12"})
         self.assertEqual((result["status"], result["reason"]), ("failed", "broken"))
+
+    def test_a_parked_fix_checks_first_and_only_the_author_gets_the_full_report(self):
+        report = "\n".join("missing golden %d" % i for i in range(25))
+        reply = {"id": "job", "probes": [{"status": "crash"}] * 10}
+        write(os.path.join(self.root, "tools/conform"), f"""#!/bin/sh
+[ "$*" = "--goldens" ] || exit 2
+[ -f "$NASHI_RUN_DIR/answered" ] && exit 0
+echo '{report}'
+exit 1
+""", 0o755)
+        write(os.path.join(self.root, "harness/oracle-request"), f"""#!/bin/sh
+[ "$*" = "--area {ITEM}" ] || exit 2
+if [ -f "$NASHI_RUN_DIR/asked" ]; then touch "$NASHI_RUN_DIR/answered" || exit 2; fi
+touch "$NASHI_RUN_DIR/asked" || exit 2
+echo '{json.dumps(reply, indent=1)}'
+exit 1
+""", 0o755)
+        write(os.path.join(self.root, "harness/commit-goldens"), f'#!/bin/sh\n[ "$*" = "4 {ITEM}" ]\n', 0o755)
+        git(self.root, "add", "tools/conform", "harness/oracle-request", "harness/commit-goldens")
+        git(self.root, "commit", "-q", "-m", "stand-ins for a tree missing goldens")
+        self.scenario({"probe-author": {"areas": [ITEM]}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        calls = self.calls()
+        self.assertEqual([call["role"] for call in calls], ["probe-author", "probe-author", "implementer", "reviewer"])
+        self.assertIn(report, calls[0]["task"])
+        self.assertIn(report, calls[1]["task"])
+        self.assertIn("oracle/results/job.json", calls[1]["task"])
+        for call in calls[2:]:
+            self.assertNotIn("oracle/results/", call["task"])
+            self.assertNotIn("missing golden", call["task"])
 
     def test_a_bad_command_line_is_refused(self):
         for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})]):

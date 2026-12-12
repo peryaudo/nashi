@@ -23,39 +23,62 @@ WORKFLOWS = os.path.join(ROOT, "harness", "flows")
 COMMIT_GOLDENS = os.path.join(HARNESS, "commit-goldens")
 ORACLE = "harness/oracle-request --area "
 COMMIT = "../../harness/commit-goldens "
+CHECK = "tools/conform --goldens"
 
 # Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
 # SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
 DRIVER = r"""
 const fs = require('fs')
-const [path, scenarioText, argsText] = process.argv.slice(2)
+const path = require('path')
+const [file, scenarioText, argsText] = process.argv.slice(2)
 const scenario = JSON.parse(scenarioText)
-const source = fs.readFileSync(path, 'utf8').replace(/^export const meta\b/m, 'const meta')
-const body = new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
+function load(file) {
+  const source = fs.readFileSync(file, 'utf8').replace(/^export const meta\b/m, 'const meta')
+  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
+}
 const events = []
-let implementers = 0
+let implementers = 0, authors = 0, requests = 0, checks = 0
 async function agent(prompt, opts) {
   const type = (opts && opts.agentType) || 'default'
   if (type === 'nashi-runner') {
     const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
     const dir = (prompt.match(/^DIR: (.*)$/m) || [])[1]
     events.push({ type, command, dir })
-    if (command.startsWith('harness/oracle-request')) return { exit: scenario.oracleExit, tail: 'oracle' }
+    if (command.startsWith('harness/oracle-request')) {
+      const id = 'job-' + ++requests
+      const result = { id, probes: [] }
+      if (!scenario.publicOnly) result.holdout_result = 'oracle/results/conformance/holdout/' + id + '.json'
+      const output = JSON.stringify(scenario.oracleReply || result, null, 1)
+      return { exit: scenario.oracleExit, output, tail: output }
+    }
     if (command.includes('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
+    if (command === 'tools/conform --goldens') {
+      const missing = authors && (scenario.missing || [])[checks++]
+      if (checks > 10) throw new Error('unbounded repair loop')
+      const tail = missing ? 'missing golden in Foundation/NSSet\ncheck ' + checks : 'complete'
+      return { exit: missing ? scenario.checkExit || 1 : 0, tail, output: 'first line of report\n' + tail }
+    }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }
-  events.push({ type })
-  if (type === 'nashi-probe-author') return { summary: 's', areas: scenario.areas }
-  if (type === 'nashi-implementer') return { summary: 's', probeFindings: ++implementers === 1 ? ['a probe is wrong'] : [] }
+  events.push({ type, prompt })
+  if (type === 'nashi-probe-author') {
+    const areas = (scenario.replies || [])[authors++] || scenario.areas
+    return { summary: 's', areas }
+  }
+  if (type === 'nashi-implementer') return { summary: 's', probeFindings: ++implementers === 1 && !scenario.cleanWork ? ['a probe is wrong'] : [] }
   if (type === 'nashi-reviewer') return { findings: [] }
   return 'done'
 }
 // A command step of a flow: the stand-in answers it as the branch of agent() above does.
 const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agentType: 'nashi-runner' })
 const parallel = thunks => Promise.all(thunks.map(t => t()))
-const workflow = async (name, args) => { events.push({ type: 'workflow', name }); return { status: 'landed' } }
-body(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
+const workflow = async (name, args) => {
+  events.push({ type: 'workflow', name })
+  if (!scenario.follow) return { status: 'landed' }
+  return load(path.join(path.dirname(file), name + '.js'))(args, agent, parallel, () => {}, workflow, shell, () => {})
+}
+load(file)(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
   .then(result => console.log(JSON.stringify({ events, result })))
   .catch(error => { console.error(String(error && error.stack || error)); process.exit(3) })
 """
@@ -150,6 +173,111 @@ class WorkflowsCommitGoldensTest(unittest.TestCase):
                         f.write(stripped)
                     out = run_workflow(copy, {"oracleExit": 0, "commitExit": 0, "areas": ["Foundation/NSSet"]})
                 self.assertNotEqual(missing_commits(out["events"], 4), [])
+
+
+class MissingGoldensTest(unittest.TestCase):
+    area = ARGS["id"]
+    author = "nashi-probe-author"
+    work = "nashi-implementer"
+    finish = [work, "nashi-reviewer", "harness/land " + area]
+    request = [ORACLE + area, COMMIT + "4 " + area, CHECK]
+
+    def run_item(self, kind, missing, **options):
+        scenario = dict(oracleExit=1, commitExit=0, areas=[self.area], follow=True,
+                        cleanWork=kind == "area", missing=missing)
+        scenario.update(options)
+        out = run_workflow(os.path.join(WORKFLOWS, kind + ".js"), scenario, dict(ARGS, kind=kind))
+        events = out["events"]
+        for event in events:
+            if event.get("command") == CHECK:
+                self.assertEqual(event["dir"], ".worktrees/Foundation_NSSet")
+            if event["type"] != self.author:
+                self.assertNotIn("oracle/results/", event.get("prompt", ""))
+                self.assertNotIn("first line of report", event.get("prompt", ""))
+        steps = [e.get("command", e["type"]) for e in events if e["type"] != "workflow"]
+        prompts = [e["prompt"] for e in events if e["type"] == self.author]
+        return out["result"], steps[steps.index(self.author):], prompts
+
+    def test_exit_one_repairs_then_rechecks_before_work_review_and_land(self):
+        for kind in ("area", "fix"):
+            for public in (False, True):
+                with self.subTest(kind=kind, public=public):
+                    result, steps, prompts = self.run_item(kind, [True, False], publicOnly=public)
+                    self.assertEqual(steps, ([self.author] + self.request) * 2 + self.finish)
+                    self.assertEqual(result["status"], "landed")
+                    path = "oracle/results/" + ("" if public else "conformance/holdout/") + "job-1.json"
+                    for part in (path, "first line of report", "missing golden in Foundation/NSSet\ncheck 1",
+                                 "in place", "crashed", "timed out", "did not build", "tools/conform --discard"):
+                        self.assertIn(part, prompts[1])
+
+    def test_exit_one_can_go_on_if_the_check_passes(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, _ = self.run_item(kind, [False])
+                self.assertEqual(steps, [self.author] + self.request + self.finish)
+                self.assertEqual(result["status"], "landed")
+
+    def test_still_missing_after_two_repairs_stops_with_the_last_check_only(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [True] * 4)
+                self.assertEqual(steps, ([self.author] + self.request) * 3)
+                self.assertIn("oracle/results/conformance/holdout/job-2.json", prompts[2])
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn("missing golden in Foundation/NSSet\ncheck 3", result["reason"])
+                self.assertNotIn("oracle/results/", result["reason"])
+                self.assertNotIn("first line of report", result["reason"])
+
+    def test_no_area_from_the_findings_author_or_repair_author_still_checks(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                # In area the first author always triggers the item's own oracle request.
+                initial = kind == "area"
+                result, steps, _ = self.run_item(kind, [False] * initial + [True] * 3, cleanWork=False,
+                                                 replies=[[self.area]] * initial + [[], [], []])
+                before = [self.author] + self.request + [self.work] if initial else []
+                self.assertEqual(steps, before + [self.author, CHECK] * 3)
+                self.assertEqual(result["status"], "stuck")
+
+    def test_two_repairs_are_shared_across_the_area_and_its_fix_flow(self):
+        result, steps, _ = self.run_item("area", [True, False, True, True, False], cleanWork=False)
+        pair = ([self.author] + self.request) * 2
+        self.assertEqual(steps, pair + [self.work] + pair)
+        self.assertEqual(result["status"], "stuck")
+        self.assertIn("check 4", result["reason"])
+
+    def test_every_area_is_checked_and_the_outstanding_requests_can_finish(self):
+        other = "Foundation/NSArray"
+        result, steps, _ = self.run_item("fix", [True, False, False], replies=[[self.area, other]])
+        self.assertEqual(steps, ([self.author] + self.request) * 2 +
+                         [ORACLE + other, COMMIT + "4 " + other, CHECK] + self.finish)
+        self.assertEqual(result["status"], "landed")
+
+    def test_exit_zero_cannot_override_a_missing_golden(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, _ = self.run_item(kind, [True, False], oracleExit=0)
+                self.assertEqual(steps, ([self.author] + self.request) * 2 + self.finish)
+                self.assertEqual(result["status"], "landed")
+
+    def test_unusable_tree_or_missing_result_path_stops_before_repair(self):
+        for options, diagnostic in (({"checkExit": 2}, "exit 2"),
+                                    ({"oracleReply": {}}, "missing oracle result path"),
+                                    ({"oracleReply": {"id": "job", "holdout_result": ""}}, "missing oracle result path")):
+            with self.subTest(options=options):
+                result, steps, _ = self.run_item("area", [True], **options)
+                self.assertEqual(steps, [self.author] + self.request)
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn(diagnostic, result["reason"])
+                self.assertIn("check 1", result["reason"])
+
+    def test_malformed_or_duplicate_areas_never_reach_the_shell(self):
+        for areas in (self.area, [self.area, "invalid area"], [self.area, self.area]):
+            with self.subTest(areas=areas):
+                result, steps, _ = self.run_item("fix", [], areas=areas)
+                self.assertEqual(steps, [self.author])
+                self.assertEqual(result["status"], "stuck")
+                self.assertIn("invalid or duplicate oracle area", result["reason"])
 
 
 class CommitStepInAnOldWorktreeTest(unittest.TestCase):

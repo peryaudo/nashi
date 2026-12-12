@@ -15,7 +15,6 @@ const wt = `.worktrees/${slug}`
 let forPlanner
 const result = (status, reason, more) => ({ status, item: id, branch: `item/${slug}`, reason, ...(forPlanner ? { forPlanner } : {}), ...more })
 
-const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { type: 'string', description: 'the last JSON line of the output, unchanged; empty when there is none' }, tail: { type: 'string' } }, required: ['exit', 'tail'] }
 const WORK = {
   type: 'object',
   properties: {
@@ -35,27 +34,72 @@ const REVIEW = {
 }
 
 let step = 0
-const run = (dir, command, phase) => shell({ name: `${slug}-${++step}`, dir, command, phase })
+const run = (dir, command, phase, capture = false) => shell({ name: `${slug}-${++step}`, dir, command, phase, capture })
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
 // What the probe author is told of a quarantined probe, the same text as in area.js.
 const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
 
-// Probe findings go to a fresh probe author, then the oracle answers, then a fresh implementer (who may not edit probes).
-// Returns a result to end the run with, or null to go on.
-async function probes(findings, phase) {
-  const authored = await worker('nashi-probe-author', `Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}\n${QUARANTINED}`, phase)
-  for (const area of (authored && authored.areas) || []) {
-    // A probe this request quarantines is not repaired in place afterwards (QUARANTINED): the daemon would refuse its golden.
-    const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase)
+const author = (task, phase) => worker('nashi-probe-author', `${task}\n${QUARANTINED}`, phase)
+
+// oracle/README.md, "Result". oracle-request prints a single, multiline document.
+function oraclePath(ran) {
+  try {
+    const reply = JSON.parse(ran.output || ran.json || ran.tail)
+    if ('holdout_result' in reply) {
+      const path = reply.holdout_result
+      return typeof path === 'string' && path.trim() ? path : null
+    }
+    if (typeof reply.id === 'string' && /^[a-zA-Z0-9_-]+$/.test(reply.id)) return `oracle/results/${reply.id}.json`
+  } catch {}
+  return null
+}
+
+// One budget across the first area request, Work, review and landing retries.
+let repairsLeft = 2
+let lastOraclePath = args.initial ? oraclePath(args.initial.oracle) : undefined
+const checkGoldens = phase => run(wt, 'tools/conform --goldens', phase, true)
+
+async function requireGoldens(phase, check) {
+  if (!check) return result('stuck', 'tools/conform --goldens gave no answer')
+  if (check.exit === 0) return null
+  // Only exit 1 reports missing goldens. Exit 2 means the tree could not be judged.
+  if (check.exit !== 1 || !repairsLeft) return result('stuck', `tools/conform --goldens failed (exit ${check.exit}):\n${check.tail}`)
+  if (lastOraclePath === null) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
+
+  repairsLeft--
+  const source = lastOraclePath ? `Read the full oracle result (from the repository root): ${lastOraclePath}` : 'No oracle request has run yet.'
+  const repaired = await author(`Repair in place each unquarantined probe that crashed, timed out or did not build. Keep its id. Discard each quarantined probe from the request as directed below.
+Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.
+${source}
+tools/conform --goldens:
+${check.output || check.tail}`, phase)
+  return requestGoldens(phase, repaired.areas)
+}
+
+async function requestGoldens(phase, areas = []) {
+  if (!Array.isArray(areas) || !areas.every(a => typeof a === 'string' && /^[A-Za-z][A-Za-z0-9_]*\/[A-Za-z][A-Za-z0-9_]*$/.test(a))
+      || new Set(areas).size !== areas.length) return result('stuck', 'invalid or duplicate oracle area from the probe author')
+  if (!areas.length) return requireGoldens(phase, await checkGoldens(phase))
+  for (const area of areas) {
+    const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase, true)
     if (!oracle) return result('stuck', 'the oracle run gave no answer')
     if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
     if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
-    // The commit step of every oracle request with 0 or 1, the same command as in area.js: the root
-    // checkout's script run in the worktree, since a parked item branch may predate the script.
+    // A parked item branch may predate the commit script. Use the root checkout's.
     const committed = await run(wt, `../../harness/commit-goldens ${milestone} ${area}`, phase)
     if (!committed || committed.exit !== 0) return result('stuck', `the goldens of ${area} could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
+    lastOraclePath = oraclePath(oracle)
+    const blocked = await requireGoldens(phase, await checkGoldens(phase))
+    if (blocked) return blocked
   }
+  return null
+}
+
+async function probes(findings, phase) {
+  const authored = await author(`Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}`, phase)
+  const ended = await requestGoldens(phase, authored.areas)
+  if (ended) return ended
   return implement(`Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase, true)
 }
 
@@ -136,6 +180,11 @@ if (!args.started) {
   if (!started) return result('stuck', 'the first build gave no answer')
 }
 
+// A standalone fix can resume a parked branch with probes still awaiting goldens.
+const blocked = args.initial
+  ? await requireGoldens('Oracle', args.initial.check)
+  : await requireGoldens('Start', await checkGoldens('Start'))
+if (blocked) return blocked
 phase('Work')
 if (kind === 'fuzz' || kind === 'app') {
   // The goal names the command of the run between backquotes; its result is the planner's.
