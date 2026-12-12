@@ -309,7 +309,7 @@ class Sources(unittest.TestCase):
         write(path, lines + [lines[4]])  # the first request's record, repeated
         self.assertEqual(self.loop()["models"]["astra"]["requests"], 2)
 
-    def test_the_commands_of_a_flow_are_counted_for_the_role_flow(self):
+    def test_flow_commands_count_toward_categories_and_wall_time_but_only_agents_have_roles(self):
         args = json.dumps({"id": ITEM, "kind": "fix", "goal": "g", "milestone": 4})
         land = "harness/land %s" % ITEM
         write(os.path.join(self.state, "runs/Foundation_Demo/log"), [
@@ -326,12 +326,30 @@ class Sources(unittest.TestCase):
             "%s shell end 400s exit 0 [.] %s" % (stamp(700), land),
             "%s result {\"status\": \"landed\"}" % stamp(700),
         ])
-        loop = self.loop()
-        self.assertEqual(loop["times"]["build"], 100 + 100)   # the first build, and a quarter of the landing
-        self.assertEqual(loop["times"]["test"], 300)
-        self.assertEqual(loop["times"]["oracle"], 50)
-        self.assertEqual(loop["times"]["llm"], 0)
-        self.assertEqual(loop["by_role"], {"flow": 550})
+        # The first build and a quarter of the landing account for 200 s of build time.
+        times = {"build": 200, "test": 300, "oracle": 50, "other": 0, "llm": 0, "wait": 0}
+        data = self.data()
+        self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
+        for row in (data["loops"][0], data["total"]):
+            self.assertEqual(row["times"], times)
+            self.assertEqual(row["wall"], 700)
+            self.assertEqual(row["by_role"], {})
+
+        # A legacy runner was an agent, even when it spent its time running a command.
+        write(os.path.join(self.projects, "runner.jsonl"), [
+            {"type": "agent-setting", "agentSetting": "nashi-runner", "sessionId": "runner"},
+            {"type": "user", "timestamp": stamp(250), "message": {"role": "user", "content": "ITEM: " + ITEM}},
+            {"type": "assistant", "timestamp": stamp(260), "message": {"id": "run", "content": [
+                {"type": "tool_use", "id": "cmd", "name": "Bash", "input": {"command": "make test"}}]}},
+            {"type": "user", "timestamp": stamp(300), "message": {"role": "user", "content": [
+                {"type": "tool_result", "tool_use_id": "cmd"}]}},
+        ])
+        data = self.data()
+        self.assertEqual([loop["name"] for loop in data["loops"]], [ITEM])
+        for row in (data["loops"][0], data["total"]):
+            self.assertEqual(row["times"], dict(times, llm=10, test=340))
+            self.assertEqual(row["wall"], 700)
+            self.assertEqual(row["by_role"], {"nashi-runner": 50})
 
     def test_a_run_moved_to_the_history_is_still_counted_once(self):
         args = json.dumps({"id": ITEM, "kind": "fix", "goal": "g", "milestone": 4})
@@ -363,7 +381,11 @@ class Sources(unittest.TestCase):
         data = self.data()
         self.assertEqual([l["name"] for l in data["loops"]], [ITEM])
         loop = data["loops"][0]
-        self.assertEqual(loop["by_role"], {"nashi-implementer": 80, "flow": 20, "nashi-reviewer": 10})
+        for row in (loop, data["total"]):
+            self.assertEqual(row["by_role"], {"nashi-implementer": 80, "nashi-reviewer": 10})
+            self.assertEqual(row["times"]["build"], 60 + 20)  # implementer and flow
+            self.assertEqual(row["times"]["llm"], 30)
+            self.assertEqual(row["wall"], 140)
         self.assertEqual(sorted(loop["models"]), ["astra", "opus"])
         self.assertEqual(data["console"]["by_role"], {"supervisor": 5})
         self.assertEqual(data["planner"]["by_role"], {})

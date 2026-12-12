@@ -30,10 +30,10 @@ Codex sessions (--codex-dir, by default $CODEX_HOME/sessions or ~/.codex/session
                         difference. No cache-expiry event is derived for Codex.
 
 Flow logs (--state-dir, by default harness/state): runs/<slug>/log and history/<slug>.<n>/log, written
-by harness/run-flow. The commands of a flow (first build, oracle request, land) are not tool calls
-of any agent: each `shell start` line to its `shell end` line is counted for the role "flow" of the
-item's loop, by COMMANDS; harness/land is split into build and test by the "phases" seconds of the
-`land ` line the driver logs when the command's last JSON line carries them.
+by harness/run-flow. Each command from `shell start` to `shell end` counts toward the loop's
+wall clock and its time by category (by COMMANDS), with no agent role. Role percentages use
+only agent time, including older nashi-runner sessions. The driver logs the "phases" seconds
+from harness/land's final JSON line on a `land ` line to split that command into build and test.
 
 The dispatcher starts the planner through harness/agent-run. The planner row counts every
 nashi-planner session, including Codex sessions without an item and older Claude subagents.
@@ -364,7 +364,7 @@ class FlowLog(Agent):
 
     def __init__(self, path):
         super().__init__(path)
-        self.role, self.running = "flow", {}
+        self.role, self.running = None, {}
 
     def read(self, owners):
         try:
@@ -485,7 +485,8 @@ class Profiler:
                 seconds = min(e, now) - max(s, since)
                 if seconds > 0:
                     times[cat] += seconds
-                    by_role[a.role] = by_role.get(a.role, 0.0) + seconds
+                    if a.role is not None:
+                        by_role[a.role] = by_role.get(a.role, 0.0) + seconds
             for start, _, model, usage in a.messages.values():
                 if since <= start <= now:
                     m = next((x for x in MODELS if x in model), "other")
@@ -589,7 +590,8 @@ svg{display:block;width:100%}
 .label{color:#555;margin-top:6px} .label .key span{margin:0 0 0 10px} .model{margin-top:2px} summary{cursor:pointer}
 </style></head><body>
 <h1>Nashi profiler</h1>
-<div class="dim">Bars are agent-seconds summed over parallel agents; the black tick is the loop's wall-clock time.
+<div class="dim">Time by role shows each role's share of agent time, counting parallel agents separately.
+Time by category also includes commands run directly by the flow. The black tick marks wall-clock time.
 A usage-limit wait of the supervisor that leaves no marker in its transcript cannot be told from idle time and is not counted.</div>
 <h2>Machine utilization (last 24 h; <span style="color:#1f77b4">CPU busy %</span>, <span style="color:#e6862a">memory used %</span>; grey lines: loop starts and ends)</h2>
 <div class="row"><svg id="strip" viewBox="0 0 1000 90" preserveAspectRatio="none" height="90"></svg></div>
@@ -606,7 +608,7 @@ const CATS={llm:["LLM generation","#4c78a8"],wait:["Usage-limit wait","#d62728"]
 const KEYS={input_tokens:["input","#4c78a8"],output_tokens:["output","#e15759"],
   cache_read_input_tokens:["cache read","#76b7b2"],cache_creation_input_tokens:["cache creation","#edc948"]};
 const ROLES={supervisor:"#4c78a8",planner:"#f58518","spec-author":"#54a24b","probe-author":"#b279a2",
-  implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b",flow:"#eeca3b"};
+  implementer:"#e45756",reviewer:"#72b7b2",runner:"#eeca3b"};
 const SPARE=["#ff9da6","#9d755d","#bab0ac","#17becf","#bcbd22"];
 const roleColor=role=>{if(ROLES[role])return ROLES[role];let h=0;for(const c of role)h=(h*31+c.charCodeAt(0))>>>0;return SPARE[h%SPARE.length]};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -625,13 +627,14 @@ function bar(r){
   const tick=`<rect x="${wx-1}" y="0" width="2" height="20" fill="#000"><title>wall clock: ${dur(r.wall)}</title></rect>`;
   const key=Object.values(CATS).map(([n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join("");
   return `<div class="label">time by category <span class="key">${key}</span></div>${stacked(segs,max,tick)}
-    <div class="dim">agent time ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
+    <div class="dim">agents + flow commands ${dur(sum)}, wall clock ${dur(r.wall)}</div>`}
 function roles(r){
   const all=Object.entries(r.by_role||{}).sort((a,b)=>b[1]-a[1]),sum=all.reduce((a,b)=>a+b[1],0);
   if(!sum)return "";
   const segs=all.map(([k,v])=>{const n=k.replace("nashi-","");return [n,v,roleColor(n),`${n}: ${dur(v)} (${pct(v,sum)})`]});
   const key=segs.map(([n,,c])=>`<span><i style="background:${c}"></i>${esc(n)}</span>`).join("");
-  return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}`}
+  return `<div class="label">time by role <span class="key">${key}</span></div>${stacked(segs,sum)}
+    <div class="dim">agent time ${dur(sum)}</div>`}
 const MODEL_COLORS={fable:"#b279a2",opus:"#4c78a8",sonnet:"#f58518",haiku:"#54a24b",other:"#8c8c8c"};
 const usd=v=>"$"+(v>=100?v.toFixed(0):v.toFixed(2));
 // One bar of cost: rows {name: {input, output, cache_read, cache_write, unpriced}}.
