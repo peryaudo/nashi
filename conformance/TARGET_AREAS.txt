@@ -36,3 +36,4 @@ Foundation/NSURL
 Foundation/ValueClasses
 Foundation/NSObject
 Foundation/NotificationCenter
+Foundation/NumberFormatter

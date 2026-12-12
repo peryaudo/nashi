@@ -82,6 +82,12 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
         format.parse(Array(string.utf16), entire: true)?.0
     }
 
+    open override func string(for obj: Any?) -> String? {
+        guard let obj else { return nilSymbol }
+        guard let number = obj as? NSNumber else { return nil }
+        return string(from: number)
+    }
+
     open func string(from number: NSNumber) -> String? {
         format.string(number)
     }

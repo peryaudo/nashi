@@ -2,9 +2,8 @@
 // The abstract class Formatter, from https://developer.apple.com/documentation/foundation/formatter
 // and https://developer.apple.com/documentation/foundation/formatter/init(coder:)
 // (docs/spec/Foundation/ISO8601DateFormatter.md, "Declarations"). Only the class, its
-// initializers and the members of NSCoding and NSCopying are declared here, and Formatter.Context
-// in FormatterContext.swift of ThirdParty/swift-corelibs-foundation; the members that turn values
-// into text and back and Formatter.UnitStyle are not declared yet.
+// initializers, string(for:) and the members of NSCoding and NSCopying are declared here, and
+// Formatter.Context in FormatterContext.swift of ThirdParty/swift-corelibs-foundation.
 //
 // Compiled into FoundationEssentials, beneath DateFormatter, the payload of
 // JSONEncoder.DateEncodingStrategy.formatted(_:) (docs/spec/Foundation/JSONEncoder.md,
@@ -18,6 +17,11 @@ internal import NashiRuntime
 open class Formatter: NSObject, NSCoding {
     public override init() {
         super.init()
+    }
+
+    // https://developer.apple.com/documentation/foundation/formatter/string(for:)
+    open func string(for obj: Any?) -> String? {
+        nashiUnimplemented("Formatter.string(for:)")
     }
 
     @objc(initWithCoder:)

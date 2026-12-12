@@ -8,7 +8,23 @@ import FoundationEssentials
 
 @objc(NSDecimalNumber)
 open class NSDecimalNumber: NSNumber, @unchecked Sendable {
+    private var decimal: Decimal?
+
+    public convenience init(string numberValue: String?) {
+        let value = numberValue.flatMap { Decimal(string: $0) } ?? .nan
+        self.init(value: Double(value.description) ?? .nan)
+        decimal = value
+    }
+
+    open class var notANumber: NSDecimalNumber {
+        NSDecimalNumber(value: Double.nan)
+    }
+
+    open override var decimalValue: Decimal {
+        decimal ?? super.decimalValue
+    }
+
     open override var stringValue: String {
-        Decimal(string: super.stringValue)?.description ?? super.stringValue
+        decimal?.description ?? Decimal(string: super.stringValue)?.description ?? super.stringValue
     }
 }
