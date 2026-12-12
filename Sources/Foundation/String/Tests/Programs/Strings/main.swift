@@ -667,4 +667,20 @@ check(String(data: Data([0x8F, 0xAB, 0xB1]), encoding: .japaneseEUC) == nil, "co
 check("\u{3042}a".lengthOfBytes(using: .japaneseEUC) == 3 && "\u{E9}".lengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC length")
 check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLengthOfBytes(using: .japaneseEUC) == 0, "Japanese EUC maximum length")
 
+// String.md E15 and X13: a trail that also reads as ASCII belongs to the preceding lead.
+let mixedEUC: [UInt8] = [0x41, 0xA0, 0x42, 0xA4, 0x22, 0x8E, 0x01, 0x43]
+let decodedEUC = String(data: Data(mixedEUC), encoding: .japaneseEUC)
+check(decodedEUC.map { Array($0.utf16) } == [0x41, 0xA9, 0x3042, 0xFEC1, 0x43], "Japanese EUC pair boundaries")
+check(String(data: Data(mixedEUC + [0x8E]), encoding: .japaneseEUC) == nil, "Japanese EUC incomplete last pair")
+
+// String.md E18 and X8: comparison and search share folding's language prefix rule.
+let capitalI = "I"
+for (identifier, folded) in [("trv_TW", "\u{131}"), ("azb_IR", "\u{131}"), ("tk", "i")] {
+    let locale = Locale(identifier: identifier)
+    check(capitalI.folding(options: .caseInsensitive, locale: locale) == folded, "folding I in \(identifier)")
+    check(capitalI.compare(folded, options: .caseInsensitive, locale: locale) == .orderedSame, "comparing I in \(identifier)")
+    let match = capitalI.range(of: folded, options: .caseInsensitive, locale: locale)
+    check(match == capitalI.startIndex..<capitalI.endIndex, "finding folded I in \(identifier)")
+}
+
 print("checks: \(checks)")
