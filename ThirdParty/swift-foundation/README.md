@@ -11,7 +11,7 @@ builds the modules for `<arch>-nashi-linux-gnu`.
 Of the repository at that commit, and nothing else:
 
 - `LICENSE.md`, `NOTICE.txt`;
-- `Sources/_FoundationCShims`: the three C sources and `include/`;
+- `Sources/_FoundationCShims`: the C sources and `include/`;
 - `Sources/FoundationEssentials` and `Sources/FoundationInternationalization`: every Swift source
   that the `CMakeLists.txt` files below the directory name, at its path. The few Swift files those
   lists leave out are left out here, since the build takes every `*.swift` file it finds.
@@ -32,7 +32,10 @@ them and take the branch of the iOS simulator on the target.
 
 Each change has a name, its heading, by which it is cited. The changes made before names were
 given carry the number they were cited by (`change 4`, `item 6`) beside the name; a change added
-later gets a name only, and is added at the end of this file.
+later gets a name only, and is added at the end of this file. Each lists the files it changes and
+the files Nashi added for it in the paragraphs `tools/license-check` reads, `Files changed:` and
+`Files added:`, by their paths from this directory; what the text above them shortens is there in
+full.
 
 ### `linux-condition` (change 1)
 
@@ -40,18 +43,25 @@ Every `os(Linux)` of a Swift source reads `(os(Linux) || (os(iOS) && canImport(G
 condition the standard library of the target uses for the same question (patch 0020 of
 `toolchain/patches/swift`): what the sources do for Linux's kernel, C library and file system
 they do on the target.
-`FoundationEssentials/Data/Data+Reading.swift`, `Data/Data+Writing.swift`,
-`FileManager/FileOperations.swift`, `Platform.swift`, `ProcessInfo/ProcessInfo.swift`,
-`TimeZone/TimeZone_Cache.swift`, `URL/URL.swift`.
+
+Files changed: `Sources/FoundationEssentials/Data/Data+Reading.swift`,
+`Sources/FoundationEssentials/Data/Data+Writing.swift`,
+`Sources/FoundationEssentials/FileManager/FileOperations.swift`,
+`Sources/FoundationEssentials/Platform.swift`,
+`Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`,
+`Sources/FoundationEssentials/TimeZone/TimeZone_Cache.swift`,
+`Sources/FoundationEssentials/URL/URL.swift`.
 
 ### `home-directory` (change 2)
 
 `FileManager.homeDirectoryForCurrentUser` and `homeDirectory(forUser:)` are unavailable on iOS
 and so on the target, where the compiler refuses the five calls the sources make outside the
 framework build. Each call is replaced by what the called member does: the URL of
-`String.homeDirectoryPath()` or of `String.homeDirectoryPath(forUser:)`.
-`FoundationEssentials/URL/URL.swift` (two), `FileManager/SearchPaths/FileManager+XDGSearchPaths.swift`
-(three).
+`String.homeDirectoryPath()` or of `String.homeDirectoryPath(forUser:)`: two calls in `URL.swift`,
+three in `FileManager+XDGSearchPaths.swift`.
+
+Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
+`Sources/FoundationEssentials/FileManager/SearchPaths/FileManager+XDGSearchPaths.swift`.
 
 ### `compare-options-frozen` (change 3)
 
@@ -60,7 +70,8 @@ the type is the system's set of options, a C type, which has the conformance
 (https://developer.apple.com/documentation/foundation/nsstring/compareoptions); upstream's
 own declaration, used where the framework is not built, leaves it out, and no other module
 can add it.
-`FoundationEssentials/String/String+Essentials.swift`.
+
+Files changed: `Sources/FoundationEssentials/String/String+Essentials.swift`.
 
 ### `toolchain-icu` (change 4)
 
@@ -74,8 +85,9 @@ the field) runs on the target too, the field being answered by the calendar engi
 `calendar-engine` (0 for every calendar of the toolchain's ICU, as the ICU of iOS answers for them); and the
 identifier `vietnamese`, for which that ICU has no type and computes a Gregorian calendar,
 opens ICU's Chinese calendar and formats with its symbols.
-`FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
-`FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+
+Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
+`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 
 ### `calendar-engine` (change 5)
 
@@ -85,7 +97,8 @@ computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
 (`ThirdParty/icu/`, behind the engine of `Sources/Foundation/Calendar/Internationalization/`,
 both compiled into this module by `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
 creations, and the UCalendar handed to the daylight-saving search change.
-`FoundationInternationalization/Calendar/Calendar_ICU.swift`.
+
+Files changed: `Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`.
 
 ### `date-comparison-and-description` (change 6)
 
@@ -97,12 +110,7 @@ intervals: `Date` gains the package members `isAtOrBefore(_:)`, `isAtOrAfter(_:)
 `>=` and `max` on dates in both modules now makes, as do `isValidForEnumeration`, `capped` and
 the validity guard of `Calendar.compare(_:to:toGranularity:)` in place of
 `ClosedRange.contains`; the comparisons of the C-library text of `description` with the
-distant dates compare the intervals as well. Files: `FoundationEssentials/Date.swift`,
-`DateInterval.swift`, `Calendar/Calendar.swift`, `Calendar/Calendar_Enumerate.swift`,
-`Calendar/Calendar_Gregorian.swift`, `Calendar/Calendar_Recurrence.swift`;
-`FoundationInternationalization/Calendar/Calendar_ICU.swift`,
-`Formatting/Date/Date+AnchoredRelativeFormatStyle.swift`, `Formatting/Date/DateFormatStyle.swift`,
-`TimeZone/TimeZone_ICUResource.swift`, `TimeZone/TimeZone_SingleDSTRule.swift`. `description` and `description(with:)`
+distant dates compare the intervals as well. `description` and `description(with:)`
 (`FoundationEssentials/Calendar/Date+Locale.swift`) call `_dateDescription(_:locale:)`, a
 `dynamic package` function whose body is upstream's C-library text, and the added file
 `FoundationInternationalization/Date+Description.swift` (Nashi's, Apache-2.0) replaces it, as
@@ -110,6 +118,21 @@ upstream's other hooks of that module are replaced, with ICU's date formatter: t
 pattern upstream's comment gives for the framework, in GMT, and with a locale the full date
 and time styles of the locale in the default time zone, neither lenient, each given the
 instant rounded to the nearest millisecond (A10 to A17, A25).
+
+Files changed: `Sources/FoundationEssentials/Date.swift`,
+`Sources/FoundationEssentials/DateInterval.swift`,
+`Sources/FoundationEssentials/Calendar/Calendar.swift`,
+`Sources/FoundationEssentials/Calendar/Calendar_Enumerate.swift`,
+`Sources/FoundationEssentials/Calendar/Calendar_Gregorian.swift`,
+`Sources/FoundationEssentials/Calendar/Calendar_Recurrence.swift`,
+`Sources/FoundationEssentials/Calendar/Date+Locale.swift`,
+`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`,
+`Sources/FoundationInternationalization/Formatting/Date/Date+AnchoredRelativeFormatStyle.swift`,
+`Sources/FoundationInternationalization/Formatting/Date/DateFormatStyle.swift`,
+`Sources/FoundationInternationalization/TimeZone/TimeZone_ICUResource.swift`,
+`Sources/FoundationInternationalization/TimeZone/TimeZone_SingleDSTRule.swift`.
+
+Files added: `Sources/FoundationInternationalization/Date+Description.swift`.
 
 ### `data-legacy-abi`
 
@@ -126,6 +149,11 @@ takes at most its first 80 bytes (`Data/Representations/Data+InlineSlice.swift`,
 `Data+LargeSlice.swift`); the mirror has its `bytes` child below 64 bytes (`Data/Data.swift`);
 `enumerateBytes(_:)` enumerates the representation (`Data/Data+Deprecated.swift`).
 
+Files changed: `Sources/FoundationEssentials/Data/Representations/Data+InlineSlice.swift`,
+`Sources/FoundationEssentials/Data/Representations/Data+LargeSlice.swift`,
+`Sources/FoundationEssentials/Data/Data.swift`,
+`Sources/FoundationEssentials/Data/Data+Deprecated.swift`.
+
 ### `data-option-aliases`
 
 The five option sets of `Data` (`ReadingOptions`, `WritingOptions`, `Base64EncodingOptions`,
@@ -137,10 +165,23 @@ aliases (`Data/Data+Reading.swift`, `Data+Writing.swift`, `Data+Base64.swift`,
 `Data+Searching.swift`); `Data/Data+WritingOptions.swift`, `FileManager/FileManager+Files.swift`
 and `String/String+IO.swift` import the module for its members.
 
+Files changed: `Sources/_FoundationCShims/include/module.modulemap`,
+`Sources/FoundationEssentials/Data/Data+Reading.swift`,
+`Sources/FoundationEssentials/Data/Data+Writing.swift`,
+`Sources/FoundationEssentials/Data/Data+Base64.swift`,
+`Sources/FoundationEssentials/Data/Data+Searching.swift`,
+`Sources/FoundationEssentials/Data/Data+WritingOptions.swift`,
+`Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
+`Sources/FoundationEssentials/String/String+IO.swift`.
+
+Files added: `Sources/_FoundationCShims/include/NashiDataOptions.h`.
+
 ### `cocoa-error-domain`
 
 `CocoaError`, where the framework is not built, states `_domain` and `_code`, so that an
 NSError made of it has the Cocoa domain and its code, as on iOS (`Error/CocoaError.swift`).
+
+Files changed: `Sources/FoundationEssentials/Error/CocoaError.swift`.
 
 ### `data-nashi-bridging`
 
@@ -148,6 +189,10 @@ Nashi's added file `Data/Data+NashiBridging.swift` (Apache-2.0) gives the module
 compiled with the same package name, the `package` members its conversion between `Data` and
 `NSData` needs: the storage and range of a value that is not inline, and a value over the bytes
 of a reference, made as the overlay's `__DataStorage(immutableReference:offset:)` is.
+
+Files changed: none.
+
+Files added: `Sources/FoundationEssentials/Data/Data+NashiBridging.swift`.
 
 ### `foundation-abi-name`
 
@@ -160,6 +205,8 @@ left out, removed on 2026-12-08, since Nashi's module declares the class and sha
 `NSDebugDescriptionErrorKey` is `public` instead of `package` (`Error/CocoaError.swift`) and
 Nashi's module declares it no more.
 
+Files changed: `Sources/FoundationEssentials/Error/CocoaError.swift`.
+
 ### `json-date-formatter`
 
 The case `formatted(_:)` of `JSONEncoder.DateEncodingStrategy` and its branch in the encoder,
@@ -167,8 +214,10 @@ and the case `formatted(_:)` of `JSONDecoder.DateDecodingStrategy` and its branc
 are compiled under `(FOUNDATION_FRAMEWORK && !NO_FORMATTERS) || NASHI_DATE_FORMATTER`; the
 build defines `NASHI_DATE_FORMATTER` for FoundationEssentials, which also compiles Nashi's
 `DateFormatter` (`Sources/Foundation/ValueTypes/Essentials`), the payload of both cases
-(ADR-0086, ADR-0091). Nothing else of the two files changes for this.
-`FoundationEssentials/JSON/JSONEncoder.swift`, `FoundationEssentials/JSON/JSONDecoder.swift`.
+(ADR-0086, ADR-0091). Nothing else of these files changes for this.
+
+Files changed: `Sources/FoundationEssentials/JSON/JSONEncoder.swift`,
+`Sources/FoundationEssentials/JSON/JSONDecoder.swift`.
 
 ### `url-oracle-behavior`
 
@@ -187,6 +236,15 @@ build does it, while a path string handed to a system call stays as written, and
 `FileManager.createFile(atPath:contents:attributes:)` writes through its path string rather than
 a file URL (`URL/URL_File.swift`, `URL/URL_Impl.swift`, `String/String+Internals.swift`,
 `FileManager/FileManager+Files.swift`).
+
+Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
+`Sources/FoundationEssentials/URL/URLEncoder.swift`,
+`Sources/FoundationEssentials/URL/URL_File.swift`,
+`Sources/FoundationEssentials/URL/URL_Impl.swift`,
+`Sources/FoundationEssentials/URL/URL_Info.swift`,
+`Sources/FoundationEssentials/URL/URL_Parsing.swift`,
+`Sources/FoundationEssentials/String/String+Internals.swift`,
+`Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
 
 ### `jsondecoder-framework-build`
 
@@ -207,6 +265,16 @@ What the framework build makes for three things the `Foundation/JSONDecoder` are
   `NSError` Nashi's Foundation makes of it is in the Cocoa domain with that code
   (`Error/CocoaError.swift`).
 
+Files changed: `Sources/_FoundationCShims/include/_FoundationCShims.h`,
+`Sources/FoundationEssentials/Decimal/Decimal.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift`,
+`Sources/FoundationEssentials/Decimal/Decimal+Math.swift`,
+`Sources/FoundationEssentials/JSON/JSONScanner.swift`,
+`Sources/FoundationEssentials/JSON/JSONDecoder.swift`,
+`Sources/FoundationEssentials/Error/CocoaError.swift`.
+
+Files added: `Sources/_FoundationCShims/include/decimal_shims.h`.
+
 ### `date-formatter-types`
 
 The C types Nashi's `DateFormatter`, compiled into FoundationEssentials
@@ -216,4 +284,8 @@ enumerations of `Formatter.Context`, `DateFormatter.Style` and `DateFormatter.Be
 `NSRange` (`_NSRange`). Nashi's header `_FoundationCShims/include/NashiFormatterTypes.h`
 (Apache-2.0) declares them as the module `_NashiFormatterTypes` of
 `_FoundationCShims/include/module.modulemap`; Nashi's Foundation header `NSRange.h` includes it,
-so that both modules name one type. No file of upstream changes for this.
+so that both modules name one type.
+
+Files changed: `Sources/_FoundationCShims/include/module.modulemap`.
+
+Files added: `Sources/_FoundationCShims/include/NashiFormatterTypes.h`.

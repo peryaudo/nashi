@@ -1,7 +1,8 @@
 # Third-party notices
 
 Every dependency is recorded here (PROMPT.md §2.2 item 7). `tools/license-check` cross-checks this
-table against `ThirdParty/`, `Package.swift`, and the allowlist.
+table against `ThirdParty/`, `Package.swift`, and the allowlist, and a number of files stated here
+for a directory of `ThirdParty/` against the README of the directory and the file list below.
 
 Columns: name | version | license (SPDX) | kind | origin | purpose.
 Kinds: `toolchain` (build tool, not bundled), `system` (found with pkg-config), `vendored`
@@ -57,7 +58,8 @@ line that begins like them. A file of `ThirdParty/objc4/` that names a license t
 give it fails the check, and so does `Apache-2.0 WITH <exception>` in any file that neither this
 list nor the row of its vendored directory gives it.
 
-The six files below are LLVM's and are part of objc4 as Apple releases it (ADR-0024). `NCSA` is the
+The six files of objc4 below, LLVM's and part of objc4 as Apple releases it, keep licenses of their
+own (ADR-0024). `NCSA` is the
 University of Illinois/NCSA Open Source License, which is not on the allowlist of PROMPT.md §2.2
 item 3: it is accepted for these files of Apple's official OSS only, where they stay with their
 original headers.
@@ -295,7 +297,7 @@ requires to appear with copies of the data or in associated documentation, is re
 full in `NOTICE` and is `ThirdParty/ucd/LICENSE`.
 
 ICU of Apple, tag ICU-76142.2, Unicode-3.0, Copyright Unicode, Inc. and others;
-https://github.com/apple-oss-distributions/ICU. The three files
+https://github.com/apple-oss-distributions/ICU. The files
 `ThirdParty/icu/Sources/FoundationInternationalization/Hindu*.swift` are written from its
 `icu/icu4c/source/i18n/hinducal.cpp`, `astro.cpp` and `calendar.cpp` (the tags ICU-76133,
 ICU-76142.2 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp`); they are compiled

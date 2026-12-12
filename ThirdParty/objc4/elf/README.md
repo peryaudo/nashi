@@ -44,6 +44,24 @@ clang -target <arch>-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <dir
 | `libobjc.map` | Keeps the C++ symbols of the runtime out of the library's exports. |
 | `build` | Builds the library, `objcrt.o` and the header directory. |
 
+The paragraphs `Files added:` here and `Files changed:` below are the ones `tools/license-check`
+reads, with the paths from `ThirdParty/objc4/`.
+
+Files added: `elf/README.md`,
+`elf/build`,
+`elf/include/Availability.h`,
+`elf/include/AvailabilityMacros.h`,
+`elf/include/TargetConditionals.h`,
+`elf/libobjc.map`,
+`elf/objc-blocks-elf.mm`,
+`elf/objc-elf.h`,
+`elf/objc-elf.mm`,
+`elf/objc-msg-arm64-elf.S`,
+`elf/objc-msg-x86_64-elf.S`,
+`elf/objc-probes.h`,
+`elf/objcrt.c`,
+`elf/objcrt.h`.
+
 ## How images are registered
 
 The compiler puts Apple-format metadata into ELF sections named like the Mach-O ones without the
@@ -108,6 +126,34 @@ All are conditional on `OBJC_ELF` (defined in `runtime/objc-config.h` for ELF on
   Darwin-only includes behind `__has_include`.
 - `objc-class.mm`, `objc-runtime.mm`, `Protocol.mm`, `objc-load.h`, `objc-abi.h`,
   `objc-auto.h`: Darwin-only includes and the duplicate-class linker set left out.
+
+Files changed: `runtime/NSObject.mm`,
+`runtime/Protocol.h`,
+`runtime/Protocol.mm`,
+`runtime/Threading/lockdebug.h`,
+`runtime/Threading/pthreads.h`,
+`runtime/hashtable2.h`,
+`runtime/maptable.h`,
+`runtime/maptable.mm`,
+`runtime/objc-abi.h`,
+`runtime/objc-auto.h`,
+`runtime/objc-cache.mm`,
+`runtime/objc-class.mm`,
+`runtime/objc-config.h`,
+`runtime/objc-errors.mm`,
+`runtime/objc-exception.mm`,
+`runtime/objc-file.h`,
+`runtime/objc-internal.h`,
+`runtime/objc-load.h`,
+`runtime/objc-opt.mm`,
+`runtime/objc-os.h`,
+`runtime/objc-os.mm`,
+`runtime/objc-private.h`,
+`runtime/objc-runtime-new.h`,
+`runtime/objc-runtime-new.mm`,
+`runtime/objc-runtime.mm`,
+`runtime/objc-vm.h`,
+`runtime/runtime.h`.
 
 Not built on ELF: `objc-block-trampolines.mm` and the `objc-blocktramps-*.s`, `objc-sel-table.s`,
 `retain-release-helpers-arm64.s`, the other messengers, `objcdt`, `markgc`.

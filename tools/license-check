@@ -123,7 +123,35 @@ The license file of a vendored directory (any of LICENSE_FILES but NOTICE) must 
 its row declares: every text of LICENSE_TEXTS for each part of the expression (`<id>` or
 `<id> WITH <exception>`), in one file; an expression of another form or with a part that has no
 text there fails. The same holds for LICENSE at the root (Apache-2.0) and for OFL.txt beside the
-test fonts (OFL-1.1)."""
+test fonts (OFL-1.1).
+
+A number of files that a text states for a directory of ThirdParty/ is compared with the record of
+it (ADR-0097 (b)). The texts are the rows and the prose of THIRD_PARTY_NOTICES.md, NOTICE, and the
+READMEs of the directory: the README.md at its top, and one below it that THIRD_PARTY_NOTICES.md or
+NOTICE names by its path from the root. Three numbers have a record:
+
+  - files changed and files added: the README lists them in paragraphs of their own, as often as
+    it likes, by their paths from the top of the directory, in the form
+
+        Files changed: `<path>`[, `<path>`...].        Files added: `<path>`[, `<path>`...].
+
+    or with `none` for the paths; a file may be listed as changed under several headings and
+    counts once. Each must be a regular file git lists in the directory, and none may be both;
+  - files under a license of their own: the file list of THIRD_PARTY_NOTICES.md.
+
+A section of a README, without one below it, whose heading or a heading above it says "change",
+"modified" or "added" must hold such a paragraph, and a file its prose names right after "changed
+file", "added file", "new header" and the like must be in one.
+
+A number is stated by digits or words ("42", "forty-two", "a dozen") before "files", "sources" or
+"headers", after them ("files changed: 42"), or beside "changed", "added" or a license of their own
+in a sentence that has one of those words ("40 files changed and 6 added"). What it counts is the
+nearest wording of the three to it in its clause, which a semicolon ends; one beyond a comma or an
+"and" is farther than one before it. Its directory is that of the README or of the vendored row it
+stands in, elsewhere the one directory its sentence names. A number without exactly one directory
+or without one of the three wordings cannot be compared and fails; elsewhere than in a README or a
+vendored row one that has neither is no such number. Not seen are a number in a code block and one
+whose sentence has none of the three words for files."""
 import contextlib
 import hashlib
 import io
@@ -305,6 +333,48 @@ LICENSE_TEXTS = {
 LINKED_FORM = "- linked library `<name>`: <row>"
 LINKED_LINE = re.compile(r"- linked library `([^`]+)`: (\S(?:.*\S)?)")
 LINKED_LIKE = re.compile(r"(?i)linked[\s_-]*librar")
+
+
+# The numbers of files a text states for a directory of ThirdParty/ (ADR-0097 (b)).
+UNIT_WORDS = "zero one two three four five six seven eight nine".split()
+TEEN_WORDS = "ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+TENS_WORDS = "twenty thirty forty fifty sixty seventy eighty ninety".split()
+NUMBER_WORDS = {word: value for value, word in enumerate(UNIT_WORDS + TEEN_WORDS)}
+NUMBER_WORDS.update({word: 10 * value for value, word in enumerate(TENS_WORDS, 2)}, a=1)
+BELOW_100 = r"(?:(?:%s)(?:[\s-]+(?:%s))?|%s)" % ("|".join(TENS_WORDS), "|".join(UNIT_WORDS[1:]), "|".join(reversed(UNIT_WORDS + TEEN_WORDS)))
+NUMBER = (r"(?<![\w.,+/#-])(?P<number>[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+|(?:a|%s)\s+(?:dozen|hundred(?:(?:\s+and)?\s+%s)?)|%s)"
+          r"(?![\w/-]|[.,][0-9])\+?" % ((BELOW_100,) * 3))
+FILES = r"(?:files?|sources|headers?)(?![\w-])"
+CHANGE_WORD = r"(?:chang(?:e|es|ed|ing)|modif(?:y|ies|ied|ying|ications?)|edit(?:s|ed)?|patch(?:es|ed)|alter(?:s|ed)?)"
+ADD_WORD = r"(?:add(?:s|ed|ing|itions?)?|new)"
+KIND_WORDS = (
+    ("changed", re.compile(r"(?i)\b%s\b" % CHANGE_WORD)),
+    ("added", re.compile(r"(?i)\b%s\b" % ADD_WORD)),
+    ("under a license of their own", re.compile(
+        r"(?i)\blicen[cs]es?\s+of\s+(?:its|their)\s+own\b|\b(?:its|their)\s+own\s+licen[cs]es?\b|\b(?:an)?other\s+licen[cs]es?\b"
+        r"|\bdifferent\s+licen[cs]es?\b|\bnotices?\s+of\s+(?:its|their)\s+(?:own\s+)?headers?\b")),
+)
+EITHER_WORD = r"(?:%s|%s)" % (CHANGE_WORD, ADD_WORD)
+# Between a number and its "files": at most five words, none of which begins another phrase. A code
+# span is a word of the character \x01.
+BETWEEN = (r"\s+(?:of\s+(?:(?:the|its|their|these|those)\s+)?)?"
+           r"(?:\(?(?:%s\s+(?:and|or)\s+%s|(?!(?:the|an?|of|and|or|nor|but|in|to|for|by|that|which|who|is|are|was|were|with|from|on|at|as|not|no"
+           r"|than|per|each|every|its|their)\b)[\w'\x01.+-]+)\)?\s+){0,5}" % (EITHER_WORD, EITHER_WORD))
+NUMBER_ENDS = r"(?=\s*(?:[.;:,)|]|$|(?:and|in\s+(?:all|total)|of\s+them|there|here)\b))"
+PARTICIPLE = r"(?:chang|modifi|edit|patch|alter|add)ed\b"
+STATED_NUMBER = re.compile("(?i)" + NUMBER + BETWEEN + FILES)
+NUMBER_AFTER_FILES = re.compile("(?i)\\b" + FILES + r"(?:\s+\w+){0,3}?\s*(?:[:(=|]|\b(?:is|are|numbers?|totals?|counts?)\b)\s*" + NUMBER + NUMBER_ENDS)
+NUMBER_ALONE = tuple(re.compile("(?i)" + pattern) for pattern in (
+    NUMBER + r"(?:\s+(?:of\s+them|others?|more))?(?:\s+(?:is|are|was|were|ha(?:s|ve)\s+been))?\s+" + PARTICIPLE
+    + r"(?=\s*(?:[.;:,)|]|$|(?:and|or|by|for|in|to|there|here|below|as|with|from|under|on)\b))",
+    r"\b(?:chang(?:es|ed|ing)|modif(?:ies|ied)|adds|added|adding)\s+" + NUMBER + NUMBER_ENDS,
+    NUMBER + r"(?:\s+(?:of\s+them|others?|more))?\s+(?:carry|carries|keeps?|ha(?:s|ve)|comes?|are|is)\b(?=[^;]*(?:%s))" % KIND_WORDS[2][1].pattern[4:],
+))
+FILE_RECORD_FORM = "Files %s: `<path>`[, `<path>`...]. (or none), a paragraph of its own"
+FILE_RECORD = re.compile(r"Files (changed|added): (none|`[^`\s]+`(?:, `[^`\s]+`)*)\.?")
+FILE_RECORD_LIKE = re.compile(r"(?i)[\s*_>+-]*files?\s+(changed|added)[\s*_]*:")
+CHANGE_HEADING = re.compile(r"(?i)\b(?:chang(?:e|es|ed|ing)|modified|modifications?|added|additions?)\b")
+FILE_IN_PROSE = re.compile(r"(?i)\b(?:added|new|changed|modified)\s+(?:\w+\s+)?(?:files?|headers?|sources?)\s+`([^`\s]+)`")
 
 
 class CannotCheck(Exception):
@@ -986,6 +1056,171 @@ def package_dependencies(root, rows, errors):
             errors.append("Package.swift links the library %s, which THIRD_PARTY_NOTICES.md does not record (%s)" % (library, LINKED_FORM))
 
 
+def paragraphs(text):
+    """The paragraphs of a Markdown or plain text, each as (line number, heading level or 0, its
+    text on one line): a heading, a list item, a table row and a line that begins a record of files
+    start one of their own. Code blocks between two fences are left out."""
+    text = re.sub(r"(?ms)^[ \t]*(```|~~~).*?^[ \t]*\1[^\n]*$", lambda m: "\n" * m.group(0).count("\n"), text)
+    found, joins = [], False
+    for number, line in enumerate(text.split("\n"), 1):
+        heading = re.match(r"(#{1,6})\s+", line)
+        item = re.match(r"\s*(?:>\s*)*(?:[-*+]|[0-9]+[.)])\s+", line)
+        row = line.lstrip().startswith("|")
+        if not line.strip():
+            joins = False
+            continue
+        if heading or item or row or not joins or FILE_RECORD_LIKE.match(line):
+            found.append([number, len(heading.group(1)) if heading else 0, []])
+        found[-1][2].append(line[(heading or item).end():] if heading or item else line)
+        joins = not heading and not row
+    return [(number, level, " ".join(" ".join(lines).split())) for number, level, lines in found]
+
+
+def number_value(text):
+    """The value of a number NUMBER matched, as decimal digits, so that its length costs nothing."""
+    if text[0] in "0123456789":
+        return text.replace(",", "").lstrip("0") or "0"
+    value = 0
+    for word in re.split(r"[\s-]+", text.lower()):
+        if word in ("dozen", "hundred"):
+            value *= 12 if word == "dozen" else 100
+        elif word != "and":
+            value += NUMBER_WORDS[word]
+    return str(value)
+
+
+def stated_numbers(text):
+    """The numbers of files a paragraph states: (the words, the value, the kind of KIND_WORDS or
+    None when there is none or the words name two, the sentence)."""
+    def masked(span):
+        inner = span.group(0)[1:-1]
+        return " %s " % inner if re.fullmatch(r"[0-9,]+", inner) else "\x01" * len(span.group(0))
+
+    plain = re.sub(r"\*|(?<!\w)_|_(?!\w)", " ", re.sub(r"`[^`]*`", masked, text))
+    start = 0
+    for end in [m.start() for m in SENTENCE_END.finditer(plain)] + [len(plain)]:
+        sentence, shown, start = plain[start:end], text[start:end], end
+        if not re.search(r"(?i)\b" + FILES, sentence):
+            continue
+        found = {}
+        for pattern in (STATED_NUMBER, NUMBER_AFTER_FILES) + NUMBER_ALONE:
+            for match in pattern.finditer(sentence):
+                found.setdefault(match.start("number"), match)
+        for _, match in sorted(found.items()):
+            begin = sentence.rfind(";", 0, match.start()) + 1
+            stop = sentence.find(";", match.end())
+            near = []
+            for kind, words in KIND_WORDS:
+                for word in words.finditer(sentence, begin, stop if stop >= 0 else len(sentence)):
+                    between = sentence[word.end():match.start()] or sentence[match.end():word.start()]
+                    near.append((len(re.findall(r",|\band\b", between)), len(between), kind))
+            kinds = {kind for commas, distance, kind in near if (commas, distance) == min(near)[:2]}
+            yield shown[match.start():match.end()].strip(), number_value(match.group("number")), kinds.pop() if len(kinds) == 1 else None, shown
+
+
+def readme_files(root, name, readme, text, listed, errors):
+    """The files a README of ThirdParty/<name>/ lists: {"changed": paths, "added": paths}."""
+    files, prose, headings, section = {"changed": set(), "added": set()}, [], [], None
+
+    def unrecorded():
+        if section and not section[2] and any(CHANGE_HEADING.search(title) for _, title in headings):
+            errors.append("%s:%d: the section %r lists no files; it needs %s" % (readme, section[0], section[1], FILE_RECORD_FORM % "changed"))
+
+    for number, level, paragraph in paragraphs(text):
+        if level:
+            if section and level <= headings[-1][0]:
+                unrecorded()
+            headings = [heading for heading in headings if heading[0] < level] + [(level, paragraph)]
+            section = [number, paragraph, False]
+            continue
+        like = FILE_RECORD_LIKE.match(paragraph)
+        if not like:
+            prose.append((number, paragraph))
+            continue
+        if section:
+            section[2] = True
+        record = FILE_RECORD.fullmatch(paragraph)
+        if not record:
+            errors.append("%s:%d: a list of files must read %s" % (readme, number, FILE_RECORD_FORM % like.group(1).lower()))
+            continue
+        paths = re.findall(r"`([^`]+)`", record.group(2))
+        for path in sorted(set(paths)):
+            full = "ThirdParty/%s/%s" % (name, path)
+            if paths.count(path) > 1:
+                errors.append("%s:%d: names %s twice in one list" % (readme, number, path))
+            if full not in listed or not os.path.lexists(os.path.join(root, full)) or not stat.S_ISREG(os.lstat(os.path.join(root, full)).st_mode):
+                errors.append("%s:%d: names %s as %s, which is no file of ThirdParty/%s/" % (readme, number, path, record.group(1), name))
+        files[record.group(1)].update(paths)
+    unrecorded()
+    for number, paragraph in prose:
+        for path in FILE_IN_PROSE.findall(paragraph):
+            if not any(("/" + recorded).endswith("/" + path) for recorded in files["changed"] | files["added"]):
+                errors.append("%s:%d: names %s as changed or added, but lists it in no paragraph `Files changed:` or `Files added:`" % (readme, number, path))
+    return files
+
+
+def file_counts(root, rows, given, errors):
+    """Every number of files THIRD_PARTY_NOTICES.md, NOTICE and the READMEs of the directories of
+    ThirdParty/ state for such a directory, compared with what is recorded (ADR-0097 (b))."""
+    listed = set(os.fsdecode(path) for path in listed_files(root))
+    directories = sorted(set(path.split("/")[1] for path in listed if path.startswith("ThirdParty/") and path.count("/") > 1))
+    texts = {}
+
+    def read(path):
+        found = []
+        content = regular_file(os.path.join(root, path), path, found)
+        errors.extend(error for error in found if error not in errors)
+        if content is not None:
+            try:
+                texts[path] = content.decode("utf-8")
+            except UnicodeDecodeError as error:
+                errors.append("%s: is not UTF-8 text: %s" % (path, error))
+
+    for path in ("THIRD_PARTY_NOTICES.md", "NOTICE"):
+        read(path)
+    named = set(re.findall(r"(?<![\w./+-])ThirdParty/[\w./+-]*/README\.md(?![\w/+-])", "\n".join(texts.values())))
+    stated, recorded = [], {}
+    for name in directories:
+        prefix, files = "ThirdParty/%s/" % name, None
+        for readme in sorted(path for path in listed if path == prefix + "README.md" or path.startswith(prefix) and path in named):
+            read(readme)
+            if readme in texts:
+                lists = readme_files(root, name, readme, texts[readme], listed, errors)
+                files = {kind: lists[kind] | (files[kind] if files else set()) for kind in lists}
+                stated.extend((readme, number, paragraph, name) for number, _, paragraph in paragraphs(texts[readme]) if not FILE_RECORD_LIKE.match(paragraph))
+        if files:
+            for path in sorted(files["changed"] & files["added"]):
+                errors.append("ThirdParty/%s: its README lists %s both as changed and as added" % (name, path))
+            recorded[name] = {kind: len(paths) for kind, paths in files.items()}
+        recorded.setdefault(name, {})[KIND_WORDS[2][0]] = sum(path.startswith(prefix) for path in given)
+    for path in ("THIRD_PARTY_NOTICES.md", "NOTICE"):
+        for number, _, paragraph in paragraphs(texts.get(path, "")):
+            if path == "NOTICE" or not paragraph.startswith("|"):
+                stated.append((path, number, paragraph, None))
+                continue
+            cells = [cell.strip() for cell in paragraph.strip("|").split("|")]
+            own = cells[0] if rows.get(cells[0], {"kind": ""})["kind"].startswith("vendored") else None
+            stated.extend((path, number, cell, own) for cell in cells[1:])
+    for path, number, paragraph, own in stated:
+        for words, value, kind, sentence in stated_numbers(paragraph):
+            of = [own] if own else [name for name in directories if re.search(
+                r"(?<![\w./+-])(?:ThirdParty/\s*%s(?![\w+-]|\.\w)|%s(?![\w/+-]|\.\w))" % ((re.escape(name),) * 2), sentence)]
+            where = "%s:%d: states %r" % (path, number, words)
+            if not of and not kind:
+                continue
+            if len(of) != 1:
+                errors.append("%s, which cannot be compared: its sentence names %s of ThirdParty/; name the one it is of, or leave the number out"
+                              % (where, "no directory" if not of else "more than one directory"))
+            elif not kind:
+                errors.append("%s for ThirdParty/%s, which cannot be compared: it says of the files neither that they are changed, nor added, nor under a "
+                              "license of their own; say which, or leave the number out" % (where, of[0]))
+            elif kind not in recorded.get(of[0], {}):
+                errors.append("%s for ThirdParty/%s, which cannot be compared: the directory has no README.md that lists the files %s" % (where, of[0], kind))
+            elif str(recorded[of[0]][kind]) != value:
+                errors.append("%s, but the files of ThirdParty/%s %s are %d by %s" % (
+                    where, of[0], kind, recorded[of[0]][kind], "the file list" if kind == KIND_WORDS[2][0] else "its README"))
+
+
 def check(root):
     errors = []
     rows = notices(root, errors)
@@ -1049,8 +1284,10 @@ def check(root):
     for name in sorted(apsl):
         if os.path.isdir(os.path.join(third_party, name)):
             apsl_directory(root, name, rows[name], errors)
-    apsl_isolation(root, apsl, errors, rows, file_licenses(root, rows, apsl, errors), adaptation_licenses(rows, moved))
+    given = file_licenses(root, rows, apsl, errors)
+    apsl_isolation(root, apsl, errors, rows, given, adaptation_licenses(rows, moved))
     adaptations(root, rows, set().union(*moved.values()), errors)
+    file_counts(root, rows, given, errors)
     return errors
 
 
@@ -2531,6 +2768,178 @@ class SelfTest(unittest.TestCase):
         self.errors()
         self.write("copied.h", MARKED)
         self.assertEqual(self.run_main(["--root", self.root]), (1, "license-check: copied.h" + MARKED_ERROR + "\n"))
+
+    # The numbers of files stated for a directory of ThirdParty/ (ADR-0097 (b)).
+
+    COUNTED_README = ("# lib in Nashi\n\nWhat was taken.\n\n## What was changed\n\nEach change by its name.\n\n"
+                      "### `one`\n\nWhy.\n\nFiles changed: `Sources/A.swift`,\n`Sources/B.swift`.\n\n"
+                      "### `two`\n\nThe added file `N.swift` says more.\n\nFiles changed: `Sources/B.swift`, `Sources/Deep/C.swift`.\n\nFiles added: `Sources/N.swift`.\n")
+
+    def count(self, purpose="x", readme="", notice="", prose="", lists=COUNTED_README):
+        """The errors of a tree whose vendored directory lib has three files changed, one added and
+        two under a license of their own, with the texts given added to each place."""
+        for name in ("A", "B", "Deep/C"):
+            self.write("ThirdParty/lib/Sources/%s.swift" % name, "let a = 1\n")
+        self.write("ThirdParty/lib/Sources/N.swift", "// " + SPDX + "Apache-2.0\n")
+        for name in ("u.c", "u.h"):
+            self.write("ThirdParty/lib/Sources/" + name, "// " + SPDX + "MIT\n")
+        self.write("ThirdParty/lib/LICENSE", APACHE_TEXT)
+        self.write("ThirdParty/lib/README.md", lists + readme)
+        self.write("NOTICE", OBJC4_NOTICE + "MIT\n\n" + notice)
+        self.rows = [OBJC4_ROW, ("lib", "1", "Apache-2.0", "vendored", "https://example.org/lib", purpose),
+                     ("tool", "1", "Apache-2.0", "toolchain", "https://example.org/tool", "A tool of two files")]
+        self.given = []
+        self.give("ThirdParty/lib/Sources/u.c", "MIT")
+        self.give("ThirdParty/lib/Sources/u.h", "MIT")
+        self.given.append("\n" + prose)
+        return self.errors()
+
+    README_END = COUNTED_README.count("\n") + 2
+    PLACES = (  # where a text stands, the argument of count() that puts it there, and what it calls the directory
+        ("THIRD_PARTY_NOTICES.md:4", "purpose", "its"),
+        ("ThirdParty/lib/README.md:%d" % README_END, "readme", "its"),
+        ("NOTICE:6", "notice", "lib's"),
+        ("THIRD_PARTY_NOTICES.md:10", "prose", "`ThirdParty/lib/` has its"),
+    )
+    WRONG = "%s: states %r, but the files of ThirdParty/lib %s are %d by %s"
+
+    def test_numbers_of_files_that_agree_with_the_record_are_accepted(self):
+        for text in ("%s text: 3 files changed, one file added, two files under a license of their own",
+                     "Three of %s files are changed and 1 added; two of them carry a license of their own",
+                     "%s text: files changed: 3, files added (1)"):
+            for where, argument, name in self.PLACES:
+                with self.subTest(text=text, where=where):
+                    self.assertEqual(self.count(**{argument: "\n" * (argument == "readme") + text % name}), [])
+
+    def test_number_of_files_that_differs_from_the_record_fails_wherever_it_stands(self):
+        own = "under a license of their own"
+        for text, words, kind, right, by in (
+                ("%s parts: 4 files changed", "4 files", "changed", 3, "its README"),
+                ("%s parts: 2 files changed", "2 files", "changed", 3, "its README"),
+                ("%s parts: 2 files added", "2 files", "added", 1, "its README"),
+                ("%s parts: 0 files added", "0 files", "added", 1, "its README"),
+                ("%s parts: three files " + own, "three files", own, 2, "the file list"),
+                ("%s parts: one file with another license", "one file", own, 2, "the file list")):
+            for where, argument, name in self.PLACES:
+                with self.subTest(text=text, where=where):
+                    self.assertEqual(self.count(**{argument: "\n" * (argument == "readme") + text % name}), [self.WRONG % (where, words, kind, right, by)])
+
+    def test_number_of_files_is_read_however_it_is_written(self):
+        readme = "ThirdParty/lib/README.md:%d" % self.README_END
+        for text, words, kind in (
+                ("Forty-two files were changed.", "Forty-two files", "changed"),
+                ("Forty two Swift files were changed.", "Forty two Swift files", "changed"),
+                ("It changes\n  **42**\n  files.", "42** files", "changed"),
+                ("42 `*.swift` files changed", "42 `*.swift` files", "changed"),
+                ("`42` files changed", "42` files", "changed"),
+                ("1,042 upstream files are modified", "1,042 upstream files", "changed"),
+                ("a dozen files changed", "a dozen files", "changed"),
+                ("one hundred and five headers changed", "one hundred and five headers", "changed"),
+                ("007 files changed", "007 files", "changed"),
+                ("%s files changed" % ("9" * 5000), "%s files" % ("9" * 5000), "changed"),
+                ("42 of the files are patched", "42 of the files", "changed"),
+                ("42 changed files", "42 changed files", "changed"),
+                ("(42 files changed)", "42 files", "changed"),
+                ("The number of files changed is 42.", "files changed is 42", "changed"),
+                ("- in the files, 42 were changed", "42 were changed", "changed"),
+                ("| Files edited | 42 |", "Files edited | 42", "changed"),
+                ("## Files modified (42)\n\nFiles changed: none.", "Files modified (42", "changed"),
+                ("3 files changed and 6 added", "6 added", "added"),
+                ("It changes 3 files and adds 6.", "adds 6", "added"),
+                ("It adds six new sources.", "six new sources", "added")):
+            with self.subTest(text=text[:60]):
+                self.assertEqual(self.count(readme="\n" + text + "\n"), [self.WRONG % (readme, words, kind, {"changed": 3, "added": 1}[kind], "its README")])
+
+    def test_text_that_states_no_number_of_files_is_accepted(self):
+        for text in ("The files changed on 2026-11-30 follow change 4 of the plan.", "The changed file makes five calls.",
+                     "Two functions are added, and the files changed for Apache 2.0 files are these.", "A few files changed.",
+                     "```\n9 files changed\n```", "Each changed file is one source of release 6.4.3."):
+            with self.subTest(text=text):
+                self.assertEqual(self.count(readme="\n" + text + "\n"), [])
+        # Neither of a directory of ThirdParty/ nor of one of the three kinds.
+        for argument in ("notice", "prose"):
+            self.assertEqual(self.count(**{argument: "The two files CFString.c and CFUniChar.c.\n"}), [])
+            self.assertEqual(self.count(**{argument: "The two files of swiftlang/lib, lib-tool and lib.c.\n"}), [])
+
+    def test_number_of_files_that_cannot_be_compared_fails(self):
+        no_kind = ("%s: states %r for ThirdParty/lib, which cannot be compared: it says of the files neither that they are changed, nor added, nor under a "
+                   "license of their own; say which, or leave the number out")
+        for where, argument, name in self.PLACES:
+            with self.subTest(where=where):
+                begin = "\n" * (argument == "readme")
+                self.assertEqual(self.count(**{argument: begin + name + " text: 3 files"}), [no_kind % (where, "3 files")])
+                self.assertEqual(self.count(**{argument: begin + name + " text: 4 changed or added files"}), [no_kind % (where, "4 changed or added files")])
+        where = "%s: states '3 files', which cannot be compared: its sentence names %s of ThirdParty/; name the one it is of, or leave the number out"
+        for place, argument in (("NOTICE:6", "notice"), ("THIRD_PARTY_NOTICES.md:10", "prose")):
+            self.assertEqual(self.count(**{argument: "This is lib. It has 3 files changed.\n"}), [where % (place, "no directory")])
+            self.assertEqual(self.count(**{argument: "In lib and objc4, 3 files changed.\n"}), [where % (place, "more than one directory")])
+        self.count(purpose="3 files changed")
+        self.remove("ThirdParty/lib/README.md")
+        self.assertEqual(self.errors(), ["THIRD_PARTY_NOTICES.md:4: states '3 files' for ThirdParty/lib, which cannot be compared: "
+                                         "the directory has no README.md that lists the files changed"])
+
+    def test_readme_that_names_a_file_the_directory_does_not_hold_fails(self):
+        line = "ThirdParty/lib/README.md:%d" % self.README_END
+        gone = "%s: names %s as %s, which is no file of ThirdParty/lib/"
+        for path in ("Sources/Gone.swift", "Sources/a.swift", "Sources", "A.swift", "ThirdParty/lib/Sources/A.swift", "/Sources/A.swift",
+                     "../lib/Sources/A.swift", "Sources/./A.swift"):
+            for kind in ("changed", "added"):
+                with self.subTest(path=path, kind=kind):
+                    self.assertEqual(self.count(readme="\nFiles %s: `%s`.\n" % (kind, path)), [gone % (line, path, kind)])
+        self.assertEqual(self.count(readme="\nThe new header\n`include/Gone.h` is Nashi's.\n"),
+                         [line + ": names include/Gone.h as changed or added, but lists it in no paragraph `Files changed:` or `Files added:`"])
+        # A file git still lists, deleted or replaced by something else.
+        self.count()
+        self.git("add", "ThirdParty/lib/Sources/A.swift")
+        os.remove(self.path("ThirdParty/lib/Sources/A.swift"))
+        missing = gone % ("ThirdParty/lib/README.md:13", "Sources/A.swift", "changed")
+        self.assertEqual(self.errors(), [missing])
+        os.symlink("B.swift", self.path("ThirdParty/lib/Sources/A.swift"))
+        self.assertEqual(self.errors(), [missing])
+
+    def test_lists_of_files_of_a_readme_are_held_to_their_form(self):
+        line = "ThirdParty/lib/README.md:%d" % self.README_END
+        for text, kind in (("Files changed: Sources/A.swift", "changed"), ("Files changed: 3", "changed"), ("files added: none", "added"),
+                           ("Files added:", "added"), ("Files changed: `Sources/A.swift` `Sources/B.swift`", "changed"),
+                           ("**Files changed:** `Sources/A.swift`", "changed"), ("File added: `Sources/N.swift`", "added"),
+                           ("Files changed: `Sources/A.swift`.\nAnd why.", "changed")):
+            with self.subTest(text=text):
+                self.assertEqual(self.count(readme="\n" + text + "\n"), ["%s: a list of files must read %s" % (line, FILE_RECORD_FORM % kind)])
+        self.assertEqual(self.count(readme="\nFiles added: `Sources/N.swift`, `Sources/N.swift`.\n"), [line + ": names Sources/N.swift twice in one list"])
+        self.assertEqual(self.count(readme="\nFiles added: `Sources/A.swift`.\n"),
+                         ["ThirdParty/lib: its README lists Sources/A.swift both as changed and as added"])
+
+    def test_section_of_a_readme_on_changes_lists_its_files(self):
+        error = "ThirdParty/lib/README.md:%d: the section %r lists no files; it needs " + FILE_RECORD_FORM % "changed"
+        end = self.README_END
+        self.assertEqual(self.count(readme="\n### `three`\n\nWhy.\n"), [error % (end, "`three`")])
+        self.assertEqual(self.count(readme="\n### `three`\n\nWhy.\n\n## Building\n\nHow.\n"), [error % (end, "`three`")])
+        self.assertEqual(self.count(readme="\n## Changes upstream lacks\n\nWhy.\n"), [error % (end, "Changes upstream lacks")])
+        self.assertEqual(self.count(readme="\n### `three`\n\nFiles changed: none.\n"), [])
+
+    def test_readme_below_the_top_is_read_when_it_is_named(self):
+        self.count()
+        self.write("ThirdParty/lib/port/README.md", "# Port\n\n9 files.\n\nFiles added: `Sources/A.swift`.\n")
+        self.assertEqual(self.errors(), [])
+        self.rows[1] = self.rows[1][:5] + ("see `ThirdParty/lib/port/README.md`",)
+        self.assertEqual(self.errors(), [
+            "ThirdParty/lib: its README lists Sources/A.swift both as changed and as added",
+            "ThirdParty/lib/port/README.md:3: states '9 files' for ThirdParty/lib, which cannot be compared: it says of the files neither that they are "
+            "changed, nor added, nor under a license of their own; say which, or leave the number out"])
+
+    def test_text_that_cannot_be_read_fails(self):
+        self.count()
+        readme = "ThirdParty/lib/README.md"
+        with open(self.path(readme), "wb") as f:
+            f.write(b"3 files \xff\n")
+        self.assertEqual(self.errors(), [readme + ": is not UTF-8 text: 'utf-8' codec can't decode byte 0xff in position 8: invalid start byte"])
+        os.remove(self.path(readme))
+        os.symlink("LICENSE", self.path(readme))
+        self.assertEqual(self.errors(), [readme + " is not a regular file"])
+        self.git("add", readme)
+        os.remove(self.path(readme))
+        os.mkfifo(self.path(readme))
+        self.assertIn(readme + " is not a regular file", self.errors())
 
     # Package.swift, through SwiftPM.
 
