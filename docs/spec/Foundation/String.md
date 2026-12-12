@@ -371,7 +371,8 @@ Each item is followed by the public probes that record it.
 - Whether `numeric` changes a search (the page says it does not apply): `range_numeric_option`.
 - `diacriticInsensitive` and `widthInsensitive` in a search, which [range] does not list:
   `range_diacritic_insensitive`, `range_width_insensitive`.
-- Whether `nil` and an English locale agree on the Turkish letters: `range_locale_turkish`.
+- Both nil and `en_US` miss dotless i in `DIYARBAKIR` and plain i in `İZMİR`
+  (`range_locale_turkish`, `range_locale_turkish_capital_dot`, E7 and E18).
 - A match cut by the search range: `range_search_range_excludes`.
 
 `rangeOfCharacter(from:options:range:)`
@@ -468,7 +469,8 @@ Each item is followed by the public probes that record it.
 - Diacritics outside Latin, and whether removing them keeps the case:
   `folding_diacritic_non_latin`, `folding_diacritic_keeps_case`.
 - Options other than the three documented ones: `folding_other_options_ignored`.
-- Whether `nil` folds like English: `folding_locale_turkish`.
+- Both nil and `en_US` fold I to `i` and U+0130 to `i` followed by U+0307
+  (`folding_locale_turkish`, `folding_locale_turkish_capital_dot`, E7 and E18).
 
 `appending(_:)`
 - Whether a combining mark or a second regional indicator joins the receiver's last character:
@@ -512,13 +514,16 @@ Normalization
 - CR and LF form separate pieces (`enumerateSubstrings_composed_characters`).
 
 `applyingTransform(_:reverse:)`
-- An identifier ICU does not know: `transform_unknown_identifier`,
-  `transform_unknown_identifier_reverse`.
-- The reverse of a transform that is not documented as reversible:
-  `transform_reverse_of_one_way`.
-- An ICU identifier without a constant: `transform_icu_identifier`.
-- The exact romanization of `toLatin` and `latinToKatakana`: `transform_to_latin`,
-  `transform_latin_to_katakana`.
+- Unknown identifiers return nil in either direction (`transform_unknown_identifier`,
+  `transform_unknown_identifier_reverse`). The ICU identifier `Any-Upper` keeps that raw value
+  and maps `mixed Case` to `MIXED CASE` (`transform_icu_identifier`).
+- In reverse, `stripDiacritics` leaves `cafe` unchanged and `stripCombiningMarks` maps
+  U+0065 U+0301 to U+00E9 (`transform_reverse_of_one_way`).
+- `toLatin` maps `Αθήνα` to `Athḗna`, `Москва` to `Moskva` and `スシ` to `sushi`
+  (`transform_to_latin`). `latinToKatakana` maps `sushi` to `スシ` and back
+  (`transform_latin_to_katakana`).
+- The four direct string results in E9 complement the checks in `transform_strip_diacritics`,
+  `transform_to_xml_hex`, `transform_fullwidth_to_halfwidth` and `transform_hiragana_to_katakana`.
 
 Format initializers
 - A width on `%@`: `format_object_width`.
@@ -601,10 +606,10 @@ documentation permits (PROMPT.md §3):
 ## Probes
 
 Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_1252_*` and
-`macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6 and E15
+`macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 630 probes (495 when the area was first written; the later ones record
+The public set has 634 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, the input classes the
 holdout covered alone, and the localized format conversions listed above). Every one of the 41
 entries has one compile
@@ -623,7 +628,7 @@ that use several members together.
 Conventions of the probes:
 
 - A compile probe records at least one value because a probe that records nothing stops the run.
-- Text outside ASCII is written with `\u{...}` escapes, and results whose normalization form or
+- Text outside ASCII is usually written with `\u{...}` escapes, and results whose normalization form or
   code points matter are recorded as the list of their scalar values in hexadecimal, so that
   neither the source file nor the JSON document can change the form.
 - A `Range<String.Index>` is recorded as its two UTF-16 offsets in the whole string, `nil` as
@@ -830,9 +835,14 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   separators (`format_locale_integer_grouping`, `format_locale_digits`,
   `format_locale_decimal_separator`), and `%@` of a number uses the locale
   (`format_locale_object_number`).
-- E9. `StringTransform.stripDiacritics` in reverse leaves the text as it is
-  (`transform_reverse_of_one_way`). The toolchain's ICU refuses the first reverse transliterator
-  a process opens unless its registry was read before; Nashi reads it first.
+- E9. With `reverse: false`, `stripDiacritics` maps `café Zoë` to `cafe Zoe`
+  (`applyingTransform_stripDiacritics_basic`), `toXMLHex` maps `aé` to `a&#xE9;`
+  (`applyingTransform_toXMLHex_basic`) and `fullwidthToHalfwidth` maps `ＡＢＣ１２３`
+  to `ABC123` (`applyingTransform_fullwidthToHalfwidth_basic`). With `reverse: true`,
+  `hiraganaToKatakana` maps `カタカナ` to `かたかな` (`applyingTransform_hiraganaToKatakana_reverse`).
+  This agrees with the reverse scalar sequence in `transform_hiragana_to_katakana`, where
+  the forward call comes first. Nashi initializes the ICU registry before opening a
+  transliterator because the toolchain's ICU can refuse a first reverse call otherwise.
 - E10. (first listed as X3) `caseInsensitiveCompare(_:)`, `commonPrefix(with:options:)` and
   `replacingOccurrences` without `regularExpression` use the string class's engines, `compare` and `range(of:)` without
   a locale swift-foundation's; a probe recording `"\u{E4}".caseInsensitiveCompare("z")` and
@@ -911,6 +921,20 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (`range_locale_turkish_i_combining_dot`). Nashi does not stop at two ASCII characters that
   differ where the case of the locale is Turkic, as `CFStringFindWithOptionsAndLocale` does
   not, so capital I with U+0307 after it folds to small i.
+  In `İZMİR` the search for `i` matches at `0..<1` with `tr_TR` or `az_AZ` and has no match with
+  `en_US` or nil (`range_locale_turkish_capital_dot`). Both U+0130 in that word and
+  I followed by U+0307 fold to `i` with `tr_TR` and to `i` plus U+0307 with `en_US` or nil
+  (`folding_locale_turkish_capital_dot`, `folding_locale_turkish_i_combining_dot`).
+  With `az_AZ` and `az`, `I` folds to U+0131 and U+0130 to `i`. With `az_Latn_AZ`, `I` also
+  folds to U+0131 (`folding_locale_azerbaijani`).
+- E19. The Mac OS Roman tables cover every single byte (`macOSRoman_decode_single_bytes`)
+  and BMP scalar (`macOSRoman_encode_scalars_0000_02ff`, `macOSRoman_encode_scalars_0300_ffff`).
+  Both `é` and `e\u{301}` encode as byte 142, and U+20AC as 219. Strict encoding returns nil
+  for U+3042, a lone U+0301 and `q\u{301}` (`data_mac_roman`, `data_mac_roman_precomposed`).
+  The byte length is 1 for `e\u{301}` and 0 for U+3042 (`lengthOfBytes_mac_roman`).
+  Both `ü` and `u\u{308}` are convertible, as is U+20AC, while U+0416 is unconvertible
+  (`canBeConverted_mac_roman_values`). Lossy conversion writes one byte 63 for U+4E2D or
+  U+3042 and two for U+1F600 (`data_lossy_mac_roman`).
 
 Not probed (target; X3, X10 and X12 are now E10, E12 and E14), each the documented-permitted choice that
 assumes least, and the probe that would settle it:
@@ -942,11 +966,10 @@ assumes least, and the probe that would settle it:
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
   `CFUniChar.c`); `alphanumerics` the categories L*, M* and N*; `inverted` the complement, a
   lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
-- X8. Which locales have the Turkic casing of i beyond `tr_TR` (E7): Nashi takes those whose
-  language code is `tr` or `az`, the languages
-  `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale` of `CFString.c` names, so `trv_TW`
-  and `azb` do not. A probe recording `"I".folding(options: .caseInsensitive, locale:)` for
-  `az_AZ`, `tr`, `trv_TW` and `azb_IR` settles it.
+- X8. Beyond the examples in E7 and E18, Nashi applies Turkic casing when the language code
+  is `tr` or `az`, the languages named by `_CFStrGetSpecialCaseHandlingLanguageIdentifierForLocale`
+  in `CFString.c`. This excludes `trv_TW` and `azb_IR`. A probe recording
+  `"I".folding(options: .caseInsensitive, locale:)` for `tr`, `trv_TW` and `azb_IR` settles it.
 - X9. The rest of E11: whether `%hu` or `%hhu` of a negative argument with a locale is also
   2^64 - 1 or the value at its own size; a probe recording
   `String(format: "%hu %hhu", locale: Locale(identifier: "en_US"), -1 as Int32, -1 as Int32)`
@@ -1012,21 +1035,3 @@ U+105F3, which the target's `letters` leaves out though Unicode 16.0 makes them 
 `whitespaces` only). Nashi takes `alphanumerics` as `letters` with the categories N*, so that
 `letters` stays inside it, and leaves them out. A probe recording, for each scalar of U+105C0 to
 U+105F3, whether `"<scalar>".rangeOfCharacter(from: .alphanumerics)` is nil settles it.
-
-Added in answer to review (public probes beside the holdout ones; goldens are the oracle's):
-Mac OS Roman through the String members whole (`macOSRoman_encode_scalars_0000_02ff`,
-`macOSRoman_encode_scalars_0300_ffff`, `macOSRoman_decode_single_bytes`, `data_mac_roman`,
-`data_mac_roman_precomposed`, `data_lossy_mac_roman`, `canBeConverted_mac_roman_values`,
-`lengthOfBytes_mac_roman`); Turkic capital I with dot above and I plus U+0307, and `az`
-(`folding_locale_turkish_capital_dot`, `folding_locale_turkish_i_combining_dot`,
-`folding_locale_azerbaijani`, `range_locale_turkish_capital_dot`,
-`range_locale_turkish_i_combining_dot`); a precomposed Hangul syllable plus trailing jamo and
-canonical pairs of two starters (`precomposedCanonical_hangul_syllable_trailing`,
-`precomposedCanonical_starter_pair`).
-
-Added in answer to a review finding that the String regression was not reproduced by the public
-probes: `applyingTransform_stripDiacritics_basic`, `applyingTransform_toXMLHex_basic`,
-`applyingTransform_fullwidthToHalfwidth_basic` and `applyingTransform_hiraganaToKatakana_reverse`
-observe `applyingTransform(_:reverse:)` over four constants, which the raw-value probe alone did
-not exercise. No further regression source can be named from the public probes until the
-oracle's goldens for these exist; the goldens are the oracle's.
