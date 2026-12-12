@@ -9,11 +9,13 @@ stand-ins for what needs a model or the machine: harness/agent-run (answers by r
 scenario.json, the implementer committing a file in the item worktree), harness/push-main,
 tools/load and tools/nightly. An item then really runs from the backlog line to the commit on main.
 """
+import ctypes
 import importlib.util
 import io
 import json
 import os
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -108,11 +110,81 @@ def inherited_run(test):
         test.assertEqual({p.name: p.read_bytes() for p in run.iterdir()}, files)
 
 
-class Scratch(unittest.TestCase):
+PR_SET_CHILD_SUBREAPER = 36
+PR_GET_CHILD_SUBREAPER = 37
+
+
+def prctl(option, arg):
+    if ctypes.CDLL(None, use_errno=True).prctl(option, arg, 0, 0, 0) == -1:
+        error = ctypes.get_errno()
+        raise OSError(error, "prctl(%d): %s" % (option, os.strerror(error)))
+
+
+def child_pids():
+    return set(map(int, Path("/proc/thread-self/children").read_text().split()))
+
+
+class ScratchDirectory(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.root = os.path.realpath(self.tmp.name)
+        # The tests run serially. Adopt orphans even across the new sessions started
+        # by dispatch, run-flow and git, without touching children from before the test.
+        self.previous_children = child_pids()
+        previous = ctypes.c_int()
+        prctl(PR_GET_CHILD_SUBREAPER, ctypes.byref(previous))
+        prctl(PR_SET_CHILD_SUBREAPER, 1)
+        self.addCleanup(prctl, PR_SET_CHILD_SUBREAPER, previous.value)
+        self.root = os.path.realpath(tempfile.mkdtemp())
+        self.addCleanup(self.cleanup_scratch)
+
+    def cleanup_scratch(self):
+        # After stop(), each exit can hand us another generation of children.
+        deadline = time.monotonic() + 5
+        signalled = set()
+        while children := child_pids() - self.previous_children:
+            if time.monotonic() >= deadline:
+                self.fail("scratch processes still present in %s: %s" % (self.root, sorted(children)))
+            for pid in children:
+                if os.waitpid(pid, os.WNOHANG)[0]:
+                    signalled.discard(pid)
+                elif pid not in signalled:
+                    os.kill(pid, signal.SIGKILL)
+                    signalled.add(pid)
+            if signalled:
+                time.sleep(0.01)
+        try:
+            shutil.rmtree(self.root)
+        except OSError as error:
+            self.fail("could not remove %s: %s" % (self.root, error))
+
+
+class ScratchCleanupTest(unittest.TestCase):
+    def setUp(self):
+        self.scratch = ScratchDirectory()
+        self.scratch.root = "/scratch"
+        self.scratch.previous_children = {101}
+
+    def test_timeout_names_the_survivor_and_prevents_removal(self):
+        with patch(__name__ + ".child_pids", return_value={101, 102}), \
+                patch.object(os, "waitpid", return_value=(0, 0)), patch.object(os, "kill") as kill, \
+                patch.object(time, "monotonic", side_effect=[0, 0, 5]), patch.object(shutil, "rmtree") as remove:
+            with self.assertRaises(AssertionError) as failure:
+                self.scratch.cleanup_scratch()
+        self.assertEqual(str(failure.exception), "scratch processes still present in /scratch: [102]")
+        kill.assert_called_once_with(102, signal.SIGKILL)
+        remove.assert_not_called()
+
+    def test_removal_error_names_the_path_and_is_not_retried(self):
+        with patch(__name__ + ".child_pids", return_value=set()), \
+                patch.object(shutil, "rmtree", side_effect=OSError("directory not empty")) as remove:
+            with self.assertRaises(AssertionError) as failure:
+                self.scratch.cleanup_scratch()
+        self.assertEqual(str(failure.exception), "could not remove /scratch: directory not empty")
+        remove.assert_called_once_with("/scratch")
+
+
+class Scratch(ScratchDirectory):
+    def setUp(self):
+        super().setUp()
         git(self.root, "init", "-q", "-b", "main")
         git(self.root, "config", "user.email", "t@example.invalid")
         git(self.root, "config", "user.name", "t")
@@ -636,6 +708,53 @@ class PlannerHoldTest(Scratch):
 
 
 class DispatchTest(Scratch):
+    def test_cleanup_reaps_a_writing_flow_and_its_detached_child_before_removal(self):
+        write(os.path.join(self.root, "harness/run-flow"), """#!/usr/bin/env python3
+import os, signal, time
+if os.fork() == 0:
+    os.setsid()
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+with open(".git/writers", "a") as log:
+    for _ in range(3000):
+        if not os.path.exists(log.name):
+            break
+        print(os.getpid(), file=log, flush=True)
+        time.sleep(0.01)
+""", 0o755)
+        log = Path(self.root, ".git/writers")
+
+        def writers_since(offset):
+            deadline = time.monotonic() + 5
+            while time.monotonic() < deadline:
+                if log.exists():
+                    writers = set(map(int, log.read_bytes()[offset:].splitlines()))
+                    if len(writers) == 2:
+                        return writers
+                time.sleep(0.01)
+            self.fail("flow and child did not both write to %s" % log)
+
+        self.start()
+        flow = self.wait_for(lambda e: e["event"] == "item-started")["pid"]
+        writers = writers_since(0)
+        self.assertIn(flow, writers)
+        self.stop()
+        self.assertEqual(writers_since(log.stat().st_size), writers)
+
+        remove = shutil.rmtree
+        at_removal = []
+
+        def observe(path, *args, **kwargs):
+            at_removal.append((path, [pid for pid in writers if Path("/proc", str(pid)).exists()]))
+            return remove(path, *args, **kwargs)
+
+        with patch.object(shutil, "rmtree", observe):
+            self.assertTrue(self.doCleanups())
+        self.assertFalse(os.path.lexists(self.root))
+        for pid in writers:
+            with self.assertRaises(ProcessLookupError, msg="writer %d survived cleanup" % pid):
+                os.kill(pid, 0)
+        self.assertEqual(at_removal, [(self.root, [])])
+
     def test_direct_and_dispatched_flows_leave_the_inherited_run_untouched(self):
         with inherited_run(self):
             result = self.flow("fix", dict(ARGS, id="harness/demo"))
@@ -781,13 +900,11 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         self.assertIn("already running", second.stderr)
 
 
-class AgentRunTest(unittest.TestCase):
+class AgentRunTest(ScratchDirectory):
     """The command line of each harness, from a copy of the script beside definitions made here."""
 
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory()
-        self.addCleanup(self.tmp.cleanup)
-        self.root = os.path.realpath(self.tmp.name)
+        super().setUp()
         os.makedirs(os.path.join(self.root, "harness"))
         shutil.copy2(os.path.join(HARNESS, "agent-run"), os.path.join(self.root, "harness/agent-run"))
         write(os.path.join(self.root, ".claude/agents/nashi-reviewer.md"), "---\nname: nashi-reviewer\nmodel: claude-opus-5-5\n---\n\nReview.\n")
