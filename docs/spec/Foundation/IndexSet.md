@@ -813,7 +813,7 @@ account of them is written under the protected paths only.
 
 ## Probes
 
-434 probes: 347 public and 87 holdout (20.0%).
+429 probes: 343 public and 86 holdout (20.0%).
 
 - Every symbol has one compile probe, `compile_*` (PROMPT.md §7.5 item 2); `api-docs` names it
   under `compileProbe`. A compile probe binds the member to a closure or a local generic
@@ -900,15 +900,16 @@ With the goldens of the fourth run of 2026-12-08 (`make conform FILTER=Foundatio
 `codable_json_key_order`; twelve have no golden (the six above and the six of "Ended the
 process" of the fourth run).
 
-With the goldens of the oracle run of 2026-12-11: 342 of the 347 public probes have a golden. The
-five without are the quarantined `codable_json_key_order` and the four replacements of "Corrections
-of the probes that end the process" that have none (`insert_negative_five_then_100`,
+With the goldens of the oracle run of 2026-12-11: 342 of the 347 public probes had a golden. The
+five without were the quarantined `codable_json_key_order` and the four replacements of "Corrections
+of the probes that end the process" that had none (`insert_negative_five_then_100`,
 `form_union_empty_after_overlapping_insert`, `remove_empty_range_after_overlapping_insert`,
-`shift_by_0_after_overlapping_insert`). The quarantine list will not come to hold these four: only
+`shift_by_0_after_overlapping_insert`). The quarantine list does not come to hold these four: only
 a probe whose three runs disagree is put there, and one that crashed or timed out is an error of
-the probe (PROMPT.md §7.2 items 4 and 5). So they leave the tree as the twelve they replaced did,
-by the probe author removing their sources (`tools/conform --discard` is for quarantined probes
-only), with no further replacement, by the rule above; their inputs stay recorded there.
+the probe (PROMPT.md section 7.2 items 4 and 5). So the probe author removed their sources, as for
+the twelve they replaced (`tools/conform --discard` is for quarantined probes only), with no
+further replacement, by the rule above; their inputs stay recorded there. 343 public probes
+remain, every one with a golden but the quarantined `codable_json_key_order`.
 The earlier line "335 of the 348" predates this.
 
 ## Declarations

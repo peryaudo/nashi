@@ -19,6 +19,7 @@ that asks the nearest input the recorded goldens give reason to think the proces
 No oracle log named the cause for these; a replacement that itself ends the process is discarded
 the same way with no further replacement.
 
-Oracle run of 2026-12-11: one holdout probe has no golden and is not quarantined,
-form_union_empty_after_overlapping_insert_to_10. It is discarded without a replacement once the
-oracle quarantines it (tools/conform --discard refuses it before); the other 86 have goldens.
+Oracle run of 2026-12-11: one holdout probe had no golden and was not quarantined,
+form_union_empty_after_overlapping_insert_to_10. A crash is not quarantined (only runs that
+disagree are; PROMPT.md 7.2 items 4 and 5), so its source was removed by the probe author, with no
+replacement, by the rule above; its inputs stay recorded here. The other 86 have goldens.
