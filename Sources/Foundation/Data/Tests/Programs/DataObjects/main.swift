@@ -319,6 +319,12 @@ do {
         same(NSData(contentsOfFile: path).map { bytes($0) }, [1, 2, 3], "and read back")
     }
 
+    let six = immutable([0, 255, 128, 1, 2, 3])
+    same(errors { try six.write(to: url, options: []) }, [], "written by its URL with options")
+    let back = try? NSData(contentsOf: url, options: [])
+    same(back.map { bytes($0) }, [0, 255, 128, 1, 2, 3], "and read back by it")
+    same(back?.isEqual(to: six as Data), true, "as an equal object")
+
     let big = immutable((0..<100_000).map { UInt8(truncatingIfNeeded: $0 * 7) })
     check(big.write(toFile: path, atomically: true), "a large file")
     for option: NSData.ReadingOptions in [[], .mappedIfSafe, .alwaysMapped, .uncached, [.mappedIfSafe, .alwaysMapped]] {
