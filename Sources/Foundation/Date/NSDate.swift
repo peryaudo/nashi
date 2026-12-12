@@ -137,7 +137,7 @@ open class NSDate: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return isEqual(to: Date(timeIntervalSinceReferenceDate: other.timeIntervalSinceReferenceDate))
     }
 
-    /// Except at 0, the goldens exclude the interval's truncation, floor and bit pattern (memo, H5);
+    /// Except at 0, the hash is not the interval's truncation, floor or bit pattern (memo, H5);
     /// the hash of the interval as an `NSNumber` is Nashi's choice among what is left (memo, N21).
     open override var hash: Int {
         NSNumber(value: timeIntervalSinceReferenceDate).hash
