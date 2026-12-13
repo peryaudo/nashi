@@ -1589,7 +1589,7 @@ inputs; the probes named take the place of the one that ended.
 - Y18(d). The combined `encode(with:)` and `init(coder:)` runs for `NSSet`, `NSMutableSet`
   and `NSCountedSet` with an unkeyed recording coder ended the oracle process
   (`y18_set_unkeyed`, `y18_mutable_set_unkeyed` and `y18_counted_set_unkeyed`,
-  discarded in `92e33240b`). No call log survived to identify which call ended it.
+  discarded in `7f9654f26`). No call log survived to identify which call ended it.
   The observed boundary is the set coding sequence with `allowsKeyedCoding` false.
   `y18_set_unkeyed_short_precondition` records that flag, a one-member set conforming
   to `NSCoding` and an empty log before coding. With the flag also false,

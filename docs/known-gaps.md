@@ -36,7 +36,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
       - Sets — `y18_set_keyed`, `y18_mutable_set_keyed` and `y18_counted_set_keyed`.
       - Data — `y18_data_empty_keyed`, `y18_data_empty_unkeyed`, `y18_data_keyed`, `y18_data_unkeyed`, `y18_mutable_data_keyed` and `y18_mutable_data_unkeyed`.
       - Dates — `y18_date_zero_keyed`, `y18_date_zero_unkeyed`, `y18_date_fraction_keyed` and `y18_date_fraction_unkeyed`.
-    - `y18_set_unkeyed_short_array` failed with signal 4 in `NSCoder.encode` before the recorder changed to check `is NSString` and log the description. The target verdict for the revised recorder is pending. `y18_set_unkeyed_short_precondition` passed.
+    - With the revised recorder, `y18_set_unkeyed_short_array` failed on the Nashi target. The host ended on signal 4 in `NSCoder.encode` before returning the array’s call log. `y18_set_unkeyed_short_precondition` passed.
     - All eight Y19 probes ran and failed on the target.
       - `y19_a_set_null_member` gave 4864 (incorrect format) instead of 4865 (missing data).
       - `y19_b_dict_fewer_keys` and `y19_b_dict_more_keys` gave the generic 4864 description in place of the object and key counts.
