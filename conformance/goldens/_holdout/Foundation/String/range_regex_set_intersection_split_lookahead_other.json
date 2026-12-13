@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/String/range_regex_set_intersection_split_lookahead_other",
+  "records": [
+    {
+      "key": "en_US to4 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to4 aheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to4 aheadOtherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to4 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to4 notAheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to4 aheadEnd",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to5 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to5 aheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to5 aheadOtherCase",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to5 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to5 notAheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to5 aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to6 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to6 aheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to6 aheadOtherCase",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US to6 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to6 notAheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US to6 aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to4 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to4 aheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to4 aheadOtherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to4 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to4 notAheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to4 aheadEnd",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to5 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to5 aheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to5 aheadOtherCase",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to5 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to5 notAheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to5 aheadEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to6 alone",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to6 aheadScalar",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to6 aheadOtherCase",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "tr_TR to6 aheadSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to6 notAheadScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR to6 aheadEnd",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7658e173dc735e3e09aea74152b2dd4a64b05e153a242897c20f24467dcdaa83"
+}

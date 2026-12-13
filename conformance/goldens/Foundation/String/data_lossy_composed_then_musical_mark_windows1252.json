@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_musical_mark_windows1252",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76bf0d471e5ee8d83fd7e1239d5739ff6fcb154de10f543f6d634979630e2d61"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_strict_composed_then_musical_mark_windows1252",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62e7b61f64ac520774d05dd24e36bd92fe4fac75b50de274a3d4a2867fe5caac"
+}

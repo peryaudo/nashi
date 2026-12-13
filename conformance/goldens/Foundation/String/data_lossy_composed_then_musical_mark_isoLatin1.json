@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_musical_mark_isoLatin1",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43dd50d6e62d8fc509a0966bbc6c96bfe65efb461caf7e7d8a3d443ad2b317b7"
+}

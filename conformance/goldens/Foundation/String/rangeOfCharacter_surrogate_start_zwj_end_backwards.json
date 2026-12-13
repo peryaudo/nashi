@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_zwj_end_backwards",
+  "records": [
+    {
+      "key": "adjacent to6 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to6 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 notFirst backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "adjacent to6 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "adjacent to6 inner backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "adjacent to6 inner backwardsAnchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "adjacent to6 joiner backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 joiner backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to7 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to7 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to7 notFirst backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "adjacent to7 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "adjacent to7 inner backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "adjacent to7 inner backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to7 joiner backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "adjacent to7 joiner backwardsAnchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "separated to7 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to7 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to7 notFirst backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "separated to7 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "separated to7 inner backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "separated to7 inner backwardsAnchored",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "separated to7 joiner backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to7 joiner backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to8 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 notFirst backwards",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "separated to8 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "separated to8 inner backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "separated to8 inner backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 joiner backwards",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "separated to8 joiner backwardsAnchored",
+      "kind": "value",
+      "value": [7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c824f8a75ea6c3bccdc6994b7fc37e6ab2ed73bd0d3de8e3e6fb99e3a2c83a64"
+}

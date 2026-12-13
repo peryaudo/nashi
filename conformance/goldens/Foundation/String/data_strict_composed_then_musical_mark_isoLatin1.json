@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_strict_composed_then_musical_mark_isoLatin1",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f93cfb687c718b9c3c9541d27ebb274326ac57794b3d335bef95764bc365bea"
+}

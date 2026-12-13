@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_numbering_and_region_other",
+  "records": [
+    {
+      "key": "latin decimalSeparator",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "latin groupingSeparator",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "latin signed",
+      "kind": "value",
+      "value": ["2d", "37", "30", "30", "30", "30", "7c", "2b", "31", "30", "30", "30"]
+    },
+    {
+      "key": "latin unsigned",
+      "kind": "value",
+      "value": ["31", "30", "30", "30", "30", "30", "30", "7c", "33", "30", "30", "30", "30", "30", "30", "30", "30", "30"]
+    },
+    {
+      "key": "latin scientific",
+      "kind": "value",
+      "value": ["2d", "39", "38", "37", "36", "35", "32", "35", "65", "2b", "30", "34", "7c", "35", "30", "30", "30", "45", "2d", "30", "31", "7c", "32", "35", "65", "2b", "30", "36"]
+    },
+    {
+      "key": "latin fixed",
+      "kind": "value",
+      "value": ["2d", "34", "33", "32", "31", "31", "32"]
+    },
+    {
+      "key": "region decimalSeparator",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "region groupingSeparator",
+      "kind": "value",
+      "value": ["2019"]
+    },
+    {
+      "key": "region signed",
+      "kind": "value",
+      "value": ["2d", "37", "30", "2019", "30", "30", "30", "7c", "2b", "31", "2019", "30", "30", "30"]
+    },
+    {
+      "key": "region unsigned",
+      "kind": "value",
+      "value": ["31", "2019", "30", "30", "30", "2019", "30", "30", "30", "7c", "33", "2019", "30", "30", "30", "2019", "30", "30", "30", "2019", "30", "30", "30"]
+    },
+    {
+      "key": "region scientific",
+      "kind": "value",
+      "value": ["2d", "39", "2e", "38", "37", "36", "35", "32", "35", "45", "2b", "30", "34", "7c", "35", "2e", "30", "30", "30", "45", "2d", "30", "31", "7c", "32", "2e", "35", "45", "2b", "30", "36"]
+    },
+    {
+      "key": "region fixed",
+      "kind": "value",
+      "value": ["2d", "34", "2019", "33", "32", "31", "2e", "31", "32"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f13ce0e88d1ff1307d31415eb4ad352dbd7203c5e62ddc83a266f73427de51"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_strict_composed_then_musical_mark_other",
+  "records": [
+    {
+      "key": "isoLatin1 string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "isoLatin1 substring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "windowsCP1252 string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "windowsCP1252 substring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "macOSRoman string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "macOSRoman substring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fde33e2f6817a1b27407cd81cec64f81a5a5977ebb66a8d8e6679a62714d5f51"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_musical_mark_macRoman",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [142, 63, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [142, 63, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d0ba89f4db69daea10911a4a5f5ca52893d6c89334d025288e9948385bbc6d8"
+}

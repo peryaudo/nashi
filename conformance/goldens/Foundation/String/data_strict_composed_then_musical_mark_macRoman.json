@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_strict_composed_then_musical_mark_macRoman",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "491d722ac19da9c7c8e7a40f06ff159ddb94719f919050c313f1fff0d9b2af07"
+}

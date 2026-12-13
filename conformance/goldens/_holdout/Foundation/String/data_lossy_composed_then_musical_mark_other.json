@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_musical_mark_other",
+  "records": [
+    {
+      "key": "isoLatin1 string",
+      "kind": "value",
+      "value": [113, 233, 63, 63, 122]
+    },
+    {
+      "key": "isoLatin1 substring",
+      "kind": "value",
+      "value": [113, 233, 63, 63, 122]
+    },
+    {
+      "key": "windowsCP1252 string",
+      "kind": "value",
+      "value": [113, 233, 63, 63, 122]
+    },
+    {
+      "key": "windowsCP1252 substring",
+      "kind": "value",
+      "value": [113, 233, 63, 63, 122]
+    },
+    {
+      "key": "macOSRoman string",
+      "kind": "value",
+      "value": [113, 142, 63, 63, 122]
+    },
+    {
+      "key": "macOSRoman substring",
+      "kind": "value",
+      "value": [113, 142, 63, 63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27f1c0593565d7666048a37fcacc035753a67d1756a604b9edeaef64829826a9"
+}
