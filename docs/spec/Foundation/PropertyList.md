@@ -1146,9 +1146,13 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   byte independently. Windows-1252 and Windows-874 use the pinned toolchain
   ICU (ADR-0134) with C1 results rejected and private-use results also
   rejected on Windows-874.
-- N26. Sweep all high bytes on each remaining DOS page accepted by the XML
-  declaration reader to compare the ICU mappings and undefined bytes with the
-  simulator.
+- N26. Extend the N25 byte sweeps to the remaining DOS pages accepted by the
+  XML declaration reader, including CP855, CP857 and the accepted pages in
+  CP860 through CP865 other than CP864. For each declaration, place each byte
+  from 00 through FF in its own XML string and record the decoded scalar
+  or the error domain and code. Use the same sweep for Windows-1252 and
+  Windows-874 (also reached through TIS-620) to check the ICU mappings and
+  rejection rules against the simulator.
 
 ## Ended the process
 
