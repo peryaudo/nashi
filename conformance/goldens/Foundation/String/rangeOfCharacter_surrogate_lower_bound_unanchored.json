@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_lower_bound_unanchored",
+  "records": [
+    {
+      "key": "2to4 scalar forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "2to4 scalar backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "2to4 inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2to4 inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2to6 scalar forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "2to6 scalar backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "2to6 inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "2to6 inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "3to4 scalar forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "3to4 scalar backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "3to4 inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3to4 inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3to6 scalar forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "3to6 scalar backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "3to6 inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "3to6 inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c244bd50e335f681bad85fc2c94d23b867e7a9a4798cd8a74bf79c20fb547c1c"
+}

@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/range_regex_lookaround_both_bounds_unanchored",
+  "records": [
+    {
+      "key": "sliceHoldsContext forward variable behindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceHoldsContext forward variable behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceHoldsContext forward variable notBehindAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext forward variable notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext forward intersection behindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceHoldsContext forward intersection behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceHoldsContext forward intersection notBehindAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext forward intersection notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext backwards variable behindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceHoldsContext backwards variable behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceHoldsContext backwards variable notBehindAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext backwards variable notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext backwards intersection behindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceHoldsContext backwards intersection behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceHoldsContext backwards intersection notBehindAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceHoldsContext backwards intersection notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceIsRange forward variable behindAhead",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "sliceIsRange forward variable behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceIsRange forward variable notBehindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceIsRange forward variable notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceIsRange forward intersection behindAhead",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "sliceIsRange forward intersection behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceIsRange forward intersection notBehindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceIsRange forward intersection notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceIsRange backwards variable behindAhead",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "sliceIsRange backwards variable behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceIsRange backwards variable notBehindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceIsRange backwards variable notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sliceIsRange backwards intersection behindAhead",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "sliceIsRange backwards intersection behindNotAhead",
+      "kind": "value",
+      "value": [10, 11]
+    },
+    {
+      "key": "sliceIsRange backwards intersection notBehindAhead",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sliceIsRange backwards intersection notBehindNotAhead",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b63e38ebbe60779cb55980c4d6179a182b3e154575b5010775ec156465f5e3a"
+}
