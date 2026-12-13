@@ -1470,6 +1470,16 @@ inputs; the probes named take the place of the one that ended.
   `b4e2ad533` for `y15_number_archive`). Construction requires a concrete initializer.
   The ordinary numbers in R4 bound the case. This observation gives no precondition on
   the archiver or reader.
+- Y18(d). `encode(with:)` of an `NSSet`, `NSMutableSet` or `NSCountedSet` given a recording
+  `NSCoder` subclass whose `allowsKeyedCoding` is `false` (probes discarded in `92e33240b`:
+  `y18_set_unkeyed`, `y18_mutable_set_unkeyed`, `y18_counted_set_unkeyed` and a holdout twin;
+  none ever had a golden). Observed: the host ended; the call that ended it is not known.
+  Precondition: none can be given; the sets are not unkeyed-codable through such a coder. The
+  unkeyed coding of the three set classes is left unrecorded, because a process end gives
+  the oracle no value to golden. Bounded by `y18_set_unkeyed_short_array` (an `NSArray`
+  of the same member through the same coder) and `y18_set_unkeyed_short_precondition`
+  (the coder's flag and the set, without the call); the unkeyed `NSData` and `NSDate`
+  probes cover the other inputs.
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
@@ -1725,9 +1735,13 @@ holdout twin for some inputs; the oracle writes the goldens, and the answers rep
   are sorted, so the golden does not depend on set order.
 - Y17: `y17_array_archive`, `y17_array_decode`, `y17_array_decode_with_base`,
   `y17_dictionary_archive`, `y17_dictionary_decode`, `y17_dictionary_decode_with_base`.
-- Y18: `y18_<input>_keyed` and `y18_<input>_unkeyed` for `set`, `mutable_set`, `counted_set`,
-  `data_empty`, `data`, `mutable_data`, `date_zero` and `date_fraction`. One coder class
-  (`keyed` or not) records both logs; each input and coder is a probe of its own.
+- Y18: `y18_<input>_keyed` for `set`, `mutable_set`, `counted_set`, `data_empty`, `data`,
+  `mutable_data`, `date_zero` and `date_fraction`, and `y18_<input>_unkeyed` for `data_empty`,
+  `data`, `mutable_data`, `date_zero` and `date_fraction`. The unkeyed probes of `set`,
+  `mutable_set` and `counted_set` ended the oracle's process and were discarded (see
+  "Ended the process"). `y18_set_unkeyed_short_array` and `y18_set_unkeyed_short_precondition`
+  stop one step short of that call. One coder class (`keyed` or not) records both logs; each
+  input and coder is a probe of its own.
 - Y19: `y19_a_set_null_member`, `y19_b_dict_more_keys`, `y19_b_dict_fewer_keys`,
   `y19_c_counted_negative_distinct`, `y19_c_counted_duplicate_member`, `y19_c_counted_zero`,
   `y19_c_counted_negative`, `y19_c_counted_int_max`. The counted-set edits assume the keys
