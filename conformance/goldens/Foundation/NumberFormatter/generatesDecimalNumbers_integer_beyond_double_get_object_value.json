@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_integer_beyond_double_get_object_value",
+  "records": [
+    {
+      "key": "ok",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "9007199254740993"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecabef7c6d5ea956308d30d3120525f90a3935811867d62da8a966f8edbe7e76"
+}
