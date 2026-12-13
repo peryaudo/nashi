@@ -288,25 +288,33 @@ even then); `FAIL` (the run did not finish, or there is a difference); `PASS`.
   builds nothing, looks at no Linux result, writes nothing, and takes no other option than
   `--root`.
 
-- **`--discard <Module>/<Area>/<name>`**: discards one quarantined probe, the other outcome PROMPT.md
-  §7.6 step 5 names for a probe whose runs on the Mac do not agree, and the one deletion of a probe
-  §2.3 item 3 allows. It is the only thing that takes a line out of `quarantine.txt`. (`--move-quarantine`
-  moves a line to the holdout's list, and the probe stays quarantined.) In this
-  order it has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the
-  oracle cache holds for the id, removes the probe source (and its area and module directories
-  when that empties them), and removes the id's line from the quarantine list that holds it,
-  `quarantine.txt` or the holdout's, leaving every other
-  byte of the list as it is. It is refused with exit code 2, and nothing is changed, when the id
-  is listed in neither quarantine list; when anything is there at the path of its golden in either
-  set, or at another spelling of a name on that path, even a golden of an older source; when it
-  is listed as passing in either set; or when the tree cannot be judged. When the cache cannot be
-  cleared or a file cannot be removed the exit code is 5: the line is removed last, so the probe is
-  still quarantined and running the command again carries the discard on, also when the source is
-  gone already. It builds, runs, and judges nothing, takes no other option than `--root` with
-  `--oracle-daemon` (the comparator's own tests; either without the other is refused with exit
-  code 2), and never prints the id, which may be the holdout's. `STATUS.json` is not touched: it
-  counts the probe until the next recorded run replaces the counts of its area. A line of `quarantine.txt` whose probe has no source adds no probe
-  to any count: the modes and the verification of the judges count the probes that exist.
+- **`--discard <Module>/<Area>/<name>`** (PROMPT.md §2.3 item 3, ADR-0108 and ADR-0109)
+  applies to both sets. Always discard a quarantined probe. It is never edited in place.
+  Ask again under a new name if needed. It is the only thing that takes a line out of `quarantine.txt`.
+  (`--move-quarantine` moves a line to the holdout's list and the probe stays quarantined.)
+  Repair an unquarantined probe that did not build in place. For one that crashed or timed out,
+  repair it in place or discard it if all these checks pass.
+
+  - No outstanding oracle request names the probe or its area.
+  - The last cached answer for the current source was a crash or timeout
+    (`oracle/README.md`, “Cache”). No answer, answers only for older sources, a build error
+    and any other last status each prevent deletion.
+  - Neither set holds a golden or a passing line for the id, and neither ever did in the
+    history of the branch and main. Both histories must be readable and complete.
+
+  A current passing line or anything at the golden path in either set, even another spelling
+  differing only in case or a golden of an older source, also prevents a quarantine discard.
+  A refusal exits 2 and leaves the tree and cache unchanged. The command never prints the id.
+  It has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the
+  oracle cache holds for the id (with `--if-ended <source-sha256>` outside quarantine), removes
+  the source and any area and module directories that empties, then removes the quarantine line
+  if present, leaving every other byte of the list as it is. A failure during removal exits 5.
+  The quarantine line goes last so an interrupted quarantine discard can resume even after the
+  source is gone. The command builds, runs and judges nothing. Only the tests supply `--root`
+  with `--oracle-daemon`. Either without the other is refused. `STATUS.json` counts the probe
+  until the next recorded run replaces the counts of its area. A line of `quarantine.txt` whose
+  probe has no source adds no probe to any count. The modes and the verification of the judges
+  count the probes that exist.
 
 - **`--move-quarantine`**: moves each line of `conformance/quarantine.txt` whose id is a holdout
   probe's, as an oracle that wrote every quarantine line there left them, to

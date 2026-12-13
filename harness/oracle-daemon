@@ -28,6 +28,9 @@ oracle/README.md states the job, the result, the cache, and what is done on the 
       quarantined probe it deletes, so that the cache never replays a run of a probe that is
       gone. Exits 1 when an entry of the cache cannot be read or does not say whose it is (nothing
       is removed then) or cannot be removed, and 2 for any other command line.
+  harness/oracle-daemon --forget <probe-id> --if-ended <source-sha256>
+      For an unquarantined probe, first check the queue and the last cached answer for
+      this source (oracle/README.md, "Cache"). Exit 2 without removal on refusal.
 """
 import fcntl
 import glob
@@ -428,23 +431,99 @@ def cache_store(probe, environment):
     os.replace(temporary, path)
 
 
-def forget(identifier):
+def oracle_files(directory):
+    """Published jobs and cache entries only. A missing directory holds none."""
+    parent = ROOT
+    for part in os.path.relpath(directory, ROOT).split(os.sep):
+        if any(name != part and name.casefold() == part.casefold() for name in os.listdir(parent)):
+            raise ValueError("ambiguous oracle directory")
+        parent = os.path.join(parent, part)
+        try:
+            mode = os.lstat(parent).st_mode
+        except FileNotFoundError:
+            return
+        if not stat.S_ISDIR(mode):
+            raise ValueError("%s is not a directory" % os.path.relpath(parent, ROOT))
+    for name in sorted(os.listdir(directory)):
+        if name.casefold().endswith(".json"):
+            if not name.endswith(".json") or name.startswith("."):
+                raise ValueError("invalid oracle entry name")
+            yield os.path.join(directory, name)
+
+
+def check_pending(run, identifier):
+    """A running job stays queued until the daemon publishes its result."""
+    area = identifier.rsplit("/", 1)[0]
+    try:
+        for path in oracle_files(QUEUE):
+            job = run.strict_json(run.read_regular(path, "oracle request"), "oracle request")
+            if not isinstance(job, dict) or job.get("kind") not in KINDS:
+                raise ValueError
+            if not isinstance(job.get("id"), str) or not re.fullmatch("[A-Za-z0-9_-]+", job["id"]) or os.path.basename(path) != job["id"] + ".json":
+                raise ValueError
+            if job["kind"] != "run":
+                continue
+            ids = job.get("probes")
+            if job.get("area") == area or (isinstance(ids, list) and identifier in ids):
+                raise Refused(2, "an oracle request for the probe or its area is outstanding")
+            if not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids):
+                raise ValueError
+            if not isinstance(job.get("worktree"), str) or not os.path.isabs(job["worktree"]):
+                raise ValueError
+            if len(ids) == 1 and FUZZ_BATCH.match(ids[0]) and "area" not in job:
+                continue
+            if not all(run.PROBE_ID.match(i) for i in ids) or len(set(ids)) != len(ids):
+                raise ValueError
+            if "area" in job and not all(i.rsplit("/", 1)[0] == job["area"] for i in ids):
+                raise ValueError
+    except (ValueError, TypeError, OSError):
+        raise Refused(2, "the outstanding oracle requests cannot be checked")
+
+
+def cached_answer(path, entry):
+    """Return source, time of the cache write and outcome. Cache hits do not rewrite a file."""
+    source, env = entry.get("source_sha256"), entry.get("oracle_env_sha256")
+    probe = Probe(entry["id"], os.path.dirname(path) == CACHE_HOLDOUT, source)
+    if (type(entry.get("cache")) is not int or entry["cache"] != CACHE_VERSION or entry.get("holdout") is not probe.holdout
+            or not all(isinstance(d, str) and re.fullmatch("[0-9a-f]{64}", d) for d in (source, env))
+            or path != cache_path(probe, env) or not isinstance(entry.get("status"), str)
+            or not isinstance(entry.get("detail"), str) or not isinstance(entry.get("screenshots"), list)
+            or not all(isinstance(key, str) for key in entry["screenshots"])
+            or (entry["status"] in ("crash", "timeout") and entry.get("document", False) is not None)):
+        raise ValueError("invalid oracle cache entry")
+    return source, os.lstat(path).st_mtime_ns, entry["status"]
+
+
+def require_ended(found, answers):
+    if not found:
+        raise Refused(2, "no oracle answer is recorded")
+    if not answers:
+        raise Refused(2, "all oracle answers are for another source")
+    latest = max(written for written, _ in answers)
+    statuses = {status for written, status in answers if written == latest}
+    if statuses <= {"crash", "timeout"}:
+        return
+    if len(statuses) > 1:
+        raise Refused(2, "cannot tell which oracle answer was last")
+    if "build_error" in statuses:
+        raise Refused(2, "the last oracle answer was a build error")
+    raise Refused(2, "the last oracle answer was neither a crash nor a timeout")
+
+
+def forget(identifier, digest=None):
     """Removes the cache entries of one probe and returns how many there were. Every entry is
     read before any is removed: one that cannot say whose it is might be the probe's."""
     run = run_module()
     if not run.PROBE_ID.match(identifier):
         raise Refused(2, "the argument of --forget is not a probe id <Module>/<Area>/<name>")
     cache = os.path.join(ROOT, "oracle", "cache")
-    found = []
+    if digest is not None:
+        if not re.fullmatch("[0-9a-f]{64}", digest):
+            raise Refused(2, "invalid source digest")
+        check_pending(run, identifier)
+    found, answers = [], []
     for directory in (CACHE_PUBLIC, CACHE_HOLDOUT):
-        if not os.path.lexists(directory):
-            continue
-        if os.path.islink(directory) or not os.path.isdir(directory):
-            raise ValueError("oracle/cache/%s is not a directory" % os.path.relpath(directory, cache))
-        for name in sorted(os.listdir(directory)):
-            if not name.endswith(".json"):
-                continue  # what cache_store writes before it renames; never an entry
-            path = os.path.join(directory, name)
+        for path in oracle_files(directory):
             where = "oracle/cache/%s" % os.path.relpath(path, cache)
             try:
                 entry = run.strict_json(run.read_regular(path, "the cache entry"), "the cache entry")
@@ -454,6 +533,12 @@ def forget(identifier):
                 raise ValueError("%s: the cache entry does not say which probe it is of" % where)
             if entry["id"] == identifier:
                 found.append(path)
+                if digest is not None:
+                    source, written, status = cached_answer(path, entry)
+                    if source == digest:
+                        answers.append((written, status))
+    if digest is not None:
+        require_ended(found, answers)
     for number, path in enumerate(found):
         try:
             os.unlink(path)
@@ -866,15 +951,19 @@ def idle_seconds():
 
 def main():
     if len(sys.argv) > 1:
-        if len(sys.argv) != 3 or sys.argv[1] != "--forget":
-            print("oracle-daemon: the only command line with arguments is --forget <probe-id>", file=sys.stderr)
+        conditional = len(sys.argv) == 5 and sys.argv[3] == "--if-ended"
+        if sys.argv[1] != "--forget" or (len(sys.argv) != 3 and not conditional):
+            print("oracle-daemon: expected --forget <probe-id> [--if-ended <source-sha256>]", file=sys.stderr)
             return 2
         try:
-            print(json.dumps({"forgotten": forget(sys.argv[2])}))
+            print(json.dumps({"forgotten": forget(sys.argv[2], sys.argv[4] if conditional else None)}))
         except Refused as refused:
             print("oracle-daemon: %s" % refused, file=sys.stderr)
             return refused.status
         except (ValueError, OSError) as error:
+            if conditional:
+                print("oracle-daemon: the oracle cache cannot be read", file=sys.stderr)
+                return 2
             print("oracle-daemon: nothing was forgotten: %s" % error, file=sys.stderr)
             return 1
         return 0

@@ -66,8 +66,10 @@ Usage:
       Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): remove what the
       oracle cache holds for it, its source, and its line of conformance/quarantine.txt, or
       of conformance/goldens/_holdout/quarantine.txt, the holdout's list.
-      Refused with exit code 2, and nothing is changed, for a probe that is not quarantined,
-      that has a golden, or that is listed as passing. Builds and runs nothing, judges nothing,
+      Without quarantine, require a last cached crash or timeout of this source, no outstanding
+      request for the probe or area, and no golden or passing line now or in branch or main history.
+      A golden or passing line in either set prevents either discard. Refusal exits 2 without
+      changing anything. Builds and runs nothing, judges nothing,
       and leaves STATUS.json to the next recorded run. --root and --oracle-daemon go together.
   tools/conform --move-quarantine [--root <tree>]
       Move each line of conformance/quarantine.txt that names a holdout probe to the holdout's
@@ -243,6 +245,7 @@ sys.path.insert(0, os.path.join(HERE, "comparator"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "ProbeKit", "Linux"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "conformance", "verification"))
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), "fuzz", "minimize"))
+import compare  # noqa: E402
 import fuzzlib  # noqa: E402
 import fuzzlinux  # noqa: E402
 import judge  # noqa: E402
@@ -535,21 +538,26 @@ def oracle_daemon():
 
 def forgetter(daemon):
     """What judge.discard calls to have the owner of the oracle cache remove a probe's entries."""
-    def forget(probe_id):
+    def forget(probe_id, digest):
+        command = [sys.executable, "-B", daemon, "--forget", probe_id]
+        if digest is not None:
+            command.extend(["--if-ended", digest])
         try:
-            done = subprocess.run([sys.executable, "-B", daemon, "--forget", probe_id], stdin=subprocess.DEVNULL, capture_output=True, timeout=FORGET_TIMEOUT)
+            done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, timeout=FORGET_TIMEOUT)
         except subprocess.TimeoutExpired:
             raise judge.DiscardFailed("harness/oracle-daemon --forget did not end within %d seconds; nothing of the tree was changed" % FORGET_TIMEOUT)
         except OSError as error:
             raise judge.DiscardFailed("harness/oracle-daemon --forget could not be started (%s); nothing of the tree was changed" % error.strerror)
-        said = " ".join(done.stderr.decode("utf-8", "replace").split())[-500:]
+        if digest is not None and done.returncode == 2:
+            reason = done.stderr.decode("utf-8", "replace").strip().removeprefix("oracle-daemon: ")
+            raise judge.ConformError("the probe is not discarded: %s" % reason)
         if done.returncode != 0:
-            raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d, so nothing of the tree was changed: %s" % (done.returncode, said))
+            raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d, so nothing of the tree was changed" % done.returncode)
         try:
-            count = json.loads(done.stdout.decode("utf-8"))["forgotten"]
-        except (ValueError, KeyError, TypeError):
+            count = compare.loads(done.stdout.decode("utf-8"))["forgotten"]
+        except (ValueError, KeyError, TypeError, RecursionError):
             count = None
-        if type(count) is not int or count < 0:
+        if type(count) is not int or count < (1 if digest is not None else 0):
             raise judge.DiscardFailed("harness/oracle-daemon --forget did not say how many cache entries it removed, so nothing of the tree was changed")
         return count
     return forget
@@ -563,11 +571,22 @@ def discard(args):
     if not os.path.isfile(daemon):
         raise judge.ConformError("there is no oracle daemon at %s, so the oracle cache cannot be cleared of the probe" % daemon)
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
+    # oracle-request holds a shared lock here while expanding an area and publishing its job.
+    oracle = os.path.join(os.path.dirname(os.path.dirname(daemon)), "oracle")
+    lock = os.open(oracle, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
     try:
+        fcntl.flock(lock, fcntl.LOCK_EX)
         done = judge.discard(root, args.discard, forgetter(daemon))
     except judge.DiscardFailed as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
         return DISCARD_FAILED
+    finally:
+        os.close(lock)
+    if done["list"] is None:
+        print("conform: the probe is discarded: its source and %d oracle cache %s are removed; "
+              "STATUS.json counts it until the next recorded run"
+              % (done["cache"], "entry" if done["cache"] == 1 else "entries"))
+        return 0
     print("conform: the quarantined probe is discarded: %s, its line of %s is removed, and the oracle cache held %d %s of it; "
           "STATUS.json counts it until the next recorded run"
           % ("its source is removed" if done["source"] else "its source was gone already", "/".join(done["list"]),
@@ -1442,7 +1461,7 @@ def main(argv=None):
     parser.add_argument("--baseline", action="store_true", help="with --gate: the gate of a baseline area (PROMPT.md §7.6)")
     parser.add_argument("--verify-judges", action="store_true", help="the verification of the judges (PROMPT.md §9.1 M1)")
     parser.add_argument("--selftest", action="store_true")
-    parser.add_argument("--discard", metavar="PROBE", help="discard one quarantined probe (PROMPT.md §7.6 step 5)")
+    parser.add_argument("--discard", metavar="PROBE", help="discard a quarantined probe or an eligible oracle crash or timeout (PROMPT.md §2.3 item 3)")
     parser.add_argument("--move-quarantine", action="store_true",
                         help="move the lines of conformance/quarantine.txt that name holdout probes to the holdout's list")
     parser.add_argument("--oracle-daemon", help="with --discard --root: the oracle daemon whose cache holds that tree's runs; the comparator's own tests use this")

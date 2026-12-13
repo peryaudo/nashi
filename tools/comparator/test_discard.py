@@ -6,11 +6,13 @@ temporary directories; the cache of this repository is never touched."""
 import hashlib
 import json
 import os
+import runpy
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from types import SimpleNamespace
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
@@ -348,6 +350,228 @@ class Refusals(Case):
         self.assertEqual(files(self.main), before)
 
 
+class Unquarantined(Case):
+    """The exception in ADR-0108. The two branches can have independent histories."""
+    probe = "M/A/public_only_name"
+
+    def setUp(self):
+        super().setUp()
+        self.tree.probe(self.probe, golden=None)
+        self.tree.probe("M/A/other")
+        self.tree.probe("M/A/" + SECRET, HOLDOUT, golden=None)
+        self.tree.probe("M/A/kept", HOLDOUT)
+        self.tree.listing(PUBLIC, ["M/A/other note " + self.probe, "# " + self.probe, self.probe + "2"])
+        self.git("init", "-b", "main")
+        self.commit()
+        self.git("branch", "item")
+
+    def git(self, *args):
+        env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+        env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
+        done = subprocess.run(["git", "-C", self.tree.root, "-c", "user.name=test", "-c", "user.email=t@example.invalid",
+                               *args], env=env, text=True, capture_output=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        return done.stdout.strip()
+
+    def commit(self):
+        self.git("add", "--", "conformance")
+        self.git("commit", "-m", "fixture", "--", "conformance")
+
+    def answer(self, status="crash", probe=None, kind=PUBLIC):
+        probe = probe or self.probe
+        path = self.cached(probe, kind == HOLDOUT, status, self.tree.read(self.tree.source(probe, kind)))
+        # Make chronology independent of directory order, clock resolution and execution speed.
+        os.utime(os.path.join(self.cache, path), (self.entries, self.entries))
+        return path
+
+    def request(self, **fields):
+        job = dict(id="job", kind="run", worktree=self.tree.root, probes=["M/A/other"])
+        job.update(fields)
+        self.tree.write(os.path.join(self.main, "oracle", "queue", "job.json"), json.dumps(job))
+
+    def removed(self, probe, kind, entries):
+        before, oracle = files(self.tree.root), files(self.main)
+        del before[os.path.relpath(self.tree.source(probe, kind), self.tree.root)]
+        for entry in entries:
+            del oracle[os.path.join("oracle", "cache", entry)]
+        code, out = self.discard(probe)
+        self.assertEqual(code, 0, out)
+        self.assertNotIn(SECRET, out)
+        self.assertNotIn(self.probe.split("/")[-1], out)
+        self.assertEqual(files(self.tree.root), before)
+        self.assertEqual(files(self.main), oracle)
+
+    def test_last_answer_for_the_public_source_is_a_crash(self):
+        self.git("switch", "item")
+        self.request()
+        self.cached("M/A/other")
+        mine = [self.answer("build_error"), self.answer(), self.cached(self.probe, True, "build_error", "// older")]
+        self.removed(self.probe, PUBLIC, mine)
+
+    def test_timeout_of_a_holdout_source_is_discarded_without_naming_any_probe(self):
+        probe = "M/A/" + SECRET
+        self.answer()
+        self.removed(probe, HOLDOUT, [self.answer("timeout", probe, HOLDOUT)])
+
+    def test_outstanding_probe_or_area_request(self):
+        self.answer()
+        for fields in (dict(probes=["M/A/other", self.probe]), dict(area="M/A")):
+            with self.subTest(fields=fields):
+                self.request(**fields)
+                self.refused(self.probe, "an oracle request for the probe or its area is outstanding")
+
+    def test_area_request_keeps_its_area_even_if_the_source_arrives_later(self):
+        # Exercise the job writer (oracle/README.md, "Job") without starting a daemon.
+        publish = runpy.run_path(os.path.join(REPO, "harness", "oracle-request"))["publish"]
+        queue = os.path.join(self.main, "oracle", "queue")
+        os.makedirs(queue)
+        os.remove(self.tree.source(self.probe))
+        publish(queue, "job", self.tree.root, SimpleNamespace(kind="run", area="M/A", probes=[]))
+        with open(os.path.join(queue, "job.json")) as f:
+            job = json.load(f)
+        self.assertEqual(job["area"], "M/A")
+        self.assertNotIn(self.probe, job["probes"])
+        self.tree.probe(self.probe, golden=None)
+        self.answer()
+        self.refused(self.probe, "an oracle request for the probe or its area is outstanding")
+
+    def test_invalid_queue_or_cache_entry(self):
+        self.answer()
+        for directory, reason in (("queue", "the outstanding oracle requests cannot be checked"),
+                                  ("cache/results", "the oracle cache cannot be read")):
+            home = os.path.join(self.main, "oracle", directory)
+            os.makedirs(home, exist_ok=True)
+            for name, make in (("invalid.json", os.mkdir), ("invalid.json", os.mkfifo),
+                               ("invalid.json", lambda path: os.symlink("missing", path)),
+                               ("invalid.json", lambda path: self.tree.write(path, '{"' + SECRET + '":1,"' + SECRET + '":2}')),
+                               (".hidden.json", lambda path: self.tree.write(path, "{}")),
+                               ("other.JSON", lambda path: self.tree.write(path, "{}"))):
+                with self.subTest(directory=directory, name=name, make=make):
+                    path = os.path.join(home, name)
+                    make(path)
+                    self.refused(self.probe, reason)
+                    os.rmdir(path) if os.path.isdir(path) else os.unlink(path)
+
+    def test_bad_cache_identity_does_not_authorize_discard(self):
+        path = os.path.join(self.cache, self.answer())
+        self.tree.edit(path, cache=True)
+        self.refused(self.probe, "the oracle cache cannot be read")
+        self.tree.edit(path, cache=1, oracle_env_sha256="f" * 64)
+        self.refused(self.probe, "the oracle cache cannot be read")
+
+    def test_quarantine_does_not_require_the_exception(self):
+        self.tree.listing(HOLDOUT, [self.probe])
+        self.commit()
+        self.tree.listing(HOLDOUT, [])
+        self.commit()
+        self.tree.quarantine(self.probe)
+        self.request(area="M/A")
+        self.answer("build_error")
+        code, out = self.discard(self.probe)
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.tree.read(*judge.QUARANTINE_FILE), "")
+        self.assertFalse(os.path.exists(self.tree.source(self.probe)))
+
+    def test_no_answer(self):
+        self.cached(self.probe + "2", status="crash")
+        self.refused(self.probe, "no oracle answer is recorded")
+
+    def test_other_source_only(self):
+        self.answer()
+        self.tree.write(self.tree.source(self.probe), "// different\n")
+        self.refused(self.probe, "all oracle answers are for another source")
+
+    def test_last_answer_was_a_build_error(self):
+        self.answer("timeout")
+        self.answer("build_error")
+        self.refused(self.probe, "the last oracle answer was a build error")
+
+    def test_other_last_status(self):
+        self.answer()
+        for status in ("quarantined", "golden", "error", SECRET):
+            with self.subTest(status=status):
+                self.answer(status)
+                self.refused(self.probe, "the last oracle answer was neither a crash nor a timeout")
+
+    def test_indeterminate_last_answer(self):
+        self.answer()
+        path = os.path.join(self.cache, self.answer("build_error"))
+        os.utime(path, (1, 1))
+        self.refused(self.probe, "cannot tell which oracle answer was last")
+
+    def test_bad_old_public_lines_do_not_name_a_holdout_probe(self):
+        probe = "M/A/" + SECRET
+        self.answer("timeout", probe, HOLDOUT)
+        self.tree.listing(PUBLIC, [probe, probe])
+        self.refused(probe, "conformance/PASSING.txt:2: is listed twice")
+        self.tree.listing(PUBLIC, [])
+        self.tree.quarantine(probe, probe)
+        self.refused(probe, "conformance/quarantine.txt:2: is listed twice")
+
+    def test_current_golden_or_passing_line_in_either_set(self):
+        self.answer()
+        for kind in (PUBLIC, HOLDOUT):
+            with self.subTest(kind=kind):
+                path = self.tree.golden_path(self.probe, kind)
+                self.tree.write(path, "{}")
+                self.refused(self.probe, HAS_GOLDEN)
+                os.remove(path)
+                self.tree.listing(kind, [self.probe])
+                self.refused(self.probe, LISTED)
+                self.tree.listing(kind, [])
+
+    def past(self, main, golden, kind):
+        if not main:
+            self.git("switch", "item")
+        path = self.tree.golden_path(self.probe, kind) if golden else self.tree.path(*judge.PASSING_FILES[kind])
+        self.tree.write(path, "{}" if golden else "  " + self.probe + "\tnote # comment\n")
+        self.commit()
+        os.remove(path)
+        self.commit()
+        if main:
+            self.git("switch", "item")
+        self.answer()
+        self.refused(self.probe, "a golden was in the history" if golden else "the history lists it as passing")
+
+    def test_golden_only_in_item_history(self):
+        self.past(False, True, PUBLIC)
+
+    def test_golden_only_in_main_history(self):
+        self.past(True, True, HOLDOUT)
+
+    def test_passing_line_only_in_item_history(self):
+        self.past(False, False, HOLDOUT)
+
+    def test_passing_line_only_in_main_history(self):
+        self.past(True, False, PUBLIC)
+
+    def test_a_merge_that_dropped_the_passing_line_does_not_hide_it(self):
+        self.git("switch", "-c", "side")
+        self.tree.listing(PUBLIC, [self.probe])
+        self.commit()
+        self.git("switch", "item")
+        self.git("merge", "-s", "ours", "side", "-m", "merge")
+        self.answer()
+        self.refused(self.probe, "the history lists it as passing")
+
+    def test_unreadable_history(self):
+        self.answer()
+        self.git("branch", "-m", "renamed")
+        self.refused(self.probe, "the history of the branch and main cannot be read")
+
+    def test_shallow_history(self):
+        self.answer()
+        self.tree.write(self.tree.path(".git", "shallow"), self.git("rev-parse", "HEAD") + "\n")
+        self.refused(self.probe, "the history of the branch and main cannot be read")
+
+    def test_bad_historical_list(self):
+        self.answer()
+        self.tree.listing(HOLDOUT, [SECRET])
+        self.commit()
+        self.tree.listing(HOLDOUT, [])
+        self.refused(self.probe, "the history of the branch and main cannot be read")
+
+
 class Again(Case):
     def test_a_discard_whose_source_is_gone_already_is_carried_on(self):
         self.tree.probe("M/A/passes")
@@ -475,6 +699,12 @@ class Contract(unittest.TestCase):
             readme = " ".join(f.read().split())
         for sentence in ("**`--discard <Module>/<Area>/<name>`**", "It is the only thing that takes a line out of `quarantine.txt`.",
                          "`--discard` exits 0 when the probe is discarded, 2 when it is refused, and 5 when it stopped half-way.",
+                         "Always discard a quarantined probe. It is never edited in place.",
+                         "Repair an unquarantined probe that did not build in place.",
+                         "For one that crashed or timed out, repair it in place or discard it if all these checks pass.",
+                         "No outstanding oracle request names the probe or its area.",
+                         "The last cached answer for the current source was a crash or timeout",
+                         "Neither set holds a golden or a passing line for the id, and neither ever did in the history of the branch and main.",
                          "has `harness/oracle-daemon --forget <id>` of the root worktree remove every entry the oracle cache holds for the id"):
             self.assertIn(sentence, readme)
         with open(base.CONFORM) as f:

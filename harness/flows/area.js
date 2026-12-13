@@ -12,8 +12,8 @@ const wt = `.worktrees/${slug}`
 const result = (status, reason) => ({ status, item: id, branch: `item/${slug}`, reason })
 const run = (name, dir, command, phase) => shell({ name: `${slug}-${name}`, dir, command, phase, capture: phase === 'Oracle' })
 const baseline = kind === 'baseline'
-// What the probe author is told of a quarantined probe, here and after every oracle step of fix.js.
-const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
+// What the probe author is told about discard and repair, here and after every oracle step of fix.js.
+const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075). For an unquarantined probe that crashed or timed out, repair it in place or discard it with the same command. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.'
 
 phase('Start')
 const started = await run('start', '.', `harness/item start ${id}`, 'Start')

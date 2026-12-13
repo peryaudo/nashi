@@ -122,6 +122,25 @@ def log_end(path):
         return "(%s cannot be read: %s)" % (path, type(error).__name__)
 
 
+def publish(queue, job_id, worktree, args):
+    """Publish a job as specified in oracle/README.md, "Job"."""
+    # Exclude a discard between reading the area's sources and publishing its request.
+    lock = os.open(os.path.dirname(queue), os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_SH)
+        job = {"id": job_id, "kind": args.kind, "probes": args.probes}
+        if args.kind == "run":
+            job["worktree"] = worktree
+        if args.area is not None:
+            job.update(area=args.area, probes=area_probes(worktree, args.area))
+        tmp = os.path.join(queue, job_id + ".tmp")
+        with open(tmp, "w") as f:
+            json.dump(job, f)
+        os.rename(tmp, os.path.join(queue, job_id + ".json"))
+    finally:
+        os.close(lock)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run"], default="run")
@@ -139,8 +158,6 @@ def main():
         parser.error("give probe ids or --area <Module>/<Area>, or --kind ping|env")
     here = os.path.dirname(os.path.abspath(__file__))
     worktree = git(here, "--show-toplevel")
-    if args.area is not None:
-        args.probes = area_probes(worktree, args.area)
     root = os.path.dirname(git(here, "--git-common-dir"))
     daemon = os.path.join(root, "harness", "oracle-daemon")
     if not os.path.isfile(daemon):
@@ -151,13 +168,7 @@ def main():
     for d in (queue, results, state):
         os.makedirs(d, exist_ok=True)
     job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
-    job = {"id": job_id, "kind": args.kind, "probes": args.probes}
-    if args.kind == "run":
-        job["worktree"] = worktree
-    tmp = os.path.join(queue, job_id + ".tmp")
-    with open(tmp, "w") as f:
-        json.dump(job, f)
-    os.rename(tmp, os.path.join(queue, job_id + ".json"))
+    publish(queue, job_id, worktree, args)
     # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT.md §7.8).
     start = ["bash", "-c", '. "$1" && exec "$2"', "oracle-daemon", os.path.join(root, "harness", "env.sh"), daemon]
     log_path = os.path.join(state, "oracle-daemon.log")

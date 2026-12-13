@@ -35,6 +35,10 @@ The daemon holds `harness/state/oracle.lock`, which holds its process id.
 ```
 
 `probes` is a list of probe ids, or the one path of a fuzz batch ("Fuzz batches").
+For `--area`, the optional `area` field preserves the requested `<Module>/<Area>` alongside
+the expanded ids. The requester holds a shared lock on the root worktree's `oracle` directory
+from expansion through publication. A discard holds the exclusive lock through source removal.
+The job remains outstanding until its queue entry leaves.
 
 `worktree` must be a worktree of this repository. The probes are looked up there, in
 `conformance/probes` and `conformance/holdout`, when the job runs, not when it was queued.
@@ -100,6 +104,14 @@ An entry that is there and is not this (not a regular file, not JSON, of another
 that is not the probe's result document) makes the probe `error`; removing the file runs the probe
 again. Nothing else that the run reads (ProbeKit, the host, `api-docs/`) is part of the key: a
 golden in git does not change with them either.
+
+For `tools/conform --discard`, the root daemon's `--forget <id>` removes all entries for the
+id in both sets and returns `{"forgotten": <count>}`. With `--if-ended <source-sha256>`, it
+first checks that no outstanding job names the probe or its area, then considers only entries
+for this id and source across both sets and all environments. The newest file modification
+time in nanoseconds marks the last write. A cache hit leaves that time unchanged. At least
+one matching entry must exist and every entry tied for newest must say `crash` or `timeout`.
+Refusal exits 2 with a reason that names no probe and removes nothing.
 
 ## Result
 

@@ -36,8 +36,8 @@ const REVIEW = {
 let step = 0
 const run = (dir, command, phase, capture = false) => shell({ name: `${slug}-${++step}`, dir, command, phase, capture })
 const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit subjects): M${milestone}\nITEM: ${id}`, { agentType, schema: WORK, phase, label: `${agentType.replace('nashi-', '')}: ${id}` })
-// What the probe author is told of a quarantined probe, the same text as in area.js.
-const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075).'
+// What the probe author is told about discard and repair, the same text as in area.js.
+const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075). For an unquarantined probe that crashed or timed out, repair it in place or discard it with the same command. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.'
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
 
 const author = (task, phase) => worker('nashi-probe-author', `${task}\n${QUARANTINED}`, phase)
@@ -71,7 +71,7 @@ async function requireGoldens(phase, check) {
   const source = lastOraclePaths.length
     ? `Read the full oracle results (from the repository root):\n${lastOraclePaths.join('\n')}`
     : 'No oracle request has run yet.'
-  const repaired = await author(`Repair in place each unquarantined probe that crashed, timed out or did not build. Keep its id. Discard each quarantined probe from the request as directed below.
+  const repaired = await author(`Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. Repair or discard a probe that crashed or timed out under the conditions below.
 Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.
 ${source}
 tools/conform --goldens:

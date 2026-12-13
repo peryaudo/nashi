@@ -203,13 +203,18 @@ def read_id_list(root, parts, secret=False):
     that cannot be read, a word that is not a probe id, and an id listed twice are errors; the
     diagnostics of a `secret` list (the holdout's) give the line and never the word."""
     label = "/".join(parts)
-    ids = set()
     try:
         text = read_text(root, parts)
     except (OSError, ValueError) as error:
         raise ConformError("%s cannot be read: %s" % (label, getattr(error, "strerror", None) or error))
     if text is None:
         return None
+    return parse_id_list(text, label, secret)
+
+
+def parse_id_list(text, label, secret):
+    """The same first word, comment and duplicate rules in the tree and in git blobs."""
+    ids = set()
     lines = text.split("\n")
     for number, line in enumerate(lines, 1):
         words = line.split("#", 1)[0].split()
@@ -224,16 +229,21 @@ def read_id_list(root, parts, secret=False):
     return ids
 
 
-def read_quarantine(root):
+def quarantine_lists(root, secret=False):
     """The ids of both quarantine lists. An id that both list is an error, named by neither the
     word nor the line, since one of the two lists is the holdout's."""
-    public = read_id_list(root, QUARANTINE_FILES[PUBLIC]) or set()
+    public = read_id_list(root, QUARANTINE_FILES[PUBLIC], secret=secret) or set()
     held = read_id_list(root, QUARANTINE_FILES[HOLDOUT], secret=True) or set()
     if public & held:
         raise ConformError("%s and %s list %d %s alike; a probe has one quarantine line" % (
             "/".join(QUARANTINE_FILES[PUBLIC]), "/".join(QUARANTINE_FILES[HOLDOUT]), len(public & held),
             "id" if len(public & held) == 1 else "ids"))
-    return public | held
+    return {PUBLIC: public, HOLDOUT: held}
+
+
+def read_quarantine(root):
+    lists = quarantine_lists(root)
+    return lists[PUBLIC] | lists[HOLDOUT]
 
 
 # ---- what has been read ----
@@ -878,13 +888,13 @@ def is_counts(value):
     return value["total"] > 0 and value["total"] == sum(value[result.lower()] for result in RESULTS)
 
 
-def passing_lists(root, status):
+def passing_lists(root, status, secret=False):
     """The ids of both lists of passing probes, by set, given the counts `read_status` read. A list
     that is missing is empty unless STATUS.json records a run that wrote it; then it is an error,
     since what the list held cannot be told. harness/oracle-daemon reads the lists with this too."""
     listed = {}
     for kind in (PUBLIC, HOLDOUT):
-        listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT)
+        listed[kind] = read_id_list(root, PASSING_FILES[kind], secret=secret or kind == HOLDOUT)
         if listed[kind] is None:
             if status is not None and (kind == PUBLIC or any(HOLDOUT in by_set for by_set in status.values())):
                 raise ConformError("%s is missing though STATUS.json records a run that wrote it; the ratchet cannot be checked without it"
@@ -978,17 +988,57 @@ def render_status(areas):
     return {"total": totals[PUBLIC], "holdout_total": totals[HOLDOUT], "modules": modules}
 
 
+def check_discard_history(root, probe_id):
+    """Check both sets in every ancestor, including sides of merges that lost their changes.
+    Read each distinct passing list once. Neither git diagnostics nor blob text may escape."""
+    unreadable = "the history of the branch and main cannot be read"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+    def git(*args):
+        try:
+            done = subprocess.run(["git", "--no-replace-objects", "-C", root, *args], env=env,
+                                  stdin=subprocess.DEVNULL, capture_output=True, timeout=120)
+        except (OSError, subprocess.TimeoutExpired):
+            raise ConformError(unreadable)
+        if done.returncode or done.stderr:
+            raise ConformError(unreadable)
+        return done.stdout
+
+    if git("rev-parse", "--show-prefix", "--is-shallow-repository") != b"\nfalse\n":
+        raise ConformError(unreadable)
+    lists = {"/".join(parts) for parts in PASSING_FILES.values()}
+    goldens = {"/".join(parts) + "/" + probe_id + ".json" for parts in GOLDEN_DIRS.values()}
+    paths = [":(literal,icase)" + path for path in sorted(lists | goldens)]
+    changes = git("log", "--full-history", "--root", "-m", "--format=", "--raw", "--no-abbrev",
+                  "--no-renames", "--no-color", "--no-ext-diff", "HEAD", "refs/heads/main", "--", *paths)
+    blobs = set()
+    for change in changes.splitlines():
+        try:
+            header, path = change.decode("ascii").split("\t")
+            _, mode, _, blob, action = header.split()
+        except ValueError:
+            raise ConformError(unreadable)
+        if path in goldens:
+            raise ConformError("a golden was in the history of the branch or main")
+        if path not in lists or action not in ("A", "M", "D") or mode not in ("000000", "100644", "100755"):
+            raise ConformError(unreadable)
+        if action != "D":
+            blobs.add(blob)
+    for blob in blobs:
+        try:
+            if int(git("cat-file", "-s", blob)) > MAX_FILE_BYTES:
+                raise ConformError(unreadable)
+            text = git("cat-file", "blob", blob).decode("utf-8")
+            listed = parse_id_list(text, "historical passing list", secret=True)
+        except (ValueError, ConformError):
+            raise ConformError(unreadable)
+        if probe_id in listed:
+            raise ConformError("the history lists it as passing on the branch or main")
+
+
 def discard(root, probe_id, forget):
-    """Discard one quarantined probe (PROMPT.md §2.3 item 3, §7.6 step 5): what the oracle cache
-    holds for it (`forget(probe_id)`, which returns the number of entries it removed and raises
-    DiscardFailed), then its source, then its line of the quarantine list that holds it (the
-    public one or the holdout's). Raises ConformError,
-    having changed nothing, for a probe that is not quarantined, has a golden in either set, or
-    is listed as passing in either set. The line goes last, so a discard that stopped half-way
-    is still one of a quarantined probe and is carried on by running it again; its source may
-    then be gone already. No message names the probe: it may be one of the holdout's.
-    Returns {"source": whether a source was removed, "cache": what `forget` returned, "list":
-    the parts of the path of the list its line left}."""
+    """Discard under §2.3 item 3. Only a quarantine line allows a missing source or an
+    unconditional cache removal. Remove that line last so an interrupted discard can resume."""
     if type(probe_id) is not str or not PROBE_ID.match(probe_id):
         raise ConformError("--discard takes one probe id <Module>/<Area>/<name>")
     check_layout(root)
@@ -996,23 +1046,39 @@ def discard(root, probe_id, forget):
     lock = os.open(os.path.join(root, "conformance"), os.O_RDONLY)
     try:
         fcntl.flock(lock, fcntl.LOCK_EX)
-        if probe_id not in read_quarantine(root):
-            raise ConformError("the probe is not discarded: %s does not list it, nor does %s, and only a quarantined probe may be "
-                               "deleted (PROMPT.md §2.3 item 3)" % tuple("/".join(QUARANTINE_FILES[kind]) for kind in (PUBLIC, HOLDOUT)))
-        listing = next(QUARANTINE_FILES[kind] for kind in (PUBLIC, HOLDOUT)
-                       if probe_id in (read_id_list(root, QUARANTINE_FILES[kind], secret=kind == HOLDOUT) or set()))
         holders = [kind for kind in (PUBLIC, HOLDOUT) if probe_id in discover(root, kind)]
         if len(holders) > 1:
             raise ConformError("the probe is not discarded: its id exists in both the public set and the holdout")
+        # A holdout probe can still have a line in a public list from before it moved.
+        quarantines = quarantine_lists(root, secret=PUBLIC not in holders)
+        listing = next((QUARANTINE_FILES[kind] for kind, ids in quarantines.items() if probe_id in ids), None)
+        listed = passing_lists(root, read_status(root) if listing is None else None, secret=True)
+        golden = name[:2] + (name[2] + ".json",)
         for kind in (PUBLIC, HOLDOUT):
-            if probe_id in (read_id_list(root, PASSING_FILES[kind], secret=kind == HOLDOUT) or set()):
+            if probe_id in listed[kind]:
                 raise ConformError("the probe is not discarded: it is listed as passing, and a listed probe never leaves the "
                                    "ratchet by being deleted (PROMPT.md §2.3 item 4)")
-            golden = name[:2] + (name[2] + ".json",)
-            if os.path.lexists(os.path.join(root, *GOLDEN_DIRS[kind] + golden)) or other_spelling(os.path.join(root, *GOLDEN_DIRS[kind]), golden):
+            try:
+                present = locate(root, GOLDEN_DIRS[kind] + golden) is not None
+            except ValueError:
+                present = True  # any entry in the way of a golden prevents discard
+            if present or other_spelling(os.path.join(root, *GOLDEN_DIRS[kind]), golden):
                 raise ConformError("the probe is not discarded: a golden is there under its id, which says that its runs on the "
                                    "Mac agreed; a probe with a golden is fixed, not deleted (PROMPT.md §2.3 item 3)")
-        forgotten = forget(probe_id)
+        digest = None
+        if listing is None:
+            try:
+                source = read_bytes(root, PROBE_DIRS[holders[0]] + name[:2] + (name[2] + SUFFIX,)) if holders else None
+                if source is None:
+                    raise ConformError("there is no probe source")
+                digest = hashlib.sha256(source).hexdigest()
+                check_discard_history(root, probe_id)
+            except ValueError:
+                raise ConformError("the probe is not discarded: its source cannot be read")
+            except ConformError as error:
+                raise ConformError("the probe is not discarded: %s does not list it, nor does %s, and %s" %
+                                   ("/".join(QUARANTINE_FILES[PUBLIC]), "/".join(QUARANTINE_FILES[HOLDOUT]), error))
+        forgotten = forget(probe_id, digest)
         try:
             for kind in holders:
                 directory = os.path.join(root, *PROBE_DIRS[kind] + name[:2])
@@ -1024,10 +1090,13 @@ def discard(root, probe_id, forget):
                         if error.errno not in (errno.ENOTEMPTY, errno.EEXIST):
                             raise
                         break
-            lines = read_text(root, listing).split("\n")
-            kept = [line for line in lines if line.split("#", 1)[0].split()[:1] != [probe_id]]
-            write_atomically(os.path.join(root, *listing), "\n".join(kept))
+            if listing is not None:
+                lines = read_text(root, listing).split("\n")
+                kept = [line for line in lines if line.split("#", 1)[0].split()[:1] != [probe_id]]
+                write_atomically(os.path.join(root, *listing), "\n".join(kept))
         except (OSError, ValueError) as error:
+            if listing is None:
+                raise DiscardFailed("the discard stopped half-way after clearing the cache (%s)" % type(error).__name__)
             raise DiscardFailed("the discard stopped half-way (%s); the probe is still quarantined, and running the command "
                                 "again carries it on" % (getattr(error, "strerror", None) or error))
     finally:

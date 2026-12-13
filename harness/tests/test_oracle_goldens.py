@@ -206,6 +206,13 @@ class MissingGoldensTest(unittest.TestCase):
                     self.assertEqual(steps, ([self.author] + self.request) * 2 + self.finish)
                     self.assertEqual(result["status"], "landed")
                     path = "oracle/results/" + ("" if public else "conformance/holdout/") + "job-1.json"
+                    self.assertIn("Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. "
+                                  "Repair or discard a probe that crashed or timed out under the conditions below.", prompts[1])
+                    for part in ("last cached answer for the current source was a crash or timeout",
+                                 "no request for the probe or its area is outstanding",
+                                 "neither set has ever held a golden or a passing line for the id",
+                                 "history of the branch and main", "never edited in place"):
+                        self.assertIn(part, prompts[1])
                     for part in (path, "first line of report", "missing golden in Foundation/NSSet\ncheck 1",
                                  "in place", "crashed", "timed out", "did not build", "tools/conform --discard"):
                         self.assertIn(part, prompts[1])

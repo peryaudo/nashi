@@ -34,6 +34,10 @@ DISCARD = "tools/conform --discard"
 # The parts every text must hold: what is listed, what is never done, the tool, the way on, the ADRs.
 PARTS = ("quarantine", "never edited in place", DISCARD, "under a new name", "ADR-0059", "ADR-0075")
 
+EXCEPTION = ("crashed or timed out, repair it in place or discard it", "last cached answer for the current source was a crash or timeout",
+             "no request for the probe or its area is outstanding", "neither set has ever held a golden or a passing line for the id",
+             "history of the branch and main", "Repair in place a probe that did not build", "ADR-0108", "ADR-0109")
+
 # Runs one workflow script with stand-ins and prints {prompts, result} as one JSON line: the prompt of
 # every probe author it starts. The first implementer reports a probe finding, so fix.js reaches its
 # probe author; area.js starts its own before the oracle step.
@@ -121,7 +125,7 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
     def test_the_adrs_it_cites_exist(self):
         with open(DECISIONS) as f:
             headings = [line for line in f if line.startswith("## ADR-")]
-        for adr in ("ADR-0059", "ADR-0075"):
+        for adr in ("ADR-0059", "ADR-0075", "ADR-0108", "ADR-0109"):
             self.assertEqual(len([h for h in headings if h.startswith("## %s " % adr)]), 1, adr)
 
     def test_the_discard_command_exists(self):
@@ -135,6 +139,7 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
         holding = [p for p in paragraphs if all(part in p for part in PARTS)]
         self.assertEqual(len(holding), 1, "nashi-probe-author.md needs one paragraph with %r" % (PARTS,))
         self.assertIn("%s <Module>/<Area>/<name>" % DISCARD, holding[0])
+        self.assertEqual(sum(all(part in paragraph for part in EXCEPTION) for paragraph in paragraphs), 1)
 
     def test_every_probe_author_prompt_of_the_workflows_holds_the_rule(self):
         for name in ("area.js", "fix.js"):
@@ -144,6 +149,8 @@ class QuarantinedProbeRepairTest(unittest.TestCase):
                 self.assertGreaterEqual(len(out["prompts"]), 1, "%s started no probe author" % name)
                 for prompt in out["prompts"]:
                     self.assert_rule(prompt, "a probe author prompt of %s" % name)
+                    for part in EXCEPTION:
+                        self.assertIn(part, prompt)
                     self.assertIn("%s <Module>/<Area>/<name>" % DISCARD, prompt)
 
     def test_every_probe_author_call_of_the_workflows_is_driven(self):
