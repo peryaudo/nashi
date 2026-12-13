@@ -755,6 +755,14 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   subclass and the symbol `goal`. Both use the runtime class name.
   These results distinguish the override requirement from Swift class visibility and explicit
   archive naming.
+- U5 Whether the override requirement holds outside `Unit`. Each probe records the subclass's
+  `supportsSecureCoding` and what a secure `archivedData(withRootObject:requiringSecureCoding:)`
+  gives, success or error domain and code. A user `NSSecureCoding` class under `NSObject` with a
+  subclass that declares `init(coder:)` and inherits the property
+  (`secure_inherited_support_own_coder`), one that also overrides it
+  (`secure_overridden_support_own_coder`) and one that declares no members
+  (`secure_inherited_support_memberless`); a `UnitConverterLinear` subclass that declares
+  `init(coder:)` and inherits the property (`linear_secure_inherited_support_own_coder`).
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
@@ -865,10 +873,6 @@ For each class three probes, with every unit of the class in one probe; doubles 
 
 - Equality and hashes for distinct `NSMeasurement` objects containing signed zeros, NaNs
   and infinities. Compare each pair with the same unit and equal plain units.
-- A secure archive of a non-unit subclass with its own `init(coder:)` and inherited
-  `supportsSecureCoding`. Archive an instance through
-  `archivedData(withRootObject:requiringSecureCoding:)` with secure coding enabled and record
-  the result or error domain and code.
 - A re-archive after reading a dimension whose specifier is missing or contains an unknown
   number. Compare the resulting archive fields with those of the input.
 
