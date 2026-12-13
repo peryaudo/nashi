@@ -284,13 +284,11 @@ The overlay's storage and forwarding details are historical implementation detai
 ## Not probed
 
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- Compare archive fields for omitted cache policy and timeout against explicitly
-  supplying their default values to each initializer. The target marks nondefault
-  initializer values as explicit and always marks property assignments as explicit.
-  Property assignments of the defaults are probed (U33).
+- Archive fields for omitted versus explicit default initializer arguments are compared in
+  `coding_archive_init_explicit_defaults` (cache policy and timeout; records both key lists and equality).
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
-- Blocked: the target has no `InputStream`, so body-stream probes (assignment exclusion, copying,
-  bridging, coding) cannot be written in public or holdout yet. Once `InputStream` is available, assign a stream after setting a data body and
-  reverse the assignment order. Check which property stays populated after each
-  assignment, then check whether copying and keyed archiving preserve a stream.
+- Body streams are probed (`body_stream_*`, `body_after_stream_struct`): assignment order, nil reset, copy
+  and bridging. They need `InputStream` on the target, which does not exist yet, so they fail to build
+  there until it is implemented; the oracle goldens are unaffected. Archiving of a stream stays unprobed.
+- The legacy `URL:` initializer diagnostic cannot be recorded by a runtime probe; left open.
