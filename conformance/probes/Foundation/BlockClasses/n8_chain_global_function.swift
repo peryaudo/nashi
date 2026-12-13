@@ -21,8 +21,9 @@ private func chainNames(_ o: AnyObject) -> [String] {
 func probe_Foundation_BlockClasses_n8_chain_global_function(_ r: Recorder) {
     let b: @convention(block) () -> Void = blockGlobalTarget
     let o = unsafeBitCast(b, to: AnyObject.self)
+    let before = chainNames(o)
     let c = (o as! NSObject).copy() as AnyObject
-    r.record("chain", chainNames(o))
+    r.record("chain", before)
     r.record("copyChain", chainNames(c))
     r.record("same", c === o)
 }
