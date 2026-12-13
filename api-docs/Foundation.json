@@ -66339,6 +66339,132 @@
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/timezone",
       "area": "Foundation/DateComponents",
       "compileProbe": "Foundation/DateComponents/compile_Unit_timeZone"
+    },
+    {
+      "name": "NSCalendar.Identifier",
+      "kind": "struct",
+      "declaration": "struct NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier"
+    },
+    {
+      "name": "NSCalendar.init(identifier:)",
+      "kind": "init",
+      "declaration": "init?(identifier calendarIdentifierConstant: NSCalendar.Identifier)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/init(calendaridentifier:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_init_identifier"
+    },
+    {
+      "name": "NSCalendar.calendarIdentifier",
+      "kind": "property",
+      "declaration": "var calendarIdentifier: NSCalendar.Identifier { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/calendaridentifier",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_calendarIdentifier"
+    },
+    {
+      "name": "NSLocale.localeIdentifier",
+      "kind": "property",
+      "declaration": "var localeIdentifier: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/localeidentifier",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSLocale_localeIdentifier"
+    },
+    {
+      "name": "NSTimeZone.init(name:)",
+      "kind": "init",
+      "declaration": "init?(name tzName: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/init(name:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSTimeZone_init_name"
+    },
+    {
+      "name": "NSTimeZone.name",
+      "kind": "property",
+      "declaration": "var name: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/name",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSTimeZone_name"
+    },
+    {
+      "name": "NSTimeZone.secondsFromGMT(for:)",
+      "kind": "method",
+      "declaration": "func secondsFromGMT(for aDate: Date) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/secondsfromgmt(for:)",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSTimeZone_secondsFromGMT_for"
     }
   ]
 }

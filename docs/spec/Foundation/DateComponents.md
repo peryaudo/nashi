@@ -357,10 +357,12 @@ Probe names below are relative to Foundation/DateComponents.
 ## Target conformance
 
 The Nashi target judge reported `222/226 PASS (4 FAIL)`. The three standalone
-archive probes and the typed-fields probe fail to compile. The Foundation API
-inventory lacks the `NSCalendar` identifier type, initializer and getter, the
-`NSLocale.localeIdentifier` getter, and the `NSTimeZone` name initializer,
-name getter, and date-based offset method used by those probes.
+archive probes and the typed-fields probe failed to compile because the Foundation API
+inventory lacked the `NSCalendar` identifier type, initializer and getter, the
+`NSLocale.localeIdentifier` getter, and the `NSTimeZone` name initializer, name getter
+and `secondsFromGMT(for:)`. The inventory now lists these seven symbols under this area,
+each with a compile probe (`compile_NSCalendar_*`, `compile_NSLocale_localeIdentifier`,
+`compile_NSTimeZone_*`).
 
 ## Not probed
 
