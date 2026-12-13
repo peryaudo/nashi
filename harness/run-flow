@@ -85,7 +85,11 @@ class Driver:
             except ProcessLookupError:
                 pass
         for child in sessions:
-            child.wait()
+            # The signal can interrupt communicate() while it holds Popen's wait lock.
+            try:
+                os.waitpid(child.pid, 0)
+            except ChildProcessError:
+                pass
         self.log("stopped by a signal")
         os._exit(143)
 

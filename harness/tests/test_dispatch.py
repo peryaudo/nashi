@@ -28,7 +28,7 @@ from contextlib import contextmanager, redirect_stdout
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 from threading import Event
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -331,6 +331,26 @@ ARGS = {"id": ITEM, "kind": "fix", "goal": "make the demo true", "milestone": 4}
 
 
 class RunFlowTest(Scratch):
+    def test_stop_reaps_agent_session_without_entering_popen_wait(self):
+        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
+            module = self.load_script("harness/run-flow")
+        for already_reaped in (False, True):
+            with self.subTest(already_reaped=already_reaped):
+                driver = module.Driver("fix", ITEM)
+                child = Mock(pid=1234)
+                child.wait.side_effect = AssertionError("communicate may hold the Popen wait lock")
+                driver.sessions.add(child)
+                with (patch.object(os, "kill") as kill,
+                      patch.object(os, "waitpid", return_value=(child.pid, 0),
+                                   side_effect=ChildProcessError if already_reaped else None) as waitpid,
+                      patch.object(driver, "log") as log,
+                      patch.object(os, "_exit") as exit_flow):
+                    driver.stop(signal.SIGTERM, None)
+                kill.assert_called_once_with(child.pid, signal.SIGTERM)
+                waitpid.assert_called_once_with(child.pid, 0)
+                log.assert_called_once_with("stopped by a signal")
+                exit_flow.assert_called_once_with(143)
+
     def test_a_fix_item_lands_on_main_through_the_real_steps(self):
         outer = os.path.join(self.root, "harness/state/runs/outer")
         write(os.path.join(outer, "result.json"), '{"item":"outer"}\n')
