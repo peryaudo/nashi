@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_isequal_infinity_units",
+  "records": [
+    {
+      "key": "metersMeters.positive.leftFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersMeters.positive.rightFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersMeters.negative.leftFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersMeters.negative.rightFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersKilometers.positive.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilometers.positive.rightFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilometers.negative.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilometers.negative.rightFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.positive.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.positive.rightFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.negative.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersKilograms.negative.rightFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.positive.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.positive.rightFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.negative.leftFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainSymbols.negative.rightFirst",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2e65f2e81a4d6e7261bc83b3198c0b49c877af58fc2bbcdf70efd770c1bd181"
+}
