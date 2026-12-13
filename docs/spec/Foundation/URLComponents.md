@@ -31,8 +31,8 @@ decides (PROMPT.md §3).
 
 The oracle has run for U1 to U30 and U32 (U31 has no probe yet). Every public probe under
 `conformance/probes/Foundation/URLComponents/` has a golden under
-`conformance/goldens/Foundation/URLComponents/` except `NSURLComponents_subclass_copy_null_reference`,
-which every run since it was added has left without one (N9). Six earlier public probes of a
+`conformance/goldens/Foundation/URLComponents/`, including the revised conditional cast in
+`NSURLComponents_subclass_copy_null_reference` (A33). Six earlier public probes of a
 program's own subclass of `NSURLComponents` never got a golden and are retired: they are no
 longer in the tree ("Retired probes"), and what they asked stays open in N9 and N10. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
@@ -582,43 +582,13 @@ The following gaps include the answers from later runs where a public golden now
 - N5. The units of the ranges when `string` is not ASCII; no input is known that makes it so.
 - N6 to N8 are now the items U27 to U29 (A27 to A29). The members of `NSURLComponents` that
   T4 transcribes have no probe and no golden: U31.
-- N9. What the copy of an object of a program's own subclass of `NSURLComponents` is: A28 shows
-  only what it is not. Settled by a probe that records, of `Sub().copy(with: nil)` with
-  `final class Sub: NSURLComponents {}`, `NSStringFromClass` of the class of the result taken as
-  `AnyObject`, and whether that is `NSNull`: that probe was `NSURLComponents_subclass_copy_class_name`,
-  retired without a golden ("Retired probes"). ProbeKit writes no golden for a probe that
-  stops (`conformance/ProbeKit/README.md`), so the run did not record the probe's end; which of
-  its statements stopped it is not recorded, and the copy itself returned in
-  `NSURLComponents_subclass_copy_type`. Settling N9 needed the
-  oracle job's report of how that probe stopped, or a probe that records the class through a
-  call the oracle completes.
-  Added: `NSURLComponents_subclass_copy_is_object_kinds` and `NSURLComponents_subclass_copy_is_value_kinds`
-  record only `is` checks on the copy (the call `NSURLComponents_subclass_copy_type` shows the oracle
-  completes), so the golden tells what the copy is without using its class name. `NSURLComponents_subclass_copy_null_reference`
-  keeps its place; if the oracle leaves it without a golden again, only the oracle's quarantine retires it
-  (`tools/conform --discard` refuses it until the list holds it). Added beside it, through calls the
-  oracle completes on the `Any` result before any cast to `AnyObject`:
-  `NSURLComponents_subclass_copy_any_kinds`, which records whether that value is an optional
-  object, an `Int`, a `String`, a `URLComponents` or an `NSURLComponents`.
-  The oracle answered both: the copy is none of `NSObject`, `NSNull`, `NSURLQueryItem`,
-  `NSCopying`, `NSString`, `NSNumber`, `NSURL`, `NSArray`, `NSDictionary`, `NSData` (every
-  record `false` in the two goldens), besides not `Sub`, not `NSURLComponents` and not the
-  receiver (A28). Taken as `Any`, without a cast to `AnyObject`, the copy casts to `AnyObject?`
-  and is no `Int`, `String`, `URLComponents` or `NSURLComponents`
-  (`NSURLComponents_subclass_copy_any_kinds`). Added for N9, through calls that never use the
-  copy's class: `NSURLComponents_subclass_copy_any_payload_zero` and
-  `NSURLComponents_subclass_copy_optional_is_nil`. The oracle records a zero first word and
-  a non-nil conditional cast. The target models this as a nil `AnyObject?` inside the `Any`
-  (A33). A null `AnyObject` put into an
-  `Any` by Swift code, which the target answered before, ended the target's host by signal 11
-  in these probes, so the target's `copy(with:)` is the Objective-C method A33 describes. Still
-  open: the class of the object `copied as? AnyObject` gives for that `Any` (the target's is
-  `NSNull`), and what `NSURLComponents_subclass_copy_null_reference` records (the target records
-  `true`); a golden of that probe, or of one that records `copied as? AnyObject is NSNull` for
-  `let copied: Any = Sub().copy(with: nil)`, would settle them. The probes test `NSURL` by type,
-  so the target declares that class by name, its `init()` `nashiUnimplemented` until its own
-  area declares its members; `NSNull` and `NSData` are those of `Foundation/NSSet` and
-  `Foundation/Data`.
+- N9. A33 records the casts and payload of `let copied: Any = Sub().copy(with: nil)` for
+  `final class Sub: NSURLComponents {}`. The class of the object obtained by
+  `copied as? AnyObject` remains open. A probe checking whether that result is `NSNull`
+  would distinguish the target's placeholder from another object. The bit pattern of
+  `Sub().copy(with: nil) as AnyObject` taken directly from the call is also unobserved.
+  The revised `NSURLComponents_subclass_copy_null_reference` checks only a conditional
+  cast from `Any` to `NSURLComponents`. The retired class-name probes left no golden.
 - N10. A program's own subclass of `NSURLComponents` without a copy (`final class Sub:
   NSURLComponents {}`, and a `Sub` with a designated `init(tag:)` that calls `super.init()`):
   what the conversion of its object to `URLComponents` (`s as NSURLComponents as URLComponents`)
@@ -664,7 +634,9 @@ The following gaps include the answers from later runs where a public golden now
   (`NSURLComponents_subclass_copy_any_payload_zero`), the value casts to `AnyObject?` and to no
   `Int`, `String`, `URLComponents` or `NSURLComponents` (`NSURLComponents_subclass_copy_any_kinds`),
   and `copied as? AnyObject` is not `nil` (`NSURLComponents_subclass_copy_optional_is_nil`).
-  Taken as `AnyObject` straight from the call, it is of none of the classes and protocols of A28.
+  The conditional cast `(copied as? NSURLComponents) != nil` evaluates to `false`
+  (`NSURLComponents_subclass_copy_null_reference`, key `copyCastsToComponents`).
+  Taken as `AnyObject` straight from the call, the copy is of none of the classes and protocols of A28.
   The goldens do not record the class of the object `as? AnyObject` gives. They fit a null `id`
   returned by the Objective-C method `copyWithZone:`: Apple's Swift standard library
   (https://github.com/swiftlang/swift, `stdlib/public/core/BridgeObjectiveC.swift`,
@@ -700,9 +672,6 @@ The following gaps include the answers from later runs where a public golden now
   (`NSURLQueryItem_subclass_override_convert`: `over-n`, `over-v`, equal to
   `URLQueryItem(name: "over-n", value: "over-v")`). Implemented: the three conversions from
   `NSURLQueryItem` build the item from the object's `name` and `value` properties.
-  The same run, and every run after it, left no golden for
-  `NSURLComponents_subclass_copy_null_reference` (N9 stays open); the oracle job's report of
-  how it stopped is not in the worktree.
 
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
@@ -727,9 +696,9 @@ subclass of `NSURLComponents`, with no copy of its own or with a designated `ini
 inputs), and in the copy probes `NSStringFromClass(type(of: copied))` or `copied is NSNull` on
 the result of `copy(with: nil)`. Steps short of those calls, which have goldens: the `…_type`
 probes and `NSURLComponents_subclass_upcast` (the upcast returns the receiver, still of `Sub`).
-The copy probes are replaced by `NSURLComponents_subclass_copy_null_reference`, which records
-only whether the result's bit pattern is zero, before any use of its class, and has no golden
-yet (N9). No public probe replaces the conversion probes; N10 stays open.
+The revised `NSURLComponents_subclass_copy_null_reference` checks the cast to
+`NSURLComponents` (A33). It leaves the class and direct reference bits open (N9).
+No public probe replaces the conversion probes; N10 stays open.
 
 ## Probes
 
@@ -828,8 +797,8 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     the subclass, which adds no storage; `NSStringFromClass(_:)` [D-ref of U28] gives that name, for a top-level Swift class without
     one its name qualified by the module, and for any other Swift class the runtime's mangled
     `_Tt` name (A30). A program's own subclass gets an object of its own
-    class from the inherited initializer and from a designated initializer of its own. The copy of an object of such a subclass of
-    `NSURLComponents` is a null reference (A33); that of such a subclass of `NSURLQueryItem`
+    class from the inherited initializer and from a designated initializer of its own. The target models the copy of such an
+    `NSURLComponents` subclass as a null reference (A33). The copy of such a subclass of `NSURLQueryItem`
     is the receiver (N11). A conversion of an `NSURLQueryItem` reads its `name` and `value`
     properties, so a subclass's overrides decide the item (N13). Ended the process: the unconditional
     conversion of a `nil` `NSURLQueryItem` to `URLQueryItem` ([OSS-pin] unwraps it by force).
