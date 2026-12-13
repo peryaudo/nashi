@@ -36,8 +36,9 @@ class and bits of the resulting optional reference (A33) and the masked descript
 direct and bridged query items (A34). Six earlier versions of probes
 of a program's own subclass of `NSURLComponents` retired without goldens ("Retired probes").
 Three more public probes of such a subclass (`NSURLComponents_subclass_convert_inherited`,
-`..._convert_designated`, `..._copy_direct_bits_zero`) ended the simulator's process on oracle
-request 001797124854670-89ec35d2 and have no golden ("Ended the process").
+`..._convert_designated`, `..._copy_direct_bits_zero`) were discarded after the simulator's
+process ended without recording values on oracle request 001797124854670-89ec35d2
+("Ended the process").
 N9 and N10 describe the questions that remain open. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
@@ -755,7 +756,8 @@ is recorded for any of their inputs:
   made by `Sub()`; call: `s as NSURLComponents as URLComponents`) and
   `NSURLComponents_subclass_convert_designated` (receiver: a final `Sub` with a stored `tag` and a
   designated `init(tag:)` that calls `super.init()`, made by `Sub(tag: 7)`; same call). Each ended
-  on an uncaught Objective-C exception, which Swift code cannot catch. Precondition as far as it
+  on an uncaught `NSInvalidArgumentException` ("scheme only defined for abstract class"),
+  which Swift code cannot catch. Precondition as far as it
   is known: converting to `URLComponents` an object of a class the program derives from
   `NSURLComponents` without overriding its component properties. Bounding probes, which return
   normally on the oracle: `NSURLComponents_subclass_inherited_init_type`,
@@ -844,6 +846,10 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   The latter checks compare the unmasked address with each object's pointer and verify
   both fields for direct, bridged and copied items. The oracle probes mask the address
   and cover direct and bridged items only (N14).
+- With the 31 compile probes and five behavior probes for the additional
+  `NSURLComponents` members (T4, A31), `make conform FILTER=Foundation/URLComponents`
+  reported `Foundation/URLComponents: public 371/371 PASS` on the Nashi target.
+  The three discarded probes under "Ended the process" are outside this count.
 
 ## On the target (M4)
 
