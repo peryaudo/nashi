@@ -100,6 +100,33 @@ do {
           "secure coding accepted a NumberFormatter")
 }
 
+// Releasing a text attribute can call back into the same formatter.
+do {
+    final class Attribute {
+        let onRelease: () -> Void
+        init(_ onRelease: @escaping () -> Void) { self.onRelease = onRelease }
+        deinit { onRelease() }
+    }
+
+    let properties: [ReferenceWritableKeyPath<NumberFormatter, [String: Any]?>] = [
+        \.textAttributesForNegativeValues, \.textAttributesForPositiveValues,
+        \.textAttributesForZero, \.textAttributesForNil, \.textAttributesForNotANumber,
+        \.textAttributesForPositiveInfinity, \.textAttributesForNegativeInfinity,
+    ]
+    for property in properties {
+        let f = NumberFormatter()
+        f[keyPath: property] = ["value": Attribute {
+            f.nilSymbol = f[keyPath: property]?["label"] as? String ?? "missing"
+        }]
+        f[keyPath: property] = ["label": "replacement", "value": Attribute {
+            f.nilSymbol = f[keyPath: property] == nil ? "cleared" : "present"
+        }]
+        check(f.nilSymbol == "replacement", "reentrant replacement of \(property)")
+        f[keyPath: property] = nil
+        check(f.nilSymbol == "cleared", "reentrant removal of \(property)")
+    }
+}
+
 // Bounded checks of the choices under "Not probed" in NumberFormatter.md.
 do {
     let f = NumberFormatter()

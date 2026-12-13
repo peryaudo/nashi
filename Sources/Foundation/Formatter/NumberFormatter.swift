@@ -363,38 +363,45 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
         set { state.withLock { $0.settings.set(UNUM_MINIMUM_GROUPING_DIGITS, newValue) } }
     }
 
+    private func setTextAttributes(_ attributes: [String: Any]?, for key: String) {
+        var displaced = attributes
+        state.withLock { swap(&$0.attributes[key], &displaced) }
+        // Attribute values can reenter the formatter from deinit.
+        withExtendedLifetime(displaced) {}
+    }
+
     open var textAttributesForNegativeValues: [String: Any]? {
         get { state.withLock { $0.attributes["NegativeValues"] } }
-        set { state.withLock { $0.attributes["NegativeValues"] = newValue } }
+        set { setTextAttributes(newValue, for: "NegativeValues") }
     }
 
     open var textAttributesForPositiveValues: [String: Any]? {
         get { state.withLock { $0.attributes["PositiveValues"] } }
-        set { state.withLock { $0.attributes["PositiveValues"] = newValue } }
+        set { setTextAttributes(newValue, for: "PositiveValues") }
     }
 
     open var textAttributesForZero: [String: Any]? {
         get { state.withLock { $0.attributes["Zero"] } }
-        set { state.withLock { $0.attributes["Zero"] = newValue } }
+        set { setTextAttributes(newValue, for: "Zero") }
     }
 
     open var textAttributesForNil: [String: Any]? {
         get { state.withLock { $0.attributes["Nil"] } }
-        set { state.withLock { $0.attributes["Nil"] = newValue } }
+        set { setTextAttributes(newValue, for: "Nil") }
     }
 
     open var textAttributesForNotANumber: [String: Any]? {
         get { state.withLock { $0.attributes["NotANumber"] } }
-        set { state.withLock { $0.attributes["NotANumber"] = newValue } }
+        set { setTextAttributes(newValue, for: "NotANumber") }
     }
 
     open var textAttributesForPositiveInfinity: [String: Any]? {
         get { state.withLock { $0.attributes["PositiveInfinity"] } }
-        set { state.withLock { $0.attributes["PositiveInfinity"] = newValue } }
+        set { setTextAttributes(newValue, for: "PositiveInfinity") }
     }
 
     open var textAttributesForNegativeInfinity: [String: Any]? {
         get { state.withLock { $0.attributes["NegativeInfinity"] } }
-        set { state.withLock { $0.attributes["NegativeInfinity"] = newValue } }
+        set { setTextAttributes(newValue, for: "NegativeInfinity") }
     }
 }

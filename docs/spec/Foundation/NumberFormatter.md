@@ -844,6 +844,10 @@ The names below use the abbreviations in the public probe index above.
 
 ## Not probed on the target
 
+- To check reentrancy, replace or clear a text attribute whose last
+  reference is held by the formatter. Have its deinitializer read the
+  same property and set `nilSymbol`. The target makes the new dictionary
+  or nil visible and unlocks before releasing the old dictionary.
 - For a maximum fraction limit of Int32.max + 1, the target keeps
   the value and omits the override when configuring ICU. A readback
   immediately after assignment would test retention. With positive infinity
