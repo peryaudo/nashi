@@ -504,6 +504,16 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 
 ## Unspecified by the pages and answers from public probes
 
+### Y1: file archives
+
+- A successful write creates a property list file and returns true. Reading it
+  restores the original string as an NSString (`y1_file_round_trip`).
+- Writing under a missing parent returns false and creates neither the parent
+  nor the file. The enclosing directory stays empty (`y1_file_missing_parent`).
+- A missing input file returns nil, as documented in D27 (`y1_file_missing_input`).
+  A readable file containing non-archive bytes also returns nil
+  (`y1_file_malformed_data`).
+
 ### K: what the compiler decides
 
 - K1. Whether `NSCoder()` builds and creates an instance (no page lists an initializer; `NSObject`
@@ -1696,8 +1706,8 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `NSString.init(coder:)`, `NSNumber.init(coder:)`, `NSValue.init(coder:)`, `NSError.init(coder:)` | R1, R4, R5, R6 | R1 (surrogate), R4 (NaN) | R2, R7 |
 | `NSNotification.init(coder:)` (entry of `Foundation/NotificationCenter`) | R8 | R8 (no `userInfo`) | R8 (secure) |
 
-`unarchiveObject(with:)` is used in A8 only with a valid archive; `archiveRootObject(_:toFile:)`
-and `unarchiveObject(withFile:)` are under "Not probed".
+`unarchiveObject(with:)` is used in A8 only with a valid archive. The file
+entry points are covered in Y1.
 
 ## Ended the process
 
@@ -1847,22 +1857,13 @@ The holdout of this area covers the same behaviors as the public probes above; i
 These cases lack direct observations. The inputs that would settle them are named
 (`nashi-implementer.md` R62).
 
-- Y1 (probes added, awaiting the oracle). `y1_file_round_trip`, `y1_file_missing_input`,
-  `y1_file_missing_parent` and `y1_file_malformed_data` use a directory under
-  `NSTemporaryDirectory()` and record only results, never paths. The malformed-data probe may end
-  the process (Y2: `unarchiveObject(with:)` of non-archive data raises); if it does, the oracle
-  result is the record for R64 and the probe is repaired or discarded by its rules.
 - Y19, Y2/D28 limit and flag transitions: no new probe. A multiplicity between 2^28 and 2^60
   exceeds the one-second budget (R19) on the oracle, so the largest accepted value stays open;
   the flag-transition cases stay under this list.
-- Y1. `archiveRootObject(_:toFile:)` and `unarchiveObject(withFile:)`: they take a path, and a
-  probe may not use absolute paths (`nashi-probe-author.md` R20). They would be settled by a probe
-  that writes to and reads from a file in a temporary directory, recording only the results, and by
-  `unarchiveObject(withFile:)` of a path where no file is (`nil` by D27).
-  Nashi writes the archive atomically and returns `false` if encoding or writing fails.
-  The reader returns `nil` if the file cannot be read and delegates readable data to
-  `unarchiveObject(with:)`. To distinguish file errors from archive errors, also try
-  writing to a path with a missing parent and reading a file containing non-archive data.
+- Y1. To distinguish invalid archive initialization from a failure while
+  decoding the root, try a file with a valid archive envelope and an invalid
+  root reference. Nashi retains the legacy reader's decode failure policy
+  once initialization succeeds.
 - Y2, D28. Read back the flag after the assignment in Y10b and decode an object
   without secure coding support. Repeat the assignment after explicitly setting
   the flag to true and separately after reading a field with the secure default.

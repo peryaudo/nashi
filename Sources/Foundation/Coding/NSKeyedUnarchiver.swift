@@ -51,7 +51,11 @@ open class NSKeyedUnarchiver: NSCoder {
 
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public convenience init(forReadingWith data: Data) {
-        try! self.init(forReadingFrom: data)
+        try! self.init(legacyData: data)
+    }
+
+    private convenience init(legacyData data: Data) throws {
+        try self.init(forReadingFrom: data)
         security = .disabled
         returningErrors = false
     }
@@ -470,14 +474,19 @@ extension NSKeyedUnarchiver {
 
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public class func unarchiveObject(with data: Data) -> Any? {
-        let reader = NSKeyedUnarchiver(forReadingWith: data)
-        defer { reader.finishDecoding() }
-        return reader.decodeObject(forKey: NSKeyedArchiveRootObjectKey)
+        NSKeyedUnarchiver(forReadingWith: data).decodeLegacyRoot()
     }
 
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public class func unarchiveObject(withFile path: String) -> Any? {
-        guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return nil }
-        return unarchiveObject(with: data)
+        // Y1. A readable file can still fail archive initialization.
+        guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
+              let reader = try? NSKeyedUnarchiver(legacyData: data) else { return nil }
+        return reader.decodeLegacyRoot()
+    }
+
+    private func decodeLegacyRoot() -> Any? {
+        defer { finishDecoding() }
+        return decodeObject(forKey: NSKeyedArchiveRootObjectKey)
     }
 }
