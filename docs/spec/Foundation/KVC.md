@@ -514,8 +514,9 @@ with 172 of 185 public probes passing, 11 failures and two traps. Judging the
 saved public target results with `tools/conform --filter Foundation/KVC --results
 .build/conform/results --no-write` reproduced those counts and exited 1. This
 comparison used the existing build results. The capped conform command is a
-flow step. Its rerun needs a target build with the compiler patch below to
-verify the Boolean setters, and the geometry types below to reach their setters.
+flow step. A rerun with the patched compiler can verify Boolean and Int8
+assignment independently of geometry support. An all-passing result also
+requires the six geometry probes to compile and exercise their setters.
 Of the 11 failures, five report wrong Boolean values and six report build
 errors before reaching a geometry setter. The two traps occur on NSString
 assignments to Boolean properties.
@@ -536,7 +537,8 @@ assignments to Boolean properties.
   needs a successful `toolchain/build` of this worktree's patch series before
   the focused check can verify the property, getter and setter encodings.
   After that check, rebuild the target, ProbeKit and probes with the new
-  compiler and judge the Boolean and Int8 probes together. Changing the conversion
+  compiler and judge the Boolean and Int8 probes together. The inheritance case
+  checks that dispatch uses the inherited setter's encoding. Changing the conversion
   for the shared `c` encoding would also change Int8 assignment, whose
   truncation is recorded by `s3_int8_number`.
 - Geometry setters. `s8_responder_to_point`, `s8_responder_to_size`,
