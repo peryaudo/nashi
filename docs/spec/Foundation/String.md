@@ -733,6 +733,12 @@ documentation permits (PROMPT.md §3):
   and `backwards` together. Nashi uses the ICU region for explicit
   locales. The swift-foundation `String+Comparison.swift` regex branch
   matches a Swift subsequence with `prefixMatch` or `firstMatch`.
+- Does `range(of:options:range:locale:)` match a case-insensitive regex with
+  lookbehind when the preceding character is just outside the search range?
+  Try `(?<=x)a` on `xA` within a nonzero-origin slice, with the range starting
+  at `A`, using nil and `en_US` locales and repeating with anchoring. Nashi
+  uses the ICU region for the explicit locale. The swift-foundation regex
+  path in `String+Comparison.swift` passes the sliced text to Swift Regex.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
