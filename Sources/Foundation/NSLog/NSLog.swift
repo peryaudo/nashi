@@ -50,25 +50,43 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
 private let logTimestamp = "1970-01-01 00:00:00"
 private let logWriteLock = NSLock()
 
-/// The target Swift argument list has separate general and floating-point slots on x86-64,
-/// and consecutive stack slots on arm64. Read a copy of the cursors.
+/// Read a copy of the ABI's argument cursors.
 private struct LogArguments {
     private var stack: UnsafeRawPointer
     #if arch(x86_64)
     private let registers: UnsafeRawPointer
     private var general: Int
     private var floating: Int
+    #elseif arch(arm64) && os(Linux)
+    private let generalTop: UnsafeRawPointer?
+    private let floatingTop: UnsafeRawPointer?
+    private var general: Int
+    private var floating: Int
     #endif
 
     init(_ list: CVaListPointer) {
-        let pointer = unsafeBitCast(list, to: UnsafeRawPointer.self)
         #if arch(x86_64)
+        let pointer = unsafeBitCast(list, to: UnsafeRawPointer.self)
         general = Int(pointer.load(as: UInt32.self))
         floating = Int(pointer.load(fromByteOffset: 4, as: UInt32.self))
         stack = pointer.load(fromByteOffset: 8, as: UnsafeRawPointer.self)
         registers = pointer.load(fromByteOffset: 16, as: UnsafeRawPointer.self)
+        #elseif arch(arm64) && os(Linux)
+        // AAPCS64 va_list, stored inline or referenced by the Swift wrapper.
+        (stack, generalTop, floatingTop, general, floating) = withUnsafeBytes(of: list) { bytes in
+            let address = bytes.baseAddress!
+            let cursor = bytes.count == MemoryLayout<UnsafeRawPointer>.size
+                ? address.load(as: UnsafeRawPointer.self) : address
+            return (
+                cursor.load(as: UnsafeRawPointer.self),
+                UnsafeRawPointer(bitPattern: cursor.load(fromByteOffset: 8, as: UInt.self)),
+                UnsafeRawPointer(bitPattern: cursor.load(fromByteOffset: 16, as: UInt.self)),
+                Int(cursor.load(fromByteOffset: 24, as: Int32.self)),
+                Int(cursor.load(fromByteOffset: 28, as: Int32.self))
+            )
+        }
         #else
-        stack = pointer
+        stack = unsafeBitCast(list, to: UnsafeRawPointer.self)
         #endif
     }
 
@@ -81,6 +99,15 @@ private struct LogArguments {
         if !isFloating, general < 48 {
             defer { general += 8 }
             return registers.load(fromByteOffset: general, as: Int.self)
+        }
+        #elseif arch(arm64) && os(Linux)
+        if isFloating, floating < 0 {
+            defer { floating += 16 }
+            return floatingTop!.load(fromByteOffset: floating, as: Int.self)
+        }
+        if !isFloating, general < 0 {
+            defer { general += 8 }
+            return generalTop!.load(fromByteOffset: general, as: Int.self)
         }
         #endif
         defer { stack += MemoryLayout<Int>.stride }
