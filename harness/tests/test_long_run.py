@@ -35,6 +35,9 @@ import sys
 args = sys.argv[1:]
 if args[0] == "sandbox":
     command = args[args.index("--") + 1:]
+    if command[1] == "start":
+        assert os.environ.get("NASHI_AGENT_SESSION") == "1"
+        assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
     if os.environ["TEST_CASE"] == "preflight-killed":
         if command[1] == "start":
             print("start=ok")
@@ -387,7 +390,9 @@ class AgentLongRunTest(unittest.TestCase):
             for case in ("preflight-live", "preflight-killed"):
                 with self.subTest(case=case):
                     env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
-                               NASHI_CODEX_SANDBOX="on", TEST_CASE=case)
+                               NASHI_CODEX_SANDBOX="on", TEST_CASE=case,
+                               NASHI_LONG_RUN_LIMIT_S="invalid")
+                    env.pop("NASHI_AGENT_SESSION", None)
                     done = subprocess.run([os.path.join(HARNESS, "agent-run"), "--preflight"],
                                           capture_output=True, env=env, text=True, timeout=20)
                     if case == "preflight-live":

@@ -93,11 +93,12 @@ def check_sandbox_long_run():
     scratch.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=scratch, prefix="preflight-") as cwd:
         subprocess.run(["git", "init", "-q"], cwd=cwd, check=True, timeout=10)
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="20")
         start = subprocess.run(
             sandbox + [script, "start", "preflight", "bash", "-c",
                        "for ((i=0; i<150; i++)); do "
                        "if [ -f release ]; then echo preflight-ran; exit 7; fi; sleep 0.1; done; exit 8"],
-            cwd=cwd, capture_output=True, text=True, timeout=20)
+            cwd=cwd, env=env, capture_output=True, text=True, timeout=20)
         if start.returncode or start.stdout.splitlines() != ["start=ok"]:
             raise RuntimeError(f"start returned {start.returncode}: {(start.stderr or start.stdout).strip()}")
         wait = subprocess.run(
