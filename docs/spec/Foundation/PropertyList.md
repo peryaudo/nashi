@@ -1011,7 +1011,8 @@ The original table counted 701 public probes after S7 was removed, the quarantin
 four R10 probes were added. The continuation of R10 brought the public total to 716.
 The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
 The first 15 direct stream probes brought the public total to 783. Four more compile
-probes and three direct stream probes bring it to 790.
+probes and three direct stream probes brought it to 790. The S18 negative fraction
+probe brings the public total to 791.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
@@ -1027,7 +1028,7 @@ The holdout column retains the earlier counts.
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |
 | `m*` | 23 | 5 | M1 to M5, with two control probes of the mutability reading |
-| `s*` | 44 | 8 | S1 to S19 |
+| `s*` | 45 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
 
@@ -1076,6 +1077,9 @@ The holdout column retains the earlier counts.
   Nashi target and reported `Foundation/PropertyList: public 790/790 PASS`.
   All three probes that previously failed to build now pass, along with the seven
   new probes for stream property keys and output space and all 19 R10 encoding probes.
+- After the oracle answered `s18_decimal_string_negative_fraction`, the flow ran
+  `make conform FILTER=Foundation/PropertyList` on the Nashi target and reported
+  `Foundation/PropertyList: public 791/791 PASS`.
 
 ## For the implementer
 
