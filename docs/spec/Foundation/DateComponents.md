@@ -355,6 +355,22 @@ Probe names below are relative to Foundation/DateComponents.
   record round trips through their properties, and both copy-on-write probes record
   independence after mutation.
 
+- `calendar_identifier_raw_legacy_spellings` and `calendar_identifier_raw_swift_spellings`
+  record that the sampled CF spellings round-trip, including `gregorian`, `roc`,
+  and `ethiopic-amete-alem`. `gregory` and `republicofchina` return nil.
+  `calendar_identifier_raw_unknown_and_case` records nil for unknown, empty,
+  differently cased, and whitespace-suffixed values.
+  `calendar_identifier_raw_in_date_components` records that the bridged Gregorian
+  calendar validates February 29, 2024 and a failed initializer leaves the calendar nil.
+- `timezone_alias_names` records that the sampled zoneinfo aliases preserve their
+  names, with `UTC` resolving to `GMT`. `timezone_case_and_abbreviation_names`
+  records nil for the sampled case variants and preserves `PST` and `JST` as
+  identifiers. The abbreviation initializer resolves them to `America/Los_Angeles`
+  and `Asia/Tokyo`. `timezone_unknown_names_are_nil` records nil from both
+  initializers for unknown and empty names and `GMT+25`, and records `GMT+0900`
+  for `UTC+9`. In `timezone_unknown_zone_in_components`, an unknown zone leaves
+  the zone nil and `US/Pacific` keeps its name.
+
 ## Target conformance
 
 `make conform FILTER=Foundation/DateComponents` reported `233/233 PASS` on the
@@ -377,9 +393,7 @@ value types.
   the installed zoneinfo to determine whether decoding honors the supplied rules.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
-- Construct calendar identifiers from their raw strings, then check initialization
-  with an unknown identifier and with alternate spellings such as `ethioaa`.
-  Check construction of a time zone by an unknown name and by a zoneinfo alias.
+- Try `ethioaa` as a raw calendar identifier.
 
 ## Domains recorded whole
 
@@ -414,12 +428,3 @@ Declarations of this unit:
 The bridge also supplies the custom AnyHashable representation exercised by U13.
 `NSDateComponents` inherits its description from `NSObject`. Deprecated NS...CalendarUnit
 members and format styles are outside the implemented surface.
-
-## Unspecified: raw identifier spellings and zone names
-
-Unspecified: confirm with a probe. How `NSCalendar(identifier:)` treats legacy
-raw spellings ("gregorian"), Swift spellings ("gregory"), unknown or differently
-cased raw values; and how `TimeZone(identifier:)` / `NSTimeZone(name:)` treat
-unknown names, zoneinfo aliases (US/Pacific, Asia/Calcutta), case variants and
-abbreviations. Public probes `calendar_identifier_raw_*` and `timezone_*` record
-the resolved identifier (or nil) per input; holdout holds two further mixes.

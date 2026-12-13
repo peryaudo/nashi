@@ -652,24 +652,20 @@ exceptions:
   `CustomDebugStringConvertible`; only `NSCopying` is needed by the protocol `ReferenceConvertible`
   that Nashi declares (`ReferenceType: NSObject, NSCopying`).
 
-Declarations of this unit (every body is `nashiUnimplemented("<Type.member>")`):
+The target declares `NSCalendar` as an open `NSObject` subclass with `NSCopying`
+and `NSSecureCoding`. See Foundation/DateComponents for its keyed coding and
+identifier API. `Calendar` conforms to `ReferenceConvertible` with
+`ReferenceType = NSCalendar` and the four bridging requirements from [SF].
 
-- `Sources/Foundation/Calendar/NSCalendar.swift`: `NSCalendar`, `@objc(NSCalendar)`, an open
-  subclass of `NSObject` conforming to `NSCopying`, with `copy(with:)` [NCo].
-- `Sources/Foundation/Calendar/CalendarBridging.swift`: `extension Calendar: ReferenceConvertible`
-  with `ReferenceType = NSCalendar` and the four requirements `_bridgeToObjectiveC()`,
-  `_forceBridgeFromObjectiveC(_:result:)`, `_conditionallyBridgeFromObjectiveC(_:result:)`,
-  `_unconditionallyBridgeFromObjectiveC(_:)` with the types of [SF].
+The target bridge wraps the calendar value in an `NSCalendar` and reads the
+stored calendar value on conversion back. Following [SF], the conditional
+conversion succeeds for a reference and the unconditional conversion requires
+a non-nil reference. The DateComponents probe
+`calendar_identifier_raw_in_date_components` records the result of converting
+a Gregorian reference and of casting a nil optional to `Calendar?`.
 
-Not declared: the other members of `NSCalendar`, its coding conformances, and
-`_HasCustomAnyHashableRepresentation` (an area of their own; no public probe of this area reaches
-them). No public probe of this area passes a `Calendar` to Objective-C (no `as AnyObject`, no
-value in an `NSArray` or `NSDictionary`, no `AnyHashable` of an `NSCalendar`), so the two compile
-probes need the names only; a probe that does cross would reach a trap until the bridge is
-implemented. What [SF] does in the framework build, for whoever implements it: the bridge to
-Objective-C hands out an `NSCalendar` for the same calendar, the conditional bridge back always
-succeeds and makes a `Calendar` that refers to the object, the forced bridge ends the process when
-the conditional one fails, and the unconditional one force-unwraps its optional argument.
+The bridge has no public probe for a round trip with a customized locale, time
+zone and week settings or for unconditional conversion of a nil reference.
 
 ## Answered by the oracle: probes that fail against the toolchain's Foundation
 

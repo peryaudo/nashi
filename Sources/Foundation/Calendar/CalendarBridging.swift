@@ -8,24 +8,24 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 extension Calendar: ReferenceConvertible {
     public typealias ReferenceType = NSCalendar
 
     public func _bridgeToObjectiveC() -> NSCalendar {
-        nashiUnimplemented("Calendar._bridgeToObjectiveC()")
+        NSCalendar(self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSCalendar, result: inout Calendar?) {
-        nashiUnimplemented("Calendar._forceBridgeFromObjectiveC(_:result:)")
+        result = input.value
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSCalendar, result: inout Calendar?) -> Bool {
-        nashiUnimplemented("Calendar._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = input.value
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSCalendar?) -> Calendar {
-        nashiUnimplemented("Calendar._unconditionallyBridgeFromObjectiveC(_:)")
+        source!.value
     }
 }
