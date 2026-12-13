@@ -188,6 +188,12 @@ counter is 1. `n10_name_before_after_copy_nocapture` records
 `__NSMallocBlock__` at both points and reports `same = true`. N1–N4
 cover the superclass chains.
 
+The two file-scope Swift literals also record `__NSMallocBlock__` before
+and after copying and `same = true`. The probes are
+`n10_name_before_after_copy_filescope` for the noncapturing literal and
+`n10_name_before_after_copy_filescope_capture` for the literal that refers
+to a file-scope variable. These probes record names and identity.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
@@ -208,7 +214,8 @@ and global names and ancestry by class lookup. The Linux BlockLiterals test belo
 which registered classes the original Objective-C literals and their copies use.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 23/23 PASS`.
+reported `Foundation/BlockClasses: public 23/23 PASS` before the two
+file-scope N10 probes were added.
 
 ### Objective-C literals and copies
 
@@ -282,7 +289,3 @@ None of the block probes records `String(describing: o)`.
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
-
-## Added probes (review finding: direct before/after-copy observation)
-
-`n10_name_before_after_copy_filescope` and `n10_name_before_after_copy_filescope_capture` record the class name of a file-scope block literal (without and with a captured file-scope variable) before and after `copy()`, with the identity of the copy. Together with the existing `n10_*` probes for local literals, the dynamic classes of both literal kinds are observed directly before and after copying. Holdout coverage is as the files show.
