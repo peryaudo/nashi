@@ -68,6 +68,7 @@ private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
     case is NSMutableSet: return NSMutableSet.self
     case is NSSet: return NSSet.self
     case is NSDate: return NSDate.self
+    case is NSUUID: return NSUUID.self
     case is NSMutableOrderedSet: return NSMutableOrderedSet.self
     case is NSOrderedSet: return NSOrderedSet.self
     case is NSMutableAttributedString: return NSMutableAttributedString.self
@@ -265,12 +266,13 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // Measurement.md U5 and U12. Check initializer ownership on the class
-    // the archive names, since that is the class the decoder will instantiate.
+    // Measurement.md U5 and U12. Check initializer ownership on the app class
+    // named by the archive, since that is the class the decoder will instantiate.
     private static func supportsSecureArchive(_ object: AnyObject, codingClass cls: AnyClass) -> Bool {
         guard (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true,
               (cls == type(of: object) || (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true)
         else { return false }
+        if String(reflecting: cls).hasPrefix("Foundation.") { return true }
         let superclass: AnyClass? = class_getSuperclass(cls)
         let initializer = sel_registerName("initWithCoder:")
         guard let method = class_getInstanceMethod(cls, initializer) else { return true }

@@ -1059,11 +1059,8 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   The app-defined subclass selecting its superclass through `classForCoder` archived
   successfully (`secure_replaced_class_custom`). The `NSData` subclass selecting its
   own class threw the same 4866 error (`secure_kept_class_cluster`). The controls support
-  applying the initializer check to the selected archive class. Those probes call
-  `NSObject.classForCoder` (its own entry, see U13) and `NSUUID`. `NSUUID` is the class of
-  `Foundation/UUID`, which has landed on `main` with its `api-docs` entries and its declaration
-  under `Sources/Foundation/UUID/`; this area adds neither, and gets both when the branch is
-  rebased onto `main`.
+  applying the initializer check to the selected archive class. The UUID probe uses
+  the declaration and API catalog entry from `Foundation/UUID`.
 - U9 A meters archive rewritten through property-list serialization with the specifier left
   untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
   still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
@@ -1111,7 +1108,7 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
 - Object and state: a new instance of a Swift subclass of `Unit` or `UnitLength` that declares no
   members of its own (`Unit` with symbols "goal" and "point"; `UnitLength` with symbols "cubit"
   and "span" and a linear converter).
-- Precondition: if the selected archive class is a subclass of a secure-coding class
+- Precondition: if the selected archive class is app-defined and subclasses a secure-coding class
   and has a distinct `initWithCoder:` implementation, it must override
   `supportsSecureCoding`. U12 bounds the requirement with the throwing archive API
   and the two controls that change the class selected for archiving. The two
