@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/copyItem_destination_ancestors_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "The file “source.txt” doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "source.txt",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "source.txt"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["source.txt"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855426041f45c67d7400195d08b229ac085716159fd02872da7668875688bbbe"
+}

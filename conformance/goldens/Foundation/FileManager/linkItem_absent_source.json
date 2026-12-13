@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/linkItem_absent_source",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 260,
+        "description": "The file “absent.dat” couldn’t be opened because there is no such file.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "absent.dat",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "absent.dat"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["out"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68ad96cbd6c26d6596d324cf34649b8d484104d6ded5a293298151be967ca26f"
+}

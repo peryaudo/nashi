@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/removeItem_relative_dangling_link",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["box", "box/broken"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["box"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03817a5c99c6cf58462ce12b8ef06306640e396f305b24343b1ccadb900be744"
+}

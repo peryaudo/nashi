@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_no_keys",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "permissions",
+      "kind": "value",
+      "value": 384
+    },
+    {
+      "key": "contents",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "253b60fee1d3c9f99d585cd60df0befcaa5fed483b778a1371666f7dcebfeb99"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/copyItem_directory_permissions",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "sourceTop",
+      "kind": "value",
+      "value": 488
+    },
+    {
+      "key": "copyTop",
+      "kind": "value",
+      "value": 488
+    },
+    {
+      "key": "sourceSub",
+      "kind": "value",
+      "value": 448
+    },
+    {
+      "key": "copySub",
+      "kind": "value",
+      "value": 448
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efbfb6641ac15eda55107a6b4a286099055ddaa5a9c874654ca543846508f4b7"
+}

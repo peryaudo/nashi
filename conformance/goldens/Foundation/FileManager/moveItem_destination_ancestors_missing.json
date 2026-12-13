@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/FileManager/moveItem_destination_ancestors_missing",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 4,
+        "description": "“source.txt” couldn’t be moved to “deeper” because either the former doesn’t exist, or the folder containing the latter doesn’t exist.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSDestinationFilePath", "NSFilePath", "NSSourceFilePathErrorKey", "NSURL", "NSUnderlyingError", "NSUserStringVariant"],
+        "path": "source.txt",
+        "threw": true,
+        "underlyingCode": 2,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "source.txt"
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["source.txt"]
+    },
+    {
+      "key": "source",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e387b3e4d432ff102e25adb45e8ea06427b815f1c4ca0a9c204f84589774cc2"
+}

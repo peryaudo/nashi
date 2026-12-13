@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/contentsEqual_directory_and_file",
+  "records": [
+    {
+      "key": "directoryVsFile",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "directoryVsEmptyFile",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc58f41710ac462ee1a6dff8a5554a59b6f389ee730ea958e511f0aac6282f1d"
+}

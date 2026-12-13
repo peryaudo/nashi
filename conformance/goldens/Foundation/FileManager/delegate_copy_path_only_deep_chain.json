@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_copy_path_only_deep_chain",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["copy q -> w", "copy q/r -> w/r", "copy q/r/t -> w/r/t", "copy q/r/t/u -> w/r/t/u"]
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["q", "q/r", "q/r/t", "q/r/t/u", "w", "w/r", "w/r/t", "w/r/t/u"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b926e98e6e2ce7a43e995412e3cd76416bf3a3eb2c9fdd0d723f40b8663a95cc"
+}

@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/FileManager/copyItem_directory_modification_date",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "sourceTop",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "sourceSub",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "copyKeepsTop",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyKeepsSub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3885eee4ba45139d844c60b03401084839d3cbcb09978103990821469f77ebb"
+}

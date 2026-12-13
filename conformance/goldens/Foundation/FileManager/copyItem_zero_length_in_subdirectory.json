@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/FileManager/copyItem_zero_length_in_subdirectory",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["box", "box/empty.bin", "box/out.bin"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e5abdb12769804f09684f027bfcc353057eb212b9407b5cc2be6f50d25b3f0a"
+}

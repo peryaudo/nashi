@@ -1,0 +1,29 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_regular_file_root",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "items",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": [
+        {
+          "code": 256,
+          "domain": "NSCocoaErrorDomain",
+          "url": "plain.dat"
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d35507304b4323cda76bcafa60498a31fcaef57f7a1f3a0192e3b22b1a85014"
+}

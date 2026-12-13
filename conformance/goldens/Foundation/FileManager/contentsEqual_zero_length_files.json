@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/contentsEqual_zero_length_files",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "619c6301f6c221cd3a0a46804b2d0ae818f0aaa4e3432f23d63f28549fd0400a"
+}

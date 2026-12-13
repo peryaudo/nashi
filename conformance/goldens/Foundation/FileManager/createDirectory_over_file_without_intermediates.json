@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/createDirectory_over_file_without_intermediates",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 516,
+        "description": "The file “data.bin” couldn’t be saved in the folder “sub” because a file with the same name already exists.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSUnderlyingError"],
+        "path": "sub/data.bin",
+        "threw": true,
+        "underlyingCode": 17,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "sub/data.bin"
+      }
+    },
+    {
+      "key": "stillFile",
+      "kind": "value",
+      "value": "keep"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c67857848a4a7e2f88b94e91d9c4c26377b7e2d1d964a2802d00f3e9415567e8"
+}

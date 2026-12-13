@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/FileManager/delegate_link_denied_directory_root",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "tree",
+      "kind": "value",
+      "value": ["pkg", "pkg/leaf"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["link pkg -> linked"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba992110f223f1e3850074f11a33ede35e6642111c32fef67f0d91c832bed081"
+}
