@@ -458,7 +458,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-The target judge reported 247 public probes passing. Every member and operator of `Measurement` has
+The target judge reported 256 public probes passing. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -770,9 +770,10 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   method implementations are the superclass's and that the instance has the new class, then
   whether a secure archive is created or the error: for a subclass of an app's `NSSecureCoding`
   class (`secure_runtime_subclass_coder_base`) and of `Unit` (`unit_secure_runtime_subclass`).
-  `secure_swift_subclass_initializer` records whether a memberless Swift subclass of each shares
-  the initializer. The oracle's goldens of these three answer; where a subclass that shares both
-  methods archives, the override requirement under "Ended the process" does not apply to it.
+  Both runtime-created subclasses archived successfully. In each case the golden confirms
+  that the object had the new runtime class and shared both method implementations with
+  its superclass. `secure_swift_subclass_initializer` records a distinct initializer
+  implementation for each of the two memberless Swift subclasses tested.
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
@@ -909,11 +910,9 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
   members of its own (`Unit` with symbols "goal" and "point"; `UnitLength` with symbols "cubit"
   and "span" and a linear converter).
 - Precondition: the class of an object given to a secure archiver, when it is a subclass of a
-  secure-coding class that has its own `init?(coder:)` in the Objective-C runtime
-  (`secure_swift_subclass_initializer` asks whether a memberless Swift subclass has one), must override
-  `supportsSecureCoding` itself; inheriting true is not enough. A subclass that adds no
-  initializer of its own in the runtime is a different case (U5,
-  `unit_secure_runtime_subclass`).
+  secure-coding class and has a distinct `initWithCoder:` implementation in the Objective-C runtime,
+  must override `supportsSecureCoding` itself. The two tested runtime-created subclasses
+  shared both method implementations with their superclass and archived successfully (U5).
 - One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
   encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
   `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with
