@@ -83,6 +83,11 @@ Not in this area:
 - The members of `NSObject` the conformances bring (`copy()`, `isEqual(_:)`, `hash`,
   `description`) and `NSKeyedArchiver`/`NSKeyedUnarchiver`: used as inputs to observe the
   conformances, declared by their own areas.
+- Key-value coding belongs to Foundation/KVC. The public probe
+  `style_unnamed_after_percent` calls `setValue(_:forKey:)` on the formatter.
+  The Foundation API inventory lists that method only for NSMutableDictionary,
+  NSArray and NSSet. The target cannot compile this call until the inherited
+  setter is available.
 - `IntegerFormatStyle`, `FloatingPointFormatStyle`, and `FormatStyle`, which [NF] recommends in
   Swift: other areas.
 
@@ -591,9 +596,8 @@ Conformances (no member pages under [NF])
 - Partial string validation itself: the `isPartialStringValid` methods belong to `Formatter`.
 - The text `localizedString(from:number:)` returns and the identifier of the default locale:
   they depend on the device's locale (`nashi-probe-author.md` R20).
-- A probe that ends the process gets no golden (PROMPT.md §7.2); if the oracle shows that one
-  of the boundary probes above does (a negative digit limit, a nil symbol), it is discarded and
-  the item moves here.
+- See "Ended the process" and "Oracle runs that gave no value" for the original
+  range, fraction digit and multiplier inputs without recorded results.
 
 ## Probes
 
@@ -908,13 +912,14 @@ for details beyond the observations above.
 
 ## Not probed on the target
 
-- `style_unnamed_after_percent` needs `NSObject.setValue(_:forKey:)` to
-  compile on the target. The Foundation API inventory lists this method
-  only on NSMutableDictionary, NSArray and NSSet. No public probe records
-  the Swift setter after percent. To check it,
-  set `.percent`, assign `NumberFormatter.Style(rawValue: 99)!` to
-  `numberStyle` and record the raw value and the en_US text for 1234.5.
-  The target uses decimal formatting for unnamed styles.
+- No public probe records a direct Swift assignment of an unnamed style
+  after percent. `style_init_raw_value_unknown` checks construction of 7
+  and 4096. `style_unnamed_after_percent` sets 99 through key-value coding.
+  To isolate the Swift setter, start with a fresh en_US formatter for each
+  raw value (7, 99 and 4096), set `.percent`, then assign
+  `NumberFormatter.Style(rawValue: raw)!` to `numberStyle` before the first
+  conversion. Record the raw value and the text for 1234.5. The target
+  preserves the raw value and uses decimal grouping without percent scaling.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
   the decimal result. Compare its string value with the input.

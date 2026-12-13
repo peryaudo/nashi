@@ -258,6 +258,16 @@ do {
     check(f.numberStyle.rawValue == 99 && f.string(from: 0.25) == "0.25", "unnamed style after percent")
 }
 
+// NumberFormatter.md, Not probed. Change style before the first conversion.
+for raw in [UInt(7), 99, 4096] {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .percent
+    f.numberStyle = NumberFormatter.Style(rawValue: raw)!
+    check(f.numberStyle.rawValue == raw && f.string(from: 1234.5) == "1,234.5",
+          "grouping and scale after switching from percent to raw style \(raw)")
+}
+
 // ICU may recognize a currency code before the end of a currency name.
 do {
     let f = NumberFormatter()
