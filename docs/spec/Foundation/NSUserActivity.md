@@ -77,9 +77,9 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-The current target judge run (`make conform FILTER=Foundation/NSUserActivity`) reported
-`public 211/212 PASS (1 FAIL)`. The oracle golden for
-`c3_info_types_absent` records `absent: true`. The target judge reports `build_error`
+The target judge (`make conform FILTER=Foundation/NSUserActivity`) reported
+`public 213/214 PASS (1 FAIL)`. The oracle golden for `c3_info_types_absent`
+records `absent: true`. The target judge reports `build_error`
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
 The golden establishes the absence of the key in that bundle. It records no call to
@@ -416,13 +416,20 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   delivers one additional callback, and clears the flag (`g4_needs_save_resigned_then_current`). Before the first spin,
   calling `becomeCurrent()` twice delivers one callback, and resigning between the calls
   delivers two (`g4_pending_current_twice`, `g4_pending_current_after_resign`). Both sequences
-  read the flag as false before the spin.
+  read the flag as false before the spin. On first activation with a delegate, the
+  immediate read is true in both the default state and after an explicit true assignment.
+  Both deliver one callback and read false after the spin
+  (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`).
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
 
+- Read `needsSave` before a run-loop spin directly after resignation, invalidation, or
+  replacement by another current activity, starting from a default first activation and
+  from an explicitly requested save. Repeat `becomeCurrent()` with an explicit request
+  or without a delegate and read the flag before the spin.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.

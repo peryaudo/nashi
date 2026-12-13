@@ -37,6 +37,7 @@ open class NSUserActivity: NSObject {
     private var invalidated = false
     private enum SaveState {
         case initial
+        case firstActivationPending
         case clean
         case requested
     }
@@ -121,10 +122,14 @@ open class NSUserActivity: NSObject {
 
     @objc open func becomeCurrent() {
         Self.lifecycleLock.withLock {
-            guard !invalidated, Self.currentActivity !== self else { return }
+            guard !invalidated else { return }
+            if Self.currentActivity === self {
+                clearInitialSaveFlag()
+                return
+            }
             Self.currentActivity = self
-            if saveState == .initial, storedDelegate != nil {
-                saveState = .clean
+            if saveState == .initial {
+                saveState = .firstActivationPending
             }
             scheduleSave()
         }
@@ -132,7 +137,15 @@ open class NSUserActivity: NSObject {
 
     @objc open func resignCurrent() {
         Self.lifecycleLock.withLock {
-            if Self.currentActivity === self { Self.currentActivity = nil }
+            guard Self.currentActivity === self else { return }
+            Self.currentActivity = nil
+            clearInitialSaveFlag()
+        }
+    }
+
+    private func clearInitialSaveFlag() {
+        if saveState == .firstActivationPending {
+            saveState = .clean
         }
     }
 
