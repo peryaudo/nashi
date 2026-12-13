@@ -101,10 +101,12 @@ heap from global. The class names and chains below settle what Swift exposes.
 
 ## Boundaries and interactions
 
-- The names are what `class_getName`, `object_getClassName` and `objc_getClass` give on the
-  target. No probe calls those functions, because they are not in `api-docs`.
-- A block's description (`String(describing: o)`) includes the class name. That is
-  `Foundation/NSObject` S1, not this area.
+- On the target, `toolchain/tests/objc4/blocks.m` checks that passing each class's
+  `class_getName` result to `objc_getClass` recovers the class. For a copied capturing
+  block it also compares `object_getClassName` with the name from N3. These are native
+  runtime checks. The simulator probes read names with `NSStringFromClass`.
+- `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
+  None of the block probes records `String(describing: o)`.
 
 ## Observed
 
@@ -147,10 +149,11 @@ test independently of their registered names.
 
 `n8_chain_global_function` assigns a file-scope Swift function to a
 `@convention(block) () -> Void` variable, casts the block to `AnyObject` and calls
-`copy()`. Both `chain` and `copyChain` record
-`__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The function has
-global scope, but the block inspected after conversion has the heap class. Copy
-identity alone would also be consistent with a global block (D6).
+`copy()`. It walks both chains **after** the copy. Both `chain` and `copyChain` record
+`__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The two walks
+therefore inspect the same heap object. N8 gives no separate observation of the
+class before copying. Copy identity alone would also be consistent with a global
+block (D6).
 
 ## Not probed
 
