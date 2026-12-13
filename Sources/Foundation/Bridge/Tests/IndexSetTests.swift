@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4852, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4868, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// A call that breaks a precondition of "Ended the process" ends the process in that call,
@@ -43,17 +43,17 @@ final class IndexSetTests: XCTestCase {
         }
     }
 
-    /// The coding members are declared and trap as unimplemented until the archivers are
-    /// (Foundation/NSCoding), the subclass's inherited initializer too.
-    func testCodingMembersAreUnimplemented() throws {
+    /// Even the empty set needs the coder's primitives. A bare NSCoder has none (NSCoding D5).
+    func testCodingMembersReachAbstractCoderPrimitives() throws {
         let program = try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms)
-        let cases = [("init-coder", "NSIndexSet.init(coder:)"), ("mutable-init-coder", "NSIndexSet.init(coder:)"),
-                     ("encode-with", "NSIndexSet.encode(with:)")]
+        let cases = [("init-coder", "decodeValue(ofObjCType:at:)"), ("mutable-init-coder", "decodeValue(ofObjCType:at:)"),
+                     ("encode-with", "encodeValue(ofObjCType:at:)")]
         for (argument, api) in cases {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
-            XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: \(api) (declared at "), "\(argument): \(ended.errors)")
+            XCTAssertTrue(ended.errors.contains("Fatal error: NSCoder.\(api) must be overridden by a concrete coder"), "\(argument): \(ended.errors)")
+            XCTAssertFalse(ended.errors.contains("unimplemented API"), argument)
         }
     }
 }

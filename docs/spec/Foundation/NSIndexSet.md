@@ -24,10 +24,8 @@ iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/
 and the public probes (see "On the target"), so that `Foundation/IndexSet` can declare
 `ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
 not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
-and six of them cannot build on the target until members of other areas exist ("On the
-target"). `init(coder:)` and `encode(with:)` are declared and trap with `nashiUnimplemented`
-until the archivers exist (`Foundation/NSCoding`); the BACKLOG line
-`Foundation/NSIndexSetImplementation` implements the coding members and lists the area.
+and the getIndexes compile probe still needs the API entry for `NSRangePointer` on the
+target. Both classes now implement coding (see "On the target").
 
 The reference pages say that an index set holds distinct non-negative integers below
 `NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
@@ -613,7 +611,14 @@ statement about Apple's behavior.
   Objective-C exception ends a Swift process; the inputs that would settle what the process does
   are those two, each alone. C3 and M1 bound them from below with the valid top of the range.
 - A `nil` block: Swift's declarations take non-optional closures.
-- Archiving and unarchiving, `init(coder:)`, secure coding: `Foundation/NSCoding`.
+- `Foundation/NSCoding/r9_indexset` observes a secure round trip of a bridged value only.
+  To settle the representation, record the keys and bytes received by keyed and unkeyed
+  recording coders for an empty set and two disjoint ranges. Nashi writes the range count
+  and pairs of lower and exclusive upper bounds as little-endian integers, using
+  `NS.ranges` when keyed. It returns nil for incomplete data, non-maximal or unordered
+  ranges and unrepresentable counts. Feed those records back through a custom decoder to
+  settle rejection. Archive a mutable set and add an index after decoding to check the
+  assumption that it remains mutable.
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
 - The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
@@ -824,6 +829,17 @@ recorded by the oracle, the same run (2026-12-08) printed 255 of 283 PASS, 27 FA
 QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
+
+As of 2026-12-12, `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
+`NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
+successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decoding with
+`[NSIndexSet.self]` and the indexes [1, 2, 5]. The target IndexSets test program printed
+4,868 checks including that round trip. A trial listing still produced a build failure
+and ratchet violation for `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`.
+`api-docs/Foundation.json` uses `NSRangePointer` in the signature but lacks the alias
+entry required by §7.5 before the target may expose it.
+
+### Earlier target trials (2026-12-08)
 
 `Sources/Foundation/IndexSets/` declares `NSIndexSet` and `NSMutableIndexSet`, and
 `ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`, adapted from [OvN] and

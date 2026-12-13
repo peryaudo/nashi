@@ -193,6 +193,64 @@ do {
     check(top.count == 1 && top.lastIndex == NSNotFound - 1, "the top index is kept, and NSNotFound is never there to remove")
 }
 
+// NSCoding R9 and the choices under "Not probed" in NSIndexSet.md.
+do {
+    check(NSIndexSet.supportsSecureCoding && NSMutableIndexSet.supportsSecureCoding, "both support secure coding")
+    let value = IndexSet([1, 2, 5])
+    let data = try NSKeyedArchiver.archivedData(withRootObject: value, requiringSecureCoding: true)
+    let result = try NSKeyedUnarchiver.unarchivedObject(ofClasses: [NSIndexSet.self], from: data) as? NSIndexSet
+    check(result.map(indexes) == [1, 2, 5], "secure round trip of a bridged IndexSet")
+
+    let source = NSMutableIndexSet(indexesIn: R(-3, 5))
+    source.add(NSNotFound - 1)
+    let snapshot = try NSKeyedArchiver.archivedData(withRootObject: source, requiringSecureCoding: true)
+    source.removeAllIndexes()
+    let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableIndexSet.self, from: snapshot)
+    check(restored.map(ranges) == [[-3, 5], [NSNotFound - 1, 1]], "archive retains original ranges")
+    restored?.add(2)
+    check(restored.map(ranges) == [[-3, 6], [NSNotFound - 1, 1]], "mutable after decoding")
+
+    let writer = NSKeyedArchiver(requiringSecureCoding: true)
+    source.encode(with: writer)
+    let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+    check(NSIndexSet(coder: reader)?.count == 0 && reader.error == nil, "empty keyed set")
+}
+
+final class RangeCoder: NSCoder {
+    var buffer: UnsafeMutableRawPointer?
+    var count = 0
+    deinit { buffer?.deallocate() }
+
+    override func encodeBytes(_ bytes: UnsafeRawPointer?, length: Int) {
+        buffer?.deallocate()
+        buffer = .allocate(byteCount: length, alignment: 1)
+        buffer!.copyMemory(from: bytes!, byteCount: length)
+        count = length
+    }
+
+    override func decodeBytes(withReturnedLength length: UnsafeMutablePointer<Int>) -> UnsafeMutableRawPointer? {
+        length.pointee = count
+        return buffer
+    }
+}
+
+do {
+    let coder = RangeCoder()
+    check(NSIndexSet(coder: coder) == nil, "missing bytes")
+    let wide = NSIndexSet(indexesIn: R(0, Int.max))
+    wide.encode(with: coder)
+    check(NSIndexSet(coder: coder)?.isEqual(wide) == true, "unkeyed wide set")
+    check(NSMutableIndexSet(coder: coder)?.isEqual(wide) == true, "inherited unkeyed initializer")
+    coder.count -= 1
+    check(NSIndexSet(coder: coder) == nil, "truncated pair")
+    let invalid = [[-1], [1], [1, 3, 3], [1, 3, 2], [2, 0, 4, 3, 6],
+                   [1, Int.min, 0], [2, Int.min, -1, 0, 1]]
+    for words in invalid {
+        words.map { $0.littleEndian }.withUnsafeBytes { coder.encodeBytes($0.baseAddress, length: $0.count) }
+        check(NSIndexSet(coder: coder) == nil, "invalid range count, bounds or total: \(words)")
+    }
+}
+
 // The selectors of the Objective-C names.
 do {
     let immutable: [String] = ["initWithIndex:", "initWithIndexesInRange:", "initWithIndexSet:", "containsIndex:", "containsIndexes:",
