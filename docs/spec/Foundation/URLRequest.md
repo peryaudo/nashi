@@ -376,19 +376,22 @@ The overlay's storage and forwarding details are historical implementation detai
   both record NSCocoaErrorDomain code 4864 for their reconstructed XML input.
   Both fixtures store the three positional prefix integers as object references.
   U38 records the corresponding prefix as inline integers in binary output.
-  The foreign probes do not isolate the cause of the rejection.
+  These two probes do not isolate the cause of the rejection.
+  `coding_foreign_archive_inline_prefix_nonsecure` and `…_inline_prefix_secure`
+  write the same fixtures with the three prefix integers inline. The former table
+  entries stay, unreferenced, so only those three root values differ. They have no
+  golden yet.
 
 ### Not probed
 
-- The case-conflict assignment probes record the field count and accept either
-  input value (U6–U13). Assign a dictionary with two case variants of one
-  name and distinct values, recording the dictionary's iteration order and
-  the exact retained name and value. Repeat with the opposite observed
-  iteration order to distinguish order-dependent selection.
-- No probe passes an actual archive emitted by one system to the other. To
-  isolate the foreign archive failure, decode the reconstructed XML with its
-  prefix changed to inline integers, keeping all other bytes structurally
-  equivalent.
+- Which spelling and value survive an assigned case collision (U6–U13) has no
+  golden yet. `header_assign_case_conflict_winner_mut` and `…_winner_struct`
+  assign many separately allocated two-entry dictionaries. The iteration order
+  of a dictionary depends on its hash seed, so the order itself is not recorded.
+  The probes record that both orders occurred, the set of retained name and value
+  pairs, and whether the name and the value each always came from the first or
+  from the last iterated entry.
+- No probe passes an actual archive emitted by one system to the other.
 - The header probes do not establish longer or same-spelling sequences. Probe a
   fourth differently cased append and a same-spelling append between two
   differently cased writes, inspecting the public dictionary and both archived
