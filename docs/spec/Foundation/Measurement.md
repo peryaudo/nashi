@@ -962,14 +962,19 @@ For each class three probes, with every unit of the class in one probe; doubles 
   `init(coder:)` (`secure_cluster_array_own_coder`, `secure_cluster_string_own_coder`,
   `secure_cluster_dictionary_own_coder`, `secure_cluster_set_own_coder`).
 
-### Not probed (unit members)
+### Awaiting goldens (review findings)
 
-- Whether two different ordinary finite amounts (for example, 1 and 2 with the same unit)
-  affect the `NSMeasurement` hash. The implementation uses the unit hash, which preserves
-  the observed matching hashes across amounts and for equal units.
-- Whether `NS.specifier` alone causes the U7 read errors. Mutate only that field of a real
-  meters archive, comparing a missing field, 0.0, 1280.0 and 9999.0 while preserving all class
-  metadata and other fields. The implementation preserves explicitly decoded specifiers.
+Public probes whose answers are not recorded yet; each has a holdout twin with other inputs.
+
+- Whether an ordinary finite amount contributes to the `NSMeasurement` hash: pairs of equal and
+  different amounts in one `UnitLength.meters`, recording `isEqual` and whether the hashes match
+  (`nsmeasurement_hash_amounts`).
+- Whether `NS.specifier` alone causes the U7 read errors: a real meters archive with only that
+  field kept, removed, or set to 0.0, 1280.0, the mass value 1536.0 and 9999.0, all class records
+  and other fields preserved (`unit_coder_reread_specifier_only`). The implementation preserves
+  explicitly decoded specifiers.
+
+### Not probed (unit members)
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
