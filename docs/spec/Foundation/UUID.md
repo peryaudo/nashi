@@ -313,12 +313,9 @@ golden of that text; each is repaired under its id.
   `8b91788bf` to the API index, UUID public probes and goldens, target area list,
   Nashi sources, or vendored swift-foundation. The audit at `905b14e38` confirmed
   that each of the 47 linked goldens contains a single `compiles: true` record.
-  The target rerun at that revision reported `state=exited` and `exit=killed`
-  before the judge printed a verdict, as did the previous reruns.
-  The rerun from `b310b0fd9` also ended with `state=exited` and `exit=killed`
-  after printing the `tools/conform --filter Foundation/UUID` invocation.
-  The rerun from `9d07217c9` likewise ended with `state=exited` and `exit=killed`
-  after printing the invocation. The judge printed no new verdict.
+  Subsequent target reruns, including the audit of `a5efbf848`, printed the
+  `tools/conform --filter Foundation/UUID` invocation and ended with `state=exited`
+  and `exit=killed` before the judge printed a verdict.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
