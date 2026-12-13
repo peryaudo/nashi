@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_run_ko_four",
+  "records": [
+    {
+      "key": "ko four string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    },
+    {
+      "key": "ko four fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb80c1cedbc8ea1c6ef69e3b92b120890b74bcfa79f1843390ab7b11eb76504"
+}

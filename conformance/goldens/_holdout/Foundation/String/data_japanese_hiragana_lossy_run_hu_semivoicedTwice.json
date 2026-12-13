@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_run_hu_semivoicedTwice",
+  "records": [
+    {
+      "key": "hu semivoicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    },
+    {
+      "key": "hu semivoicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cc8756b457254253698879ab5dc712d64ca7f70508bcad4051870b13dbcaa3c"
+}

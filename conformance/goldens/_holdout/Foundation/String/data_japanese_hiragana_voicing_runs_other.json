@@ -1,0 +1,368 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_voicing_runs_other",
+  "records": [
+    {
+      "key": "ko semivoicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko semivoicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko semivoicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko semivoicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko semivoicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko semivoicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko four fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu semivoicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hu four fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n semivoicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "n four fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail semivoicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snail four fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e5d5623a089e3d5be021c621c60f5939fe4487a5fa5e48b3eaf337150f687f8"
+}

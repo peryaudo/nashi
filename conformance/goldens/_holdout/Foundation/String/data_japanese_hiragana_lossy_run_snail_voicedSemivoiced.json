@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_run_snail_voicedSemivoiced",
+  "records": [
+    {
+      "key": "snail voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    },
+    {
+      "key": "snail voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948ade052bf7fdfaf37bd9f471f99f41c3f07cd025eebeeb4969e089e0848aed"
+}

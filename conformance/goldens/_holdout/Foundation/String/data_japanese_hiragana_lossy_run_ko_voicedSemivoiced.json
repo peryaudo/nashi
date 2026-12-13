@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_run_ko_voicedSemivoiced",
+  "records": [
+    {
+      "key": "ko voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ko voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    },
+    {
+      "key": "ko voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab8a4a678817885804528b5cab0115fcfdf8277a1a85f56e82b2edaca9b5e38"
+}

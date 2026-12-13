@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_run_snail_four",
+  "records": [
+    {
+      "key": "snail four string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail four fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail four fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail four fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    },
+    {
+      "key": "snail four fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d00c4edea909f8e5bd530ee46633f0646ba2e792ee9c980fb0f22c91de63154"
+}
