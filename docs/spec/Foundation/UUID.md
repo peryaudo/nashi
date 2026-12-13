@@ -298,7 +298,7 @@ golden of that text; each is repaired under its id.
   last completed with exit 0 and reported `Foundation/UUID: public 186/186 PASS` against
   the Nashi target after running `make conform FILTER=Foundation/UUID`. This includes
   the Linux compile check for `random(using:)`.
-  The `uuid-item-final` rerun of `make conform FILTER=Foundation/UUID` through
+  The `uuid-verify` rerun of `make conform FILTER=Foundation/UUID` through
   `harness/long-run` returned `state=exited` and `exit=killed`. Its only output was
   `tools/conform --filter Foundation/UUID`, so the rerun produced no judge verdict.
   The 47 current Apple documentation entries were checked against their linked public
