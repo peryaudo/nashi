@@ -76,6 +76,7 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [G-Gr] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/objectgraphs.html (chapter "Object Graphs") |
 | [G-Cp] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/compatibility.html (chapter "Forward and Backward Compatibility for Keyed Archives") |
 | [G-Sb] | https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Archiving/Articles/subclassing.html (chapter "Subclassing NSCoder") |
+| [CKA] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedarchiver (fetched 2026-12-13; its entry is `NSObject.classForKeyedArchiver` of `Foundation/PropertyList`) |
 
 The guide [G-*] was last updated in 2012 and written for Objective-C and OS X; it names the
 methods by their Objective-C selectors (`encodeObject:forKey:` is `encode(_:forKey:)` with an
@@ -320,7 +321,8 @@ the probes themselves are the probe author's stage.
   depend on the architecture; values are named by keys, which need to be unique only within the
   object being encoded, though a subclass's keys can collide with its superclass's [KA], [G-Ar].
   Keys starting with `$` are used by the archiver for itself; a caller's key with that prefix is
-  detected and mangled, which only costs time [G-Ar], [G-Ob]. The goldens contradict part of this; see "Where the goldens contradict the pages".
+  detected and mangled, which only costs time [G-Ar], [G-Ob]. Where a write lands that `classForKeyedArchiver` [CKA] makes through the
+  archiver encoding its object is not said; Y3 in "Not probed" holds the probe that settles it. The goldens contradict part of this; see "Where the goldens contradict the pages".
 - D15. `init(requiringSecureCoding:)` makes an archiver that requires secure coding or not
   [KAm]. Enabling secure coding does not change the format of the archive: an archive written
   with it can be read without it [KAm]. With `requiresSecureCoding` set, encoding an object of a
@@ -1698,15 +1700,54 @@ These cases lack direct observations. The inputs that would settle them are name
   range or coercion failure and `failWithError(_:)` under the policy `raiseException`. Each would
   end the process; the pages say what happens. The same failures under `setErrorAndReturn` are
   items (P7, P8, F4 to F6).
-- Y3. The delegates and the substitution methods (see "Not in this area").
-  Try an `NSObject` conforming to `NSCoding` whose `classForKeyedArchiver` returns
-  `NSString.self` and writes a field and a conditional reference to itself
-  through the same archiver. Inspect `$top`, the object's fields and its
-  `$class` reference. Map the recorded name back to the original class on
-  decoding and check whether the reference resolves to that instance.
-  Nashi uses the substitution only for the class record. The object already
-  has an identity when the getter runs, and both the getter and the encoder
-  write into the object's fields (D14).
+- Y3. A class substitute that writes through its archiver. The delegates and the substitution
+  methods `classForCoder`, `replacementObject(for:)` and `awakeAfter(using:)` stay outside this
+  area (see "Not in this area"); this item takes only `NSObject.classForKeyedArchiver`
+  ([CKA]), because the archiver calls it while it encodes an object of this area's protocol.
+  [CKA] says only that a subclass overrides it to have its instances archived as if they were
+  of the class it returns, that a `nil` answer is ignored and that the archiver's class-name
+  tables win over it; it says nothing of when the archiver calls the getter, how often, or what
+  happens when the getter itself writes through that archiver. No golden records any of this
+  yet, so nothing below is an oracle answer.
+  The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
+  - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
+    `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
+    `classForKeyedArchiver` override appends `"getter"` to the log on every call and, on the
+    first call only (so that a reentrant call cannot recurse), writes through the archiver that
+    is encoding it, kept in a static property before encoding: `encode(11, forKey: "g")` and
+    `encodeConditionalObject(self, forKey: "c")`; every call returns `NSString.self`. The
+    archiver is `NSKeyedArchiver(requiringSecureCoding: false)`; the probe calls
+    `encode(node, forKey: "root")`, records the log, calls `finishEncoding()`, records the log
+    again, and clears the static property.
+  - The archive, read with `PropertyListSerialization` as "Means of observation" says: the
+    sorted keys of `$top`; for every dictionary of `$objects` in order, its sorted keys, with
+    each value given as the number, the string, or `<ref>`; and for every class dictionary its
+    `$classname` and `$classes`.
+  - Reading. A `NSKeyedUnarchiver(forReadingFrom:)` with `requiresSecureCoding = false` and the
+    instance mapping `setClass(Y3Node.self, forClassName: "NSString")` (N4); `Y3Node`'s
+    `init(coder:)` calls `super.init()`, counts itself, and records `decodeInteger(forKey:)` and
+    `containsValue(forKey:)` of `"f"` and `"g"`, and whether `decodeObject(forKey: "c")` is
+    `nil`, is `self` (`===`), or is another object. Then at the top level: `decodeObject(forKey:
+    "root")` (its class, by `is Y3Node`, and `value`), `containsValue(forKey:)` and
+    `decodeInteger(forKey:)` of `"g"`, whether the top-level `decodeObject(forKey: "c")` is
+    `nil`, the root (`===`) or another object, the `init(coder:)` count and `error`.
+  Unspecified: confirm with a probe. Each point has answers the records above tell apart:
+  - (a) When the getter runs: the log before `finishEncoding()` is `["getter", "encode"]`,
+    `["encode", "getter"]`, either of these with further `"getter"` entries, or `["encode"]`
+    (the getter is not called for this object); and whether `finishEncoding()` adds entries.
+  - (b) Where the getter's `"g"` lands: in `$top`, in the dictionary that holds `"f"` (the
+    object's fields), in another dictionary of `$objects`, or nowhere.
+  - (c) Where the conditional `"c"` lands, by the same four places, and whether it is kept
+    (`<ref>`) or left out because the getter ran before the object counted as encoded; on
+    reading, whether it resolves to the instance being built, to `nil`, or to a second object,
+    and whether `init(coder:)` runs once or more.
+  - (d) The class record of the object's dictionary: `$classname` is `"NSString"` (the getter's
+    answer) or the probe class's name, and its `$classes` list (`["NSString", "NSObject"]` or
+    another).
+  - (e) Whether the process ends (R64, R66): if it does, the bounding probes are the same writer
+    with a getter that writes nothing, and with a getter that writes only `"g"`.
+  D14 is answered for these reentrant writes only when the golden of `y3_getter_writes` exists;
+  until then Nashi's handling is no part of this memo.
 - Y4. Coding from several threads at once: no page says whether a coder may be shared. It would
   be settled by two threads encoding into one archiver.
 - Y5. `decodeArray(ofObjCType:count:at:)` and `decodeValue(ofObjCType:at:...)` with the type code
