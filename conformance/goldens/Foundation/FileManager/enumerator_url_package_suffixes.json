@@ -24,7 +24,7 @@
     {
       "key": "descends_e.txt",
       "kind": "value",
-      "value": false
+      "value": true
     },
     {
       "key": "descends_f.rtfd",
@@ -44,10 +44,10 @@
     {
       "key": "all",
       "kind": "value",
-      "value": ["a.APP", "b.bundle", "c.framework", "c.framework/inner", "d.xcodeproj", "d.xcodeproj/inner", "e.txinner", "e.txt", "f.rtfd", "g.plugin", "h.appex"]
+      "value": ["a.APP", "b.bundle", "c.framework", "c.framework/inner", "d.xcodeproj", "d.xcodeproj/inner", "e.txt", "e.txt/inner", "f.rtfd", "g.plugin", "h.appex"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "48f2dbea382a8e0f483e83110f324cdbe6629e6613816d45a4b04b30ca156f78"
+  "source_sha256": "4a4cd87903476f7b14de1333aae16053a3410d1a23f817ad28fd68caf77820cb"
 }
