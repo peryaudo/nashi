@@ -214,8 +214,8 @@ and global names and ancestry by class lookup. The Linux BlockLiterals test belo
 which registered classes the original Objective-C literals and their copies use.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 23/23 PASS` before the two
-file-scope N10 probes were added.
+reported `Foundation/BlockClasses: public 25/25 PASS`, including both
+file-scope N10 probes.
 
 ### Objective-C literals and copies
 

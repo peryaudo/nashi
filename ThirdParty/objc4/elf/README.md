@@ -267,11 +267,11 @@ Each inherits directly from `NSBlock`, which inherits from `NSObject`. The simul
 records the heap chain on Swift block objects (N1–N5 and N8) and the stack, global
 and base class chains by name lookup (N9 in the
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)).
-The storage symbols retain their `_NSConcrete…Block` names. The Linux BlockLiterals
-test checks the dynamic classes and chains of stack and global Objective-C literals
-and their copies. For the remaining simulator observations, inspect an
-Objective-C literal capturing a local variable in its defining scope and a
-file-scope Objective-C literal, before and after copying, as described under [Not probed](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
+N10 records the heap name before and after copying local and file-scope Swift
+block literals. The storage symbols retain their `_NSConcrete…Block` names.
+The Linux BlockLiterals test checks the dynamic classes and chains of stack
+and global Objective-C literals and their copies. Direct simulator coverage
+of those Objective-C literals is tracked in the [spec memo](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
