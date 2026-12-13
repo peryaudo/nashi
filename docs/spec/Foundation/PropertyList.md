@@ -530,7 +530,9 @@ recorded only through reading back (B8).
   moving out of the marker), `[[], [:]]`.
 - B6. Sharing of equal leaves: `["a", "a", "a"]`, `[1, 1, 1]`, `[1.5, 1.5]`, `[true, true]`,
   two equal `Data`, two equal dates, `["k": "k"]`: one object in the table or several (the
-  object count of the trailer and the references tell).
+  object count of the trailer and the references tell). See N18 under “Oracle answers
+  used in the listing item” for the references and payloads of floating-point and
+  Swift Decimal pairs.
 - B7. Sharing of containers: an array holding the same empty array twice, and holding two
   distinct but equal arrays `["a"]`: one object or two each.
 - B8. Sizes of offsets and references: an array of 300 distinct short strings (more than 255
@@ -576,7 +578,8 @@ recorded only through reading back (B8).
   `kCFPropertyListOldStyleParsingError` in the user info. With `X-NO-SUCH-ENCODING`
   (`r8_unknown_encoding`), the user info contains only the debug description naming
   the unknown encoding. Both failures give Cocoa 3840 and leave the format at its
-  preset value of `.binary`.
+  preset value of `.binary`. N17 below records how the reader handles UTF-16
+  without a byte order mark, including a trailing unpaired byte.
 - R9. Bytes after a binary property list's trailer (one byte `00`; ten bytes), and white space
   before `bplist00`: success, or the error record (A5 puts the trailer at the end).
 
@@ -613,6 +616,9 @@ recorded only through reading back (B8).
     `r10_declared_iso8859_9223372036854775808` and `r10_declared_utf32le` give the unknown
     encoding error with the original spelling. The two failure groups report Cocoa 3840
     and leave the format at binary.
+
+  S16 and N16 below extend the declaration checks to non-ASCII bytes. N16 also
+  compares ASCII and non-ASCII input under the same ISO-8859-12 declaration.
 
 ### P. The XML parser
 
@@ -1164,6 +1170,10 @@ The holdout column retains the earlier counts.
   includes the S6 binary write failure and the five new direct stream probes.
 - After the legacy XML conversion change in `02caf06f8`, the flow again reported
   `Foundation/PropertyList: public 797/797 PASS` on the Nashi target.
+- At `758830534`, the flow ran `make conform FILTER=Foundation/PropertyList` on the
+  Nashi target and reported `Foundation/PropertyList: public 832/832 PASS`. The
+  35 new probes cover legacy XML encodings (N16), unmarked UTF-16 (N17) and
+  binary object references for floating-point and Swift Decimal values (N18).
 
 ## For the implementer
 
