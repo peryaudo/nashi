@@ -69,6 +69,8 @@ functions require overload resolution, using the compiler's redeclaration and am
 diagnostics and their notes. For parameter types the Linux compiler cannot find, we repeat
 the signature check with a distinct nominal type per missing identifier. This cannot
 resolve SDK-only type aliases. Other type errors are for the oracle. No build is needed.
+The compiler is the official Linux toolchain pinned by this checkout's toolchain/SWIFT_VERSION,
+under NASHI_TOOLCHAIN_DIR or ~/.local/toolchains as in tools/build.
 The syntax trees and diagnostics travel over private pipes. For conflicts involving the
 holdout a fresh file there keeps the details for that refusal.
 
@@ -104,6 +106,7 @@ A failure of this tool that is none of the above is reported as `gen-registry: i
 """
 import argparse
 import concurrent.futures
+import functools
 import itertools
 import json
 import os
@@ -249,15 +252,37 @@ class CheckFailure(Exception):
     """The compiler did not give a usable answer."""
 
 
-FRONTEND = ["swiftc", "-frontend", "-swift-version", "6", "-parse-as-library", "-suppress-warnings",
+FRONTEND = ["-frontend", "-swift-version", "6", "-parse-as-library", "-suppress-warnings",
             "-diagnostic-style", "llvm", "-debug-diagnostic-names", "-show-diagnostics-after-fatal"]
 DIAGNOSTIC = re.compile(r"(.+):(\d+):(\d+): (error|note|warning): .* \[(\w+)\]$")
 DECLARATIONS = {"class_decl", "struct_decl", "enum_decl", "protocol", "typealias", "func_decl", "var_decl"}
 
 
+@functools.cache
+def swift_release(root):
+    """The official release directory selected by tools/build."""
+    pin = os.path.join(root, "toolchain", "SWIFT_VERSION")
+    try:
+        fd = os.open(pin, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        with os.fdopen(fd, "rb") as f:
+            if not stat.S_ISREG(os.fstat(fd).st_mode):
+                raise CheckFailure("toolchain/SWIFT_VERSION is not a regular file")
+            version = f.read().removesuffix(b"\n")
+    except OSError as error:
+        raise CheckFailure("cannot read toolchain/SWIFT_VERSION (%s)" % type(error).__name__) from error
+    if not re.fullmatch(rb"[0-9]+\.[0-9]+(\.[0-9]+)?", version):
+        raise CheckFailure("invalid toolchain/SWIFT_VERSION")
+    return "swift-%s-RELEASE-ubuntu24.04-%s" % (version.decode("ascii"), os.uname().machine)
+
+
 def compiler(arguments, paths, extra=b""):
+    base = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.expanduser("~/.local/toolchains")
+    swiftc = os.path.join(base, swift_release(ROOT), "usr", "bin", "swiftc")
     # Neither the syntax trees nor raw diagnostics may reach the caller's output.
-    ran = subprocess.run(FRONTEND + arguments, input=extra, capture_output=True)
+    try:
+        ran = subprocess.run([swiftc, *FRONTEND, *arguments], input=extra, capture_output=True)
+    except OSError as error:
+        raise CheckFailure("cannot run pinned swiftc (%s)" % type(error).__name__) from error
     diagnostics = []
     missing = set()
     for line in ran.stderr.decode("utf-8", "replace").splitlines():
@@ -912,16 +937,60 @@ func convert(_ value: %s) { struct Local { } }
                                  "in Alpha/Beta/OtherSide and Alpha/Beta/PublicSide\n")
         self.assertEqual(len(reports), 2)
 
+    def test_check_uses_pinned_compiler_independently_of_path(self):
+        for name in ("First", "Second"):
+            self.put("conformance/probes/Alpha/Beta/%s.swift" % name, "func same(_ x: Int) {}")
+        for shadow in (False, True):
+            with self.subTest(shadow=shadow), unittest.mock.patch.dict(os.environ, PATH=self.root):
+                if shadow:
+                    self.put("swiftc", "#!/bin/sh\nexit 17\n")
+                    os.chmod(os.path.join(self.root, "swiftc"), 0o755)
+                result = self.run_tool("--check")
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (1, "", "gen-registry: Alpha/Beta: conflicting top-level name 'same' "
+                                  "in Alpha/Beta/First and Alpha/Beta/Second\n"))
+
+    def test_check_requires_a_regular_version_file_with_one_version(self):
+        pin = os.path.join(self.root, "toolchain", "SWIFT_VERSION")
+        os.mkdir(os.path.dirname(pin))
+        for make in (os.mkdir, os.mkfifo, lambda path: os.symlink(os.path.join(ROOT, "toolchain", "SWIFT_VERSION"), path)):
+            with self.subTest(make=make):
+                make(pin)
+                with self.assertRaises(CheckFailure):
+                    swift_release(self.root)
+                if os.path.isdir(pin):
+                    os.rmdir(pin)
+                else:
+                    os.unlink(pin)
+        for body in (None, "", "invalid", "6.0\n6.0\n"):
+            with self.subTest(body=body):
+                if body is not None:
+                    self.put("toolchain/SWIFT_VERSION", body)
+                with self.assertRaises(CheckFailure):
+                    swift_release(self.root)
+
+    def test_check_missing_pinned_compiler_does_not_fall_back_to_path(self):
+        self.put("conformance/probes/Alpha/Beta/First.swift")
+        self.put("swiftc", "#!/bin/sh\nexit 17\n")
+        os.chmod(os.path.join(self.root, "swiftc"), 0o755)
+        with unittest.mock.patch.dict(os.environ, NASHI_TOOLCHAIN_DIR=self.root, PATH=self.root):
+            result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (3, "", "gen-registry: cannot run pinned swiftc (FileNotFoundError)\n"))
+
     def test_check_compiler_failure_is_never_a_pass_or_a_tree_refusal(self):
         self.put("conformance/probes/Alpha/Beta/First.swift")
-        for answer in ("exit 17", "echo broken", "exit 0"):
+        swiftc = os.path.join(swift_release(ROOT), "usr", "bin", "swiftc")
+        for answer, diagnostic in (("exit 17", "Swift compiler failed during -dump-parse (exit 17)"),
+                                   ("echo broken", "internal error (JSONDecodeError)"),
+                                   ("exit 0", "internal error (JSONDecodeError)")):
             with self.subTest(answer=answer):
-                self.put("swiftc", "#!/bin/sh\n" + answer + "\n")
-                os.chmod(os.path.join(self.root, "swiftc"), 0o755)
-                with unittest.mock.patch.dict(os.environ, PATH=self.root):
+                self.put(swiftc, "#!/bin/sh\n" + answer + "\n")
+                os.chmod(os.path.join(self.root, swiftc), 0o755)
+                with unittest.mock.patch.dict(os.environ, NASHI_TOOLCHAIN_DIR=self.root, PATH=self.root):
                     result = self.run_tool("--check")
-                self.assertEqual((result.returncode, result.stdout), (3, ""))
-                self.assertTrue(result.stderr.startswith("gen-registry: "))
+                self.assertEqual((result.returncode, result.stdout, result.stderr),
+                                 (3, "", "gen-registry: %s\n" % diagnostic))
 
     def test_check_reports_both_public_ids_even_in_differently_cased_directories(self):
         for twin in ("Alpha/Beta/loOKup", "alpha/Beta/Lookup", "Alpha/BETA/Lookup"):

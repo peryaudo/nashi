@@ -546,7 +546,7 @@ class RequestCaseTest(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name)
         subprocess.run(["git", "init", "-q", "-b", "main"], cwd=self.root, check=True)
-        for tool in ("harness/oracle-request", "tools/gen-registry"):
+        for tool in ("harness/oracle-request", "tools/gen-registry", "toolchain/SWIFT_VERSION"):
             (self.root / tool).parent.mkdir()
             shutil.copy2(Path(ROOT) / tool, self.root / tool)
         (self.root / "harness/env.sh").touch()
