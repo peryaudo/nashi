@@ -20,9 +20,39 @@
       "key": "nsUnsetEqualsFalse",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "jsonFalseRoundTripIsRepeatedDay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "jsonFalseRoundTripEqualsFalse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jsonFalseRoundTripEqualsUnset",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiveFalseRoundTripIsRepeatedDay",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiveFalseRoundTripEqualsFalse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "archiveFalseRoundTripEqualsUnset",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "643d7c257254451ea1471b478731f0dfa8d44570ef73904ea4b8b171cbad4d6d"
+  "source_sha256": "9d8291bf3008db9426f566b400a1b7713fa9d831c010d15ec8ece581b5c186ac"
 }

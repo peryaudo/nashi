@@ -2,37 +2,62 @@
   "probe": "Foundation/DateComponents/json_encode_calendar_standalone_vs_nested",
   "records": [
     {
-      "key": "standalone",
+      "key": "currentNestedContainsStandalone",
       "kind": "value",
-      "value": "{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+      "value": true
     },
     {
-      "key": "standaloneModified",
+      "key": "currentNestedExact",
       "kind": "value",
-      "value": "{\"current\":0,\"firstWeekday\":3,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+      "value": true
     },
     {
-      "key": "nested",
+      "key": "currentStandaloneMarker",
       "kind": "value",
-      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+      "value": 1
     },
     {
-      "key": "nestedModified",
+      "key": "currentNestedMarker",
       "kind": "value",
-      "value": "{\"calendar\":{\"current\":0,\"firstWeekday\":3,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+      "value": 1
     },
     {
-      "key": "currentStandalone",
+      "key": "currentNestedFirstWeekdayMatches",
       "kind": "value",
-      "value": "{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":1,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}}"
+      "value": true
     },
     {
-      "key": "currentNested",
+      "key": "modifiedNestedContainsStandalone",
       "kind": "value",
-      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":1,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"year\":2024}"
+      "value": true
+    },
+    {
+      "key": "modifiedNestedExact",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modifiedStandaloneMarker",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "modifiedNestedMarker",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "modifiedNestedFirstWeekdayMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modifiedFirstWeekdayChanged",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3dd97a9240190179333768d1106fb35155a525a8849d48e7745a2d068327d3a4"
+  "source_sha256": "734171e9eff20404fd1689bd60229fdfa87b97c2645d3c2b33cdbd7d18ab6ffc"
 }

@@ -2,9 +2,14 @@
   "probe": "Foundation/DateComponents/json_encode_current_calendar_equality",
   "records": [
     {
-      "key": "fixtureEqualsCurrent",
+      "key": "configuredEqualsCurrent",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "modifiedEqualsConfigured",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "modifiedEqualsCurrent",
@@ -12,12 +17,22 @@
       "value": false
     },
     {
-      "key": "currentIdentifierIsGregorian",
+      "key": "copyOfCurrentModifiedEqualsModified",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "componentsEqualConfigured",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentsEqualModified",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "1f8e20f6cec30e363f3be174c44693ad2d20b808bf42b137b205e46ab796d002"
+  "source_sha256": "b9d6093a1a619dd5e57a20d88b36d0b67df7f12f812b0d7f294e37b6d67c6c0d"
 }

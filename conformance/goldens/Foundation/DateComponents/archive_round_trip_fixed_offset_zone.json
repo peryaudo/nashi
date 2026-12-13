@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_fixed_offset_zone",
+  "records": [
+    {
+      "key": "zoneId",
+      "kind": "value",
+      "value": "GMT+0530"
+    },
+    {
+      "key": "zoneOffset",
+      "kind": "value",
+      "value": 19800
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "823a2f78ade791c4f212a68e656e6ee1f76054bc8476ffce7cacbd81bd163b96"
+}

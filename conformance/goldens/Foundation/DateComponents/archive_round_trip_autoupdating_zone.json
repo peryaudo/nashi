@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_autoupdating_zone",
+  "records": [
+    {
+      "key": "hasZone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameIdentifierAsCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "year",
+      "kind": "value",
+      "value": 2024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71012e64e3dfadebd44449efb8dd1b3b3b007b59abb2ae3bf59964f4957f1b49"
+}

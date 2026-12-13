@@ -2,12 +2,42 @@
   "probe": "Foundation/DateComponents/json_encode_calendar_and_time_zone",
   "records": [
     {
-      "key": "json",
+      "key": "year",
       "kind": "value",
-      "value": "{\"calendar\":{\"current\":1,\"firstWeekday\":1,\"identifier\":\"gregorian\",\"locale\":{\"current\":0,\"identifier\":\"en_US_POSIX\"},\"minimumDaysInFirstWeek\":1,\"timeZone\":{\"identifier\":\"GMT\"}},\"timeZone\":{\"identifier\":\"GMT\"},\"year\":2024}"
+      "value": 2024
+    },
+    {
+      "key": "zone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "calendarZone",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "calendarFirstWeekday",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "calendarIdentifierMatchesCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedMarkerEqualsStandalone",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nestedCalendarEqualsStandaloneText",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5e79a6d3367188f7f16b1db53805809c1454da9b1c11ec6b2ee96580666a158a"
+  "source_sha256": "6755e43658e3ca467beeef197a4c0eec51cea1f641fcbca55534f911f5711d99"
 }
