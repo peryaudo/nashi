@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_regional_indicator_unanchored_other",
+  "records": [
+    {
+      "key": "adjacent to6 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to6 all backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to6 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to6 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to6 firstIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 firstIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to7 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to7 all backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to7 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to7 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to7 firstIndicator forward",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to7 firstIndicator backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to7 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to7 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to8 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to8 all backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to8 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to8 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent to8 firstIndicator forward",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to8 firstIndicator backwards",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "adjacent to8 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to8 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to8 all backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "separated to8 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to8 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to8 firstIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 firstIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to8 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to9 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to9 all backwards",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to9 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to9 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to9 firstIndicator forward",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to9 firstIndicator backwards",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to9 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to9 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to10 all forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to10 all backwards",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to10 lowerPair forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to10 lowerPair backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated to10 firstIndicator forward",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to10 firstIndicator backwards",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "separated to10 secondIndicator forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to10 secondIndicator backwards",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18cce71f5457a8429cee4e4153f696753f0d9e1c66fa6572d07db61b0fec5db8"
+}

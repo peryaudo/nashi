@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_shift_jis_lossy_repeated_halfwidth_mark_other",
+  "records": [
+    {
+      "key": "semivoicedTwice string",
+      "kind": "value",
+      "value": [63, 109]
+    },
+    {
+      "key": "semivoicedTwice substring",
+      "kind": "value",
+      "value": [63, 109]
+    },
+    {
+      "key": "semivoicedTwice genericString",
+      "kind": "value",
+      "value": [63, 109]
+    },
+    {
+      "key": "semivoicedTwice genericSubstring",
+      "kind": "value",
+      "value": [63, 109]
+    },
+    {
+      "key": "mixed string",
+      "kind": "value",
+      "value": [63, 110, 111]
+    },
+    {
+      "key": "mixed substring",
+      "kind": "value",
+      "value": [63, 110, 111]
+    },
+    {
+      "key": "mixed genericString",
+      "kind": "value",
+      "value": [63, 110, 111]
+    },
+    {
+      "key": "mixed genericSubstring",
+      "kind": "value",
+      "value": [63, 110, 111]
+    },
+    {
+      "key": "voicedFour string",
+      "kind": "value",
+      "value": [112, 63, 55]
+    },
+    {
+      "key": "voicedFour substring",
+      "kind": "value",
+      "value": [112, 63, 55]
+    },
+    {
+      "key": "voicedFour genericString",
+      "kind": "value",
+      "value": [112, 63, 55]
+    },
+    {
+      "key": "voicedFour genericSubstring",
+      "kind": "value",
+      "value": [112, 63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c0b98916ef8cd99f543dc2036ff433aca72042b8aba6dad3888c35ffae5312c"
+}

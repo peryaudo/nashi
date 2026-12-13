@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/data_shift_jis_lossy_repeated_halfwidth_mark_receivers",
+  "records": [
+    {
+      "key": "single string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "single substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "single genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "single genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "voicedTwice string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "voicedTwice substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "voicedTwice genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "voicedTwice genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "semivoicedThrice string",
+      "kind": "value",
+      "value": [63, 120, 121]
+    },
+    {
+      "key": "semivoicedThrice substring",
+      "kind": "value",
+      "value": [63, 120, 121]
+    },
+    {
+      "key": "semivoicedThrice genericString",
+      "kind": "value",
+      "value": [63, 120, 121]
+    },
+    {
+      "key": "semivoicedThrice genericSubstring",
+      "kind": "value",
+      "value": [63, 120, 121]
+    },
+    {
+      "key": "mixed string",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "mixed substring",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "mixed genericString",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "mixed genericSubstring",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "between string",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "between substring",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "between genericString",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "between genericSubstring",
+      "kind": "value",
+      "value": [98, 63, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea00e56c7024021e5bf1a03c9f6b5768636b36a56da8ab87ed657fe38a314cd"
+}
