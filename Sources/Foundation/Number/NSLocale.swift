@@ -62,4 +62,10 @@ internal final class SwiftLocaleReference: NSLocale {
 }
 
 @objc(NSAutoLocale)
-internal final class AutoLocaleArchive: NSLocale {}
+internal final class AutoLocaleArchive: NSLocale {
+    // Locale.md U26 records that this archive class restores autoupdating behavior.
+    @objc(initWithCoder:)
+    required init?(coder: NSCoder) {
+        super.init(locale: .autoupdatingCurrent)
+    }
+}
