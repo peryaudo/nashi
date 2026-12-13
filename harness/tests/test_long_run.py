@@ -36,12 +36,12 @@ import sys
 import time
 
 
-def run_with_tree_cleanup(command):
+def run_with_tree_cleanup(command, **kwargs):
     # Adopt detached descendants when the starting command exits, even after setsid.
     if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) == -1:
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
-    status = subprocess.run(command, check=True, timeout=5).returncode
+    result = subprocess.run(command, check=True, timeout=5, **kwargs)
     children = Path("/proc/thread-self/children")
     assert children.read_text().split(), "start left no worker to clean up"
     deadline = time.monotonic() + 5
@@ -54,7 +54,7 @@ def run_with_tree_cleanup(command):
         try:
             pid, _ = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
-            return status
+            return result
         if pid == 0:
             time.sleep(0.01)
     raise RuntimeError("tool command descendants survived cleanup")
@@ -66,7 +66,7 @@ if args[0] == "sandbox":
         assert os.environ.get("NASHI_AGENT_SESSION") == "1"
         assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
         if os.environ["TEST_CASE"] == "preflight-killed":
-            sys.exit(run_with_tree_cleanup(command))
+            sys.exit(run_with_tree_cleanup(command).returncode)
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
@@ -76,7 +76,11 @@ assert ("--dangerously-bypass-approvals-and-sandbox" in args) == (mode == "off")
 prompt = sys.stdin.read()
 
 def run(*argv):
-    done = subprocess.run([script, *argv], cwd=repo, capture_output=True, text=True, check=True)
+    command = [script, *argv]
+    if argv[0] == "start" and os.environ.get("TEST_TOOL_CLEANUP") == "1":
+        done = run_with_tree_cleanup(command, cwd=repo, capture_output=True, text=True)
+    else:
+        done = subprocess.run(command, cwd=repo, capture_output=True, text=True, check=True)
     return done.stdout
 
 def status():
@@ -94,7 +98,9 @@ else:
     else:
         command = "sleep 30; exit 7"
     assert run("start", "worker", command) == "start=ok\\n"
-    assert run("wait", "worker", "0") == "state=running\\n"
+    observed = run("wait", "worker", "0")
+    if observed != "state=running\\n":
+        sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
     if case == "wait":
         Path(repo, "release").touch()
         answer = status()
@@ -438,7 +444,7 @@ class AgentLongRunTest(unittest.TestCase):
                         self.assertIn("allow those namespaces", done.stdout)
                         self.assertIn("set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env", done.stdout)
 
-    def run_case(self, sandbox, case):
+    def run_case(self, sandbox, case, *, tool_cleanup=False):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
             fake = root / "codex"
@@ -449,6 +455,7 @@ class AgentLongRunTest(unittest.TestCase):
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
                        TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="15",
+                       TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
                        NASHI_AGENT_STEP_CAP_S="3" if case == "deadline" else "10")
             env.pop("NASHI_ITEM", None)
             done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
@@ -457,7 +464,12 @@ class AgentLongRunTest(unittest.TestCase):
             record = json.loads((root / "steps.jsonl").read_text())
             settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
                                      capture_output=True, text=True, check=True, timeout=5)
-            if case == "deadline":
+            if tool_cleanup:
+                self.assertEqual((done.returncode, done.stdout), (1, ""))
+                self.assertIn("long-run failed across tool calls: ['state=exited', 'exit=killed']",
+                              done.stderr)
+                self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
+            elif case == "deadline":
                 self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
                 self.assertIn("a descendant process ran past the 3-second step cap", done.stderr)
                 self.assertTrue(record["terminated_descendants"])
@@ -468,7 +480,7 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(json.loads(done.stdout), expected)
                 self.assertEqual(settled.stdout, expected)
             continuations = record.get("continuations", [])
-            if case == "early":
+            if case == "early" and not tool_cleanup:
                 self.assertEqual(len(continuations), 1)
                 self.assertEqual(continuations[0]["session"], "test-session")
                 self.assertEqual(continuations[0]["reason"], "running command")
@@ -490,6 +502,12 @@ class AgentLongRunTest(unittest.TestCase):
         for sandbox in ("on", "off"):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "deadline")
+
+    def test_codex_sessions_report_a_run_killed_by_tool_cleanup(self):
+        for sandbox in ("on", "off"):
+            for case in ("wait", "early", "deadline"):
+                with self.subTest(sandbox=sandbox, case=case):
+                    self.run_case(sandbox, case, tool_cleanup=True)
 
 
 if __name__ == "__main__":
