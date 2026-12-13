@@ -1990,13 +1990,9 @@ These cases lack direct observations. The inputs that would settle them are name
   2⁵⁶ and 2⁵⁸ likewise timed out and were discarded in `c313e07f8`.
   The public goldens for `y19_g_counted_2p60`, `y19_g_counted_2p61` and
   `y19_g_counted_2p62` record rejection with code 4864 and a nil result.
-  The largest accepted multiplicity remains unknown, and no probe can settle
-  it within the one-second budget (R19): every accepted multiplicity above
-  2²⁸ made the oracle's decode run past the limit (2²⁹ through 2⁵⁸ all timed
-  out), while a rejection above the cutoff returns at once. The cutoff lies
-  between 2²⁸ and 2⁶⁰; the probes between them would only repeat discarded
-  timeouts, so none are queued. Implementation accepts what the signed-size
-  rule admits.
+  The observed acceptance at 2²⁸ and rejection at 2⁶⁰ bracket the
+  unresolved limit. The attempted reads inside that interval exceeded the
+  one-second budget (R19) and did not establish acceptance or rejection.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the byte size of a run of that many object references
   to fit in a signed native integer. This target choice is consistent with the
@@ -2006,8 +2002,6 @@ These cases lack direct observations. The inputs that would settle them are name
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
   multiplicity of 2³² + 1 in binary and XML.
-  The timed-out reads exceeded the one-second budget (R19) and leave
-  acceptance at those inputs unresolved.
   Establishing the simulator limit needs a bounded read at the largest
   accepted count and the next integer. A single-field read at 2³² would
   distinguish the target choice from an unsigned 32-bit limit.
