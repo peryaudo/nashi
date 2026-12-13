@@ -291,15 +291,15 @@ golden of that text; each is repaired under its id.
   in this area. Each golden names the linked probe and its source hash matches the Swift file.
   `UUID.init()` names `compile_init`,
   `UUID.init(uuidString:)` names `compile_init_uuidString`, and `NSUUID.init(coder:)` names
-  `compile_NSUUID_init_coder_label`. The other two Apple documentation entries are the
-  unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
+  `compile_NSUUID_init_coder_label`. Two additional entries with Apple documentation URLs
+  describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
   The last completed item run of `make conform FILTER=Foundation/UUID` took 33 seconds
   and exited 0. The judge reported `Foundation/UUID: public 186/186 PASS` against the
   Nashi target build, including the Linux compile check for `random(using:)`.
   The latest rerun of `make conform FILTER=Foundation/UUID` under `harness/long-run`
-  (`uuid-current-conform`) returned `state=exited` and `exit=killed` before the judge
+  (`uuid-verify-current`) returned `state=exited` and `exit=killed` before the judge
   printed a verdict. The earlier 186/186 result remains the latest available verdict.
   A separate metadata check confirmed the struct's area and probe link, the target-area entry,
   and that all 47 current documentation entries link to public compile probes whose source
