@@ -310,7 +310,8 @@ golden of that text; each is repaired under its id.
   The long-run harness printed `state=exited` and `exit=killed` after
   `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119`,
   `25fe8aaa9`, `f54479add`, `450c3254f`, `34fa41a21`, `b9b3023ae`, `b078ddb92`, and `65ad8bb6c`.
-  The latest attempt produced no judge verdict. At `b078ddb92`, all 47 linked documentation
+  The rerun at `8ac2fa433` also reported `exit=killed` before a judge verdict.
+  At `b078ddb92`, all 47 linked documentation
   entries had public compile probes whose goldens matched the probe IDs and source hashes
   and contained a single `compiles: true` record. The API index, public probe sources,
   goldens, target area list, Nashi sources, and vendored swift-foundation match the
