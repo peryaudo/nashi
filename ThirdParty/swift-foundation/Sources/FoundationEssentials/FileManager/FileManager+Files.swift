@@ -278,8 +278,8 @@ private func withCreationDatePermission<Value>(
     at representation: UnsafePointer<CChar>, path: String, reading: Bool,
     perform operation: (UnsafePointer<CChar>) throws -> Value
 ) throws -> Value {
-    let permission = reading ? S_IRUSR : S_IWUSR
-    let fd = open(representation, O_PATH | O_CLOEXEC | (reading ? O_NOFOLLOW : 0))
+    let permission = mode_t(reading ? Glibc.S_IRUSR : Glibc.S_IWUSR)
+    let fd = open(representation, O_PATH | Glibc.O_CLOEXEC | (reading ? Glibc.O_NOFOLLOW : 0))
     guard fd >= 0 else {
         throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
     }
@@ -289,7 +289,7 @@ private func withCreationDatePermission<Value>(
         throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
     }
     let mode = item.st_mode & 0o7777
-    guard item.st_uid == geteuid(), (item.st_mode & S_IFMT) != S_IFLNK else {
+    guard item.st_uid == geteuid(), (item.st_mode & mode_t(Glibc.S_IFMT)) != mode_t(Glibc.S_IFLNK) else {
         throw CocoaError.errorWithFilePath(path, errno: EACCES, reading: reading)
     }
 
