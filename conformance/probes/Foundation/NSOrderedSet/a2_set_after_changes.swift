@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// A2: the Swift set read before add and remove: count after both.
+// A2: the Swift set read before add and remove: count and membership after both.
 import Foundation
 import ProbeKit
 
@@ -16,4 +16,6 @@ func probe_Foundation_NSOrderedSet_a2_set_after_changes(_ r: Recorder) {
     m.add("d")
     m.removeObject(at: 0)
     r.record("count", st.count)
+    r.record("hasAdded", st.contains("d"))
+    r.record("hasRemoved", st.contains("a"))
 }
