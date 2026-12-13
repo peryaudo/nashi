@@ -68,3 +68,4 @@ Foundation/Bundle
 Foundation/URLRequest
 
 Foundation/Locale
+Foundation/FileManager
