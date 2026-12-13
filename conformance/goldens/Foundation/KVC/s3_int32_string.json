@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_int32_string",
+  "records": [
+    {
+      "key": "i32_from_42",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce816e0dd30eb978e9763a442cd3da676f0039b6962e87521f85ab8fa37c372e"
+}

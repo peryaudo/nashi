@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o11_sum_fractions",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 1.875
+    },
+    {
+      "key": "avg",
+      "kind": "value",
+      "value": 0.625
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c10445d812221978cf57d2b4f88fa6055ef7090704236b4a9c75e05ef812206e"
+}
