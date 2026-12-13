@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_immutable_nonsecure",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "secureDecodeThrew",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e5ae752076b72ad0f953ff78e09e864a37069aaafd7d513ec157898d04685f"
+}
