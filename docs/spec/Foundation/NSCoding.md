@@ -7,7 +7,7 @@ those ten entries and no other; a finding stated at `8b47f2448` predates it.
 All ten entries equal those in main
 `0968f2a6c` in keys, key order and values, `area`, `compileProbe` and
 `membersTranscribed` included, and their text is byte-identical again at main
-`2643d77b9`, so the finding needs no further edit and no oracle request. The
+`2643d77b9` and `581f87b8f`, so the finding needs no further edit and no oracle request. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
 them. The entry names and their placement
