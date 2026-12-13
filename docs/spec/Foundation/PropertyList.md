@@ -1057,10 +1057,11 @@ the raw values recorded by the simulator.
   windows-1253 through windows-1258 in an XML header. For each byte from 00
   through FF, it records the scalars read from a string containing just that
   byte, or the error domain and code. On every page, bytes below 80 read as
-  their ASCII scalar except for 26 and 3C, which give Cocoa 3840 in XML text
-  because they begin an entity reference or markup. Every successful read of
-  a high byte gives one scalar. Nashi uses the full high-byte mapping from
-  each sweep and rejects bytes whose records give Cocoa 3840.
+  their ASCII scalar except for 26 and 3C, which give Cocoa 3840 in XML text.
+  Every successful read of a high byte gives one scalar. Nashi preserves the
+  low half as ASCII and leaves entity references and markup to the XML parser.
+  For the high half it uses the complete per-page mapping and rejects bytes
+  whose records give Cocoa 3840.
   For example, `n25_sweep_windows1256` rejects 8A and FF, and
   `n25_sweep_windows1257` rejects A1 and A5 while preserving 81 as U+0081.
 
@@ -1140,9 +1141,11 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N23. Repeat the N25 sweeps under alternate declarations for the same pages,
   and sweep Windows-874 and its TIS-620 alias. Record the debug description on
   failure to distinguish decoding from XML parsing. Try 61 EC on 1258 to
-  distinguish separate marks from composition. For the pages outside N25,
-  Nashi uses the pinned toolchain ICU (ADR-0134), rejecting C1 results on
-  Windows-1252 and Windows-874 and private-use results on Windows-874.
+  distinguish separate marks from composition. Nashi applies each N25 table
+  to the declarations that resolve to its numeric code page and decodes each
+  byte independently. Windows-1252 and Windows-874 use the pinned toolchain
+  ICU (ADR-0134) with C1 results rejected and private-use results also
+  rejected on Windows-874.
 - N26. Sweep all high bytes on each remaining DOS page accepted by the XML
   declaration reader to compare the ICU mappings and undefined bytes with the
   simulator.
@@ -1272,6 +1275,9 @@ The holdout column retains the earlier counts.
   on the Nashi target and reported `Foundation/PropertyList: public 911/911 PASS`.
   N22 includes both rejection of byte 81 on Windows-1250 and its decoding
   to U+0081 on Windows-1257.
+- At `e75949c96`, `make conform FILTER=Foundation/PropertyList` reported
+  `Foundation/PropertyList: public 940/940 PASS` on the Nashi target,
+  including the 14 N24 probes and all 15 N25 byte sweeps.
 
 ## For the implementer
 
