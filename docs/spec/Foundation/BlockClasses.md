@@ -164,6 +164,18 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 
 ## On the target
 
+The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
+Blocks runtime storage symbol with the corresponding observed class name.
+
+| Storage symbol | Registered name | Simulator evidence for the name |
+|---|---|---|
+| `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` |
+| `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` |
+| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` |
+
+Registration uses `NSBlock` as the immediate superclass for all three,
+following the superclass chains above.
+
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
 reported `Foundation/BlockClasses: public 20/20 PASS`.
 
