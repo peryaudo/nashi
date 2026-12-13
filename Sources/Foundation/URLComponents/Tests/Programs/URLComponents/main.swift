@@ -1,12 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 // The program URLComponents: what the probes of Foundation/URLComponents do not observe of the
-// two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8). It prints one line for
+// two classes (docs/spec/Foundation/URLComponents.md, T1, N6 to N8, N14). It prints one line for
 // every check that fails and, last, the number of checks made, which the test states. With the
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
 // `subclass-copy` it prints what the copy of an object of its own subclass is; with
 // `subclass-convert`, `tagged-convert`, `subclass-force` or `subclass-conditional` it converts
-// such an object to URLComponents, and with `url-init` it makes an NSURL, which are not
-// implemented.
+// such an object to URLComponents. The latter conversions, `url-init` and `item-description`
+// reach unimplemented members.
 
 import Foundation
 
@@ -74,6 +74,11 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
     exit(0)
 }
 
+if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "item-description" {
+    print(NSURLQueryItem(name: "x", value: "y").description)
+    exit(0)
+}
+
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-convert" {
     _ = (OwnComponents() as NSURLComponents) as URLComponents
     print("returned")
@@ -111,6 +116,12 @@ check((object as URLComponents).percentEncodedFragment == "frag%2Fx", "the encod
 check((object as URLComponents).port == 99999, "the port is kept")
 let copied = object.copy(with: nil) as! NSURLComponents
 check(copied !== object && (copied as URLComponents) == value, "a copy holds the same value")
+check(object.isEqual(value as NSURLComponents), "independent bridges compare equal")
+check(object.isEqual(copied), "components compare equal to their copy")
+check(!object.isEqual(NSURLComponents()), "different components compare unequal")
+check(!object.isEqual(nil), "components are unequal to nil")
+check(object.hash == value.hashValue && copied.hash == value.hashValue, "components hash their value")
+check(object.description == value.description, "components describe their value")
 check((NSURLComponents() as URLComponents) == URLComponents(), "a new object is the empty value")
 check(URLComponents._unconditionallyBridgeFromObjectiveC(opaque(nil)) == URLComponents(), "nil is the empty value")
 var conditional: URLComponents?
@@ -134,6 +145,14 @@ check(NSStringFromClass(type(of: itemObject)) == "_NSSwiftURLQueryItem", "a conv
 check(type(of: NSURLQueryItem(name: "n", value: nil)) == type(of: itemObject), "init(name:value:) and a conversion make objects of one class")
 let itemCopy = itemObject.copy(with: nil) as! NSURLQueryItem
 check(itemCopy !== itemObject && type(of: itemCopy) == type(of: itemObject) && (itemCopy as URLQueryItem) == item, "an item's copy")
+let direct = NSURLQueryItem(name: item.name, value: item.value)
+check(direct.isEqual(NSURLQueryItem(name: item.name, value: item.value)), "independent query items compare equal")
+check(itemObject.isEqual(itemCopy), "a query item compares equal to its copy")
+check(itemObject.isEqual(OwnItem(name: item.name, value: item.value)), "a concrete item compares by the subclass's fields")
+check(!NSURLQueryItem(name: "k", value: nil).isEqual(NSURLQueryItem(name: "k", value: "")), "nil and empty values differ")
+check(!itemObject.isEqual(nil), "a query item is unequal to nil")
+check(!itemObject.isEqual(object) && !object.isEqual(itemObject), "different reference types compare unequal")
+check(direct.hash == item.hashValue && itemCopy.hash == item.hashValue, "query items hash their value")
 check(itemObject.name == "a b&" && itemObject.value == "%41+é", "the object's name and value")
 check((itemObject as URLQueryItem) == item, "an item through its object and back")
 check(((URLQueryItem(name: "k", value: nil) as NSURLQueryItem) as URLQueryItem).value == nil, "a nil value stays nil")

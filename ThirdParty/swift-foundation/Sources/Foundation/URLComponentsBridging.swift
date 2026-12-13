@@ -9,8 +9,8 @@
 // Sources/FoundationEssentials/URL/URLComponents.swift (the two bridges) and
 // Sources/FoundationEssentials/URL/URLComponents_ObjC.swift (their concrete classes).
 // Changed by Nashi to build in Foundation with Nashi's base classes,
-// immutable component storage and query item
-// storage in the base class. See docs/spec/Foundation/URLComponents.md, T1 and N10.
+// immutable component storage, query item storage in the base class and
+// description dispatch in NSURLComponents.m. See docs/spec/Foundation/URLComponents.md, T1 and N14.
 
 import ObjectiveC
 import FoundationEssentials
@@ -31,14 +31,45 @@ internal final class _NSSwiftURLComponents: NSURLComponents {
         super.init()
     }
 
+    override func isEqual(_ object: Any?) -> Bool {
+        if let other = object as? _NSSwiftURLComponents {
+            return components == other.components
+        } else if let other = object as? NSURLComponents {
+            return components == other as URLComponents
+        }
+        return false
+    }
+
+    override var hash: Int {
+        components.hashValue
+    }
+
     override func copy(with zone: NSZone? = nil) -> Any {
         _NSSwiftURLComponents(components: components)
     }
 }
 
+@_cdecl("_NashiURLComponentsDescription")
+internal func urlComponentsDescription(_ object: _NSSwiftURLComponents) -> NSString {
+    object.components.description._bridgeToObjectiveC()
+}
+
 /// The concrete class selected by NSURLQueryItem.init(name:value:) and the bridge (A27, A28).
 @objc(_NSSwiftURLQueryItem)
 internal final class _NSSwiftURLQueryItem: NSURLQueryItem {
+    override func isEqual(_ object: Any?) -> Bool {
+        if let other = object as? _NSSwiftURLQueryItem {
+            return item == other.item
+        } else if let other = object as? NSURLQueryItem {
+            return item == other as URLQueryItem
+        }
+        return false
+    }
+
+    override var hash: Int {
+        item.hashValue
+    }
+
     /// Copies of concrete items have distinct identities (A26).
     override func copy(with zone: NSZone? = nil) -> Any {
         _NSSwiftURLQueryItem(item: item)

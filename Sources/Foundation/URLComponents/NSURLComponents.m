@@ -6,6 +6,8 @@
 // in A33. `_NSSwiftURLComponents` copies its value.
 
 #import <Foundation/NSURLComponents.h>
+#import <Foundation/NSString.h>
+#import "../Root/NashiUnimplemented.h"
 #include <objc/runtime.h>
 
 @implementation NSURLComponents
@@ -23,6 +25,36 @@
 
 - (id)copyWithZone:(NSZone *)zone {
     return nil;
+}
+
+@end
+
+// NSObject's Swift description sends this message (ObjectiveC.swift).
+#pragma clang diagnostic ignored "-Wobjc-protocol-method-implementation"
+
+@interface _NSSwiftURLComponents : NSURLComponents
+@end
+
+extern NSString *_NashiURLComponentsDescription(_NSSwiftURLComponents *object);
+
+@implementation _NSSwiftURLComponents (NashiDescription)
+
+- (NSString *)description {
+    return _NashiURLComponentsDescription(self);
+}
+
+@end
+
+@interface NSURLQueryItem : NSObject
+@end
+
+@interface _NSSwiftURLQueryItem : NSURLQueryItem
+@end
+
+@implementation _NSSwiftURLQueryItem (NashiDescription)
+
+- (NSString *)description {
+    NASHI_UNIMPLEMENTED("NSURLQueryItem.description");
 }
 
 @end

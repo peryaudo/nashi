@@ -401,3 +401,14 @@ records this adaptation.
 Files changed: none.
 
 Files added: `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `url-components-object-methods`
+
+The concrete classes in `Sources/Foundation/URLComponentsBridging.swift` also take equality
+and hashing from `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`. The components
+description from that file is reached through an Objective-C category in Nashi's
+`NSURLComponents.m` (see `docs/spec/Foundation/URLComponents.md`, N14).
+
+Files changed: none.
+
+Files added: `Sources/Foundation/URLComponentsBridging.swift`.

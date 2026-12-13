@@ -675,6 +675,17 @@ The following gaps include the answers from later runs where a public golden now
 - N12. A class with an `@objc(Name)` attribute, by `NSStringFromClass(_:)`: the Linux toolchain
   has no Objective-C interop and rejects `@objc`, so no probe source builds on both (R41).
 
+- N14. The public goldens for equality, hashing and descriptions in A17, A18 and A20
+  cover the structures. For the concrete reference classes, [OSS-objc] compares stored
+  values, converts other instances of the corresponding base class before comparison,
+  and returns the stored value's hash. It also gives `_NSSwiftURLComponents` the stored
+  value's description. The target follows these definitions, subject to N10 for a
+  caller's components subclass. Compare independent bridges and copies with `isEqual(_:)`,
+  check hash agreement within the process and record the objects' descriptions.
+  [OSS-objc] defines no `description` override for `_NSSwiftURLQueryItem`. The target
+  leaves `NSURLQueryItem.description` unimplemented pending observations for name
+  `"a"` with values `nil`, `""` and `"b"`, constructed directly and by bridging.
+
 ## Ended the process
 
 No call of this area is recorded as ending the oracle host's process: no golden and no report of

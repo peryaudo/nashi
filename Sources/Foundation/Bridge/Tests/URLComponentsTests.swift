@@ -13,7 +13,12 @@ private let urlComponentsPrograms = repository.appendingPathComponent("Sources/F
 final class URLComponentsTests: XCTestCase {
     /// A value through its object and back, the copy, a program's own subclass, and items.
     func testConversionsCopiesAndSubclasses() throws {
-        try expectChecks(27, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+        try expectChecks(40, of: try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms))
+    }
+
+    func testQueryItemDescriptionIsUnimplemented() throws {
+        let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
+        try expectUnimplemented("NSURLQueryItem.description", of: program, reaching: "item-description")
     }
 
     /// Check the target's null reference representation. The oracle recorded the payload
