@@ -122,8 +122,7 @@ open class Dimension: Unit, @unchecked Sendable {
     public required init?(coder: NSCoder) {
         guard let converter = coder.decodeObject(of: UnitConverterLinear.self, forKey: "NS.converter") else { return nil }
         storedConverter = converter
-        archiveSpecifier = coder.containsValue(forKey: "NS.specifier")
-            ? coder.decodeDouble(forKey: "NS.specifier") : -1
+        archiveSpecifier = coder.decodeDouble(forKey: "NS.specifier")
         super.init(coder: coder)
     }
 

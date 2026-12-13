@@ -53,10 +53,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     open override var hash: Int {
-        var hasher = Hasher()
-        hasher.combine(doubleValue)
-        hasher.combine(unit.hash)
-        return hasher.finalize()
+        unit.hash
     }
 
     @objc(copyWithZone:)

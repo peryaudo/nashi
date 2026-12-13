@@ -942,30 +942,34 @@ For each class three probes, with every unit of the class in one probe; doubles 
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
 
-### Questions from review, awaiting goldens
+### Oracle answers to review questions
 
-The documentation says nothing on these points; no golden answers them yet.
-
-- N4 `isEqual` and whether `hash` matches, for distinct `NSMeasurement` objects whose values are
-  any ordered pair of NaN, negative NaN, a NaN with a payload, +0.0, -0.0, +infinity and
-  -infinity, and `isEqual` of each object to itself: with one unit object
-  (`nsmeasurement_isequal_nonfinite_same_unit`) and with two equal plain units
-  (`nsmeasurement_isequal_nonfinite_plain_units`).
-- U7 Re-archiving a length read from an archive with a chosen `NS.specifier`: whether the read
-  succeeds, the symbol, the coefficient, whether it is `UnitLength.meters`, and the keys and
-  `NS.specifier` of the new archive. The input is written by a stand-in class under the name
-  `NSUnitLength`. No specifier (`unit_coder_reread_missing_specifier`), 9999, which no predefined
-  unit writes (`unit_coder_reread_unknown_specifier`), 1280, which meters writes, with the
-  symbol and coefficient of meters (`unit_coder_reread_known_specifier`) and with others
-  (`unit_coder_reread_known_specifier_mismatch`).
-- U8 Secure archive creation for a subclass of a class cluster that declares its own
-  `init(coder:)` and does not override `supportsSecureCoding`: the inherited property, then
-  whether the archive is created or the error. `NSArray` (`secure_cluster_array_own_coder`),
-  `NSString` (`secure_cluster_string_own_coder`), `NSDictionary`
-  (`secure_cluster_dictionary_own_coder`) and `NSSet` (`secure_cluster_set_own_coder`). The
-  override requirement of U5 was observed only outside the class clusters.
+- N4 Each measurement compares equal to itself. Distinct measurements compare unequal if
+  either amount is NaN, compare equal for either signed zero paired with either signed zero,
+  and compare equal for infinities of the same sign. All tested pairs have matching hashes,
+  both with one shared unit and with separate plain units of the same symbol
+  (`nsmeasurement_isequal_nonfinite_same_unit`, `nsmeasurement_isequal_nonfinite_plain_units`).
+- U7 A length archive written under the name `NSUnitLength` without `NS.specifier` decodes
+  both the custom unit and the meters-shaped unit. Both retain the encoded symbol and
+  coefficient, neither is the meters singleton, and both re-encode a specifier of 0.0
+  (`unit_coder_reread_missing_specifier`). The stand-in archives with explicit specifiers
+  9999 or 1280 fail to decode with `NSCocoaErrorDomain` 4865, including the 1280 archive whose
+  contents match meters (`unit_coder_reread_unknown_specifier`,
+  `unit_coder_reread_known_specifier`, `unit_coder_reread_known_specifier_mismatch`).
+  The error alone does not identify which archive field or metadata caused the failure.
+- U8 For each tested class cluster subclass, the inherited `supportsSecureCoding` returns
+  true and secure archive creation succeeds despite the subclass declaring its own
+  `init(coder:)` (`secure_cluster_array_own_coder`, `secure_cluster_string_own_coder`,
+  `secure_cluster_dictionary_own_coder`, `secure_cluster_set_own_coder`).
 
 ### Not probed (unit members)
+
+- Whether two different ordinary finite amounts (for example, 1 and 2 with the same unit)
+  affect the `NSMeasurement` hash. The implementation uses the unit hash, which preserves
+  the observed matching hashes across amounts and for equal units.
+- Whether `NS.specifier` alone causes the U7 read errors. Mutate only that field of a real
+  meters archive, comparing a missing field, 0.0, 1280.0 and 9999.0 while preserving all class
+  metadata and other fields. The implementation preserves explicitly decoded specifiers.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
