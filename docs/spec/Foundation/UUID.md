@@ -267,6 +267,9 @@ golden of that text; each is repaired under its id.
   (https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4-release-notes).
   An oracle pinned to it or later compiles the call when it makes the golden again, with no
   change of the probe. Until then the Apple signature stays unconfirmed by the oracle.
+  No probe repair or added probe in this item can close that gap: any call that names the method
+  on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
+  with a re-capture of the goldens (ADR-0037), outside this area.
 
 ## Declarations
 
