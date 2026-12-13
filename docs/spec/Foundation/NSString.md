@@ -2415,3 +2415,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   process" (for example `{-1, 0}`, `{0, -1}` or `{-1, 2}` on `"abc"`) is not asked: it breaks
   the precondition stated there. The same precondition applies when the target is a
   `Substring`, for example a slice spanning all of `"abc"` with range `{-1, 1}`.
+- N33. Localized numeric formatting when the ICU formatter fails. In Apple's
+  [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c),
+  `__CFStringAppendFormatCore` uses its `snprintf` path when `__CFStringFormatLocalizedNumber`
+  fails. The oracle has no record of this fallback. A bounded test would inject a formatter
+  failure for `String(format: "%.1e", locale: Locale(identifier: "de_DE"), 1.5)` and record
+  the output and whether the process exits normally.

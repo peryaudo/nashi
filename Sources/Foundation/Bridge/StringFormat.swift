@@ -250,7 +250,7 @@ extension String {
     }
 
     /// The number of a decimal integer or a decimal or scientific floating-point conversion as
-    /// the locale writes it; nil for the other conversions, which the locale does not change.
+    /// the locale writes it; nil falls back to printf formatting.
     private static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
         let value: LocalizedFormatNumber.NumberValue
         let style: LocalizedFormatNumber.NumberStyle
@@ -273,7 +273,7 @@ extension String {
         }
         let (flags, width, precision) = formatFields(layout)
         guard let units = LocalizedFormatNumber.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision) else {
-            fatalError("Unable to format a localized number")
+            return nil
         }
         return Array(String(decoding: units, as: UTF16.self).utf8)
     }
