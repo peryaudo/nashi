@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_answers_nil",
+  "records": [
+    {
+      "key": "class_names",
+      "kind": "value",
+      "value": ["OracleHost.NSC_y3_answers_nil_Node"]
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "getter_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_is_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_g",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bddb4e62e798bda477fda08c95e3f7b4fce2cd27bd9cdd8982875fa3bf21c55"
+}

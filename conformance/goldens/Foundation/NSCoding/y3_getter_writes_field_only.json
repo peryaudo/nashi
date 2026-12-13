@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_writes_field_only",
+  "records": [
+    {
+      "key": "class_names",
+      "kind": "value",
+      "value": ["OracleHost.NSC_y3_writes_field_only_Node"]
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["g", "root"]
+    },
+    {
+      "key": "getter_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_is_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_g",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a06197715d26315a5e215e5dcf2de555561e2f39b5179ce37997046265c6d26"
+}

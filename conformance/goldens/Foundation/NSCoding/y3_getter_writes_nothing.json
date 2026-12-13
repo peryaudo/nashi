@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_writes_nothing",
+  "records": [
+    {
+      "key": "class_names",
+      "kind": "value",
+      "value": ["OracleHost.NSC_y3_writes_nothing_Node"]
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "getter_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_is_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_g",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb8a0d2f21ce643baf5f12043c323917435ac2c4bf44cfd1ca979ce3bfffc87a"
+}

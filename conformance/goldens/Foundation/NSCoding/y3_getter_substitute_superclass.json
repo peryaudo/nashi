@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSCoding/y3_getter_substitute_superclass",
+  "records": [
+    {
+      "key": "class_names",
+      "kind": "value",
+      "value": ["OracleHost.NSC_y3_substitute_superclass_Base"]
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "getter_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "root_is_node",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root_is_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_value",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "top_g",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ca4e4cf02349e273c36228eb7fc331b913ff4f57b8354c942ad75933946012"
+}
