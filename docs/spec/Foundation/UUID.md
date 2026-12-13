@@ -232,8 +232,7 @@ repaired under their ids to calls the oracle completes, and no probe asks either
 - The non-keyed `decodeBytes(withReturnedLength:)` path and other byte lengths with a non-keyed
   coder. The recorded process exits cover a nil pointer and a 16-byte result from
   `decodeBytes(forKey:returnedLength:)`.
-- K3, K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, and compile `random(using:)`
-  with and without a guard. `compile_random_using` only exercises `UUID()`. (K4, assigning to
+- K3, K5 are asked by the three compile probes named in "Declarations". (K4, assigning to
   `uuid`, is answered above; no probe asks it again.)
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
@@ -256,19 +255,17 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   `compile_NSUUID_<member>` for each member (`init(coder:)` by `compile_NSUUID_init_coder_label`),
   `compile_bridge_*` for the four bridging requirements. Every one of those has a golden recording
   that it compiles on the oracle.
-- Three entries with a documentation page name no compile probe, and none can pass on the pinned
-  oracle yet:
-  - `UUID.random(using:)`: available from iOS 26.4 (D-random), and the oracle is 26.2. Whether the
-    oracle's SDK declares it at all is Unspecified: confirm with a probe. A compile probe that calls
-    it inside `if #available(iOS 26.4, *)` tells the answers apart: it builds (the SDK declares it)
-    or the compiler refuses the name (it does not). Until then the probe named
-    `compile_random_using` only makes a `UUID()` and says nothing about `random(using:)`, so it is
-    not given as that entry's compile probe.
-  - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` (D-ns-synth, K3): whether Swift code
-    may call the capitalised labels is Unspecified: confirm with a probe. A compile probe that
-    calls `NSUUID(UUIDBytes: nil)` and one that calls `NSUUID(UUIDString: "…")` either build
-    (declare them) or are refused (the entries describe a spelling Swift cannot call, and the
-    finding goes to `docs/known-gaps.md`). Not declared until then (`docs/known-gaps.md`).
+- Three entries with a documentation page name a compile probe that has no oracle answer yet:
+  - `UUID.random(using:)` (`compile_random_using_guarded`): available from iOS 26.4 (D-random), and
+    the oracle is 26.2. Whether the oracle's SDK declares it at all is Unspecified. The probe calls
+    it inside `if #available(iOS 26.4, *)`: it builds (the SDK declares it) or the compiler refuses
+    the name (it does not). The older `compile_random_using` only makes a `UUID()` and says nothing
+    about `random(using:)`.
+  - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` (`compile_NSUUID_init_capital_bytes`,
+    `compile_NSUUID_init_capital_string`; D-ns-synth, K3): whether Swift code may call the
+    capitalised labels is Unspecified. Each probe either builds (declare the initializer) or is
+    refused (the entry describes a spelling Swift cannot call, and the finding goes to
+    `docs/known-gaps.md`).
 - The two entries whose URL is OSS-bridge, `NSUUID:_HasCustomAnyHashableRepresentation` and
   `NSUUID._toCustomAnyHashable()`, name no compile probe; their behavior is what
   `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_anyhashable_payload` record.
