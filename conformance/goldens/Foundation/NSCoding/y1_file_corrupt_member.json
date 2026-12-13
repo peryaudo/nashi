@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_corrupt_member",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "kinds",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "718883cd99274c5f39f98cf254a78685e6c3dafef495407ba2e4ab98b1ecc8d8"
+}
