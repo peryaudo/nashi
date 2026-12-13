@@ -1,0 +1,71 @@
+{
+  "probe": "Foundation/NSCoding/y14_date_xml",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.time": 12345.5
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSDate", "NSObject"],
+            "$classname": "NSDate"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ba6aeafebf55fc1ab56517386a50f5973ded4c4602c23e4461c4b849236d46"
+}

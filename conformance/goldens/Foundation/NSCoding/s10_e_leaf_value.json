@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/NSCoding/s10_e_leaf_value",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "error_text": {
+          "none": true
+        },
+        "node_inits": 0,
+        "result_is_nil": false,
+        "values": {
+          "dict": {
+            "k": 1.0
+          }
+        }
+      }
+    },
+    {
+      "key": "outer_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outer_error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4daf03e0405eb499c5510803cb764403d972a4b742146128ac83e46b890b0c05"
+}

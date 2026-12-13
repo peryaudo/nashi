@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y14_decode_minus_infinity",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "923e564cdfbade84ee1e4c3a88772fe639558a778542f7068809d1901ea1be16"
+}

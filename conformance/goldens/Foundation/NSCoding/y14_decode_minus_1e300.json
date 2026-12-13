@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y14_decode_minus_1e300",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "-1e+300"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f5707a87c27f84659733df055d9adf721aca36d8f4a1b16b1d3151a4af29449"
+}

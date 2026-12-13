@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSCoding/y14_data_binary",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "data": [1, 2, 3],
+          "prefix": "\u0001\u0002\u0003"
+        }
+      ]
+    },
+    {
+      "key": "top_dict_keys",
+      "kind": "value",
+      "value": ["root"]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55f098ecad47cf0336ac489e2cb1f7e2a13607dc9accf1690997c23c2c8351e1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10b_calls_scalar",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) s NSNumber"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49440a1a3d2fc97e5c84b739e7580012f806c86368413c0fa2da2a699296613"
+}

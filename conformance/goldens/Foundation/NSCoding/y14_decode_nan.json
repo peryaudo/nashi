@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y14_decode_nan",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592d51255fe7b7a3201910928fccca80a45bed34aa170aec94b2bda760b98036"
+}

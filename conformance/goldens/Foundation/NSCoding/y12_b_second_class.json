@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/NSCoding/y12_b_second_class",
+  "records": [
+    {
+      "key": "first_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after_first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second_is_node",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second_same_instance",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after_second",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "inits",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70da86a163a22fc579b53caf9bc5c0900d4bd7522d37f2a775e672d6be6d8ed9"
+}

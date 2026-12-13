@@ -1,0 +1,46 @@
+{
+  "probe": "Foundation/NSCoding/y12_d_failing_twice",
+  "records": [
+    {
+      "key": "call1_threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "call1_error",
+      "kind": "value",
+      "value": {
+        "code": 9,
+        "domain": "probe.y12"
+      }
+    },
+    {
+      "key": "call1_result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "call2_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "call2_error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "call2_result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28ae4e6ed6943c16b700eaa67630ca619f7459c755891ac289183d326b95ab1e"
+}

@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSCoding/s10_a_leaf_outside_list",
+  "records": [
+    {
+      "key": "inside_init",
+      "kind": "value",
+      "value": {
+        "error_text": {
+          "none": true
+        },
+        "node_inits": 0,
+        "result_is_nil": false,
+        "values": ["a", 1.0]
+      }
+    },
+    {
+      "key": "outer_threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "outer_error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3897d937a4920d4f9c07dad0b745d31aa5a664f94e7eb297f1c971520544a8db"
+}

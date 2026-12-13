@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSCoding/s10_h_onecall_array_leaf",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "none": true
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["a", 1.0]
+    },
+    {
+      "key": "node_inits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "128c9584fadc5c9a70321ac3a30abf3f46acabd329ff24ad9e0833a522a404a9"
+}

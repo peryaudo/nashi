@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y12_e_objects_replaced",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "debug": "*** -[NSKeyedUnarchiver _initForReadingFromData:error:throwLegacyExceptions:]: data is corrupt or archive is missing key components or object is too large to decode",
+        "domain": "NSCocoaErrorDomain",
+        "localized": "The data couldn’t be read because it isn’t in the correct format."
+      }
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f87479611758e7dbc2ed7508fee806b38a5d5a3207a344b0af4535314bc369"
+}

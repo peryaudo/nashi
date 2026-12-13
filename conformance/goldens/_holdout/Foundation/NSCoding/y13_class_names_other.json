@@ -24,9 +24,10 @@
       "key": "nested",
       "kind": "value",
       "value": {
-        "after_first_dot": "_TtCO10OracleHost26NSC_y13_class_names_Holder4Leaf",
+        "after_first_dot": "_TtCO<module>26NSC_y13_class_names_Holder4Leaf",
         "has_dot": false,
-        "mangled": true
+        "mangled": true,
+        "module_token_found": true
       }
     },
     {
@@ -37,5 +38,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5605e59c222231387c8c91b3e560d2d865eb206c75ec397bb14137b9984f42de"
+  "source_sha256": "438f4db0ee909d3c55f416dcc5829e34d98cfd5a8929a77561ab43ce9705f4c7"
 }

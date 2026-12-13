@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y15_string_decode",
+  "records": [
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "is_string": true,
+        "length": 3,
+        "value": "abc"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "806d31a54464d95d66beb7520122c9cc5f184f13ce4c86e27da66b4304fe86c6"
+}

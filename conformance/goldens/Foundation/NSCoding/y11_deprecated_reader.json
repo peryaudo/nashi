@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y11_deprecated_reader",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6d766178d11e3702fcbedff1dbd8d5460f74f1bde8f4457627fcdee91c6c88"
+}

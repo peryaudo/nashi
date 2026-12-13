@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y11_other_string",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff35b2634ec93863a972225822f8f28c4b49135975ac314fcb7d333d4c45ce4c"
+}

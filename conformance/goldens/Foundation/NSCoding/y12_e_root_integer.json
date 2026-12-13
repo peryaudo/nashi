@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y12_e_root_integer",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "debug": "requested key: 'root'",
+        "domain": "NSCocoaErrorDomain",
+        "localized": "The data couldn’t be read because it is missing."
+      }
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fef8a38c6acfb7f86c81c5f7b4ab9be380a902280a7442209cf0754eaa93ba0"
+}

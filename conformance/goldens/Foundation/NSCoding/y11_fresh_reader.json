@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y11_fresh_reader",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2000
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa7ffad8aef150d3a87ab6a2896aafb88db2d474ba8fed9c7a34fd257a07b58e"
+}

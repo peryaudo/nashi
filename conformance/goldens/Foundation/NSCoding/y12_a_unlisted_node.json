@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y12_a_unlisted_node",
+  "records": [
+    {
+      "key": "secure",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result_is_node",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "inits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a4ee2c54468745b4cf6b66ea10bec360444fcc1aabcdb47f8ee64ac6bdc9c0d"
+}

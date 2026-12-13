@@ -1,0 +1,44 @@
+{
+  "probe": "Foundation/NSCoding/s10_l_onecall_dictionary_value_class_on_key_list",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "none": true
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "k": 1.0
+        }
+      }
+    },
+    {
+      "key": "node_inits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db87504eea4b491f6db108dce4991ba0af4b670161f1ed03a9c4ed063fa869c"
+}

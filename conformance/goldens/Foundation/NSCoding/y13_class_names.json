@@ -24,9 +24,10 @@
       "key": "nested",
       "kind": "value",
       "value": {
-        "after_first_dot": "_TtCO10OracleHost25NSC_y13_class_names_Outer5Inner",
+        "after_first_dot": "_TtCO<module>25NSC_y13_class_names_Outer5Inner",
         "has_dot": false,
-        "mangled": true
+        "mangled": true,
+        "module_token_found": true
       }
     },
     {
@@ -37,5 +38,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "bb0aea17d89f956c86028cf67fde7cb6b852615036466b44219e28f199c3ff7d"
+  "source_sha256": "d83a2239e20e29d73b900402901be361a5c7e836508950eda9024334c05a27ab"
 }

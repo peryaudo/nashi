@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/y15_dictionary_decode",
+  "records": [
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b127fecf1a1389d0a626b059059095e792887103f5a330d4c3618d7b2f8793af"
+}

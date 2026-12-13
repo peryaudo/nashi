@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSCoding/y12_e_null_replaced",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_text",
+      "kind": "value",
+      "value": {
+        "none": true
+      }
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cc4a27037d84ca743686c69b261590b10446ac8816a2d0c8c3e2057a6f68a8"
+}

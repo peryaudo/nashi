@@ -1,0 +1,59 @@
+{
+  "probe": "Foundation/NSCoding/y12_c_remapped_class",
+  "records": [
+    {
+      "key": "first_is_node",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node2_read_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node2_read_is_first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after_node2",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "node_read_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "node_read_is_first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after_node",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "node_inits",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "node2_inits",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9e74bf9c288f39ce86a29499bafcf90c36d95ae469aba409f6823d3f5b45d4"
+}
