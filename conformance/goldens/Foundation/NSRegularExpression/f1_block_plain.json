@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/f1_block_plain",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{1, 1}", "0"],
+        ["{3, 1}", "0"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "659a8194f21eaff729e7d9d28afab2c6f7834d8e8790bb3506aefa89a0f0a294"
+}

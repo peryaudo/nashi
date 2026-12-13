@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_regex_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d90b193473827f7350732631d9fa1a875d10a9db5533119bd8eeaf2dd370e63"
+}

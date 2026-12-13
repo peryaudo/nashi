@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSRegularExpression/f3_stop_first",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 1}", "0"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfbb8145b8fc463e32e55dd1066e3ceb7d018bf04eddc8e71aa133f22faad5c6"
+}

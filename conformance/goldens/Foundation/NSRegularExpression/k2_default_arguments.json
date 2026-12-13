@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/k2_default_arguments",
+  "records": [
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e498ed81cfafa184d7eb216527ed365c726c9f85439a3e35b3f7fe297550fa6a"
+}

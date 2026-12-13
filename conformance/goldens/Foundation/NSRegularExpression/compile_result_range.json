@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_result_range",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa6f283f43b29969fdbfd4679d2838af6f114af5ed43a4516bf3dc94bd6d6fe8"
+}

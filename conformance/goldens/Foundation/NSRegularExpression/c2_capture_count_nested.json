@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c2_capture_count_nested",
+  "records": [
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8df88527bfb543eb9258075696a3397634bfb4453177ebc6eed96ca40e21c06"
+}

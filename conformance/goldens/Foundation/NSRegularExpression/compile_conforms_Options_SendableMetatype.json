@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_Options_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e104a2d2ae47b84c3f9d51039b28e04e6c2a345730af3bc249fd93786780f452"
+}

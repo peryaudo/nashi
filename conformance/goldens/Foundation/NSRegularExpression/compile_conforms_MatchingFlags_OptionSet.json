@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_OptionSet",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d17c3cdf41633e98e3d9b3d2713c79f9487f628cf3822975c47bb4ed518daf5f"
+}

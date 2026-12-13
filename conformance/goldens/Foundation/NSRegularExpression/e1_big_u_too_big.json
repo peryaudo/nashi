@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_big_u_too_big",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "\\U00110000"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “\\U00110000” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf77f3ab9e196e7e7527caf6ae8d591bc64e48172b8d07ce717c0f2fcca4b99e"
+}

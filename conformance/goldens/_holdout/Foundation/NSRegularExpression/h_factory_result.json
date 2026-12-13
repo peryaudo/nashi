@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_factory_result",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{5, 4}", "{5, 1}", "{8, 1}"]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": ["{15, 4}", "{15, 1}", "{18, 1}"]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 1024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08387642aee690ec03af12ab454d5466517b85af66f9fe8aba99a939651cd29f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_two_backslashes",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "x\\y \\"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56b6a39bbbec0712d5d081b646b732c18fa6577aa0156a1d740f370caf1d9a9b"
+}

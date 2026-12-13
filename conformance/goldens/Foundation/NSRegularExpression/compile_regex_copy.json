@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_regex_copy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0ab27d24bdc6ccaf858716208cd0e6bb8ab143cde3e2642efb69a873b8e762e"
+}

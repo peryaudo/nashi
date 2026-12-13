@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_NSTextCheckingResult_CVarArg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "348d37fec06e7a9a6b88b3f196f8b5ae1a82d0a521a03160f0e7f4c31bf39c23"
+}

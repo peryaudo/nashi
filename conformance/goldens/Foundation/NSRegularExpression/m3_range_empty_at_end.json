@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m3_range_empty_at_end",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{4, 0}"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "{4, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad1d47d20ae2d48e00eee272e1ea8023e233bc26f95f92fd8977c51fe5ab72f1"
+}

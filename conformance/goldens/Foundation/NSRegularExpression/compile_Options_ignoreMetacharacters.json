@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_ignoreMetacharacters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e647d174dfa4b51f6bfa5ff80a9781320532f6ec457310d63ea914dac0a44dc7"
+}

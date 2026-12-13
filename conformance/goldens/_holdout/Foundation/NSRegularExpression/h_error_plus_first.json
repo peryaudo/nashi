@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_plus_first",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "+x"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “+x” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dea2956be63f6b505500b376bcb434b1b5c4c307869db35b548b4d4dda7d75e9"
+}

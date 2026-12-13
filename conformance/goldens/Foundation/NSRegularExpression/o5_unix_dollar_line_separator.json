@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o5_unix_dollar_line_separator",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "unix",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc71fad3ea23e138ec49dd3d3eb131b655e817628d7e58052bfe148ed196523d"
+}

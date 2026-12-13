@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_CheckingType_spelling",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c57209a4153339cafdb7669cd92e10692dd3c6157b0d95c5efcf98f1382d1b85"
+}

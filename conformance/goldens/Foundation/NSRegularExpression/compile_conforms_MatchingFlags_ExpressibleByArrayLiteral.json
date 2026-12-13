@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_ExpressibleByArrayLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63cb3b1f962a6e35f7a0a9b14787a1f3ed0542da46868aacf8f932abcd9c9193"
+}

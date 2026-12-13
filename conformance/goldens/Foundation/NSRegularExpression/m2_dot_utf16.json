@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m2_dot_utf16",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 1}", "{1, 1}", "{2, 2}", "{4, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33296b148b9e1bed436df3ba4b2776b320efa8da9023639e5eac7bb862d49cb2"
+}

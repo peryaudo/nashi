@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_whole_twice",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xababy aa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d9461fbce77673a08a0823f8aed1417814fe64f8f3a4a3e07fd9484d092810d"
+}

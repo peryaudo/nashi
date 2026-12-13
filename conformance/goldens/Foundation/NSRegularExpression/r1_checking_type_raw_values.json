@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSRegularExpression/r1_checking_type_raw_values",
+  "records": [
+    {
+      "key": "orthography",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "spelling",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "grammar",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "address",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "link",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "quote",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "dash",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "correction",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "regularExpression",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "phoneNumber",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "transitInformation",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "allCustomTypes",
+      "kind": "value",
+      "value": 18446744069414584320
+    },
+    {
+      "key": "allSystemTypes",
+      "kind": "value",
+      "value": 4294967295
+    },
+    {
+      "key": "allTypes",
+      "kind": "value",
+      "value": 18446744073709551615
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41850c0a7285a2cc1159b844772693de7691a1f05c067fa94cdd291e63eb9396"
+}

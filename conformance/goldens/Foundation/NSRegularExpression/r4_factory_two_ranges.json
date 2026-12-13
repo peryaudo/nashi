@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/r4_factory_two_ranges",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{1, 2}"
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "expression",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ede10b5a51ba14c124ec58716837ce85f7de4aafb52f218146062489fc9e8f01"
+}

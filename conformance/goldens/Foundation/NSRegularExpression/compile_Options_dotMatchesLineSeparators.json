@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_dotMatchesLineSeparators",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1d21244b338fa563f7d6118fc848a9bbfa0502f2dbb4a13892de88607d1b35c"
+}

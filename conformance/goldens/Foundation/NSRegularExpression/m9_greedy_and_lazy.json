@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m9_greedy_and_lazy",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 3}", "{3, 3}", "{6, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e1ca754fdcc441bb909d13006d78e2015b0ea1908f5f76d73689dc3c3dcf95"
+}

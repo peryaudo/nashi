@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/s4_escape_empty",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd03ac5c39e6d5f2886207c6531394b24b14ae3c729f91b2bbc5db9754b86de"
+}

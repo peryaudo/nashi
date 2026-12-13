@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_option_sets",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": 1099511627808
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07f3a109faa58604c2dbda5a6240147b7067f235bb77456118241746d1d1ddd2"
+}

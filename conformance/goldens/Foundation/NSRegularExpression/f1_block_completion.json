@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSRegularExpression/f1_block_completion",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{1, 1}", "0"],
+        ["{3, 1}", "0"],
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e277b8d367d6ebe0fcd353d0d8a0b6d46a1bfef7273185e18c97523318890d87"
+}

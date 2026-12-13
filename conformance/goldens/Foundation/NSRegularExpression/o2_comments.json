@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/o2_comments",
+  "records": [
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": ["{0, 3}"]
+    },
+    {
+      "key": "spaced",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a455dc71f1782cc266f8960916f57d2e13e3928aba0b4e3373d7aaebcea5253"
+}

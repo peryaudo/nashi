@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_MatchingFlags_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0c282493fbcabfb65d2373b7c1efd62108b978411f39ca9a1ed5f506f25931e"
+}

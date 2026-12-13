@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/e4_literal_paren",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fe63c5a1c7eb29282621e11e9db1adcb612c8c4908494e0fe28aeb59ffcacfe"
+}

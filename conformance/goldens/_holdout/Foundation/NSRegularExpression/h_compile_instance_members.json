@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_compile_instance_members",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4756808d8f74c1ed611c1cc9cbdc2cb36c5ae7e477af815395655ea3753cde9d"
+}

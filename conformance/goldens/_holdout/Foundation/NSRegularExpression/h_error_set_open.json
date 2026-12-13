@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_set_open",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "q[^0-9"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “q[^0-9” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a34563737af52ea0a03c718a499d964591365c501edc6b536b723e67ec474d6"
+}

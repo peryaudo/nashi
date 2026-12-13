@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_word_boundaries",
+  "records": [
+    {
+      "key": "simple",
+      "kind": "value",
+      "value": ["{0, 2}", "{3, 2}", "{6, 2}", "{9, 1}", "{11, 3}", "{15, 1}", "{17, 3}"]
+    },
+    {
+      "key": "unicode",
+      "kind": "value",
+      "value": ["{6, 2}", "{17, 3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c4bcf2387901cd937bd8242ce52c5564f1f62f454ccd9857281cd445a96584"
+}

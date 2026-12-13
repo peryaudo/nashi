@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/f4_convenience_ignores_reporting",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": [3, 3]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["{1, 1}", "{1, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0400014267b49f5791ed788dddea1e2f5c166b4ef5a0388037d3fb65a03d7c58"
+}

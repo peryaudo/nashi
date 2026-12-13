@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_matching_options_raw_roundtrip",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2147483653
+    },
+    {
+      "key": "max",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f893d415ee2ef5982658621961f22052006d257f3e2f8b1828f6fb07217567a1"
+}

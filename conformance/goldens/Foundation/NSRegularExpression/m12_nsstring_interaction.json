@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m12_nsstring_interaction",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["éé"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fc4d7195e201397c55e6225a2f4cbb6bde1fc751cec54a5d3bbe697ae7471bf"
+}

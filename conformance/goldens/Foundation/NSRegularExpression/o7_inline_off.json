@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o7_inline_off",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99a114f363ef83027b1bf199a0fc9863803f862eedeaa03eab8f19d3bfff3111"
+}

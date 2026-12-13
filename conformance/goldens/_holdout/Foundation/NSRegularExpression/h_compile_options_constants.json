@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_compile_options_constants",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1db64fe9d455d5917c5f42773e4e16b2a303bc0a3c871c1ac0e55f4983b6ec2b"
+}

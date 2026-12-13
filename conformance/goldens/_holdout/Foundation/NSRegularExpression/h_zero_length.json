@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_zero_length",
+  "records": [
+    {
+      "key": "optional",
+      "kind": "value",
+      "value": ["{0, 0}", "{1, 1}", "{2, 0}", "{3, 0}"]
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": ["{3, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bee82c56628168cde8da2dd0812ea5391d3c1c0f4685dee902af53106a00de11"
+}

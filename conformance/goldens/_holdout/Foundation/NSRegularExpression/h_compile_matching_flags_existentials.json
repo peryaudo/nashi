@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_compile_matching_flags_existentials",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "166801ee0006512f667dad4f093e3ce8d360c8e3b6b1b91cec7edbb17efd390f"
+}

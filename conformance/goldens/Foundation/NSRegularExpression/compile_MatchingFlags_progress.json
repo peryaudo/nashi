@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_MatchingFlags_progress",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f0db10666ccc9c3b13f8d39a86aeaf45e897174a1f4a4db147cc6b814d8e014"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m1_zero_length_word_boundary",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 0}", "{2, 0}", "{3, 0}", "{5, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64ba840a34a226e80595fe51c9d6918a67c6943255317d86e973bb1cc2165ca9"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_template_groups",
+  "records": [
+    {
+      "key": "$2 at $1",
+      "kind": "value",
+      "value": "b at a d at c"
+    },
+    {
+      "key": "\\$1=$0",
+      "kind": "value",
+      "value": "$1=a@b $1=c@d"
+    },
+    {
+      "key": "$9|",
+      "kind": "value",
+      "value": "| |"
+    },
+    {
+      "key": "$",
+      "kind": "value",
+      "value": "$ $"
+    },
+    {
+      "key": "${1}",
+      "kind": "value",
+      "value": "${1} ${1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3d17b5c5d4377ef8a892557e63f51b854167a94f9cf0bbc501292aeb3fff18"
+}

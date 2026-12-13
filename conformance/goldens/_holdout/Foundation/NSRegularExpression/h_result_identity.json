@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_result_identity",
+  "records": [
+    {
+      "key": "expression",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b00e1b69ee3efda7d215ad550178933f7805e1e3530b481a1e78ee3e4c8f6cf3"
+}

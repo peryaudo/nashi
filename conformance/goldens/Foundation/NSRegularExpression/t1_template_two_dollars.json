@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_two_dollars",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "x$ay $a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f2b6b80eac48912dff09d9357e096372bac9c62f243eda66a71f06a3466a09"
+}

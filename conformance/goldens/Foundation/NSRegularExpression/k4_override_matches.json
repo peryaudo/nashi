@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/k4_override_matches",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "override_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "542173bdc74fa70fbe65c8dd2adade4c678094a416fcf5a6bc3e1dc7d6582ab6"
+}

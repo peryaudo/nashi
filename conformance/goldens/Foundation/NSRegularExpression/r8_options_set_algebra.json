@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_options_set_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "subset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "symmetric_difference",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81deadeb296f03eb938afb642cfc61f988c25f2ce35245d2e61dab0869fcb94"
+}

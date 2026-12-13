@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m11_no_match",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026a4a1463a77212c0b6ffd4c3cdddf2e06f16c120623155aa70ba1a0cd88350"
+}

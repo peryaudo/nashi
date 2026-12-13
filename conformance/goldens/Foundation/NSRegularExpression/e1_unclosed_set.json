@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_unclosed_set",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "[a"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “[a” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05922a8f4efda5f18263ac8e2741ef08498b02bc2639567a5f1c76cef2d4d813"
+}

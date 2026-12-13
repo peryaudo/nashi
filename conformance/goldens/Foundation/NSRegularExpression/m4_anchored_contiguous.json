@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_contiguous",
+  "records": [
+    {
+      "key": "aab",
+      "kind": "value",
+      "value": ["{0, 1}", "{1, 1}"]
+    },
+    {
+      "key": "aba",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "baa",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "541113208c9b40730f43e919545c0149a5d8951b165b74c522745ddb05203a29"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_result_adjustingRanges",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22926a41df58b6a903c99888b1f6a89fcdbaa827943b9a4e5c65a43e4afa0dd1"
+}

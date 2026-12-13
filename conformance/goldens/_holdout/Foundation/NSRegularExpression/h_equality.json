@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "copy_identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a3c8d37096a79b24cb8f6dcb2868cb9ad217e68babc1397f4a556fdf794d16d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_MatchingOptions_withTransparentBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4e02f630a1a24c9fa4abaf32b942e7609731f8a9ba63b5c33203c7601843e53"
+}

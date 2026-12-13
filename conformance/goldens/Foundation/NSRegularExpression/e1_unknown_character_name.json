@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_unknown_character_name",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "\\N{NO SUCH NAME}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “\\N{NO SUCH NAME}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda970622973c5d65de521690e9e5448f5811dee86a5fafaafefbe25651aa6f6"
+}

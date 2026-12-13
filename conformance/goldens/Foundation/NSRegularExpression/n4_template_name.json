@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/n4_template_name",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "in [${year}]."
+    },
+    {
+      "key": "number_in_braces",
+      "kind": "value",
+      "value": "in [${0}]."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "641ea4eda9f7b9307317060faa0a60f9ff50a3ecfac83c8b4757e3354770d477"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_lone_backslash",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "\\"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “\\” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87669d35af4c70b13c49a1c89e2898683a0ebb3f073e152f33673a138ac66bb6"
+}

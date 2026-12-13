@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/n2_unmatched_name",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "{0, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f0559784ba90caffdbecb1310d8f33a2cccee2016d2a577952b8c4a0e12cde6"
+}

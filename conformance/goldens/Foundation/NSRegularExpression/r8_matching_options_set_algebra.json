@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_matching_options_set_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90f97e63ab1e2127db9a762ecfea550e465aa88d46753f0d41de02716c6c8858"
+}

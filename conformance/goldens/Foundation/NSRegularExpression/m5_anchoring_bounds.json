@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m5_anchoring_bounds",
+  "records": [
+    {
+      "key": "part",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    },
+    {
+      "key": "part_option",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1805fc27b6f823504bfd0551817be9121f24ff72d5941d05a66489d0d64bac32"
+}

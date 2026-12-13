@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_escapedPattern",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50518393a20f735b098bb1de9fd6a86585d2338425afb4868b7c651a503bf27"
+}

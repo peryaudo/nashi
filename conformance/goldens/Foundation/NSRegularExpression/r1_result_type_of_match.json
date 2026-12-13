@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/r1_result_type_of_match",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "is_regular_expression",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "315f5bdd3a8a40e39a22f998f84dd576e423064af17014f1b649e58137ab0428"
+}

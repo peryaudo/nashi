@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_lone_star",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "*"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “*” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57ea13deb6ab793016e1e77fa610e7e799ca5985bb9291e0d63adb5af6207da"
+}

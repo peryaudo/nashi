@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/r5_adjust_plus",
+  "records": [
+    {
+      "key": "adjusted",
+      "kind": "value",
+      "value": ["{5, 1}", "{NSNotFound, 0}"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": ["{2, 1}", "{NSNotFound, 0}"]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expression",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0ccc4503ef2d204e7de9723706832cf8aff4dc678e433f0e0ca014d243d63ce"
+}

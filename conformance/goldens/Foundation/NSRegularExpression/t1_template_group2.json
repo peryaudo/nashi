@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_group2",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xby "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e1c401cc2b85f791d14b214601a5b2ce036507667615b3022fd6f1c82decb2"
+}

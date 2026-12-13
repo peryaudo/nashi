@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m9_possessive",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef4ec90a8f4ae0310307ea7d76f44c6c34604751be5b1b31f94369975e08d76d"
+}

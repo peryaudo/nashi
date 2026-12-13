@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_trailing_backslash",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xy "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89a1bbb734c0a36bb0e018adab169797541ed1c224fd1bde7349f98519fe8084"
+}

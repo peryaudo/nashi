@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_interval_reversed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "a{2,1}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “a{2,1}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4070f62771486dca3a75ae073ca5ad074c2018c9450723143f74ca3a25e9f97e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_bounds_options",
+  "records": [
+    {
+      "key": "part",
+      "kind": "value",
+      "value": "{1, 3}"
+    },
+    {
+      "key": "transparent",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    },
+    {
+      "key": "anchoring",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "without_anchoring",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6081f9b6ffd206f2a41393b9ff9919b0988e32f629bdb9716571c12617400316"
+}

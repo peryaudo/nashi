@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_unknown_posix",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "[[:bogus:]]"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “[[:bogus:]]” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43d5bdf78e80d5f47727f384e189edd72a3e48268c6218d6368ef96365eebbb3"
+}

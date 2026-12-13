@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_rangeOfFirstMatch",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba818ab410ee3ba01839c0f2f9a0ee400afffd5faaa5ac0058781d310da68796"
+}

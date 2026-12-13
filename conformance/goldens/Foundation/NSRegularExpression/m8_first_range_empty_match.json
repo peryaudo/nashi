@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m8_first_range_empty_match",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{0, 0}"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c89514ae5de9dbcea2eed52b286d9727c97fb256e5e9e97335cbc134736f34"
+}

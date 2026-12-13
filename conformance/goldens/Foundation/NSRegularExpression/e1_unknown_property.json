@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_unknown_property",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "\\p{Bogus}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “\\p{Bogus}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2932dc61f2a1176049109d8e8caa8d10c1c63adfd5b0ada1917f5bb90aa2026e"
+}

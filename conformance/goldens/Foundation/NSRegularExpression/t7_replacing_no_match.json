@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t7_replacing_no_match",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b06d6bfc2cdf624f4c47050dad7bdd99abdceb37b560917e59954378b45a253"
+}

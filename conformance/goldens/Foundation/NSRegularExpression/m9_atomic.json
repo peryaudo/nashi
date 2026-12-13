@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m9_atomic",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd9d10c3ecccab68a39ab2ea66765335636d8594262d750830b1e27651ccce1b"
+}

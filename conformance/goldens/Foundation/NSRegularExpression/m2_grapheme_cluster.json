@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m2_grapheme_cluster",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f803ce73c32dc4c4f8a8d741510bcc06a19da8baf10ff0e8b3215d49322782"
+}

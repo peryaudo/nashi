@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/n3_group_name_digit_inside",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{0, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b69f5b391b5808994b3a1b8a6e796a0d8fab0acc151ca6d7bae0d2aed38fb6a"
+}

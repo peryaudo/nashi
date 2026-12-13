@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/c1_pattern_plain",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "(\\d+)\\s*x"
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8e88b7a8a503651e4b7a04158ddffbf26a238c374642ca346fc4d2d3a487dd3"
+}

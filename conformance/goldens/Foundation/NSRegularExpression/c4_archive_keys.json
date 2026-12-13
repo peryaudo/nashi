@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c4_archive_keys",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["$class", "NSOptions", "NSPattern"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c857dfacad5a94407ff4651ce6534cd3e2d52849cf4ac2cc79d91f76c93ece8f"
+}

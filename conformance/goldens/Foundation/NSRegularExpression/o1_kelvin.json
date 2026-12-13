@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o1_kelvin",
+  "records": [
+    {
+      "key": "kelvin",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41aa2db954dcd645f511e11f3a31a9b8d933fde98def5bc71f2fc1e102b0e97b"
+}

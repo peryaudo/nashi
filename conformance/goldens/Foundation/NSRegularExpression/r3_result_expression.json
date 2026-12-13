@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/r3_result_expression",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a95ee2181dc67fcd7bfb96eabf71590b1ae31a1a5debc555fff76f56ba54e366"
+}

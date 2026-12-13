@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_capture_count",
+  "records": [
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "(?:x)(y)(?!z)(?<w>q)(r)?"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80ee1f67f6715fb38cfd587866f7423cdfad3f074713a34c3fcabe6eea829f62"
+}

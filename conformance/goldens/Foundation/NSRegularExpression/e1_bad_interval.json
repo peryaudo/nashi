@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_bad_interval",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "a{x}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “a{x}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4af8417b83b607ebe76eded217a4146c53d0c6d70ed95b5f5e7dd22ab75ef005"
+}

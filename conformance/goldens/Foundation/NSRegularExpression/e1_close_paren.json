@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_close_paren",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": ")"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “)” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54fc5ad4601c1888c8a8dd4e5de12687c8419d8bc2a908b7625b66062814e073"
+}

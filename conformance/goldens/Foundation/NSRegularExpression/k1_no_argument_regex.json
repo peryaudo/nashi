@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_regex",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c2b8da26057c4e0704002198fff79e2dc9b6bf5bb3cae87753b88e807bc201d"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_interval",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "x{5,3}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “x{5,3}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "292aea926d25311cb961ec31bd9a2a941ea3927be02fd07eb384864c0e70c027"
+}

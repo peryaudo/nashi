@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o4_anchor_lines_off",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fef0617048b8224457c2898c95f26f8446be850abfaaf805223fc0bba5e124d5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o7_inline_multiline_dotall",
+  "records": [
+    {
+      "key": "m",
+      "kind": "value",
+      "value": ["{2, 1}"]
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": ["{0, 3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feeb8a16f52e07530762dbff204e89db26373e8b0869692b6653d8e521f689f9"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/f2_end_flags_dollar",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{1, 1}", "12"],
+        ["nil", "14"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb4195ab18433498954ad2a902c73c9813cbf642e4b000372b6d73431e992b0c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o2_escaped_space",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 3}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d36b97f3acf16ac3aeee9cb7fea4f9c8fc6e4cfc264bd864de1706eed0720d"
+}

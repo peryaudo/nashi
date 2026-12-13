@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_allowCommentsAndWhitespace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "211baf4efa2c2b22a4351973f134f8698620115da4eeb47f43026183515eb4f8"
+}

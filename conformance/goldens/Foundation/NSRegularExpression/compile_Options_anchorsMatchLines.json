@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_anchorsMatchLines",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "148634f4d0de4d70eadb53c5a1cb21823f4585466355f02a511db0c1e4f2df17"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_conforms_Options_ExpressibleByArrayLiteral",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57a8dc4c87dc1cfdc428d8e8cb4bc7f943ec784e0d744b58d88c0fb2e30df82c"
+}

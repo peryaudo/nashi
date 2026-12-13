@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/e3_option_bit7",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "becff131ecb04e46e86678cde6ecdd51b4df2793eb91c4ae645734ad8f590104"
+}

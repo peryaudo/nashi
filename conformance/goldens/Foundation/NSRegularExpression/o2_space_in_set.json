@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o2_space_in_set",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["not created"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c3101d53651c62294a3f2021cdbd0f4d2449972b2393e9de43ed982964b2b7"
+}

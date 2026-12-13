@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_useUnicodeWordBoundaries",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a603916e30bc5427beb8b09b0ed26a01510a1ff172c14b839ec26f0ed1ecfa59"
+}

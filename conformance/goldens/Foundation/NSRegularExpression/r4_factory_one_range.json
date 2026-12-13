@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/r4_factory_one_range",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{7, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed73d663b7478a80bfa37f557d22a52dc27ea58c24a89781d7ccaeb45de33c8a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/r6_result_equality",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0793e89ed7e5102eadd695ef8c1b4af3562195ecde48860c0b8690ae71da1ac9"
+}

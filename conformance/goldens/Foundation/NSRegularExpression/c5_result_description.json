@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c5_result_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSSimpleRegularExpressionCheckingResult: 0xX>{1, 1}{<NSRegularExpression: 0xX> (b) 0xX}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61e4d3e838258c7db56722ddbd49348b27b7ff9d9737ffd2455d5fad14ae0af1"
+}

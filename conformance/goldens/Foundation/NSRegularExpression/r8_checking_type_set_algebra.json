@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_checking_type_set_algebra",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1056
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a885aa556abee54ad905eff25f9ba5999b92d7414e95b15fb978f0c6bf9d45e"
+}

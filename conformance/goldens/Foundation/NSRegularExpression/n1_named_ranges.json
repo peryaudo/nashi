@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/n1_named_ranges",
+  "records": [
+    {
+      "key": "year",
+      "kind": "value",
+      "value": "{1, 4}"
+    },
+    {
+      "key": "month",
+      "kind": "value",
+      "value": "{6, 2}"
+    },
+    {
+      "key": "numbered",
+      "kind": "value",
+      "value": ["{1, 7}", "{1, 4}", "{6, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f12bb875e579fa552bb603f39da5c4176c45745d124c017a658f2e6494eaa74"
+}

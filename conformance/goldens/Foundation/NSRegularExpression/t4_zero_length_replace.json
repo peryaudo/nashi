@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/t4_zero_length_replace",
+  "records": [
+    {
+      "key": "abc",
+      "kind": "value",
+      "value": "-a-b-c-"
+    },
+    {
+      "key": "axxb",
+      "kind": "value",
+      "value": "-a--b-"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbe15066f2a85dff2a1f7d7a3cd9b339a314c795b02fd5f6478495ad0ebce7a1"
+}

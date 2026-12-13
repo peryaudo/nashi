@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/t3_replace_shorter",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "a#b#c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfdbc33b7e6473b64eb7b1beb57fa78da5a177d69a30b2bd560095ab9c21b8f0"
+}

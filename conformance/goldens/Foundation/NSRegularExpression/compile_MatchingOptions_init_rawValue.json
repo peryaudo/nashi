@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_MatchingOptions_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73ac047750cd783699309aafd6679d432e27ba44eb265c67a1f0a8605b321c61"
+}

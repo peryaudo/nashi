@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_backslash_n",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xny n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a30a6f0b03b2c1171a2d5a62af28b161dc0168acd2b68f50412230643aa6920"
+}

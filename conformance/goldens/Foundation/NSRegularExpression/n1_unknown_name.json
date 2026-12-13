@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/n1_unknown_name",
+  "records": [
+    {
+      "key": "nope",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25f4296c8b379073d9c1fe99676cfbee987f0a24fe6b60b948bf98cb5c20cb10"
+}

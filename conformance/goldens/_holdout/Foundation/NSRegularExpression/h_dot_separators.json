@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_dot_separators",
+  "records": [
+    {
+      "key": "without",
+      "kind": "value",
+      "value": ["{6, 2}"]
+    },
+    {
+      "key": "with",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 2}", "{4, 2}", "{6, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f386bfe96073bbe91168965a5ff27d6f076784149e9c81e80a9aedf950079355"
+}

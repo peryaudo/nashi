@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/c4_archive_roundtrip",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "(a)b"
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc8d3845932e2972eab0c4a062fa01b5fe82533bc5a09cd5784abf31b65eec65"
+}

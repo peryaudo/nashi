@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_group_ranges",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [
+        ["{0, 3}", "{0, 1}", "{2, 1}", "{NSNotFound, 0}"],
+        ["{4, 3}", "{4, 1}", "{NSNotFound, 0}", "{5, 2}"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "715fa3cfee0de530e250cb8c5b2d2c35f2f6fd3e0b72daafcdbddde2241891b0"
+}

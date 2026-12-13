@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/n3_group_name_underscore",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0912cf4613e65dbf4f2c318e62bfebff167cc1c206dec053b264eb29a5ae401"
+}

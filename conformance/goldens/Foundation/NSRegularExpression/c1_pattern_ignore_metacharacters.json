@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c1_pattern_ignore_metacharacters",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "a.(b)/c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdce5d1ae1b315fc33fd109212b4d5d80d4878e7994f4aca034b4e031d375dcf"
+}

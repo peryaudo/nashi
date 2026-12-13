@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_replacement_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "21"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12930fb625ea2f67d7c589746c07628af1c4a0743669684be61b62691e790d01"
+}

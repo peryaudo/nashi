@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_replace_zero_length",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "|hi| |yo|"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85f7484069db3ec96f7baa22d6579a82dcfc23b6ddcdaa9cf2f756547a2871bd"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m5_transparent_word_boundary",
+  "records": [
+    {
+      "key": "part",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    },
+    {
+      "key": "part_option",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca617bb681b3f760b59b4acf5a3221f3c8100b6aa98470abb5cfd395635a32c4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o1_titlecase_digraph",
+  "records": [
+    {
+      "key": "in_lower",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "in_upper",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40760d2d74381e4af42d1aed2d20dcb040c66d3be03b881203f4ab4c9a0c15d5"
+}

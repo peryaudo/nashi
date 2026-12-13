@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/c3_copy_identity",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "(a)"
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9acc1034a4a6585a2dc03caf4534bef00299455b02b3f5ba6265d66368798d2c"
+}

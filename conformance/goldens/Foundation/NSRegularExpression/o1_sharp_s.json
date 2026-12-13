@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o1_sharp_s",
+  "records": [
+    {
+      "key": "sharp_in_SS",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    },
+    {
+      "key": "SS_in_sharp",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2236bbbc8d667475750d995777a93a7a57d23e4ad193746b837b6c9dc90a0b48"
+}

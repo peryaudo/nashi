@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_above_groups",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xy "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a793a6ad6db8b2db32654e4938c3cd0dba296d9ddf334ab66f7f7d6b2c1156d5"
+}

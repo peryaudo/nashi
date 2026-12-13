@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_block_flags",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 2}", "0"],
+        ["{3, 2}", "0"],
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e9bf00d4271e825e82429b5fe9eb56c85534dd82bcfa24725e371f997e33b98"
+}

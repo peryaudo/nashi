@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_result",
+  "records": [
+    {
+      "key": "made",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b31e756f199ab8e901f6fd9333a1eddcbe73309bf3357bb624a231383d5df5e"
+}

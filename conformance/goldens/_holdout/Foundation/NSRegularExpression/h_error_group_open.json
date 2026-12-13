@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_group_open",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "ab(cd"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “ab(cd” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48fc8ec0904ab8f19262e171a95345ceea603a761f7a40df52df8b8ce79269e0"
+}

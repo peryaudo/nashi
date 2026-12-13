@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c2_capture_count",
+  "records": [
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6af3b8291757f8d0437ac6755c5ed9fde826ddbe2d4a6817020908cac22d074"
+}

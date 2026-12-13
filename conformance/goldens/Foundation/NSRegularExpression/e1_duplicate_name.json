@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_duplicate_name",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "(?<n>a)(?<n>b)"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “(?<n>a)(?<n>b)” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8da83b4f18443693daa7e9893560ed617cf11a9f8670bd9ab50b387daa368996"
+}

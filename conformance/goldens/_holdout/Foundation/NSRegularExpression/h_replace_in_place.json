@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_replace_in_place",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ed(u)c(a)t(i)on"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7f7211aa55ba316eb4cce10ff59392bc7d78f9b8c9ebd521ae0499726b50f8c"
+}

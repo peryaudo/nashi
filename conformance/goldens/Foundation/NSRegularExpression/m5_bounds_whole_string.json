@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m5_bounds_whole_string",
+  "records": [
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "lookbehind",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "anchors",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e76ff925de39db392eca36194b6d7aca4d78486d99d8f339fda454f6571679e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/s1_escaped_pattern_others",
+  "records": [
+    {
+      "key": "escaped",
+      "kind": "value",
+      "value": ["\t", "\n", "\r", "é", "👍", " "]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "346e7b6c36f600923c318d07732452a6044c695d487c56f94ee69436e9d1ec10"
+}

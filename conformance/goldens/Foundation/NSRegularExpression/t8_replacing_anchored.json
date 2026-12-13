@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/t8_replacing_anchored",
+  "records": [
+    {
+      "key": "anchored",
+      "kind": "value",
+      "value": "--baa"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "--baa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d55b4598ecc1f4c1cb7852390313598d8789bfd9606071183eb5960c002abaf8"
+}

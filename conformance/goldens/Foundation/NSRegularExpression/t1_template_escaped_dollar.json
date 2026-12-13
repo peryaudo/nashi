@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_escaped_dollar",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "x$1y $1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58373e817c6b72257a09c0c285c4783abcd4fe4650e68d20b68aecfdb5563802"
+}

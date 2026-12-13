@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m7_group_optional",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 1}", "{NSNotFound, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ace7800afe729c4dcf2d499ab75823f0295ebab985cbaa7a1534edcc7f5d6b6b"
+}

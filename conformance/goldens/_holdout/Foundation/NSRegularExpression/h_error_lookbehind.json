@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_lookbehind",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "(?<!b+)c"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “(?<!b+)c” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f6fb06073f9ba88e003dce49f41269eaaa7562e05d93766896df9b44279aaa"
+}

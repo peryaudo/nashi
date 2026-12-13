@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_named_groups",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "{2, 4}"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fc53887254586609aaed0e6ea1bd2ad2fa0095ca896a76a0180afbf9edd2fec"
+}

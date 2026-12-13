@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o3_dot_crlf",
+  "records": [
+    {
+      "key": "without",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "with",
+      "kind": "value",
+      "value": ["{0, 4}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddb67987c5db7275c8aca221b6ea7b4d9d2e4a7c952fb43bbc5f9247094bb789"
+}

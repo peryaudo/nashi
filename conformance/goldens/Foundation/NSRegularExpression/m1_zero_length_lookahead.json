@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m1_zero_length_lookahead",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 0}", "{1, 0}", "{2, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9550891ddd0fd99b12ea9f7a01f974afb6d34ca17afe5d0f50ed260982ed747"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_open_bracket",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "["
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “[” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de5a4aff24882051e5200f4e92a01733bf522859de4457c98bbd2de6d5bb522e"
+}

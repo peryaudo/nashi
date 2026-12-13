@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/r6_result_archive",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{1, 1}", "{NSNotFound, 0}", "{1, 1}"]
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "(a)|(b)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e55302534720947ec50e54037b157fd890dc5fc7e98eb0452662cfe3c9dd5824"
+}

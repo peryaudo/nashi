@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o5_unix_dot_cr",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "unix",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87ac5052c3c6f7d6f16027952ddf447ec22dda19b67f7d37d8ae7e343487203"
+}

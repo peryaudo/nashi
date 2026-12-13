@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/o6_word_boundaries_number",
+  "records": [
+    {
+      "key": "words",
+      "kind": "value",
+      "value": ["{0, 1}", "{2, 2}"]
+    },
+    {
+      "key": "words_unicode",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "boundaries",
+      "kind": "value",
+      "value": ["{0, 0}", "{1, 0}", "{2, 0}", "{4, 0}"]
+    },
+    {
+      "key": "boundaries_unicode",
+      "kind": "value",
+      "value": ["{0, 0}", "{4, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4850e51069d6e96bac303efe130cd7ba96b2042682f5ccbb71fb600c68d04d0"
+}

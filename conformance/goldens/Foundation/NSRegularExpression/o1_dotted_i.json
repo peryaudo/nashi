@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o1_dotted_i",
+  "records": [
+    {
+      "key": "i_in_dotted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "i_in_dotless",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d081a3765779d725345b1d18f8108674481ac8b3ca6cc77b31442a0723dc12f5"
+}

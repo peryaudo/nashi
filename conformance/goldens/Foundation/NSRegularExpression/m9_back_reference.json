@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m9_back_reference",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "917028e7e2e4bd2cc56bcdc81370a5a305e8a405c77155081b633bbfe2790ab9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_replacementString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df7d162f64947cf071671f49b8d37e2dc62da0a9e359bed9e155aa409c2fdea4"
+}

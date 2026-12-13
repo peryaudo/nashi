@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_search_range",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{2, 1}", "{3, 1}", "{4, 1}"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["{2, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "822ef4545be0668e49b2b80f7080ad4c67aaf57d90658081adf806d34f0060d8"
+}

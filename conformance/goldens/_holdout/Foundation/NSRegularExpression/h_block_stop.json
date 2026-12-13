@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_block_stop",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a29cad33cd7f84a7ec5ed4076296747bb788609a6fff8f520c7cf45a958ad67"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_anchor_lines",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["{0, 1}", "{2, 1}", "{4, 1}", "{6, 1}"]
+    },
+    {
+      "key": "unix",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4061251b28a544fd4e4537b4d8774b81a6e353a5e887960a2ccee59b60f37160"
+}

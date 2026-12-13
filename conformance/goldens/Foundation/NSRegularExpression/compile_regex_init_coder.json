@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_regex_init_coder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4d4a64a1f09254395163defc662ac7c91b29e5359b0c1e35a43480f123f2d83"
+}

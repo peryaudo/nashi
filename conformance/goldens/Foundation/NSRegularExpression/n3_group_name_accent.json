@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/n3_group_name_accent",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c7b2e24e268c69b682dd15bb5e41af17bd5aec4f12dd40fdc5a6f9961967c36"
+}

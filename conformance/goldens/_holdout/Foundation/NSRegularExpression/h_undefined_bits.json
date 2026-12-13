@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_undefined_bits",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4096
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff9e47200f819ea34ec2c830d8867b7088daaa22edd4fb454ff5317f3ea3b330"
+}

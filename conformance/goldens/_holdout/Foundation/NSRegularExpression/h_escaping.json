@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_escaping",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "1\\+1=2\\? \\{yes\\} \\[no] \\$5 a-b #c \\\\d e\\/f"
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": "1+1=2? {yes} [no] \\$5 a-b #c \\\\d e/f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "513c2586cd160024f6d0c5cb9d91d86023741da29c787348a39676f46a939d7f"
+}

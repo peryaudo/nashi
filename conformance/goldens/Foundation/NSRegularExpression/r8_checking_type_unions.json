@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_checking_type_unions",
+  "records": [
+    {
+      "key": "all_has_regular_expression",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_has_regular_expression",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom_has_regular_expression",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "all_is_union",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba6520fe1877e3b43c090e90bf17876ddde0a20c477f4f4d65ae6438ccb9e377"
+}

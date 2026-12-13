@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_no_match",
+  "records": [
+    {
+      "key": "not_found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09c7e30821135b449cc7cc0babb675a78ab57e77140db4c6bdcb07e4764e1b6c"
+}

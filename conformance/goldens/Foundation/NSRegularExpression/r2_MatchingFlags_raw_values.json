@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/r2_MatchingFlags_raw_values",
+  "records": [
+    {
+      "key": "progress",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "hitEnd",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "requiredEnd",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "internalError",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a073f43e093c1ff38fc041a4bee8b6b5a0049ccfd50bbdc18a9abe75992cb2c7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_anchored",
+  "records": [
+    {
+      "key": "ababxab",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "xab",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eed7221352618c71ec97fd78920b7791aa879ef1a87a9bb89ff5caac9ed40d7d"
+}

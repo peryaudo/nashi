@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_inline_flags",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": ["{0, 2}", "{6, 2}"]
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1477e6ff0746fe1ddb9a5d9a2d9e1bc9686bd9a19559317e941383ac9ffa2ecb"
+}

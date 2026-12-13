@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/k4_override_first_match",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "override_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b62ee0284632cba341b684b36dfddf201ff324aaa07f63bf00c4ca07aab686d"
+}

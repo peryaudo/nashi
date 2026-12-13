@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/r7_result_class",
+  "records": [
+    {
+      "key": "exact_class",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60567dfa50781163f8d33758d452f989324727fae6730f93f2386b6112ccbf8"
+}

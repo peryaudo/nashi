@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_unbounded_lookbehind",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "(?<=a*)b"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “(?<=a*)b” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9332c7585f9c290723d8b461685b852c5db4fdc74398dc12897533e1f1d2016"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_escape_single_characters",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": ["\\*", "\\?", "\\+", "\\[", "]", "\\(", "\\)", "\\{", "\\}", "\\^", "\\$", "\\|", "\\\\", "\\.", "\\/", "-", "#"]
+    },
+    {
+      "key": "template",
+      "kind": "value",
+      "value": ["*", "?", "+", "[", "]", "(", ")", "{", "}", "^", "\\$", "|", "\\\\", ".", "/", "-", "#"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "805579539efb33b1b38b39b7287ac3c9af410a344b39294df27b4c1e35db7314"
+}

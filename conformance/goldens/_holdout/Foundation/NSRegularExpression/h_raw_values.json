@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_raw_values",
+  "records": [
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "matching",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "types",
+      "kind": "value",
+      "value": 1040
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f45a3ae8de90951434b3b73edf23d772f6bf2f114f5b1f43fa1ca63121e25a9"
+}

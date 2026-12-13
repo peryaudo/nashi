@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_set_range_reversed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "[z-a]"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “[z-a]” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7036fa713973c42f5e44a24384c0a67b81424bb68f0b1dbade77d0177c3c4b1"
+}

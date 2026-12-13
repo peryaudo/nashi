@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m7_group_nested_repeat",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{1, 3}", "{2, 1}", "{1, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "907fa239bdeac4ba276cb1f470dcb21dfd532819e0336522726f2cea6e7806e0"
+}

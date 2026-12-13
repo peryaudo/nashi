@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/r2_MatchingOptions_raw_values",
+  "records": [
+    {
+      "key": "reportProgress",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "reportCompletion",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "anchored",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "withTransparentBounds",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "withoutAnchoringBounds",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93f3ee8b3cbe9ba776d0e1c511883164c4e88bae9ec48f87752fb875f326fc6"
+}

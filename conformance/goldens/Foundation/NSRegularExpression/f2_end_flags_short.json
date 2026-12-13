@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/NSRegularExpression/f2_end_flags_short",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e11d7b3e8bc83dd1404b067531c86994fd57229326980c9bbe5fd26cf2064f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_quantifiers",
+  "records": [
+    {
+      "key": "reference",
+      "kind": "value",
+      "value": ["{0, 4}", "{7, 4}"]
+    },
+    {
+      "key": "possessive",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "lazy",
+      "kind": "value",
+      "value": ["{0, 1}", "{1, 1}", "{2, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44fd19816f72d704a8c36473c4cb5548843a0c6e6f5d6c97219d56b8e56cea75"
+}

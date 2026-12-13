@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m9_lazy_interval",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 2}", "{2, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39314272cd1cbbb620ca8ca04b5d9acf6b8918640698f69742ec1bb6606671f0"
+}

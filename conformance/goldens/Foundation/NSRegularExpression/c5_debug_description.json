@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c5_debug_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSRegularExpression: 0xX> x{2} 0xX"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17265de3930dc2e3fa68cb12f52a7649d7a9ca36cbc6b181df54f317dad7e8b5"
+}

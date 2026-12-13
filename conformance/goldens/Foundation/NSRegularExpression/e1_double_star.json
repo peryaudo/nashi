@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_double_star",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "a**"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “a**” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87e78c56d6fb98a926a92bbc8fe0a801f91c802de7efe35b01ae38527183d41"
+}

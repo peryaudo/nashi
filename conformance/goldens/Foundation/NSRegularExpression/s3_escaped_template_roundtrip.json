@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/s3_escaped_template_roundtrip",
+  "records": [
+    {
+      "key": "escaped",
+      "kind": "value",
+      "value": "\\$0 \\\\ \\$1 a.b"
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "$0 \\ $1 a.b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff9a01fd71750761c1f0da1f2e3632078607673f73041a15d80b12f3a5f456e"
+}

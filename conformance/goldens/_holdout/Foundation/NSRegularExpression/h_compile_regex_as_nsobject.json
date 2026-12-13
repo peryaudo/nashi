@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_compile_regex_as_nsobject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d230ecc4f1946a0fc2c6a74c22cba74d8e6c3a24e198e59e6f6889069bb0a007"
+}

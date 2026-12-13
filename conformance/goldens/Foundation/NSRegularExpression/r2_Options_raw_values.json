@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/NSRegularExpression/r2_Options_raw_values",
+  "records": [
+    {
+      "key": "caseInsensitive",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "allowCommentsAndWhitespace",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ignoreMetacharacters",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "dotMatchesLineSeparators",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "anchorsMatchLines",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "useUnixLineSeparators",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "useUnicodeWordBoundaries",
+      "kind": "value",
+      "value": 64
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28d4d88cc972054d455f279f2f472aabb8bd360f92ad9f6c75d3037dba58f001"
+}

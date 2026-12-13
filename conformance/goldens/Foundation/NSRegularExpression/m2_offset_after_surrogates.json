@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m2_offset_after_surrogates",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{2, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03a0f9baf92eb2b44273b17da9c53141bfdd72daa26b60dcb63529861a45f8cf"
+}

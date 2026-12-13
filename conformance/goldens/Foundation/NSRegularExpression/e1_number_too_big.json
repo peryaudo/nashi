@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_number_too_big",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "a{99999999999}"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “a{99999999999}” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1f399a427f12a9f52add9b61348c6de47bb0c0f34d43d33dbd1a3f40f502056"
+}

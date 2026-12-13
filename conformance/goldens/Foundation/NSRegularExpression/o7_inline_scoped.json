@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/o7_inline_scoped",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 2}", "{9, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4af68fe2aef7321ab74693d4b9c3fe2ec8d9ac6965abbe08a9ec90f2a39af4b9"
+}

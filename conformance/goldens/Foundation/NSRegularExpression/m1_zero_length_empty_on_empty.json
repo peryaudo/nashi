@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m1_zero_length_empty_on_empty",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["not created"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaf0a72fb741321478e9acaeffd46997b276442db4aaf6883dd0b4709432e351"
+}

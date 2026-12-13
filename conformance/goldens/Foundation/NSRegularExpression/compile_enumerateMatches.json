@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_enumerateMatches",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9057c124e21d561f038d76da5963b71f059f45c7c42c561762615c93d68cfecc"
+}

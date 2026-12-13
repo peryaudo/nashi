@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/f2_end_flags_plus_in_range",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 2}", "4"],
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aaab31c53d2e8fa6958ddb4f768017e50d6fcdcc13bb078155b9dbd60937b27"
+}

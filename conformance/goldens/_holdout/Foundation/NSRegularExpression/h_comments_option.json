@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_comments_option",
+  "records": [
+    {
+      "key": "joined",
+      "kind": "value",
+      "value": ["{0, 4}"]
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96850fbd281133ac6040b33117b3f261fff6c308ce73bd2f57a1ad0413bfdc77"
+}

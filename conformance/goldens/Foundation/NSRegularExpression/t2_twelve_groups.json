@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSRegularExpression/t2_twelve_groups",
+  "records": [
+    {
+      "key": "$10",
+      "kind": "value",
+      "value": "j"
+    },
+    {
+      "key": "$12",
+      "kind": "value",
+      "value": "l"
+    },
+    {
+      "key": "$1x",
+      "kind": "value",
+      "value": "ax"
+    },
+    {
+      "key": "$100",
+      "kind": "value",
+      "value": "j0"
+    },
+    {
+      "key": "$13",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "$01",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f260af06aeb93e8ce7742b3197e7bcc0c0e92ce51d62d7e729e14296c3082301"
+}

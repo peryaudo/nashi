@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/r6_result_copy",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 1}", "{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "897ef44b7523131fa1759b67d8a5364a4a489021f750cc2a0aa8777601c9e7ab"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/n3_group_name_digit_first",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba8be3d90611f871d02692f149bf9d060a3fbe064a8d435d215b2e7e7fd494b9"
+}

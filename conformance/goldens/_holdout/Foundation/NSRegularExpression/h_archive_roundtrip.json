@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_archive_roundtrip",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": "[0-9]+x"
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcdb650fde64dbac0ca75ff33005734c0f9cc5139a680733d2516d19a8cef50e"
+}

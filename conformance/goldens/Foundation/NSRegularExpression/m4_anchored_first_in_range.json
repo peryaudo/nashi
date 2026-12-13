@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_first_in_range",
+  "records": [
+    {
+      "key": "at_start",
+      "kind": "value",
+      "value": "{1, 1}"
+    },
+    {
+      "key": "not_at_start",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf83b2e9e1cd7631b36b2b21e26f7225ec0e06a64ca73f0b0e33ef398233d7c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/e2_empty_pattern",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e893ddb95c56319bcfe41361350b7e4ef6a19f2a0c6ffc365288c6748437693f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m3_range_inner",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{1, 1}", "{2, 1}"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "{1, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96d88f770db0a850f50206e812b643f56dbdbba31c9c0f183a692aaed828f67c"
+}

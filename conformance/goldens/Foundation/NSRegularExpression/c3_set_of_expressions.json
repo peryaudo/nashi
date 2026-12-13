@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/c3_set_of_expressions",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76037698a4eaf29965a68cf7af22a038f06c6539761fb31d83723a501fee16ef"
+}

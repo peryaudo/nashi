@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o5_unix_dollar_cr",
+  "records": [
+    {
+      "key": "standard",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    },
+    {
+      "key": "unix",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9270780b4fa596880dd17a56dd7606703bed4d266264abe8889a7c7b336333cd"
+}

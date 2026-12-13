@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m6_previous_match_end",
+  "records": [
+    {
+      "key": "aab",
+      "kind": "value",
+      "value": ["{0, 1}", "{1, 1}"]
+    },
+    {
+      "key": "aba",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194e4539a5edb27faaeba89dd5a86e6e0a851e4df140bcc71aed481e7627fa47"
+}

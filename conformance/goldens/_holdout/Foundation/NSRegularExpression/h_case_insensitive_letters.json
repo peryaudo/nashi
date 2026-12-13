@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_case_insensitive_letters",
+  "records": [
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": ["{0, 1}", "{1, 1}", "{2, 1}", "{3, 1}"]
+    },
+    {
+      "key": "accent",
+      "kind": "value",
+      "value": ["{0, 1}", "{2, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a81258073ce43bf78a9fa67c33da7a3d98f94d812ad70ad382992b944b0faabe"
+}

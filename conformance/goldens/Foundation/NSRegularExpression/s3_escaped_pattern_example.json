@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/s3_escaped_pattern_example",
+  "records": [
+    {
+      "key": "escaped",
+      "kind": "value",
+      "value": "\\(N\\/A\\)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82f1bc8999d15f1a2f2a6cafeb928b0fd6bfe79eb1fc798f80c62699dc1e4e9f"
+}

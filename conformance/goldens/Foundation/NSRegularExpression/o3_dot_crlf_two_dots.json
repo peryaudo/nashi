@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o3_dot_crlf_two_dots",
+  "records": [
+    {
+      "key": "two_dots",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": ["{0, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "584c0161b9b7d5f03dd977a8284a05e963d68330c48a88c3a2f2122ca0e8ceb3"
+}

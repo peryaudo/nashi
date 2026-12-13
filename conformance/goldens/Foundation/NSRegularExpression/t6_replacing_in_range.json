@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t6_replacing_in_range",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "aa--aa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d82d80250ae5bbde8c9b48cc0793bfced08bc8785dc6ccfc9c7c8cec113f2d"
+}

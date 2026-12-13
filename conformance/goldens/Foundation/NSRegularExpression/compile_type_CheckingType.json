@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_type_CheckingType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bb70ba85d6790e62b889bfdfb4a60aa710281f48e380736cbb46e5675b1e3fc"
+}

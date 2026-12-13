@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/t5_replacement_string_offset0",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "[b]"
+    },
+    {
+      "key": "range_after",
+      "kind": "value",
+      "value": "{1, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c25852334048c9469d38d8d049ece70a034555a054693b75ce8f49a9a90a2ff"
+}

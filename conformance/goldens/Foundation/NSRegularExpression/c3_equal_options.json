@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/c3_equal_options",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501b11425ba93d6918addcb75212872652a5bde6bc11d32fd5bb81ff5d3a91d6"
+}

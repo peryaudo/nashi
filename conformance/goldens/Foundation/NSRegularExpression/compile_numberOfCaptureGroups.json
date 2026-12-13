@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_numberOfCaptureGroups",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "573a077e674ddaf7e07129a8a52172a399e8c46eeb8f02ff52c37502c11e27ce"
+}

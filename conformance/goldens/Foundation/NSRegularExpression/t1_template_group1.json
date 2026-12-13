@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_group1",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "xay a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7699a30d3b096b47d100ca619eef2bdc59984ac0b46e01606240a420453bc47"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m5_transparent_lookbehind",
+  "records": [
+    {
+      "key": "part",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    },
+    {
+      "key": "part_option",
+      "kind": "value",
+      "value": ["{1, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc7ab4165d7e21622ff662a30c36f0ddb7a13cf94e8d75c40cd3a0e03bc750ec"
+}

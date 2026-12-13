@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/o7_inline_flag",
+  "records": [
+    {
+      "key": "inline",
+      "kind": "value",
+      "value": ["{0, 2}", "{3, 2}"]
+    },
+    {
+      "key": "option",
+      "kind": "value",
+      "value": ["{0, 2}", "{3, 2}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42ff43f88a009e8f106e1a8b3c85a4e8e5c1972e8dd2fb02db459fe27ca72a3e"
+}

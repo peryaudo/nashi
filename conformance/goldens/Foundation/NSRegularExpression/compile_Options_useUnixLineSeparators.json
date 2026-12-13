@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/compile_Options_useUnixLineSeparators",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87f4a2976e89dd56087a4d8a49cf9aaf9a2a7df46883b425731b8897d2bc8d6"
+}

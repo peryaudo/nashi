@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_conditional",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "(a)(?(1)b)"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “(a)(?(1)b)” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0815f4c4d25221dca23444408e014c679ead0178b96329d63c66db1ccf19f6ae"
+}

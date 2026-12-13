@@ -1,0 +1,40 @@
+{
+  "probe": "Foundation/NSRegularExpression/e1_missing_group",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSInvalidValue"]
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": {
+        "NSInvalidValue": "(a)\\2"
+      }
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value “(a)\\2” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bbee61be55c604b04896aec58c25acd61cde188d71923af9fd014be44cd78ee"
+}

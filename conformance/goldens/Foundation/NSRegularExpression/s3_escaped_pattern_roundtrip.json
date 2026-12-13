@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/s3_escaped_pattern_roundtrip",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{0, 18}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b75fb34f82d60fd92076798a831d6891447e1933bbf856bac470f7a90494ae4e"
+}

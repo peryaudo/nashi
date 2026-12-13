@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/t1_template_ten_one_group",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "x<a0>y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f07a10b6762ab5d320dd55fca7882b4dc83c6796db32f52406f2d6590ed95fef"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m5_transparent_lookahead",
+  "records": [
+    {
+      "key": "part",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "part_option",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae56e5643542c6e782705c1e21873055edf9ad2e10856661f6a1e2bca7cca2b"
+}
