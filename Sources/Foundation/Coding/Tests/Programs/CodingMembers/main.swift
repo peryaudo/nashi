@@ -211,7 +211,7 @@ func readCounted(_ multiplicity: Int) throws -> NSCountedSet? {
 }
 let combined = try readCounted(3)
 check(combined?.count == 1 && combined?.count(for: "member") == 5)
-for count in [-2, 0, Int.max] {
+for count in [-2, 0, Int.max - 1, Int.max] {
     do {
         _ = try readCounted(count)
         fatalError("accepted invalid archive counter")
@@ -308,6 +308,7 @@ for source in [NSSet(array: ["item"]), NSMutableSet(array: ["item"]), NSCountedS
     let counted = source is NSCountedSet
     check(writer.types == (counted ? ["I", "I"] : ["I"]))
     check(writer.calls == ["object"] && writer.members.count == 1 && writer.members[0] as? String == "item")
+    check(writer.members[0].map { String(describing: type(of: $0)) } == "NSTaggedPointerString")
     check(writer.words == (counted ? [Data([1, 0, 0, 0]), Data([2, 0, 0, 0])] : [Data([1, 0, 0, 0])]))
 }
 

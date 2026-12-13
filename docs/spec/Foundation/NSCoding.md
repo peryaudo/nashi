@@ -23,10 +23,9 @@ under "Unspecified" also cite public goldens. Coder error numbers there refer to
 `NSCocoaErrorDomain` unless a different domain is named. Where a documented statement and
 a golden disagree, the golden decides (PROMPT.md §3), and the statement says so.
 
-This is a baseline area (PROMPT.md §7.6). The unit covers this memo, the `api-docs` entries,
-the probes and their goldens. Until `Foundation/NSCodingListing` adds the area to
-`conformance/TARGET_AREAS.txt`, Linux judges these probes against the official toolchain's
-Foundation (PROMPT.md §6.3). Changes to the coders under `Sources/` cannot affect this baseline.
+The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
+With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
+exercise Nashi's Foundation on the target (PROMPT.md §6.3).
 
 The reference pages say which coding methods a subclass must override, what a keyed unarchiver
 returns for a missing key, which numeric coercions it allows and which raise, that secure coding
@@ -1275,6 +1274,35 @@ and in Y18 also `init(coder:)` ([Cg]).
   - `y10_archive_measurement_mass` archives 7.5 grams in the same layout. The changes are
     `NS.value` 7.5, `NS.specifier` 1536, the symbol `"g"`, `NS.coefficient` 0.001 and the
     unit class `NSUnitMass` (through `NSDimension` and `NSUnit`). The constant remains 0.
+  - The following `y10_archive_unit_` probes use the same eight-entry binary layout
+    with `NS.value` 1.5. The table gives the suffix of each probe name. The numeric
+    fields pass through `NSNumber.doubleValue`, which does not identify the scalar
+    overload that wrote them.
+
+    | Probe suffix | Unit symbol | NS.specifier | NS.coefficient | NS.constant |
+    |---|---|---:|---:|---:|
+    | `celsius` | °C | 2560 | 1 | 273.15 |
+    | `centimeters` | cm | 1281 | 0.01 | 0 |
+    | `degrees` | ° | 256 | 1 | 0 |
+    | `hertz` | Hz | 4096 | 1 | 0 |
+    | `joules` | J | 3074 | 1 | 0 |
+    | `kelvin` | K | 2562 | 1 | 0 |
+    | `kilograms` | kg | 1537 | 1 | 0 |
+    | `kilometers` | km | 1282 | 1000 | 0 |
+    | `liters` | L | 2816 | 1 | 0 |
+    | `meters_per_second` | m/s | 2304 | 1 | 0 |
+    | `miles` | mi | 1287 | 1609.344 | 0 |
+    | `minutes` | min | 1029 | 60 | 0 |
+    | `pascals` | N/m² | −1 | 1 | 0 |
+    | `seconds` | s | 1030 | 1 | 0 |
+    | `square_meters` | m² | 512 | 1 | 0 |
+    | `watts` | W | 1792 | 1 | 0 |
+
+  - `y10_archive_custom_converters` records two object tables. Both units have
+    symbol `q`, constant 0 and specifier −1. Their coefficients are 1 and 4
+    respectively. Both class dictionaries name `OracleHost.NSCy10_Custom`
+    in `$classname` and first in `$classes`. The module prefix belongs to
+    the application that declared the subclass (Y13).
 - Y10a. A `RecordingCoder` logs the calls from `encode(with:)` for the eight initial inputs
   and the non-ASCII string.
   The subclass overrides `allowsKeyedCoding` to `true`, and also overrides `encode(_ object: Any?,
@@ -1476,14 +1504,21 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   For an array containing the same string, `y18_set_unkeyed_short_array` records
   `encodeValue i` then `encode(_:) NSString a`. The first entry gives only the type
   code. The second records that the object passes `is NSString` and its description
-  is `"a"`. See Y18(d) under “Ended the process” for the unkeyed set runs.
+  is `"a"`.
+- `y18_e_set_unkeyed_encode_only` and `y18_e_mutable_set_unkeyed_encode_only`
+  each encode a set made from `["a"]` with no initializer call. Both log
+  `encodeValue I` then `encode(_:) NSTaggedPointerString`. The latter records
+  the dynamic type of the object. `y18_e_counted_set_unkeyed_encode_only`
+  uses `["a", "a"]` and logs those two calls followed by another `encodeValue I`.
+  None of the three logs the bytes of the values. See Y18(d) under “Ended the
+  process” for the separate initializer runs.
 
 #### Y19. Reading edited XML archives
 
 Each probe archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
-Only the duplicate member succeeds. The other seven reads throw in `NSCocoaErrorDomain`
+Only the duplicate member succeeds. The other eight reads throw in `NSCocoaErrorDomain`
 and leave the result `nil`.
 
 - `y19_a_set_null_member` replaces the sole reference in `NS.objects` by UID 0.
@@ -1507,6 +1542,7 @@ public probe’s `error.localized` field.
 | `y19_c_counted_zero` | `NS.count0 = 0` | `decode failure at index 0 -- itemCount zero` |
 | `y19_c_counted_negative` | `NS.count0 = -1` | `cannot store -1 instances of item 'a' in this version` |
 | `y19_c_counted_int_max` | `NS.count0 = Int.max` | `cannot store 9223372036854775807 instances of item 'a' in this version` |
+| `y19_d_counted_int_max_minus_1` | `NS.count0 = Int.max - 1` | `cannot store 9223372036854775806 instances of item 'a' in this version` |
 
 ## Boundaries and interactions of each symbol
 
@@ -1593,13 +1629,14 @@ inputs; the probes named take the place of the one that ended.
 - Y18(d). The combined `encode(with:)` and `init(coder:)` runs for `NSSet`, `NSMutableSet`
   and `NSCountedSet` with an unkeyed recording coder ended the oracle process
   (`y18_set_unkeyed`, `y18_mutable_set_unkeyed` and `y18_counted_set_unkeyed`,
-  discarded in `7f9654f26`). No call log survived to identify which call ended it.
-  The observed boundary is the set coding sequence with `allowsKeyedCoding` false.
-  `y18_set_unkeyed_short_precondition` records that flag, a one-member set conforming
-  to `NSCoding` and an empty log before coding. With the flag also false,
-  `y18_set_unkeyed_short_array` completes the array encode and returns the two calls
-  in [Y18](#y18-calls-to-a-recording-coder). Neither shorter probe establishes a
-  precondition on a particular set method.
+  discarded in `7f9654f26`). All three encode-only calls complete (Y18).
+  The separate `y18_f_set_unkeyed_init_only`, `y18_f_mutable_set_unkeyed_init_only`
+  and `y18_f_counted_set_unkeyed_init_only` attempts were discarded in
+  `e37c05afc` after a crash or timeout. These coders provide sequential reads
+  with `allowsKeyedCoding` false and inherit the abstract keyed primitives.
+  No initializer log establishes which read was attempted. Nashi keeps the
+  keyed reads of Y18 for set initializers, so a coder without those overrides
+  reaches the abstract primitive (D4–D5).
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
@@ -1817,20 +1854,36 @@ These cases lack direct observations. The inputs that would settle them are name
   also try `decodeObject(of:forKey:)` with only that subclass allowed. In particular,
   the string results above leave open what happens when `NSString` is omitted.
 
-- Y18(d). To isolate the unkeyed set call that ends the process, encode each set
-  without calling its initializer. Separately try each initializer with a recorder
-  supplied with a count and one member, and a multiplicity for the counted set.
-- Y19. The rejection of `Int.max` leaves the largest accepted multiplicity open.
-  Try adjacent counts around the signed and unsigned 32-bit limits in separate
-  bounded reads. For duplicate references with unequal counts, try 2 and 3 and
-  record the resulting multiplicity.
+- Y18(d). Record the bytes of the unsigned values for an empty set and
+  a counted set with two distinct members of different multiplicities.
+  Nashi takes the first value as the distinct count and the value after each
+  counted member as its multiplicity, snapshotting both before the first write.
+  Try an initializer on a coder that answers both keyed and sequential reads
+  with `allowsKeyedCoding` false to distinguish a keyed read from a check of
+  the flag. Compare the dynamic classes of bridged strings through a recording
+  coder at lengths 7–12 with different ASCII characters. Nashi uses the
+  short-string repertoire of [NSString A22](NSString.md) for the Swift bridge
+  as well as direct construction. Y18 observes the dynamic name only for `"a"`.
+- Y19. Neither of the two highest native counts succeeds. The four attempts
+  around the signed and unsigned 32-bit limits were discarded in `e37c05afc`
+  after a crash or timeout. They give no accepted maximum. A bounded read
+  that avoids enumerating the decoded collection could test those limits.
+  For duplicate references with unequal counts, try 2 and 3 and record the
+  resulting multiplicity.
+- Y10. Record `NS.specifier` for the remaining predefined units of
+  [Measurement](Measurement.md). The observations above leave these gaps.
+  - UnitLength — megameters, hectometers, decameters, decimeters, millimeters,
+    micrometers, nanometers, picometers, inches, feet, yards, scandinavianMiles,
+    lightyears, nauticalMiles, fathoms, furlongs, astronomicalUnits and parsecs.
+  - UnitMass — decigrams, centigrams, milligrams, micrograms, nanograms, picograms,
+    ounces, pounds, stones, metricTons, shortTons, carats, ouncesTroy and slugs.
+  - UnitDuration — hours, milliseconds, microseconds, nanoseconds and picoseconds.
+  - UnitTemperature — fahrenheit.
 
-- Y10. The only observed unit specifiers are for meters and grams. The two
-  archives do not establish whether a specifier belongs to the dimension,
-  the predefined unit or a particular converter. Record the archive of
-  each predefined unit in Measurement.md and separate archives of custom
-  dimensions with the same symbol and different converters. The target
-  still lacks the specifier field.
+  Also compare a manually constructed `UnitLength` with the same symbol and
+  coefficients as `meters` against the predefined unit and its decoded copy.
+  The two custom dimensions do not establish a default for predefined units.
+  Nashi still lacks the specifier field.
 - Y10a, Y10b. Replay the UTF-8 byte fields of empty and non-ASCII strings
   through a keyed recording reader. Nashi reads the same bytes it writes.
   Also record the object table for a Boolean, a floating-point scalar and
@@ -1874,8 +1927,7 @@ declarations live with Formatter in FoundationEssentials. The keyed coders use t
 property-list implementation, including its binary and XML UID support (the adaptations of
 Apple's swift-corelibs-foundation in `CFBinaryPList.swift` and `CFPropertyList*.swift`).
 The carrier's target programs are Coders and Archives. CodingMembers exercises the
-collection and value classes in secure binary and XML archives. The later area item owns the
-target listing as the line `Foundation/NSCodingListing`.
+collection and value classes in secure binary and XML archives.
 
 - [Y16](#y16-xml-object-tables) gives the archive fields and class lists. The set
   uses `NS.objects` and mutable data uses inline `NS.data`. The independent keyed
@@ -1888,42 +1940,24 @@ target listing as the line `Foundation/NSCodingListing`.
   With the archived class also allowed, it returns a mutable collection without error.
 - [Y19](#y19-reading-edited-xml-archives) records a throw with code 4865 for a null
   set member. The reader throws with code 4864 for both dictionary length mismatches,
-  `NS.count = -1` and `NS.count0` set to 0, -1 or `Int.max`. The duplicate reference
+  `NS.count = -1` and `NS.count0` set to 0, -1, `Int.max - 1` or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
-
-### Probes added for the review findings
-
-- Y10: `y10_archive_unit_*` archive one measurement each of kilometers, centimeters, miles,
-  kilograms, seconds, minutes, celsius, kelvin, degrees, liters, square meters, joules,
-  pascals, hertz, meters per second and watts; `y10_archive_custom_converters` archives two
-  custom dimensions of one symbol and different linear coefficients. The `NS.specifier`
-  values they record are open until the oracle answers.
-- Y18(d): `y18_e_*_unkeyed_encode_only` encodes each set class without an initializer, and
-  `y18_f_*_unkeyed_init_only` runs each `init(coder:)` alone against a coder that supplies
-  a count of one and a member. Each is a probe of its own because any may end the process.
-- Y19: `y19_d_counted_*` read a counted set whose multiplicity is `Int32.max`, one more,
-  `UInt32.max`, one more, and `Int.max - 1`.
-- R13 and Y16/Y18: api-docs now lists `NSCalendar` and `NSLocale` secure coding,
-  `NSCalendar.init(calendarIdentifier:)`, `NSCalendar.Identifier` and `.gregorian`,
-  `calendarIdentifier`, `firstWeekday`, `NSLocale.localeIdentifier`, `JSONSerialization`
-  with `isValidJSONObject(_:)`, `data(withJSONObject:options:)` and `WritingOptions.sortedKeys`,
-  and `NSGetSizeAndAlignment`, each with a `compile_` probe of this area.
 
 ### Target dependencies
 
-The target compiler needs additional Foundation API coverage before this
-area can be listed without losing existing passes. The following declarations
-are absent from `api-docs/Foundation.json`.
+The `compile_` probes cover secure coding on `NSCalendar` and `NSLocale` (K5),
+`NSCalendar.init(calendarIdentifier:)`, `NSCalendar.Identifier` and `.gregorian`,
+`calendarIdentifier`, `firstWeekday` and `NSLocale.localeIdentifier` (R9).
+They also cover `JSONSerialization.isValidJSONObject(_:)`,
+`data(withJSONObject:options:)` and `WritingOptions.sortedKeys` used to sort Y16
+records, and `NSGetSizeAndAlignment` used by the Y18 recorders. The class declaration
+of `NumberFormatter` supplies the type used in K5. Its formatting behavior
+remains with the NumberFormatter area.
 
-- K5 and R9 use secure coding on `NSCalendar` and `NSLocale`.
-  `r9_calendar` also needs `init(calendarIdentifier:)`, its identifier
-  type and Gregorian identifier, `calendarIdentifier` and `firstWeekday`.
-  `r9_locale` reads `localeIdentifier`.
-- The six Y16 recorders sort their output using `JSONSerialization`,
-  `isValidJSONObject(_:)`, `data(withJSONObject:options:)` and
-  `WritingOptions.sortedKeys`.
-- Thirteen Y18 recorders call `NSGetSizeAndAlignment` to determine the
-  byte count of an Objective-C value.
-
-The class declaration of `NumberFormatter` supplies the type used in K5.
-Its formatting behavior remains with the NumberFormatter area.
+Eight Y10 probes need additional entries in `api-docs/Foundation.json`
+and corresponding declarations on the target. They use `UnitAngle.degrees`,
+`UnitArea.squareMeters`, `UnitEnergy.joules`, `UnitFrequency.hertz`,
+`UnitPower.watts`, `UnitPressure.newtonsPerMetersSquared`,
+`UnitSpeed.metersPerSecond` and `UnitVolume.liters`. The custom converter
+probe also compares a module-qualified name literally. The target stage
+module is `ProbeStage`, whereas the golden records `OracleHost`.

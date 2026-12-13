@@ -29,14 +29,16 @@ static BOOL holds(NSUInteger length, NSRange range) {
     return range.location <= length && range.length <= length - range.location;
 }
 
-@interface _NashiUTF16String : NSString {
+// NSCoding.md Y18 records the dynamic name of the short class. It has ordinary
+// object storage on Nashi, with the repertoire in NSString.md A22.
+@interface NSTaggedPointerString : NSString {
   @package
     NSUInteger _length;
     unichar *_characters;
 }
 @end
 
-@implementation _NashiUTF16String
+@implementation NSTaggedPointerString
 
 - (NSUInteger)length {
     return _length;
@@ -115,7 +117,7 @@ static NSUInteger encodeUTF8(uint32_t scalar, uint8_t bytes[4]) {
 
 NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) {
     // Not sent -init, which gives the empty string of the cluster in place of its receiver.
-    _NashiUTF16String *string = [_NashiUTF16String alloc];
+    NSTaggedPointerString *string = [NSTaggedPointerString alloc];
     if (length > 0) {
         if (length > SIZE_MAX / sizeof(unichar) || (string->_characters = malloc(length * sizeof(unichar))) == NULL) {
             abort();
@@ -135,7 +137,7 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
     if (self == [NSString class]) {
-        return [_NashiUTF16String allocWithZone:zone];
+        return [NSTaggedPointerString allocWithZone:zone];
     }
     return [super allocWithZone:zone];
 }
@@ -144,7 +146,7 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 // the empty string, which is no instance of the short class (docs/spec/Foundation/NSString.md,
 // A1).
 - (instancetype)init {
-    if ([self isMemberOfClass:[_NashiUTF16String class]]) {
+    if ([self isMemberOfClass:[NSTaggedPointerString class]]) {
         [self release];
         return (id)_NashiStringCreate(NULL, 0);
     }
@@ -156,7 +158,7 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 // receiver where the text is not short; a mutable string takes the text as its content; another
 // subclass of the cluster has no storage this class could fill.
 - (instancetype)initWithCharacters:(const unichar *)characters length:(NSUInteger)length {
-    if ([self isMemberOfClass:[_NashiUTF16String class]]) {
+    if ([self isMemberOfClass:[NSTaggedPointerString class]]) {
         [self release];
         return (id)_NashiStringCreate(characters, length);
     }
@@ -186,7 +188,7 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
     }
     Class bridged = objc_lookUpClass("__SwiftNativeNSStringBase");
     BOOL ofString = bridged != Nil && [aString isKindOfClass:bridged];
-    if (length > 0 && characters[0] == 0xFEFF && ofString && [self isMemberOfClass:[_NashiUTF16String class]]) {
+    if (length > 0 && characters[0] == 0xFEFF && ofString && [self isMemberOfClass:[NSTaggedPointerString class]]) {
         [self release];
         self = (id)(length == 1 ? _NashiShortStringCreate(NULL, 0) : _NashiStringCreate(characters + 1, length - 1));
     } else {

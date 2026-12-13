@@ -31,12 +31,6 @@
     return YES;
 }
 
-// The string as a tagged pointer, or nil when there is none: Nashi's runtime has no tagged
-// pointer strings, and the library then makes an object of its own.
-+ (id)newTaggedNSStringWithASCIIBytes_:(const char *)bytes length_:(NSInteger)length {
-    return nil;
-}
-
 // The contents as contiguous ASCII or UTF-16 that stay where they are, or NULL when the
 // string has no such storage; the library then reads through the primitive methods. A string
 // that is known only by its primitive methods has none.

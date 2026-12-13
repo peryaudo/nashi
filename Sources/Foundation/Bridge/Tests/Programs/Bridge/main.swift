@@ -108,6 +108,19 @@ do {
     check((bridged.copy() as? NSString) != nil && ((bridged.copy(with: nil) as AnyObject) as? String) == text, "the copy of a String as an NSString is a string")
 }
 
+// NSString A22, NSCoding Y18. The bridge shares the cluster's short class
+// only for ASCII text that fits its alphabet at that length.
+do {
+    let short = type(of: NSString(string: "pear"))
+    for (text, fits) in [("", false), ("a\0bcdef", true), ("a\0bcdefg", false),
+                         ("abcdefghi", true), ("abcdefghij", false),
+                         ("acdefghijkl", true), ("acdefghijklm", false), ("é", false)] {
+        let string = opaque(text) as NSString
+        check((type(of: string) == short) == fits && Array((string as String).utf8) == Array(text.utf8),
+              "the storage and bytes of \(text.debugDescription)")
+    }
+}
+
 // Equality of a String as an NSString, which the standard library answers with Foundation's help.
 do {
     let units: [unichar] = [0x61, 0x68A8, 0xD83C, 0xDF50, 0x7A]

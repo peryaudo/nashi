@@ -169,10 +169,12 @@ BOOL _NashiStringFill(NSString *string, const unichar *characters, NSUInteger le
 // every ASCII code unit (docs/spec/Foundation/NSString.md, A22): one to seven code units below
 // U+0080, eight or nine of the 64 characters of the first set, ten or eleven of the 32 of the
 // second.
+enum { ShortStringLimit = 11 };
+
 static BOOL isShort(const unichar *characters, NSUInteger length) {
     static const char sixtyFour[] = " -./0123456789ABCDEFGHIJKLMNOPRSTUVWXY_abcdefghijklmnoprstuvwxyz";
     static const char thirtyTwo[] = " .0134CIMRSTacdefghijklmnoprstux";
-    if (length == 0 || length > 11) {
+    if (length == 0 || length > ShortStringLimit) {
         return NO;
     }
     const char *set = length <= 7 ? NULL : (length <= 9 ? sixtyFour : thirtyTwo);
@@ -205,6 +207,23 @@ int _NashiStringEverWide(NSString *string) {
 __attribute__((visibility("hidden")))
 int _NashiStringHasFrozenStorage(NSString *string) {
     return [string isKindOfClass:[NSMutableString class]] && ((NSMutableString *)string)->_frozen;
+}
+
+@end
+
+// swiftlang/swift stdlib/public/core/StringBridge.swift asks for a short object
+// before falling back to its own storage. Use the same test as init(characters:length:).
+@implementation NSString (NashiShortStringBridge)
+
++ (id)newTaggedNSStringWithASCIIBytes_:(const char *)bytes length_:(NSInteger)length {
+    if (length <= 0 || length > ShortStringLimit) {
+        return nil;
+    }
+    unichar characters[ShortStringLimit];
+    for (NSInteger index = 0; index < length; index++) {
+        characters[index] = (unsigned char)bytes[index];
+    }
+    return isShort(characters, length) ? _NashiShortStringCreate(characters, length) : nil;
 }
 
 @end
