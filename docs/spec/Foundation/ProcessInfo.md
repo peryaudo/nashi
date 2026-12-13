@@ -246,10 +246,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - G5. `g5_suffix_counter_or_clock` checks the step between two back-to-back reads and
   across a driven 0.2 s wait against the `CLOCK_MONOTONIC_RAW` time measured around
   each read, at 24 MHz with margins of 2% and 240 ticks, so parsing and scheduling
-  delays widen the accepted range with the step. It also records that the step across
-  the wait exceeds 100,000 ticks. Its golden is the oracle's answer to this form; an
-  earlier form bounded the back-to-back step by a fixed 1,000 ticks and could fail on
-  elapsed time alone.
+  delays widen the accepted range with the step. The golden records that all three
+  suffixes parsed, both steps increased and fell within their measured bounds, and
+  the step across the wait exceeded 100,000 ticks. The check for a step under
+  1,000 ticks across the wait returned false.
   The three rates measured by `g5_suffix_tick_rate`
   all classified within 2% of 24 MHz over driven intervals of 0.1, 0.2, and
   0.3 s. Apple's OSS reads `mach_absolute_time()`. Nashi converts raw monotonic
