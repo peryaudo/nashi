@@ -30,12 +30,12 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
   - In Y15 the Linux dictionary archive names the application subclass and lists three classes. The simulator records `$classname` as `NSDictionary` and `$classes` as `["NSDictionary", "NSObject"]`. The Linux decode records fields for a nonnil object where the simulator returns `nil` with `NSCocoaErrorDomain` 4864. Both `NSError` subclass probes ended on signal 11 on Linux. The four string subclass probes failed to build on Linux because the compiler required `init(coder:)`.
   - An earlier landing attempt reported `OVERFIT Foundation/NSCoding` in `make check` (PROMPT.md §7.4). The baseline includes 161 public `compile_` probes and 318 other public probes. All 91 additions are in the latter group. A coverage review should distinguish probes that fail to build from those that reach the coder. Until `Foundation/NSCodingListing`, the official toolchain's Foundation determines both groups' results (§6.3).
 - 2026-12-08 `Foundation/PropertyList` (baseline; 697 public and 177 holdout probe files, goldens of item commit e8c400a3c): 248 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23, x 1 (`compile` the stream writer, the two obsolete methods, `NSPropertyListErrorMinimum` and `NSPropertyListErrorMaximum`, the `BitwiseCopyable` conformances; 133 differ from the golden only in the error's `localizedDescription`). They are the probes of the area `conformance/PASSING.txt` does not list (`tools/conform --filter Foundation/PropertyList` prints each); the area's implementing line owes them.
-- 2026-12-12 `Foundation/ValueClasses` (still baseline). With the area temporarily listed,
-  `tools/conform --no-write --filter Foundation/ValueClasses/<name>` reported a build error
-  and a ratchet failure for `f1_write_to_file_atomically_true`. The target lacks
-  `NSTemporaryDirectory()`. All 69 public file probes, `c10_inherited_contents_of_file`
-  and `x3_chain` use it to build a scratch path. The function needs a spec and an entry
-  in `api-docs/Foundation.json` before it can be public on the target (§7.5).
+- 2026-12-12 `Foundation/ValueClasses` (listed on the target). The missing
+  `NSTemporaryDirectory()` declaration that blocked the 69 public file probes,
+  `c10_inherited_contents_of_file` and `x3_chain` is now in the target's Foundation.
+  `tools/conform --no-write --filter Foundation/ValueClasses/<name>` reported 1/1 PASS
+  on the Nashi target for each of `compile_func_NSTemporaryDirectory` and the previously
+  failing `f1_write_to_file_atomically_true`.
   The same command reported 1/1 PASS individually for the four `r2_` archive probes and
   `e2_line_64`, `e2_line_76`, `e2_line_64_cr_lf` and `e2_line_76_cr_lf` on the target.
   The earlier run in `Foundation/ValueClassesSources` reported 697/776 PASS (79 FAIL)

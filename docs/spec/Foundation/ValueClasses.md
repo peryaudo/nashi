@@ -7,8 +7,8 @@ copy, reading the bytes and the length, ranges, searching, appending, replacing 
 files), for the five option sets nested in `NSData` that those members take, for the class
 `NSDate` (the time interval since the reference date and since 1970, comparing, `isEqual`,
 `hash`, `description`, the current time, the two distant dates, the legacy members), for the
-constant `NSTimeIntervalSince1970`, and for the bridges `Data as NSData` and `Date as NSDate`
-in both directions (PROMPT.md §7.6 step 2). `NSURL` is the area `Foundation/NSURL`.
+constant `NSTimeIntervalSince1970`, for `NSTemporaryDirectory()` and for the bridges
+`Data as NSData` and `Date as NSDate` in both directions (PROMPT.md §7.6 step 2). `NSURL` is the area `Foundation/NSURL`.
 
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
@@ -17,16 +17,14 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, C4, C8, C10, G5, G12, G13, M3, E2, E3, E8, F1 to F11,
+"Answer" or names a golden (in K1 to K5, K12, C4, C8, C10, G5, G12, G13, M3, E2, E3, E8, F1 to F11,
 T4, T13, S3, S7, S8, S9, B7, R1, R2 and X3). Everything else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
 case apart, not an answer. Where a documented statement and a golden disagree, the golden
 decides (PROMPT.md §3), and the statement is then marked so.
 
-This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The classes reach the target through the later
-items `Foundation/ValueClassesSources` and `Foundation/ValueClassesListing` (ADR-0055).
+`Foundation/ValueClassesListing` lists this area in `conformance/TARGET_AREAS.txt`.
+The public probes now run against Nashi's Foundation (ADR-0055).
 
 In short, the pages say: a data object wraps a buffer of bytes without type; creation copies the
 bytes unless a member named "no copy" is used, and a mutable data object copies even then; which
@@ -93,8 +91,7 @@ is also an item under "Unspecified" until a golden confirms it.
 
 ### The declarations
 
-214 entries of `api-docs/Foundation.json` carry `"area": "Foundation/ValueClasses"` and are
-added by this unit. The entries of the three classes themselves were added earlier by
+The inventory covers 215 entries, including 25 shared with other areas. The entries of the three classes themselves were added earlier by
 `Foundation/Data` (`NSData`, `NSMutableData`) and `Foundation/Date` (`NSDate`) by type only;
 this unit removes their flag `"membersTranscribed": false` now that their members are entries,
 and leaves their area and compile probes as they are (as `Foundation/NSCoding` did for the two
@@ -158,6 +155,8 @@ protocols).
   `NSCoding`, `NSCopying`, `NSObjectProtocol`, `NSSecureCoding`, `Sendable`,
   `SendableMetatype`.
 - `NSTimeIntervalSince1970`, kind `property` [T70] (a global, as `NSNotFound` is recorded).
+- `NSTemporaryDirectory()`, a global function returning `String`
+  ([Apple reference](https://developer.apple.com/documentation/foundation/nstemporarydirectory())).
 - 16 entries of the bridges, from the open source alone, without a compile probe and with an
   empty availability, as the earlier bridges are recorded (`Foundation/Bridge`,
   `Foundation/NSNumber`): for `Data` [OSS-D] and for `Date` [OSS-T] the conformance to
@@ -169,8 +168,8 @@ protocols).
   not written out in either file; it is the type the compiler infers from
   `_bridgeToObjectiveC()`.
 
-Of the 214 entries, 182 name a compile probe of their own under `compileProbe` and 32 name none;
-the probes themselves are the probe author's stage.
+Of the 190 entries assigned to `Foundation/ValueClasses` in `api-docs/Foundation.json`,
+170 name a compile probe. The other 20 cover 16 refused spellings and four bridge entries.
 
 ### Decisions taken from the pages
 
@@ -225,8 +224,7 @@ the probes themselves are the probe author's stage.
 
 While this unit was open, `Foundation/Data` and `Foundation/Date` landed entries for 25 of the
 symbols this unit had added. On rebasing, `api-docs/Foundation.json` keeps their entries as they
-are on `main`, so 190 entries (186 with a compile probe) now carry this area, not 215. Where the
-two sides disagreed, `main`'s value stands and this unit's is recorded here, to be settled:
+are on `main`. The differences are recorded here for review:
 
 - Area and compile probe. `main` gives these entries the area of `Foundation/Data` or
   `Foundation/Date` and, where it names one, that area's compile probe; this unit had given
@@ -452,6 +450,12 @@ The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and 
 - D50. In an `AnyHashable` an `NSData` stands as the `Data` it bridges to and an `NSDate` as
   the `Date` it bridges to [OSS-D], [OSS-T].
 
+### Temporary directory
+
+- D51. [NSTemporaryDirectory()](https://developer.apple.com/documentation/foundation/nstemporarydirectory())
+  gives the path of the current user's temporary directory. The file probes use this path
+  as the parent of their own directories (K12, F1).
+
 ## Means of observation
 
 What a probe needs in order to record these behaviors on both platforms; nothing here is a
@@ -492,8 +496,8 @@ statement about Apple's behavior.
   cannot catch, or trap. Each such call is alone in its probe, made after every other value of
   its case has been recorded, and handled by R64 if it ends the process. The calls the pages
   say raise are not made at all (N1).
-- **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
-  Members that module lacks or spells differently are found by building, not from this memo.
+- **Building on Linux.** The baseline used the toolchain's Foundation. The listed area builds
+  against the Nashi target, including the global function in K12.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own (R19).
 
@@ -579,6 +583,10 @@ are in "What the oracle's build refused".
 - K11. `NSData` and `NSDate` values compare with `==` and enter a `Set` without any
   declaration of the probe (`Equatable`, `Hashable`); `NSDate` values do not order with `<`
   (no page lists `Comparable`; not probed, a refusal cannot be a probe).
+- K12. Can a caller use `NSTemporaryDirectory()` in a closure of type `() -> String`?
+  The golden `compile_func_NSTemporaryDirectory` records `compiled = true`. The closure is
+  never called there. In `f1_write_to_file_atomically_true` the probe appends a directory
+  name to the returned path, writes a file there and reads back all five bytes (F1).
 
 ### C: creating data
 
@@ -1161,6 +1169,7 @@ above. Conformances are with the member that shows them.
 
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
+| `NSTemporaryDirectory()` | K12 | No arguments (path spelling in N22) | F1, F2, C10, X3 |
 | `NSData.init(bytes:length:)` | C1 | C2, C3 | Q1, B4 |
 | `init(bytesNoCopy:length:)`, `init(bytesNoCopy:length:freeWhenDone:)`, `init(bytesNoCopy:length:deallocator:)` | C4 (`c4_bytes_no_copy_length_4`, `c4_free_when_done_true_4`, `c4_no_copy_sees_change`), C5 | C4 (`c4_bytes_no_copy_length_0`, `c4_free_when_done_true_0`), C5 (0 bytes), K7 | C4 on `NSMutableData` (`c4_bytes_no_copy_length_mutable_append`, `c4_free_when_done_true_mutable_append`, D5), C6, C10 |
 | `NSData.init(data:)` | C7 | C7 (empty) | C7 (bridged source), C10 |
@@ -1291,6 +1300,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   answers the hash of the `NSNumber` of the interval, a choice that fits them. Input: for each of
   the intervals 1, 1.25, 1.75, -1.25, 86400 and 700000000.5, whether the hash of the date equals
   that of `NSNumber(value:)` of the same `Double`; where it does not, the hash itself.
+- N22. The file probes do not record the spelling of the temporary directory. A probe could
+  record `NSTemporaryDirectory().hasSuffix("/")` and whether the directory URL built from
+  that path equals `FileManager.default.temporaryDirectory`. Neither check needs to disclose
+  the host path.
 
 ## Ended the process
 
@@ -1328,8 +1341,9 @@ G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
-- Public probes are in `conformance/probes/Foundation/ValueClasses/`: the 182 compile probes the
-  `api-docs` entries name, and 594 probes of the items above (776 in all). The oracle's first
+- Public probes are in `conformance/probes/Foundation/ValueClasses/`: 183 compile probes
+  (170 named by this area's entries and 13 for shared declarations) and 594 other probes
+  (777 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
@@ -1348,13 +1362,14 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   of F4, F5 and F7 with a file URL; the oracle's seventh run answered all of them but
   `f7_url_write_then_read`, whose source did not build: it passed an `NSData` where
   `isEqual(to:)` takes `Data`. With the cast `as Data` written, the oracle's eighth run answered
-  it, and it passes on Linux against the toolchain's Foundation. Each probe's name begins with the
+  it, and it passes on Linux against the toolchain's Foundation. The subsequent oracle run
+  answered `compile_func_NSTemporaryDirectory` (K12). Each non-compile probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (`nashi-probe-author.md` R59), except E8 and S9, whose members do not
   build, and the inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
-  section answers: K (18, beside the compile probes, which hold K1 to K6 and the declarations
-  of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
+  section answers: K (18, beside the compile probes, which hold K1 to K6, K12 and the
+  declarations of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
   B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
@@ -1390,10 +1405,13 @@ What the probe files of the area hold; nothing here is a statement about Apple's
 
 Not a statement about Apple's behavior.
 
-- The area is a baseline area until `Foundation/ValueClassesListing` lists it. The classes are on
-  the target since `Foundation/ValueClassesSources` (`Sources/Foundation/Data/`,
-  `Sources/Foundation/Date/`). `Foundation/CodingMembers` implements the coding methods
-  (ADR-0055). What the probes still lack there is in `docs/known-gaps.md`.
+- `Foundation/ValueClassesSources` supplies the classes in `Sources/Foundation/Data/` and
+  `Sources/Foundation/Date/`. `Foundation/CodingMembers` implements the coding methods (ADR-0055).
+- `Sources/Foundation/ValueTypes/Essentials/TemporaryDirectory.swift` returns swift-foundation's
+  [String.temporaryDirectoryPath](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/String+Path.swift),
+  the same path [FileManager](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/FileManager/FileManager+Directories.swift)
+  uses to construct its temporary directory URL. That implementation supplies the trailing
+  slash on Linux (N22).
 - `NSMutableData.init(capacity:)` and `init(length:)` are designated initializers, as their
   pages show them (without `convenience`), so a subclass can chain to them; the class therefore
   overrides every initializer of `NSData`, which a subclass of it inherits in turn.
