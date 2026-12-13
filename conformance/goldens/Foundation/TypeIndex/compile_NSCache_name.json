@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSCache_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSCache"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fc7ed2be5a90cc91da8f40c110283af048ba54222a8b3e20f22436ff9f4e348"
+}
