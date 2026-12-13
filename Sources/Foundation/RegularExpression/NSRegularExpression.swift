@@ -125,14 +125,13 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         precondition(range.location >= 0 && range.location != NSNotFound &&
                      range.location <= length && range.length >= 0 &&
                      range.length <= length - range.location, "Range or index out of bounds")
+        guard let textLength = Int32(exactly: length) else {
+            nashiUnimplemented("NSRegularExpression.enumerateMatches(in:options:range:using:)")
+        }
         withoutActuallyEscaping(block) { callback in
             let reporting = RegexReporting(callback)
             guard let compiled else {
                 if options.contains(.reportCompletion) { reporting.send(nil, .completed) }
-                return
-            }
-            guard let textLength = Int32(exactly: length) else {
-                if options.contains(.reportCompletion) { reporting.send(nil, [.completed, .internalError]) }
                 return
             }
             var status = U_ZERO_ERROR

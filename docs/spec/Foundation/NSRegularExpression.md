@@ -630,6 +630,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
+  `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
+  would show whether enumeration delivers a match and completion with `.reportCompletion`.
+  Nashi traps at this length because its ICU text input takes a 32-bit length.
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
   a pattern ICU stops with a stack or time limit (for example `(a|a)*b` on a few thousand `a`)
