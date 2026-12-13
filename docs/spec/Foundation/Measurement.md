@@ -529,16 +529,6 @@ holdout twin. The public golden records `false` for both `UnitConverterLinear` a
 `UnitConverter`, with `true` for the `Unit` control. An official simulator release that
 accepts the constrained check would reopen the catalog decision.
 
-A review finding of 2026-12-13 reported this gap of one. No probe or catalog entry was added for
-it: the oracle compiler has already answered the constrained check by refusing it, so another
-request with the same toolchain has no new question to put, and an `api-docs` entry would name a
-compile probe that cannot have a golden. The finding was raised again after that answer, with no
-new compiler result or probe input, so the answer stands: 69 symbols have compile coverage and the
-70th is a disagreement between [UCL] and the oracle compiler, not a missing probe.
-A later review finding states the same result (the compiler's refusal, the absence recorded by the
-public overload golden, 69 supported symbols with positive compile coverage). It agrees with this
-section and asks for no behavior that lacks an observation, so no probe changed.
-
 The three detached-task probes exercise conversion and property access through unchecked
 holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
 and the compiler diagnostics under "Conformances" are the evidence for Sendable availability.
