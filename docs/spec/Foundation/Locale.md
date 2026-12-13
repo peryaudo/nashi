@@ -398,6 +398,14 @@ Further questions
 - U36. `nslocale_language_identifier_scripts_by_region`: `languageIdentifier` and `scriptCode`
   of `NSLocale` for the same languages in underscore form, with some hyphen forms: the same
   question as U35, and whether the separator changes the script code outside U31's inputs.
+- U37. `canonical_legacy_further_combinations`: both canonicalizers of `Locale` and `NSLocale`
+  for `sh` with a script and the region `CS`, `no` with `Latn` or `Cyrl` in hyphen form, `id`
+  with `Latn` and a region, and `iw`, `tl`, `jw` and `mo` with further script and region
+  combinations: whether an alias replacement, and keeping or dropping the script, extend to
+  these combinations.
+- U38. `nslocale_legacy_further_combinations`: `localeIdentifier`, `languageIdentifier`,
+  `languageCode`, `scriptCode` and `regionCode` of `NSLocale` for the inputs of U37: whether
+  the object replaces the same aliases and leaves out the same scripts as the canonicalizers.
 
 ### Answers used by the implementation
 
@@ -565,9 +573,8 @@ All probe names in this section are under `Foundation/Locale`.
 ## Not probed
 
 - The full set of legacy language and region aliases used by the canonicalizers, and script
-  elision for every language and region. Inputs that would extend U30 to U36 include
-  `sh-Cyrl-CS`, `no-Latn-NO`, and `id-Latn-SG` in both canonicalizers and as an
-  `NSLocale`.
+  elision for every language and region: no page gives a range that would bound the inputs.
+  U30 to U38 sample combinations; an input outside them would extend the coverage.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
