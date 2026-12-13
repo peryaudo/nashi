@@ -291,7 +291,7 @@ what each asks for:
 | Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
 | A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
-At `main` `7acd407ad` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
+At `main` `394d81563` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
 name neither a package type declaration key nor such a relaunch. Both `harness/` items have
 to be planned before another pass over this area can close their findings. Until then, the
 public probes that record the classification of a directory with an extension (the
