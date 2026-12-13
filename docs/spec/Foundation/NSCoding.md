@@ -13,6 +13,9 @@ in the branch's file are described under [Target dependencies](#target-dependenc
 The same request made again asks for no further change: a diff against the merge
 base shows the ten as added by the branch only because main added them after that
 base, and their text is already main's.
+At main `5dcfb165c` the ten blocks are again byte for byte main's, and a trial
+merge (`git merge-tree`) reports no conflict in `api-docs/Foundation.json`. It
+does report conflicts in other files, so it does not show that the branch lands.
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding`), for the abstract class `NSCoder`
