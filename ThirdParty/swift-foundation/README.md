@@ -552,3 +552,10 @@ Remove zero padding from the decimal PID field. The refreshed `g2_contains_pid`
 and `g2_shape` goldens record an exact match with the decimal PID text.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
+
+### `operating-system-version-fixed-layout`
+
+Declare the fixed layout of `OperatingSystemVersion` so clients can lower local
+values as bitwise-copyable across the library evolution boundary.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
