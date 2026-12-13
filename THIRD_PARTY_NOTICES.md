@@ -172,6 +172,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Calendar/CalendarBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/Calendar.swift`)
 - `Sources/Foundation/Calendar/Internationalization/CalendarEngine.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`)
 - `Sources/Foundation/DateComponents/DateComponentsBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Calendar/DateComponents.swift`)
+- `Sources/Foundation/Calendar/NSCalendar.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationInternationalization/Calendar/Calendar_ObjC.swift`, `Sources/FoundationEssentials/Calendar/Calendar.swift`)
 - `Sources/Foundation/Coding/NSKeyedArchiver.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb`), `swiftlang/swift-foundation` (`Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`)
 - `Sources/Foundation/Decimal/DecimalBridging.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift`)
 - `Sources/Foundation/Dictionary/NSDictionary.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/DictionaryBridging.swift`)
