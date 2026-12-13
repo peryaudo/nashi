@@ -603,15 +603,13 @@ additional suffix probes brought the public suite to 254 probes. The supplied fl
 `Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The previous implementer's target
 run reported the same verdict. Each trap reported
 `unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"`.
-The latest supplied flow run exited 2 and reported
-`Foundation/FileManager: public 246/255 PASS (1 FAIL, 8 TRAP)`.
-The eight package-enumeration traps include `enumerator_url_package_metadata`.
-The new failure, `resource_values_is_package_key`, is a target build error. The
-probe calls `URL.resourceValues(forKeys:)`, `URLResourceKey.isPackageKey`, and
-`URLResourceValues.isPackage`, which the Foundation API inventory does not list.
-The URL resource-value API inventory and target support are prerequisites for
-running that probe on Nashi.
-The subsequent supplied target run exited 2 and reported
-`Foundation/FileManager: public 247/264 PASS (9 FAIL, 8 TRAP)` with the resource-value
-goldens recorded. The target now has the package resource declarations and shares the
-system registry between URL resource reads and package-skipping enumeration.
+The next supplied flow run reported `Foundation/FileManager: public 246/255 PASS
+(1 FAIL, 8 TRAP)`. The new failure was a target build error in
+`resource_values_is_package_key`, which needed the URL resource-value declarations.
+After the resource-value goldens were recorded, the supplied target run reported
+`Foundation/FileManager: public 247/264 PASS (9 FAIL, 8 TRAP)`.
+
+The target now has the package resource declarations and shares the system package
+registry between URL resource reads and package-skipping enumeration. The supplied
+`make conform FILTER=Foundation/FileManager` run exited 0 and reported
+`Foundation/FileManager: public 264/264 PASS` against the Nashi target build.
