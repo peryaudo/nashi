@@ -111,7 +111,10 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         [object setNilValueForKey:key];
         return;
     }
-    if ([value isKindOfClass:[NSString class]]) value = _NashiKeyNumber(value, *type);
+    if ([value isKindOfClass:[NSString class]]) {
+        // T4, S3. NSString must use boolValue even where BOOL is a signed char.
+        value = _NashiKeyNumber(value, *type == @encode(BOOL)[0] ? 'B' : *type);
+    }
 #define WRITE(T, v) do { \
     if (ivar) *(T *)address(object, ivar) = (v); \
     else ((void (*)(id, SEL, T))method_getImplementation(method))(object, method_getName(method), (v)); \

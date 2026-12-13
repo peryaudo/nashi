@@ -46,7 +46,8 @@ typedef NSString *NSKeyValueOperator __attribute__((swift_newtype(enum)));
 - (void)setNilValueForKey:(nonnull NSString *)key;
 
 - (nonnull NSDictionary<NSString *, id> *)dictionaryWithValuesForKeys:(nonnull NSArray<NSString *> *)keys;
-- (void)setValuesForKeysWithDictionary:(nonnull NSDictionary<NSString *, id> *)keyedValues;
+- (void)setValuesForKeysWithDictionary:(nonnull NSDictionary<NSString *, id> *)keyedValues
+    __attribute__((swift_name("setValuesForKeys(_:)")));
 
 @end
 

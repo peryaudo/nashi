@@ -363,9 +363,15 @@ Earlier areas’ goldens send keys to the root class's getter:
   uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length. D5. The batch setter uses the dictionary's enumeration order.
-- O11. Test the average's class, fractional sums, large integers, NaN and both infinities.
-  For now both operations accumulate as Decimal and use NSNumber's decimal conversion
-  (nonfinite inputs become decimal NaN). Test O12 with an empty minimum and equal extrema.
+- S3. Compare `@objc` Bool and Int8 setters with strings "YES" and "42" and the number
+  256. On the x86_64 Nashi target both setters have argument encoding `c`. For strings
+  the implementation uses `boolValue` for that encoding per T4 and S3. For numbers it
+  preserves the signed byte delivered to the setter.
+- O11. Test the average's class, fractional sums, large integers, NaN, both infinities,
+  `Double.greatestFiniteMagnitude` and `Double.leastNonzeroMagnitude`. For now both
+  operations accumulate as Decimal and use NSNumber's decimal conversion (nonfinite
+  inputs and unrepresentable exponents become decimal NaN). Test O12 with an empty
+  minimum and equal extrema.
 - O13–O15. Check distinct order with collisions and repeated runs. The array uses NSSet
   enumeration. Check the actual elements for a nil leaf in an object union and separately
   exercise nil in distinct and nested unions. Only the ordinary object union has a count
