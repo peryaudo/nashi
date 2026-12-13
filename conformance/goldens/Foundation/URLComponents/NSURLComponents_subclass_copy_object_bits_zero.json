@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_object_bits_zero",
+  "records": [
+    {
+      "key": "optionalReferenceBitsAreZero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2992a6ce2876224c22ea1b45f4fc244e1c7b0ba8089f0d0f9e9a366ac772ceba"
+}

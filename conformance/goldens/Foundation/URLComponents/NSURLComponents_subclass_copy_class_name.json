@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_class_name",
+  "records": [
+    {
+      "key": "copyClassName",
+      "kind": "value",
+      "value": "NSNull"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef6a0d1132f725466236dfb0ef056bfb1a2f0dc6489fa09dcf8c76d78849b6c9"
+}
