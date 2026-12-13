@@ -347,6 +347,14 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   zone identifier or the zone's description, whether that depends on the initializer, and whether
   an explicit DateComponents zone changes it
   (`datecomponents_description_zero_offset_calendar`).
+- U45. `localizedName(for:locale:)` for every style, with `en_GB`, `fr_FR`, `ja_JP` and nil, of
+  `Antarctica/Troll`, `Europe/Dublin`, `Europe/Guernsey`, `Europe/Isle_of_Man`, `Europe/Jersey`,
+  `Europe/London`, `Europe/Belfast`, `Eire` and `GB` (nil zone recorded as not known). Settles
+  which of the zones that can be in Greenwich Mean Time give a short name in the standard style
+  (`names_greenwich_standard_zones`).
+- U46. Whether a `switch` over `NameStyle` that lists the six cases builds without a default, and
+  with only `@unknown default` (`compile_switch_NameStyle_without_default`,
+  `compile_switch_NameStyle_unknown_default`).
 
 ## Not probed
 
@@ -538,7 +546,8 @@ Only what the cited goldens record (R70); everything else is open above.
   the American English short names matching the oracle's pinned locale. In the named-zone
   standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
   uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
-  `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
+  `names_en_gb_ja_jp`, and `names_fr_fr_de_de`. Those goldens show it for London only; U45 is
+  open for the other zones.
 - Calendar descriptions use the stored time zone's description, including in
   DateComponents (U42, U44). On the target, assigning an equal zone to a Calendar
   leaves its stored representation in place. A probe that sets the process default zone
