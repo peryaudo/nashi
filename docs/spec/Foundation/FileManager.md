@@ -1533,3 +1533,12 @@ enumeration probes and four direct resource-value probes. The shared
 compile-failure record lock could not be opened. Both TypeIndex entries
 match main in field order and values, and the target list includes
 `Foundation/FileManager` once.
+
+The public judge at `c5497c7b3` exited with status 2 and reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
+probes and five direct resource-value probes trapped at
+`URLResourceValues.isPackage`. The judge could not open the shared
+compile-failure record lock. Both TypeIndex entries match `main` at
+`f92c5468a` in field order and values, and the target area is listed once.
+The observed suffixes still require a source for the system package type
+declarations described under "Package classification".
