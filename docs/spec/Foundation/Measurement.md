@@ -951,6 +951,17 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   a Swift subclass that declares `init(coder:)` would also have to declare `NSNumber`'s literal
   initializers. It also gives its own `encodeWithCoder:` and value accessors, so it does not
   rely on inherited primitives.
+- U12 Which classes the override requirement of "Ended the process" reaches, over the Foundation
+  secure-coding classes not settled by U8 and U11. The candidate rule: it does not apply when
+  `classForKeyedArchiver` (which follows the public `classForCoder`) replaces the subclass with
+  another class. Each probe makes a runtime subclass with its own `initWithCoder:` and an
+  `encodeWithCoder:` that writes nothing, and records the inherited `supportsSecureCoding`,
+  whether the archiver class is the subclass or the superclass, and whether a secure archive is
+  created: `NSDate`, `NSValue`, `NSURL`, `NSOrderedSet`, `NSAttributedString`, `NSUUID`,
+  `NSError` and `NSMeasurement` (`secure_family_*_own_coder`). Two controls separate the rule
+  from membership of a class cluster: a subclass of an app's class that names its superclass as
+  `classForCoder` (`secure_replaced_class_custom`), and an `NSData` subclass that names itself
+  (`secure_kept_class_cluster`).
 
 #### P: the predefined units
 
@@ -1071,7 +1082,9 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
 - Precondition: the class of an object given to a secure archiver, when it is a subclass of a
   secure-coding class and has a distinct `initWithCoder:` implementation in the Objective-C runtime,
   must override `supportsSecureCoding` itself. The class cluster families tested in U8 and
-  U11 accept an inherited true declaration even with a distinct initializer. The two
+  U11 accept an inherited true declaration even with a distinct initializer; which other
+  classes do, and whether a replaced archiver class is what decides it, is open until U12 is
+  answered. The two
   runtime-created subclasses in U5 shared both method implementations with their superclass
   and archived successfully.
 - One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
