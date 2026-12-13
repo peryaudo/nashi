@@ -669,12 +669,15 @@ check("\u{3042}a".maximumLengthOfBytes(using: .japaneseEUC) == 6 && "".maximumLe
 
 // E15: separate the BMP and supplementary scalars so the output locates each substitution.
 let mixedJapanese = "\u{E9}\u{3042}\u{1F600}\u{30A2}"
+let japaneseSlice = ("前" + mixedJapanese + "後").dropFirst().dropLast()
 for (encoding, expected) in [
     (String.Encoding.japaneseEUC, Data([0x3F, 0xA4, 0xA2, 0x3F, 0x3F, 0xA5, 0xA2])),
     (.shiftJIS, Data([0x3F, 0x82, 0xA0, 0x3F, 0x3F, 0x83, 0x41]))
 ] {
     check(mixedJapanese.data(using: encoding) == nil, "strict conversion of mixed text in \(encoding)")
     check(mixedJapanese.data(using: encoding, allowLossyConversion: true) == expected, "lossy substitutions in \(encoding)")
+    check(japaneseSlice.data(using: encoding) == nil, "strict conversion of a slice in \(encoding)")
+    check(japaneseSlice.data(using: encoding, allowLossyConversion: true) == expected, "lossy substitutions inside a slice in \(encoding)")
 }
 
 // String.md E15 and X13: a trail that also reads as ASCII belongs to the preceding lead.
@@ -691,6 +694,16 @@ for (identifier, folded) in [("trv_TW", "\u{131}"), ("azb_IR", "\u{131}"), ("tk"
     check(capitalI.compare(folded, options: .caseInsensitive, locale: locale) == .orderedSame, "comparing I in \(identifier)")
     let match = capitalI.range(of: folded, options: .caseInsensitive, locale: locale)
     check(match == capitalI.startIndex..<capitalI.endIndex, "finding folded I in \(identifier)")
+}
+
+// E18: a match for both forms of I must include the combining dot and keep the slice's indices.
+let dottedSlice = "😀II\u{307}!".dropFirst().dropLast()
+for identifier in ["trv_TW", "azb_IR"] {
+    let locale = Locale(identifier: identifier)
+    let expected = "\u{131}i"
+    check(dottedSlice.folding(options: .caseInsensitive, locale: locale) == expected, "folding both forms of I in \(identifier)")
+    check(dottedSlice.range(of: expected, options: .caseInsensitive, locale: locale) == dottedSlice.startIndex..<dottedSlice.endIndex,
+          "matching both forms of I in \(identifier)")
 }
 
 // String.md X5: the unaccented side must not get ahead while the other

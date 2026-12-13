@@ -286,44 +286,48 @@ Format initializers [fmt], [fmtArgs], [fmtLoc], [fmtLocArgs], [fmtSpec]
 Each item is followed by the public probes that record it.
 
 `capitalized`
-- Which punctuation starts a new word after all (apostrophe, hyphen, period, underscore, slash,
-  brackets): `capitalized_punctuation`.
-- Letters after digits, and Unicode spaces other than space and tab: `capitalized_digits`,
-  `capitalized_unicode_spaces`.
-- Title case against upper case for digraphs, and the expansion of sharp s:
-  `capitalized_non_ascii`.
-- A `Substring` that begins inside a word: `capitalized_substring`.
+- The simulator splits more words than [cap] suggests. It gives `Well-Known`, `A.B`,
+  `Foo_Bar`, `Either/Or` and `(Inside) [Bracket]`, but `It's O'neil`
+  (`capitalized_punctuation`). Digits also start a new run (`3Rd Place`, `A1B C2D`
+  in `capitalized_digits`). U+00A0, U+2028 and U+3000 separate words
+  (`capitalized_unicode_spaces`).
+- Initial ß becomes `Ss`. U+01C6 becomes U+01C5 while initial U+01C4 stays U+01C4
+  (`capitalized_non_ascii`). The slice in `capitalized_substring` gives `Llo World`.
 
 `components(separatedBy:)`
-- An empty receiver, an empty separator string, an empty set: `components_string_empty_receiver`,
-  `components_string_empty_separator`, `components_set_empty_string`, `components_set_empty_set`.
-- Overlapping occurrences of the separator: `components_string_overlapping`,
-  `components_string_odd_overlap`.
-- Whether the string separator matches by canonical equivalence, and whether it matches the
-  base letter of a combining sequence: `components_string_canonical`,
-  `components_string_partial_grapheme`.
-- Whether the set form splits a base letter from its combining mark, and how it treats a scalar
-  outside the BMP and CR LF: `components_set_combining`, `components_set_non_bmp`,
-  `components_set_non_bmp_only`, `components_set_crlf`.
+- An empty receiver gives one empty piece, and an empty separator or set leaves one
+  piece containing the receiver (`components_string_empty_receiver`,
+  `components_set_empty_string`, `components_string_empty_separator`, `components_set_empty_set`).
+- Matches proceed from the left without overlap. Splitting `aaaaa` on `aa` leaves two
+  empty pieces and `a`. Splitting `ababa` on `aba` leaves an empty piece and `ba`
+  (`components_string_overlapping`, `components_string_odd_overlap`).
+- A decomposed separator matches precomposed é (`components_string_canonical`).
+  A string separator misses the base alone (`components_string_partial_grapheme`).
+  A character set splits there, leaving the mark in the next piece (`components_set_combining`).
+- The set distinguishes U+1F600 from U+1F601 (`components_set_non_bmp`). Two U+1F680
+  separators give three empty pieces (`components_set_non_bmp_only`). CR LF leaves
+  an empty piece between the two breaks (`components_set_crlf`).
 
 `trimmingCharacters(in:)`
-- Which characters `whitespacesAndNewlines` trims (no-break, ideographic, and zero-width
-  spaces, U+FEFF, U+180E): `trimming_unicode_spaces`.
-- Whether a base letter in the set is trimmed away from its combining mark, and whether a
-  precomposed letter matches its base: `trimming_combining`.
-- Scalars outside the BMP: `trimming_non_bmp`.
+- `whitespacesAndNewlines` trims U+00A0, U+2003, U+3000 and U+200B from the edges,
+  stopping at U+FEFF and U+180E (`trimming_unicode_spaces`).
+- Trimming the base leaves the combining mark and preserves precomposed é
+  (`trimming_combining`). Trimming U+1F600 keeps the interior U+1F600 and adjacent
+  U+1F601 (`trimming_non_bmp`).
 
 `replacingOccurrences(of:with:options:range:)`
-- An empty target: `replacing_empty_target`.
-- Overlapping occurrences, and from which end they are paired under `backwards`:
-  `replacing_overlapping`, `replacing_backwards`, `replacing_backwards_odd`.
-- Whether inserted text is searched again: `replacing_no_rescan`.
 - With default options either half of CR LF can match independently. For `a\r\nb`,
   `replacing_crlf_cr` gives `a|\nb` and `replacing_crlf_lf` gives `a\r|b`. When the target
   is the whole pair, `replacing_crlf_crlf_in_crcrlf` turns `\r\r\nb` into `\r|b`, leaving
   the first CR intact.
-- What `anchored` means for "every occurrence": `replacing_anchored`,
-  `replacing_anchored_backwards`.
+- An empty target leaves `abc` unchanged (`replacing_empty_target`). Matches consume
+  pairs from the selected end, giving `bba` forwards and `abb` backwards
+  (`replacing_overlapping`, `replacing_backwards`), and `xy` for `xx` replaced by `y`
+  backwards in `xxx` (`replacing_backwards_odd`).
+- Insertions are not rescanned (`replacing_no_rescan` gives `aabaa`). Anchored
+  replacement continues across adjacent matches from the chosen end. Both directions
+  give `XX` on `abab` and leave the text alone when that end fails to match
+  (`replacing_anchored`, `replacing_anchored_backwards`).
 - A match must fit entirely inside the range. Searching the first five units of
   `abcabc` for `abc` replaces only the first occurrence, giving `#abc`. An empty range
   leaves the receiver unchanged (`replacing_range_boundary`).
@@ -339,19 +343,16 @@ Each item is followed by the public probes that record it.
   yielding `aX cb`. The supplied range anchors `^a` on the last two letters of `baa`
   and `a$` on the first two of `aab` in `replacing_regex_range_caret` (`bXa`) and
   `replacing_regex_range_dollar` (`aXb`).
-- `replacing_regex_word_boundary` records `\b` at word start and end around ASCII punctuation
-  (`ab, cd-ef`), around a non-ASCII letter (`été x`) and around an apostrophe (`it's`); the
-  oracle's golden decides where the boundaries fall.
+- `replacing_regex_word_boundary` records `*b, *d-*f` and `a*, c*-e*` for replacement
+  at the start and end of words, and `|été| |x|` and `|it|'|s|` for insertion at `\b`.
 - With `(a)` matching `a`, `replacing_regex_template_two_digit_group` records `a0` for
   `$10` and `replacing_regex_template_absent_group` records `[]` for `[$2]`.
   `replacing_regex_template_backslash_dollar` records literal `$1` for `\$1`, and
   `replacing_regex_template_backslash_letter` records `n\` for `\n\\`.
-- Whether `$0` and backslashes in the replacement are literal without `regularExpression`:
-  `replacing_template_literal_without_regex`.
-- In `replacing_canonical` the decomposed target `e\u{301}` matches the precomposed
-  `é` in `café` by default, yielding `cafE`. With `literal` the text stays unchanged.
-  In `replacing_partial_grapheme` a search for `e` in `e\u{301}e` replaces only the final
-  `e`, giving `e\u{301}o`.
+- Without `regularExpression`, `$0\1` is inserted verbatim
+  (`replacing_template_literal_without_regex`). The decomposed target matches é
+  except with `literal` (`replacing_canonical`). Replacing `e` changes only the
+  final letter in `e\u{301}e` (`replacing_partial_grapheme`).
 
 `replacingCharacters(in:with:)`
 - Replacement affects only the selected scalars. Replacing the base leaves U+0301 in place
@@ -359,20 +360,22 @@ Each item is followed by the public probes that record it.
   and removing the final U+0323 keeps the base (`replacingCharacters_remove_trailing_mark`).
   In `"pe\u{301}r"`, removing the accent yields `"per"` and replacing it with U+0300 leaves
   separate U+0065 and U+0300 (`replacingCharacters_remove_leading_mark`).
-- Range expressions other than `Range`: `replacingCharacters_closed_range`,
-  `replacingCharacters_partial_ranges`.
-- Indices of the base string used on a `Substring`: `replacingCharacters_substring_receiver`.
+- A closed range gives `aXd` (`replacingCharacters_closed_range`). The partial
+  ranges up to, from and through the selected index give `Xcd`, `abX` and `Xd`
+  (`replacingCharacters_partial_ranges`). Base indices work on a slice, giving
+  `3_67` (`replacingCharacters_substring_receiver`).
 
 `range(of:options:range:locale:)`
-- An empty search string in an empty receiver: `range_empty_search`.
-- Whether a search string matches part of a grapheme cluster (the base of a combining sequence,
-  a combining mark alone, one person of a ZWJ sequence), with and without `literal`:
-  `range_partial_grapheme`, `range_zwj_sequence`.
-- `regularExpression` with `backwards`, and an expression that matches the empty string:
-  `range_regex_backwards`, `range_regex_empty_match`.
-- Whether `numeric` changes a search (the page says it does not apply): `range_numeric_option`.
-- `diacriticInsensitive` and `widthInsensitive` in a search, which [range] does not list:
-  `range_diacritic_insensitive`, `range_width_insensitive`.
+- An empty search gives nil even in an empty receiver (`range_empty_search`).
+- The base, the combining mark alone and the first person of a ZWJ sequence
+  all miss by default. With `literal` the base matches `0..<1` and the first
+  person `0..<2` (`range_partial_grapheme`, `range_zwj_sequence`).
+- Regex search with `backwards` still finds the first digit run at `1..<2`
+  (`range_regex_backwards`). An empty match gives `0..<0` (`range_regex_empty_match`).
+- With `numeric`, `7` matches `6..<7` in `file007` and `file7` misses (`range_numeric_option`).
+- Two options omitted by [range] change a miss into a match. `diacriticInsensitive`
+  finds `naive` in `naïve` at `0..<5` (`range_diacritic_insensitive`), and
+  `widthInsensitive` finds `AB` in `xＡＢy` at `1..<3` (`range_width_insensitive`).
 - Both nil and `en_US` miss dotless i in `DIYARBAKIR` and plain i in `İZMİR`
   (`range_locale_turkish`, `range_locale_turkish_capital_dot`, E7 and E18).
 - With `caseInsensitive`, a search for U+0131 in `I` finds UTF-16 range `0..<1` for `tr`,
@@ -381,69 +384,81 @@ Each item is followed by the public probes that record it.
   for `a` in `3..<3` also gives nil (`range_search_range_excludes`).
 
 `rangeOfCharacter(from:options:range:)`
-- The length of the range for a scalar outside the BMP: `rangeOfCharacter_non_bmp`.
-- Whether the range of a matched base letter includes its combining mark, and whether a mark
-  alone can be found: `rangeOfCharacter_decomposed_base`.
-- An empty set and an empty receiver: `rangeOfCharacter_empty_set`,
-  `rangeOfCharacter_empty_string`.
+- A supplementary scalar occupies two units (`2..<4` in `rangeOfCharacter_non_bmp`).
+  The base and the mark match separately at `1..<2` and `2..<3`
+  (`rangeOfCharacter_decomposed_base`). An empty set or receiver gives nil
+  (`rangeOfCharacter_empty_set`, `rangeOfCharacter_empty_string`).
 
 `padding(toLength:withPad:startingAt:)`
-- The unit of the length (UTF-16 code units or characters): `padding_counts_utf16`.
-- A cut inside a combining sequence or a surrogate pair: `padding_truncate_combining`,
-  `padding_truncate_surrogate`.
-- A start index at the last position of the pad string: `padding_multi_character_pad`.
+- Length counts UTF-16 units. The emoji and decomposed é each take two
+  (`padding_counts_utf16`). Cutting after the base leaves `e` (`padding_truncate_combining`).
+  A cut surrogate becomes U+FFFD (`padding_truncate_surrogate`).
+- Starting at the last position of `xyz` gives `abzxyzx` (`padding_multi_character_pad`).
 
 `addingPercentEncoding(withAllowedCharacters:)`
-- The case of the hexadecimal digits: `percent_add_utf8`.
-- Whether the receiver is normalized first: `percent_add_no_normalization`.
-- What each of the six predefined URL sets allows (query, path, host, fragment, user,
-  password): `percent_add_query`, `percent_add_path`, `percent_add_host`,
-  `percent_add_fragment_set`, `percent_add_user_set`, `percent_add_password_set`.
-- Control characters and U+0000: `percent_add_control_characters`.
-- When the result is `nil`: not reachable from a Swift string, see "Not probed".
+- Escapes use uppercase hex (`percent_add_utf8`). Decomposed é gives `%65%CC%81`
+  and precomposed é `%C3%A9` with an empty set (`percent_add_no_normalization`).
+- Query and fragment keep `/` and `?` and escape `#` (`percent_add_query`,
+  `percent_add_fragment_set`). Path keeps `;` and escapes `?` and `#`. Host escapes
+  `:` and `/` (`percent_add_path`, `percent_add_host`, E4). User and password escape
+  `:`, `@`, `/` and `?` (`percent_add_user_set`, `percent_add_password_set`).
+- NUL, LF and DEL give `%00`, `%0A` and `%7F` (`percent_add_control_characters`).
+  See “Not probed” for nil.
 
 `removingPercentEncoding`
-- Which sequences are invalid: non-hexadecimal digits, a cut-off escape, a lone percent sign,
-  bytes that are not UTF-8: `percent_remove_invalid_hex`, `percent_remove_truncated`,
-  `percent_remove_invalid_utf8`.
-- Lowercase hexadecimal digits, a plus sign, `%00`, text that is already outside ASCII, and
-  whether decoding runs once: `percent_remove_lowercase_hex`, `percent_remove_plus`,
-  `percent_remove_nul`, `percent_remove_non_ascii_kept`, `percent_remove_single_pass`.
+- Non-hex digits, incomplete escapes including a lone percent sign, a lone high
+  byte and a truncated UTF-8 sequence give nil (`percent_remove_invalid_hex`,
+  `percent_remove_truncated`, `percent_remove_invalid_utf8`).
+- Lowercase hex works (`percent_remove_lowercase_hex`). Plus stays plus, `%00`
+  gives U+0000 and existing é and U+1F600 survive (`percent_remove_plus`,
+  `percent_remove_nul`, `percent_remove_non_ascii_kept`). Decoding stops after
+  one pass with `%41` (`percent_remove_single_pass`).
 
 `data(using:allowLossyConversion:)`
-- Which byte order `utf16` and `utf32` write and whether both carry a mark; whether the
-  explicit-endian encodings carry none: `data_utf16_byte_order_mark`,
-  `data_utf16_explicit_endianness`, `data_utf32`.
-- The empty string in an encoding with a mark: `data_empty`.
-- What lossy conversion writes for an accented letter, a character with no near equivalent, a
-  scalar outside the BMP (one substitute or two), and a combining sequence: `data_ascii_lossy`,
-  `data_ascii_lossy_non_bmp`, `data_ascii_lossy_decomposed`.
+- UTF-16 and UTF-32 write little-endian data with a leading mark. Explicit byte
+  orders omit it (`data_utf16_byte_order_mark`, `data_utf16_explicit_endianness`,
+  `data_utf32`). For empty input UTF-16 and UTF-32 still write their marks while
+  UTF-8 and ASCII write no bytes (`data_empty`).
+- Lossy ASCII writes one byte FF for each of é, U+4E2D and U+1F600
+  (`data_ascii_lossy`, `data_ascii_lossy_non_bmp`). Decomposed é gives 65 FF
+  (`data_ascii_lossy_decomposed`). In particular the accented letter in the
+  probe receives a substitution, unlike the example in [data].
+- Both Japanese encodings write one 3F for é between ASCII letters or kana
+  and two for U+1F600 between ASCII letters (`data_lossy_euc_jp`,
+  `data_lossy_shift_jis`, E15).
 - Lossy ISO Latin 1 substitutes `?` even for an accented letter outside the encoding
   (`data_iso_latin1_lossy`, E6).
 - Strict `data(using: .nonLossyASCII)` returns nil for `"a\u{E9}\u{3042}"`
   (`data_non_lossy_ascii`). This differs from convertibility (X2).
-- Whether `unicode` is the same encoding as `utf16`: `data_unicode_same_as_utf16`.
-- Whether UTF-8 output is normalized: `data_utf8_no_normalization`.
+- `unicode` and `utf16` have equal raw values and produce equal data
+  (`data_unicode_same_as_utf16`). UTF-8 preserves both spellings of é
+  (`65 CC 81` and `C3 A9` in `data_utf8_no_normalization`).
 
 `init(data:encoding:)`, `init(bytes:encoding:)`
-- Empty data: `init_data_empty`, `init_bytes_empty`.
-- `utf16` without a byte order mark, and with either mark: `init_data_utf16_no_mark`,
-  `init_data_utf16_byte_order_mark`, `init_bytes_utf16_byte_order_mark`.
-- Whether an explicit-endian encoding keeps a leading mark as a character, and whether UTF-8
-  keeps its signature: `init_data_utf16_explicit_keeps_mark`, `init_data_utf8_byte_order_mark`.
-- An odd number of bytes and a lone surrogate in UTF-16: `init_data_utf16_odd_length`,
-  `init_data_utf16_lone_surrogate`.
-- Which UTF-8 sequences are refused (truncated, overlong, surrogate, above U+10FFFF):
-  `init_data_utf8_malformed`, `init_data_invalid_utf8`, `init_bytes_invalid`.
-- A byte above 0x7F as ASCII, every byte as Latin-1, and a byte Windows-1252 leaves undefined:
-  `init_data_ascii_high_bit`, `init_data_latin1`, `init_data_windows_1252`.
-- A zero byte in `init(data:encoding:)`: `init_data_embedded_nul`.
+- Empty UTF-8 data or bytes, and empty UTF-16 and ASCII data, give the empty
+  string (`init_data_empty`, `init_bytes_empty`).
+- Unmarked UTF-16 reads `00 41` as U+0041 and `41 00` as U+4100
+  (`init_data_utf16_no_mark`). Both byte order marks select the order and
+  disappear (`init_data_utf16_byte_order_mark`, `init_bytes_utf16_byte_order_mark`).
+  Explicit little-endian UTF-16 keeps U+FEFF (`init_data_utf16_explicit_keeps_mark`).
+  UTF-8 consumes its signature (`init_data_utf8_byte_order_mark`).
+- Little-endian UTF-16 drops the final byte of `41 00 42` but rejects a high
+  surrogate followed by A (`init_data_utf16_odd_length`, `init_data_utf16_lone_surrogate`).
+- Truncated, overlong, surrogate and out-of-range UTF-8 sequences, a lone high
+  byte and a stray continuation give nil (`init_data_utf8_malformed`,
+  `init_data_invalid_utf8`, `init_bytes_invalid`).
+- ASCII rejects `61 C3` (`init_data_ascii_high_bit`). Latin-1 maps `41 80 E9 FF`
+  to scalars of the same values (`init_data_latin1`). Windows-1252 maps
+  `80 93 E9` to U+20AC U+201C U+00E9 and rejects `81` (`init_data_windows_1252`).
+  An embedded NUL survives between `a` and `b` (`init_data_embedded_nul`).
 
 `lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`, `canBeConverted(to:)`
-- The value of the estimate, whether it depends on the content, and what it is for a receiver
-  the encoding cannot hold: `maximumLengthOfBytes_utf8`, `maximumLengthOfBytes_utf16`,
-  `maximumLengthOfBytes_utf32`, `maximumLengthOfBytes_single_byte`,
-  `maximumLengthOfBytes_content_independent`, `maximumLengthOfBytes_unconvertible`.
+- For `abc` the maxima are 9, 6 and 12 for UTF-8, UTF-16 and UTF-32, and 3 for
+  ASCII and Latin-1 (`maximumLengthOfBytes_utf8`, `maximumLengthOfBytes_utf16`,
+  `maximumLengthOfBytes_utf32`, `maximumLengthOfBytes_single_byte`). UTF-8 gives
+  9 for both the ASCII and CJK samples and 6 for the supplementary scalar
+  (`maximumLengthOfBytes_content_independent`). ASCII gives 2 for two
+  unencodable kana (`maximumLengthOfBytes_unconvertible`).
 - `"e\u{301}"` converts to ISO Latin 1 in one byte and cannot convert to ASCII
   (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`).
 - `"\u{3042}\u{1F600}"` is convertible to non-lossy ASCII
@@ -451,66 +466,77 @@ Each item is followed by the public probes that record it.
   for the ASCII inputs of `maximumLengthOfBytes_every_encoding` (X2).
 
 `caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`
-- The order without options and without a locale (by code unit, or a collation in which
-  lowercase and uppercase interleave), also for digits and punctuation: `compare_case_order`,
-  `compare_case_order_other`.
-- Whether sharp s equals "ss", and whether canonically equivalent strings are equal, without
-  case: `caseInsensitiveCompare_sharp_s`, `caseInsensitiveCompare_canonical`.
-- `numeric` with leading zeros, signs, decimal points, and numbers beyond 64 bits:
-  `compare_numeric_leading_zeros`, `compare_numeric_signs_and_points`, `compare_numeric_large`.
-- `diacriticInsensitive`, `widthInsensitive`, and `forcedOrdering`, which [cmp] does not list:
-  `compare_diacritic_insensitive`, `compare_width_insensitive`, `compare_forced_ordering`.
-- An empty range: `compare_range_empty`.
+- With no options or locale, `a` follows `A` and `B`, `1` precedes `a`, and
+  underscore follows `A` (`compare_case_order`). Both `Z` and space precede `a`
+  (`compare_case_order_other`).
+- `caseInsensitiveCompare` equates `straße` with `STRASSE` and é with E followed
+  by U+0301 (`caseInsensitiveCompare_sharp_s`, `caseInsensitiveCompare_canonical`).
+- `numeric` ignores leading zeros including within text (`compare_numeric_leading_zeros`).
+  `-2` follows `-1` and `1.5` precedes `1.10` (`compare_numeric_signs_and_points`).
+  Both comparisons beyond 64 bits give ascending order (`compare_numeric_large`).
+- Three options omitted by [cmp] affect the result. `résumé` follows `resume` and
+  `Ａ１` follows `A1` by default. Ignoring diacritics and width respectively gives
+  equality (`compare_diacritic_insensitive`, `compare_width_insensitive`).
+  `forcedOrdering` breaks the case-insensitive tie by putting `aaa` after `AAA`
+  (`compare_forced_ordering`).
+- An empty range equals the empty string and precedes a letter (`compare_range_empty`).
 - With `caseInsensitive`, `I` compares equal to U+0131 for `tr`, `trv_TW`, `azb_IR` and `az`,
   and sorts before it for `tk` and `en_US` (`compare_locale_turkic_codes`, E18).
 - Without a locale, ä sorts after z as it does in Swedish (`compare_locale`, E7).
-- A scalar outside the BMP against a BMP character above the surrogates: `compare_non_bmp`.
+- U+1F600 follows U+FFFD by default and U+FF5E with `literal` (`compare_non_bmp`).
 
 `commonPrefix(with:options:)`
-- Whether a prefix can end inside a grapheme cluster or a surrogate pair:
-  `commonPrefix_partial_grapheme`, `commonPrefix_shared_high_surrogate`.
-- `literal` on canonically equivalent prefixes: `commonPrefix_literal`.
+- The prefix of `e\u{301}x` and `ex` is empty by default and `e` with `literal`
+  (`commonPrefix_partial_grapheme`). A shared high surrogate gives an empty
+  prefix (`commonPrefix_shared_high_surrogate`).
+- `literal` stops at `M` before decomposed and precomposed ä (`commonPrefix_literal`).
 
 `folding(options:locale:)`
-- No options (identity, or a normalization): `folding_no_options`.
-- The direction of width folding for half-width katakana and the ideographic space:
-  `folding_width`.
-- Sharp s and final sigma under case folding: `folding_sharp_s`, `folding_final_sigma`.
-- Diacritics outside Latin, and whether removing them keeps the case:
-  `folding_diacritic_non_latin`, `folding_diacritic_keeps_case`.
-- Options other than the three documented ones: `folding_other_options_ignored`.
+- With no options `MiXed` and both scalar spellings of é survive unchanged
+  (`folding_no_options`). Together `numeric`, `backwards`, `anchored` and
+  `literal` leave `File10 ABC` intact (`folding_other_options_ignored`).
+- Width folding maps `Ａｂ１` to `Ab1` and U+FF76 to U+30AB, keeping U+3000
+  (`folding_width`).
+- Case folding maps `Straße` to `strasse` and both word-final Σ and ς to σ
+  (`folding_sharp_s`, `folding_final_sigma`).
+- Diacritic folding maps U+0419 to U+0418 and U+03AC to U+03B1 while preserving
+  U+3069 (`folding_diacritic_non_latin`). `Éé` gives `Ee` (`folding_diacritic_keeps_case`).
 - Both nil and `en_US` fold I to `i` and U+0130 to `i` followed by U+0307
   (`folding_locale_turkish`, `folding_locale_turkish_capital_dot`, E7 and E18).
 - With `caseInsensitive`, `I` folds to U+0131 for `trv_TW` and `azb_IR` and to `i` for `tk`
   (`folding_locale_turkic_codes`, E18).
 
 `appending(_:)`
-- Whether a combining mark or a second regional indicator joins the receiver's last character:
-  `appending_combining_mark`, `appending_regional_indicators`.
+- Appending U+0301 to `e` leaves two scalars in one character equal to é
+  (`appending_combining_mark`). Two regional indicators form one character
+  spanning four UTF-16 units (`appending_regional_indicators`).
 
 `enumerateLines(invoking:)`, `lineRange(for:)`, `paragraphRange(for:)`
-- Whether a final terminator yields a last empty line, and what the empty string and a lone
-  newline yield: `enumerateLines_trailing_newline`, `enumerateLines_empty_string`,
-  `enumerateLines_only_newline`.
-- LF followed by CR; vertical tab and form feed, which [lineStart] does not list:
-  `enumerateLines_lf_then_cr`, `enumerateLines_vertical_tab_form_feed`.
-- An empty range at a line start, before a terminator, at the end after a final terminator,
-  at the end of an unterminated last line, and in the empty string: `lineRange_empty_range`,
-  `lineRange_at_terminator`, `lineRange_end_index`, `lineRange_empty_string`,
-  `paragraphRange_end_index`, `paragraphRange_empty_string`.
-- An index between CR and LF: `lineRange_between_cr_and_lf`.
-- Whether U+0085 ends a paragraph ([paraRange] does not list it, [lineStart] lists it for
-  lines): `paragraphRange_next_line_character`.
-- A `Substring` whose first line starts before the slice: `lineRange_substring_receiver`.
+- A trailing newline adds no extra line. Empty input gives no calls and a lone
+  newline gives one empty line (`enumerateLines_trailing_newline`,
+  `enumerateLines_empty_string`, `enumerateLines_only_newline`).
+- LF followed by CR produces an intervening empty line (`enumerateLines_lf_then_cr`).
+  Vertical tab and form feed stay in one line (`enumerateLines_vertical_tab_form_feed`).
+- An empty range at a line start selects that line. At the terminator it selects
+  the line containing the terminator (`lineRange_empty_range`, `lineRange_at_terminator`).
+  Between CR and LF the result spans both (`0..<4` in `lineRange_between_cr_and_lf`).
+- At the end of an unterminated line the result spans that line. After a final
+  newline both line and paragraph give `3..<3` (`lineRange_end_index`,
+  `paragraphRange_end_index`). Empty input gives `0..<0` (`lineRange_empty_string`,
+  `paragraphRange_empty_string`).
+- U+0085 splits the line but leaves the paragraph intact (`paragraphRange_next_line_character`).
+  A slice clips the first line to `4..<6` (`lineRange_substring_receiver`).
 
 Normalization
-- Ordering of several combining marks, composition exclusions, singletons, Hangul, and
-  characters with only a compatibility mapping in the canonical forms: the pages name the form
-  and no more, so every probe of the four groups settles a detail of the Unicode data in use;
-  the ones that differ between Unicode versions or implementations are
-  `precomposedCanonical_composition_exclusion`, `decomposedCanonical_mark_order`,
-  `decomposedCompatibility_voiced_kana`, `precomposedCompatibility_roman_and_squared`.
-- Whether Swift's `==` sees the results as equal to the receiver: `normalization_swift_equality`.
+- Canonical composition gives U+0915 U+093C for both U+0958 and the pair
+  (`precomposedCanonical_composition_exclusion`). Canonical decomposition puts
+  U+0323 before U+0301 and keeps U+0301 before U+0300 for equal combining classes
+  (`decomposedCanonical_mark_order`).
+- Compatibility decomposition gives U+30AB U+3099 for both forms of voiced kana
+  (`decomposedCompatibility_voiced_kana`). Compatibility composition gives `IV`
+  for U+2163 and `MHz` for U+3392 (`precomposedCompatibility_roman_and_squared`).
+- The canonical decomposition of `é한` compares equal despite different scalars.
+  The compatibility decomposition of U+FB01 compares unequal (`normalization_swift_equality`).
 
 `enumerateSubstrings(in:options:_:)`
 - An empty option set enumerates lines (`enumerateSubstrings_no_options`, E1).
@@ -1012,11 +1038,13 @@ assumes least, and the probe that would settle it:
   Swift-foundation's `StringProtocol+Essentials.swift` handles `data` separately and
   substitutes a question mark per non-ASCII scalar when lossy. Check the same input
   with lossy conversion. Other encodings outside the list above remain unimplemented.
-- X4. With a locale, a width, the flags `-`, `0` and `+`, an integer precision, `%e` and `%g` follow
-  `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Public
-  probes settle them: `format_locale_width_flags`, `format_locale_integer_precision`,
-  `format_locale_exponent_general` and `format_locale_flags_mixed`. Their goldens are the
-  oracle's, and the Core Foundation reading Nashi keeps passes all four.
+- X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
+  For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
+  gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
+  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). For 1234.5,
+  `%e` gives `1,234500E+03` and `%g` gives `1.234,5` (`format_locale_exponent_general`).
+  For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
+  (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
 - X5. A comparison with a locale starts the collator one character before the difference and
   over the marks and punctuation before it (`__extendLocationBackward`), and with `literal` adds
   `__CompareSpecials`. Public probes settle it: `compare_locale_marks_before`,
@@ -1083,6 +1111,10 @@ assumes least, and the probe that would settle it:
   `format_float_hex` records `0x1p+0 0X1P-1` for 1 and 0.5 with nil locale.
   Check `[%10.2a][%A]` with 1.25 and -1.5 in de_DE and ar_EG, and `%a` with
   infinity and NaN.
+- X21. Nashi applies E15 and E18 within a slice, keeping the receiver's indices.
+  Check strict and lossy Japanese EUC and Shift JIS conversion of `éあ😀ア` sliced
+  from `前éあ😀ア後`. For `trv_TW` and `azb_IR`, check case-insensitive folding of
+  `II\u{307}` sliced from `😀II\u{307}!` and the range of `ıi` in that slice.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
