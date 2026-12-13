@@ -108,7 +108,7 @@ internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
 
     let size = coder.decodeInt64(forKey: "NS.count")
     guard coder.error == nil else { return false }
-    guard size >= 0, archive == nil || UInt32(exactly: size) != nil else {
+    guard size >= 0 else {
         return invalid("cannot decode set with \(size) elements in this version")
     }
     for index in 0..<size {
@@ -121,7 +121,8 @@ internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
         let existing = set.count(for: object)
         guard archive != nil || existing == 0 else { return false }
         let (total, overflow) = existing.addingReportingOverflow(Int(count))
-        guard count > 0, !overflow, archive == nil || UInt32(exactly: total) != nil else {
+        // Y19: the upper bound on an individual archive field still needs an oracle run.
+        guard count > 0, !overflow, archive == nil || UInt32(exactly: count) != nil else {
             return invalid("cannot store \(count) instances of item '\(object)' in this version")
         }
         guard insertCountedMember(set, object as AnyObject, total) else { return false }

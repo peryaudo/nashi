@@ -211,6 +211,24 @@ func readCounted(_ multiplicity: Int) throws -> NSCountedSet? {
 }
 let combined = try readCounted(3)
 check(combined?.count == 1 && combined?.count(for: "member") == 5)
+let half = 1 << 31
+record["NS.count0"] = half
+let wide = try readCounted(half)
+check(wide?.count == 1 && wide?.count(for: "member") == 2 * half)
+
+// A large declared size still reads the first record. Stop at its invalid multiplicity.
+record["NS.count"] = Int(UInt32.max) + 1
+record["NS.count0"] = 0
+do {
+    _ = try readCounted(1)
+    fatalError("accepted zero multiplicity")
+} catch {
+    let failure = error as NSError
+    check(failure.domain == NSCocoaErrorDomain && failure.code == NSCoderReadCorruptError
+          && failure.localizedDescription == "*** -[NSCountedSet initWithCoder:]: decode failure at index 0 -- itemCount zero")
+}
+record["NS.count"] = 2
+record["NS.count0"] = 2
 for count in [-2, 0, Int.max - 1, Int.max] {
     do {
         _ = try readCounted(count)

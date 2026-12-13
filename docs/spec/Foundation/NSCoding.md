@@ -1538,7 +1538,7 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 
 #### Y19. Reading edited XML archives
 
-Each probe archives a root with secure coding on, edits the mutable property list,
+Each of the nine edit probes archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
 Only the duplicate member succeeds. The other eight reads throw in `NSCocoaErrorDomain`
@@ -1566,6 +1566,12 @@ public probe’s `error.localized` field.
 | `y19_c_counted_negative` | `NS.count0 = -1` | `cannot store -1 instances of item 'a' in this version` |
 | `y19_c_counted_int_max` | `NS.count0 = Int.max` | `cannot store 9223372036854775807 instances of item 'a' in this version` |
 | `y19_d_counted_int_max_minus_1` | `NS.count0 = Int.max - 1` | `cannot store 9223372036854775806 instances of item 'a' in this version` |
+
+Two unedited secure round trips also succeed. `y19_counted_set_empty_roundtrip`
+returns a distinct count of zero. `y19_counted_set_unequal_counts` returns
+two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
+This second probe uses different members, so it does not settle how the
+reader combines unequal counts for the same reference.
 
 ## Boundaries and interactions of each symbol
 
@@ -1887,12 +1893,24 @@ These cases lack direct observations. The inputs that would settle them are name
   coder at lengths 7–12 with different ASCII characters. Nashi uses the
   short-string repertoire of [NSString A22](NSString.md) for the Swift bridge
   as well as direct construction. The current Y18 logs omit the dynamic name.
-- Y19. Neither of the two highest native counts succeeds. The four attempts
-  around the signed and unsigned 32-bit limits were discarded in `e37c05afc`
-  after a crash or timeout. They give no accepted maximum. A bounded read
-  that avoids enumerating the decoded collection could test those limits.
-  For duplicate references with unequal counts, try 2 and 3 and record the
-  resulting multiplicity.
+- Y19. The two high rejections above concern a single multiplicity. The
+  four attempts around the signed and unsigned 32-bit limits were discarded
+  in `e37c05afc` after a crash or timeout. They give no accepted maximum.
+  For `NS.count`, Nashi reads nonnegative Int64 sizes one record at a time.
+  Test a size of 2³² with a zero first multiplicity to distinguish a size
+  error from an error on the first record.
+  For `NS.count0`, try bounded reads on either side of 2³¹ and 2³² and just
+  below the rejected values, recording only the error and `count(for:)`
+  without enumerating the result. The existing UInt32 restriction on an
+  individual keyed multiplicity remains unverified. A larger combined
+  count written back as one field will still fail that check on reread.
+  The `I` in Y18(d) applies only to unkeyed writes.
+  For duplicate references Nashi adds counts with native overflow checking.
+  Try 2 and 3, then two counts whose sum crosses 2³². Record the resulting
+  multiplicity or error and compare with the same sum in one field.
+  Replay invalid and duplicate records with a general recording coder too.
+  For these coders Nashi retains the full positive native counter range
+  and requires distinct members.
 - Y10. Compare a manually constructed `UnitLength` with the same symbol and
   converter as `meters` against the predefined unit and its decoded copy.
   Also remove `NS.specifier` from a unit archive and re-encode the result.
@@ -1931,21 +1949,12 @@ These cases lack direct observations. The inputs that would settle them are name
   sized value decoder with sequential object reads (D6), and rejects
   negative counts and nil members. The short probe establishes the
   count's type code alone.
-- Y19. Nashi uses unsigned 32-bit counts for the keyed archive and adds
-  multiplicities for equal members with overflow checking. The precise
-  bound and the unequal-count case need the observations above. Replay
-  the invalid and duplicate records with a general recording coder too.
-  For these coders Nashi retains the full positive native counter range
-  and requires distinct members.
 
 ### Public probes for the open choices above
 
-Each choice Nashi acts on has a public probe that records its answer; the oracle
-golden settles it. Until then the answer below is Nashi's, not Apple's.
+The probes below cover some of these choices. Until a golden settles a
+choice, the answer below is Nashi's.
 
-- Y18(d), Y19 (counted set): `y19_counted_set_empty_roundtrip` records the count of an
-  empty set read back; `y19_counted_set_unequal_counts` records multiplicities 2 and 3
-  read back. Nashi: both survive unchanged, counts add with overflow checking.
 - Y10: `y10_custom_unit_roundtrip` records symbol, equality with `meters` and the
   converter result for a hand-made unit and for `meters`. Nashi: the symbol and
   converter survive; a custom dimension is archived with specifier -1.
