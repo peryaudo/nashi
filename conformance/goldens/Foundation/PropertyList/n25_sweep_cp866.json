@@ -1,0 +1,1288 @@
+{
+  "probe": "Foundation/PropertyList/n25_sweep_cp866",
+  "records": [
+    {
+      "key": "b_00",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "b_01",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "b_02",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "b_03",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "b_04",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "b_05",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "b_06",
+      "kind": "value",
+      "value": [6]
+    },
+    {
+      "key": "b_07",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "b_08",
+      "kind": "value",
+      "value": [8]
+    },
+    {
+      "key": "b_09",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "b_0a",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "b_0b",
+      "kind": "value",
+      "value": [11]
+    },
+    {
+      "key": "b_0c",
+      "kind": "value",
+      "value": [12]
+    },
+    {
+      "key": "b_0d",
+      "kind": "value",
+      "value": [13]
+    },
+    {
+      "key": "b_0e",
+      "kind": "value",
+      "value": [14]
+    },
+    {
+      "key": "b_0f",
+      "kind": "value",
+      "value": [15]
+    },
+    {
+      "key": "b_10",
+      "kind": "value",
+      "value": [16]
+    },
+    {
+      "key": "b_11",
+      "kind": "value",
+      "value": [17]
+    },
+    {
+      "key": "b_12",
+      "kind": "value",
+      "value": [18]
+    },
+    {
+      "key": "b_13",
+      "kind": "value",
+      "value": [19]
+    },
+    {
+      "key": "b_14",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "b_15",
+      "kind": "value",
+      "value": [21]
+    },
+    {
+      "key": "b_16",
+      "kind": "value",
+      "value": [22]
+    },
+    {
+      "key": "b_17",
+      "kind": "value",
+      "value": [23]
+    },
+    {
+      "key": "b_18",
+      "kind": "value",
+      "value": [24]
+    },
+    {
+      "key": "b_19",
+      "kind": "value",
+      "value": [25]
+    },
+    {
+      "key": "b_1a",
+      "kind": "value",
+      "value": [26]
+    },
+    {
+      "key": "b_1b",
+      "kind": "value",
+      "value": [27]
+    },
+    {
+      "key": "b_1c",
+      "kind": "value",
+      "value": [28]
+    },
+    {
+      "key": "b_1d",
+      "kind": "value",
+      "value": [29]
+    },
+    {
+      "key": "b_1e",
+      "kind": "value",
+      "value": [30]
+    },
+    {
+      "key": "b_1f",
+      "kind": "value",
+      "value": [31]
+    },
+    {
+      "key": "b_20",
+      "kind": "value",
+      "value": [32]
+    },
+    {
+      "key": "b_21",
+      "kind": "value",
+      "value": [33]
+    },
+    {
+      "key": "b_22",
+      "kind": "value",
+      "value": [34]
+    },
+    {
+      "key": "b_23",
+      "kind": "value",
+      "value": [35]
+    },
+    {
+      "key": "b_24",
+      "kind": "value",
+      "value": [36]
+    },
+    {
+      "key": "b_25",
+      "kind": "value",
+      "value": [37]
+    },
+    {
+      "key": "b_26",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "3840"]
+    },
+    {
+      "key": "b_27",
+      "kind": "value",
+      "value": [39]
+    },
+    {
+      "key": "b_28",
+      "kind": "value",
+      "value": [40]
+    },
+    {
+      "key": "b_29",
+      "kind": "value",
+      "value": [41]
+    },
+    {
+      "key": "b_2a",
+      "kind": "value",
+      "value": [42]
+    },
+    {
+      "key": "b_2b",
+      "kind": "value",
+      "value": [43]
+    },
+    {
+      "key": "b_2c",
+      "kind": "value",
+      "value": [44]
+    },
+    {
+      "key": "b_2d",
+      "kind": "value",
+      "value": [45]
+    },
+    {
+      "key": "b_2e",
+      "kind": "value",
+      "value": [46]
+    },
+    {
+      "key": "b_2f",
+      "kind": "value",
+      "value": [47]
+    },
+    {
+      "key": "b_30",
+      "kind": "value",
+      "value": [48]
+    },
+    {
+      "key": "b_31",
+      "kind": "value",
+      "value": [49]
+    },
+    {
+      "key": "b_32",
+      "kind": "value",
+      "value": [50]
+    },
+    {
+      "key": "b_33",
+      "kind": "value",
+      "value": [51]
+    },
+    {
+      "key": "b_34",
+      "kind": "value",
+      "value": [52]
+    },
+    {
+      "key": "b_35",
+      "kind": "value",
+      "value": [53]
+    },
+    {
+      "key": "b_36",
+      "kind": "value",
+      "value": [54]
+    },
+    {
+      "key": "b_37",
+      "kind": "value",
+      "value": [55]
+    },
+    {
+      "key": "b_38",
+      "kind": "value",
+      "value": [56]
+    },
+    {
+      "key": "b_39",
+      "kind": "value",
+      "value": [57]
+    },
+    {
+      "key": "b_3a",
+      "kind": "value",
+      "value": [58]
+    },
+    {
+      "key": "b_3b",
+      "kind": "value",
+      "value": [59]
+    },
+    {
+      "key": "b_3c",
+      "kind": "value",
+      "value": ["NSCocoaErrorDomain", "3840"]
+    },
+    {
+      "key": "b_3d",
+      "kind": "value",
+      "value": [61]
+    },
+    {
+      "key": "b_3e",
+      "kind": "value",
+      "value": [62]
+    },
+    {
+      "key": "b_3f",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "b_40",
+      "kind": "value",
+      "value": [64]
+    },
+    {
+      "key": "b_41",
+      "kind": "value",
+      "value": [65]
+    },
+    {
+      "key": "b_42",
+      "kind": "value",
+      "value": [66]
+    },
+    {
+      "key": "b_43",
+      "kind": "value",
+      "value": [67]
+    },
+    {
+      "key": "b_44",
+      "kind": "value",
+      "value": [68]
+    },
+    {
+      "key": "b_45",
+      "kind": "value",
+      "value": [69]
+    },
+    {
+      "key": "b_46",
+      "kind": "value",
+      "value": [70]
+    },
+    {
+      "key": "b_47",
+      "kind": "value",
+      "value": [71]
+    },
+    {
+      "key": "b_48",
+      "kind": "value",
+      "value": [72]
+    },
+    {
+      "key": "b_49",
+      "kind": "value",
+      "value": [73]
+    },
+    {
+      "key": "b_4a",
+      "kind": "value",
+      "value": [74]
+    },
+    {
+      "key": "b_4b",
+      "kind": "value",
+      "value": [75]
+    },
+    {
+      "key": "b_4c",
+      "kind": "value",
+      "value": [76]
+    },
+    {
+      "key": "b_4d",
+      "kind": "value",
+      "value": [77]
+    },
+    {
+      "key": "b_4e",
+      "kind": "value",
+      "value": [78]
+    },
+    {
+      "key": "b_4f",
+      "kind": "value",
+      "value": [79]
+    },
+    {
+      "key": "b_50",
+      "kind": "value",
+      "value": [80]
+    },
+    {
+      "key": "b_51",
+      "kind": "value",
+      "value": [81]
+    },
+    {
+      "key": "b_52",
+      "kind": "value",
+      "value": [82]
+    },
+    {
+      "key": "b_53",
+      "kind": "value",
+      "value": [83]
+    },
+    {
+      "key": "b_54",
+      "kind": "value",
+      "value": [84]
+    },
+    {
+      "key": "b_55",
+      "kind": "value",
+      "value": [85]
+    },
+    {
+      "key": "b_56",
+      "kind": "value",
+      "value": [86]
+    },
+    {
+      "key": "b_57",
+      "kind": "value",
+      "value": [87]
+    },
+    {
+      "key": "b_58",
+      "kind": "value",
+      "value": [88]
+    },
+    {
+      "key": "b_59",
+      "kind": "value",
+      "value": [89]
+    },
+    {
+      "key": "b_5a",
+      "kind": "value",
+      "value": [90]
+    },
+    {
+      "key": "b_5b",
+      "kind": "value",
+      "value": [91]
+    },
+    {
+      "key": "b_5c",
+      "kind": "value",
+      "value": [92]
+    },
+    {
+      "key": "b_5d",
+      "kind": "value",
+      "value": [93]
+    },
+    {
+      "key": "b_5e",
+      "kind": "value",
+      "value": [94]
+    },
+    {
+      "key": "b_5f",
+      "kind": "value",
+      "value": [95]
+    },
+    {
+      "key": "b_60",
+      "kind": "value",
+      "value": [96]
+    },
+    {
+      "key": "b_61",
+      "kind": "value",
+      "value": [97]
+    },
+    {
+      "key": "b_62",
+      "kind": "value",
+      "value": [98]
+    },
+    {
+      "key": "b_63",
+      "kind": "value",
+      "value": [99]
+    },
+    {
+      "key": "b_64",
+      "kind": "value",
+      "value": [100]
+    },
+    {
+      "key": "b_65",
+      "kind": "value",
+      "value": [101]
+    },
+    {
+      "key": "b_66",
+      "kind": "value",
+      "value": [102]
+    },
+    {
+      "key": "b_67",
+      "kind": "value",
+      "value": [103]
+    },
+    {
+      "key": "b_68",
+      "kind": "value",
+      "value": [104]
+    },
+    {
+      "key": "b_69",
+      "kind": "value",
+      "value": [105]
+    },
+    {
+      "key": "b_6a",
+      "kind": "value",
+      "value": [106]
+    },
+    {
+      "key": "b_6b",
+      "kind": "value",
+      "value": [107]
+    },
+    {
+      "key": "b_6c",
+      "kind": "value",
+      "value": [108]
+    },
+    {
+      "key": "b_6d",
+      "kind": "value",
+      "value": [109]
+    },
+    {
+      "key": "b_6e",
+      "kind": "value",
+      "value": [110]
+    },
+    {
+      "key": "b_6f",
+      "kind": "value",
+      "value": [111]
+    },
+    {
+      "key": "b_70",
+      "kind": "value",
+      "value": [112]
+    },
+    {
+      "key": "b_71",
+      "kind": "value",
+      "value": [113]
+    },
+    {
+      "key": "b_72",
+      "kind": "value",
+      "value": [114]
+    },
+    {
+      "key": "b_73",
+      "kind": "value",
+      "value": [115]
+    },
+    {
+      "key": "b_74",
+      "kind": "value",
+      "value": [116]
+    },
+    {
+      "key": "b_75",
+      "kind": "value",
+      "value": [117]
+    },
+    {
+      "key": "b_76",
+      "kind": "value",
+      "value": [118]
+    },
+    {
+      "key": "b_77",
+      "kind": "value",
+      "value": [119]
+    },
+    {
+      "key": "b_78",
+      "kind": "value",
+      "value": [120]
+    },
+    {
+      "key": "b_79",
+      "kind": "value",
+      "value": [121]
+    },
+    {
+      "key": "b_7a",
+      "kind": "value",
+      "value": [122]
+    },
+    {
+      "key": "b_7b",
+      "kind": "value",
+      "value": [123]
+    },
+    {
+      "key": "b_7c",
+      "kind": "value",
+      "value": [124]
+    },
+    {
+      "key": "b_7d",
+      "kind": "value",
+      "value": [125]
+    },
+    {
+      "key": "b_7e",
+      "kind": "value",
+      "value": [126]
+    },
+    {
+      "key": "b_7f",
+      "kind": "value",
+      "value": [127]
+    },
+    {
+      "key": "b_80",
+      "kind": "value",
+      "value": [1040]
+    },
+    {
+      "key": "b_81",
+      "kind": "value",
+      "value": [1041]
+    },
+    {
+      "key": "b_82",
+      "kind": "value",
+      "value": [1042]
+    },
+    {
+      "key": "b_83",
+      "kind": "value",
+      "value": [1043]
+    },
+    {
+      "key": "b_84",
+      "kind": "value",
+      "value": [1044]
+    },
+    {
+      "key": "b_85",
+      "kind": "value",
+      "value": [1045]
+    },
+    {
+      "key": "b_86",
+      "kind": "value",
+      "value": [1046]
+    },
+    {
+      "key": "b_87",
+      "kind": "value",
+      "value": [1047]
+    },
+    {
+      "key": "b_88",
+      "kind": "value",
+      "value": [1048]
+    },
+    {
+      "key": "b_89",
+      "kind": "value",
+      "value": [1049]
+    },
+    {
+      "key": "b_8a",
+      "kind": "value",
+      "value": [1050]
+    },
+    {
+      "key": "b_8b",
+      "kind": "value",
+      "value": [1051]
+    },
+    {
+      "key": "b_8c",
+      "kind": "value",
+      "value": [1052]
+    },
+    {
+      "key": "b_8d",
+      "kind": "value",
+      "value": [1053]
+    },
+    {
+      "key": "b_8e",
+      "kind": "value",
+      "value": [1054]
+    },
+    {
+      "key": "b_8f",
+      "kind": "value",
+      "value": [1055]
+    },
+    {
+      "key": "b_90",
+      "kind": "value",
+      "value": [1056]
+    },
+    {
+      "key": "b_91",
+      "kind": "value",
+      "value": [1057]
+    },
+    {
+      "key": "b_92",
+      "kind": "value",
+      "value": [1058]
+    },
+    {
+      "key": "b_93",
+      "kind": "value",
+      "value": [1059]
+    },
+    {
+      "key": "b_94",
+      "kind": "value",
+      "value": [1060]
+    },
+    {
+      "key": "b_95",
+      "kind": "value",
+      "value": [1061]
+    },
+    {
+      "key": "b_96",
+      "kind": "value",
+      "value": [1062]
+    },
+    {
+      "key": "b_97",
+      "kind": "value",
+      "value": [1063]
+    },
+    {
+      "key": "b_98",
+      "kind": "value",
+      "value": [1064]
+    },
+    {
+      "key": "b_99",
+      "kind": "value",
+      "value": [1065]
+    },
+    {
+      "key": "b_9a",
+      "kind": "value",
+      "value": [1066]
+    },
+    {
+      "key": "b_9b",
+      "kind": "value",
+      "value": [1067]
+    },
+    {
+      "key": "b_9c",
+      "kind": "value",
+      "value": [1068]
+    },
+    {
+      "key": "b_9d",
+      "kind": "value",
+      "value": [1069]
+    },
+    {
+      "key": "b_9e",
+      "kind": "value",
+      "value": [1070]
+    },
+    {
+      "key": "b_9f",
+      "kind": "value",
+      "value": [1071]
+    },
+    {
+      "key": "b_a0",
+      "kind": "value",
+      "value": [1072]
+    },
+    {
+      "key": "b_a1",
+      "kind": "value",
+      "value": [1073]
+    },
+    {
+      "key": "b_a2",
+      "kind": "value",
+      "value": [1074]
+    },
+    {
+      "key": "b_a3",
+      "kind": "value",
+      "value": [1075]
+    },
+    {
+      "key": "b_a4",
+      "kind": "value",
+      "value": [1076]
+    },
+    {
+      "key": "b_a5",
+      "kind": "value",
+      "value": [1077]
+    },
+    {
+      "key": "b_a6",
+      "kind": "value",
+      "value": [1078]
+    },
+    {
+      "key": "b_a7",
+      "kind": "value",
+      "value": [1079]
+    },
+    {
+      "key": "b_a8",
+      "kind": "value",
+      "value": [1080]
+    },
+    {
+      "key": "b_a9",
+      "kind": "value",
+      "value": [1081]
+    },
+    {
+      "key": "b_aa",
+      "kind": "value",
+      "value": [1082]
+    },
+    {
+      "key": "b_ab",
+      "kind": "value",
+      "value": [1083]
+    },
+    {
+      "key": "b_ac",
+      "kind": "value",
+      "value": [1084]
+    },
+    {
+      "key": "b_ad",
+      "kind": "value",
+      "value": [1085]
+    },
+    {
+      "key": "b_ae",
+      "kind": "value",
+      "value": [1086]
+    },
+    {
+      "key": "b_af",
+      "kind": "value",
+      "value": [1087]
+    },
+    {
+      "key": "b_b0",
+      "kind": "value",
+      "value": [9617]
+    },
+    {
+      "key": "b_b1",
+      "kind": "value",
+      "value": [9618]
+    },
+    {
+      "key": "b_b2",
+      "kind": "value",
+      "value": [9619]
+    },
+    {
+      "key": "b_b3",
+      "kind": "value",
+      "value": [9474]
+    },
+    {
+      "key": "b_b4",
+      "kind": "value",
+      "value": [9508]
+    },
+    {
+      "key": "b_b5",
+      "kind": "value",
+      "value": [9569]
+    },
+    {
+      "key": "b_b6",
+      "kind": "value",
+      "value": [9570]
+    },
+    {
+      "key": "b_b7",
+      "kind": "value",
+      "value": [9558]
+    },
+    {
+      "key": "b_b8",
+      "kind": "value",
+      "value": [9557]
+    },
+    {
+      "key": "b_b9",
+      "kind": "value",
+      "value": [9571]
+    },
+    {
+      "key": "b_ba",
+      "kind": "value",
+      "value": [9553]
+    },
+    {
+      "key": "b_bb",
+      "kind": "value",
+      "value": [9559]
+    },
+    {
+      "key": "b_bc",
+      "kind": "value",
+      "value": [9565]
+    },
+    {
+      "key": "b_bd",
+      "kind": "value",
+      "value": [9564]
+    },
+    {
+      "key": "b_be",
+      "kind": "value",
+      "value": [9563]
+    },
+    {
+      "key": "b_bf",
+      "kind": "value",
+      "value": [9488]
+    },
+    {
+      "key": "b_c0",
+      "kind": "value",
+      "value": [9492]
+    },
+    {
+      "key": "b_c1",
+      "kind": "value",
+      "value": [9524]
+    },
+    {
+      "key": "b_c2",
+      "kind": "value",
+      "value": [9516]
+    },
+    {
+      "key": "b_c3",
+      "kind": "value",
+      "value": [9500]
+    },
+    {
+      "key": "b_c4",
+      "kind": "value",
+      "value": [9472]
+    },
+    {
+      "key": "b_c5",
+      "kind": "value",
+      "value": [9532]
+    },
+    {
+      "key": "b_c6",
+      "kind": "value",
+      "value": [9566]
+    },
+    {
+      "key": "b_c7",
+      "kind": "value",
+      "value": [9567]
+    },
+    {
+      "key": "b_c8",
+      "kind": "value",
+      "value": [9562]
+    },
+    {
+      "key": "b_c9",
+      "kind": "value",
+      "value": [9556]
+    },
+    {
+      "key": "b_ca",
+      "kind": "value",
+      "value": [9577]
+    },
+    {
+      "key": "b_cb",
+      "kind": "value",
+      "value": [9574]
+    },
+    {
+      "key": "b_cc",
+      "kind": "value",
+      "value": [9568]
+    },
+    {
+      "key": "b_cd",
+      "kind": "value",
+      "value": [9552]
+    },
+    {
+      "key": "b_ce",
+      "kind": "value",
+      "value": [9580]
+    },
+    {
+      "key": "b_cf",
+      "kind": "value",
+      "value": [9575]
+    },
+    {
+      "key": "b_d0",
+      "kind": "value",
+      "value": [9576]
+    },
+    {
+      "key": "b_d1",
+      "kind": "value",
+      "value": [9572]
+    },
+    {
+      "key": "b_d2",
+      "kind": "value",
+      "value": [9573]
+    },
+    {
+      "key": "b_d3",
+      "kind": "value",
+      "value": [9561]
+    },
+    {
+      "key": "b_d4",
+      "kind": "value",
+      "value": [9560]
+    },
+    {
+      "key": "b_d5",
+      "kind": "value",
+      "value": [9554]
+    },
+    {
+      "key": "b_d6",
+      "kind": "value",
+      "value": [9555]
+    },
+    {
+      "key": "b_d7",
+      "kind": "value",
+      "value": [9579]
+    },
+    {
+      "key": "b_d8",
+      "kind": "value",
+      "value": [9578]
+    },
+    {
+      "key": "b_d9",
+      "kind": "value",
+      "value": [9496]
+    },
+    {
+      "key": "b_da",
+      "kind": "value",
+      "value": [9484]
+    },
+    {
+      "key": "b_db",
+      "kind": "value",
+      "value": [9608]
+    },
+    {
+      "key": "b_dc",
+      "kind": "value",
+      "value": [9604]
+    },
+    {
+      "key": "b_dd",
+      "kind": "value",
+      "value": [9612]
+    },
+    {
+      "key": "b_de",
+      "kind": "value",
+      "value": [9616]
+    },
+    {
+      "key": "b_df",
+      "kind": "value",
+      "value": [9600]
+    },
+    {
+      "key": "b_e0",
+      "kind": "value",
+      "value": [1088]
+    },
+    {
+      "key": "b_e1",
+      "kind": "value",
+      "value": [1089]
+    },
+    {
+      "key": "b_e2",
+      "kind": "value",
+      "value": [1090]
+    },
+    {
+      "key": "b_e3",
+      "kind": "value",
+      "value": [1091]
+    },
+    {
+      "key": "b_e4",
+      "kind": "value",
+      "value": [1092]
+    },
+    {
+      "key": "b_e5",
+      "kind": "value",
+      "value": [1093]
+    },
+    {
+      "key": "b_e6",
+      "kind": "value",
+      "value": [1094]
+    },
+    {
+      "key": "b_e7",
+      "kind": "value",
+      "value": [1095]
+    },
+    {
+      "key": "b_e8",
+      "kind": "value",
+      "value": [1096]
+    },
+    {
+      "key": "b_e9",
+      "kind": "value",
+      "value": [1097]
+    },
+    {
+      "key": "b_ea",
+      "kind": "value",
+      "value": [1098]
+    },
+    {
+      "key": "b_eb",
+      "kind": "value",
+      "value": [1099]
+    },
+    {
+      "key": "b_ec",
+      "kind": "value",
+      "value": [1100]
+    },
+    {
+      "key": "b_ed",
+      "kind": "value",
+      "value": [1101]
+    },
+    {
+      "key": "b_ee",
+      "kind": "value",
+      "value": [1102]
+    },
+    {
+      "key": "b_ef",
+      "kind": "value",
+      "value": [1103]
+    },
+    {
+      "key": "b_f0",
+      "kind": "value",
+      "value": [1025]
+    },
+    {
+      "key": "b_f1",
+      "kind": "value",
+      "value": [1105]
+    },
+    {
+      "key": "b_f2",
+      "kind": "value",
+      "value": [1028]
+    },
+    {
+      "key": "b_f3",
+      "kind": "value",
+      "value": [1108]
+    },
+    {
+      "key": "b_f4",
+      "kind": "value",
+      "value": [1031]
+    },
+    {
+      "key": "b_f5",
+      "kind": "value",
+      "value": [1111]
+    },
+    {
+      "key": "b_f6",
+      "kind": "value",
+      "value": [1038]
+    },
+    {
+      "key": "b_f7",
+      "kind": "value",
+      "value": [1118]
+    },
+    {
+      "key": "b_f8",
+      "kind": "value",
+      "value": [176]
+    },
+    {
+      "key": "b_f9",
+      "kind": "value",
+      "value": [8729]
+    },
+    {
+      "key": "b_fa",
+      "kind": "value",
+      "value": [183]
+    },
+    {
+      "key": "b_fb",
+      "kind": "value",
+      "value": [8730]
+    },
+    {
+      "key": "b_fc",
+      "kind": "value",
+      "value": [8470]
+    },
+    {
+      "key": "b_fd",
+      "kind": "value",
+      "value": [164]
+    },
+    {
+      "key": "b_fe",
+      "kind": "value",
+      "value": [9632]
+    },
+    {
+      "key": "b_ff",
+      "kind": "value",
+      "value": [160]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b007793cf1c9a28fbd7bd458d3bec6ced6ee405703abae0070949606b9ea90"
+}
