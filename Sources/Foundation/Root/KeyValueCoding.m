@@ -164,45 +164,29 @@ static id destination(id object, NSString *path, NSString **key) {
     return object;
 }
 
-// M4. Set and ordered-set edits still allow a write-only relationship.
-static id lookup(id object, NSString *key, BOOL reportMissing) {
-    if (![key length]) return reportMissing ? [object valueForUndefinedKey:key] : nil;
-    SEL names[] = {
-        _NashiKeySelector(key, "get", YES, ""), _NashiKeySelector(key, "", NO, ""),
-        _NashiKeySelector(key, "is", YES, ""), _NashiKeySelector(key, "_", NO, "")
-    };
-    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
-        Method method = class_getInstanceMethod(object_getClass(object), names[i]);
-        if (!method || method_getNumberOfArguments(method) != 2) continue;
-        char *encoding = method_copyReturnType(method);
-        id value = readValue(object, method, NULL, typeOf(encoding));
-        free(encoding);
-        return value;
-    }
-    id relationship = _NashiRelationship(object, key);
-    if (relationship) return relationship;
-    Ivar ivar = field(object, key);
-    if (ivar) return readValue(object, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
-    return reportMissing ? [object valueForUndefinedKey:key] : nil;
-}
-
-id _NashiSetRelationshipSource(id owner, NSString *key) {
-    Class cls = object_getClass(owner);
-    SEL get = @selector(valueForKey:);
-    SEL missing = @selector(valueForUndefinedKey:);
-    if (class_getMethodImplementation(cls, get) != class_getMethodImplementation([NSObject class], get) ||
-        class_getMethodImplementation(cls, missing) != class_getMethodImplementation([NSObject class], missing)) {
-        return [owner valueForKey:key];
-    }
-    return lookup(owner, key, NO);
-}
-
 @implementation NSObject (NSKeyValueCoding)
 
 + (BOOL)accessInstanceVariablesDirectly { return YES; }
 
 - (id)valueForKey:(NSString *)key {
-    return lookup(self, key, YES);
+    if (![key length]) return [self valueForUndefinedKey:key];
+    SEL names[] = {
+        _NashiKeySelector(key, "get", YES, ""), _NashiKeySelector(key, "", NO, ""),
+        _NashiKeySelector(key, "is", YES, ""), _NashiKeySelector(key, "_", NO, "")
+    };
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
+        Method method = class_getInstanceMethod(object_getClass(self), names[i]);
+        if (!method || method_getNumberOfArguments(method) != 2) continue;
+        char *encoding = method_copyReturnType(method);
+        id value = readValue(self, method, NULL, typeOf(encoding));
+        free(encoding);
+        return value;
+    }
+    id relationship = _NashiRelationship(self, key);
+    if (relationship) return relationship;
+    Ivar ivar = field(self, key);
+    if (ivar) return readValue(self, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
+    return [self valueForUndefinedKey:key];
 }
 
 - (void)setValue:(id)value forKey:(NSString *)key {

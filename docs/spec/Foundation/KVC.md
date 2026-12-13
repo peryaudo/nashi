@@ -90,8 +90,9 @@ the constants. See the oracle answers below for the cases exercised.
   validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
-  If neither is available, array edits read the current value through `value(forKey:)`
-  before sending the edited copy to the undefined-key setter (M4).
+  Without mutation accessors, a setter or a usable ivar, all three proxies read
+  the current value through `value(forKey:)` before sending the edited copy to
+  the undefined-key setter (M4).
 - `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
   operators and constants. It supplies the ordered-set proxies as `@objc` members of an
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
@@ -239,9 +240,9 @@ the constants. See the oracle answers below for the cases exercised.
   `remove<Key>Object:`, `add<Key>:`, `remove<Key>:`), then `set<Key>:` (a replacement
   collection for each change), then the instance variable `_<key>` or `<key>` when
   `accessInstanceVariablesDirectly` allows it. If none applies, the guide describes a
-  fallback to `setValue(_:forUndefinedKey:)`. On the simulator an unreadable array
-  relationship fails before that write (M4, "Ended the process"). The key-path forms
-  resolve the path first.
+  fallback to `setValue(_:forUndefinedKey:)`. On the simulator, adding to an unreadable
+  relationship fails in `value(forKey:)` for all three proxy types (M4, "Ended the process").
+  The key-path forms resolve the path first.
 
 ## Means of observation
 
@@ -372,6 +373,8 @@ Probe names below are relative to `Foundation/KVC`.
   M3. In both `m3_set_proxy` and `m3_ordered_set_proxy` the count grows from one to
   two after adding "b". The first probe sorts the strings before recording ["a", "b"].
   The second reads ["a", "b"] directly from the ordered set's array.
+  Without reading the proxy, `m3_set_proxy_add_only` and `m3_ordered_set_proxy_add_only`
+  record the same strings from the properties, sorted only for the unordered set.
 - M4. `m4_unknown_key_proxy` reads counts 0 then 1 around an append, records ["x"]
   in the backing store and sees both undefined-key hooks. It does not record their order.
   In `m4_unknown_key_proxy_setter_only` the receiver overrides **both** hooks. Creating
@@ -400,7 +403,7 @@ Probe names below are relative to `Foundation/KVC`.
 | `setValuesForKeys(_:)` | D4 | D4 (NSNull for optional and scalar) | U5 |
 | `accessInstanceVariablesDirectly` | G15 | — | G11 |
 | `validateValue` (both) | V1, V2, V3 | — | V2 (throwing) |
-| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (count without a getter) |
+| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (count or add without a getter) |
 | constants | C1–C3 | — | — |
 
 ## Observed
@@ -450,12 +453,10 @@ Earlier areas’ goldens send keys to the root class's getter:
   and uses each set's enumeration order. Compare two different members of one set
   with equal projected values to check multiplicity within a set. Also test
   `@distinctUnionOfSets.self` on an NSArray of sets.
-- M4. With only an undefined-key setter, call `add` on a fresh set or ordered-set
-  proxy and record the setter log and argument **without reading the proxy**.
-  The discarded mutation probes also read `count`, which fails on its own.
-  Pending an isolated observation, Nashi follows the setter fallback in M0 for
-  both kinds and sends nil when there is no collection to copy. For the array proxy, test
-  insertion at index zero separately. Nashi uses the same read as for an append.
+- M4. With both undefined-key hooks, record the calls and the replacement collection
+  for `add` on a set and an ordered-set proxy. Nashi uses the read, edit and write
+  sequence observed for the array. For the array proxy, test insertion at index zero
+  separately. Nashi uses the same read as for an append.
   Test bulk accessors alone and check identity before and after mutation with only a writable
   collection ivar. Repeat with a setter and retain each successive value to check
   that later edits leave earlier values unchanged. The searches follow G2–G4 and M0.
@@ -491,7 +492,7 @@ repaired in `c641e38d3` have no golden for the failing call.
   in `526e559a2` have no goldens. The latter two do not isolate the failing call.
 - M4. With the same setter-only receiver, `add` alone on a mutable set or ordered-set proxy
   (no read) also ended the process with `NSUnknownKeyException` from `valueForKey:`. Both
-  isolated probes were discarded and have no golden. Creation alone succeeds.
+  isolated probes were discarded in `f80e9a902` and have no golden. Creation alone succeeds.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides

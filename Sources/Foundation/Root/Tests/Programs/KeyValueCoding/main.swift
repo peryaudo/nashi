@@ -11,8 +11,10 @@ class WriteOnly: NSObject {
     }
 }
 
-final class WithArrayGetter: WriteOnly {
+final class WithGetters: WriteOnly {
     @objc var items: NSArray { ["original"] }
+    @objc var tags: NSSet { ["original"] }
+    @objc var ordered: NSOrderedSet { NSOrderedSet(array: ["original"]) }
 }
 
 final class Scalar: NSObject {
@@ -34,6 +36,8 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "proxyInsert": WriteOnly().mutableArrayValue(forKey: "items").insert("a", at: 0)
     case "setProxyCount": _ = WriteOnly().mutableSetValue(forKey: "tags").count
     case "orderedProxyCount": _ = WriteOnly().mutableOrderedSetValue(forKey: "ordered").count
+    case "setProxyAdd": WriteOnly().mutableSetValue(forKey: "tags").add("a")
+    case "orderedProxyAdd": WriteOnly().mutableOrderedSetValue(forKey: "ordered").add("a")
     case "setProxyAddThenCount":
         let proxy = WriteOnly().mutableSetValue(forKey: "tags")
         proxy.add("a")
@@ -70,14 +74,18 @@ check(writeOnly.keys.isEmpty, "creating a set proxy leaves the setter untouched"
 let unreadableOrdered = writeOnly.mutableOrderedSetValue(forKey: "ordered")
 check(writeOnly.keys.isEmpty, "creating an ordered set proxy leaves the setter untouched")
 
-// M0, M4. A readable array without a setter reaches the undefined-key setter.
-let sink = WithArrayGetter()
+// M0, M4. Readable relationships without setters reach the undefined-key setter.
+let sink = WithGetters()
 sink.mutableArrayValue(forKey: "items").add("a")
 sink.mutableSetValue(forKey: "tags").add("b")
 sink.mutableOrderedSetValue(forKey: "ordered").add("c")
 check(sink.keys == ["items", "tags", "ordered"], "one undefined-key write per mutation")
 check(sink.received.count == 3 && sink.received[0] as? [String] == ["original", "a"],
       "undefined-key setter receives the edited array")
+check(sink.received.count == 3 && ((sink.received[1] as? NSSet)?.allObjects as? [String])?.sorted() == ["b", "original"],
+      "undefined-key setter receives the edited set")
+check(sink.received.count == 3 && (sink.received[2] as? NSOrderedSet)?.array as? [String] == ["original", "c"],
+      "undefined-key setter receives the edited ordered set")
 
 // M0. A setter takes precedence even when the stored collection is mutable.
 let holder = WithSetter()
