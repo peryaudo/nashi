@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSAttributedString/n3_equal_composed_decomposed",
+  "records": [
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e79cc59428717a8fd3b43b9dd82919e90e824a41e8279bb91e2fc13a85c81319"
+}

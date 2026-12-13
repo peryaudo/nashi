@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/n2_swift_int_as_nsnumber",
+  "records": [
+    {
+      "key": "isNSNumber",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f967f990789d5095b91f4d916c8225ba76cd443beb7f7dadf40576ffadbcb62a"
+}

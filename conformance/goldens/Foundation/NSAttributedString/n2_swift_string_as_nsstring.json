@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/n2_swift_string_as_nsstring",
+  "records": [
+    {
+      "key": "isNSString",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "hi"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8fee9d2b66692bd48a827f04cfefa1a4e6111d1a4a465f11c9e12a5b94dac7e"
+}

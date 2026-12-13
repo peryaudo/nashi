@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/n5_identity_same_instance",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b73c069149fe653bed00db38d5b60ac11b79c7080cb67932ff71347a2de5752"
+}

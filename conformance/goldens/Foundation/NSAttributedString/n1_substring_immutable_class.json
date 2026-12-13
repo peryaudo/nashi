@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/n1_substring_immutable_class",
+  "records": [
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "bcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a91a2d36ebdaba4500ceb50cd9aec6490e6de9b029451799826cd9a1ffb55fb4"
+}

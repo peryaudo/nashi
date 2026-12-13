@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/x4_add_negative_empty",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "abcdef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95ad903ba4726e043c3ceb07d64591ac04724e2d86bb83f2eb9e1ad56c6265bb"
+}

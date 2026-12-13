@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/n3_hash_composed_decomposed",
+  "records": [
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbbad284a1b7077e68165fd243e0a578a1a6adced2a88c485547021e71d6a9f3"
+}

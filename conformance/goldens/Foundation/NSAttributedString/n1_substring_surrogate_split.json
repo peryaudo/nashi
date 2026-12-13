@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/n1_substring_surrogate_split",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "unit",
+      "kind": "value",
+      "value": 65533
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c66bba67a13b7473b5fc0aa6e717b9bff17ee1f73c28e63a8842f92104bb6f1"
+}

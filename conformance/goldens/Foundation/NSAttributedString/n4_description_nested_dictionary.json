@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/n4_description_nested_dictionary",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab{\n    k =     {\n        x = 1;\n    };\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d426c7153fbd6ff63b703010cbce65c6172e6d37ce09dccb36a36a932f03ed7"
+}
