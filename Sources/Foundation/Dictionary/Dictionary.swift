@@ -6,8 +6,7 @@
 // with a key of type Any, the class as a Sequence of its entries, the mirror and the AnyHashable
 // form are in ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the
 // two classes is NSDictionary.m. The members that write and read a file do it through
-// Sources/Foundation/PropertyList; `init(coder:)` and `encode(with:)` wait for NSCoder, which the
-// target does not declare yet.
+// Sources/Foundation/PropertyList. The coding methods are in Sources/Foundation/Coding.
 
 import ObjectiveC
 import FoundationEssentials

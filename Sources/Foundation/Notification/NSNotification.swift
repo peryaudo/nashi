@@ -36,6 +36,18 @@ open class NSNotification: NSObject, NSCopying, NSCoding {
         self.init(name: aName, object: anObject, userInfo: nil)
     }
 
+    public required convenience init?(coder: NSCoder) {
+        guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.name") else { return nil }
+        self.init(name: Name(name as String), object: coder.decodeObject(forKey: "NS.object"),
+                  userInfo: coder.decodeObject(forKey: "NS.userInfo") as? [AnyHashable: Any])
+    }
+
+    open func encode(with coder: NSCoder) {
+        coder.encode(name.rawValue, forKey: "NS.name")
+        coder.encode(object, forKey: "NS.object")
+        coder.encode(userInfo, forKey: "NS.userInfo")
+    }
+
     @objc
     open var name: NSNotification.Name { storedName }
 

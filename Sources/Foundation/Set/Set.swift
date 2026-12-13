@@ -25,10 +25,7 @@ extension NSSet {
 }
 
 extension NSSet: NSSecureCoding {
-    @objc(initWithCoder:)
-    public convenience init?(coder: NSCoder) {
-        nashiUnimplemented("NSSet.init(coder:)")
-    }
+    public class var supportsSecureCoding: Bool { true }
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
@@ -62,10 +59,7 @@ extension NSSet {
 }
 
 extension NSNull: NSSecureCoding, @unchecked Sendable {
-    @objc(initWithCoder:)
-    public convenience init?(coder: NSCoder) {
-        nashiUnimplemented("NSNull.init(coder:)")
-    }
+    public class var supportsSecureCoding: Bool { true }
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {

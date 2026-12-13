@@ -1,0 +1,265 @@
+// SPDX-License-Identifier: Apache-2.0
+// docs/spec/Foundation/NSCoding.md D14-D22. The property-list envelope and the distinction
+// between inline scalars and references follow A3-A9, N6 and O1-O2.
+
+import FoundationEssentials
+internal import Synchronization
+
+internal let archiveVersion = 100000
+
+private final class EncodingScope {
+    let fields = NSMutableDictionary()
+    var position = 0
+
+    func next() -> String {
+        defer { position += 1 }
+        return "$\(position)"
+    }
+}
+
+@objc(NSKeyedArchiver)
+open class NSKeyedArchiver: NSCoder {
+    private var scope = EncodingScope()
+    private var objects: [AnyObject] = ["$null" as NSString]
+    private var identities: [ObjectIdentifier: KeyedArchiverUID] = [:]
+    private var held: [AnyObject] = []
+    private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
+    private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
+    private var destination: NSMutableData?
+    private var finished: Data?
+    private var secure: Bool
+    private var throwsOnFailure = false
+    private var encodingFailure: NSError?
+
+    public init(requiringSecureCoding requiresSecureCoding: Bool) {
+        secure = requiresSecureCoding
+        super.init()
+    }
+
+    @available(iOS, introduced: 10.0, deprecated: 12.0)
+    public override convenience init() {
+        self.init(requiringSecureCoding: false)
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    public convenience init(forWritingWith data: NSMutableData) {
+        self.init(requiringSecureCoding: false)
+        destination = data
+    }
+
+    open override var systemVersion: UInt32 { 2000 }
+    open override var allowsKeyedCoding: Bool { true }
+    open override var requiresSecureCoding: Bool {
+        get { secure }
+        set { secure = newValue }
+    }
+
+    open var outputFormat: PropertyListSerialization.PropertyListFormat = .binary {
+        willSet { precondition(newValue == .binary || newValue == .xml) }
+    }
+
+    open var encodedData: Data {
+        if finished == nil { finishEncoding() }
+        return finished!
+    }
+
+    open func finishEncoding() {
+        guard finished == nil else { return }
+        let archive: NSDictionary = [
+            "$archiver": "NSKeyedArchiver", "$version": archiveVersion,
+            "$objects": NSArray(array: objects), "$top": scope.fields
+        ]
+        do {
+            let data = try PropertyListSerialization.data(fromPropertyList: archive, format: outputFormat, options: 0)
+            finished = data
+            destination?.setData(data)
+        } catch {
+            fatalError("Cannot serialize keyed archive: \(error)")
+        }
+    }
+
+    open class func archivedData(withRootObject object: Any, requiringSecureCoding requiresSecureCoding: Bool) throws -> Data {
+        let coder = NSKeyedArchiver(requiringSecureCoding: requiresSecureCoding)
+        coder.throwsOnFailure = true
+        coder.encode(object, forKey: NSKeyedArchiveRootObjectKey)
+        if let failure = coder.encodingFailure { throw failure }
+        return coder.encodedData
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    open class func archivedData(withRootObject rootObject: Any) -> Data {
+        try! archivedData(withRootObject: rootObject, requiringSecureCoding: false)
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    open class func archiveRootObject(_ rootObject: Any, toFile path: String) -> Bool {
+        do {
+            let data = try archivedData(withRootObject: rootObject, requiringSecureCoding: false)
+            try data.write(to: URL(fileURLWithPath: path), options: .atomic)
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    // D20. Only lookup for writing consults both tables.
+    private static let names = Mutex<[ObjectIdentifier: String]>([:])
+    private var names: [ObjectIdentifier: String] = [:]
+
+    open class func setClassName(_ codedName: String?, for cls: AnyClass) {
+        names.withLock { $0[ObjectIdentifier(cls)] = codedName }
+    }
+
+    open class func className(for cls: AnyClass) -> String? {
+        names.withLock { $0[ObjectIdentifier(cls)] }
+    }
+
+    open func setClassName(_ codedName: String?, for cls: AnyClass) {
+        names[ObjectIdentifier(cls)] = codedName
+    }
+
+    open func className(for cls: AnyClass) -> String? {
+        names[ObjectIdentifier(cls)]
+    }
+
+    private func classReference(_ cls: AnyClass) -> KeyedArchiverUID {
+        let id = ObjectIdentifier(cls)
+        if let known = classReferences[id] { return known }
+        var hierarchy: [String] = []
+        var current: AnyClass? = cls
+        while let type = current {
+            hierarchy.append(String(cString: class_getName(type)))
+            current = class_getSuperclass(type)
+        }
+        let name = className(for: cls) ?? Self.className(for: cls) ?? hierarchy[0]
+        hierarchy[0] = name
+        let reference = KeyedArchiverUID(UInt32(objects.count))
+        classReferences[id] = reference
+        objects.append(["$classname": name, "$classes": hierarchy] as NSDictionary)
+        return reference
+    }
+
+    // Bridge storage subclasses carry the name of the public class in the archive.
+    private func archiveClass(_ object: AnyObject) -> AnyClass {
+        switch object {
+        case is NSMutableString: return NSMutableString.self
+        case is NSMutableArray: return NSMutableArray.self
+        case is NSArray: return NSArray.self
+        case is NSMutableDictionary: return NSMutableDictionary.self
+        case is NSDictionary: return NSDictionary.self
+        case is NSError: return NSError.self
+        default: return type(of: object)
+        }
+    }
+
+    private func store(_ value: Any?, at key: String, conditional: Bool = false) {
+        precondition(finished == nil)
+        let field = key as NSString
+        guard let value else {
+            scope.fields.setObject(KeyedArchiverUID(0), forKey: field)
+            return
+        }
+        let object = value as AnyObject
+        let id = ObjectIdentifier(object)
+        if let known = identities[id] {
+            scope.fields.setObject(known, forKey: field)
+            return
+        }
+        held.append(object)
+        if conditional {
+            let placeholder = KeyedArchiverUID(0)
+            pending[id, default: []].append((scope, field, placeholder))
+            scope.fields.setObject(placeholder, forKey: field)
+            return
+        }
+        guard let coding = object as? NSCoding,
+              !secure || (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true else {
+            guard throwsOnFailure else { fatalError("Object does not support the requested coding") }
+            encodingFailure = codingError(NSCoderInvalidValueError)
+            return
+        }
+
+        let reference = KeyedArchiverUID(UInt32(objects.count))
+        identities[id] = reference
+        scope.fields.setObject(reference, forKey: field)
+        for (owner, key, placeholder) in pending.removeValue(forKey: id) ?? [] {
+            if owner.fields.object(forKey: key) as AnyObject? === placeholder {
+                owner.fields.setObject(reference, forKey: key)
+            }
+        }
+
+        // NSString.md O-M: frozen strings can be instances of NSMutableString.
+        if let string = object as? NSString, !(string is NSMutableString) || string.copy() as AnyObject === string {
+            objects.append(string)
+            return
+        }
+        if object is NSNumber || type(of: object) == NSData.self {
+            objects.append(object)
+            return
+        }
+        // Publish both the reference and the new scope before calling the object's encoder.
+        let parent = scope
+        scope = EncodingScope()
+        objects.append(scope.fields)
+        coding.encode(with: self)
+        scope.fields.setObject(classReference(archiveClass(object)), forKey: "$class" as NSString)
+        scope = parent
+    }
+
+    private func escaped(_ key: String) -> String {
+        key.utf8.first == UInt8(ascii: "$") ? "$" + key : key
+    }
+
+    private func put(_ value: Any, at key: String) {
+        precondition(finished == nil)
+        scope.fields.setObject(value, forKey: key as NSString)
+    }
+
+    open override func encode(_ object: Any?, forKey key: String) { store(object, at: escaped(key)) }
+    open override func encodeConditionalObject(_ object: Any?, forKey key: String) {
+        store(object, at: escaped(key), conditional: true)
+    }
+
+    @available(*, unavailable, message: "Use encode(_:forKey:) with Int32")
+    open override func encodeCInt(_ value: Int32, forKey key: String) { encode(value, forKey: key) }
+
+    open override func encode(_ value: Bool, forKey key: String) { put(NSNumber(value: value), at: escaped(key)) }
+    open override func encode(_ value: Int32, forKey key: String) { put(NSNumber(value: value), at: escaped(key)) }
+    open override func encode(_ value: Int64, forKey key: String) { put(NSNumber(value: value), at: escaped(key)) }
+    open override func encode(_ value: Float, forKey key: String) { put(NSNumber(value: value), at: escaped(key)) }
+    open override func encode(_ value: Double, forKey key: String) { put(NSNumber(value: value), at: escaped(key)) }
+
+    open override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
+        precondition(length >= 0 && (bytes != nil || length == 0))
+        if let bytes {
+            put(NSData(bytes: bytes, length: length), at: escaped(key))
+        } else {
+            store(nil, at: escaped(key))
+        }
+    }
+
+    @nonobjc public func encodeEncodable<T: Encodable>(_ value: T, forKey key: String) throws {
+        // An array lets the plist encoder represent a scalar too (D-3).
+        do {
+            let encoded = try PropertyListEncoder().encode([value])
+            put(encoded as NSData, at: escaped(key))
+        } catch EncodingError.invalidValue(let input, let context) {
+            // swift-foundation PlistEncoder.swift wraps errors from encode(to:).
+            if let cause = context.underlyingError { throw cause }
+            throw EncodingError.invalidValue(input, context)
+        }
+    }
+
+    open override func encode(_ object: Any?) { store(object, at: scope.next()) }
+    open override func encodeConditionalObject(_ object: Any?) { store(object, at: scope.next(), conditional: true) }
+    open override func encode(_ data: Data) { put(data as NSData, at: scope.next()) }
+
+    open override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) {
+        guard let layout = TypeEncoding.layout(of: type) else { fatalError("Invalid Objective-C type encoding") }
+        put(NSData(bytes: addr, length: layout.size), at: scope.next())
+    }
+
+    open override func encodeBytes(_ byteaddr: UnsafeRawPointer?, length: Int) {
+        put(NSData(bytes: byteaddr, length: length), at: scope.next())
+    }
+}

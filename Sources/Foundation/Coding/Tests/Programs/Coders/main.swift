@@ -1,0 +1,178 @@
+// SPDX-License-Identifier: Apache-2.0
+// docs/spec/Foundation/NSCoding.md C, A, P, B, U, X, D and F.
+
+import Foundation
+
+var checks = 0
+func check(_ value: Bool, line: Int = #line) {
+    precondition(value, "check at line \(line)")
+    checks += 1
+}
+
+func code(_ error: (any Error)?) -> Int? {
+    guard let error, (error as NSError).domain == NSCocoaErrorDomain else { return nil }
+    return (error as NSError).code
+}
+
+final class Recording: NSCoder {
+    var types: [String] = []
+    override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
+        types.append(String(cString: type))
+    }
+    override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer) {
+        let encoding = String(cString: type)
+        types.append(encoding)
+        if encoding == "I" {
+            address.storeBytes(of: UInt32(2), as: UInt32.self)
+        } else {
+            address.storeBytes(of: UInt16(0x1234), as: UInt16.self)
+        }
+    }
+}
+
+let writer = NSKeyedArchiver(requiringSecureCoding: true)
+let bytes: [UInt8] = [1, 4, 9]
+writer.encode(42, forKey: "answer")
+
+if let argument = CommandLine.arguments.dropFirst().first {
+    switch argument {
+    case "empty-reader":
+        let cls: NSObject.Type = NSKeyedUnarchiver.self
+        _ = cls.init()
+    case "format": writer.outputFormat = .openStep
+    case "finish": writer.finishEncoding(); writer.encode(0, forKey: "late")
+    case "array": writer.encodeArray(ofObjCType: "C", count: 0, at: bytes)
+    case "fail": writer.failWithError(NSError(domain: "test", code: 7))
+    case "conditional": Recording().encodeConditionalObject(nil, forKey: "key")
+    case "read":
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        reader.finishDecoding()
+        _ = reader.decodeInteger(forKey: "answer")
+    default: break
+    }
+    print("returned from \(argument)")
+    exit(0)
+}
+
+let base = Recording()
+check(!base.requiresSecureCoding && !base.allowsKeyedCoding && base.allowedClasses == nil)
+check(base.error == nil && base.decodingFailurePolicy == .raiseException && base.systemVersion == 1000)
+base.encodeRootObject("root")
+base.encodeConditionalObject(nil)
+base.encodeBycopyObject("copy")
+base.encodeByrefObject("ref")
+base.encodeArray(ofObjCType: "C", count: bytes.count, at: bytes)
+var count = 0
+let result = base.decodeBytes(withReturnedLength: &count)
+check(count == 2 && result?.loadUnaligned(as: UInt16.self) == 0x1234)
+check(base.types == ["@", "@", "@", "@", "[3C]", "I", "[2c]"])
+check(NSCoder.DecodingFailurePolicy(rawValue: -1)?.rawValue == -1)
+check(NSCoder.DecodingFailurePolicy.raiseException.rawValue == 0 && NSCoder.DecodingFailurePolicy.setErrorAndReturn.rawValue == 1)
+check(NSExceptionName.invalidArchiveOperationException.rawValue == "NSInvalidArchiveOperationException")
+check(NSExceptionName.invalidUnarchiveOperationException.rawValue == "NSInvalidUnarchiveOperationException")
+check([NSCoderErrorMinimum, NSCoderErrorMaximum, NSCoderReadCorruptError, NSCoderValueNotFoundError, NSCoderInvalidValueError] == [4864, 4991, 4864, 4865, 4866])
+
+check(writer.systemVersion == 2000 && writer.allowsKeyedCoding && writer.requiresSecureCoding && writer.outputFormat == .binary)
+writer.encode(Int.min, forKey: "min")
+writer.encode(Int.max, forKey: "max")
+writer.encode(Int32.min, forKey: "small")
+writer.encode(Int64(Int32.max) + 1, forKey: "overflow")
+writer.encode(Double.greatestFiniteMagnitude, forKey: "large")
+writer.encode(Float(0.1), forKey: "float")
+writer.encode(-0.0, forKey: "zero")
+writer.encode(Double.nan, forKey: "nan")
+writer.encode(-Double.infinity, forKey: "infinite")
+writer.encode(Float.infinity, forKey: "floatInfinity")
+writer.encode(Double.leastNonzeroMagnitude, forKey: "tiny")
+writer.encode(2, forKey: "flag")
+writer.encode(true, forKey: "flag")
+writer.encode(nil, forKey: "null")
+writer.encode(1, forKey: "$secret")
+writer.encode(2, forKey: "e\u{301}")
+writer.encodeBytes(bytes, length: bytes.count, forKey: "bytes")
+writer.encodeBytes(nil, length: 0, forKey: "nil")
+writer.encodeBytes(bytes, length: 0, forKey: "empty")
+writer.encode("first" as NSString)
+writer.encode(Data([8, 7]))
+writer.encodeArray(ofObjCType: "C", count: bytes.count, at: bytes)
+writer.encodeBytes(bytes, length: bytes.count)
+
+struct Pair: Codable, Equatable { let a: Int; let b: String }
+struct More: Decodable { let a: Int; let b: String; let c: Bool }
+struct Broken: Encodable {
+    func encode(to encoder: Encoder) throws { throw NSError(domain: "bad", code: 3) }
+}
+let pair = Pair(a: 8, b: "nine")
+try writer.encodeEncodable(pair, forKey: "pair")
+try writer.encodeEncodable(13, forKey: "int")
+do {
+    try writer.encodeEncodable(Broken(), forKey: "absent")
+    fatalError("expected encoding to throw")
+} catch {
+    check((error as NSError).domain == "bad" && (error as NSError).code == 3)
+}
+let data = writer.encodedData
+writer.finishEncoding()
+check(data == writer.encodedData && data.starts(with: "bplist00".utf8))
+let plist = try PropertyListSerialization.propertyList(from: data, format: nil) as! NSDictionary
+let top = plist.object(forKey: "$top") as! NSDictionary
+check(plist.count == 4 && plist.object(forKey: "$archiver") as? String == "NSKeyedArchiver" && plist.object(forKey: "$version") as? Int == 100000)
+check(top.object(forKey: "$$secret") as? Int == 1 && top.object(forKey: "$0") != nil)
+
+func read() throws -> NSKeyedUnarchiver { try NSKeyedUnarchiver(forReadingFrom: data) }
+let reader = try read()
+check(reader.requiresSecureCoding && reader.decodingFailurePolicy == .setErrorAndReturn)
+check(reader.decodeInteger(forKey: "min") == Int.min && reader.decodeInteger(forKey: "max") == Int.max)
+check(reader.decodeInt64(forKey: "small") == Int64(Int32.min))
+check(reader.decodeDouble(forKey: "float") == Double(Float(0.1)))
+check(reader.decodeDouble(forKey: "zero").sign == .minus && reader.decodeDouble(forKey: "nan").isNaN)
+check(reader.decodeDouble(forKey: "infinite") == -.infinity && reader.decodeFloat(forKey: "floatInfinity") == .infinity)
+check(reader.decodeDouble(forKey: "tiny") == Double.leastNonzeroMagnitude)
+check(reader.decodeBool(forKey: "flag") && !reader.decodeBool(forKey: "missing"))
+check(!reader.containsValue(forKey: "$secret") && !reader.containsValue(forKey: "é") && reader.decodeInteger(forKey: "e\u{301}") == 2)
+check(reader.containsValue(forKey: "null") && reader.decodeObject(forKey: "null") == nil)
+check(reader.decodeBytes(forKey: "nil", returnedLength: &count) == nil && count == 0)
+check(reader.decodeBytes(forKey: "empty", returnedLength: &count) != nil && count == 0)
+let pointer = reader.decodeBytes(forKey: "bytes", minimumLength: 3)
+check(pointer != nil && pointer == reader.decodeBytes(forKey: "bytes", returnedLength: nil))
+check(Array(UnsafeBufferPointer(start: pointer, count: 3)) == bytes)
+check(reader.decodeBytes(forKey: "missing", minimumLength: 1) == nil && reader.error == nil)
+check(reader.decodeObject() as? String == "first" && reader.decodeData() == Data([8, 7]))
+var array = [UInt8](repeating: 0, count: bytes.count)
+reader.decodeArray(ofObjCType: "C", count: array.count, at: &array)
+check(array == bytes)
+let sequential = reader.decodeBytes(withReturnedLength: &count)
+check(count == 3 && Array(UnsafeRawBufferPointer(start: sequential, count: count)) == bytes)
+check(reader.decodeObject() == nil && reader.error == nil)
+check(!reader.containsValue(forKey: "absent") && reader.decodeDecodable(Pair.self, forKey: "pair") == pair)
+check(try reader.decodeTopLevelDecodable(Int.self, forKey: "int") == 13)
+do {
+    _ = try reader.decodeTopLevelDecodable(More.self, forKey: "pair")
+    fatalError("expected a missing key")
+} catch DecodingError.keyNotFound(let key, _) {
+    check(key.stringValue == "c" && reader.error == nil)
+}
+check(reader.decodeDecodable(More.self, forKey: "pair") == nil && code(reader.error) == 4865)
+let tooShort = try read()
+check(tooShort.decodeBytes(forKey: "bytes", minimumLength: 4) == nil && code(tooShort.error) == 4864)
+check(tooShort.decodeInteger(forKey: "answer") == 0)
+let narrow = try read()
+check(narrow.decodeInt32(forKey: "overflow") == Int32.min && code(narrow.error) == 4864)
+let real = try read()
+check(real.decodeFloat(forKey: "large") == .infinity && code(real.error) == 4864)
+let incompatible = try read()
+check(incompatible.decodeInteger(forKey: "flag") == 0 && code(incompatible.error) == 4864)
+let xml = NSKeyedArchiver(requiringSecureCoding: false)
+xml.outputFormat = .xml
+xml.encode("text", forKey: "str")
+let xmlReader = try NSKeyedUnarchiver(forReadingFrom: xml.encodedData)
+check(xml.encodedData.starts(with: "<?xml".utf8) && xmlReader.decodeObject(forKey: "str") as? String == "text")
+for input in [Data(), Data("invalid".utf8), Data(data.dropLast())] {
+    do {
+        _ = try NSKeyedUnarchiver(forReadingFrom: input)
+        fatalError("accepted malformed archive")
+    } catch {
+        check(code(error) == 4864 && (error as NSError).userInfo.keys.sorted() == [NSDebugDescriptionErrorKey])
+    }
+}
+print("checks: \(checks)")

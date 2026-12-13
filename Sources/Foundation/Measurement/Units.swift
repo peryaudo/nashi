@@ -31,7 +31,15 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("Unit.init(coder:)")
+        guard let symbol = coder.decodeObject(of: NSString.self, forKey: "NS.symbol") else { return nil }
+        storedSymbol = symbol as String
+        super.init()
+    }
+
+    open class var supportsSecureCoding: Bool { true }
+
+    open func encode(with coder: NSCoder) {
+        coder.encode(symbol, forKey: "NS.symbol")
     }
 
     /// A unit is immutable.
@@ -99,7 +107,14 @@ open class Dimension: Unit, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("Dimension.init(coder:)")
+        guard let converter = coder.decodeObject(of: UnitConverterLinear.self, forKey: "NS.converter") else { return nil }
+        storedConverter = converter
+        super.init(coder: coder)
+    }
+
+    open override func encode(with coder: NSCoder) {
+        super.encode(with: coder)
+        coder.encode(converter, forKey: "NS.converter")
     }
 
     /// The page of the method requires every subclass to override it.
@@ -179,7 +194,16 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding, @unchecked Sendab
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("UnitConverterLinear.init(coder:)")
+        storedCoefficient = coder.decodeDouble(forKey: "NS.coefficient")
+        storedConstant = coder.decodeDouble(forKey: "NS.constant")
+        super.init()
+    }
+
+    open class var supportsSecureCoding: Bool { true }
+
+    open func encode(with coder: NSCoder) {
+        coder.encode(coefficient, forKey: "NS.coefficient")
+        coder.encode(constant, forKey: "NS.constant")
     }
 
     open override func baseUnitValue(fromValue value: Double) -> Double {

@@ -33,7 +33,17 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSMeasurement.init(coder:)")
+        guard let unit = coder.decodeObject(of: Unit.self, forKey: "NS.unit") else { return nil }
+        storedUnit = unit
+        storedValue = coder.decodeDouble(forKey: "NS.value")
+        super.init()
+    }
+
+    open class var supportsSecureCoding: Bool { true }
+
+    open func encode(with coder: NSCoder) {
+        coder.encode(unit, forKey: "NS.unit")
+        coder.encode(doubleValue, forKey: "NS.value")
     }
 
     @objc(copyWithZone:)

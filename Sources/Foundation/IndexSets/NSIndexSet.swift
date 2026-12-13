@@ -44,6 +44,8 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         super.init()
     }
 
+    open class var supportsSecureCoding: Bool { true }
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         nashiUnimplemented("NSIndexSet.init(coder:)")

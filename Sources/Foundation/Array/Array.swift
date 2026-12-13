@@ -6,8 +6,7 @@
 // Sequence, the mirror and the AnyHashable form are in
 // ThirdParty/swift-overlay/Sources/Foundation/CollectionMembers.swift; the rest of the two classes is
 // NSArray.m. The members that write and read a file do it through
-// Sources/Foundation/PropertyList; `init(coder:)` and `encode(with:)` wait for NSCoder, which the
-// target does not declare yet.
+// Sources/Foundation/PropertyList. The coding methods are in Sources/Foundation/Coding.
 //
 // The options `.concurrent` of NSEnumerationOptions and NSSortOptions are hints that may be
 // ignored ([EO], [SO] of the memo), and are: every block runs on the caller's thread, in order.

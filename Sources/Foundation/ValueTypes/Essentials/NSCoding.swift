@@ -48,8 +48,9 @@ open class NSCoder: NSObject {
     open func encodeByrefObject(_ anObject: Any?) { encode(anObject) }
 
     open func encode(_ object: Any?) {
-        var reference = object.map { Unmanaged.passUnretained($0 as AnyObject) }
-        withExtendedLifetime(object) {
+        let bridged = object.map { $0 as AnyObject }
+        var reference = bridged.map { Unmanaged.passUnretained($0) }
+        withExtendedLifetime(bridged) {
             encodeValue(ofObjCType: "@", at: &reference)
         }
     }

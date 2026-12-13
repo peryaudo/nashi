@@ -1,0 +1,188 @@
+// SPDX-License-Identifier: Apache-2.0
+// docs/spec/Foundation/NSCoding.md O, R, S, N and F. Exercise the target's Objective-C
+// allocation and protocol dispatch as well as the Swift entry points.
+
+import Foundation
+
+var checks = 0
+func check(_ value: Bool, line: Int = #line) {
+    precondition(value, "check at line \(line)")
+    checks += 1
+}
+
+func archive(_ value: Any) throws -> Data {
+    try NSKeyedArchiver.archivedData(withRootObject: value, requiringSecureCoding: true)
+}
+
+func roundTrip<T: NSObject & NSCoding>(_ object: T) throws -> T {
+    let data = try archive(object)
+    guard let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: T.self, from: data) else {
+        fatalError("missing \(T.self)")
+    }
+    return decoded
+}
+
+func expectError(_ code: Int, _ action: () throws -> Any?) {
+    do {
+        _ = try action()
+        fatalError("expected error \(code)")
+    } catch {
+        check((error as NSError).domain == NSCocoaErrorDomain && (error as NSError).code == code)
+    }
+}
+
+final class Node: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
+    nonisolated(unsafe) static var reads = 0
+    nonisolated(unsafe) static var writes = 0
+    let name: String
+    var next: Node?
+    weak var indirect: Node?
+    var allowed: Set<AnyHashable>?
+
+    init(_ name: String) {
+        self.name = name
+        super.init()
+    }
+
+    init?(coder: NSCoder) {
+        Node.reads += 1
+        allowed = coder.allowedClasses
+        guard let name = coder.decodeObject(of: NSString.self, forKey: "name") else { return nil }
+        self.name = name as String
+        super.init()
+        next = coder.decodeObject(of: [Node.self, NSString.self], forKey: "next") as? Node
+        indirect = coder.decodeObject(of: Node.self, forKey: "indirect")
+    }
+
+    func encode(with coder: NSCoder) {
+        Node.writes += 1
+        coder.encode(name, forKey: "name")
+        coder.encodeConditionalObject(indirect, forKey: "indirect")
+        coder.encode(next, forKey: "next")
+    }
+}
+
+final class Failure: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
+    let reports: Bool
+    init(_ reports: Bool) { self.reports = reports; super.init() }
+    init?(coder: NSCoder) {
+        if coder.decodeBool(forKey: "reports") {
+            coder.failWithError(NSError(domain: "test", code: 1))
+            coder.failWithError(NSError(domain: "test", code: 2))
+        }
+        return nil
+    }
+    func encode(with coder: NSCoder) { coder.encode(reports, forKey: "reports") }
+}
+
+struct Problem: CustomNSError {
+    static var errorDomain: String { "problem" }
+    var errorCode: Int { -4 }
+    var errorUserInfo: [String: Any] { ["key": "message"] }
+}
+
+let a = Node("a")
+let b = Node("b")
+a.next = b
+a.indirect = b
+b.next = a
+let graph = try archive(a)
+let copy = try NSKeyedUnarchiver.unarchivedObject(ofClass: Node.self, from: graph)!
+check(copy.next?.name == "b" && copy.next?.next === copy)
+check(copy.indirect === copy.next)
+check(copy.allowed?.count == 1 && copy.next?.allowed?.count == 2)
+check(copy.next?.allowed?.contains { ($0.base as? AnyClass) == NSString.self } == true)
+check(Node.reads == 2 && Node.writes == 2)
+a.next = nil
+copy.next = nil
+check(try roundTrip(a).indirect == nil)
+
+let before = Node.reads
+expectError(4864) { try NSKeyedUnarchiver.unarchivedObject(ofClass: NSError.self, from: graph) }
+check(Node.reads == before)
+let reader = try NSKeyedUnarchiver(forReadingFrom: graph)
+expectError(4864) { try reader.decodeTopLevelObject(of: NSString.self, forKey: "root") }
+check(reader.error == nil && Node.reads == before)
+check(reader.decodeObject(of: Node.self, forKey: "root")?.name == "a")
+expectError(4865) { try roundTrip(Failure(false)) }
+let failure = try NSKeyedUnarchiver(forReadingFrom: archive(Failure(true)))
+check(failure.decodeObject(of: Failure.self, forKey: "root") == nil)
+check((failure.error as NSError?)?.domain == "test" && (failure.error as NSError?)?.code == 2)
+expectError(4866) { try archive(NSObject()) }
+let note = NSNotification(name: .init("event"), object: nil, userInfo: ["count": 3])
+expectError(4866) { try archive(note) }
+expectError(4866) { try archive(NSError(domain: "bad", code: 1, userInfo: ["note": note])) }
+
+let writer = NSKeyedArchiver(requiringSecureCoding: false)
+writer.encode(note, forKey: "event")
+let legacy = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+check(legacy.decodeObject(of: NSNotification.self, forKey: "event") == nil && (legacy.error as NSError?)?.code == 4864)
+protocol Legacy {
+    static func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any?
+}
+extension NSKeyedUnarchiver: Legacy {}
+let legacyType: any Legacy.Type = NSKeyedUnarchiver.self
+let unchecked = try NSKeyedArchiver.archivedData(withRootObject: note, requiringSecureCoding: false)
+let event = try legacyType.unarchiveTopLevelObjectWithData(unchecked) as? NSNotification
+check(event?.name.rawValue == "event" && event?.userInfo?["count"] as? Int == 3)
+
+let mapped = NSKeyedArchiver(requiringSecureCoding: true)
+NSKeyedArchiver.setClassName("global", for: Node.self)
+check(mapped.className(for: Node.self) == nil && NSKeyedArchiver.className(for: Node.self) == "global")
+mapped.setClassName("local", for: Node.self)
+mapped.encode(a, forKey: "one")
+mapped.encode(a, forKey: "two")
+NSKeyedArchiver.setClassName(nil, for: Node.self)
+let unknown = try NSKeyedUnarchiver(forReadingFrom: mapped.encodedData)
+check(unknown.decodeObject(of: Node.self, forKey: "one") == nil && (unknown.error as NSError?)?.code == 4864)
+let known = try NSKeyedUnarchiver(forReadingFrom: mapped.encodedData)
+NSKeyedUnarchiver.setClass(Failure.self, forClassName: "local")
+known.setClass(Node.self, forClassName: "local")
+let node = known.decodeObject(of: Node.self, forKey: "one")
+check(node?.name == "a" && known.decodeObject(of: Node.self, forKey: "two") === node)
+NSKeyedUnarchiver.setClass(nil, forClassName: "local")
+
+let units: [UInt16] = [97, 0xd800, 98]
+let string = try roundTrip(NSString(characters: units, length: units.count))
+check((0..<string.length).map { string.character(at: $0) } == units)
+check(string.copy() as AnyObject === string)
+check(try !(roundTrip(NSString(string: "abc")) is NSMutableString))
+let shared = NSMutableString(string: "same")
+let other = NSMutableString(string: "same")
+let strings = try archive(NSMutableArray(array: [shared, other, shared]))
+let classes = NSSet(array: [NSArray.self, NSString.self]) as! Set<AnyHashable>
+let objects = try NSKeyedUnarchiver.unarchivedObject(ofClasses: classes, from: strings) as! NSArray
+check(objects.count == 3 && objects[0] is NSMutableString && objects[1] is NSMutableString)
+check(objects[0] as AnyObject === objects[2] as AnyObject && objects[0] as AnyObject !== objects[1] as AnyObject)
+let root = try archive("string")
+check(try root == archive("string"))
+check(try NSKeyedUnarchiver.unarchivedObject(ofClass: NSNumber.self, from: root) == nil)
+check(try roundTrip(NSNumber(value: true)) === NSNumber(value: true))
+for (number, encoding) in [(NSNumber(value: Int8(-5)), "q"), (NSNumber(value: UInt64.max), "Q"),
+                           (NSNumber(value: Float(1.5)), "f"), (NSNumber(value: Double.nan), "d")] {
+    let value = try roundTrip(number)
+    check(value == number && String(cString: value.objCType) == encoding)
+}
+let range = NSRange(location: 53, length: 7)
+check(try roundTrip(NSValue(range: range)).rangeValue == range)
+let error = try roundTrip(NSError(domain: "domain", code: 8, userInfo: ["k": "v", "n": 3]))
+check(error.domain == "domain" && error.code == 8 && error.userInfo["k"] as? String == "v" && error.userInfo["n"] as? Int == 3)
+let problem = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSError.self, from: archive(Problem()))
+check(problem?.domain == "problem" && problem?.code == -4 && problem?.userInfo["key"] as? String == "message")
+let numbers = try NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClass: NSNumber.self, from: archive([1, 3, 5]))
+check(numbers?.map { $0.intValue } == [1, 3, 5])
+let dictionary = try NSKeyedUnarchiver.unarchivedDictionary(ofKeyClass: NSString.self, objectClass: NSNumber.self, from: archive(["k": 7]))
+check(dictionary?["k"]?.intValue == 7)
+expectError(4864) { try NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClass: NSNumber.self, from: archive([[1], [2]])) }
+let measurement = try roundTrip(NSMeasurement(doubleValue: 7.5, unit: UnitLength.meters))
+check(measurement.unit.symbol == "m" && measurement.unit !== UnitLength.meters && measurement.doubleValue == 7.5)
+
+let direct = NSKeyedArchiver(requiringSecureCoding: true)
+NSNumber(value: UInt64.max).encode(with: direct)
+NSString(string: "sample").encode(with: direct)
+let directReader = try NSKeyedUnarchiver(forReadingFrom: direct.encodedData)
+check(NSNumber(coder: directReader)?.uint64Value == UInt64.max)
+check(NSString(coder: directReader) as String? == "sample")
+print("checks: \(checks)")

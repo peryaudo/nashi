@@ -1,0 +1,349 @@
+// SPDX-License-Identifier: Apache-2.0
+// docs/spec/Foundation/NSCoding.md D23-D32, F1-F12, O3-O7, S1-S9.
+// References index the archive's object table. Each initialization gets its own key space.
+
+import FoundationEssentials
+internal import Synchronization
+
+private struct DecodingScope {
+    let fields: NSDictionary
+    var position = 0
+
+    mutating func next() -> String {
+        defer { position += 1 }
+        return "$\(position)"
+    }
+}
+
+@objc(NSKeyedUnarchiver)
+open class NSKeyedUnarchiver: NSCoder {
+    private let objects: NSArray
+    private var scope: DecodingScope
+    private var decoded: [Int: AnyObject] = [:]
+    private var allowed: [AnyClass]?
+    private var secure = true
+    private var finished = false
+    private let empty = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
+
+    deinit { empty.deallocate() }
+
+    public init(forReadingFrom data: Data) throws {
+        guard let archive = try? PropertyListSerialization.propertyList(from: data, format: nil) as? NSDictionary,
+              let version = archive.object(forKey: "$version") as? NSNumber, version.int64Value == archiveVersion,
+              let top = archive.object(forKey: "$top") as? NSDictionary,
+              let objects = archive.object(forKey: "$objects") as? NSArray, objects.count > 0,
+              objects.object(at: 0) as? String == "$null" else { throw codingError() }
+        self.objects = objects
+        scope = DecodingScope(fields: top)
+        super.init()
+        returningErrors = true
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    public override init() {
+        fatalError("NSKeyedUnarchiver requires archive data")
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    public convenience init(forReadingWith data: Data) {
+        try! self.init(forReadingFrom: data)
+        secure = false
+        returningErrors = false
+    }
+
+    open override var systemVersion: UInt32 { 2000 }
+    open override var allowsKeyedCoding: Bool { true }
+    open override var requiresSecureCoding: Bool {
+        get { secure }
+        set {
+            precondition(!secure || newValue)
+            secure = newValue
+        }
+    }
+
+    open override var decodingFailurePolicy: DecodingFailurePolicy {
+        get { super.decodingFailurePolicy }
+        set { returningErrors = newValue == .setErrorAndReturn }
+    }
+
+    open override var allowedClasses: Set<AnyHashable>? {
+        guard let allowed else { return nil }
+        return NSSet(array: allowed) as? Set<AnyHashable>
+    }
+
+    open func finishDecoding() { finished = true }
+
+    // D31. The instance map takes precedence, including for a known class.
+    private static let classes = Mutex<[String: AnyClass]>([:])
+    private var classes: [String: AnyClass] = [:]
+
+    open class func setClass(_ cls: AnyClass?, forClassName codedName: String) {
+        classes.withLock { $0[codedName] = cls }
+    }
+
+    open class func `class`(forClassName codedName: String) -> AnyClass? {
+        classes.withLock { $0[codedName] }
+    }
+
+    open func setClass(_ cls: AnyClass?, forClassName codedName: String) {
+        classes[codedName] = cls
+    }
+
+    open func `class`(forClassName codedName: String) -> AnyClass? {
+        classes[codedName]
+    }
+
+    private func field(_ key: String) -> Any? {
+        precondition(!finished)
+        guard error == nil else { return nil }
+        return scope.fields.object(forKey: key as NSString)
+    }
+
+    open override func containsValue(forKey key: String) -> Bool {
+        field(key) != nil
+    }
+
+    private func corrupt<T>(_ fallback: T) -> T {
+        failWithError(codingError())
+        return fallback
+    }
+
+    private enum Kind { case boolean, integer, real }
+
+    private func number(_ key: String, _ expected: Kind) -> NSNumber? {
+        guard let value = field(key) else { return nil }
+        guard let number = value as? NSNumber else { return corrupt(nil) }
+        let kind: Kind
+        switch number.contents {
+        case .float, .double: kind = .real
+        case .integer, .unsigned: kind = number.isBoolean ? .boolean : .integer
+        }
+        return kind == expected ? number : corrupt(nil)
+    }
+
+    @available(*, unavailable, message: "Use decodeInt32(forKey:)")
+    open override func decodeCInt(forKey key: String) -> Int32 { decodeInt32(forKey: key) }
+
+    open override func decodeBool(forKey key: String) -> Bool { number(key, .boolean)?.boolValue ?? false }
+    open override func decodeDouble(forKey key: String) -> Double { number(key, .real)?.doubleValue ?? 0 }
+    open override func decodeInt64(forKey key: String) -> Int64 { number(key, .integer)?.int64Value ?? 0 }
+
+    // P8. The conversion result is returned even when the overflow stops later reads.
+    open override func decodeInt32(forKey key: String) -> Int32 {
+        let n = decodeInt64(forKey: key)
+        guard let value = Int32(exactly: n) else { return corrupt(Int32(truncatingIfNeeded: n)) }
+        return value
+    }
+
+    open override func decodeFloat(forKey key: String) -> Float {
+        let n = decodeDouble(forKey: key)
+        let value = Float(n)
+        return n.isFinite && value.isInfinite ? corrupt(value) : value
+    }
+
+    private func bytes(_ key: String, _ length: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? {
+        length?.pointee = 0
+        guard let value = field(key) else { return nil }
+        if let uid = value as? KeyedArchiverUID, uid.value == 0 { return nil }
+        guard let data = value as? NSData else { return corrupt(nil) }
+        length?.pointee = data.length
+        return data.length == 0 ? UnsafePointer(empty) : data.bytes.assumingMemoryBound(to: UInt8.self)
+    }
+
+    open override func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? {
+        bytes(key, lengthp)
+    }
+
+    open override func decodeBytes(withReturnedLength lengthp: UnsafeMutablePointer<Int>) -> UnsafeMutableRawPointer? {
+        UnsafeMutableRawPointer(mutating: bytes(scope.next(), lengthp))
+    }
+
+    open override func decodeData() -> Data? {
+        guard let value = field(scope.next()) else { return nil }
+        guard let data = value as? Data else { return corrupt(nil) }
+        return data
+    }
+
+    private func readValue(_ type: UnsafePointer<CChar>, _ data: UnsafeMutableRawPointer, capacity: Int?) {
+        guard let size = TypeEncoding.layout(of: type)?.size, capacity.map({ size <= $0 }) ?? true else {
+            fatalError("Invalid type or insufficient storage for decoded value")
+        }
+        guard let value = field(scope.next()) else { return }
+        guard let bytes = value as? NSData, bytes.length == size else { return corrupt(()) }
+        if size > 0 { data.copyMemory(from: bytes.bytes, byteCount: size) }
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 27.3)
+    open override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer) {
+        readValue(type, data, capacity: nil)
+    }
+
+    open override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at data: UnsafeMutableRawPointer, size: Int) {
+        readValue(type, data, capacity: size)
+    }
+
+    open override func decodeObject() -> Any? { decodeObject(forKey: scope.next()) }
+
+    @nonobjc open override func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any? {
+        let previous = allowed
+        if secure { allowed = classes }
+        defer { allowed = previous }
+        return decodeObject(forKey: key)
+    }
+
+    private func accepts(_ cls: AnyClass) -> Bool {
+        guard secure else { return true }
+        guard let allowed else { return false }
+        var current: AnyClass? = cls
+        while let type = current {
+            if allowed.contains(where: { $0 == type }) {
+                return (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true
+            }
+            current = class_getSuperclass(type)
+        }
+        return false
+    }
+
+    private func classForObject(_ fields: NSDictionary) -> AnyClass? {
+        guard let uid = fields.object(forKey: "$class") as? KeyedArchiverUID,
+              Int(uid.value) < objects.count,
+              let info = objects.object(at: Int(uid.value)) as? NSDictionary,
+              let name = info.object(forKey: "$classname") as? String,
+              !name.utf8.contains(0) else { return nil }
+        return self.class(forClassName: name) ?? Self.class(forClassName: name) ?? objc_lookUpClass(name)
+    }
+
+    open override func decodeObject(forKey key: String) -> Any? {
+        guard let value = field(key) else { return nil }
+        guard let uid = value as? KeyedArchiverUID else { return corrupt(nil) }
+        let index = Int(uid.value)
+        if index == 0 { return nil }
+        guard index < objects.count else { return corrupt(nil) }
+        let entry = objects.object(at: index)
+        if let fields = entry as? NSDictionary {
+            guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type, accepts(cls) else { return corrupt(nil) }
+            if let known = decoded[index] { return known }
+            return initialize(cls, index: index, fields: fields)
+        }
+        // S1-S2. Direct property-list leaves are read even on a class mismatch. The
+        // single-class overload still casts the returned object to its requested type.
+        if let known = decoded[index] { return known }
+        let result: AnyObject
+        if let string = entry as? NSString {
+            result = NSString(string: string)
+        } else if entry is NSNumber || entry is NSData {
+            result = entry as AnyObject
+        } else {
+            return corrupt(nil)
+        }
+        decoded[index] = result
+        return result
+    }
+
+    // O3. A back reference must see the allocation while init(coder:) is still running.
+    private func initialize(_ cls: AnyClass, index: Int, fields: NSDictionary) -> AnyObject? {
+        typealias Allocate = @convention(c) (AnyClass, Selector) -> UnsafeMutableRawPointer
+        typealias Initialize = @convention(c) (UnsafeMutableRawPointer, Selector, NSCoder) -> UnsafeMutableRawPointer?
+        let alloc = sel_registerName("alloc")
+        let initialize = sel_registerName("initWithCoder:")
+        guard let allocator = class_getMethodImplementation(object_getClass(cls), alloc),
+              let initializer = class_getMethodImplementation(cls, initialize) else { return corrupt(nil) }
+        let raw = unsafeBitCast(allocator, to: Allocate.self)(cls, alloc)
+        decoded[index] = Unmanaged<AnyObject>.fromOpaque(raw).takeUnretainedValue()
+        let previous = scope
+        scope = DecodingScope(fields: fields)
+        defer { scope = previous }
+        guard let made = unsafeBitCast(initializer, to: Initialize.self)(raw, initialize, self) else {
+            decoded[index] = nil
+            if error == nil { failWithError(codingError(NSCoderValueNotFoundError)) }
+            return nil
+        }
+        let object = Unmanaged<AnyObject>.fromOpaque(made).takeRetainedValue()
+        decoded[index] = object
+        return object
+    }
+
+    @nonobjc public func decodeTopLevelDecodable<T: Decodable>(_ type: T.Type, forKey key: String) throws -> T? {
+        guard let value = field(key) else { return nil }
+        guard let data = value as? Data else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Expected an encoded value"))
+        }
+        let values = try PropertyListDecoder().decode([T].self, from: data)
+        guard values.count == 1 else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Expected one encoded value"))
+        }
+        return values[0]
+    }
+
+    @nonobjc public func decodeDecodable<T: Decodable>(_ type: T.Type, forKey key: String) -> T? {
+        do {
+            return try decodeTopLevelDecodable(type, forKey: key)
+        } catch {
+            failWithError(codingError(NSCoderValueNotFoundError))
+            return nil
+        }
+    }
+}
+
+extension NSKeyedUnarchiver {
+    private static func readRoot<T>(_ data: Data, _ read: (NSKeyedUnarchiver, String) -> T) throws -> T {
+        let reader = try NSKeyedUnarchiver(forReadingFrom: data)
+        defer { reader.finishDecoding() }
+        return try reader.topLevel { read(reader, NSKeyedArchiveRootObjectKey) }
+    }
+
+    @nonobjc public static func unarchivedObject<T: NSObject & NSCoding>(ofClass cls: T.Type, from data: Data) throws -> T? {
+        try readRoot(data) { $0.decodeObject(of: cls, forKey: $1) }
+    }
+
+    @nonobjc public static func unarchivedObject(ofClasses classes: [AnyClass], from data: Data) throws -> Any? {
+        try readRoot(data) { $0.decodeObject(of: classes, forKey: $1) }
+    }
+
+    public class func unarchivedObject(ofClasses classes: Set<AnyHashable>, from data: Data) throws -> Any {
+        let types: [AnyClass] = classes.compactMap { $0.base as? AnyClass }
+        guard let root = try unarchivedObject(ofClasses: types, from: data) else { throw codingError(NSCoderValueNotFoundError) }
+        return root
+    }
+
+    @nonobjc public static func unarchivedArrayOfObjects<T: NSObject & NSSecureCoding>(ofClass cls: T.Type, from data: Data) throws -> [T]? {
+        try readRoot(data) { $0.decodeArrayOfObjects(ofClass: cls, forKey: $1) }
+    }
+
+    @nonobjc public static func unarchivedArrayOfObjects(ofClasses classes: [AnyClass], from data: Data) throws -> [Any]? {
+        try readRoot(data) { $0.decodeArrayOfObjects(ofClasses: classes, forKey: $1) }
+    }
+
+    @nonobjc public static func unarchivedDictionary<K: NSObject & NSCopying & NSSecureCoding, V: NSObject & NSSecureCoding>(
+        ofKeyClass keyClass: K.Type, objectClass: V.Type, from data: Data
+    ) throws -> [K: V]? {
+        try readRoot(data) { $0.decodeDictionary(withKeyClass: keyClass, objectClass: objectClass, forKey: $1) }
+    }
+
+    @nonobjc public static func unarchivedDictionary(
+        keysOfClasses keyClasses: [AnyClass], objectsOfClasses objectClasses: [AnyClass], from data: Data
+    ) throws -> [AnyHashable: Any]? {
+        try readRoot(data) { $0.decodeDictionary(withKeysOfClasses: keyClasses, objectsOfClasses: objectClasses, forKey: $1) }
+    }
+
+    @available(iOS, introduced: 9.0, deprecated: 12.0)
+    @nonobjc public class func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any? {
+        guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { return nil }
+        reader.secure = false
+        defer { reader.finishDecoding() }
+        return try reader.decodeTopLevelObject(forKey: NSKeyedArchiveRootObjectKey)
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    public class func unarchiveObject(with data: Data) -> Any? {
+        let reader = NSKeyedUnarchiver(forReadingWith: data)
+        defer { reader.finishDecoding() }
+        return reader.decodeObject(forKey: NSKeyedArchiveRootObjectKey)
+    }
+
+    @available(iOS, introduced: 2.0, deprecated: 12.0)
+    public class func unarchiveObject(withFile path: String) -> Any? {
+        guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return nil }
+        return unarchiveObject(with: data)
+    }
+}

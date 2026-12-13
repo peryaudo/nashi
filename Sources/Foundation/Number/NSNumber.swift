@@ -49,6 +49,24 @@ open class NSNumber: NSValue, SharedInstanceInitializable, @unchecked Sendable {
         super.init(scalar: &held, size: 1, encoding: "c")
     }
 
+    public required convenience init?(coder: NSCoder) {
+        guard let number = coder.decodeObject(of: NSNumber.self, forKey: "NS.number") else { return nil }
+        if number.isBoolean {
+            self.init(value: number.boolValue)
+        } else {
+            switch number.contents {
+            case .integer(let n): self.init(value: n)
+            case .unsigned(let n): self.init(value: n)
+            case .float(let n): self.init(value: n)
+            case .double(let n): self.init(value: n)
+            }
+        }
+    }
+
+    open override func encode(with coder: NSCoder) {
+        coder.encode(self, forKey: "NS.number")
+    }
+
     @objc(initWithBool:)
     public convenience init(value: Bool) {
         if Self.self == NSNumber.self {
