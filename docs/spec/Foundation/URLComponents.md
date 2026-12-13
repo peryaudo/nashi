@@ -635,6 +635,11 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
     Neither golden establishes whether the upper-case spelling compiles (N15).
   - (f) In `NSURLComponents_members_port_identity`, after assigning `NSNumber(value: 80)`
     the getter returns that same object, two reads are identical and `intValue` is 80.
+    In `NSURLComponents_members_port_bool`, assigning `NSNumber(value: true)` gives
+    a different object with `intValue` 1. Two reads return the same object.
+    In `NSURLComponents_members_port_parsed_identity`, parsing `https://h:81/`
+    gives the same object on two reads. Its `objCType` passes the probe's integer
+    check. Both the original and the copy read 81 through `intValue`.
 - A32 (U32). `description` and `debugDescription` of an `NSObject` subclass instance are the
   same text, `<` the name `NSStringFromClass(_:)` gives (A30) `: 0x` the address `>`, for each
   kind: `<<module>.URLComponentsDescTop: 0x<address>>` for a top-level class,
@@ -781,12 +786,14 @@ The following gaps include the answers from later runs where a public golden now
   On the target the `URL:` initializer forwards the URL and resolution flag to
   the `url:` initializer. The `URL:` spelling is open, so its api-docs entry has no compile probe. The target delegates to the value type
   [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
-  - A31 (f) records identity only for an assigned Int. The target reuses an ordinary
-    integer number, boxes other conversions as Int and keeps a stable box for each
-    parsed or bridged port. Public probes `NSURLComponents_members_port_bool`,
-    `..._port_subclass_intvalue`, `..._port_parsed_identity`, `..._port_fraction`,
-    `..._port_infinity` and `..._port_int64_max_step` observe the Boolean, the subclass
-    overriding `intValue`, the parsed port, 42.75, negative infinity and Int64.max.
+  - A31 (f) covers assigned Int and Boolean objects and a parsed port. The target
+    reuses an ordinary integer number, boxes other conversions as Int and keeps a
+    stable box for each parsed or bridged port. To check the remaining identity
+    assumptions, compare two reads after bridging a value with a port, and compare
+    reads with the assigned number for 42.75 and Int64.max. A31 (b) records only
+    their integer values. The discarded `NSURLComponents_members_port_subclass_intvalue`
+    probe had no golden. To check subclass conversion, assign a fully initialized
+    NSNumber subclass overriding `intValue` and compare the returned object and value.
     A negative integer conversion (-1, UInt64.max) ends the oracle's process
     ("negative port number"); see "Ended the process".
   - To check mutation across bridges, copy a bridged object, change its encoded path
