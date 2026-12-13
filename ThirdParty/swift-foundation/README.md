@@ -562,8 +562,15 @@ Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
 
 ### `process-info-unique-string-elapsed-time`
 
-Encode monotonic uptime in microseconds in the unique-string suffix, advancing by
-at least one tick per call. The public `g5_suffix_counter_or_clock` golden records
-larger steps after a driven wait.
+Convert raw monotonic uptime to the pinned simulator's 24 MHz timebase, as
+measured by the public suffix tick-rate probe. The UUID supplies uniqueness
+independently of the clock reading.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
+
+### `operating-system-version-description-conformances`
+
+Remove the version struct's custom description. The simulator's dynamic casts
+to both description protocols return false.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.

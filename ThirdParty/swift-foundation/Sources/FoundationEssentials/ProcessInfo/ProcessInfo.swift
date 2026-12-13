@@ -133,25 +133,13 @@ final class _ProcessInfo: Sendable {
         return body(values)
     }
 
-    #if os(iOS) && canImport(Glibc)
-    private static let lastUniqueStringTick = Mutex<UInt64>(0)
-    #endif
-
     var globallyUniqueString: String {
-#if os(iOS) && canImport(Glibc)
-        let uuid = UUID().uuidString
-        let tick = Self.lastUniqueStringTick.withLock { previous in
-            let uptimeMicroseconds = UInt64(systemUptime * 1_000_000)
-            previous = max(uptimeMicroseconds, previous + 1)
-            return previous
-        }
-        let hex = String(tick, radix: 16, uppercase: true)
-        let padding = String(repeating: "0", count: 16 - hex.count)
-        return "\(uuid)-\(processIdentifier)-\(padding)\(hex)"
-#else
         let uuid = UUID().uuidString
         let pid = processIdentifier
-#if canImport(Darwin)
+#if os(iOS) && canImport(Glibc)
+        // The pinned simulator's monotonic timebase runs at 24 MHz.
+        let time = UInt64(systemUptime * 24_000_000)
+#elseif canImport(Darwin)
         let time: UInt64 = mach_absolute_time()
 #elseif os(Windows)
         var ullTime: ULONGLONG = 0
@@ -169,7 +157,6 @@ final class _ProcessInfo: Sendable {
         let timeString = String(time, radix: 16, uppercase: true)
         let padding = String(repeating: "0", count: 16 - timeString.count)
         return "\(uuid)-\(pid)-\(padding)\(timeString)"
-#endif
     }
 
     var processIdentifier: Int32 {

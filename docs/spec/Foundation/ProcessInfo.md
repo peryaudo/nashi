@@ -215,12 +215,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - K6. Dynamic casts to `CaseIterable` and `Comparable` report false for both types
   (`compile_ThermalState_case_iterable`, `compile_ThermalState_comparable`,
   `compile_ActivityOptions_case_iterable`, `compile_ActivityOptions_comparable`).
-- K7. Unspecified: whether `OperatingSystemVersion` itself conforms to CustomStringConvertible
-  or CustomDebugStringConvertible. A conformance shows in a dynamic cast of a value to the
-  protocol existential, which
+- K7. Both description protocol casts returned false in
   `compile_OperatingSystemVersion_customStringConvertible` and
-  `_customDebugStringConvertible` record (no result yet). The description text of O4 alone does
-  not settle it, since `String(describing:)` also describes a type with neither conformance.
+  `compile_OperatingSystemVersion_customDebugStringConvertible`.
 
 - P1, P3–P6. The shared object retains its identity across reads
   (`p1_shared_identity*`). Arguments equal the Swift command line (`p3_arguments_equal_commandline`).
@@ -239,17 +236,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   PID fields matched the process's unpadded decimal PID, and the whole strings differed.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID and the unpadded decimal PID.
-- G5. The suffix increased by fewer than 1,000 units on consecutive reads and by
-  more than 100,000 units across a 0.2 s driven run-loop wait
-  (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
-  and advances by at least one tick per call. That golden only bounds the differences.
-  Unspecified on the simulator: the unit of the field. `g5_suffix_tick_rate` divides the
-  suffix delta by the elapsed `CLOCK_MONOTONIC_RAW` time over driven intervals of 0.1, 0.2
-  and 0.3 s and records which of milliseconds, microseconds, 100 ns, 24 MHz ticks or
-  nanoseconds each rate is within 2% of (no result yet). The OSS source names
-  `mach_absolute_time()`, whose unit is set by the host's hardware timebase, so a result
-  describes the pinned oracle host. A minimum step of one between reads cannot be observed
-  where a read takes longer than a tick.
+- G5. The suffix increased by fewer than 1,000 ticks on consecutive reads and
+  by more than 100,000 ticks across the driven wait in
+  `g5_suffix_counter_or_clock`. The three rates measured by `g5_suffix_tick_rate`
+  all classified within 2% of 24 MHz over driven intervals of 0.1, 0.2, and
+  0.3 s. Apple's OSS reads `mach_absolute_time()`. Nashi converts raw monotonic
+  uptime to the 24 MHz timebase observed on the pinned simulator.
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
@@ -264,14 +256,17 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
-  NSOperatingSystemVersion spelling (`o4_version_*`).
+  NSOperatingSystemVersion spelling (`o4_version_*`). The target's Swift struct
+  has the public OperatingSystemVersion name, so its default description uses
+  that spelling. K7 rules out supplying the oracle spelling through a
+  description protocol conformance.
 - O5. The pinned runtime returns the Mach constant 5 and the name `NSMACHOperatingSystem`
   (`o5_operating_system`, `o5_operating_system_name`). Both values survive renaming the
   process (`o5_operating_system_after_rename`). The target exposes the same Mach identity.
 - O6. The hostname was nonempty, contained no whitespace or newlines, and matched a
   second read (`o6_hostname_stable`). The target retains the vendored hostname lookup.
-  The Swift character-set search returns nil when no scalar matches, as documented in
-  [String](String.md).
+  The whitespace check uses the Swift character-set search from the
+  [String](String.md) area.
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
   and page-aligned (`m2_memory`). It equals the sysconf physical page count multiplied by
   the sysconf page size (`m2_memory_sysconf`). Uptime is positive, nondecreasing, within 0.1 s of
@@ -348,6 +343,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - `processName` set from two threads at once: the page says it is not thread safe, so no answer
   is stable.
 
+- The minimum suffix step when two calls read the same clock tick. An observation
+  would need two reads within one tick. The target uses the clock reading directly
+  as in Apple's OSS, with a fresh UUID for each call.
+
 ## Probes
 
 Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
@@ -366,6 +365,10 @@ dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform FILTER=Foundation/ProcessInfo`
 exited with status 0 and reported `Foundation/ProcessInfo: public 161/161 PASS`
 on the Nashi target, before `g5_suffix_tick_rate` and the two K7 probes were added.
+The hostname whitespace probe depends on the String area's
+`StringProtocol.rangeOfCharacter(from:options:range:)`. Its check requires
+that item on the target or a probe using public entry points already present
+in the ProcessInfo tree.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
