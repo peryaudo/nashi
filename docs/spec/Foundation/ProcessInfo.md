@@ -307,8 +307,8 @@ Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (me
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
 conformance. K1 and K4 have successful compile goldens. The other K cases remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
-`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported all 93
-public probes passing against the refreshed goldens. `A3` (`endActivity` twice or of
+`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported 103/103 public probes
+passing against the refreshed goldens. `A3` (`endActivity` twice or of
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
