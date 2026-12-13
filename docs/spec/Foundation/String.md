@@ -1115,6 +1115,25 @@ Swiss French separators with explicit Latin numbering or a region override
   fields use uppercase E (`format_locale_grouping_swiss_region_override`).
   Matching these identifier variants remains part of the locale data gap in X4.
 
+Format symbols of each locale identifier
+- The pages give no table of the separators, digits and exponent symbol a
+  format string takes from a locale, and no rule generates them. Each probe
+  here records, per identifier, `groupingSeparator`, `decimalSeparator`
+  (the text `nil` for none) and the result of `%ld|%.1f|%e`.
+- `format_locale_symbols_domain_1` through `format_locale_symbols_domain_6`
+  cover one fixed list of 1034 identifiers with their default numbering: the
+  value of `Locale.availableIdentifiers` in the Linux Swift 6.4.3 toolchain,
+  sorted and written into the probes so that both platforms are asked the
+  same questions. Identifiers only the simulator lists are not covered.
+- Numbering systems and region overrides are sampled, not covered whole:
+  `format_locale_symbols_explicit_latin` asks whether the missing separators
+  of `fr-CH-u-nu-latn` also occur outside Swiss French,
+  `format_locale_symbols_numbering_systems` whether the separators follow the
+  numbering system or the language, and
+  `format_locale_symbols_region_override` whether `rg` gives the symbols of
+  the language in the named region.
+- These answers are the oracle data for the locale data gap in X4.
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
