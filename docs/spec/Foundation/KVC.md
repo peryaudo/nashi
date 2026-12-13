@@ -365,18 +365,16 @@ Probe names below are relative to `Foundation/KVC`.
   a change from the old y, and `s8_single_value_to_point_y` records y = 0.
   When no typed conversion selector is available, Nashi copies an exact encoding
   match. For point and size, it also copies a foreign struct encoded with two
-  double fields and uses zero for foreign structs with other field encodings.
-- S8. Open until the oracle answers: a box holding a bare scalar rather than a struct.
-  `s8_scalar_value_to_point` and `s8_scalar_value_to_size` assign an NSValue of encoding `d`
-  holding 1.5. They record the first component and whether the second kept its old value
-  (9 and 3), and `s8_scalar_value_to_point_y` records y for a box holding -2.5, which tells
-  zero, a copy and the old value apart. `s8_number_value_to_point` and
-  `s8_number_value_to_size` ask the same of `NSNumber(value: 1.5)`.
-- S8. Open until the oracle answers: encodings that name their fields.
-  `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
-  `{Pair="first"d"second"d}`. `s8_named_point_value_to_point` and
-  `s8_named_size_value_to_size` add field names to the destination's own struct name. A copy
-  gives 1.5 and -2, zeroing gives two zeros, and no change keeps (7, 9) or (2, 3).
+  double fields and uses zero for incompatible boxes.
+- S8. `s8_scalar_value_to_point` and `s8_scalar_value_to_size` assign an NSValue of encoding
+  `d` holding 1.5. Both record zero for the first component and a changed second component.
+  `s8_scalar_value_to_point_y` records y = 0 for a box holding -2.5.
+  `s8_number_value_to_point` and `s8_number_value_to_size` record zero for the first
+  component and a changed second component when assigned `NSNumber(value: 1.5)`.
+- S8. `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
+  `{Pair="first"d"second"d}` and record two zeros. `s8_named_point_value_to_point` and
+  `s8_named_size_value_to_size` also record two zeros with named fields and the destination's
+  own struct name.
 - S8. `s8_string_to_pointer`, `s8_string_to_selector` and `s8_string_to_cstring`
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
@@ -677,10 +675,9 @@ stores 10000000000000000000 from a receiver answering `unsignedLongLongValue`.
 `s3_int_string_above_range` stores 9223372036854775807 from "10000000000000000000".
 `s3_float_string` and `s3_double_string` store 2.25 and −0.125 respectively.
 Assigning an NSString to a UInt setter ended the process (see "Ended the process").
-Open until the oracle answers: text a UInt32 cannot hold. `s3_uint32_string_negative`
-assigns "-7" and `s3_uint32_string_above_range` assigns "5000000000" to a property holding 5.
-The stored value tells wrapping (4294967289, 705032704), clamping to UInt32 (0, 4294967295),
-clamping to Int32 (2147483647 above the range) and no change apart.
+`s3_uint32_string_negative` stores 4294967289 from "-7" and
+`s3_uint32_string_above_range` stores 705032704 from "5000000000".
+Both results match narrowing the parsed integer to 32 bits.
 
 ### Review verification
 
@@ -690,9 +687,10 @@ tool invocations. The conformance run produced no probe verdicts.
 
 ## Not probed
 
-- S8. Assign a two-double box with field names in its encoding, or a scalar NSValue
-  box, to both a CGPoint and a CGSize setter. The current foreign-struct rule
-  requires the plain two-double field encoding to copy the bytes.
+- S8. Record the numeric height after assigning an NSValue of encoding `d` holding
+  1.5 to a CGSize setter. Do the same for y and height after assigning
+  `NSNumber(value: 1.5)` to CGPoint and CGSize setters. Nashi zeros both components
+  for incompatible point and size boxes.
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
   signed string conversion to 32 bits.

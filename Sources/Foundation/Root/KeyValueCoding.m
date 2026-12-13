@@ -138,11 +138,10 @@ static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInte
     }
     if (strcmp(type, "{CGPoint=dd}") != 0 && strcmp(type, "{CGSize=dd}") != 0) return NO;
 
-    // S8. A foreign struct converts to a point or size by its field encoding.
+    // S8. Point and size copy plain double pairs and zero incompatible boxes.
     source = typeOf(source);
     const char *fields = *source == '{' ? strchr(source, '=') : NULL;
-    if (!fields) return NO;
-    if (strcmp(fields, "=dd}") == 0) {
+    if (fields && strcmp(fields, "=dd}") == 0) {
         [value getValue:bytes size:size];
         return YES;
     }
