@@ -44,6 +44,7 @@ Fetched 2026-12-13 from developer.apple.com, one page at a time. `B` stands for
 | [Und] | https://developer.apple.com/documentation/foundation/1430344-undefined-components, https://developer.apple.com/documentation/foundation/nsdatecomponentundefined, https://developer.apple.com/documentation/foundation/nsundefineddatecomponent |
 | [Unit] | U, U/init(rawvalue:), and the pages of its nineteen current members U/`<member>` |
 | [SF] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/DateComponents.swift (the tag the toolchain is pinned to; `ThirdParty/swift-foundation/VERSION`) |
+| [SFC] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift |
 | [SFO] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ObjC.swift |
 
 Not fetched, outside this area: the format styles of `DateComponents` (`HTTPFormatStyle`,
@@ -284,9 +285,16 @@ Probe names below are relative to Foundation/DateComponents.
   probes reject their mismatches. `valid_skipped_hour_in_new_york` rejects the skipped
   hour with the calendar zone and accepts it with a GMT override. `ns_valid_without_calendar`
   records false, clarifying the impossible nil mentioned by [Nvalid].
-- U10 and U11. The description and mirror goldens record S7 for the sampled values.
+- U10 and U11. The description and mirror goldens record the field order in S7.
+  `description_calendar_and_time_zone` records `GMT (0)` for the component's
+  fixed zone and `GMT` inside the calendar description.
   The Codable goldens record the named keys, omission of nil, retention of false flags,
   conversion of the integer sentinel to nil and rejection of a string at the year key.
+  `json_encode_calendar_and_time_zone` records `current: 1` for the nested Gregorian
+  calendar in GMT with the en_US_POSIX locale. [SFC] emits that marker when the calendar
+  equals `Calendar.current`. The target reports 0 for this fixture.
+  `json_encode_key_order_unsorted` records the sorted set of three keys and the year after
+  parsing. This probe calls `JSONSerialization`, which is absent from the target API inventory.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
   NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean. The secure round-trip
   probes record preservation of the sampled fields, flags, calendar identifier and zone.
@@ -303,6 +311,11 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Not probed
 
+- Compare the fixture from `json_encode_calendar_and_time_zone` with `Calendar.current`
+  on the oracle. Record equality and the `current` marker for standalone and nested
+  encoding of that fixture and of a calendar that differs from the current calendar.
+- Record the component description and mirror child for a nonzero fixed offset and a
+  named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
   -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
   and bridged flags. Also try unsupported raw units with one and several bits set.

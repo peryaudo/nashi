@@ -515,3 +515,13 @@ Files changed: `Sources/_FoundationCShims/uuid.c`,
 `DateComponents.isValidDate(in:)` uses the effective time zone for both conversion and
 comparison, discards fractional seconds after the upper-bound check, and compares an
 explicit leap-month flag. See the oracle results in `docs/spec/Foundation/DateComponents.md`.
+
+### `date-components-fixed-zone-description`
+
+The DateComponents mirror formats a fixed zone as `GMT (<offset>)`. The ICU
+fixed-offset zone supplies its offset through the existing time-zone protocol.
+`description_calendar_and_time_zone` in the DateComponents memo records the
+fixed-zone field alongside the calendar's own zone text.
+
+Files changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`,
+`Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`.

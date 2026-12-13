@@ -54,6 +54,10 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
     var identifier: String {
         self.name
     }
+
+    package var fixedOffsetFromGMT: Int? {
+        offset
+    }
     
     func secondsFromGMT(for date: Date) -> Int {
         offset

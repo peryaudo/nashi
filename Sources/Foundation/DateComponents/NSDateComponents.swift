@@ -66,16 +66,23 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         coder.encode(isRepeatedDay, forKey: "NS.repeatedDay")
         do {
             if let calendar {
-                let data = try PropertyListEncoder().encode(calendar)
-                coder.encode(data as NSData, forKey: "NS.calendar")
+                try Self.encodeArchiveValue(calendar, forKey: "NS.calendar", with: coder)
             }
             if let timeZone {
-                let data = try PropertyListEncoder().encode(timeZone)
-                coder.encode(data as NSData, forKey: "NS.timeZone")
+                try Self.encodeArchiveValue(timeZone, forKey: "NS.timeZone", with: coder)
             }
         } catch {
             coder.failWithError(error)
         }
+    }
+
+    private static func encodeArchiveValue<Value: Encodable>(
+        _ value: Value, forKey key: String, with coder: NSCoder
+    ) throws {
+        let data = try PropertyListEncoder().encode(value)
+        // A plain NSData is archived as a property-list leaf.
+        let object = data.withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
+        coder.encode(object, forKey: key)
     }
 
     open class var supportsSecureCoding: Bool { true }
