@@ -1166,3 +1166,8 @@ At `01a8dc848`, `harness/long-run wait filemanager-conform` again reported
 `state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
 The judge printed only its invocation and returned no verdict. The area is
 listed in `conformance/TARGET_AREAS.txt`.
+
+At `fa88c2984`, the `filemanager-verify` run of
+`make conform FILTER=Foundation/FileManager` printed its invocation, then
+`harness/long-run wait filemanager-verify` reported `state=exited` and
+`exit=killed`. The judge returned no verdict.
