@@ -180,7 +180,11 @@ Blocks runtime storage symbol with the corresponding observed class name.
 | `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | Registered class lookup in `n9_global_class_lookup` |
 
 Registration uses `NSBlock` as the immediate superclass for all three,
-following the superclass chains above.
+following the superclass chains above. D4 and D6 identify the storage
+areas by their roles in construction and copying. The oracle supplies
+the registered name and ancestry for each role. For stack and global
+blocks, that oracle evidence comes from class lookup. The Linux
+BlockLiterals test below checks which registered class each literal uses.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
 reported `Foundation/BlockClasses: public 20/20 PASS`.
