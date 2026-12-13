@@ -1,0 +1,93 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_reads_after_invalidate",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "t"
+    },
+    {
+      "key": "user_info",
+      "kind": "value",
+      "value": ["string:k"]
+    },
+    {
+      "key": "required",
+      "kind": "value",
+      "value": ["k"]
+    },
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": ["w"]
+    },
+    {
+      "key": "webpage",
+      "kind": "value",
+      "value": "https://example.com/w"
+    },
+    {
+      "key": "referrer",
+      "kind": "value",
+      "value": "https://example.com/r"
+    },
+    {
+      "key": "persistent",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "target",
+      "kind": "value",
+      "value": "c"
+    },
+    {
+      "key": "expiration",
+      "kind": "value",
+      "value": 4000000000.0
+    },
+    {
+      "key": "delegate_kept",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "271c3c2121c5e074ac3c4f6e4483d52c9d75c4e6f282d64e607266861ca61038"
+}

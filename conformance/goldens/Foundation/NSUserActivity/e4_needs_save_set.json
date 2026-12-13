@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e4_needs_save_set",
+  "records": [
+    {
+      "key": "after_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_false",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bd0b9cd6153a1909ce8fcac3d9ab5a2d94b7ab18dce534fc8ec6970ac7a6636"
+}

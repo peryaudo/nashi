@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i6_mutable_array_value",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ["x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f526f5b229c79520b830c3450df9e2c35a0500b6d624c8e93af376adce06d22e"
+}

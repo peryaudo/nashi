@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/w2_webpage_relative",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "https://example.com/dir/page?x=1"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "page?x=1"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": "https://example.com/dir/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04d307394c7cb9215ca54dc94a6d121937fee002e0458d58d0bc67fc0754f2fb"
+}

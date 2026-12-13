@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l4_two_activities_other",
+  "records": [
+    {
+      "key": "a_calls",
+      "kind": "value",
+      "value": ["willSave", "willSave"]
+    },
+    {
+      "key": "b_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00dc3a715ce5034e7101702825b9d48ce7ae056f82f7ea0b06639b700bf1ad1c"
+}

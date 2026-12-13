@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_after_nil",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11e99d7378fc825fd43a435dccd9644d75d0a516ad5952f37a3ec5978a05e0f0"
+}

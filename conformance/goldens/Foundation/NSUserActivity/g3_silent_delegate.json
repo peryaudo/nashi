@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g3_silent_delegate",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3e6739d093939b8ddb8932da30beda8088316893c316d708ad6cf9887d9e8f4"
+}

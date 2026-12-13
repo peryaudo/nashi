@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k3_target_content_set",
+  "records": [
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "scene/detail/7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4649913b316375db0380e92f7040a88d2ec88d822c8f48254eaf7127453ea8bc"
+}

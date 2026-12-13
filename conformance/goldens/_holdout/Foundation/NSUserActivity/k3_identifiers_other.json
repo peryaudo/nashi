@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/k3_identifiers_other",
+  "records": [
+    {
+      "key": "target",
+      "kind": "value",
+      "value": "doc 9"
+    },
+    {
+      "key": "persistent",
+      "kind": "value",
+      "value": "ü-9"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b92902437923d5d0b7deddd988bb99d26dbc9447cc90231b0a9e71e396f1413"
+}

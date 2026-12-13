@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_ftp",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "ftp://example.com/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa3ab85eaa565de575a617bcea64e6d2bb5fce7298de0398f223fe00b51b74d8"
+}

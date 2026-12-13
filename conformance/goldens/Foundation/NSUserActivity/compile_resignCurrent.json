@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_resignCurrent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bb0c8e6005ac4949158ab98d100dfadd67b387717970992f99b6d5d6a439fea"
+}

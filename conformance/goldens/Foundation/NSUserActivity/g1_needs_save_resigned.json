@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g1_needs_save_resigned",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c8782582f4187b068980f829027520bc6f16108a5deb91d60a08fab8ecdbf9f"
+}

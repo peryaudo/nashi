@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_webpageURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b03388b27e0043710a1a412ca3208b767bc838ffe1e95d3877a5af34e20b58b"
+}

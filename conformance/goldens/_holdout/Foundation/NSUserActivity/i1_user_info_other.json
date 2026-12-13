@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i1_user_info_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:count", "string:outer"]
+    },
+    {
+      "key": "inner",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 40
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5c7816568ce765467fdb4118e731ef75e101c1c7e330294996649e2000d5917"
+}

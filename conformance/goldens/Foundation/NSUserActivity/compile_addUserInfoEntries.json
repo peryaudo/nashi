@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_addUserInfoEntries",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bcfef6b138760ee145b96f9002dbd13cfa945507158ed90c864edcc84626eab"
+}

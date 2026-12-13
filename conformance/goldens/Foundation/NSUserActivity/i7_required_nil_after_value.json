@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i7_required_nil_after_value",
+  "records": [
+    {
+      "key": "required",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e6d7f7659ea8eea8855651672561d70749506eb4087a7768b1a4dd410e1f2b8"
+}

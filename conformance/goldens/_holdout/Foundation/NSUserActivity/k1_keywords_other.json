@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/k1_keywords_other",
+  "records": [
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": ["Mid", "alpha", "zeta"]
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b37d4835d43b2367802b4bc4ac93f5174f8d66fef4174548af71727ae4ceaeb"
+}

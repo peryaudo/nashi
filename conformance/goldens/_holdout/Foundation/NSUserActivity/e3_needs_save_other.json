@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/e3_needs_save_other",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662802dee8c649ea968dab55f5308ee1d5a8c9eefba0708784065c88fe896125"
+}

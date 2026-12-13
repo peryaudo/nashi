@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/e3_needs_save_after_webpage_url",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "305f78514debfb50c5abb1a322d0ffd968961cd491e17d77401f0475e12a8062"
+}

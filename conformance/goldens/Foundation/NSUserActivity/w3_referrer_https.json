@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_https",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc2464ba5b663efcebe9abed2151d03e0c3edfd1d41b039bb9711a2b798ee314"
+}

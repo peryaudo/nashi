@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/l3_become_after_invalidate_delegate",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40218bc06947efbdf1452afbdeb71707f20d9235dacb1bbb56e53324ca1d113b"
+}

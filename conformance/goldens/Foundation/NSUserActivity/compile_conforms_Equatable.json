@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_conforms_Equatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51cb6e9b366b8e62e24beb9468b0754ecf4b8e8626236fe255cf52315888ed6"
+}

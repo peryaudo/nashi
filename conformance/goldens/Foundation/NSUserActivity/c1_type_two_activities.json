@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_two_activities",
+  "records": [
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "com.example.first"
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": "com.example.second"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf76cb4da28df09824c44f7b07372b6374dc08e7cc5ad6232e71e463f6619d2"
+}

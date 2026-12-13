@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_needsSave",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65aa57946dff025f51cc8225aa8930ebb3837bb05af7ca31723b3779c438a395"
+}

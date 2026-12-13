@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/i1_user_info_kinds_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:blob", "string:off", "string:ratio", "string:when"]
+    },
+    {
+      "key": "blob",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "when",
+      "kind": "value",
+      "value": -5.0
+    },
+    {
+      "key": "ratio",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6aa70fe34c1f5bb6c7c79870cf3fbb90b5b077c3dc99f00b95ee0292193de8b"
+}

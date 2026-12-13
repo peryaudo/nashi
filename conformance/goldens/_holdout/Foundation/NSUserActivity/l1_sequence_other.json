@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_sequence_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.sample.l"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae385dddee49edeb9b21362fcea9460d238a855281eb9ff1a7f63380f7cc5c26"
+}

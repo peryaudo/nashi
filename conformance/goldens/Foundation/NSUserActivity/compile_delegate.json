@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_delegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13480c0fe3b7400abcd3eddf64bee7467dff4b86a708866d34cac0a4c208b7e0"
+}

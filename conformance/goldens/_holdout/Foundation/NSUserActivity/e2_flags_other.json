@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/e2_flags_other",
+  "records": [
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f67942f4c448a3b016aa55c58bf9a96d8d9efc62ad97ced9f4ef2e09774f9376"
+}

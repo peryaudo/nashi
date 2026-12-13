@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w1_webpage_nil_after_value",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35641f80000617beb35406e171a90c7ab879eb11212d7384089b694ccee3273d"
+}

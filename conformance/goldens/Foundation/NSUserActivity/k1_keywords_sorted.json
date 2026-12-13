@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k1_keywords_sorted",
+  "records": [
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f17a0bc7dc394ff7f8fdb5a883a1d0ec33711a988695229b5d73f043ad94563b"
+}

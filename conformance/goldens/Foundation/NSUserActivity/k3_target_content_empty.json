@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k3_target_content_empty",
+  "records": [
+    {
+      "key": "id",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef711226d78b25c303de0e17cbc99cb66a86f36363c57bd0152eff1c2cd8da9e"
+}

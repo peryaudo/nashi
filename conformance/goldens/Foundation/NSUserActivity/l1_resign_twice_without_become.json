@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_resign_twice_without_become",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c475a0baf881b40564602063b9fa95875056863c8b406623d37d721f930cbca"
+}

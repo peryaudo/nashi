@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_activityType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d88a5b17565094592cfd06c40ed5acf79d8358153188f802a2e9b1dd12c46c68"
+}

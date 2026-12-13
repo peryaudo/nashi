@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_call_through_delegate",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave", "wasContinued", "didReceive"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6e4d8862cc4cf306bfc794e1eac458b0d38d3139f76eda968023f122b232dec"
+}

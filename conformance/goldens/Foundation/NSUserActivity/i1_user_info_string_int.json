@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSUserActivity/i1_user_info_string_int",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:k", "string:n"]
+    },
+    {
+      "key": "k_is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "k",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "n_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reads_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab57e00e61a5e3d9f7924e889d2b3a13e7d06e991d826babcc430a47e2e8a3f6"
+}

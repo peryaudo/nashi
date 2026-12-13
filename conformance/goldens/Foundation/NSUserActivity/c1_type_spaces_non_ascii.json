@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_spaces_non_ascii",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "a b é"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abb63faafdb716c292ca89b1af79acfc651428ff6f3343ba1de88728b169ceb4"
+}

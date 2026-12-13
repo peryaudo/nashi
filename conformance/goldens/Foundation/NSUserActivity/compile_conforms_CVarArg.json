@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_conforms_CVarArg",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a57c2e5af07ebf79902902f347f52c444169fbf8fc59c112895e680bcb48e337"
+}

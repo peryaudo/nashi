@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_released_then_current",
+  "records": [
+    {
+      "key": "property_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7fa0f090f4aa8484b6cdb26d422e38686fb227e77f360df2cfb26f8fe0af367"
+}

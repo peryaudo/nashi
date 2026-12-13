@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_reverse_dns",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a79973d9820d08bd9e40e0d8564927f2ecb630ff5837d5753f30851792050269"
+}

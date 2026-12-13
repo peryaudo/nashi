@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/e4_needs_save_current_spin",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dd5b3a33df06a824b8e659212b45cd8eeb29fbe8ce9bf78ee9d6491ecfad34e"
+}

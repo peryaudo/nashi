@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aae06e8536e486c4fc021fd3305ef3ef4477ea8d8175e22226188c3ddd13174"
+}

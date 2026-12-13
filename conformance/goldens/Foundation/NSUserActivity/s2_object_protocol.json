@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/s2_object_protocol",
+  "records": [
+    {
+      "key": "kind_of_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_of_own",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "member_of_object",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "responds",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c861fe8b8c93bece52666fbe31130c3ed36dacb1a961b2503882818a2d48cf3"
+}

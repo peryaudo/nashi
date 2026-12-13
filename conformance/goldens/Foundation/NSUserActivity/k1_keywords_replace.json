@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k1_keywords_replace",
+  "records": [
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": ["", "kept", "new é"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d50090785ed72940441f3ed79b9c28d04dc2fd06a68547791718f8f9db000a44"
+}

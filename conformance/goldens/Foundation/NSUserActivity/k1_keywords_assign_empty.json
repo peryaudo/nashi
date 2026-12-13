@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k1_keywords_assign_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881081a298c8b616fe6916c39c7f12ffb080cd82f880d4ab1596f3d3a3242cbc"
+}

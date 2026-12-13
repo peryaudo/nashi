@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_empty_to_unset",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff49db0d9191ba24b72eca53a3e9b24ac7767fcb62a4a6d59f41d21fa8a41b44"
+}

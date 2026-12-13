@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/d0_defaults_strings",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "persistent_identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "target_content_identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa5a9187b3b0dddb64f12ec8266817856e1879ba886cd1e1de3b7eb23cbffe81"
+}

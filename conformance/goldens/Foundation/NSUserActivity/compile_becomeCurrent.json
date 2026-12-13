@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_becomeCurrent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09aaf892d9ac82aa400060fa1553b4f6d08018426c3d6d12ff445a9a4fca9a54"
+}

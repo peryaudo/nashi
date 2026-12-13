@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/c4_equality_same_type",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same_hash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d50b9835af8db65313683346678c55b45e55f5b4a77c8c51995b203bb386649"
+}

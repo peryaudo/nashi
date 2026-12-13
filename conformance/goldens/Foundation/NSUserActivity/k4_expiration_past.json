@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k4_expiration_past",
+  "records": [
+    {
+      "key": "date",
+      "kind": "value",
+      "value": 1000000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de59045ad35ba8f08dd6298726864ae1a9a5e8f6fcbd525fa8e29e0e82734893"
+}

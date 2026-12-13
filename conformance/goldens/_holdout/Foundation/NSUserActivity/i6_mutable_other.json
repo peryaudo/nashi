@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i6_mutable_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abcd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f58dc9affa19b82fcf21957f582dac7a67ff66926e8ed88292f989e3e5e0719"
+}

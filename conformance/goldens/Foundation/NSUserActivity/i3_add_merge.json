@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_merge",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a", "string:b"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "684281bd9263aaeabf359f1adba192fc6c4e1e224ed46d18726439709a8fc02e"
+}

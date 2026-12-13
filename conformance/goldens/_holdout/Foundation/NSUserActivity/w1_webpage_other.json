@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w1_webpage_other",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "http://sample.org:8080/p"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a7db5e3ab92f6e436cdd2d2b494d554d346ff6507e83db08c5b02b5747742fa"
+}

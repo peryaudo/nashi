@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_isEligibleForHandoff",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8f3c2e8ccafd1174ec89d5d815cbe5dc0b7b4b1015dfdee6559290497c67e5"
+}

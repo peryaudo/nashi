@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_upper_http",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "HTTP://EXAMPLE.com/X"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c068fbe9b1aaff8f855c965a3396a3d5717a7386804378bba3f4aabcc8abecc1"
+}

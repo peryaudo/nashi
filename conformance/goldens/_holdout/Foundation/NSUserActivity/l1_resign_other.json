@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_resign_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.sample.l"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e36452d57565ffb879c904d6b5b0f43879e5756283abb6b7cb05aa0265fda9da"
+}

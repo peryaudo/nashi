@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_targetContentIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "194495a1437f5efc57b01105e09c36915a9889ef12eca6116f58c96afd822b44"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/d0_defaults_urls_date_delegate",
+  "records": [
+    {
+      "key": "webpage_url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "referrer_url",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "expiration_date",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "delegate_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da788e83c619a208f75b3da0b826c3e723b4880649fe1813011e57931b78510f"
+}

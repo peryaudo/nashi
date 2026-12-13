@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_conforms_Hashable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e04ecc1f80f419f4a369efd19ca2d01ef6bb583a9ca799073874ea3062bfccf5"
+}

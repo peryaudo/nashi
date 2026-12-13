@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i4_add_int_key",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["other", "string:s"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "seven"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14d5115d50249da217cf62b865762450fe342a978d5dd1bbde06ac20014099b2"
+}

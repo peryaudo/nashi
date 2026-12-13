@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_set_nil",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb8c669b58ff6ffc983d9ad90f3efb39e2fcbc18f0acc23af1e7d8fdf79e9789"
+}

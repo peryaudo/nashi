@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/e1_public_indexing_with_required_keys",
+  "records": [
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "743f81408d9b30bb54bf4eb6f163c830a32864e0e6b5bbc367b29573714288ed"
+}

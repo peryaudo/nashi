@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_defaults_after_invalidate",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "user_info",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0338d260b824a32c349a0080b55609b57c4fef36c3bee0ab813a1637774f431"
+}

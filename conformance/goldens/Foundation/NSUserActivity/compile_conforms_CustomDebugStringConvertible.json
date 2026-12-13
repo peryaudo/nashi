@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_conforms_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60cddb240decc02c68fb87195bd0ada5692ddbaed2d668cdf1769a9ffd8a3876"
+}

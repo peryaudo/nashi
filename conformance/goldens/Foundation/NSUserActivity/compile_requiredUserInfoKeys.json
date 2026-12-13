@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_requiredUserInfoKeys",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1824c24c5d1a907e3202256950ce39d049c196e144de20e5170271954884573c"
+}

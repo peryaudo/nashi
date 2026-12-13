@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i6_mutable_string_added",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70ef9486b047849f8b324296f937ced8263c9ac8b36d1df087c75d73cf76ff3"
+}

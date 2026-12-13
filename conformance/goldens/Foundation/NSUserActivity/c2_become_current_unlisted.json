@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c2_become_current_unlisted",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.unlisted.type"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62373f3fb1c43e25888da3c92cd8ff7b73114e33f6313db50d720bec5cf1f223"
+}

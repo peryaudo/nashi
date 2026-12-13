@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/c4_equality_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "not_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5c416fc9b71d5f0f647e0e0c89e4165d71ef456cbcadcd01e01475eba68d4c7"
+}

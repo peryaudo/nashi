@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_invalidate_twice",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22f82722a943e6f878f63a991aa1b492df2ee663a46c14497c4aa9f5e6044a0a"
+}

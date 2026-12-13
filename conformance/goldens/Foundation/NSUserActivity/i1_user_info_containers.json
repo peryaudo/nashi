@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/NSUserActivity/i1_user_info_containers",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:array", "string:dictionary", "string:set"]
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": ["x", "y"]
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": {
+        "a": 1
+      }
+    },
+    {
+      "key": "set",
+      "kind": "value",
+      "value": ["s", "t"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eface385a064a9d241e186fa82e48e125014e0af238dc553e05f63d04a6d91cb"
+}

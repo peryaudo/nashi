@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_supportsContinuationStreams",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7776dfd6f09954587f8a9d858fb23368f96cbcfdba9d9e6ee4da42edbb4f4ff4"
+}

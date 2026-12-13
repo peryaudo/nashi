@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c2_unlisted_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "net.sample.unlisted"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "867299f5851a40aaf7a6d0e7c1050fed43e3f5c3f72d9e93b0579ca87710148f"
+}

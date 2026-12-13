@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_resign_without_become",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db58444c716b9e68ef7617328dc265dd7f31800a15373c1345be77448cfb1e24"
+}

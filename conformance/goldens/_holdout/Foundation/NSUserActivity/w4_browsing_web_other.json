@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/w4_browsing_web_other",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSUserActivityTypeBrowsingWeb"
+    },
+    {
+      "key": "webpage",
+      "kind": "value",
+      "value": "http://sample.org/deep/link"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68c86755b51c5802a9e677fe119a72525417d24d68a207da4809cb1dd7c7f7e8"
+}

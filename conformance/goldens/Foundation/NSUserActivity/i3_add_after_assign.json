@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_after_assign",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a", "string:b", "string:c"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "c",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4c51b3429952c566816d92118465862983f15eecadc677b24efc54bf9dc156"
+}

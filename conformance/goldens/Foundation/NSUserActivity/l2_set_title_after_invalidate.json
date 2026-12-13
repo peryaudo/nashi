@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_set_title_after_invalidate",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "after"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61375ef68348e00d9e6a90e550515002e1d36d7ef9e7462172f4c5ec743bde09"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_isEligibleForPrediction",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1808c81fe3140ac0281001ee538c0b5441ad32da820f8cb8dea97dcf123b529c"
+}

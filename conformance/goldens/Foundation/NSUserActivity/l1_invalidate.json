@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_invalidate",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "093410012eee1416f6be4f26ecb50334fca0de1fef09f892a84ad503746ddfce"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g2_call_thread",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f1734403d0dd2858b1bc4149b099184050c118a576d1a2d1cee727c23fb2db4"
+}

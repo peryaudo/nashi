@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/w2_relative_other",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "http://sample.org/a/up"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "../up"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bab2156ab36e6abf5d298cd1d2e29db754f44a8eb81778a2efac2ed7206214"
+}

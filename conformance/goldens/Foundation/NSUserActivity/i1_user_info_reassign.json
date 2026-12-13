@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i1_user_info_reassign",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "002a02ee666a7859f619eb55f16010cc9d9dc4d7fbe30d9817e79ccc85da3c4d"
+}

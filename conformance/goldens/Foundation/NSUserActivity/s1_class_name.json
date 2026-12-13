@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/s1_class_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUserActivity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d009b834b313ba3e5b3207ae50d819791e49f3d606e363e32875946b4fafaf"
+}

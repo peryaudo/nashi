@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c4_equality_same_contents_in_set",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8db745731c8170f5655077f351b586a2dda33bf8355b649f2df5cf23e2e7a16"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_and_webpage",
+  "records": [
+    {
+      "key": "webpage",
+      "kind": "value",
+      "value": "https://example.com/page"
+    },
+    {
+      "key": "referrer",
+      "kind": "value",
+      "value": "https://example.org/from"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0283639a7b671b993286d5c7e3e13b409deec08767aeb0f63bef264f4f57cfb9"
+}

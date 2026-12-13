@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_weak",
+  "records": [
+    {
+      "key": "same_while_alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "property_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_released",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0034a7de85951454732a7bd8f5cda93e7d9cb51820a5235b054cdd1e08bc83c7"
+}

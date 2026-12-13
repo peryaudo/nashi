@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/s1_description_contains_title",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ad12cd08d022d0cc3e0aa151be098f728e99dd8ae90a4e165f7350964a8e72c"
+}

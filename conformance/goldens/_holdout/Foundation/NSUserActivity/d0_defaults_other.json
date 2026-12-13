@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSUserActivity/d0_defaults_other",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "user_info",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "required",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "webpage",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "expiration",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c007797fb91def6b6e23568ee5c5d08fb258cab3ac4280aa531639c91e2d607"
+}

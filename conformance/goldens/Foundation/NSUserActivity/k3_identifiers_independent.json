@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/k3_identifiers_independent",
+  "records": [
+    {
+      "key": "persistent",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "target",
+      "kind": "value",
+      "value": "t"
+    },
+    {
+      "key": "target_after",
+      "kind": "value",
+      "value": "t"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e635a441b253de71f14cd02ba397b993b2d2b90c6f645332d049382ad3b6cd9"
+}

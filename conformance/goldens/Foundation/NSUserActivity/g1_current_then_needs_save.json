@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g1_current_then_needs_save",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "246232667d65822bc6d93a5b5337fa41bc56ba3e0f4cf8df567ac2e8d6b1d6ab"
+}

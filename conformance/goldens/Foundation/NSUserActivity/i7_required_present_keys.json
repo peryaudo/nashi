@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i7_required_present_keys",
+  "records": [
+    {
+      "key": "required",
+      "kind": "value",
+      "value": ["a", "c"]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a", "string:b", "string:c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0cd67ec11bc06b925e45398d158d383b16c4847742803225c9e31bc13cdee6"
+}

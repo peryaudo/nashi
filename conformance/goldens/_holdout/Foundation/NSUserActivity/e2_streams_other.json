@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/e2_streams_other",
+  "records": [
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4aa7c4650b3c4bd6b5a996249d36150960ed5e343108a8c2f9e0aaa2f8730773"
+}

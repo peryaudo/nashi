@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/e1_public_indexing_off_again",
+  "records": [
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dde336b7e6a0485647cad6cb5af00f7d4e5605ed2adeb414bb96ff685551318"
+}

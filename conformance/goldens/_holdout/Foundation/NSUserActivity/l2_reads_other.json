@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_reads_other",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "kept?"
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:q"]
+    },
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": ["m", "n"]
+    },
+    {
+      "key": "keywords_after",
+      "kind": "value",
+      "value": ["o"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be4be0d4c16dc804c772247f63195a30873b2e04957a10a9cb98bb49faffab5a"
+}

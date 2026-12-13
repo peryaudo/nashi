@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g1_needs_save_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "on_main",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d66f9da57cfa48b1dc2201017fc7da0b2e4ef4bfe0ab736cee457aef3f0052"
+}

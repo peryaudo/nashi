@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l3_become_after_invalidate_other",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.sample.l"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "893807d0f4c46c6fd516c87ca148d113bd8db3f83512b7bdf546f0ed0142861e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_selectors",
+  "records": [
+    {
+      "key": "full",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b20237801695fd2e53be3cd1169647822ada0b131d154a0b54e7642c38116d7"
+}

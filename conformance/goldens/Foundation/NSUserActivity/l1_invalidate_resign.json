@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_invalidate_resign",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef2de4ffec82d1112357d2c525ccfdb461295768c4ac9b7f8b4bb45f771d3ad4"
+}

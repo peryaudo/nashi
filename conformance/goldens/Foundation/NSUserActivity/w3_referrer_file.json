@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_file",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "file:///tmp/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "385afba631e02ecad7fe1b737573cb7a86a2b8b3e28f2c8b6316031eac17d5e1"
+}

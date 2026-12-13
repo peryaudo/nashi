@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_NSUserActivityPersistentIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37e9ccc19ce6972d4f616fd81c0666a6d266a0a0254e156b87b7d3c58febd4c2"
+}

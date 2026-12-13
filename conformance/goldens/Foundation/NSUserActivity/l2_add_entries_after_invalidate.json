@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_add_entries_after_invalidate",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a", "string:b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e321e1028e1de2d0009ccb800292d6799bbc9caee9bdace0f6e52192f42802a6"
+}

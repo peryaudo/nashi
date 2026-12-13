@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_referrerURL",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70061980f441f3381959bf90b74972a1eea032023be56b060d5cfeefa72a9fb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g1_needs_save_handoff_off",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801b42f2ec2ff71023cb358c4cfb1df63844ea7f329555190ef8d5edc72a95d5"
+}

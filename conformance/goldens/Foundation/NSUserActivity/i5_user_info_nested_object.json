@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i5_user_info_nested_object",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:list"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c7b0fd93d502eaa99c80d78876fe03be004a3950bb3fdacff0f76f12fb3d2e3"
+}

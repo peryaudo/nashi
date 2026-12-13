@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k2_title_set",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Hello"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52f332674786a0f2eb733fcad0b0097f5c201cd1034d84f5abaa3790fe101da6"
+}

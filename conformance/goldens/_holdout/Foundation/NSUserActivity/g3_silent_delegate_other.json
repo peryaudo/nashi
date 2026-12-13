@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/g3_silent_delegate_other",
+  "records": [
+    {
+      "key": "kept",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "474151bb5f386ca6e7273372f30325a6f79a282ee57a877332b70d3389378028"
+}

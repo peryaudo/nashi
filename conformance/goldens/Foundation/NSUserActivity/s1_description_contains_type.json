@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/s1_description_contains_type",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "debug_description",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8098c726190a8e9cc7fcd7746330f7cef9f0171a491c696bb07eec54acbb0c9"
+}

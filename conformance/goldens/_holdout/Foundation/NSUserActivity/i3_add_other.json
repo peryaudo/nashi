@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_other",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:x", "string:y"]
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "3"
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "946bb6625626106d647004fe1a2027f933ebf8783347c9b8b224cfb86c344369"
+}

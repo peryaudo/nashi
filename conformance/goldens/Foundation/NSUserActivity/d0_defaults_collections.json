@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/d0_defaults_collections",
+  "records": [
+    {
+      "key": "user_info",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "required_keys",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "keywords",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "keywords_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b6ca7982930974af49be81d6f309b2efd834ffc6b2f19fef99f0efbeda4cb2"
+}

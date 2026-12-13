@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_no_scheme",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "example.com/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd8aab585619705726b1f5b6311a45789fb29b9e0e8a8ab289c62685e3a2bf0f"
+}

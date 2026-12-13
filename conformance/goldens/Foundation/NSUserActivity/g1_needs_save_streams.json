@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g1_needs_save_streams",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "same_activity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a621c1a218edad0803e270846e3be087cfcda994cc998d1da244fc1035aebcf"
+}

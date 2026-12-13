@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/c4_equality_self",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_value_stable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_equal_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b95802c6489f39609e1b822b7c1b15e033779e81b91fac36e7f6e185266c6bb"
+}

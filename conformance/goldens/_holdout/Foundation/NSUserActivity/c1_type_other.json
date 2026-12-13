@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_other",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.sample.app.reading-list"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 27
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ab0be71c20c4ebcbf404dd9dd4688e7dc62993e1479bdd678c104a21921d1c2"
+}

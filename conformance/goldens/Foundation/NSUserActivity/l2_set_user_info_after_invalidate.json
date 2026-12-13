@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/l2_set_user_info_after_invalidate",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49a1dd0d415b0537b78b290548da35a2d4058664b5b9d33f1656fc03644be57d"
+}

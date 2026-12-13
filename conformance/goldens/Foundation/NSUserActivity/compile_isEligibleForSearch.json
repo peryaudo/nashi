@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_isEligibleForSearch",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09da475d6088d65fde53375312f8ba6edffb7b32ba4c0d354b4e57befe7858a6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_delegate_userActivityWillSave",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c1553707d1150d8c4c236c944adfef45278c40b51593687df924c158516219c"
+}

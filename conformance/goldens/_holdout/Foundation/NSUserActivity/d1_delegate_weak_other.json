@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_weak_other",
+  "records": [
+    {
+      "key": "property_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2c904f6d7650a954302900f880914f07c02d7b6f12449f8ce3914b828de34f3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k3_persistent_identifier_set",
+  "records": [
+    {
+      "key": "id",
+      "kind": "value",
+      "value": "item-42"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f798a87c4ca545153e8cc5ca06cc0ec71872618f60261a044707bd5ae43c6c23"
+}

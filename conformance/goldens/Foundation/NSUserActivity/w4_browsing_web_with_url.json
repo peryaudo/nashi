@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/w4_browsing_web_with_url",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "NSUserActivityTypeBrowsingWeb"
+    },
+    {
+      "key": "webpage",
+      "kind": "value",
+      "value": "https://example.com/universal"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f56cb38e7cfb405a206ed15f5dbea6ee83ab7cc5ed5915f7077815dcc6998821"
+}

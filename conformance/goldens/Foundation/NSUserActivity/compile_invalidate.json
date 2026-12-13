@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_invalidate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf7d049757506fd57a730c1842276da8fe3ba2618c7f4ce3ec9c292f55896bc"
+}

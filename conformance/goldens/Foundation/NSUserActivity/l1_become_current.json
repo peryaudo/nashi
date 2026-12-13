@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l1_become_current",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fbe87b6cec8ff65dab2aa2865c03d21a9e1f56f4a4af6e4e6ffbe149d872f7d"
+}

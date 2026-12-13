@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_to_unset",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f3ebea381ad7cc74d952fbe043fee618cf0649e8c669a2ba3ba2a4aa3b5d619"
+}

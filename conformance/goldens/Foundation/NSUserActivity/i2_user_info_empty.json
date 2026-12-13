@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/i2_user_info_empty",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efbc6831dfe2c6e858254a11dd5d7ded9cb1596f5454ed847de56eac683f1566"
+}

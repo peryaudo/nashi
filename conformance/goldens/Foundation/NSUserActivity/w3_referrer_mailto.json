@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w3_referrer_mailto",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "mailto:someone@example.com"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5747218db76a666ef30c318ad6523c572de3c20d7a09d5af614ec1be665f3a1"
+}

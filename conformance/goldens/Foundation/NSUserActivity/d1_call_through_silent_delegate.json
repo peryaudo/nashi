@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_call_through_silent_delegate",
+  "records": [
+    {
+      "key": "will_save_present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "was_continued_present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "did_receive_present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecc071b3df3fd464f2078bc93afe541ede78a330181da5a6bded7634c2283ab5"
+}

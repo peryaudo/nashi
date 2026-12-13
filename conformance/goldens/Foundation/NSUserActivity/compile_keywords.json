@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_keywords",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8066b58d67ebe28ee622839cd3e39f7c5bf2164f6e47fdf57937af9dad6e48a2"
+}

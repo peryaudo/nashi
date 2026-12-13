@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_expirationDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03adbe171028b9512d425c9ae78c58692e89da22d963ffc8d14b54eced334347"
+}

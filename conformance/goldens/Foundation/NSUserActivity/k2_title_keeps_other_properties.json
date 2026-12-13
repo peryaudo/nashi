@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/k2_title_keeps_other_properties",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Line 1\nLine 2 é"
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.example.view"
+    },
+    {
+      "key": "persistent_identifier",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ad2f7d0803b2bbdbbcefc5735b84c6ab89ad908352916b906c81ce3307a2e79"
+}

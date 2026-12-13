@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_delegate_replace_other",
+  "records": [
+    {
+      "key": "is_second",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_first",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0596db47ec9f6cd51cef13f545aacdd7612213772b95b0393e6d369aca5c7b35"
+}

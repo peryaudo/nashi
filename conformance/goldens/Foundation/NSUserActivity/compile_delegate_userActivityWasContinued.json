@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_delegate_userActivityWasContinued",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7a11cd2b11d3380dda78dbfe2f2fdf94a15985d50086f541d671e94be6b6c75"
+}

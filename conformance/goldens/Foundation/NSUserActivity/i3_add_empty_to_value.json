@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i3_add_empty_to_value",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:a"]
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "626fcc9c6413b6a1acea8fdbd361b101fd0a55feb2929eb951fa211949a31b90"
+}

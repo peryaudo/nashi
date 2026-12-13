@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/d1_call_through_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["wasContinued", "willSave"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "160a7a3ec1609d3bca8c3cb6a053ecfab87e05ddfe9c76f6e5cefceb25677676"
+}

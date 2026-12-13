@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_NSUserActivityTypeBrowsingWeb",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07737e113051c7177cb9d1227631605b77650313313da0798cfada2cbbdc03a6"
+}

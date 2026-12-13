@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_delegate_userActivity_didReceive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65ad7b30c4e3d676d464a277a8b4a4b021e9416e10020745901416d51c82ceae"
+}

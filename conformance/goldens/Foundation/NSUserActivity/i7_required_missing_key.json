@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i7_required_missing_key",
+  "records": [
+    {
+      "key": "required",
+      "kind": "value",
+      "value": ["missing"]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbac353d3a90dce3b97739ea99f23af68e52efd637d71844a8ce8e6804c2479f"
+}

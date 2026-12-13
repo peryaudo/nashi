@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/k2_title_nil_after_value",
+  "records": [
+    {
+      "key": "title",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f5e4b2d28fd3c4e7e76961bc3e90696c1ffe556c765e44ad33e5af51677cc5a"
+}

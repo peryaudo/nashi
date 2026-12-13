@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/l4_first_current_again",
+  "records": [
+    {
+      "key": "a_calls",
+      "kind": "value",
+      "value": ["willSave", "willSave"]
+    },
+    {
+      "key": "b_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "205f2a9877807e5ba06d7fcde581cf33a4ac8e46788816b55a49374ddf60590a"
+}

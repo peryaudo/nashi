@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i7_required_other",
+  "records": [
+    {
+      "key": "required",
+      "kind": "value",
+      "value": ["id", "version"]
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:id"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a28025bacedeb80fe573783ec91870a43278dfdb9213c34d5266d26a10f25add"
+}

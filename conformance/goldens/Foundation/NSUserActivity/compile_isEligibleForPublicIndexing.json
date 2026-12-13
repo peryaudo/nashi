@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/compile_isEligibleForPublicIndexing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "518163b0f529c3228f33f9fa429be2ae963ba8016079a1da72bd116777a0bdc7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i4_user_info_int_key",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["int:1"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "one"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a491a8d6c9baf6e06c124434aa945dbffe5206a2198a94ebf5328d0925c1452"
+}

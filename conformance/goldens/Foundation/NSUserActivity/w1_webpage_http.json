@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w1_webpage_http",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "http://example.com/x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "851b4e93b1e0911ba96989ec00a07e14ab7d0e02b86f39219eb9ba2e74bb679d"
+}
