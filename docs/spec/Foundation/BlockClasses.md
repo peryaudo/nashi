@@ -282,3 +282,7 @@ None of the block probes records `String(describing: o)`.
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
+
+## Added probes (review finding: direct before/after-copy observation)
+
+`n10_name_before_after_copy_filescope` and `n10_name_before_after_copy_filescope_capture` record the class name of a file-scope block literal (without and with a captured file-scope variable) before and after `copy()`, with the identity of the copy. Together with the existing `n10_*` probes for local literals, the dynamic classes of both literal kinds are observed directly before and after copying. Holdout coverage is as the files show.
