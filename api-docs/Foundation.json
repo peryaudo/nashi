@@ -57914,9 +57914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/timezone",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_TimeZone",
-      "membersTranscribed": false
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_type_TimeZone"
     },
     {
       "name": "DateComponentsFormatter",
@@ -73398,6 +73397,1628 @@
       "url": "https://developer.apple.com/documentation/kernel/ostype",
       "area": "Foundation/NSDictionary",
       "compileProbe": "Foundation/NSDictionary/compile_NSDictionary_typealias_OSType"
+    },
+    {
+      "name": "TimeZone.init(identifier:)",
+      "kind": "init",
+      "declaration": "init?(identifier: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/init(identifier:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_init_identifier"
+    },
+    {
+      "name": "TimeZone.init(abbreviation:)",
+      "kind": "init",
+      "declaration": "init?(abbreviation: String)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/init(abbreviation:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_init_abbreviation"
+    },
+    {
+      "name": "TimeZone.init(secondsFromGMT:)",
+      "kind": "init",
+      "declaration": "init?(secondsFromGMT seconds: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/init(secondsfromgmt:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_init_secondsFromGMT"
+    },
+    {
+      "name": "TimeZone.current",
+      "kind": "property",
+      "declaration": "static var current: TimeZone { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/current",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_current"
+    },
+    {
+      "name": "TimeZone.autoupdatingCurrent",
+      "kind": "property",
+      "declaration": "static var autoupdatingCurrent: TimeZone { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/autoupdatingcurrent",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_autoupdatingCurrent"
+    },
+    {
+      "name": "TimeZone.gmt",
+      "kind": "property",
+      "declaration": "static var gmt: TimeZone { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/gmt",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_gmt"
+    },
+    {
+      "name": "TimeZone.knownTimeZoneIdentifiers",
+      "kind": "property",
+      "declaration": "static var knownTimeZoneIdentifiers: [String] { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/knowntimezoneidentifiers",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_knownTimeZoneIdentifiers"
+    },
+    {
+      "name": "TimeZone.abbreviationDictionary",
+      "kind": "property",
+      "declaration": "static var abbreviationDictionary: [String : String] { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/abbreviationdictionary",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_abbreviationDictionary"
+    },
+    {
+      "name": "TimeZone.timeZoneDataVersion",
+      "kind": "property",
+      "declaration": "static var timeZoneDataVersion: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/timezonedataversion",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_timeZoneDataVersion"
+    },
+    {
+      "name": "TimeZone.identifier",
+      "kind": "property",
+      "declaration": "var identifier: String { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/identifier",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_identifier"
+    },
+    {
+      "name": "TimeZone.abbreviation(for:)",
+      "kind": "method",
+      "declaration": "func abbreviation(for date: Date = Date()) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/abbreviation(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_abbreviation_for"
+    },
+    {
+      "name": "TimeZone.secondsFromGMT(for:)",
+      "kind": "method",
+      "declaration": "func secondsFromGMT(for date: Date = Date()) -> Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/secondsfromgmt(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_secondsFromGMT_for"
+    },
+    {
+      "name": "TimeZone.isDaylightSavingTime(for:)",
+      "kind": "method",
+      "declaration": "func isDaylightSavingTime(for date: Date = Date()) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/isdaylightsavingtime(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_isDaylightSavingTime_for"
+    },
+    {
+      "name": "TimeZone.daylightSavingTimeOffset(for:)",
+      "kind": "method",
+      "declaration": "func daylightSavingTimeOffset(for date: Date = Date()) -> TimeInterval",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/daylightsavingtimeoffset(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_daylightSavingTimeOffset_for"
+    },
+    {
+      "name": "TimeZone.nextDaylightSavingTimeTransition",
+      "kind": "property",
+      "declaration": "var nextDaylightSavingTimeTransition: Date? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/nextdaylightsavingtimetransition",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_nextDaylightSavingTimeTransition"
+    },
+    {
+      "name": "TimeZone.nextDaylightSavingTimeTransition(after:)",
+      "kind": "method",
+      "declaration": "func nextDaylightSavingTimeTransition(after date: Date) -> Date?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/nextdaylightsavingtimetransition(after:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_nextDaylightSavingTimeTransition_after"
+    },
+    {
+      "name": "TimeZone.localizedName(for:locale:)",
+      "kind": "method",
+      "declaration": "func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/localizedname(for:locale:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_localizedName_for_locale"
+    },
+    {
+      "name": "TimeZone.NameStyle",
+      "kind": "typealias",
+      "declaration": "typealias NameStyle = NSTimeZone.NameStyle",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_typealias_NameStyle"
+    },
+    {
+      "name": "TimeZone:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:Decodable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:Encodable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:Equatable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:Hashable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone:Sendable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/timezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_TimeZone"
+    },
+    {
+      "name": "TimeZone.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_description"
+    },
+    {
+      "name": "TimeZone.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_debugDescription"
+    },
+    {
+      "name": "TimeZone.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_customMirror"
+    },
+    {
+      "name": "TimeZone.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_init_from"
+    },
+    {
+      "name": "TimeZone.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_encode_to"
+    },
+    {
+      "name": "TimeZone.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: TimeZone, rhs: TimeZone) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_op_equal"
+    },
+    {
+      "name": "TimeZone.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_hash_into"
+    },
+    {
+      "name": "TimeZone.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSTimeZone",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_typealias_ReferenceType"
+    },
+    {
+      "name": "TimeZone:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension TimeZone : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "TimeZone._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSTimeZone",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "TimeZone._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSTimeZone",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "TimeZone._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ input: NSTimeZone, result: inout TimeZone?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "TimeZone._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ input: NSTimeZone, result: inout TimeZone?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "TimeZone._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSTimeZone?) -> TimeZone",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTimeZone:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTimeZone._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/TimeZone/TimeZone.swift",
+      "area": "Foundation/TimeZone",
+      "compileProbe": null
+    },
+    {
+      "name": "NSTimeZone.local",
+      "kind": "property",
+      "declaration": "class var local: TimeZone { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/local",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_local"
+    },
+    {
+      "name": "NSTimeZone.system",
+      "kind": "property",
+      "declaration": "class var system: TimeZone { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/system",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_system"
+    },
+    {
+      "name": "NSTimeZone.resetSystemTimeZone()",
+      "kind": "method",
+      "declaration": "class func resetSystemTimeZone()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/resetsystemtimezone()",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_resetSystemTimeZone"
+    },
+    {
+      "name": "NSTimeZone.init(name:data:)",
+      "kind": "init",
+      "declaration": "init?(name tzName: String, data aData: Data?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/init(name:data:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_init_name_data"
+    },
+    {
+      "name": "NSTimeZone.init(abbreviation:)",
+      "kind": "init",
+      "declaration": "convenience init?(abbreviation: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/init(abbreviation:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_init_abbreviation"
+    },
+    {
+      "name": "NSTimeZone.init(forSecondsFromGMT:)",
+      "kind": "init",
+      "declaration": "convenience init(forSecondsFromGMT seconds: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/init(forsecondsfromgmt:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_init_forSecondsFromGMT"
+    },
+    {
+      "name": "NSTimeZone.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/init(coder:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_init_coder"
+    },
+    {
+      "name": "NSTimeZone.knownTimeZoneNames",
+      "kind": "property",
+      "declaration": "class var knownTimeZoneNames: [String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/knowntimezonenames",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_knownTimeZoneNames"
+    },
+    {
+      "name": "NSTimeZone.abbreviationDictionary",
+      "kind": "property",
+      "declaration": "class var abbreviationDictionary: [String : String] { get set }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/abbreviationdictionary",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_abbreviationDictionary"
+    },
+    {
+      "name": "NSTimeZone.timeZoneDataVersion",
+      "kind": "property",
+      "declaration": "class var timeZoneDataVersion: String { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/timezonedataversion",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_timeZoneDataVersion"
+    },
+    {
+      "name": "NSTimeZone.abbreviation",
+      "kind": "property",
+      "declaration": "var abbreviation: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/abbreviation",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_abbreviation"
+    },
+    {
+      "name": "NSTimeZone.abbreviation(for:)",
+      "kind": "method",
+      "declaration": "func abbreviation(for aDate: Date) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/abbreviation(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_abbreviation_for"
+    },
+    {
+      "name": "NSTimeZone.secondsFromGMT",
+      "kind": "property",
+      "declaration": "var secondsFromGMT: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/secondsfromgmt",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_secondsFromGMT"
+    },
+    {
+      "name": "NSTimeZone.data",
+      "kind": "property",
+      "declaration": "var data: Data { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/data",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_data"
+    },
+    {
+      "name": "NSTimeZone.isDaylightSavingTime",
+      "kind": "property",
+      "declaration": "var isDaylightSavingTime: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/isdaylightsavingtime",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_isDaylightSavingTime"
+    },
+    {
+      "name": "NSTimeZone.isDaylightSavingTime(for:)",
+      "kind": "method",
+      "declaration": "func isDaylightSavingTime(for aDate: Date) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/isdaylightsavingtime(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_isDaylightSavingTime_for"
+    },
+    {
+      "name": "NSTimeZone.daylightSavingTimeOffset",
+      "kind": "property",
+      "declaration": "var daylightSavingTimeOffset: TimeInterval { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/daylightsavingtimeoffset",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_daylightSavingTimeOffset"
+    },
+    {
+      "name": "NSTimeZone.daylightSavingTimeOffset(for:)",
+      "kind": "method",
+      "declaration": "func daylightSavingTimeOffset(for aDate: Date) -> TimeInterval",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/daylightsavingtimeoffset(for:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_daylightSavingTimeOffset_for"
+    },
+    {
+      "name": "NSTimeZone.nextDaylightSavingTimeTransition",
+      "kind": "property",
+      "declaration": "var nextDaylightSavingTimeTransition: Date? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/nextdaylightsavingtimetransition",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_nextDaylightSavingTimeTransition"
+    },
+    {
+      "name": "NSTimeZone.nextDaylightSavingTimeTransition(after:)",
+      "kind": "method",
+      "declaration": "func nextDaylightSavingTimeTransition(after aDate: Date) -> Date?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/nextdaylightsavingtimetransition(after:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_nextDaylightSavingTimeTransition_after"
+    },
+    {
+      "name": "NSTimeZone.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to aTimeZone: TimeZone) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/isequal(to:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_isEqual_to"
+    },
+    {
+      "name": "NSTimeZone.localizedName(_:locale:)",
+      "kind": "method",
+      "declaration": "func localizedName(_ style: NSTimeZone.NameStyle, locale: Locale?) -> String?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/localizedname(_:locale:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_localizedName_locale"
+    },
+    {
+      "name": "NSTimeZone.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/description",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_description"
+    },
+    {
+      "name": "NSTimeZone.NameStyle",
+      "kind": "enum",
+      "declaration": "enum NameStyle",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.standard",
+      "kind": "case",
+      "declaration": "case standard",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/standard",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_standard"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.shortStandard",
+      "kind": "case",
+      "declaration": "case shortStandard",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/shortstandard",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_shortStandard"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.daylightSaving",
+      "kind": "case",
+      "declaration": "case daylightSaving",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/daylightsaving",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_daylightSaving"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.shortDaylightSaving",
+      "kind": "case",
+      "declaration": "case shortDaylightSaving",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/shortdaylightsaving",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_shortDaylightSaving"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.generic",
+      "kind": "case",
+      "declaration": "case generic",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/generic",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_generic"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.shortGeneric",
+      "kind": "case",
+      "declaration": "case shortGeneric",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/shortgeneric",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_shortGeneric"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle/init(rawvalue:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_init_rawValue"
+    },
+    {
+      "name": "NSTimeZone.NameStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone.NameStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone.NameStyle : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone.NameStyle : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone.NameStyle : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone.NameStyle : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone/namestyle",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone_NameStyle"
+    },
+    {
+      "name": "NSTimeZone.NameStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_NameStyle_rawValue"
+    },
+    {
+      "name": "NSTimeZone:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSTimeZone : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nstimezone",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_conformances_NSTimeZone"
+    },
+    {
+      "name": "NSTimeZone.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_copy_with"
+    },
+    {
+      "name": "NSTimeZone.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_encode_with"
+    },
+    {
+      "name": "NSTimeZone.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "static var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/TimeZone",
+      "compileProbe": "Foundation/TimeZone/compile_NSTimeZone_supportsSecureCoding"
     }
   ]
 }
