@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_JSONSerialization_data_withJSONObject_options",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "026da4bbad0fa25c5d84fbc7038cb2511fe97c33fee8f1d78741b196ce4072b9"
+}

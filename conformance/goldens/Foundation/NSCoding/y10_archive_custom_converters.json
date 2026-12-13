@@ -1,0 +1,104 @@
+{
+  "probe": "Foundation/NSCoding/y10_archive_custom_converters",
+  "records": [
+    {
+      "key": "a_objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.unit": "<ref>",
+            "NS.value": 1.5
+          }
+        },
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.converter": "<ref>",
+            "NS.specifier": -1.0,
+            "NS.symbol": "<ref>"
+          }
+        },
+        "q",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.coefficient": 1.0,
+            "NS.constant": 0.0
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSUnitConverterLinear", "NSUnitConverter", "NSObject"],
+            "$classname": "NSUnitConverterLinear"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["OracleHost.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
+            "$classname": "OracleHost.NSCy10_Custom"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSMeasurement", "NSObject"],
+            "$classname": "NSMeasurement"
+          }
+        }
+      ]
+    },
+    {
+      "key": "b_objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.unit": "<ref>",
+            "NS.value": 1.5
+          }
+        },
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.converter": "<ref>",
+            "NS.specifier": -1.0,
+            "NS.symbol": "<ref>"
+          }
+        },
+        "q",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.coefficient": 4.0,
+            "NS.constant": 0.0
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSUnitConverterLinear", "NSUnitConverter", "NSObject"],
+            "$classname": "NSUnitConverterLinear"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["OracleHost.NSCy10_Custom", "NSDimension", "NSUnit", "NSObject"],
+            "$classname": "OracleHost.NSCy10_Custom"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSMeasurement", "NSObject"],
+            "$classname": "NSMeasurement"
+          }
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ba268e095253d7cc0de0381b01a6d7bf484b212adb2678ab78414edbb7f9b95"
+}

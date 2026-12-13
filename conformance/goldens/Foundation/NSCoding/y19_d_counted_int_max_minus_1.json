@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/NSCoding/y19_d_counted_int_max_minus_1",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain",
+        "localized": "*** -[NSCountedSet initWithCoder:]: cannot store 9223372036854775806 instances of item 'a' in this version"
+      }
+    },
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78d4cd633ad93d9192fd38e49bb0eb42ac9744c76476c0c9d0ffc2725b867fba"
+}

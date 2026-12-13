@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCalendar_firstWeekday",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "970fd77ae35a42942438b42f8f4734d42bf49641b5de08b6d60636dee1e0b65d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCalendar_Identifier_gregorian",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c35544bff81b26603ca1b6ca13629788cb2ab125f2de821bcfe3d300da33c43"
+}

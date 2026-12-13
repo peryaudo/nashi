@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSLocale_localeIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb7860d31cda4f8fa0c307e5f2850522f7a08a1f930ae485a6ed181560f2f7e1"
+}

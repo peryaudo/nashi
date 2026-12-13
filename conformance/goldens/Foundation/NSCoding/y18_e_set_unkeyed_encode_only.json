@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y18_e_set_unkeyed_encode_only",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeValue I", "encode(_:) NSTaggedPointerString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ecfa4771602e05ff90ba3a06dc4b905d048b63bcb9cdedeef0b0320fa40a420"
+}

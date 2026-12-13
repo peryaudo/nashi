@@ -1,0 +1,95 @@
+{
+  "probe": "Foundation/NSCoding/y10_archive_unit_liters",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.unit": "<ref>",
+            "NS.value": 1.5
+          }
+        },
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.converter": "<ref>",
+            "NS.specifier": 2816.0,
+            "NS.symbol": "<ref>"
+          }
+        },
+        "L",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.coefficient": 1.0,
+            "NS.constant": 0.0
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSUnitConverterLinear", "NSUnitConverter", "NSObject"],
+            "$classname": "NSUnitConverterLinear"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSUnitVolume", "NSDimension", "NSUnit", "NSObject"],
+            "$classname": "NSUnitVolume"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSMeasurement", "NSObject"],
+            "$classname": "NSMeasurement"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1eaa912c3ac0a379c309638491b9d6e60e4a4206ada71c2cfb3a42bcb81cec5"
+}

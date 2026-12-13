@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_func_NSGetSizeAndAlignment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13cdab93e804fce6837041e49958fb3d6b210d9a6e87040cf764246e9e413fa0"
+}

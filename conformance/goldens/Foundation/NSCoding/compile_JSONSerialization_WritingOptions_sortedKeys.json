@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_JSONSerialization_WritingOptions_sortedKeys",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22dcd864911ec6ed0dfdc6bdac8b82e9109c540342176da67e9f4ae2a942d170"
+}

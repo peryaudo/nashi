@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCalendar_conforms_nssecurecoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b425b96ce55ea8ebd02cbdcbea57fd8101ef0dc3923be9cc586562615af9b7d3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/compile_NSCalendar_init_calendarIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0862f27cfdd5d863124a664a4195a84ae2452b7364c1a3dc378aa2322cfa3ec5"
+}
