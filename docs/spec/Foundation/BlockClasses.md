@@ -4,7 +4,9 @@
 For the noncapturing, capturing and copied capturing Swift blocks, N1–N3
 record `__NSMallocBlock__` from `NSStringFromClass(type(of:))` and walk
 `__NSMallocBlock__` → `NSBlock` → `NSObject`. N4–N5 record the same name
-and chain, and N8 records the same chain for both references after copying.
+and chain. N8 records the same chain for both references after copying a
+Swift global function reference, and for a Swift file-scope block literal
+before copying.
 The N9 class lookups record
 `__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
 confirm the base chain `NSBlock` → `NSObject`.
@@ -145,7 +147,7 @@ first, consistent with D6. The captured counters remain 1.
 `@convention(block) (Int) -> Int` and records 3 for the call with 2. It does
 not walk the superclass chain.
 
-### N8. Global function reference
+### N8. Global function reference and file-scope block literal
 
 `n8_chain_global_function` assigns a file-scope Swift function to a
 `@convention(block) () -> Void` variable, casts the block to `AnyObject` and calls
@@ -154,6 +156,11 @@ not walk the superclass chain.
 therefore inspect the same heap object. N8 gives no separate observation of the
 class before copying. Copy identity alone would also be consistent with a global
 block (D6).
+
+`n8_filescope_literal` inspects a noncapturing `@convention(block)` literal
+stored in a Swift file-scope constant. Before calling `copy()`, the chain is
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. The subsequent identity check
+records `same = true`.
 
 ### N9. Class lookup
 
@@ -251,16 +258,6 @@ copying (D4). This observation requires an Objective-C helper compiled with
 Swift-only sources (R41). With that helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
-
-`n8_filescope_literal` records a Swift file-scope block constant before copying; it is not an Objective-C literal and does not close this gap.
-
-Gap: Swift always yields a heap block when a `@convention(block)` closure is
-converted, so no Swift-only probe can observe a stack or a global storage
-block. The pairing of the stack and global storage symbols with
-`__NSStackBlock__` and `__NSGlobalBlock__` therefore stays unsettled until a
-probe-infrastructure item permits an Objective-C helper in the probe build
-(R41 forbids it today). That item is requested from the flow, not from this
-area; once it exists, the probes above are added here and in the holdout.
 
 ### Other areas
 
