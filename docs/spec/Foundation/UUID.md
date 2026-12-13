@@ -309,19 +309,14 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
   At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. A comparison at `905b14e38` found no changes since
-  `8b91788bf` to the API index, UUID public probes and goldens, target area list,
-  Nashi sources, or vendored swift-foundation. The audit at `905b14e38` confirmed
-  that each of the 47 linked goldens contains a single `compiles: true` record.
-  The audit at `72a629c22` confirmed that all 47 entries with an Apple documentation URL
-  and non-null iOS availability still link to this area's compile probes. Both target
-  reruns at that revision printed the `tools/conform --filter Foundation/UUID` invocation
-  and ended with `state=exited` and `exit=killed` before the judge printed a verdict.
+  check for `random(using:)`. At `87a820761`, the API index, the area's probes and goldens,
+  the target area list, Nashi sources, and vendored swift-foundation were identical to that
+  revision. The audit verified that each of the 47 linked goldens records `compiles: true`
+  and matches the current probe text. The fresh conformance run through `harness/long-run`
+  printed the `tools/conform --filter Foundation/UUID` invocation and ended with
+  `state=exited` and `exit=killed` before the judge printed a verdict.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
-  A fresh check at `a55ed1cc8` verified the 47 links and their golden source hashes,
-  including both UUID initializers, and found exactly one target area entry.
-  The conformance rerun again ended with `exit=killed` before the judge printed a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
