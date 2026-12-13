@@ -282,6 +282,8 @@ golden of that text; each is repaired under its id.
   A review finding of 2026-12-13 asked for this confirmation. No probe is repaired or added
   for it: `compile_random_using_guarded` already holds the call, and only a later oracle pin
   (`oracle/ORACLE_ENV.json`), which a probe cannot change, can compile it.
+  The finding was raised again on the same pin (Xcode 26.3, iOS 26.2); the answer is unchanged,
+  and no oracle request is made, since this pin would record the same golden.
 
 ## Declarations
 
