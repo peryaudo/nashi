@@ -57,7 +57,7 @@ static BOOL permitsCoding(NSIndexPath *path) {
     Class base = [NSIndexPath class];
     SEL selector = @selector(supportsSecureCoding);
     return cls == base ||
-        (class_getClassMethod(cls, selector) != class_getClassMethod(base, selector) &&
+        (class_getClassMethod(cls, selector) != class_getClassMethod(class_getSuperclass(cls), selector) &&
          [cls supportsSecureCoding]);
 }
 

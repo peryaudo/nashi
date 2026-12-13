@@ -443,6 +443,28 @@ Calls that ended the oracle's process through no fault of the probe's own code (
 - U41. Description and debug description render the indexes as unsigned decimals
   for `[-1]` and `[Int.min, Int.max]`. Probe `ns_description_signed_indexes`.
 
+- U42. When the shifted endpoint contributions overlap, the tested alternate hashes add
+  them with wrapping arithmetic. For example, the two-node path with endpoints
+  `(1 << 28, 1)` hashes to 137438953474. Probe `ns_hash_endpoint_overlap`.
+- U43. The base and subclass instances compare equal in both directions and through
+  `==`, and their hashes match for both sampled paths. Probe
+  `ns_subclass_equality_and_hash`.
+- U44. A keyed coder receives the length as an integer, followed by a singleton index
+  as an integer or the multiple-index payload as a data object. The empty path
+  writes only the length. Probe `ns_coder_keyed_calls`. See E2 for unkeyed encoding.
+- U45. Reading `1..<1` of a pair returns the empty path. Replacing the head or tail
+  of a pair preserves the other node. The tested zero-width replacements at either
+  end prepend or append, and the three-node interior insertion preserves both sides.
+  Probes `range_get_pair_middle`, `range_set_pair_replace_tail`, `range_set_short_paths`,
+  and `range_set_around_pair`. See E1 for setting the interior empty range on a pair.
+- U46. Separate initializers produce distinct instances for the ascending and
+  all-zero paths at each tested length from five through nine. Probe
+  `ns_identity_middle_lengths`.
+- U47. A leaf subclass inheriting an intermediate class's true `supportsSecureCoding`
+  override fails secure archiving with code 4866. Nonsecure archiving records its full
+  class chain. Reading those bytes fails with code 4864 for both tested allowlists.
+  Probe `ns_subclass_archive_inherited_secure`.
+
 ## Probes
 
 Public behavior and compilation probes are in `conformance/probes/Foundation/IndexPath/`.
@@ -464,8 +486,8 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   The empty initializer, singleton initializer, and value bridge use the pointer
   initializer. Both initializers remain designated for subclass calls.
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
-  Inherited encoding for secure archives and inherited decoding require a subclass
-  implementation of that class property returning true (U29, U38).
+  Inherited encoding for secure archives and inherited decoding require the concrete
+  subclass to implement that class property and return true (U29, U38, U47).
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding requires `NSIndexPathLength`, bounds the count
   by the payload length for multi-index paths, and requires exactly that many
