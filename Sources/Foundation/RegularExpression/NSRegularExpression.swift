@@ -69,7 +69,11 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
         guard coder.allowsKeyedCoding,
               let pattern = coder.decodeObject(of: NSString.self, forKey: "NSPattern") else { return nil }
         let options = Options(rawValue: UInt(bitPattern: coder.decodeInteger(forKey: "NSOptions")))
-        try? self.init(pattern: pattern as String, options: options)
+        do {
+            try self.init(pattern: pattern as String, options: options)
+        } catch {
+            return nil
+        }
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
