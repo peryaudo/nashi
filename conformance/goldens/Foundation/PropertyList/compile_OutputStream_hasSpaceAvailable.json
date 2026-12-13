@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_OutputStream_hasSpaceAvailable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5863a7f1b40d974cfa22e0780ed7aac32cecc5c7d1622ffb0937a42a33389ac0"
+}

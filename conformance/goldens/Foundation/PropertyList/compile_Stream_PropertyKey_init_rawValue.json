@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_Stream_PropertyKey_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18efdebcd70591ab68ff53e84b479d967cc71b33f65c134d42dcc3d99e20127"
+}

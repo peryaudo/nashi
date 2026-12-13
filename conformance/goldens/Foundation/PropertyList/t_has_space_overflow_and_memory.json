@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/PropertyList/t_has_space_overflow_and_memory",
+  "records": [
+    {
+      "key": "overflow_count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "overflow_status",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "overflow_space",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "overflow_error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mem_before_open",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mem_after_open",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mem_after_write",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mem_after_close",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ad90541945dfdb7ff9fdd6dfcfa4791e5bd5d0be51ece0ad61a5fa9008b3944"
+}

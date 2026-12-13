@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_Stream_PropertyKey_conforms_rawrepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "427702e922a7397395ed4ab4e299fef1cc2b6c75f5074838f02ce9144f621d65"
+}

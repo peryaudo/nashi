@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyList/t_memory_key_raw_and_rebuilt",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "kCFStreamPropertyDataWritten"
+    },
+    {
+      "key": "static",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "rebuilt",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "rebuilt_equal_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unrelated_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a20adaf89d2917dc2b68ab222a0d691c6cea1bf79b606c9414622b4103b2286b"
+}

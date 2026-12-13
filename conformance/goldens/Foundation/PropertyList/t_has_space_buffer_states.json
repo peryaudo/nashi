@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_has_space_buffer_states",
+  "records": [
+    {
+      "key": "before_open",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_open",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "partial_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after_partial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fill_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "when_full",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_close",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "692e15674082f2cc667e1649d83a1f451e3cddc8e4837878ffe916524f6d5953"
+}
