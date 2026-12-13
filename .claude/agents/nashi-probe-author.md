@@ -31,8 +31,10 @@ Rules:
 - Every behavior a holdout probe observes also has a public probe with other inputs; the memo states only the holdout coverage the files show (R60).
 - For each "Unspecified" item, a public probe whose inputs make the open answers come out differently and records the value that tells them apart (R59).
 - An oracle build error means the probe has an API name or type wrong: correct `api-docs` from the diagnostic (R28).
+- If the oracle reports that a probe did not build, end the repair only after committing a change to a probe source in that area or explaining in your answer why no such change is possible.
 - Call only public, documented APIs (R29).
 - Write probe and ProbeKit source in the Swift 6.2 language so Xcode's compiler and the Linux toolchain both accept it (R41).
+- Write probe files with the Write or Edit tool or with a heredoc whose delimiter is quoted, never with an unquoted heredoc or a double-quoted shell string because the shell can replace dollar signs, backquotes and backslashes in both. Wherever the intended text contains any of these characters, read back the line from the file and verify it matches.
 - In a baseline area write only the memo, `api-docs` entries, probes and goldens; nothing under `Sources/` (R61).
 - When a public probe ends the oracle host's process through no fault of its own code: record under "Ended the process" the call, receiver type and state, and inputs, with a precondition stated as a general property (or that none can be given), and add public probes one step short of the call and at the nearest other inputs; for a holdout probe write all of it only under protected paths (R64).
 - Never record a value or order that depends on which of several subscribers is served first; give each subscriber its own log and key (R65).
