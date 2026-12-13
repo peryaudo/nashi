@@ -303,6 +303,13 @@ extension. No line of `BACKLOG.md` on `main` at `0968f2a6c` asks for that `harne
 (checked again 2026-12-13 on the latest review of both findings), so another pass over this area
 alone cannot close either finding: the item has to be planned first.
 
+The finding that asks for both inputs at once, a permitted source of the system's
+declarations and an oracle app fixture for app-declared packages, gets the same answer. At
+that commit of `main`, `oracle/`, `harness/`, `tools/` and `BACKLOG.md` name none of
+`CFBundleDocumentTypes`, `LSTypeIsPackage`, `UTExportedTypeDeclarations` and
+`UTImportedTypeDeclarations` (searched 2026-12-13), so the fixture does not exist. No probe
+or golden is added, and none needs an oracle request.
+
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
 regular file, including those with `.app`, `.bundle`, `.rtfd` and `.APP` extensions.
