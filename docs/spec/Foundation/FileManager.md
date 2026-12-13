@@ -35,10 +35,12 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 
 ## Scope
 
-- In (140 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
+- In (146 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
   - for the package question only: `URL.resourceValues(forKeys:)`, `URLResourceKey` with
     `isPackageKey`, and `URLResourceValues` with `isPackage`; the two types' other members are not
-    transcribed;
+    transcribed. `URLResourceKey` also has the conformances its page lists (`Equatable`,
+    `Hashable`, `RawRepresentable`, `Sendable`, `SendableMetatype`) and the string bridge
+    (`_ObjectiveCBridgeable`, U39), which the unset-keys entry of U37 needs;
   - the entries of the types `FileManager` and `FileManagerDelegate` themselves are the ones main
     holds, with area `Foundation/TypeIndex` and the compile probes
     `Foundation/TypeIndex/compile_FileManager` and `Foundation/TypeIndex/compile_FileManagerDelegate`
@@ -413,8 +415,21 @@ Creation dates
   64-bit nanosecond range around 1970 (inference). See
   `setAttributes_creation_date_within_upper_limit` and `..._within_lower_limit` (±9,223,372,036 s),
   `..._beyond_upper_limit` and `..._beyond_lower_limit` (±9,223,372,038 s), and
-  `..._far_future` and `..._far_past` (±1e19 s). Holdout probes observe the same behavior with
+  `..._far_future` and `..._far_past` (±1e19 s). Where exactly are the limits? The
+  `setAttributes_creation_date_fraction_` probes `within_upper_limit`, `beyond_upper_limit`,
+  `within_lower_limit` and `beyond_lower_limit` write ±9,223,372,036.75 and
+  ±9,223,372,036.9375 s and record the readback's offset from ±9,223,372,036 s in whole
+  microseconds, unrounded to the second. Holdout probes observe the same behavior with
   other inputs.
+
+URL resource keys as strings
+- U39. Do stored strings cast to `URLResourceKey` values and back, as the newtype wrapper of
+  Apple's Swift standard library bridges a string-backed `RawRepresentable` to `NSString`
+  (https://github.com/swiftlang/swift/blob/main/stdlib/public/core/NewtypeWrapper.swift)?
+  What happens to an unregistered name, an empty array and an array holding a non-string?
+  See `URLResourceKey_bridge_from_strings`, `..._unknown_and_empty`, `..._mixed_elements`,
+  `..._to_strings` and `..._scalar`, and `compile_URLResourceKey_bridge`. A holdout probe
+  observes the same behavior with other inputs.
 
 ## Observed
 
@@ -638,9 +653,8 @@ Creation dates
   `NSURLHasHiddenExtensionKey`. The payload casts to both `[String]` and
   `[URLResourceKey]`. Both scalar casts return false. The Linux implementation
   stores the names as strings. Its Swift `URLResourceKey` struct has no Objective-C
-  bridging, so the resource-key array cast differs. The Foundation API inventory
-  needs coverage for the resource key's string bridge before the target can
-  expose it. U37 already records both array casts and both scalar casts.
+  bridging, so the resource-key array cast differs. The area's `api-docs` entry
+  `URLResourceKey:_ObjectiveCBridgeable` covers the bridge the target has to add (U39).
 - U38. The `setAttributes_creation_date_within_upper_limit` and
   `setAttributes_creation_date_within_lower_limit` writes succeed and read back as
   ±9,223,372,036 seconds after rounding. The corresponding `beyond` probes and
@@ -648,10 +662,6 @@ Creation dates
   also succeed and read back as ±9,223,372,037 seconds after rounding.
 
 ## Not probed
-
-- The exact fractional creation-date bounds in U38. The target uses the inferred
-  signed 64-bit nanosecond range around 1970. A probe that writes fractional
-  seconds near each endpoint and records the unrounded readback would test it.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
@@ -679,7 +689,7 @@ Creation dates
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U38. Every behavior probe works only below a directory it makes under
+for U1–U39. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target

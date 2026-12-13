@@ -104768,6 +104768,106 @@
       "url": "https://developer.apple.com/documentation/foundation/urlresourcevalues/ispackage",
       "area": "Foundation/FileManager",
       "compileProbe": "Foundation/FileManager/compile_URLResourceValues_isPackage"
+    },
+    {
+      "name": "URLResourceKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
+    },
+    {
+      "name": "URLResourceKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
+    },
+    {
+      "name": "URLResourceKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
+    },
+    {
+      "name": "URLResourceKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
+    },
+    {
+      "name": "URLResourceKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_conformances_URLResourceKey"
+    },
+    {
+      "name": "URLResourceKey:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension URLResourceKey : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/urlresourcekey",
+      "area": "Foundation/FileManager",
+      "compileProbe": "Foundation/FileManager/compile_URLResourceKey_bridge"
     }
   ]
 }
