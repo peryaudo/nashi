@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_double",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 2.5 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 2.5 is invalid.\" UserInfo={NSInvalidValue=2.5}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 2.5 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a124bc58a96b73e613980a23d649677e2b80ba02f05848cd0e38a0cb31f174a3"
+}

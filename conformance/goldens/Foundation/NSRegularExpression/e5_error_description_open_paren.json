@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e5_error_description_open_paren",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value “(” is invalid.\" UserInfo={NSInvalidValue=(}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value “(” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8236ffdfe525632ce39b76ed28540923df5c843a2a157764c34a56922983fa17"
+}

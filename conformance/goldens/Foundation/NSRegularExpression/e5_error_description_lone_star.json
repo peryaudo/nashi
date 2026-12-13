@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e5_error_description_lone_star",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value “*” is invalid.\" UserInfo={NSInvalidValue=*}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value “*” is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6867f0177618a24dd8cd308cf114a8dccd787d8fd1c872e91d6bc2cfa8c06b"
+}

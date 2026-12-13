@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_integer",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 1234567 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1234567 is invalid.\" UserInfo={NSInvalidValue=1234567}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 1234567 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28a04480ca55905551a3354d51da052eac1babdc8dd9935e0900b446408871cc"
+}

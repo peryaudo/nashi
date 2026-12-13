@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_numeric_value",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value -40961 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -40961 is invalid.\" UserInfo={NSInvalidValue=-40961}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value -40961 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3adc16e708601563a83bc87492376d4448792b98f917e0f5181015cb2a8ef29"
+}
