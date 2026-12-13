@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_NSMutableURLRequest_Sendable",
+  "records": [
+    {
+      "key": "isNSURLRequest",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9bea7dc4e23f971d74a98632280e2adfefe739b31031cb6b6c7e3d696aa28c"
+}
