@@ -1389,15 +1389,25 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   Core Foundation encoding bridge for lossy ASCII on the protocol,
   consistent with the framework path's use of `NSString` for this encoding.
 
-Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
-in Y5 (Nashi uses the documented letter category there). For X16, check the same
-comparisons on slices after dropping one leading character from each string.
-For Y8, check an upper bound inside a surrogate pair, and an empty range
-inside a pair, with forward, backward and anchored searches. For Y9, compare
-concrete, sliced and generic receivers for lossy and non-lossy ASCII and for
-lossy ISO Latin 1 and Mac Roman with decomposed letters and supplementary
-scalars. For Y7, record the fractional separators of Swiss French scientific
-formats and Swiss French fixed formats with Arabic digits.
+Public probes for the cases Y5 to Y9 and X16 leave open (no golden yet):
+
+- Y5, `letters.contains(_:)` over the Tangut ranges: `characterSet_letters_plane1` records
+  the membership runs of all of plane 1.
+- X16 on slices: `compare_locale_fold_resume_accents_slices` and
+  `compare_locale_fold_resume_expansion_slices` compare `Substring` values left after
+  dropping one leading character from each operand.
+- Y8, a search range that ends inside a surrogate pair or is empty inside one:
+  `rangeOfCharacter_surrogate_end_substring`, `rangeOfCharacter_surrogate_end_string`,
+  `rangeOfCharacter_surrogate_empty_substring` and
+  `rangeOfCharacter_surrogate_empty_string` search forwards and backwards, each with and
+  without `anchored`. The `string` probes include generic `StringProtocol` calls.
+- Y9, concrete, sliced and generic receivers with decomposed letters and supplementary
+  scalars: `data_ascii_strict_receivers`, `data_ascii_lossy_receivers_combining` (other
+  combining sequences), `data_non_lossy_ascii_receivers`, `data_iso_latin1_lossy_receivers`
+  and `data_mac_roman_lossy_receivers`.
+- Y7, fractional separators: `format_locale_grouping_swiss_scientific` and
+  `format_locale_grouping_swiss_arabic_fraction`.
+
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
