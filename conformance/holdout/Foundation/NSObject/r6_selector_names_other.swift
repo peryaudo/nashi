@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_NSObject_r6_selector_names_other(_ r: Recorder) {
-    r.record("hash", NSStringFromSelector(#selector(getter: NSObject.hash)))
+    r.record("is_equal", NSStringFromSelector(#selector(NSObject.isEqual(_:))))
     r.record("copy", NSStringFromSelector(#selector(NSObject.copy)))
     r.record("perform_with", NSStringFromSelector(#selector(NSObject.perform(_:with:))))
     r.record("colons", NSStringFromSelector(Selector("::")))
