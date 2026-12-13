@@ -84,7 +84,7 @@ internal struct RequestState: Sendable {
     mutating func mergeHeaders(_ fields: [String: String]?) {
         guard let fields else { return }
         if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
-        for key in fields.keys.sorted() { setHeader(fields[key], for: key) }
+        for (name, value) in fields { setHeader(value, for: name) }
     }
 
     mutating func setBody(_ data: Data?) {

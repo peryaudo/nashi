@@ -178,7 +178,9 @@ The overlay's storage and forwarding details are historical implementation detai
   the fields in place (`header_assign_replaces_struct`, `header_assign_nil_struct`).
   Assigning two spellings of the same field produces one entry whose value is one of the
   inputs (`header_assign_case_conflict_count_mut`, `header_assign_case_conflict_count_struct`).
-  Those probes leave the winner unspecified. The target processes entries in sorted key order.
+  In `header_assign_case_conflict_winner_mut` and `header_assign_case_conflict_winner_struct`,
+  the last iterated entry supplies both the stored spelling and the value for the sampled
+  two-entry collisions. Both iteration orders occurred for each tested pair.
 - U14–U16. The `httpMethod_set_*_struct` probes show uppercasing of lowercase POST and
   the tested accented letter, with empty strings and trailing spaces preserved.
   `httpMethod_struct_nil` resets to GET. The `url_relative_kept_*` probes show that
@@ -376,21 +378,16 @@ The overlay's storage and forwarding details are historical implementation detai
   both record NSCocoaErrorDomain code 4864 for their reconstructed XML input.
   Both fixtures store the three positional prefix integers as object references.
   U38 records the corresponding prefix as inline integers in binary output.
-  These two probes do not isolate the cause of the rejection.
-  `coding_foreign_archive_inline_prefix_nonsecure` and `…_inline_prefix_secure`
-  write the same fixtures with the three prefix integers inline. The former table
-  entries stay, unreferenced, so only those three root values differ. They have no
-  golden yet.
+  `coding_foreign_archive_inline_prefix_nonsecure` and
+  `coding_foreign_archive_inline_prefix_secure` change only the three root values to
+  inline integers, leaving their unused table entries in place. Both inputs decode as
+  mutable requests and preserve the recorded URL, method, headers, body, timeout, policy,
+  main document URL, cellular and expensive access settings, cookie handling, service
+  type, attribution, partition identifier and HTTP/3 flag. Pipelining reads back false.
+  For these fixtures, changing the prefix to inline integers resolves the rejection.
 
 ### Not probed
 
-- Which spelling and value survive an assigned case collision (U6–U13) has no
-  golden yet. `header_assign_case_conflict_winner_mut` and `…_winner_struct`
-  assign many separately allocated two-entry dictionaries. The iteration order
-  of a dictionary depends on its hash seed, so the order itself is not recorded.
-  The probes record that both orders occurred, the set of retained name and value
-  pairs, and whether the name and the value each always came from the first or
-  from the last iterated entry.
 - No probe passes an actual archive emitted by one system to the other.
 - The header probes do not establish longer or same-spelling sequences. Probe a
   fourth differently cased append and a same-spelling append between two
