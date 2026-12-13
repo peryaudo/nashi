@@ -894,3 +894,10 @@ A rebase of the branch onto main `092113d47`, rehearsed in a throwaway clone wit
 the repository's merge drivers, ended without a conflict and left every entry of
 main's `api-docs/Foundation.json` unchanged, with one entry for each of the two
 types. The rehearsal ran no build or probe.
+
+The latest `make conform FILTER=Foundation/FileManager` run, tracked as
+`filemanager`, printed only the `tools/conform` invocation before
+`harness/long-run wait` reported `state=exited` and `exit=killed`. The judge
+printed no verdict for the current public suite. Both TypeIndex entries were
+rechecked against main, including key order and values, and the target area
+listing was confirmed.
