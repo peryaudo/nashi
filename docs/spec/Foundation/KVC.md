@@ -513,7 +513,9 @@ The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2
 with 172 of 185 public probes passing, 11 failures and two traps. Judging the
 saved public target results with `tools/conform --filter Foundation/KVC --results
 .build/conform/results --no-write` reproduced those counts and exited 1. This
-comparison used the existing build results.
+comparison used the existing build results. The capped conform command is a
+flow step. Its rerun needs a target build with the compiler patch below to
+verify the Boolean setters, and the geometry types below to reach their setters.
 Of the 11 failures, five report wrong Boolean values and six report build
 errors before reaching a geometry setter. The two traps occur on NSString
 assignments to Boolean properties.
