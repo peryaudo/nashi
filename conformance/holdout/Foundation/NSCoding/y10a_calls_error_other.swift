@@ -4,7 +4,7 @@
 import Foundation
 import ProbeKit
 
-final class NSC_y10a_calls_error_Coder: NSCoder {
+final class NSC_y10a_calls_error_other_Coder: NSCoder {
     var log: [String] = []
     private func kind(_ o: Any?) -> String {
         guard let o = o else { return "nil" }
@@ -55,7 +55,7 @@ final class NSC_y10a_calls_error_Coder: NSCoder {
 }
 
 func probe_Foundation_NSCoding_y10a_calls_error_other(_ r: Recorder) {
-    let coder = NSC_y10a_calls_error_Coder()
+    let coder = NSC_y10a_calls_error_other_Coder()
     let object: NSCoding = NSError(domain: "probe.f", code: -9, userInfo: ["z": "w"])
     object.encode(with: coder)
     r.record("count", coder.log.count)

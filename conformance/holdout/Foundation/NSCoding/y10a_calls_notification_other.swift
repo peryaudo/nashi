@@ -4,7 +4,7 @@
 import Foundation
 import ProbeKit
 
-final class NSC_y10a_calls_notification_Coder: NSCoder {
+final class NSC_y10a_calls_notification_other_Coder: NSCoder {
     var log: [String] = []
     private func kind(_ o: Any?) -> String {
         guard let o = o else { return "nil" }
@@ -55,7 +55,7 @@ final class NSC_y10a_calls_notification_Coder: NSCoder {
 }
 
 func probe_Foundation_NSCoding_y10a_calls_notification_other(_ r: Recorder) {
-    let coder = NSC_y10a_calls_notification_Coder()
+    let coder = NSC_y10a_calls_notification_other_Coder()
     let object: NSCoding = NSNotification(name: Notification.Name("probe.m"), object: nil, userInfo: ["q": 2])
     object.encode(with: coder)
     r.record("count", coder.log.count)

@@ -5,8 +5,8 @@ import Foundation
 import ProbeKit
 
 @objc(NSCOtherNamedY13)
-final class NSC_y13_objc_named_class_Named: NSObject {}
+final class NSC_y13_objc_named_class_other_Named: NSObject {}
 
 func probe_Foundation_NSCoding_y13_objc_named_class_other(_ r: Recorder) {
-    r.record("name", NSStringFromClass(NSC_y13_objc_named_class_Named.self))
+    r.record("name", NSStringFromClass(NSC_y13_objc_named_class_other_Named.self))
 }

@@ -11,7 +11,7 @@ private func errorInfo(_ error: (any Error)?) -> [String: Any]? {
     return ["domain": ns.domain, "code": ns.code]
 }
 
-final class NSC_f7_forkey_node_Node: NSObject, NSSecureCoding {
+final class NSC_f7_forkey_node_other_Node: NSObject, NSSecureCoding {
     nonisolated(unsafe) static var initCalls = 0
     static var supportsSecureCoding: Bool { true }
     let v: Int
@@ -20,7 +20,7 @@ final class NSC_f7_forkey_node_Node: NSObject, NSSecureCoding {
         super.init()
     }
     init?(coder: NSCoder) {
-        NSC_f7_forkey_node_Node.initCalls += 1
+        NSC_f7_forkey_node_other_Node.initCalls += 1
         self.v = coder.decodeInteger(forKey: "v")
         super.init()
     }
@@ -30,9 +30,9 @@ final class NSC_f7_forkey_node_Node: NSObject, NSSecureCoding {
 }
 
 func probe_Foundation_NSCoding_f7_forkey_node_other(_ r: Recorder) {
-    NSC_f7_forkey_node_Node.initCalls = 0
+    NSC_f7_forkey_node_other_Node.initCalls = 0
     let archiver = NSKeyedArchiver(requiringSecureCoding: true)
-    archiver.encode(NSC_f7_forkey_node_Node(v: -4), forKey: "m")
+    archiver.encode(NSC_f7_forkey_node_other_Node(v: -4), forKey: "m")
     archiver.finishEncoding()
     guard let u = try? NSKeyedUnarchiver(forReadingFrom: archiver.encodedData) else {
         r.record("opened", false)
@@ -51,7 +51,7 @@ func probe_Foundation_NSCoding_f7_forkey_node_other(_ r: Recorder) {
     r.record("threw", threw)
     r.record("thrown", errorInfo(caught))
     r.record("value_is_nil", value == nil)
-    r.record("node_value", (value as? NSC_f7_forkey_node_Node)?.v)
-    r.record("node_init_calls", NSC_f7_forkey_node_Node.initCalls)
+    r.record("node_value", (value as? NSC_f7_forkey_node_other_Node)?.v)
+    r.record("node_init_calls", NSC_f7_forkey_node_other_Node.initCalls)
     r.record("error_after", errorInfo(u.error))
 }
