@@ -44,7 +44,8 @@ The iOS 26.2 observations below cite public goldens in
   `api-docs` but not declared on the target, because the target has no `InputStream` yet. The
   same holds for the stream members of `PropertyListSerialization`. See `docs/known-gaps.md`.
   The stream probes run on the oracle. On the target they require declarations for
-  `InputStream` and `InputStream.init(data:)`, which are absent from `api-docs/Foundation.json`.
+  `InputStream` and `InputStream.init(data:)`, now recorded in `api-docs/Foundation.json`
+  with compile probes `compile_class_InputStream` and `compile_InputStream_init_data`.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
@@ -290,11 +291,12 @@ The overlay's storage and forwarding details are historical implementation detai
   assigned bytes (`body_after_stream_struct`). Copying a mutable reference preserves
   stream presence and a nil data body. Bridging that mutable request to the structure
   also preserves stream presence (`body_stream_copy_ns`).
+  Archiving a mutable request that holds a stream, in the secure and the plain mode,
+  then decoding it records archive success, decode success, stream presence and the
+  data body (`coding_stream_dropped_secure`, `coding_stream_dropped_plain`).
 
 ## Not probed
 
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
-- Archive a request with an `InputStream(data:)` in each coding mode, then decode it
-  and check stream presence.
 - The legacy `URL:` initializer diagnostic cannot be recorded by a runtime probe; left open.
