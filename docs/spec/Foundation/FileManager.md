@@ -968,3 +968,8 @@ On branch head `19c33e6d8`, the `filemanager-check` run of
 `make conform FILTER=Foundation/FileManager` printed only the conform
 invocation. `harness/long-run wait` reported `state=exited` and
 `exit=killed` before the judge returned a verdict.
+
+On branch head `86d5d22df`, the `filemanager-verify` rerun of
+`make conform FILTER=Foundation/FileManager` printed only the conform
+invocation. The harness reported `state=exited` and `exit=killed` before
+the judge returned a verdict.
