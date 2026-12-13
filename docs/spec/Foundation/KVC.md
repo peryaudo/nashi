@@ -88,12 +88,19 @@ the constants. See the oracle answers below for the cases exercised.
   a struct with `init(rawValue:)` and no unlabeled `init(_:)`, matching [op].
 - `Sources/Foundation/Root/KeyValueCoding.m` implements lookup, boxing and unboxing, paths,
   validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
+  Array and ordered-set edits share the indexed mutation search. All three mutable
+  proxies copy the current collection for a setter and edit a direct ivar in place.
+  If neither is available, the proxy can use an undefined-key getter to source the
+  copy (M4). A write does not require overriding that getter.
 - `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
   operators and constants. It supplies the ordered-set proxies as `@objc` members of an
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
 - O11 uses the `NSDecimalNumber` class described in `NumberFormatter.md` [DN].
-  Only the initializer taking the computed Decimal is needed here. It is internal.
-  The public class is required for the type check in `o11_sum`.
+  The type check in `o11_sum` requires the public class. KVC passes the computed
+  Decimal to its internal designated initializer in `Number/NSDecimalNumber.swift`.
+- Nashi lacks `NSException`. The default hooks in U1 and T5 report the unimplemented
+  member by name. An unsupported operator or missing required right path reports
+  `NSObject.value(forKeyPath:)`. These are Nashi diagnostics.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
@@ -398,6 +405,8 @@ Earlier areas’ goldens send keys to the root class's getter:
 - O13–O15, O23. Check distinct order with collisions and repeated runs. The array uses
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7). O23 uses an empty array.
+- O2. Test `@sum` with no right path on an empty and a nonempty array. The guide
+  requires the path but does not say how the receiver handles its absence.
 - O20–O22. Test `@unionOfSets.self` on an NSArray and an NSOrderedSet of sets, and
   `@distinctUnionOfSets.self` on an NSArray of sets. The operator paths without a
   documented or observed result remain unimplemented.
@@ -405,7 +414,8 @@ Earlier areas’ goldens send keys to the root class's getter:
   record its argument. Without a readable relationship Nashi sends nil to that setter.
   With both hooks, record the calls for an append without surrounding reads. Test bulk
   accessors alone and check identity before and after mutation with only a writable
-  collection ivar. The searches follow G2–G4 and M0.
+  collection ivar. Repeat with a setter and retain each successive value to check
+  that later edits leave earlier values unchanged. The searches follow G2–G4 and M0.
 
 ## Ended the process
 

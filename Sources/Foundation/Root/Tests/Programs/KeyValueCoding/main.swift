@@ -13,12 +13,22 @@ final class Scalar: NSObject {
     @objc var number = 1
 }
 
+final class WithSetter: NSObject {
+    var writes = 0
+    @objc var items: NSArray = NSMutableArray() {
+        didSet { writes += 1 }
+    }
+}
+
 if let argument = CommandLine.arguments.dropFirst().first {
     switch argument {
     case "read": _ = NSObject().value(forKey: "missing")
     case "write": NSObject().setValue("value", forKey: "missing")
     case "nil": Scalar().setValue(nil, forKey: "number")
     case "union": _ = NSSet().value(forKeyPath: "@unionOfSets.self")
+    case "setObjects": _ = NSSet().value(forKeyPath: "@unionOfObjects.self")
+    case "orderedObjects": _ = NSOrderedSet().value(forKeyPath: "@distinctUnionOfObjects.self")
+    case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
     case "unknown": _ = NSArray().value(forKeyPath: "@unknown.self")
     default: break
     }
@@ -38,6 +48,16 @@ sink.mutableSetValue(forKey: "tags").add("b")
 sink.mutableOrderedSetValue(forKey: "ordered").add("c")
 check(sink.keys == ["items", "tags", "ordered"], "one undefined-key write per mutation")
 
+// M0. A setter takes precedence even when the stored collection is mutable.
+let holder = WithSetter()
+let original = holder.items
+let proxy = holder.mutableArrayValue(forKey: "items")
+proxy.add("a")
+let first = holder.items
+proxy.replaceObject(at: 0, with: "b")
+check(holder.writes == 2 && original.count == 0 && first.count == 1 && first[0] as? String == "a"
+      && holder.items.count == 1 && holder.items[0] as? String == "b", "setter receives successive copies")
+
 // M0. An existing observer of the ivar sees the same collection change.
 let owner = Relationships()
 let items = NSMutableArray()
@@ -55,6 +75,18 @@ check(owner.value(forKey: "tags") as? NSMutableSet === tags && tags.count == 1
       && tags.contains("b"), "set ivar mutated in place")
 check(owner.value(forKey: "ordered") as? NSMutableOrderedSet === ordered && ordered.count == 1
       && ordered[0] as? String == "c", "ordered set ivar mutated in place")
+let arrayProxy = owner.mutableArrayValue(forKey: "items")
+arrayProxy.insert("first", at: 0)
+arrayProxy.replaceObject(at: 0, with: "changed")
+arrayProxy.removeLastObject()
+check(items.count == 1 && items[0] as? String == "changed", "array edits reach the ivar")
+owner.mutableSetValue(forKey: "tags").remove("b")
+check(tags.count == 0, "set removal reaches the ivar")
+let orderedProxy = owner.mutableOrderedSetValue(forKey: "ordered")
+orderedProxy.insert("first", at: 0)
+orderedProxy.replaceObject(at: 1, with: "changed")
+orderedProxy.removeObject(at: 0)
+check(ordered.count == 1 && ordered[0] as? String == "changed", "ordered edits reach the ivar")
 
 // O11. The scalar bridge is a double, but the decimal result keeps all
 // the digits of the sum, including a unit beyond double precision.

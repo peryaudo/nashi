@@ -717,7 +717,7 @@ final class FoundationRootTests: FrameworkTestCase {
     }
 
     func testKeyValueCodingMutationFallbacksAndDecimalSums() throws {
-        try expectChecks(11, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+        try expectChecks(15, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
     }
 
     func testKeyValueCodingExceptionPathsNameTheirMembers() throws {
@@ -726,6 +726,9 @@ final class FoundationRootTests: FrameworkTestCase {
                                 ("write", "NSObject.setValue(_:forUndefinedKey:)"),
                                 ("nil", "NSObject.setNilValueForKey(_:)"),
                                 ("union", "NSObject.value(forKeyPath:)"),
+                                ("setObjects", "NSObject.value(forKeyPath:)"),
+                                ("orderedObjects", "NSObject.value(forKeyPath:)"),
+                                ("missingPath", "NSObject.value(forKeyPath:)"),
                                 ("unknown", "NSObject.value(forKeyPath:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
