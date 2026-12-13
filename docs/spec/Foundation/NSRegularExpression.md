@@ -425,8 +425,8 @@ process ended. Patterns that may backtrack heavily run on bounded input under
 ### R10: coding and named ranges of an abstract result
 
 - R10. On a fresh `NSTextCheckingResult()`, each in its own probe: whether `encode(with:)` on a
-  keyed archiver returns, and then what the archive holds (`r10_bare_result_encode` records the
-  whole XML form: no keys, the keys of a concrete result or others), and whether
+  keyed archiver returns, and then what the archive holds (the whole XML form: no keys, the keys
+  of a concrete result or others), and whether
   `range(withName: "group")` answers a range (`{NSNotFound, 0}` or another) or raises
   (`r10_bare_result_range_withName`). A call that raises ends the process (R64).
 
@@ -616,6 +616,15 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_after_match`). Anchored `ab` on `"aba"` sends
   `{0, 2}` with no flags, then completion with `hitEnd`
   (`m4_anchored_reporting_partial`).
+- R10. On the result `NSTextCheckingResult()` makes, `range(withName: "group")` returns
+  `{NSNotFound, 0}` (`r10_bare_result_range_withName`). Its `encode(with:)` raises; see
+  "Ended the process".
+
+- R10, `encode(with:)` on the result `NSTextCheckingResult()` makes, with a secure-coding
+  keyed archiver: `NSInvalidArgumentException`, the message saying `-encodeWithCoder:` "cannot
+  be sent to an abstract object of class NSTextCheckingResult". Precondition: the receiver is a
+  concrete result. One step short: `k1_no_argument_result` (construction alone). Nearest other
+  inputs: the same call on a matched result (`r10_match_result_encode`).
 
 ## Not probed
 
