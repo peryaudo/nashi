@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_nil",
+  "records": [
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb62eeb3fc9711ca4be2404bd589825e2044b6114adfd985c0b91081c0db6aca"
+}

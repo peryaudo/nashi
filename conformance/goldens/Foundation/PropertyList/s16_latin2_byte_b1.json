@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s16_latin2_byte_b1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scalars",
+      "kind": "value",
+      "value": [261]
+    },
+    {
+      "key": "format_raw",
+      "kind": "value",
+      "value": 100
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f7937ad1febda2192b90e6fc5e54227ce635c5828ae9211882f64b2a14e0d9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_OutputStream_init_toMemory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a20cc3d7ca4a22faa25718ef4c1c526a40b849eb1e9c82f80137543912a12c89"
+}

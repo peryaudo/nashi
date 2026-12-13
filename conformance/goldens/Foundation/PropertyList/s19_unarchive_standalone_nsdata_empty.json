@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/s19_unarchive_standalone_nsdata_empty",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccb813e994beefc228cffa480215426383fef0b487ecd40e7dc45553b8dd7ea6"
+}

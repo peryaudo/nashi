@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_InputStream_read_maxLength",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a22fa56d6c7cb983e97e7e3485b5ef338e4b1eedf8ec136af5e0cbf0b8193501"
+}

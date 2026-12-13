@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_Stream_Status_opening",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaba5a0f62a4905593ccd2cc40b48b66c68805c17e4feeec523a904090db5f86"
+}

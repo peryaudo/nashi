@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93b2a0f436b8f196f77257b49e54457b2b70b9cbdf6cffdc88c1f97daa84aa8e"
+}

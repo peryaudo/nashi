@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s19_unarchive_standalone_nsdata",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "is_nsdata",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "834afb118d4f1a7d3083a4566d105fc7c2227c5b9a88c9a5da1fa9d3d7fe5d1d"
+}

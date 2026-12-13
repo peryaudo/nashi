@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_NSDecimalNumber_init_string",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48cfc6f5fa9b2546eaa3bdb9dd977ffedb0386f4188225a91ec79b5a5dee6646"
+}

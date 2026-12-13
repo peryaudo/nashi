@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_40_digits_fraction",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "1.23456789012345678901234567890123456789"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "691c9add098c5a931b733f607206f10d877d0a62f040346cdee44c04553dd8f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_type_InputStream",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c664fe78f7986951f0a357de9d0fb50b33e88701b7a7fccdf5cc53a28860a5aa"
+}

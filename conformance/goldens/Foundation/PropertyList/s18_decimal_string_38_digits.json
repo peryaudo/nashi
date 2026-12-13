@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_38_digits",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "99999999999999999999999999999999999999"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 1e+38
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f566a262ddb0e846b26f327ddffe9f04a9cc69116ce4196e03a05f1498b3c5a6"
+}

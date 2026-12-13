@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_invalid",
+  "records": [
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04190acc0e5f6337e074f6a9e3ed5979ef122d746e7b0c3c27218e1968ef0481"
+}

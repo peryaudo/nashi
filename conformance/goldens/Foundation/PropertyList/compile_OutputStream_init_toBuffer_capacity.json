@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_OutputStream_init_toBuffer_capacity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb4871b628f3883323e4d549539d82be4a4d2f98f1e291f2910a13fb259b7f61"
+}

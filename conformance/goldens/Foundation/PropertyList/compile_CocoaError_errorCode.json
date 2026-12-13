@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_CocoaError_errorCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee2f8f9de2b66ede63c49fef62606f3d6fce54c9eb8d6d91bc07e09b8aa83d82"
+}

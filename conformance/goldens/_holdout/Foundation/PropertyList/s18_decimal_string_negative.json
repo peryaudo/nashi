@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_negative",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": -3.75
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-3.75"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "746bd59ef3e2d524f642401c9dadf09d3266187a729bc2a5fbfdeeb8e5f4b9f5"
+}

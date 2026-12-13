@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/PropertyList/s19_unarchive_standalone_nsdata_wrong_class",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1e5ff6e78426fc381e0ec7d850c98c058413b6e62db60c75f9d6a06532ab274"
+}

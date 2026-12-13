@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_InputStream_hasBytesAvailable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7419739977010e54827eaf527e6003dbb9712d3438a4986db53b8866675e00dd"
+}

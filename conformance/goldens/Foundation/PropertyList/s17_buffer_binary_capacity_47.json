@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/s17_buffer_binary_capacity_47",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 46
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes_changed",
+      "kind": "value",
+      "value": 46
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2173c9ce460dee1d8232b69f9d1bb18858d5ac3f539456074d816846364aa9a"
+}

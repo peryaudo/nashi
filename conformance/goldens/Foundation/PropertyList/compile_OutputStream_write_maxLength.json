@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_OutputStream_write_maxLength",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0b572c7939cab4dcca7f145653fb849bdf640edfd2db1c0ece4228488ed5f01"
+}

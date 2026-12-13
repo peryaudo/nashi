@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_in_array_xml",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": "\n\t<real>0.10000000000000001</real>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fc688b7dbef64eeff1e63ed5a2a383a3bdd182a88172628c576b560b7f891e8"
+}
