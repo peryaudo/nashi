@@ -1084,18 +1084,18 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   To check initializer inheritance beyond B12, pass a keyed reader of those
   fields to an empty subclass's `init(coder:)` and bridge the result. Nashi
   initializes the subclass with the same URL storage as the base class.
-- N12. Try malformed authority bytes such as `http://[` in the data initializer
+- N12. (Probed: `n12_*`.) Try malformed authority bytes such as `http://[` in the data initializer
   to distinguish a repaired path from a rejected representation. Read the
   relative string and bytes as well as the absolute string. Nashi treats text
   rejected by the URL parser as a single encoded path segment. For the embedded
   NUL file path in F8, only absoluteString is observed.
-- N13. To check whether the byte difference in `b1_file` extends beyond
+- N13. (Probed: `n13_*`.) To check whether the byte difference in `b1_file` extends beyond
   spaces, record both byte arrays for a file path with a literal percent sign
   and a non-ASCII letter, and for the same encoded URL constructed from a string.
   Nashi follows D15 for the class
   and uses the original path bytes for the value, as [SF] URL_Impl.swift
   and URL_Info.swift do for a path encoded by the string parser.
-- N14. For G2 and G3, try a negative buffer capacity with a sentinel byte
+- N14. (Probed: `n14_*`.) For G2 and G3, try a negative buffer capacity with a sentinel byte
   and a path ending in `%2500`. Nashi treats a nonpositive capacity as zero
   and decodes the percent sign once, leaving a literal `%00` in the file name.
 
