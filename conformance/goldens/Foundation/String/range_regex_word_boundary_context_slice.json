@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/range_regex_word_boundary_context_slice",
+  "records": [
+    {
+      "key": "nil sliceHoldsContext unanchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsContext unanchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsContext unanchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsContext unanchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsContext anchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsContext anchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsContext anchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceHoldsContext anchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange unanchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange anchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEqualsRange anchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil sliceEqualsRange anchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsContext unanchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsContext unanchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsContext unanchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsContext unanchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsContext anchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsContext anchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsContext anchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceHoldsContext anchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange unanchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored boundaryBefore",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored noBoundaryBefore",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored boundaryAfter",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US sliceEqualsRange anchored noBoundaryAfter",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f85174c994a64fae62b89ed79587578e2bac58b237daa032dd646a317adf9616"
+}

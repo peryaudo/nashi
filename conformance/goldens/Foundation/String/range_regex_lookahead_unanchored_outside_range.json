@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/range_regex_lookahead_unanchored_outside_range",
+  "records": [
+    {
+      "key": "nil sliceHoldsX forward positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX forward negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil sliceHoldsX backwards positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsX backwards negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil sliceEndsAtRange forward positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEndsAtRange forward negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil sliceEndsAtRange backwards positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEndsAtRange backwards negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceHoldsX forward positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX forward negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceHoldsX backwards positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsX backwards negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceEndsAtRange forward positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEndsAtRange forward negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceEndsAtRange backwards positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEndsAtRange backwards negative",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cea60e4e4df0f58df3b7ae0b2feaf6b8df886308f79015a861ecabad94ac960a"
+}
