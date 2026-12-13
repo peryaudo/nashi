@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/r2_coder_encode_keyed_empty",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["bytes NS.bytes 0 "]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73dee0ffa7264fb03e1ce00eda578a52a2b75ed2e5c8dda0a9587661265d50b0"
+}

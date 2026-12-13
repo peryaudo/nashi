@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/r2_coder_encode_unkeyed_mutable",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeData 0700ff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57c833aa5aca4a449a2b0a5e410ddd5ba28756de069ad5efbde07dfc64f52671"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ValueClasses/r2_coder_decode_unkeyed_empty",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["decodeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c0fb1ca73274746469a1e14e0eac1c1d09bfa07a413c294057e8c1d50816596"
+}

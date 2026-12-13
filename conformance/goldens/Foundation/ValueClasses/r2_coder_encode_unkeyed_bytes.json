@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ValueClasses/r2_coder_encode_unkeyed_bytes",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeData 0700ff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c50a0612cd33e7e07c9f46ef0dbbe45ceed8998056181e50d2fcd955a68e3053"
+}
