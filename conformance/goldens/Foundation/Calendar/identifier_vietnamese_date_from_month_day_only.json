@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_date_from_month_day_only",
+  "records": [
+    {
+      "key": "vietnamese_interval",
+      "kind": "value",
+      "value": -533779200.0
+    },
+    {
+      "key": "vietnamese_midYearInterval",
+      "kind": "value",
+      "value": -521899200.0
+    },
+    {
+      "key": "chinese_interval",
+      "kind": "value",
+      "value": -533779200.0
+    },
+    {
+      "key": "chinese_midYearInterval",
+      "kind": "value",
+      "value": -521812800.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c76d76b80b18b3b4ccf67216b799854725cf60e46a6e38139e234f1079ffc7f"
+}
