@@ -48,3 +48,4 @@ Foundation/ProcessInfo
 Foundation/CombineAliases
 Foundation/CombineMemberLookup
 Foundation/NSLog
+Foundation/KVC

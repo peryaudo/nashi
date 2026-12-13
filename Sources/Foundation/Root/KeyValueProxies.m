@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: Apache-2.0
+// Live relationship views, docs/spec/Foundation/KVC.md G2–G3 and M0.
+// The collection classes implement the rest in terms of these primitives.
+
+#import <Foundation/NSKeyValueCoding.h>
+#import <objc/message.h>
+#import <objc/runtime.h>
+
+extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
+
+@interface NSIndexSet : NSObject
+- (instancetype)initWithIndex:(NSUInteger)index;
+@end
+
+static NSIndexSet *indexes(NSUInteger index) {
+    return [[[NSIndexSet alloc] initWithIndex:index] autorelease];
+}
+
+static SEL accessor(id owner, NSString *key, const char *prefix, const char *suffix) {
+    SEL sel = _NashiKeySelector(key, prefix, YES, suffix);
+    return [owner respondsToSelector:sel] ? sel : NULL;
+}
+
+@interface _NashiKeyArray : NSArray {
+@public
+    id owner;
+    SEL count, objectAt, objectsAt;
+}
+@end
+
+@implementation _NashiKeyArray
+- (void)dealloc {
+    [owner release];
+    [super dealloc];
+}
+- (NSUInteger)count {
+    return ((NSUInteger (*)(id, SEL))objc_msgSend)(owner, count);
+}
+- (id)objectAtIndex:(NSUInteger)index {
+    if (objectAt) return ((id (*)(id, SEL, NSUInteger))objc_msgSend)(owner, objectAt, index);
+    NSArray *objects = ((id (*)(id, SEL, id))objc_msgSend)(owner, objectsAt, indexes(index));
+    return [objects objectAtIndex:0];
+}
+@end
+
+@interface _NashiKeySet : NSSet {
+@public
+    id owner;
+    SEL count, enumerator, member;
+}
+@end
+
+@implementation _NashiKeySet
+- (void)dealloc {
+    [owner release];
+    [super dealloc];
+}
+- (NSUInteger)count {
+    return ((NSUInteger (*)(id, SEL))objc_msgSend)(owner, count);
+}
+- (NSEnumerator *)objectEnumerator {
+    return ((id (*)(id, SEL))objc_msgSend)(owner, enumerator);
+}
+- (id)member:(id)value {
+    return ((id (*)(id, SEL, id))objc_msgSend)(owner, member, value);
+}
+@end
+
+id _NashiRelationship(id owner, NSString *key) {
+    SEL count = accessor(owner, key, "countOf", "");
+    if (!count) return nil;
+    SEL objectAt = accessor(owner, key, "objectIn", "AtIndex:");
+    SEL objectsAt = _NashiKeySelector(key, "", NO, "AtIndexes:");
+    if (objectAt || [owner respondsToSelector:objectsAt]) {
+        _NashiKeyArray *array = [[_NashiKeyArray alloc] init];
+        array->owner = [owner retain];
+        array->count = count;
+        array->objectAt = objectAt;
+        array->objectsAt = objectsAt;
+        return [array autorelease];
+    }
+    SEL enumerator = accessor(owner, key, "enumeratorOf", "");
+    SEL member = accessor(owner, key, "memberOf", ":");
+    if (!enumerator || !member) return nil;
+    _NashiKeySet *set = [[_NashiKeySet alloc] init];
+    set->owner = [owner retain];
+    set->count = count;
+    set->enumerator = enumerator;
+    set->member = member;
+    return [set autorelease];
+}
+
+// Arrays and ordered sets have the same indexed mutation methods. Use them
+// only when both insertion and removal are available.
+_Bool _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace) {
+    SEL insert = accessor(owner, key, "insertObject:in", "AtIndex:");
+    SEL remove = accessor(owner, key, "removeObjectFrom", "AtIndex:");
+    SEL insertMany = accessor(owner, key, "insert", ":atIndexes:");
+    SEL removeMany = accessor(owner, key, "remove", "AtIndexes:");
+    if (!(insert || insertMany) || !(remove || removeMany)) return NO;
+    if (replace) {
+        SEL change = accessor(owner, key, "replaceObjectIn", "AtIndex:withObject:");
+        if (change) {
+            ((void (*)(id, SEL, NSUInteger, id))objc_msgSend)(owner, change, index, object);
+            return YES;
+        }
+    }
+    if (!object || replace) {
+        if (remove) ((void (*)(id, SEL, NSUInteger))objc_msgSend)(owner, remove, index);
+        else ((void (*)(id, SEL, id))objc_msgSend)(owner, removeMany, indexes(index));
+    }
+    if (object) {
+        if (insert) ((void (*)(id, SEL, id, NSUInteger))objc_msgSend)(owner, insert, object, index);
+        else {
+            NSArray *objects = [[[NSArray alloc] initWithObject:object] autorelease];
+            ((void (*)(id, SEL, id, id))objc_msgSend)(owner, insertMany, objects, indexes(index));
+        }
+    }
+    return YES;
+}
+
+@interface _NashiMutableKeyArray : NSMutableArray {
+@public
+    id owner;
+    NSString *key;
+}
+@end
+
+@implementation _NashiMutableKeyArray
+- (void)dealloc {
+    [owner release];
+    [key release];
+    [super dealloc];
+}
+- (NSUInteger)count {
+    return [[owner valueForKey:key] count];
+}
+- (id)objectAtIndex:(NSUInteger)index {
+    return [[owner valueForKey:key] objectAtIndex:index];
+}
+- (void)addObject:(id)object {
+    [self insertObject:object atIndex:[self count]];
+}
+- (void)removeLastObject {
+    NSUInteger length = [self count];
+    if (length) [self removeObjectAtIndex:length - 1];
+}
+- (void)insertObject:(id)object atIndex:(NSUInteger)index {
+    [self edit:index object:object replace:NO];
+}
+- (void)removeObjectAtIndex:(NSUInteger)index {
+    [self edit:index object:nil replace:NO];
+}
+- (void)replaceObjectAtIndex:(NSUInteger)index withObject:(id)object {
+    [self edit:index object:object replace:YES];
+}
+- (void)edit:(NSUInteger)index object:(id)object replace:(BOOL)replace {
+    if (_NashiEditRelationship(owner, key, index, object, replace)) return;
+    NSMutableArray *array = [[owner valueForKey:key] mutableCopy];
+    if (!object) [array removeObjectAtIndex:index];
+    else if (replace) [array replaceObjectAtIndex:index withObject:object];
+    else [array insertObject:object atIndex:index];
+    [owner setValue:array forKey:key];
+    [array release];
+}
+@end
+
+id _NashiMutableArray(id owner, NSString *key) {
+    _NashiMutableKeyArray *array = [[_NashiMutableKeyArray alloc] init];
+    array->owner = [owner retain];
+    array->key = [key copy];
+    return [array autorelease];
+}
+
+@interface _NashiMutableKeySet : NSMutableSet {
+@public
+    id owner;
+    NSString *key;
+}
+@end
+
+@implementation _NashiMutableKeySet
+- (void)dealloc {
+    [owner release];
+    [key release];
+    [super dealloc];
+}
+- (NSUInteger)count {
+    return [[owner valueForKey:key] count];
+}
+- (NSEnumerator *)objectEnumerator {
+    return [[owner valueForKey:key] objectEnumerator];
+}
+- (id)member:(id)object {
+    return [[owner valueForKey:key] member:object];
+}
+- (void)addObject:(id)object {
+    [self edit:object adding:YES];
+}
+- (void)removeObject:(id)object {
+    [self edit:object adding:NO];
+}
+- (void)edit:(id)object adding:(BOOL)adding {
+    SEL add = accessor(owner, key, "add", "Object:");
+    SEL remove = accessor(owner, key, "remove", "Object:");
+    SEL addMany = accessor(owner, key, "add", ":");
+    SEL removeMany = accessor(owner, key, "remove", ":");
+    if ((add || addMany) && (remove || removeMany)) {
+        SEL one = adding ? add : remove;
+        SEL many = adding ? addMany : removeMany;
+        id argument = one ? object : [[[NSSet alloc] initWithObject:object] autorelease];
+        ((void (*)(id, SEL, id))objc_msgSend)(owner, one ?: many, argument);
+        return;
+    }
+    NSMutableSet *set = [[owner valueForKey:key] mutableCopy];
+    if (adding) [set addObject:object];
+    else [set removeObject:object];
+    [owner setValue:set forKey:key];
+    [set release];
+}
+@end
+
+id _NashiMutableSet(id owner, NSString *key) {
+    _NashiMutableKeySet *set = [[_NashiMutableKeySet alloc] init];
+    set->owner = [owner retain];
+    set->key = [key copy];
+    return [set autorelease];
+}

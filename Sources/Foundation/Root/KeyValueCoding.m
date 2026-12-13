@@ -1,74 +1,288 @@
 // SPDX-License-Identifier: Apache-2.0
-// The key-value coding members of the root class (docs/spec/Foundation/KVC.md); declared, not yet
-// implemented.
+// Root key-value coding. Section references are to docs/spec/Foundation/KVC.md.
 
 #import <Foundation/NSKeyValueCoding.h>
+#import <Foundation/NSNull.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
 #import "NashiUnimplemented.h"
+#include <stdlib.h>
+#include <string.h>
 
-@implementation NSObject (NSKeyValueCoding)
+extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
+extern id _NashiKeyNumber(NSString *, unsigned char);
+extern id _NashiKeyOperator(id, NSString *, NSString *);
+extern id _NashiRelationship(id, NSString *);
+extern id _NashiMutableArray(id, NSString *);
+extern id _NashiMutableSet(id, NSString *);
 
-+ (BOOL)accessInstanceVariablesDirectly {
-    NASHI_UNIMPLEMENTED("NSObject.accessInstanceVariablesDirectly");
+// NSNumber and NSValue are Swift classes. Use their Objective-C entry points
+// with the actual argument and return types, including for narrow integers.
+#define SCALARS(X) \
+    X('B', _Bool, Bool, boolValue) \
+    X('c', signed char, Char, charValue) \
+    X('C', unsigned char, UnsignedChar, unsignedCharValue) \
+    X('s', short, Short, shortValue) \
+    X('S', unsigned short, UnsignedShort, unsignedShortValue) \
+    X('i', int, Int, intValue) \
+    X('I', unsigned int, UnsignedInt, unsignedIntValue) \
+    X('q', long long, LongLong, longLongValue) \
+    X('Q', unsigned long long, UnsignedLongLong, unsignedLongLongValue) \
+    X('f', float, Float, floatValue) \
+    X('d', double, Double, doubleValue)
+
+@interface NSValue : NSObject
+- (id)initWithBytes:(const void *)bytes objCType:(const char *)type;
+- (void)getValue:(void *)bytes size:(NSUInteger)size;
+@end
+
+@interface NSNumber : NSValue
+#define DECLARE(code, T, name, getter) - (id)initWith##name:(T)value; - (T)getter;
+SCALARS(DECLARE)
+#undef DECLARE
+@end
+
+NSInteger _NashiCompareKeyValues(id a, id b) {
+    return ((NSInteger (*)(id, SEL, id))objc_msgSend)(a, sel_registerName("compare:"), b);
 }
 
-- (id)valueForKey:(NSString *)key {
+double _NashiKeyDoubleValue(NSNumber *object) {
+    return [object doubleValue];
+}
+
+// G4, T2. The runtime has no usable encoding for some Swift-only fields.
+static Ivar field(id object, NSString *key) {
+    Class cls = object_getClass(object);
+    if (![cls accessInstanceVariablesDirectly]) return NULL;
+    SEL names[] = {
+        _NashiKeySelector(key, "_", NO, ""), _NashiKeySelector(key, "_is", YES, ""),
+        _NashiKeySelector(key, "", NO, ""), _NashiKeySelector(key, "is", YES, "")
+    };
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
+        Ivar ivar = class_getInstanceVariable(cls, sel_getName(names[i]));
+        if (ivar && ivar_getTypeEncoding(ivar) && *ivar_getTypeEncoding(ivar)) return ivar;
+    }
+    return NULL;
+}
+
+// Type encodings as in Number/TypeEncoding.swift. Strip method qualifiers.
+static const char *typeOf(const char *encoding) {
+    return encoding + strspn(encoding, "rnNoORV");
+}
+
+static void *address(id object, Ivar ivar) {
+    return (char *)object + ivar_getOffset(ivar);
+}
+
+// Structures with the calling conventions of ranges and geometry values.
+typedef struct { double x, y; } Pair;
+typedef struct { Pair origin, size; } Rect;
+
+static id readValue(id object, Method method, Ivar ivar, const char *type) {
+    if (*type == '@' || *type == '#') {
+        if (ivar) return object_getIvar(object, ivar);
+        return ((id (*)(id, SEL))method_getImplementation(method))(object, method_getName(method));
+    }
+#define READ(T) (ivar ? *(T *)address(object, ivar) : \
+    ((T (*)(id, SEL))method_getImplementation(method))(object, method_getName(method)))
+#define BOX(code, T, name, getter) case code: return [[[NSNumber alloc] initWith##name:READ(T)] autorelease];
+    switch (*type) {
+        SCALARS(BOX)
+    }
+#undef BOX
+    if (ivar) return [[[NSValue alloc] initWithBytes:address(object, ivar) objCType:type] autorelease];
+#define VALUE(T) do { T result = READ(T); return [[[NSValue alloc] initWithBytes:&result objCType:type] autorelease]; } while (0)
+    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0) VALUE(NSRange);
+    if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
+    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
+    if (*type == '^' || *type == ':' || *type == '*') VALUE(void *);
+#undef VALUE
+#undef READ
     NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
 }
 
-- (void)setValue:(id)value forKey:(NSString *)key {
+static void writeValue(id object, NSString *key, id value, Method method, Ivar ivar, const char *type) {
+    if (*type == '@' || *type == '#') {
+        if (ivar) object_setIvarWithStrongDefault(object, ivar, value);
+        else ((void (*)(id, SEL, id))method_getImplementation(method))(object, method_getName(method), value);
+        return;
+    }
+    if (!value) {
+        [object setNilValueForKey:key];
+        return;
+    }
+    if ([value isKindOfClass:[NSString class]]) value = _NashiKeyNumber(value, *type);
+#define WRITE(T, v) do { \
+    if (ivar) *(T *)address(object, ivar) = (v); \
+    else ((void (*)(id, SEL, T))method_getImplementation(method))(object, method_getName(method), (v)); \
+    return; \
+} while (0)
+#define UNBOX(code, T, name, getter) case code: WRITE(T, [(NSNumber *)value getter]);
+    switch (*type) {
+        SCALARS(UNBOX)
+    }
+#undef UNBOX
+#define VALUE(T) do { T item; [(NSValue *)value getValue:&item size:sizeof item]; WRITE(T, item); } while (0)
+    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0) VALUE(NSRange);
+    if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
+    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
+    if (*type == '^' || *type == ':' || *type == '*') VALUE(void *);
+#undef VALUE
+#undef WRITE
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
 }
 
-- (BOOL)validateValue:(id *)ioValue forKey:(NSString *)inKey error:(NSError **)outError {
-    NASHI_UNIMPLEMENTED("NSObject.validateValue(_:forKey:)");
+// B2–B5. Keep empty components, which must still go through key lookup.
+static NSString *slice(NSString *path, NSUInteger start, NSUInteger length) {
+    unichar *units = calloc(length + 1, sizeof(unichar));
+    if (!units) abort();
+    [path getCharacters:units range:(NSRange){start, length}];
+    NSString *part = [[NSString alloc] initWithCharacters:units length:length];
+    free(units);
+    return [part autorelease];
+}
+
+static NSString *split(NSString *path, NSString **tail) {
+    NSUInteger length = [path length];
+    for (NSUInteger i = 0; i < length; i++) {
+        if ([path characterAtIndex:i] == '.') {
+            *tail = slice(path, i + 1, length - i - 1);
+            return slice(path, 0, i);
+        }
+    }
+    *tail = nil;
+    return path;
+}
+
+static id destination(id object, NSString *path, NSString **key) {
+    while ((*key = split(path, &path)), path) {
+        object = [object valueForKey:*key];
+    }
+    return object;
+}
+
+@implementation NSObject (NSKeyValueCoding)
+
++ (BOOL)accessInstanceVariablesDirectly { return YES; }
+
+- (id)valueForKey:(NSString *)key {
+    if (![key length]) return [self valueForUndefinedKey:key];
+    SEL names[] = {
+        _NashiKeySelector(key, "get", YES, ""), _NashiKeySelector(key, "", NO, ""),
+        _NashiKeySelector(key, "is", YES, ""), _NashiKeySelector(key, "_", NO, "")
+    };
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
+        Method method = class_getInstanceMethod(object_getClass(self), names[i]);
+        if (!method || method_getNumberOfArguments(method) != 2) continue;
+        char *encoding = method_copyReturnType(method);
+        id value = readValue(self, method, NULL, typeOf(encoding));
+        free(encoding);
+        return value;
+    }
+    id relationship = _NashiRelationship(self, key);
+    if (relationship) return relationship;
+    Ivar ivar = field(self, key);
+    if (ivar) return readValue(self, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
+    return [self valueForUndefinedKey:key];
+}
+
+- (void)setValue:(id)value forKey:(NSString *)key {
+    if (![key length]) {
+        [self setValue:value forUndefinedKey:key];
+        return;
+    }
+    SEL names[] = {_NashiKeySelector(key, "set", YES, ":"), _NashiKeySelector(key, "_set", YES, ":")};
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
+        Method method = class_getInstanceMethod(object_getClass(self), names[i]);
+        if (!method || method_getNumberOfArguments(method) != 3) continue;
+        char *encoding = method_copyArgumentType(method, 2);
+        writeValue(self, key, value, method, NULL, typeOf(encoding));
+        free(encoding);
+        return;
+    }
+    Ivar ivar = field(self, key);
+    if (ivar) writeValue(self, key, value, NULL, ivar, typeOf(ivar_getTypeEncoding(ivar)));
+    else [self setValue:value forUndefinedKey:key];
+}
+
+- (BOOL)validateValue:(id *)ioValue forKey:(NSString *)key error:(NSError **)error {
+    SEL selector = _NashiKeySelector(key, "validate", YES, ":error:");
+    if (![self respondsToSelector:selector]) return YES;
+    return ((BOOL (*)(id, SEL, id *, NSError **))objc_msgSend)(self, selector, ioValue, error);
 }
 
 - (NSMutableArray *)mutableArrayValueForKey:(NSString *)key {
-    NASHI_UNIMPLEMENTED("NSObject.mutableArrayValue(forKey:)");
+    return _NashiMutableArray(self, key);
 }
 
 - (NSMutableSet *)mutableSetValueForKey:(NSString *)key {
-    NASHI_UNIMPLEMENTED("NSObject.mutableSetValue(forKey:)");
+    return _NashiMutableSet(self, key);
 }
 
-- (id)valueForKeyPath:(NSString *)keyPath {
-    NASHI_UNIMPLEMENTED("NSObject.value(forKeyPath:)");
+- (id)valueForKeyPath:(NSString *)path {
+    NSString *tail;
+    NSString *key = split(path, &tail);
+    if ([key length] && [key characterAtIndex:0] == '@' &&
+        ([self isKindOfClass:[NSArray class]] || [self isKindOfClass:[NSSet class]] ||
+         [self isKindOfClass:objc_getClass("NSOrderedSet")])) {
+        return _NashiKeyOperator(self, key, tail);
+    }
+    id next = [self valueForKey:key];
+    return tail ? [next valueForKeyPath:tail] : next;
 }
 
-- (void)setValue:(id)value forKeyPath:(NSString *)keyPath {
-    NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKeyPath:)");
+- (void)setValue:(id)value forKeyPath:(NSString *)path {
+    NSString *key;
+    id object = destination(self, path, &key);
+    [object setValue:value forKey:key];
 }
 
-- (BOOL)validateValue:(id *)ioValue forKeyPath:(NSString *)inKeyPath error:(NSError **)outError {
-    NASHI_UNIMPLEMENTED("NSObject.validateValue(_:forKeyPath:)");
+- (BOOL)validateValue:(id *)ioValue forKeyPath:(NSString *)path error:(NSError **)error {
+    NSString *key;
+    id object = destination(self, path, &key);
+    return [object validateValue:ioValue forKey:key error:error];
 }
 
-- (NSMutableArray *)mutableArrayValueForKeyPath:(NSString *)keyPath {
-    NASHI_UNIMPLEMENTED("NSObject.mutableArrayValue(forKeyPath:)");
+- (NSMutableArray *)mutableArrayValueForKeyPath:(NSString *)path {
+    NSString *key;
+    id object = destination(self, path, &key);
+    return [object mutableArrayValueForKey:key];
 }
 
-- (NSMutableSet *)mutableSetValueForKeyPath:(NSString *)keyPath {
-    NASHI_UNIMPLEMENTED("NSObject.mutableSetValue(forKeyPath:)");
+- (NSMutableSet *)mutableSetValueForKeyPath:(NSString *)path {
+    NSString *key;
+    id object = destination(self, path, &key);
+    return [object mutableSetValueForKey:key];
 }
 
+// U1, T5. An unhandled exception ends the process.
 - (id)valueForUndefinedKey:(NSString *)key {
-    NASHI_UNIMPLEMENTED("NSObject.value(forUndefinedKey:)");
+    abort();
 }
 
 - (void)setValue:(id)value forUndefinedKey:(NSString *)key {
-    NASHI_UNIMPLEMENTED("NSObject.setValue(_:forUndefinedKey:)");
+    abort();
 }
 
 - (void)setNilValueForKey:(NSString *)key {
-    NASHI_UNIMPLEMENTED("NSObject.setNilValueForKey(_:)");
+    abort();
 }
 
 - (NSDictionary *)dictionaryWithValuesForKeys:(NSArray *)keys {
-    NASHI_UNIMPLEMENTED("NSObject.dictionaryWithValues(forKeys:)");
+    NSMutableDictionary *values = [[NSMutableDictionary alloc] init];
+    for (NSString *key in keys) {
+        [values setObject:[self valueForKey:key] ?: [NSNull null] forKey:key];
+    }
+    NSDictionary *result = [values copy];
+    [values release];
+    return [result autorelease];
 }
 
 - (void)setValuesForKeysWithDictionary:(NSDictionary *)keyedValues {
-    NASHI_UNIMPLEMENTED("NSObject.setValuesForKeys(_:)");
+    for (NSString *key in keyedValues) {
+        id value = [keyedValues objectForKey:key];
+        [self setValue:value == [NSNull null] ? nil : value forKey:key];
+    }
 }
 
 @end
