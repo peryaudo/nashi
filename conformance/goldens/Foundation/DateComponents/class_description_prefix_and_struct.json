@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/class_description_prefix_and_struct",
+  "records": [
+    {
+      "key": "classPrefix",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classNonEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "structDescription",
+      "kind": "value",
+      "value": "year: 2024 month: 3 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6791e7f0ef4aec8dd1e7b2c06d5ff357381d70a45735a2f98985a5927002846a"
+}
