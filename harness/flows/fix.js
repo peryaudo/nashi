@@ -80,22 +80,29 @@ async function repairSources(phase) {
   return sources
 }
 
+const PROBE_REPEAT = 'The previous repair changed nothing of this failure. Each named probe must be changed, discarded with `tools/conform --discard` when allowed below, or answered with the reason it cannot be.'
+
 async function requireGoldens(phase, check) {
   let previous = new Map()
   while (check && check.exit === 1) {
     if (lastOraclePaths.includes(null)) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
     const missing = await repairSources(phase)
     if (!missing) return result('stuck', 'harness/repair-sources gave no valid answer')
+    const repeated = new Set()
+    const warned = new Map()
     for (const [key, label] of missing) {
-      if (previous.has(key)) return result('stuck', `golden still missing after repair, committed area trees unchanged for ${label}`)
+      if (previous.get(key)) return result('stuck', `golden still missing after repair, committed area trees unchanged for ${label}`)
+      if (previous.has(key)) repeated.add(label)
+      warned.set(key, previous.has(key))
     }
-    previous = missing
+    previous = warned
 
     const source = lastOraclePaths.length
       ? `Read the full oracle results (from the repository root):\n${lastOraclePaths.join('\n')}`
       : 'No oracle request has run yet.'
     const repaired = await author(`Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. Repair or discard a probe that crashed or timed out under the conditions below.
 Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.
+${repeated.size ? PROBE_REPEAT + ' Repeated: ' + [...repeated].join(', ') : ''}
 ${source}
 tools/conform --goldens:
 ${check.output || check.tail}`, phase)
@@ -111,6 +118,7 @@ ${check.output || check.tail}`, phase)
 // Compare only the two committed trees across a repair. No probe paths enter the run log.
 async function requestArea(phase, area, oracle) {
   let previous
+  let warned = false
   for (;;) {
     oracle ??= await run(wt, `harness/oracle-request --area ${area}`, phase, true)
     const path = oracle?.exit === 2 && oraclePath(oracle)
@@ -121,13 +129,15 @@ async function requestArea(phase, area, oracle) {
       return { ended: result('stuck', 'git rev-parse could not identify the commit before repair') }
     }
     if (previous) {
-      const diff = await run(wt, `git diff --quiet --no-ext-diff ${previous} ${head.output} -- conformance/probes conformance/holdout`, phase)
-      if (diff?.exit === 0) return { ended: result('stuck', `oracle refused ${area} again, committed probe trees unchanged`) }
-      if (diff?.exit !== 1) return { ended: result('stuck', 'git diff could not compare the committed probe trees') }
+      const diff = await run(wt, `git diff --quiet --no-ext-diff ${previous} ${head.output} -- conformance/probes/${area} conformance/holdout/${area}`, phase)
+      if (diff?.exit !== 0 && diff?.exit !== 1) return { ended: result('stuck', 'git diff could not compare the committed probe trees') }
+      if (warned && diff.exit === 0) return { ended: result('stuck', `oracle refused ${area} again, committed probe trees unchanged`) }
+      warned = diff.exit === 0
     }
     previous = head.output
     await author(`The oracle refused ${area}. Read the full result from the repository root:
 ${path}
+${warned ? PROBE_REPEAT : ''}
 If the error points to a declaration report, read it in the item worktree. Resolve conflicting top-level declarations without changing what the probes ask.
 Repair the probe tree and commit. Never delete a probe by hand. For a case collision, preserve the question and use git mv to give the new probe without a golden or passing line a distinct name, updating its function name as needed. The flow will request ${area} again.`, phase)
     oracle = null
@@ -264,14 +274,49 @@ if (kind === 'fuzz' || kind === 'app') {
   if (ended) return ended
 }
 
-// Review every resolution on the same attempt, with separate limits per run (ADR-0105, ADR-0106).
-let attempt = 1
+// ADR-0122. Two successive repeats mean the worker between them already got the warning.
+function judgeHistory() {
+  const seen = new Set()
+  let previous
+  let warned = false
+  return units => {
+    const current = new Set(units.map(unit => JSON.stringify(unit)))
+    const key = JSON.stringify([...current].sort())
+    const repeat = seen.has(key) || (previous && [...previous].every(unit => current.has(unit)))
+    seen.add(key)
+    previous = current
+    if (repeat && warned) return 'stuck'
+    warned = repeat
+    return repeat ? 'warn' : 'new'
+  }
+}
+
+// harness/check-signature.md, version 1. Use the root command even on parked branches.
+async function judgeFailure(file, history) {
+  if (typeof file !== 'string' || !file.trim() || file.includes('\0')) return null
+  const quoted = "'" + file.replaceAll("'", "'\\''") + "'"
+  const ran = await run(wt, `../../harness/check-signature ${quoted}`, 'Land', true)
+  if (ran?.exit !== 0 || ran.output !== ran.json) return null
+  const units = parsed(ran)?.units
+  if (!Array.isArray(units) || !units.length || !units.every(unit => Array.isArray(unit) &&
+      [1, 2].includes(unit.length) && unit.every(s => typeof s === 'string' && s.trim() && !s.includes('\0'))) ||
+      new Set(units.map(unit => JSON.stringify(unit))).size !== units.length) return null
+  return history(units)
+}
+
+const MAX_FAILED_LANDINGS = 8
+const REPEAT = 'This failure repeated. The previous repair changed nothing of this failure. Reconsider the cause before trying again.'
+const checks = judgeHistory()
+const lints = judgeHistory()
+let failedLandings = 0
 let conflicts = 0
-let dirty = 0
+let lastDirty
+let dirtyWarned = false
+let reviews = 0
 for (;;) {
   phase('Review')
   const review = await agent(`Review the item's diff. Before you answer, write the findings of your answer to ${FINDINGS_FILE}, below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: ${id}`,
-    { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${attempt}: ${id}` })
+    { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${++reviews}: ${id}` })
   const findings = (review && review.findings) || []
   const must = findings.filter(f => f.mustFix)
   // A finding that names a holdout probe goes to the probe author alone (§7.4); the script checks
@@ -317,7 +362,10 @@ for (;;) {
     return result('stuck', `harness/preland-lints: ${land.reason}${output ? ': ' + output : ''}`)
   }
   if (land.status === 'failed' && ran.exit === 1 && output) {
-    const ended = await implement(`Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n${output}`, 'Land')
+    const state = await judgeFailure(output, lints)
+    if (!state) return result('stuck', `harness/check-signature gave no valid result for ${output}`)
+    if (state === 'stuck') return result('stuck', `pre-landing lints repeated three times in a row: ${output}`)
+    const ended = await implement(`Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n${output}\n${state === 'warn' ? REPEAT : ''}`, 'Land')
     if (ended) return ended
     continue
   }
@@ -338,15 +386,23 @@ for (;;) {
     const paths = JSON.stringify(land.paths)
     if (land.protected) return result('stuck', `dirty: protected path among ${paths}`)
     if (args.baseline) return result('stuck', `dirty: baseline item ${paths}`)
-    if (++dirty > 2) return result('stuck', `dirty: third in one run ${paths}`)
+    const key = JSON.stringify([...land.paths].sort())
+    if (dirtyWarned && key === lastDirty) return result('stuck', `dirty: same paths three times in a row ${paths}`)
+    dirtyWarned = key === lastDirty
+    lastDirty = key
     task = `Landing found uncommitted changes in ${paths}. Inspect them in the item worktree. Commit work that belongs to the item and drop any unintended changes, leaving the worktree clean.\nGoal of the item: ${goal}`
+    if (dirtyWarned) task += '\n' + REPEAT
   } else if (land.status === 'conflict' && land.protected === false) {
     if (++conflicts > 3) return result('conflict-limit', 'four rebase conflicts in one run')
     task = `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
   } else if (land.status === 'check-failed') {
-    if (attempt === 2) return result('stuck', `two review and land attempts failed, the last with ${land.status}`)
-    attempt++
+    if (ran.exit !== 1) return result('stuck', 'invalid check-failed report from harness/land')
+    const state = await judgeFailure(land.output, checks)
+    if (!state) return result('stuck', 'harness/check-signature gave no valid result for the failed landing')
+    if (state === 'stuck') return result('stuck', 'check-failed: same failure three times in a row')
+    if (++failedLandings === MAX_FAILED_LANDINGS) return result('stuck', `${MAX_FAILED_LANDINGS} failed landings, failed differently each time`)
     task = `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`
+    if (state === 'warn') task += '\n' + REPEAT
   } else {
     return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`)
   }

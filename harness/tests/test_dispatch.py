@@ -33,7 +33,7 @@ from unittest.mock import patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/capped-command",
-          "harness/item", "harness/land", "harness/commit-main",
+          "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/holdout_names.py",
           "harness/preland-lints", "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
@@ -699,12 +699,16 @@ class FixConflictTest(Scratch):
     kind = "fix"
     check = {"status": "check-failed", "output": "failed-check.out"}
     conflict = {"status": "conflict", "paths": ["Sources/demo.txt"], "protected": False}
+    repeat = "The previous repair changed nothing of this failure."
+    repeated_check = "check-failed: same failure three times in a row"
 
     def setUp(self):
         super().setUp()
         root = Path(self.root)
         self.line = LINE.replace(" fix ", f" {self.kind} ")
         (root / "BACKLOG.md").write_text("# Backlog\n\n" + self.line + "\n")
+        write(root / ".git/info/exclude", "/failed-check.out\n")
+        write(root / "conformance/holdout/.keep", "")
         write(root / "harness/oracle-request", "#!/bin/sh\necho '{\"id\":\"job\"}'\n", 0o755)
         write(root / "harness/commit-goldens", "#!/bin/sh\nexit 0\n", 0o755)
         # Inject only the failures. Once exhausted, let the real land merge the item.
@@ -723,16 +727,23 @@ else:
     if failures:
         failure = failures.pop(0)
         path.write_text(json.dumps(failures))
+        wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
+        if failure.get("status") == "check-failed":
+            command = "tools/conform --changed Foundation"
+            lines = ["$ " + command]
+            for name in failure.pop("probes", ["demo"]):
+                lines.append("RATCHET Foundation/Demo/" + name + " is listed in PASSING.txt and is now FAIL")
+            lines.extend(["make check: FAILED (status 1): " + command, "make check: FAILED: " + command])
+            (wt / failure["output"]).write_text("\\n".join(lines) + "\\n")
         if "leave" not in failure:
             print(json.dumps(failure))
             sys.exit(1)
-        wt = Path(".worktrees", sys.argv[1].replace("/", "_"))
         for name in failure["leave"]:
             (wt / name).write_text("left behind")
     os.execv("harness/real-land", ["harness/real-land", *sys.argv[1:]])
 """, 0o755)
-        git(self.root, "add", "--", "BACKLOG.md", "harness")
-        git(self.root, "commit", "-qm", "script landing failures", "--", "BACKLOG.md", "harness")
+        git(self.root, "add", "--", "BACKLOG.md", "harness", "conformance")
+        git(self.root, "commit", "-qm", "script landing failures", "--", "BACKLOG.md", "harness", "conformance")
         self.dispatcher = self.load_script("tools/dispatch")
         self.run_dir = Path(self.dispatcher.RUNS, ITEM.replace("/", "_"))
 
@@ -744,12 +755,12 @@ else:
         write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": self.kind}))
         return result
 
-    def assert_rounds(self, count, preland_stops=0):
+    def assert_rounds(self, count, preland_stops=()):
         steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
         review = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/preland-lints {ITEM}"]
         round_steps = review + [f"shell start [.] harness/land {ITEM}"]
-        self.assertEqual([step for step in steps if step in round_steps],
-                         review * preland_stops + round_steps * (count - preland_stops))
+        expected = [step for i in range(count) for step in (review if i in preland_stops else round_steps)]
+        self.assertEqual([step for step in steps if step in round_steps], expected)
         return [c["task"] for c in self.calls() if c["role"] == "implementer"]
 
     def tick(self, now):
@@ -795,11 +806,27 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
                 self.assertIn(answer["output"], tasks[i + 1].splitlines())
         return result, tasks
 
-    def test_a_failed_lint_precedes_both_failed_landings(self):
-        result, tasks = self.lint_rounds(1, [self.check, self.check])
-        self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "two review and land attempts failed, the last with check-failed"))
+    def test_a_failed_lint_precedes_three_failed_landings(self):
+        result, tasks = self.lint_rounds(1, [self.check] * 3)
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
         self.assertIn("Its output is failed-check.out;", tasks[2])
+        self.assertIn(self.repeat, tasks[3])
+
+    def test_same_lint_three_times_stops_before_landing(self):
+        write(Path(self.root, LINTS[1]), "#!/bin/sh\necho 'license-check: missing notice'\nexit 1\n", 0o755)
+        git(self.root, "commit", "-qm", "repeat lint", "--", LINTS[1])
+        result = self.run_item([])
+        _, first, second = self.assert_rounds(3, preland_stops=range(3))
+        self.assertNotIn(self.repeat, first)
+        self.assertIn(self.repeat, second)
+        reports = sorted(self.run_dir.glob("*.judge.out"), key=lambda p: int(p.name.split("-")[-1].split(".")[0]))
+        outputs = [json.loads(f.with_name(f.name.replace(".judge.out", ".out")).read_text())["output"] for f in reports]
+        self.assertEqual(len(outputs), 3)
+        self.assertEqual(len(set(outputs)), 3)
+        self.assertIn(outputs[0], first.splitlines())
+        self.assertIn(outputs[1], second.splitlines())
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "pre-landing lints repeated three times in a row: " + outputs[2]))
 
     def test_five_consecutive_lint_repairs_each_get_reviewed_then_land(self):
         result, _ = self.lint_rounds(5, [])
@@ -877,19 +904,62 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual((resumed["item"], resumed["status"]), (ITEM, "landed"), resumed)
         self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 5)
 
-    def test_two_check_failures_still_mark_the_item_stuck(self):
-        result = self.run_item([self.check, self.check])
-        self.assertEqual(result["status"], "stuck", result)
-        self.assert_rounds(2)
+    def assert_different_checks_land(self, count):
+        result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(count)])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("landed", git(self.root, "rev-parse", "--short", "main").strip()))
+        tasks = self.assert_rounds(count + 1)
+        self.assertEqual([task.count("Its output is failed-check.out;") for task in tasks], [0] + [1] * count)
+        self.assertNotIn(self.repeat, "\n".join(tasks))
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * (count + 1))
+
+    def test_two_different_check_failures_land(self):
+        self.assert_different_checks_land(2)
+
+    def test_five_different_check_failures_land(self):
+        self.assert_different_checks_land(5)
+
+    def test_three_equal_failures_warn_then_mark_the_item_stuck(self):
+        result = self.run_item([dict(self.check, probes=names) for names in (["a", "b"], ["b", "a"], ["a", "b"])])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        _, first, second = self.assert_rounds(3)
+        self.assertNotIn(self.repeat, first)
+        self.assertIn(self.repeat, second)
+        for task in (first, second):
+            self.assertIn("Its output is failed-check.out;", task)
         self.tick(1000)
-        reason = "two review and land attempts failed, the last with check-failed"
-        self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + reason, self.backlog().splitlines())
+        self.assertIn(self.line.replace("[ ]", "[!]") + " -- stuck: " + self.repeated_check, self.backlog().splitlines())
+
+    def test_superset_then_an_earlier_set_repeats_twice(self):
+        result = self.run_item([self.check, dict(self.check, probes=["demo", "other"]), self.check])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assertIn(self.repeat, self.assert_rounds(3)[2])
+
+    def test_a_new_subset_breaks_the_streak(self):
+        pair = dict(self.check, probes=["demo", "other"])
+        result = self.run_item([pair, pair, self.check, self.check])
+        self.assertEqual(result["status"], "landed", result)
+        tasks = self.assert_rounds(5)
+        self.assertEqual([self.repeat in task for task in tasks], [False, False, True, False, True])
+
+    def test_eight_different_failures_do_not_start_a_ninth_landing(self):
+        result = self.run_item([dict(self.check, probes=[f"demo{i}"]) for i in range(8)])
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "8 failed landings, failed differently each time"))
+        self.assertEqual(len(self.assert_rounds(8)), 8)
+
+    def test_duplicate_signature_units_stop_before_repair(self):
+        write(Path(self.root, "harness/check-signature"), """#!/bin/sh
+echo '{"units":[["command"],["command"]]}'
+""", 0o755)
+        result = self.run_item([self.check])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "harness/check-signature gave no valid result for the failed landing"))
+        self.assert_rounds(1)
 
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
-        result = self.run_item([self.check] + [self.conflict] * 3 + [self.check])
-        self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "two review and land attempts failed, the last with check-failed"))
-        self.assert_rounds(5)
+        result = self.run_item([self.check] + [self.conflict] * 3 + [self.check] * 2)
+        self.assertEqual((result["status"], result["reason"]), ("stuck", self.repeated_check))
+        self.assertIn(self.repeat, self.assert_rounds(6)[5])
 
     def test_protected_conflict_is_stuck_even_after_three_resolutions(self):
         protected = dict(self.conflict, protected=True, paths=["api-docs/Demo.json"])
@@ -906,7 +976,7 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         before = git(self.root, "rev-parse", "main").strip()
         result = self.run_item([])
         self.assertEqual(result["status"], "landed", result)
-        _, repair = self.assert_rounds(2, preland_stops=1)
+        _, repair = self.assert_rounds(2, preland_stops=[0])
         self.assertIn(json.dumps([file]), repair)
         self.assertEqual(git(self.root, "show", "main:" + file), "x\n")
         self.assertEqual(Path(self.root, ".git/reviewed").read_text().splitlines(),
@@ -932,16 +1002,28 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assert_rounds(1)
         self.assertEqual(git(self.root, "rev-parse", "main"), before)
 
-    def test_third_dirty_across_check_attempts_names_the_remaining_paths(self):
+    def test_third_and_fourth_dirty_across_checks_name_the_remaining_paths(self):
         file = "Sources/scratch.txt"
         drop = {"write": file, "resolve": "drop"}
-        self.scenario({"implementer": {"turns": [{}, drop, {}, drop]}})
+        third = ["Sources/a.txt", "Sources/b.txt"]
+        fourth = third[1:]
+        self.scenario({"implementer": {"turns": [{}, drop, {}, drop,
+                                                 *[{"write": path, "resolve": "drop"} for path in third]]}})
         dirty = {"leave": [file]}
-        last = ["Sources/a.txt", "Sources/b.txt"]
-        result = self.run_item([dirty, self.check, dirty, {"leave": last}])
+        result = self.run_item([dirty, self.check, dirty, {"leave": third}])
+        self.assertEqual(result["status"], "landed", result)
+        tasks = self.assert_rounds(6, preland_stops=[4])
+        self.assertIn(json.dumps(third, separators=(",", ":")), tasks[4])
+        self.assertIn(json.dumps(fourth), tasks[5])
+        self.assertNotIn(self.repeat, tasks[4] + tasks[5])
+
+    def test_same_dirty_paths_three_times_warn_then_stop(self):
+        paths = ["Sources/a.txt", "Sources/b.txt"]
+        result = self.run_item([{"leave": paths}])
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", "dirty: third in one run " + json.dumps(last, separators=(",", ":"))))
-        self.assert_rounds(4)
+                         ("stuck", "dirty: same paths three times in a row " + json.dumps(paths, separators=(",", ":"))))
+        tasks = self.assert_rounds(3, preland_stops=[1, 2])
+        self.assertEqual([self.repeat in task for task in tasks], [False, False, True])
 
     def test_dirty_report_with_duplicate_paths_stops_before_another_implementer(self):
         result = self.run_item([{"status": "dirty", "item": ITEM, "protected": False,
