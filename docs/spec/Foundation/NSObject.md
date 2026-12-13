@@ -245,6 +245,9 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   top-level class's module varies with the build. Compare its name with
   `String(reflecting: T.self)` or check for a suffix of `.T`. A private class can also have a
   file-specific discriminator. S3 and S4 record both parts verbatim (see “Observed”).
+  For a portable comparison, use S2's exact check against the build's own class name and
+  address for each of the default strings in S3 and S4. Keep the debug override and
+  reflection results as literal text.
 - Selectors: build each with `Selector("...")` or `#selector(...)` and record names through
   `NSStringFromSelector`.
 - Protocols: pass `@objc` protocol metatypes (`NSCopying.self`, the probe's own `@objc protocol
@@ -449,9 +452,11 @@ omit the `.json` suffix.
   `<NSObject: 0xADDR>`. `s2_sub_description` matches the class name from `NSStringFromClass`
   and the instance address in lowercase, unpadded hexadecimal with the `0x` prefix.
 - S3–S4. `s3_override_description` gets D for both properties. In `s3_override_debug`
-  only debug text is G. `s4_string_conversions` uses the description for interpolation
-  and describing, and the debug description for reflecting. For the debug-only subclass,
-  both probes retain the private class name in the default text after masking the address.
+  only debug text is G. In `s4_string_conversions` the plain object's interpolation and
+  describing match its description, and reflecting matches its debug description.
+  All three conversions give D for the description override. For the debug-only subclass,
+  reflecting gives G. Describing and interpolation agree. Both have the same format as
+  the S3 description, `<private class name: 0xADDR>`.
   The two goldens contain `OracleHost` and different file discriminators. The target builds
   in `ProbeStage`, so those literal strings cannot be compared across the two builds.
 - S5. `s5_class_description` gets NSObject for both root class methods. The subclass's two

@@ -13,6 +13,10 @@ func check(_ holds: Bool, _ what: String, line: Int32 = #line) {
 /// A class whose root is Swift's own and not NSObject.
 final class Native {}
 
+private final class PrivatePage: NSObject {
+    override var debugDescription: String { "private page" }
+}
+
 if CommandLine.arguments.count > 1 {
     if CommandLine.arguments[1] == "unrecognized-swift" {
         _ = FRSendSum(Native())
@@ -77,6 +81,18 @@ do {
     let expected = "<\(NSStringFromClass(Debugged.self)): 0x\(hex)>"
     check(String(describing: custom) == expected && "\(custom)" == expected, "a debug override leaves the default description intact")
     check(String(reflecting: custom) == "debug", "reflection uses the debug override")
+
+    // A private class's runtime name includes a discriminator from this build.
+    let page = PrivatePage()
+    let name = String(cString: class_getName(PrivatePage.self))
+    let pageAddress = String(UInt(bitPattern: Unmanaged.passUnretained(page).toOpaque()), radix: 16)
+    let pageDescription = "<\(name): 0x\(pageAddress)>"
+    check(NSStringFromClass(PrivatePage.self) == name && page.description == pageDescription,
+          "a private class keeps its full runtime name in the default description")
+    check(String(describing: page) == pageDescription && "\(page)" == pageDescription,
+          "describing and interpolating a private instance preserve its runtime name and address")
+    check(page.debugDescription == "private page" && String(reflecting: page) == "private page",
+          "reflection uses the private class's debug override")
 
     final class Described: NSObject {
         override class func description() -> String { "class" }
