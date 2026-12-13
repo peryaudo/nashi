@@ -21,6 +21,11 @@ directory. `--debug` compiles the runtime's assertions and its lock-order checks
 `toolchain/tests/test_objc4.py` with the programs in `toolchain/tests/objc4/`; `make check` runs
 them against both builds, those of blocks with the Blocks runtime of the toolchain.
 
+Since 2026-12-13, `Sources/ObjCRuntime/build-frameworks` also builds this library and
+`objcrt.o` for the Swift resource directory of each framework build. `elf/build` disables
+clang's default configuration because the kept compiler's configuration links clients
+against the runtime that shipped with the compiler.
+
 A program or library with Objective-C in it is compiled with `-fobjc-runtime=ios-26.2` and linked
 with `objcrt.o` and `-lobjc`:
 
@@ -256,17 +261,17 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
       <toolchain>/lib/swift/linux/libBlocksRuntime.so
 ```
 
+**Block class names (2026-12-13).** The simulator gives the chain
+`__NSMallocBlock__` → `NSBlock` → `NSObject` for the Swift blocks with and without
+captures, their copies and the non-escaping case (`Foundation/BlockClasses`, N1–N6 in
+`docs/spec/Foundation/BlockClasses.md`). The port now registers the class in
+`_NSConcreteMallocBlock` as `__NSMallocBlock__`. The storage symbol stays unchanged.
+
 Open:
 
-- **The names of the three classes** are not taken from the documentation or from an oracle
-  observation: no source the project may use states them, so they are placeholders, the names
-  of the areas, and may differ from iOS. They are visible through `class_getName`,
-  `object_getClassName` and `objc_getClass`. A probe that records
-  `NSStringFromClass(type(of:))` for a global block, a block that captures, and a copy settles
-  them; the names are then three strings in `objc-blocks-elf.mm` (`StackBlockClassName` and the
-  two beside it), and no test spells them: the tests ask the runtime. Whether iOS has classes
-  between these three and `NSBlock` is not observed either; `class_getSuperclass` of each
-  answers `NSBlock` here.
+- **Stack and global blocks.** No Swift probe reached either class. Until a probe observes
+  a capturing Objective-C literal before copying it and a file-scope literal, the port keeps
+  their area names as placeholders and their direct superclass as `NSBlock`.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
   turns on here; they stay empty.

@@ -4,10 +4,8 @@
 Spec memo for the classes of Objective-C blocks as a Swift program sees them: the class name
 that `NSStringFromClass(type(of:))` gives for a block object, and the superclass chain of that
 class up to the root class. It covers three blocks: one that captures nothing, one that captures
-a value, and a copy. The answers replace the three placeholder class names in
-`ThirdParty/objc4/elf/objc-blocks-elf.mm` (`StackBlockClassName`, `MallocBlockClassName`,
-`GlobalBlockClassName`). They also add any class iOS has between those classes and `NSBlock`, and
-they close the open point "The names of the three classes" in `ThirdParty/objc4/elf/README.md`.
+a value, and a copy. The Swift probes reached only the heap class. The observations below
+settle its name and superclass in `ThirdParty/objc4/elf/objc-blocks-elf.mm` and the ELF README.
 
 Every statement under "Documented behavior" is my summary of the cited source. Nothing is
 quoted. "Unspecified" marks what the sources leave open. Each item names the inputs that make the
@@ -51,9 +49,10 @@ The probes of this area use these members, and they need no new declaration.
 
 ### What the area changes
 
-The three name strings and the class graph in `ThirdParty/objc4/elf/objc-blocks-elf.mm`, plus
-the README's open point. Both are inside Apple's APSL code under `ThirdParty/objc4/` (PROMPT.md
-§2.2.4).
+The registered name `MallocBlockClassName` in the separate objc4 library changes. The
+Blocks runtime still exports the storage symbol `_NSConcreteMallocBlock` (D6).
+`Sources/ObjCRuntime/build-frameworks` builds the worktree's library and supplies it
+in the Swift resource directory so clients load that version of the runtime.
 
 ## Documented behavior
 
@@ -66,7 +65,7 @@ the README's open point. Both are inside Apple's APSL code under `ThirdParty/obj
 - D4. The compiler puts a block literal inside a function on the stack, with the stack area as
   its `isa`. A block literal at file scope, or one that captures nothing, gets the global area as
   its `isa` and the global flag [ABI]. That rule is for clang's blocks. No source says which
-  form Swift emits (U2).
+  form Swift emits (N1–N5).
 - D5. A non-escaping block carries the global flag too, so copying it returns the original
   [ABI]. Its `isa` is not stated.
 - D6. Lead [libclosure]: `_Block_copy` returns a global block unchanged. For a block already on
@@ -93,7 +92,7 @@ for the object `o`:
 
 A probe records strings and booleans only, never addresses.
 
-## Unspecified: confirm with a probe
+## Unspecified by the sources
 
 ### N: the class of each block
 
@@ -102,8 +101,8 @@ A probe records strings and booleans only, never addresses.
   chain. The answers to tell apart: a class for global blocks, a class for stack blocks, or a
   class for heap blocks. Swift might make it a heap block when it converts the closure. Compare
   the name with N2 and N3.
-- N2. A block that captures: `var n = 1` (changed after the closure is made, so it is really
-  captured), then `let b: @convention(block) () -> Void = { n += 1 }`. Record the same values
+- N2. A block that captures: `var n = 1`, then
+  `let b: @convention(block) () -> Void = { n += 1 }`. Record the same values
   and compare them with N1.
 - N3. A copy of N2: `let c = (o as! NSObject).copy() as AnyObject`. Record the name, the chain,
   and `c === o`. Under D6, a copy of a stack block is a new object of the heap class, and a copy
@@ -119,9 +118,7 @@ A probe records strings and booleans only, never addresses.
   a class between them? Does the chain end at `NSObject` (records `[..., "NSBlock", "NSObject"]`)
   or somewhere else?
 
-If the probes N1 to N5 show fewer than three different names, the area records which names
-they did show. A placeholder whose class no Swift probe reaches stays as it is. The memo then
-names that class under "Not probed", with the input that would reach it.
+A placeholder whose class no Swift probe reaches stays as it is. See "Not probed" below.
 
 ## Boundaries and interactions
 
@@ -132,12 +129,30 @@ names that class under "Not probed", with the input that would reach it.
 
 ## Observed
 
-No golden records an answer yet. The oracle has not run this area's probes.
+Each pair of public probes below gives the name `__NSMallocBlock__` and the complete chain
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. This answers N6 for the heap class.
+There is no intervening class. These observations concern the Swift object at the point of
+inspection. They do not establish where the original literal was stored (D4–D5).
+
+| Case | Name | Chain | Identity after copying |
+|---|---|---|---|
+| N1, no capture | `n1_name_nocapture` | `n1_chain_nocapture` | — |
+| N2, capture | `n2_name_capture` | `n2_chain_capture` | — |
+| N3, copy of N2 | `n3_name_copy_capture` | `n3_chain_copy_capture` | Same object (`n3_identity_copy_capture`) |
+| N4, copy of N1 | `n4_name_copy_nocapture` | `n4_chain_copy_nocapture` | Same object (`n4_identity_copy_nocapture`) |
+| N5, non-escaping parameter | `n5_name_nonescaping` | `n5_chain_nonescaping` | — |
+
+`n6_names_compare` records equality in all four comparisons of the N1–N4 names.
+`n6_copy_of_copy` finds the second copy identical to the first, consistent with D6.
+The captured counters remain 1. `n7_arg_block_name` gives the same name for a block of type
+`@convention(block) (Int) -> Int` and records 3 for the call with 2.
+`compile_type_block_convention` confirms that conversion and class lookup compile.
 
 ## Not probed
 
-- Blocks written in Objective-C or C (clang's global and stack literals, D4): the probes are
-  Swift programs. Settling this would take an Objective-C file-scope literal, a capturing literal
-  in a function, and their `copy`.
+- Neither `StackBlockClassName` nor `GlobalBlockClassName` was observed. Both still use their
+  area names and inherit directly from `NSBlock`. To settle their names and chains, inspect
+  an Objective-C capturing literal in its defining scope before any copy, a file-scope literal
+  (D4), and copies of both. Avoid converting the literals to Swift closures before inspection.
 - The classes of blocks that the garbage-collection areas use (`_NSConcreteAutoBlock` and the
   others). They are not used on iOS (README of the port).

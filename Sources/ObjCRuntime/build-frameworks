@@ -23,10 +23,11 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
                              value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
     include/_FoundationCShims/, include/_foundation_unicode/   the C modules those two import
+    lib/swift/               the Swift resource directory with this tree's libobjc and objcrt.o
     lib/libNashiRuntime.so   Sources/NashiRuntime
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
-                             beyond the runtime library of the toolchain, libobjc
+                             beyond the runtime library, libobjc
     lib/libFoundation.so     <foundation>/<part>/*.m, the assembly of the machine, and
                              <foundation>/<part>/*.swift, and the derived code of the module
     lib/lib_FoundationCollections.so, lib/libFoundationEssentials.so,
@@ -489,6 +490,34 @@ def official_unicode(official):
     return headers, library
 
 
+def swift_resources(out):
+    return ["-resource-dir", os.path.join(out, "lib", "swift")]
+
+
+def build_objc4(out, clang, machine, threads, timeout):
+    """The Swift driver searches its resource directory before any client -L or rpath.
+    Use the kept toolchain's resources with the runtime built from this worktree."""
+    port = os.path.join(PINNED, "ThirdParty", "objc4", "elf", "build")
+    work = os.path.join(out, "obj", "objc4")
+    run([port, "--clang", clang, "--out", work, "--jobs", str(threads)], timeout)
+    kept = os.path.join(os.path.dirname(os.path.dirname(clang)), "lib", "swift")
+    local = os.path.join(out, "lib", "swift")
+    libraries = ("libobjc.so", "libobjc.so.A")
+    for subdir, child, runtime in (("", "nashi", ()), ("nashi", machine, libraries),
+                                   (os.path.join("nashi", machine), None, libraries + ("objcrt.o",))):
+        source = os.path.join(kept, subdir)
+        target = os.path.join(local, subdir)
+        os.mkdir(target)
+        for name in runtime:
+            path = os.path.join(work, "lib", name)
+            if not os.path.isfile(path):
+                raise Failed("the objc4 build did not produce %s" % path)
+            os.symlink(path, os.path.join(target, name))
+        for name in sorted(os.listdir(source)):
+            if name != child and name not in runtime:
+                os.symlink(os.path.join(source, name), os.path.join(target, name))
+
+
 def value_type_steps(third_party, foundation_sources, derived, work, swiftc, clang, triple, threads, out):
     """The commands that build the modules of the value types into `work`: a list of stages, in
     order, each a list of commands that need nothing of each other. A module is compiled whole and
@@ -511,7 +540,7 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
     def module(stage, name, sources, options, linked):
         if not sources:
             raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
-        stage.append([swiftc, "-target", triple, "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
+        stage.append([swiftc, "-target", triple, *swift_resources(out), "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
                       "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
                       "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
                       "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
@@ -693,11 +722,12 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     stage_headers(include, foundation_sources)
     if machine not in ASSEMBLY_NAMES:
         raise Failed("the Nashi target has no architecture %s (it has %s)" % (machine, ", ".join(sorted(ASSEMBLY_NAMES))))
+    build_objc4(out, clang, machine, threads, timeout)
 
     # A module that others compile against at any deployment version is built with library
     # evolution, as the standard library of the target is (toolchain/README.md).
     def swift_library(module, library, sources, extra):
-        run([swiftc, "-target", triple, "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
+        run([swiftc, "-target", triple, *swift_resources(out), "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
              "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
              "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
              "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
@@ -767,7 +797,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     os.makedirs(os.path.join(out, "toolchain"))
     os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
     flags = {"version": 1, "triple": triple, "swiftc": swiftc, "clang": clang,
-             "swiftc_flags": ["-I", include], "clang_flags": ["-isystem", include],
+             "swiftc_flags": ["-I", include, *swift_resources(out)], "clang_flags": ["-isystem", include],
              "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
     with open(os.path.join(out, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)

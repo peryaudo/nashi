@@ -102,7 +102,7 @@ ARCHITECTURE_FLAGS = {"aarch64": [], "x86_64": ["-mcx16"]}
 
 
 def flags(triple, include, debug):
-    common = ["-target", triple, "-fPIC", "-fvisibility=hidden", "-g", "-O0" if debug else "-O2",
+    common = ["--no-default-config", "-target", triple, "-fPIC", "-fvisibility=hidden", "-g", "-O0" if debug else "-O2",
               "-D_GNU_SOURCE", "-I", include, "-I", HERE, "-I", RUNTIME, "-Wno-everything"]
     common += ARCHITECTURE_FLAGS[triple.split("-")[0]]
     common.append("-DOBJC_IS_DEBUG_BUILD=1" if debug else "-DNDEBUG=1")
@@ -145,7 +145,8 @@ def build(clang, out, jobs, debug):
     with concurrent.futures.ThreadPoolExecutor(max_workers=jobs) as pool:
         built = list(pool.map(compile_one, sources))
     library = os.path.join(lib, "libobjc.so.A")
-    run([clangxx, "-target", triple, "-shared", "-fuse-ld=lld", "-Wl,-soname,libobjc.so.A", "-Wl,--no-undefined",
+    # The kept compiler's target configuration links clients against libobjc itself.
+    run([clangxx, "--no-default-config", "-target", triple, "-shared", "-fuse-ld=lld", "-Wl,-soname,libobjc.so.A", "-Wl,--no-undefined",
          "-Wl,-z,nodelete", "-Wl,-z,defs", "-Wl,--version-script=" + os.path.join(HERE, "libobjc.map"), "-o", library] + built + ["-lpthread", "-ldl"])
     link = os.path.join(lib, "libobjc.so")
     if os.path.lexists(link):

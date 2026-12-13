@@ -253,7 +253,15 @@ final class FrameworkBuildTests: FrameworkTestCase {
         }
         XCTAssertEqual(frameworks.flags.version, 1)
         XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
-        XCTAssertEqual(frameworks.flags.swiftc_flags, ["-I", built.appendingPathComponent("include").path])
+        let resources = built.appendingPathComponent("lib/swift")
+        XCTAssertEqual(frameworks.flags.swiftc_flags, ["-I", built.appendingPathComponent("include").path, "-resource-dir", resources.path])
+        let arch = try XCTUnwrap(frameworks.flags.triple.split(separator: "-").first)
+        for file in ["libobjc.so", "libobjc.so.A", "\(arch)/libobjc.so", "\(arch)/libobjc.so.A", "\(arch)/objcrt.o"] {
+            let linked = resources.appendingPathComponent("nashi/\(file)")
+            let local = built.appendingPathComponent("obj/objc4/lib/\(linked.lastPathComponent)")
+            XCTAssertTrue(FileManager.default.fileExists(atPath: linked.path), file)
+            XCTAssertEqual(linked.resolvingSymlinksInPath().path, local.resolvingSymlinksInPath().path, file)
+        }
         XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path])
         let lib = built.appendingPathComponent("lib").path
         XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib])
