@@ -598,3 +598,10 @@ Normalize the resulting storage by its new count (docs/spec/Foundation/IndexPath
 U8, and C9).
 
 Files changed: `Sources/FoundationEssentials/IndexPath.swift`.
+
+### `comparison-result-objc`
+
+Expose the vendored integer enum to Objective-C so the Swift overlay can dispatch
+`NSIndexPath.compare(_:)` to subclass overrides (docs/spec/Foundation/IndexPath.md U20).
+
+Files changed: `Sources/FoundationEssentials/ComparisonResult.swift`.

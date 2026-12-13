@@ -25,6 +25,7 @@
 ///   `a > b`   then return `.orderedDescending`. The left operand is greater than the right operand.
 ///   `a == b`  then return `.orderedSame`. The operands are equal.
 @frozen @available(macOS 10.0, iOS 2.0, tvOS 9.0, watchOS 2.0, *)
+@objc(NSComparisonResult)
 public enum ComparisonResult : Int, Sendable {
     /// The left operand is smaller than the right operand.
     case orderedAscending   = -1

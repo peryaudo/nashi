@@ -372,7 +372,9 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
   both sides of the selected range across all four storage forms (D5, U8, and C9).
 - `NSIndexPath` owns an immutable copy of its indexes. Its comparison uses the unsigned bit
-  representation of each index to match U20. The reference hash models the observed contributions
+  representation of each index to match U20. The open comparison method uses Objective-C
+  dispatch with the vendored `ComparisonResult` enum so base-typed calls reach subclass
+  overrides as recorded by `ns_subclass_compare_override`. The reference hash models the observed contributions
   with a compact form using 13-bit index fields and an alternate form combining the length
   and shifted endpoints with wrapping addition. Both forms agree with the public boundary
   and interior samples (U21).
