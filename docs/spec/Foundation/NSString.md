@@ -94,6 +94,8 @@ for `https://developer.apple.com/documentation/foundation/nsstring/`, `MS/` for
 | [OvlS] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSString.swift (the Foundation overlay for `NSString` as Apple published it in the Swift repository) |
 | [OvlR] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSRange.swift (the overlay for `NSRange`) |
 | [OvlB] | https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/String.swift (the overlay that bridges `String` and `Substring` to `NSString`) |
+| [LSF] | NS/localizedstringwithformat(_:_:) (the Swift page: a declaration and no text) and its Objective-C twin NS/localizedstringwithformat: (fetched 2026-12-13) |
+| [Std] | https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/StringBridge.swift (the `StringProtocol` helpers that turn indexes into UTF-16 offsets, read 2026-12-13) |
 | [CS] | https://developer.apple.com/documentation/foundation/characterset and its pages `init()`, `init(charactersin:)-87m2b` (the one that takes a `String`), `whitespaces`, `whitespacesandnewlines`, `decimaldigits`, `letters` (fetched 2026-12-03) |
 | [Or] | Oracle observation: the public goldens of this area on main, recorded by the second run of cycle 47 (the commits `b5521107`, `b38171cb` and `355bc12e`) |
 | [Or47] | Oracle observation: the run of this area in cycle 47, whose public goldens the commits `be7c39f8` and `8d51a40a` recorded and whose rejected probes the commit `2531faa5` names; all were reverted with the unit and are read from the history only |
@@ -206,10 +208,14 @@ here (D1 to D6, D60) and is probed in this area like that of the 148. The types
 - The members that take a locale or are named "localized" (`compare(_:options:range:locale:)`,
   `range(of:options:range:locale:)`, `localizedCompare(_:)`, `localizedStandardCompare(_:)`,
   `localizedCaseInsensitiveCompare(_:)`, `lowercased(with:)`, `localizedLowercase`, and the
-  rest): a later area of M4. Nothing in this area reads the user's locale.
-- Formatting (`init(format:...)`, `appendingFormat(_:_:)`, `appendFormat(_:_:)`,
-  `localizedStringWithFormat(_:_:)`), and with it what an `NSString` does as a `CVarArg`:
-  a later area of M4. Here `CVarArg` is a conformance entry only.
+  rest): a later area of M4. Nothing else in this area reads the user's locale;
+  `localizedStringWithFormat(_:_:)` does, and is probed only where the locale cannot change its
+  output (H7 to H12).
+- Formatting (`init(format:...)`, `appendingFormat(_:_:)`, `appendFormat(_:_:)`), and with it
+  what an `NSString` does as a `CVarArg`: a later area of M4. Here `CVarArg` is a conformance
+  entry only. `localizedStringWithFormat(_:_:)` was added to the area by ADR-0142 (D78 to D80,
+  H7 to H12) because applications call it; only what a probe can record without depending on
+  the current locale is in scope.
 - `padding(toLength:withPad:startingAt:)`, `commonPrefix(with:options:)`,
   `folding(options:locale:)`, the four normalization properties, `applyingTransform(_:reverse:)`,
   `enumerateLines(_:)`, `enumerateSubstrings(in:options:using:)`, `lineRange(for:)`,
@@ -335,6 +341,12 @@ is unassigned (O-U, A32). CoreFoundation reads its own tables of character prope
 system; where one of them differs from the standard library's property the goldens show it
 only for the characters they hold (N18). The two sets that capitalizing and the final sigma
 ask for are held as the oracle recorded them and not taken from the standard library (O-S).
+
+- `Sources/Foundation/String/NSStringAdditions.swift` (ADR-0142): `NSRange.init(_:in:)` and
+  `NSString.localizedStringWithFormat(_:_:)`, both without a selector, both bodies
+  `nashiUnimplemented` until an implementer fills them from D75 to D80. The entries of the class
+  `NSString`, of `NSRange` and of `_NSRange` moved from `Foundation/Bridge` to this area by the
+  same ADR; their declarations stay where the list above places them.
 
 ## Documented behavior
 
@@ -592,6 +604,42 @@ ask for are held as the oracle recorded them and not taken from the standard lib
   location equal to `NSNotFound` is written as the word `NSNotFound`; the mirror has the two
   children `location` and `length`; a range is encoded as an unkeyed container of the two
   integers, location first.
+
+### The two members of ADR-0142
+
+`NSRange.init(_:in:)` has no page on developer.apple.com: neither page of `NSRange` ([R], the
+Swift type alias, and F/nsrange-c.struct, the C structure) lists it, and the URLs a page of it
+would have return nothing (tried 2026-12-13). All that is known of it comes from Apple's open
+source, [OvlR] and [Std], so PROMPT.md §2.3a lets the area declare it, and no line in
+`docs/known-gaps.md` is needed. Its `api-docs` entry points at [OvlR] and has no availability.
+
+- D75. By [OvlR]: the initializer is generic over a range expression `R` and a string type `S`
+  (any `StringProtocol`, so a `String` or a `Substring`), with the bounds of `R` the index type
+  of `S`. It first resolves the expression against the target (`relative(to:)`), so a
+  partial range (`i...`, `..<i`, `...i`) is completed with the target's own bounds and a closed
+  range `a...b` becomes `a..<` the index after `b`, where "after" steps by one `Character` of
+  the target. It then turns the two indexes into UTF-16 offsets and makes the range from them:
+  the location is the lower offset and the length the difference.
+- D76. By [Std]: the offsets are counted in the target's `utf16` view from the target's own
+  start index. For a `Substring` this is the start of the substring, not of the string it was
+  cut from; so the same two indexes give different locations with the string and with a
+  substring of it. Nothing in either file clamps, checks or rounds the indexes.
+- D77. The result is a value of the C structure: no `NSNotFound` appears unless a field
+  happens to have that value; the empty expression `i..<i` gives length 0 at the offset of `i`.
+- D78. `localizedStringWithFormat(_:_:)` is a class method that takes the format as an
+  `NSString` and the arguments as a variadic list of `CVarArg`, and returns `Self`; available
+  from iOS 8.0 [LSF]. The Swift page has a declaration only.
+- D79. By the Objective-C twin of [LSF]: it substitutes the arguments into the format as
+  `init(format:locale:arguments:)` does with the user's current locale. The locale changes the
+  decimal separator of numbers, and objects are described with their locale-aware description
+  where they have one. The page's example gives a comma as the separator of `%f` in a French
+  locale and a point in an American one. A `nil` format raises an exception in Objective-C; the
+  Swift signature takes a non-optional `NSString`, so a Swift caller cannot pass one.
+- D80. The page does not say which class the result is when the receiver is `NSMutableString`
+  (the declaration returns `Self`), nor what the format members do with specifiers that have no
+  matching argument. The directives themselves are those of `String(format:)`, which
+  `Foundation/String` covers; this area records only that the method agrees with it on
+  locale-free input (H9).
 
 ### Bridging
 
@@ -1221,6 +1269,51 @@ statement about Apple's behavior.
 - X16. `canBeConverted(to:)` with the receiver's own `smallestEncoding` and with its
   `fastestEncoding` (true by D47), for the receivers of E10.
 
+### H: NSRange(_:in:) and localizedStringWithFormat (ADR-0142)
+
+Each item states the inputs and the values that tell the open answers apart. Ranges are recorded
+as "Means of observation" says. No probe of `localizedStringWithFormat(_:_:)` may depend on the
+current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with `String` or
+`NSString` arguments, `%%`, and positional `%n$@`, whose output no locale changes by D79. Whether
+`%d` is also free of the locale (digits other than ASCII in some locales) is not asked; see N31.
+
+- H1. `NSRange(s.startIndex..<s.endIndex, in: s)` and `NSRange(s.startIndex..., in: s)` for
+  `s` = `""`, `"abc"`, `"e\u{301}x"` (a combining mark), `"a😀b"` (a pair of surrogates),
+  `"🇯🇵"` (two regional indicators): by D75 the location is 0 and the length the UTF-16 count
+  (0, 3, 3, 4, 4). Open only if the oracle disagrees.
+- H2. Partial and closed ranges on `"a😀b"`: `..<i`, `...i` and `i..<j` and `i...i` where `i` is
+  the index of the emoji (from `s.firstIndex(of: "😀")!`) and `j` the index after it. By D75:
+  `..<i` is `{0, 1}`, `...i` is `{0, 3}`, `i..<j` is `{1, 2}`, `i...i` is `{1, 2}`.
+- H3. A closed range over a cluster of several scalars: `s` = `"xe\u{301}y"`, `i` the index of
+  the second `Character`; `i...i` gives `{1, 2}` by D75 (the step is a `Character`), and
+  `i..<s.unicodeScalars.index(after: i)` gives `{1, 1}`.
+- H4. A `Substring` target (D76): `let s = "hello world"; let sub = s[s.index(s.startIndex,
+  offsetBy: 6)...]`; `NSRange(sub.startIndex..<sub.endIndex, in: sub)` gives `{0, 5}` by D76,
+  and the same indexes with `in: s` give `{6, 5}`. The other answer that the probe tells apart:
+  `{6, 5}` in both.
+- H5. Indexes of views finer than a `Character` (allowed because `String.Index` is shared):
+  on `"a😀b"`, the index `s.utf16.index(s.startIndex, offsetBy: 2)` (inside the pair) as the
+  upper bound of `s.startIndex..<that`. Open: `{0, 2}` (the offset taken as is), `{0, 1}` or
+  `{0, 3}` (rounded down or up to a scalar), or the process ends ("may end the process").
+- H6. Agreement with the round trip: for `s` = `"a😀b"` and the range `r` of H2's `i..<j`,
+  `Range(NSRange(r, in: s), in: s) == r` (a `Bool`; `Range.init?(_:in:)` is the String-area
+  member already on the target), and `(s as NSString).substring(with: NSRange(r, in: s))` is
+  `"😀"`.
+- H7. `NSString.localizedStringWithFormat("%@ and %@", "a", "b")` as a `String`: `"a and b"`.
+- H8. Positional and percent directives: format `"%2$@-%1$@ 100%%"` with `"x"`, `"y"`: `"y-x
+  100%"`.
+- H9. Agreement with `String(format:)` on the formats of H7 and H8 and on `"%@"` with an
+  `NSString` argument holding `"e\u{301}"` (recorded as UTF-16 units): equal by D79 when no
+  locale-dependent directive is used.
+- H10. The class of the result: `NSMutableString.localizedStringWithFormat("%@", "a") is
+  NSMutableString` and the same call on `NSString` `is NSMutableString`. D80 leaves both open;
+  `Self` suggests true and false.
+- H11. An empty format, and a format without directives with extra arguments: `""` with no
+  argument gives `""`; `"abc"` with `"x"` gives `"abc"` (open: the extra argument ignored, or
+  something appended).
+- H12. Text beyond ASCII in the format and in an argument: format `"é%@"` with `"😀"` gives the
+  units `[0xE9, 0xD83D, 0xDE00]` (open only if a normalization is applied).
+
 ### A: asked after the run
 
 Items that the answers of [Or] ("Observed") leave open, or whose answer is one datum for each
@@ -1682,6 +1775,8 @@ above. A conformance without behavior of its own is covered when it builds.
 | `CharacterSet`, `init()`, `init(charactersIn:)` | D74, F8, T5 | F8 and T5 (empty set), A19 (repeated, decomposed, beyond the basic plane) | F9, T5, T6, A19 (trimming) |
 | `CharacterSet.whitespaces`, `whitespacesAndNewlines` | D74, T6 | A19 (each documented member, the newline characters) | T6, X9 |
 | `CharacterSet.decimalDigits`, `letters` | D74, A19 | A19 (digits and letters that are not of the category, beyond the basic plane) | A19 (through `rangeOfCharacter(from:)`) |
+| `NSRange.init(_:in:)` | D75, D76, H1, H2 | H1 (empty string, whole string), H3 (a cluster of several scalars), H5 (inside a pair), N30 | H4 (`Substring`), H6 (`Range.init?(_:in:)`, `substring(with:)`) |
+| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8 | H11 (empty format, extra argument), H12 (beyond ASCII), N31 | H9 (`String(format:)`), H10 (`NSMutableString`) |
 
 The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the
 initializers from bytes and data, `data(using:allowLossyConversion:)` and
@@ -2208,3 +2303,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   library needs. Inputs that settle the value, in a CoreFoundation area: `CFStringGetTypeID()`,
   and `CFGetTypeID(_:)` of `"a" as NSString`, of `NSMutableString(string: "a")` and of a
   subclass of `NSString`.
+- N30. `NSRange.init(_:in:)` with indexes that do not belong to the target (taken from another
+  string), or that lie beyond its end, and a closed range whose upper bound is the end index
+  (`i...s.endIndex`, which steps past the end): [OvlR] and [Std] check nothing, so the answer
+  may be a wrong range or the end of the process. Inputs that settle it: `s` = `"abc"`, `t` =
+  `"abcdef"`, `NSRange(t.index(t.startIndex, offsetBy: 5)..<t.endIndex, in: s)`, and
+  `NSRange(s.startIndex...s.endIndex, in: s)`.
+- N31. `localizedStringWithFormat(_:_:)` with any directive the locale changes (`%f`, `%d`,
+  `%ld`, `%@` of an `NSNumber` or a `Date`): the probe would depend on the current locale,
+  which PROMPT.md §7.1 forbids, and the method takes no locale. What it gives under a locale
+  the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
+  is for an area whose probes may set the locale of the run.
