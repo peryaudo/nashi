@@ -209,8 +209,8 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   `var u = UUID()` and assigned a 16-byte tuple to `u.uuid`; the oracle's compiler refused the
   assignment, so the probe did not build. This agrees with D-uuid (`{ get }`). A Nashi `UUID`
   whose `uuid` has a setter accepts code the oracle refuses and must lose the setter (ADR-0099).
-  The diagnostic text is not recorded.
-- `NSUUID(coder:)` with a non-keyed coder ends the process. `ns_init_coder_non_keyed` at
+  ADR-0135 records the compiler diagnostic: `cannot assign to property: 'uuid' is a get-only property`.
+- `NSUUID(coder:)` with a non-keyed coder that yields no bytes ends the process. `ns_init_coder_non_keyed` at
   06c83add4 used an `NSCoder` subclass whose `allowsKeyedCoding` is false and whose
   `decodeBytes(forKey:returnedLength:)` returns nil, recorded `allowsKeyedCoding` (false), then
   called `NSUUID(coder:)`: the process ended with an uncaught `NSInvalidUnarchiveOperationException`
@@ -218,16 +218,17 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   no bytes. Bounding probes: `ns_init_coder_non_keyed` (golden: the coder reports `false`, no
   call), and `ns_init_coder_missing_bytes`, `ns_init_coder_short_bytes`,
   `ns_init_coder_long_bytes` (a keyed archive without proper bytes gives no object, the process
-  continues). So a missing byte entry under keyed coding gives no object, while a non-keyed coder
-  ends the process; a Nashi `NSUUID.init?(coder:)` that returns nil for a non-keyed coder differs
-  from the oracle.
-- `ns_init_coder_non_keyed_bytes` asks the remaining question: a non-keyed coder whose
-  `decodeBytes(forKey:returnedLength:)` yields 16 bytes. It may end the process; alone in its
-  probe. Open answers: "process ends", "nil", "object with those bytes". Until the oracle answers,
-  Nashi returns `nil` there. The non-keyed `decodeBytes(withReturnedLength:)` is not probed.
+  continues). Nashi traps when the coder does not allow keyed coding and yields no bytes.
+- The discarded `ns_init_coder_non_keyed_bytes` used a non-keyed coder whose
+  `decodeBytes(forKey:returnedLength:)` yields 16 bytes. The discard commit `acfaf8ca4`
+  records that the oracle ended with an uncaught `NSInvalidUnarchiveOperationException`.
+  This observation has no golden. Nashi currently returns `nil` for that coder.
 
 ## Not probed
 
+- The non-keyed `decodeBytes(withReturnedLength:)` path and other byte lengths with a non-keyed
+  coder. The recorded process exits cover a nil pointer and a 16-byte result from
+  `decodeBytes(forKey:returnedLength:)`.
 - K3, K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, and compile `random(using:)`
   with and without a guard. `compile_random_using` only exercises `UUID()`. (K4, assigning to
   `uuid`, is answered above; no probe asks it again.)
