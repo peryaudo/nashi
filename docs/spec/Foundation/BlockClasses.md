@@ -312,7 +312,7 @@ class through the distinct heap copy of Swift's completion handler (D6).
 The Linux checks below verify the assignments on the Nashi target.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
-and reported `Foundation/BlockClasses: public 34/34 PASS` through N13.
+and reported `Foundation/BlockClasses: public 36/36 PASS` through N14.
 On Linux, N12 checks whether each address belongs to a loaded image.
 
 ### Objective-C literals and copies
