@@ -1518,8 +1518,10 @@ assumes least, and the probe that would settle it:
   and the conversion rule of [CFStringEncodingUnicodeToBytes](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingConverter.c).
   An unsuccessful composition with a mark in that set substitutes one question
   mark for the base and its run of such marks. An unrelated mark gets its own
-  substitution. A successful composition leaving a further Latin combining mark
-  unconsumed reports a conversion failure, which Nashi maps to nil.
+  substitution. Strict conversion fails when composition leaves further Latin
+  combining marks. Lossy conversion emits the composed byte and one question
+  mark for the remaining run. Check both modes with `e\u{301}\u{301}x` in
+  ISO Latin 1, Windows Latin 1, and Mac Roman.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
@@ -1546,8 +1548,12 @@ Oracle results for the target:
   For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
   For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
-  (`format_locale_integer_grouping_swiss`). The target ICU gave U+202F for
-  `fr_CH` before Nashi supplied the Swiss French grouping symbol.
+  (`format_locale_integer_grouping_swiss`). Nashi takes separators from
+  `Locale`. On Linux, `Locale` provides U+202F and a comma for `fr_CH`,
+  differing from the simulator formatting in X4 and Y7. Compare the
+  simulator's two `Locale` separator properties with formatting
+  `%ld|%.1f` for 12345 and 12345.5 in `fr_CH`, `de_CH`, `it_CH`
+  and their alternate numbering systems.
 - X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
   to include the preceding character and back up over marks and punctuation.
   It applies `__CompareSpecials` with `literal`. The probes record the resulting

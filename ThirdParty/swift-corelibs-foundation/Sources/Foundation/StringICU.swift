@@ -348,13 +348,15 @@ enum ICU {
             return nil
         }
         defer { swift_unum_close(formatter) }
-        // Swiss French with Latin digits uses apostrophe grouping and a decimal point (String.md, Y7).
-        if locale.language.languageCode?.identifier == "fr", locale.region?.identifier == "CH",
-           locale.numberingSystem.identifier == "latn" {
-            swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, [0x2019], 1, &status)
-            swift_unum_setSymbol(formatter, UNUM_DECIMAL_SEPARATOR_SYMBOL, [0x2E], 1, &status)
-            guard succeeded(status) else { return nil }
+        if let groupingSeparator = locale.groupingSeparator {
+            let units = Array(groupingSeparator.utf16)
+            swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, units, Int32(units.count), &status)
         }
+        if let decimalSeparator = locale.decimalSeparator {
+            let units = Array(decimalSeparator.utf16)
+            swift_unum_setSymbol(formatter, UNUM_DECIMAL_SEPARATOR_SYMBOL, units, Int32(units.count), &status)
+        }
+        guard succeeded(status) else { return nil }
         func pattern() -> [UInt16] {
             filled { buffer, capacity, status in swift_unum_toPattern(formatter, 0, buffer, capacity, &status) } ?? []
         }
