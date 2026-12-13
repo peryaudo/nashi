@@ -1200,6 +1200,11 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
 
 ### Not probed (unit members)
 
+The nonfinite equality goldens use equal units. To determine whether `NSMeasurement.isEqual`
+also requires unit equality for matching infinities, compare distinct positive-infinity
+measurements in meters and kilometers, with two meters measurements as a control. The
+implementation applies the same unit equality check it uses for finite values.
+
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
   called on an instance of `UnitConverter` itself. Preconditions: the receiver is the abstract
