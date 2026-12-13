@@ -13,7 +13,7 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 
 ## Ended the process (holdout)
 
-`s8_string_to_range_other` called `setValue(_:forKey:)` on an NSObject subclass with an `@objc var` of type NSRange and a nonzero value, passing the NSString "location=11 length=13". It ended the process: unrecognized selector `rangeValue` on the string. It was discarded and has no golden. Precondition (general): an NSString assigned by KVC to an NSRange property. One step short: `s8_responder_to_range_other` passes an object that answers `rangeValue`; `s8_value_to_rect_other` passes an NSValue to a struct setter.
+`s8_string_to_range_other` called `setValue(_:forKey:)` on an NSObject subclass with an `@objc var` of type NSRange and a nonzero value, passing the NSString "location=11 length=13". It ended the process: unrecognized selector `rangeValue` on the string. It was discarded and has no golden. Precondition (general): an NSString assigned by KVC to an NSRange property. One step short: `s8_responder_to_range_other` passes an object that answers `rangeValue`; `s8_value_to_rect_other` passes an NSValue to a struct setter. The public memo's "Ended the process" S8 entry in `docs/spec/Foundation/KVC.md` states the same precondition for NSString given to a struct setter; its public probes one step short are `s8_responder_to_range` and, with an NSValue, `s8_value_to_rect`.
 
 ## String classes
 

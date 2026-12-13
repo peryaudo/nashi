@@ -807,8 +807,9 @@ the U and M probes), and operators on collections that support them.
   Precondition (general): the value given to a struct setter does not answer the selector
   that unwraps that struct. Probes `s8_string_to_range`, `s8_string_to_point`,
   `s8_string_to_size` and `s8_string_to_rect` were discarded and have no golden. One step
-  short: the `s8_responder_to_*` probes; nearest inputs: the `s8_value_to_*` probes and
-  `g6_range_set_roundtrip`.
+  short: the `s8_responder_to_*` probes (`s8_responder_to_range` for NSRange); nearest inputs:
+  the `s8_value_to_*` probes (`s8_value_to_rect` gives a CGRect setter an NSValue) and
+  `g6_range_set_roundtrip` (an NSRange setter given an NSValue).
 - S8. The same call on a pointer, selector or C string property without a
   `setValue:forUndefinedKey:` override ended the process with `NSUnknownKeyException`.
   Precondition: the general one above (the key is not handled for writing). One step short:
