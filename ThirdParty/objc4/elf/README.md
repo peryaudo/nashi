@@ -273,8 +273,9 @@ Open:
 - **Stack and global blocks.** The port uses `_NSConcreteStackBlock` and
   `_NSConcreteGlobalBlock` as class names and assumes direct inheritance from
   `NSBlock` for both. [BlockLiterals](../../../docs/spec/Foundation/BlockClasses.md#objective-c-literals-and-copies)
-  checks the Linux behavior. To close this point, the public probe builds need
-  to compile and link an Objective-C helper so the simulator can record the
+  checks the Linux behavior. The N9 probes all looked up `"x"` and recorded
+  no class. The public probe builds need to compile and link an Objective-C
+  helper so the simulator can record the
   [original class chains](../../../docs/spec/Foundation/BlockClasses.md#stack-and-global-classes)
   of a stack literal with a capture and a file-scope literal before any copy.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,

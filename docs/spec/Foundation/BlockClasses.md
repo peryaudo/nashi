@@ -144,6 +144,15 @@ therefore inspect the same heap object. N8 gives no separate observation of the
 class before copying. Copy identity alone would also be consistent with a global
 block (D6).
 
+### N9. Class lookup
+
+The current `n9_stack_class_lookup`, `n9_global_class_lookup` and
+`n9_nsblock_class_lookup` sources each pass `"x"` to `NSClassFromString`.
+All three simulator goldens record `registered = false` and omit the
+conditional chain. These results leave lookup of the intended class names
+unmeasured. The stack and global names and chains still require the literal
+observations described below.
+
 ## On the target
 
 `make conform FILTER=Foundation/BlockClasses` reported `Foundation/BlockClasses: public 17/17 PASS`
@@ -232,15 +241,6 @@ still gives the name and ancestors seen on the Objective-C side. Record both cal
 in order (original, copy) and the helper's identity result. A distinct copy
 identifies the stack input (D6). The file-scope declaration establishes global
 storage (D4).
-
-### N9. Lookup of the registered classes by name
-
-The oracle stages only Swift, so no helper can make a stack or file-scope literal. Three public
-probes ask `NSClassFromString` for `__NSStackBlock__`, `__NSGlobalBlock__` and `NSBlock`. Each records
-whether a class is registered and, if so, its complete superclass chain (`n9_stack_class_lookup`,
-`n9_global_class_lookup`, `n9_nsblock_class_lookup`). This settles the names and chains of the two
-registrations without a literal in hand. It does not show which class an Objective-C literal has
-before copying (D4); that still needs the helper.
 
 ### Other areas
 
