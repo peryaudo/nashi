@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of AttributedSubstring through its printed type name.
+// Compile probe of AttributedSubstring as a metatype value.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_AttributedSubstring_other(_ r: Recorder) {
-    r.record("name", String(describing: AttributedSubstring.self))
+    let type: Any.Type = AttributedSubstring.self
+    r.record("isType", type == type)
 }

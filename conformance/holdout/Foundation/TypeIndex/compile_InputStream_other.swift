@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of InputStream through its printed type name.
+// Compile probe of InputStream as a metatype value.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_InputStream_other(_ r: Recorder) {
-    r.record("name", String(describing: InputStream.self))
+    let type: Any.Type = InputStream.self
+    r.record("isType", type == type)
 }

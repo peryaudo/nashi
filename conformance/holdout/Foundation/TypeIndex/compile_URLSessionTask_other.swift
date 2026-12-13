@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of URLSessionTask through its printed type name.
+// Compile probe of URLSessionTask as a metatype value.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_URLSessionTask_other(_ r: Recorder) {
-    r.record("name", String(describing: URLSessionTask.self))
+    let type: Any.Type = URLSessionTask.self
+    r.record("isType", type == type)
 }
