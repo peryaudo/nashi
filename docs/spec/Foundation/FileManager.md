@@ -835,15 +835,7 @@ values. The U20 and U27 records describe samples from the simulator's package re
 as detailed under Package classification, and the target still needs a supported
 source for the system declarations and the running app's declarations.
 
-A subsequent rerun of the same area command also reported `state=exited`
-and `exit=killed`. Its only output was `tools/conform --filter Foundation/FileManager`.
+Subsequent worker reruns of `make conform FILTER=Foundation/FileManager`,
+including the run tracked as `filemanager-conform`, reported `state=exited`
+and `exit=killed`. Their only output was `tools/conform --filter Foundation/FileManager`.
 The last supplied target verdict above remains the latest verdict in this memo.
-
-The worker repeated `make conform FILTER=Foundation/FileManager` after the
-memo update on per-tag lookup. `harness/long-run wait filemanager` reported
-`state=exited` and `exit=killed` after printing only
-`tools/conform --filter Foundation/FileManager`. The run produced no verdict.
-
-The next worker run of `make conform FILTER=Foundation/FileManager` reported
-`state=exited` and `exit=killed` after printing only
-`tools/conform --filter Foundation/FileManager`. It produced no target verdict.
