@@ -655,7 +655,6 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
     }
 
     // MARK: - Exemplar Character Set
-#if FOUNDATION_FRAMEWORK
     var exemplarCharacterSet: CharacterSet? {
         var status = U_ZERO_ERROR
         let data = ulocdata_open(identifier, &status)
@@ -665,11 +664,6 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
         let set = ulocdata_getExemplarSet(data, nil, UInt32(USET_ADD_CASE_MAPPINGS), ULOCDATA_ES_STANDARD, &status)
         guard status.isSuccess else { return nil }
         defer { uset_close(set) }
-
-        if status == U_USING_DEFAULT_WARNING {
-            // If default locale is used, force to empty set
-            uset_clear(set)
-        }
 
         // _CFCreateCharacterSetFromUSet, also used by NSPersonNameComponentsFormatter
         var characterSet = CharacterSet()
@@ -700,14 +694,13 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
                 let r = Unicode.Scalar(UInt32(exactly: start)!)!...Unicode.Scalar(UInt32(exactly: end)!)!
                 characterSet.insert(charactersIn: r)
             } else {
-                let s = String(UnicodeScalarType(utf16CodeUnits: buffer.baseAddress!, count: Int(len)))
+                let s = String(decoding: UnsafeBufferPointer(start: buffer.baseAddress, count: Int(len)), as: UTF16.self)
                 characterSet.insert(charactersIn: s)
             }
         }
 
         return characterSet
     }
-#endif
 
     // MARK: - LocaleCalendarIdentifier
 

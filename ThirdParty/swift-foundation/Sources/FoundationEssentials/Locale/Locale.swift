@@ -371,12 +371,10 @@ public struct Locale : Hashable, Equatable, Sendable {
         return result
     }
 
-#if FOUNDATION_FRAMEWORK
     /// The exemplar character set for the locale, or `nil` if has none.
     public var exemplarCharacterSet: CharacterSet? {
         _locale.exemplarCharacterSet
     }
-#endif
 
     /// The calendar for the locale, or the Gregorian calendar as a fallback.
     public var calendar: Calendar {
@@ -843,8 +841,7 @@ public struct Locale : Hashable, Equatable, Sendable {
 #if FOUNDATION_FRAMEWORK
         return _canonicalLocaleIdentifier(from: string)
 #else
-        // TODO: (Locale.canonicalIdentifier) implement in Swift: https://github.com/apple/swift-foundation/issues/45
-        return string
+        return normalizeIdentifierCase(string, languageForm: false)
 #endif // FOUNDATION_FRAMEWORK
     }
 
@@ -857,8 +854,7 @@ public struct Locale : Hashable, Equatable, Sendable {
             return ""
         }
 #else
-        // TODO: (Locale.canonicalIdentifier) implement in Swift: https://github.com/apple/swift-foundation/issues/45
-        return string
+        return normalizeIdentifierCase(string, languageForm: false)
 #endif // FOUNDATION_FRAMEWORK
     }
 
@@ -871,10 +867,59 @@ public struct Locale : Hashable, Equatable, Sendable {
             return ""
         }
 #else
-        // TODO: (Locale.canonicalLanguageIdentifier) Implement in Swift: https://github.com/apple/swift-foundation/issues/45
-        return string
+        return normalizeIdentifierCase(string, languageForm: true)
 #endif // FOUNDATION_FRAMEWORK
     }
+
+#if !FOUNDATION_FRAMEWORK
+    // The legacy canonical identifiers keep their separators and keyword suffix.
+    private static func normalizeIdentifierCase(_ identifier: String, languageForm: Bool) -> String {
+        let suffixStart = identifier.firstIndex(where: { $0 == "@" || $0 == "." }) ?? identifier.endIndex
+        let base = identifier[..<suffixStart]
+        var result = ""
+        var start = base.startIndex
+        var separator: Character?
+        var hasScript = false
+        var hasRegion = false
+
+        while true {
+            let end = base[start...].firstIndex(where: { $0 == "-" || $0 == "_" }) ?? base.endIndex
+            let subtag = base[start..<end]
+            if let separator {
+                let isScript = subtag.utf8.count == 4 && subtag.utf8.allSatisfy {
+                    (65...90).contains($0) || (97...122).contains($0)
+                }
+                let isRegion = subtag.utf8.count == 2 || (subtag.utf8.count == 3 && subtag.utf8.allSatisfy {
+                    (48...57).contains($0)
+                })
+                let delimiter = languageForm ? "-" : separator
+                if !hasScript && isScript {
+                    result += "-"
+                    result += subtag.prefix(1).uppercased() + subtag.dropFirst().lowercased()
+                    hasScript = true
+                } else if !hasRegion && isRegion {
+                    result.append(delimiter)
+                    result += subtag.uppercased()
+                    hasRegion = true
+                } else if separator == "_" && (hasRegion || subtag.isEmpty) {
+                    result.append(delimiter)
+                    result += subtag.uppercased()
+                } else {
+                    result += "-"
+                    result += subtag.lowercased()
+                }
+            } else {
+                result += subtag.lowercased()
+            }
+
+            guard end < base.endIndex else { break }
+            separator = base[end]
+            start = base.index(after: end)
+        }
+
+        return result + identifier[suffixStart...]
+    }
+#endif
 
     // MARK: -
 
@@ -1006,7 +1051,7 @@ extension Locale : Codable {
             try container.encode(Current.fixed, forKey: .current)
         }
         
-        if let prefs {
+        if let prefs, self != Locale.current, self != Locale.autoupdatingCurrent {
             // Encode preferences (if present) so that when decoding on newer runtimes (FoundationPreview 6.3 releases and later) we create a locale with the preferences as they are at encode time
             try container.encode(prefs, forKey: .preferences)
         }

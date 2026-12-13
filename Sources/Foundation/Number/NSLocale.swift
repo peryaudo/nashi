@@ -36,4 +36,19 @@ open class NSLocale: NSObject, NSSecureCoding {
         locale = Locale(identifier: string)
         super.init()
     }
+
+    internal init(locale: Locale) {
+        self.locale = locale
+        super.init()
+    }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSLocale else { return false }
+        return locale == other.locale
+    }
+
+    open override var hash: Int { locale.hashValue }
 }
+
+// The value's reference keeps the underlying locale, including its updating behavior.
+internal final class SwiftLocaleReference: NSLocale {}

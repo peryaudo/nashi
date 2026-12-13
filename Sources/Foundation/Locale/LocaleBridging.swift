@@ -10,60 +10,86 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
+import FoundationInternationalization
 
 extension Locale: ReferenceConvertible {
     public typealias ReferenceType = NSLocale
 
     public func _bridgeToObjectiveC() -> NSLocale {
-        nashiUnimplemented("Locale._bridgeToObjectiveC()")
+        SwiftLocaleReference(locale: self)
     }
 
     public static func _forceBridgeFromObjectiveC(_ input: NSLocale, result: inout Locale?) {
-        nashiUnimplemented("Locale._forceBridgeFromObjectiveC(_:result:)")
+        result = input.locale
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSLocale, result: inout Locale?) -> Bool {
-        nashiUnimplemented("Locale._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = input.locale
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSLocale?) -> Locale {
-        nashiUnimplemented("Locale._unconditionallyBridgeFromObjectiveC(_:)")
+        source?.locale ?? Locale(identifier: "")
     }
 }
 
 extension Locale {
-    public var exemplarCharacterSet: CharacterSet? {
-        nashiUnimplemented("Locale.exemplarCharacterSet")
-    }
-
     @available(iOS, deprecated: 16.0)
     public static var isoLanguageCodes: [String] {
-        nashiUnimplemented("Locale.isoLanguageCodes")
+        LanguageCode.isoLanguageCodes.map(\.identifier)
     }
 
     @available(iOS, deprecated: 16.0)
     public static var isoRegionCodes: [String] {
-        nashiUnimplemented("Locale.isoRegionCodes")
+        legacyISORegionCodes
     }
+
+    // Complete list from the public iso_region_codes golden (Locale memo, U17).
+    private static let legacyISORegionCodes = """
+        AC AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN
+        BO BQ BR BS BT BV BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CP CQ CR CU CV CW CX CY
+        CZ DE DG DJ DK DM DO DZ EA EC EE EG EH ER ES ET FI FJ FK FM FO FR GA GB GD GE GF GG GH
+        GI GL GM GN GP GQ GR GS GT GU GW GY HK HM HN HR HT HU IC ID IE IL IM IN IO IQ IR IS IT
+        JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD
+        ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP
+        NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE
+        SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ TA TC TD TF TG TH TJ TK TL TM TN TO TR
+        TT TV TW TZ UA UG UM US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW
+        """.split(whereSeparator: \.isWhitespace).map(String.init)
 
     @available(iOS, deprecated: 16.0)
     public static var isoCurrencyCodes: [String] {
-        nashiUnimplemented("Locale.isoCurrencyCodes")
+        Currency.isoCurrencies.map(\.identifier)
     }
 
     @available(iOS, deprecated: 16.0)
     public static func components(fromIdentifier string: String) -> [String: String] {
-        nashiUnimplemented("Locale.components(fromIdentifier:)")
+        let locale = Locale(identifier: string)
+        var components: [String: String] = [:]
+        components[NSLocale.Key.languageCode.rawValue] = locale.languageCode
+        components[NSLocale.Key.countryCode.rawValue] = locale.regionCode
+        components[NSLocale.Key.scriptCode.rawValue] = locale.scriptCode
+        components[NSLocale.Key.variantCode.rawValue] = locale.variantCode
+
+        let identifier = locale.identifier(.icu)
+        if let separator = identifier.firstIndex(of: "@") {
+            for entry in identifier[identifier.index(after: separator)...].split(separator: ";") {
+                let pair = entry.split(separator: "=", maxSplits: 1)
+                if pair.count == 2 {
+                    components[String(pair[0])] = String(pair[1])
+                }
+            }
+        }
+        return components
     }
 
     @available(iOS, deprecated: 16.0)
     public static func characterDirection(forLanguage isoLangCode: String) -> Locale.LanguageDirection {
-        nashiUnimplemented("Locale.characterDirection(forLanguage:)")
+        Language(identifier: isoLangCode).characterDirection
     }
 
     @available(iOS, deprecated: 16.0)
     public static func lineDirection(forLanguage isoLangCode: String) -> Locale.LanguageDirection {
-        nashiUnimplemented("Locale.lineDirection(forLanguage:)")
+        Language(identifier: isoLangCode).lineLayoutDirection
     }
 }

@@ -145,6 +145,11 @@ public struct Calendar : Hashable, Equatable, Sendable {
 
         /// Converts both CLDR and CF `String` identifiers to `Calendar.Identifier`.
         /// Note: The strings for both are equal except for `.ethiopicAmeteAlem` -- that is `ethioaa` for CLDR and `ethiopic-amete-alem` for CF.
+        @_spi(SwiftCorelibsFoundation)
+        public static func _nashiLocaleCalendarIdentifier(_ identifier: String) -> Self? {
+            Self(identifierString: identifier)
+        }
+
         package init?(identifierString id: String) {
             switch id {
             case "gregorian": self = .gregorian

@@ -4,9 +4,8 @@
 Spec memo for the value type `Locale`, its nested types, and the class `NSLocale` (PROMPT.md
 §7.6 step 2). Every statement is an own-words summary of the cited page or of Apple's official
 OSS; nothing is quoted. "Unspecified" marks what the pages leave open; each item is stated so
-that a probe's record tells its open answers apart. No golden of this area exists yet, so this
-memo states no oracle answer (R70): every value below is from a page, and every value a page does
-not give is under "Unspecified" or "Not probed".
+that a probe's record tells its open answers apart. The observed answers used on the target are
+recorded alongside the relevant public probe names.
 
 ## Sources
 
@@ -230,9 +229,9 @@ Coding [L]
 - `Locale` and every nested struct are `Codable`; `Weekday` and `HourCycle` are `Codable` and
   `RawRepresentable`; `NSLocale` supports secure coding. No page gives a coded form.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Each item names the inputs that tell its open answers apart. `I` is the identifier set
+Each item names the inputs used to distinguish possible behavior. `I` is the identifier set
 {`en_US`, `en_GB`, `fr_FR`, `de_DE`, `ja_JP`, `zh-Hant-HK`, `ar_EG`, `ar-AE`, `hi_IN`, `en_US_POSIX`,
 `es_419`, `pt_BR`, `ru_RU`, `th_TH`, `he_IL`, `""`, `root`, `xx_YY`}.
 
@@ -372,7 +371,54 @@ Bridge
 - U28. `NSLocale` equality and hash: `NSLocale(localeIdentifier: "en_US")` against another of
   the same identifier, against `en-US`, and against the bridged `Locale` (`isEqual(_:)`).
 
+### Answers used by the implementation
+
+All probe names in this section are under `Foundation/Locale`.
+
+- U1, U3. `identifier_of_strings` and `canonical_identifier_from` record `EN_us` as
+  `en_US`, `en-US` unchanged, and `en_POSIX` as `en-posix`. The legacy language
+  conversion uses hyphens, including `en-US-POSIX`, and preserves the keyword suffix in
+  `canonical_language_identifier_from`.
+- U4. `components_from_identifier` records the `kCFLocale` keys for language, region, script
+  and variant, and legacy names such as `calendar` and `currency` for keywords.
+- U5. `nslocale_windows_locale_code` records 0 for an empty or unknown identifier.
+- U6. `current_pinned_locale` records `en_US_POSIX` for current and autoupdating current,
+  an empty system identifier, and `["en"]` for the preferred languages and locale identifiers.
+- U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
+  `en_US@rg=gbzzzz`, with `en-US` for the language identifier. `nslocale_object_for_key`
+  records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
+  for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
+- U12. `exemplar_character_set` records a non-nil set for English, Japanese, Arabic and the
+  unknown locale `xx_YY`. The latter includes `a` and `z`.
+- U13. `nslocale_symbols_of_locales` records strings for all seven symbols and separators for
+  each input, including empty and unknown identifiers.
+- U16. `nslocale_display_name_for_key` records a display name for a calendar identifier
+  string, nil for a Calendar object, and nil for a number passed as a language code.
+- U17, U18. `iso_region_codes`, `iso_language_codes` and `numbering_system_available`
+  record complete lists of 257, 620 and 124 identifiers. `list_relations` records that
+  the deprecated region list differs from the modern list even after sorting. The deprecated
+  currency and language lists match their modern counterparts mapped to identifiers.
+- U22. `language_directions` records left-to-right characters and top-to-bottom lines for
+  empty and unknown identifiers, although the documentation describes an unknown result
+  when direction cannot be determined.
+- U24. `coding_locale_json` records just `identifier` and `current` for fixed, current,
+  and autoupdating locales, with respective discriminator values 0, 1 and 2.
+- U26. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
+  and the keyed archive field `NS.identifier`.
+- U27, U28. `bridge_locale_to_nslocale` records a distinct reference class and preservation
+  of the original value through the bridge, including autoupdating current.
+  `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
+  equality between `en_US` and the corresponding bridged value.
+
 ## Not probed
+
+- The complete identifier sets returned by `Locale.availableIdentifiers` and
+  `NSLocale.availableLocaleIdentifiers`. `nslocale_lists` records a count and inequality,
+  and `list_membership` records selected membership only. Record both complete sets sorted
+  for comparison.
+- The complete ordered languages returned by `Locale.Language.systemLanguages` on the
+  pinned host. `current_pinned_locale` records a count and the first five entries
+  only. Record the full sequence of language components.
 
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
@@ -392,12 +438,12 @@ Bridge
 
 On the target, `Locale`, its nested types and their members are swift-foundation's [SF], built
 from `ThirdParty/swift-foundation/` without `FOUNDATION_FRAMEWORK`. That build leaves out the
-whole of `Locale_ObjC.swift` and the `exemplarCharacterSet` property of `Locale.swift`, so these
-are declared under `Sources/Foundation/`, every body a trap:
+whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference class in
+`Sources/Foundation/` and enables the vendored ICU exemplar character set on the target:
 
 - `Sources/Foundation/Locale/LocaleBridging.swift`: `Locale:ReferenceConvertible`
   (`ReferenceType = NSLocale`) with the four requirements of `_ObjectiveCBridgeable`;
-  `exemplarCharacterSet`, `isoLanguageCodes`, `isoRegionCodes`, `isoCurrencyCodes`,
+  `isoLanguageCodes`, `isoRegionCodes`, `isoCurrencyCodes`,
   `components(fromIdentifier:)`, `characterDirection(forLanguage:)`, `lineDirection(forLanguage:)`.
 - `Sources/Foundation/Number/NSLocale.swift`: the class keeps `init(localeIdentifier:)` (which
   `NSNumber.description(withLocale:)` already uses) and gains the required `init?(coder:)`.
@@ -411,7 +457,5 @@ are declared under `Sources/Foundation/`, every body a trap:
   as [dir] states; on Apple's platforms the alias runs the other way. Its cases and
   `init(rawValue:)` are [SF]'s.
 
-Known differences of [SF]'s non-framework build that the implementing step must check against
-the goldens (none is an oracle answer yet): `Language.systemLanguages` is empty there;
-`characterDirection(forLanguage:)` and its siblings live only in the framework file; on the
-target `Locale.LanguageDirection` is an enumeration and not an alias.
+The vendored non-framework implementation returns an empty `Language.systemLanguages`
+list. The complete oracle sequence is required to replace it.

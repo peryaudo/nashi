@@ -41,9 +41,7 @@ package protocol _LocaleProtocol : AnyObject, Sendable, CustomDebugStringConvert
     var variantCode: String? { get }
     var regionCode: String? { get }
     
-#if FOUNDATION_FRAMEWORK
     var exemplarCharacterSet: CharacterSet? { get }
-#endif
 
     var calendar: Calendar { get }
     var calendarIdentifier: Calendar.Identifier { get }

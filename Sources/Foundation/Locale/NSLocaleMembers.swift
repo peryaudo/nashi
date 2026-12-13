@@ -5,24 +5,24 @@
 // `Locale.LanguageDirection` names, as the Locale page states, so it is that type here.
 
 import ObjectiveC
-import FoundationEssentials
-internal import NashiRuntime
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
+import FoundationInternationalization
 
 extension NSLocale: NSCopying {
     @objc(copyWithZone:)
     public func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSLocale.copy(with:)")
+        self
     }
 }
 
 extension NSLocale: NSSecureCoding {
     public class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSLocale.supportsSecureCoding")
+        true
     }
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSLocale.encode(with:)")
+        coder.encode(localeIdentifier as NSString, forKey: "NS.identifier")
     }
 }
 
@@ -30,157 +30,195 @@ extension NSLocale {
     public typealias LanguageDirection = Locale.LanguageDirection
 
     public struct Key: Hashable, RawRepresentable, Sendable {
-        public init(rawValue: String) {
-            nashiUnimplemented("NSLocale.Key.init(rawValue:)")
-        }
+        public let rawValue: String
 
-        public var rawValue: String {
-            nashiUnimplemented("NSLocale.Key.rawValue")
+        public init(rawValue: String) {
+            self.rawValue = rawValue
         }
 
         public static func == (lhs: NSLocale.Key, rhs: NSLocale.Key) -> Bool {
-            nashiUnimplemented("NSLocale.Key.==(_:_:)")
+            lhs.rawValue == rhs.rawValue
         }
 
         public func hash(into hasher: inout Hasher) {
-            nashiUnimplemented("NSLocale.Key.hash(into:)")
+            hasher.combine(rawValue)
         }
 
-        public static var identifier: NSLocale.Key { nashiUnimplemented("NSLocale.Key.identifier") }
-        public static var languageCode: NSLocale.Key { nashiUnimplemented("NSLocale.Key.languageCode") }
-        public static var countryCode: NSLocale.Key { nashiUnimplemented("NSLocale.Key.countryCode") }
-        public static var scriptCode: NSLocale.Key { nashiUnimplemented("NSLocale.Key.scriptCode") }
-        public static var variantCode: NSLocale.Key { nashiUnimplemented("NSLocale.Key.variantCode") }
-        public static var exemplarCharacterSet: NSLocale.Key { nashiUnimplemented("NSLocale.Key.exemplarCharacterSet") }
-        public static var calendar: NSLocale.Key { nashiUnimplemented("NSLocale.Key.calendar") }
-        public static var collationIdentifier: NSLocale.Key { nashiUnimplemented("NSLocale.Key.collationIdentifier") }
-        public static var usesMetricSystem: NSLocale.Key { nashiUnimplemented("NSLocale.Key.usesMetricSystem") }
-        public static var measurementSystem: NSLocale.Key { nashiUnimplemented("NSLocale.Key.measurementSystem") }
-        public static var decimalSeparator: NSLocale.Key { nashiUnimplemented("NSLocale.Key.decimalSeparator") }
-        public static var groupingSeparator: NSLocale.Key { nashiUnimplemented("NSLocale.Key.groupingSeparator") }
-        public static var currencySymbol: NSLocale.Key { nashiUnimplemented("NSLocale.Key.currencySymbol") }
-        public static var currencyCode: NSLocale.Key { nashiUnimplemented("NSLocale.Key.currencyCode") }
-        public static var collatorIdentifier: NSLocale.Key { nashiUnimplemented("NSLocale.Key.collatorIdentifier") }
-        public static var quotationBeginDelimiterKey: NSLocale.Key { nashiUnimplemented("NSLocale.Key.quotationBeginDelimiterKey") }
-        public static var quotationEndDelimiterKey: NSLocale.Key { nashiUnimplemented("NSLocale.Key.quotationEndDelimiterKey") }
-        public static var alternateQuotationBeginDelimiterKey: NSLocale.Key { nashiUnimplemented("NSLocale.Key.alternateQuotationBeginDelimiterKey") }
-        public static var alternateQuotationEndDelimiterKey: NSLocale.Key { nashiUnimplemented("NSLocale.Key.alternateQuotationEndDelimiterKey") }
+        public static let identifier = NSLocale.Key(rawValue: "kCFLocaleIdentifierKey")
+        public static let languageCode = NSLocale.Key(rawValue: "kCFLocaleLanguageCodeKey")
+        public static let countryCode = NSLocale.Key(rawValue: "kCFLocaleCountryCodeKey")
+        public static let scriptCode = NSLocale.Key(rawValue: "kCFLocaleScriptCodeKey")
+        public static let variantCode = NSLocale.Key(rawValue: "kCFLocaleVariantCodeKey")
+        public static let exemplarCharacterSet = NSLocale.Key(rawValue: "kCFLocaleExemplarCharacterSetKey")
+        public static let calendar = NSLocale.Key(rawValue: "kCFLocaleCalendarKey")
+        public static let collationIdentifier = NSLocale.Key(rawValue: "collation")
+        public static let usesMetricSystem = NSLocale.Key(rawValue: "kCFLocaleUsesMetricSystemKey")
+        public static let measurementSystem = NSLocale.Key(rawValue: "kCFLocaleMeasurementSystemKey")
+        public static let decimalSeparator = NSLocale.Key(rawValue: "kCFLocaleDecimalSeparatorKey")
+        public static let groupingSeparator = NSLocale.Key(rawValue: "kCFLocaleGroupingSeparatorKey")
+        public static let currencySymbol = NSLocale.Key(rawValue: "kCFLocaleCurrencySymbolKey")
+        public static let currencyCode = NSLocale.Key(rawValue: "currency")
+        public static let collatorIdentifier = NSLocale.Key(rawValue: "kCFLocaleCollatorIdentifierKey")
+        public static let quotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationBeginDelimiterKey")
+        public static let quotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleQuotationEndDelimiterKey")
+        public static let alternateQuotationBeginDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationBeginDelimiterKey")
+        public static let alternateQuotationEndDelimiterKey = NSLocale.Key(rawValue: "kCFLocaleAlternateQuotationEndDelimiterKey")
     }
 
     // The user's locale and the system locale.
-    public class var current: Locale { nashiUnimplemented("NSLocale.current") }
-    public class var autoupdatingCurrent: Locale { nashiUnimplemented("NSLocale.autoupdatingCurrent") }
-    public class var system: Locale { nashiUnimplemented("NSLocale.system") }
+    public class var current: Locale { Locale.current }
+    public class var autoupdatingCurrent: Locale { Locale.autoupdatingCurrent }
+    public class var system: Locale { Locale(identifier: "") }
     public class var currentLocaleDidChangeNotification: NSNotification.Name {
-        nashiUnimplemented("NSLocale.currentLocaleDidChangeNotification")
+        NSNotification.Name(rawValue: "kCFLocaleCurrentLocaleDidChangeNotification")
     }
 
     // Known identifiers and codes.
-    public class var availableLocaleIdentifiers: [String] { nashiUnimplemented("NSLocale.availableLocaleIdentifiers") }
-    public class var isoCountryCodes: [String] { nashiUnimplemented("NSLocale.isoCountryCodes") }
-    public class var isoLanguageCodes: [String] { nashiUnimplemented("NSLocale.isoLanguageCodes") }
-    public class var isoCurrencyCodes: [String] { nashiUnimplemented("NSLocale.isoCurrencyCodes") }
-    public class var commonISOCurrencyCodes: [String] { nashiUnimplemented("NSLocale.commonISOCurrencyCodes") }
-    public class var preferredLanguages: [String] { nashiUnimplemented("NSLocale.preferredLanguages") }
+    public class var availableLocaleIdentifiers: [String] { Locale.availableIdentifiers }
+    public class var isoCountryCodes: [String] { Locale.isoRegionCodes }
+    public class var isoLanguageCodes: [String] { Locale.isoLanguageCodes }
+    public class var isoCurrencyCodes: [String] { Locale.isoCurrencyCodes }
+    public class var commonISOCurrencyCodes: [String] { Locale.commonISOCurrencyCodes }
+    public class var preferredLanguages: [String] { Locale.preferredLanguages }
 
     // Converting between identifiers.
     public class func canonicalLocaleIdentifier(from string: String) -> String {
-        nashiUnimplemented("NSLocale.canonicalLocaleIdentifier(from:)")
+        Locale.canonicalIdentifier(from: string)
     }
 
     public class func canonicalLanguageIdentifier(from string: String) -> String {
-        nashiUnimplemented("NSLocale.canonicalLanguageIdentifier(from:)")
+        Locale.canonicalLanguageIdentifier(from: string)
     }
 
     public class func components(fromLocaleIdentifier string: String) -> [String: String] {
-        nashiUnimplemented("NSLocale.components(fromLocaleIdentifier:)")
+        Locale.components(fromIdentifier: string)
     }
 
     public class func localeIdentifier(fromComponents dict: [String: String]) -> String {
-        nashiUnimplemented("NSLocale.localeIdentifier(fromComponents:)")
+        Locale.identifier(fromComponents: dict)
     }
 
     public class func localeIdentifier(fromWindowsLocaleCode lcid: UInt32) -> String? {
-        nashiUnimplemented("NSLocale.localeIdentifier(fromWindowsLocaleCode:)")
+        Locale.identifier(fromWindowsLocaleCode: Int(lcid))
     }
 
     public class func windowsLocaleCode(fromLocaleIdentifier localeIdentifier: String) -> UInt32 {
-        nashiUnimplemented("NSLocale.windowsLocaleCode(fromLocaleIdentifier:)")
+        UInt32(Locale.windowsLocaleCode(fromIdentifier: localeIdentifier) ?? 0)
     }
 
     public class func characterDirection(forLanguage isoLangCode: String) -> NSLocale.LanguageDirection {
-        nashiUnimplemented("NSLocale.characterDirection(forLanguage:)")
+        Locale.characterDirection(forLanguage: isoLangCode)
     }
 
     public class func lineDirection(forLanguage isoLangCode: String) -> NSLocale.LanguageDirection {
-        nashiUnimplemented("NSLocale.lineDirection(forLanguage:)")
+        Locale.lineDirection(forLanguage: isoLangCode)
     }
 
     // Information about the locale.
-    public var localeIdentifier: String { nashiUnimplemented("NSLocale.localeIdentifier") }
-    public var languageIdentifier: String { nashiUnimplemented("NSLocale.languageIdentifier") }
+    public var localeIdentifier: String { locale.identifier }
+    public var languageIdentifier: String { Locale(identifier: locale.language._components._identifier).identifier(.bcp47) }
     @available(iOS, deprecated: 27.3)
-    public var countryCode: String? { nashiUnimplemented("NSLocale.countryCode") }
-    public var regionCode: String? { nashiUnimplemented("NSLocale.regionCode") }
-    public var languageCode: String { nashiUnimplemented("NSLocale.languageCode") }
-    public var scriptCode: String? { nashiUnimplemented("NSLocale.scriptCode") }
-    public var variantCode: String? { nashiUnimplemented("NSLocale.variantCode") }
-    public var exemplarCharacterSet: CharacterSet { nashiUnimplemented("NSLocale.exemplarCharacterSet") }
-    public var calendarIdentifier: String { nashiUnimplemented("NSLocale.calendarIdentifier") }
-    public var collationIdentifier: String? { nashiUnimplemented("NSLocale.collationIdentifier") }
-    public var collatorIdentifier: String { nashiUnimplemented("NSLocale.collatorIdentifier") }
-    public var usesMetricSystem: Bool { nashiUnimplemented("NSLocale.usesMetricSystem") }
-    public var decimalSeparator: String { nashiUnimplemented("NSLocale.decimalSeparator") }
-    public var groupingSeparator: String { nashiUnimplemented("NSLocale.groupingSeparator") }
-    public var currencyCode: String? { nashiUnimplemented("NSLocale.currencyCode") }
-    public var currencySymbol: String { nashiUnimplemented("NSLocale.currencySymbol") }
-    public var quotationBeginDelimiter: String { nashiUnimplemented("NSLocale.quotationBeginDelimiter") }
-    public var quotationEndDelimiter: String { nashiUnimplemented("NSLocale.quotationEndDelimiter") }
-    public var alternateQuotationBeginDelimiter: String { nashiUnimplemented("NSLocale.alternateQuotationBeginDelimiter") }
-    public var alternateQuotationEndDelimiter: String { nashiUnimplemented("NSLocale.alternateQuotationEndDelimiter") }
+    public var countryCode: String? { regionCode }
+    public var regionCode: String? { locale.region?.identifier }
+    public var languageCode: String { locale.languageCode ?? "" }
+    public var scriptCode: String? { locale.scriptCode }
+    public var variantCode: String? { locale.variantCode }
+    public var exemplarCharacterSet: CharacterSet { locale.exemplarCharacterSet ?? CharacterSet() }
+    public var calendarIdentifier: String { locale.calendar.identifier._cfCalendarIdentifier }
+    public var collationIdentifier: String? { locale.collationIdentifier }
+    public var collatorIdentifier: String { locale.collatorIdentifier ?? locale.identifier }
+    public var usesMetricSystem: Bool { locale.usesMetricSystem }
+    public var decimalSeparator: String { locale.decimalSeparator ?? "" }
+    public var groupingSeparator: String { locale.groupingSeparator ?? "" }
+    public var currencyCode: String? { locale.currencyCode }
+    public var currencySymbol: String { locale.currencySymbol ?? "" }
+    public var quotationBeginDelimiter: String { locale.quotationBeginDelimiter ?? "" }
+    public var quotationEndDelimiter: String { locale.quotationEndDelimiter ?? "" }
+    public var alternateQuotationBeginDelimiter: String { locale.alternateQuotationBeginDelimiter ?? "" }
+    public var alternateQuotationEndDelimiter: String { locale.alternateQuotationEndDelimiter ?? "" }
 
     // Display names.
     public func object(forKey key: NSLocale.Key) -> Any? {
-        nashiUnimplemented("NSLocale.object(forKey:)")
+        switch key {
+        case .identifier: return localeIdentifier
+        case .languageCode: return languageCode
+        case .countryCode: return countryCode
+        case .scriptCode: return scriptCode
+        case .variantCode: return variantCode
+        case .exemplarCharacterSet: return exemplarCharacterSet
+        case .calendar: return locale.calendar
+        case .collationIdentifier: return collationIdentifier ?? locale.collation.identifier
+        case .usesMetricSystem: return usesMetricSystem
+        case .decimalSeparator: return decimalSeparator
+        case .groupingSeparator: return groupingSeparator
+        case .currencySymbol: return currencySymbol
+        case .currencyCode: return currencyCode
+        case .collatorIdentifier: return collatorIdentifier
+        case .quotationBeginDelimiterKey: return quotationBeginDelimiter
+        case .quotationEndDelimiterKey: return quotationEndDelimiter
+        case .alternateQuotationBeginDelimiterKey: return alternateQuotationBeginDelimiter
+        case .alternateQuotationEndDelimiterKey: return alternateQuotationEndDelimiter
+        case .measurementSystem:
+            switch locale.measurementSystem {
+            case .us: return "U.S."
+            case .uk: return "U.K."
+            default: return "Metric"
+            }
+        default: return nil
+        }
     }
 
     public func displayName(forKey key: NSLocale.Key, value: Any) -> String? {
-        nashiUnimplemented("NSLocale.displayName(forKey:value:)")
+        guard let value = value as? String else { return nil }
+        switch key {
+        case .identifier: return localizedString(forLocaleIdentifier: value)
+        case .languageCode: return localizedString(forLanguageCode: value)
+        case .countryCode: return localizedString(forCountryCode: value)
+        case .scriptCode: return localizedString(forScriptCode: value)
+        case .variantCode: return localizedString(forVariantCode: value)
+        case .currencyCode: return localizedString(forCurrencyCode: value)
+        case .calendar: return localizedString(forCalendarIdentifier: value)
+        case .collationIdentifier: return localizedString(forCollationIdentifier: value)
+        case .collatorIdentifier: return localizedString(forCollatorIdentifier: value)
+        case .currencySymbol: return locale._localizedString(forCurrencySymbol: value)
+        default: return nil
+        }
     }
 
     public func localizedString(forLocaleIdentifier localeIdentifier: String) -> String {
-        nashiUnimplemented("NSLocale.localizedString(forLocaleIdentifier:)")
+        localeIdentifier.isEmpty ? "" : (locale.localizedString(forIdentifier: localeIdentifier) ?? localeIdentifier)
     }
 
     public func localizedString(forCountryCode countryCode: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forCountryCode:)")
+        locale.localizedString(forRegionCode: countryCode)
     }
 
     public func localizedString(forLanguageCode languageCode: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forLanguageCode:)")
+        locale.localizedString(forLanguageCode: languageCode)
     }
 
     public func localizedString(forScriptCode scriptCode: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forScriptCode:)")
+        locale.localizedString(forScriptCode: scriptCode)
     }
 
     public func localizedString(forVariantCode variantCode: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forVariantCode:)")
+        locale.localizedString(forVariantCode: variantCode)
     }
 
     public func localizedString(forCollationIdentifier collationIdentifier: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forCollationIdentifier:)")
+        locale.localizedString(forCollationIdentifier: collationIdentifier)
     }
 
     public func localizedString(forCollatorIdentifier collatorIdentifier: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forCollatorIdentifier:)")
+        locale.localizedString(forCollatorIdentifier: collatorIdentifier)
     }
 
     public func localizedString(forCurrencyCode currencyCode: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forCurrencyCode:)")
+        locale.localizedString(forCurrencyCode: currencyCode)
     }
 
     public func localizedString(forCalendarIdentifier calendarIdentifier: String) -> String? {
-        nashiUnimplemented("NSLocale.localizedString(forCalendarIdentifier:)")
+        guard let identifier = Calendar.Identifier._nashiLocaleCalendarIdentifier(calendarIdentifier) else { return nil }
+        return locale.localizedString(for: identifier)
     }
 }

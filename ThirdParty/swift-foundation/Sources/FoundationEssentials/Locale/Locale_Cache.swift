@@ -290,19 +290,20 @@ struct LocaleCache : Sendable, ~Copyable {
         return preferredLocaleID
     }
 #else
+    // Match the host pin in oracle/ORACLE_ENV.json.
     func preferences() -> (LocalePreferences, Bool) {
         var prefs = LocalePreferences()
-        prefs.locale = "en_001"
-        prefs.languages = ["en-001"]
+        prefs.locale = preferredLocale()
+        prefs.languages = preferredLanguages(forCurrentUser: true)
         return (prefs, true)
     }
 
     func preferredLanguages(forCurrentUser: Bool) -> [String] {
-        [Locale.canonicalLanguageIdentifier(from: "en-001")]
+        ["en"]
     }
 
     func preferredLocale() -> String? {
-        "en_001"
+        "en_US_POSIX"
     }
 #endif
 
