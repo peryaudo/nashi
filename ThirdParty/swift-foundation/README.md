@@ -420,7 +420,9 @@ The concrete components object now uses the mutex from
 and copies. Nashi's reference accessors write through a key path under the same lock
 (`docs/spec/Foundation/URLComponents.md`, U31).
 
-Files changed: `Sources/Foundation/URLComponentsBridging.swift`.
+Files changed: none.
+
+Files added: `Sources/Foundation/URLComponentsBridging.swift`.
 
 ### `url-components-port-identity`
 
@@ -429,4 +431,6 @@ value under the same mutex. This preserves the identity of an assigned integer
 across reads while keeping the bridge's integer conversion
 (`docs/spec/Foundation/URLComponents.md`, A31 and N15).
 
-Files changed: `Sources/Foundation/URLComponentsBridging.swift`.
+Files changed: none.
+
+Files added: `Sources/Foundation/URLComponentsBridging.swift`.
