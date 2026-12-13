@@ -2154,7 +2154,10 @@ The `compile_` probes cover secure coding on `NSCalendar` and `NSLocale` (K5),
 `calendarIdentifier`, `firstWeekday` and `NSLocale.localeIdentifier` (R9).
 They also cover `JSONSerialization.isValidJSONObject(_:)`,
 `data(withJSONObject:options:)` and `WritingOptions.sortedKeys` used to sort Y16
-records, and `NSGetSizeAndAlignment` used by the Y18 recorders. The class declaration
+records, and `NSGetSizeAndAlignment` used by the Y18 recorders. The `api-docs` entries
+of `JSONSerialization` and `NSGetSizeAndAlignment(_:_:_:)` belong to
+`Foundation/TypeIndex`, so the probes here for those two declarations are named by no
+entry. The class declaration
 of `NumberFormatter` supplies the type used in K5. Its formatting behavior
 remains with the NumberFormatter area.
 
@@ -2169,4 +2172,5 @@ Eight Y10 probes use [Measurement](Measurement.md) properties
 `UnitArea.squareMeters`, `UnitEnergy.joules`, `UnitFrequency.hertz`,
 `UnitPower.watts`, `UnitPressure.newtonsPerMetersSquared`,
 `UnitSpeed.metersPerSecond` and `UnitVolume.liters`. Their declarations are in
-`api-docs/Foundation.json` with compile probes in Foundation/Measurement.
+`api-docs/Foundation.json`: the property entries with compile probes in
+Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.

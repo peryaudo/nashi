@@ -63,9 +63,12 @@ superclass. The members are listed under "The units" below; their compile probes
 
 Eight more `Dimension` subclasses each supply one read-only class property
 for [NSCoding Y10](NSCoding.md). The class and property entries in
-`api-docs/Foundation.json` cite the Apple pages linked below. The
-`compile_class_unit<name>` and `compile_unit<name>_<member>` probes check
-the superclass and the property's type. The Y10 archives give the Objective-C
+`api-docs/Foundation.json` cite the Apple pages linked below. The class entries
+belong to `Foundation/TypeIndex` (`"membersTranscribed": false`) and name that
+area's compile probes; the property entries are this area's. The
+`compile_class_unit<name>` probes here, named by no entry, and the
+`compile_unit<name>_<member>` probes check the superclass and the property's
+type. The Y10 archives give the Objective-C
 names, symbols, linear converters and specifiers.
 
 | Class | Property |
@@ -483,7 +486,7 @@ Each catalog entry names a compile probe (PROMPT.md §7.5 item 2). The behavior
 probes below and in "Members of the unit classes" exercise the types through their public
 members and operators. The `Measurement` conformance to `ReferenceConvertible` is checked
 at compile time as described in "Scope".
-The additional dimensions listed above have compile probes for their classes and
+The additional dimensions listed above have 16 compile probes for their classes and
 predefined properties. Their archive behavior is covered in [NSCoding Y10](NSCoding.md).
 
 The `Measurement` conformance to `Sendable` listed by [M] also has behavior probes.
