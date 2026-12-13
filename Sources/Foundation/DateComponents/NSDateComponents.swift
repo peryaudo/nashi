@@ -69,6 +69,7 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         }
     }
 
+    /// Secure archiving and decoding succeed in `archive_round_trip_fields` (docs/spec/Foundation/DateComponents.md, U12).
     open class var supportsSecureCoding: Bool { true }
 
     @objc(copyWithZone:)

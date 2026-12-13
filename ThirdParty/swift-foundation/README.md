@@ -516,6 +516,8 @@ Files changed: `Sources/_FoundationCShims/uuid.c`,
 comparison, discards fractional seconds after the upper-bound check, and compares an
 explicit leap-month flag. See the oracle results in `docs/spec/Foundation/DateComponents.md`.
 
+Files changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`.
+
 ### `date-components-fixed-zone-description`
 
 The DateComponents mirror formats a fixed zone as `GMT (<offset>)`. The ICU

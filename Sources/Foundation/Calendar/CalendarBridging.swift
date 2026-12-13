@@ -21,7 +21,7 @@ extension Calendar: ReferenceConvertible {
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSCalendar, result: inout Calendar?) -> Bool {
-        result = input.value
+        _forceBridgeFromObjectiveC(input, result: &result)
         return true
     }
 
