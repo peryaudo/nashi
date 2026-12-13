@@ -273,10 +273,10 @@ mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). This observation requires an Objective-C helper compiled with
 `-fblocks -fno-objc-arc`, as in BlockLiterals. The public probe build accepts
-Swift-only sources (R41), so no probe can carry that helper; the review finding
-about direct observation is answered by this entry and by the Linux BlockLiterals
-test, and the N9 name lookups stay the simulator evidence for the stack and global classes. In N8, both Swift inputs already have the heap class
-at first inspection. With the Objective-C helper, walk the class obtained in
+Swift-only sources (R41), so no probe can carry that helper. Until one can,
+the N9 name lookups are the simulator evidence for the stack and global
+classes, and the Linux BlockLiterals test checks the pairing on the target.
+In N8, both Swift inputs already have the heap class at first inspection. With the Objective-C helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
