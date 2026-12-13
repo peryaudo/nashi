@@ -379,8 +379,9 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   It uses a locked weak cache keyed by the copied path. The empty initializer, singleton
   initializer, and value bridge all use this entry point.
 - `compare(_:)` is a Swift extension member. Swift subclasses cannot override it through
-  that declaration. The public probes cover its return values (U20) and leave override
-  availability open (C12).
+  that declaration. The public probes cover its return values (U20). Probe
+  `ns_subclass_compare_override` (C12) overrides it in a subclass: a build error on the
+  oracle means override is unavailable; otherwise it records dispatch through a base reference.
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
   The inherited encoder rejects subclass instances when an `NSKeyedArchiver` requires
   secure coding (U29).
