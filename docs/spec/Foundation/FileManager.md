@@ -824,3 +824,7 @@ verdict. Package classification remains open for both URL enumeration and resour
 values. The U20 and U27 records describe samples from the simulator's package registry,
 as detailed under Package classification, and the target still needs a supported
 source for the system declarations and the running app's declarations.
+
+A subsequent rerun of the same area command also reported `state=exited`
+and `exit=killed`. Its only output was `tools/conform --filter Foundation/FileManager`.
+The last supplied target verdict above remains the latest verdict in this memo.
