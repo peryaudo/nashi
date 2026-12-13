@@ -185,7 +185,10 @@ Nothing here is a statement about Apple's behavior.
 - X1–X4, X6. `bridge_roundtrip`, `bridge_any_*` and `bridge_array_*` record the casts and bytes.
   `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_dictionary_key` record
   cross-type equality and key behavior. `bridge_same_object_twice` records equal objects
-  with separate identities.
+  with separate identities. `bridge_anyhashable_payload` records the dynamic type of
+  `AnyHashable(NSUUID).base`, and `bridge_array_foreign_element` the conditional cast to
+  `[UUID]` of an `NSArray` that also holds an `NSNumber`.
+  `codable_plist_xml_decode` records `PropertyListDecoder` reading `[UUID]` (C5–C9).
 - X5. `bridge_subclass` records nil from the inherited string initializer on a subclass
   with no overrides. `bridge_subclass_init_coder` records nil when an NSUUID archive
   is decoded as a subclass using the inherited initializer. `bridge_subclass_init_bytes`
@@ -218,8 +221,8 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   coder reports `false`. For keyed coders, `ns_init_coder_missing_bytes`,
   `ns_init_coder_short_bytes`, and `ns_init_coder_long_bytes` record no decoded object.
 - The discarded `ns_init_coder_non_keyed_bytes` used a non-keyed coder whose
-  `decodeBytes(forKey:returnedLength:)` yields 16 bytes. The discard commit `acfaf8ca4`
-  records that the oracle ended with an uncaught `NSInvalidUnarchiveOperationException`.
+  `decodeBytes(forKey:returnedLength:)` yields 16 bytes. The commit
+  `Discard UUID ns_init_coder_non_keyed_bytes` records that the oracle ended with an uncaught `NSInvalidUnarchiveOperationException`.
   The two process exits establish the keyed-coding requirement for the observed cases.
   Nashi enforces that requirement by trapping whenever `allowsKeyedCoding` is false, before
   calling `decodeBytes(forKey:returnedLength:)`.
