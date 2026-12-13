@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSRegularExpression/m7_range_at_index_last",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "{0, 2}"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "{1, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5b4b1c68906489e9f01af502578a2f57e284a4187d693e69e60af495408e610"
+}

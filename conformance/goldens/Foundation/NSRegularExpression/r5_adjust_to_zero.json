@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/r5_adjust_to_zero",
+  "records": [
+    {
+      "key": "adjusted",
+      "kind": "value",
+      "value": ["{0, 1}", "{NSNotFound, 0}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7532c0eba97b778ac3eef71e6a0ee37cf1e54baffc5ce32eee0fb47f3260b8fd"
+}

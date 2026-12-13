@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k3_result_sendable",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{1, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecff09419687b719878f7f3d343726bf47428fb84160186d24af937a5027ec18"
+}

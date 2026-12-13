@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSRegularExpression/m3_range_last_unit",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": ["{3, 1}"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "{3, 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7577be0c8f621f95a0a859487df49fb93d77a94453ca642fe3db7271cba8d0e4"
+}
