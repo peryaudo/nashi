@@ -1,8 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The character set as far as the members of the string class name it, declared from
-// https://developer.apple.com/documentation/foundation/characterset and the pages of the six
-// members below (docs/spec/Foundation/NSString.md, D74, "What Nashi declares"). The other
-// members and the conformances of the type are not declared. The members of the two sets of
+// https://developer.apple.com/documentation/foundation/characterset
+// (docs/spec/Foundation/NSString.md, D74, "What Nashi declares"). The members of the two sets of
 // whitespace beyond the documented categories are the oracle's answers (A19).
 
 public struct CharacterSet: Sendable {
@@ -32,6 +31,11 @@ public struct CharacterSet: Sendable {
     public static var decimalDigits: CharacterSet { CharacterSet(.decimalDigits) }
 
     public static var letters: CharacterSet { CharacterSet(.letters) }
+
+    /// Scalar membership (docs/spec/Foundation/Locale.md, U12).
+    public func contains(_ member: Unicode.Scalar) -> Bool {
+        holds(member.value)
+    }
 
     /// Whether the set holds the scalar value; a surrogate without its partner is in no set
     /// but one made of it.

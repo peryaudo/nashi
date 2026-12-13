@@ -393,6 +393,8 @@ All probe names in this section are under `Foundation/Locale`.
 - U5. `nslocale_windows_locale_code` records 0 for an empty or unknown identifier.
 - U6. `current_pinned_locale` records `en_US_POSIX` for current and autoupdating current,
   an empty system identifier, and `["en"]` for the preferred languages and locale identifiers.
+  It records 55 system languages and the first five maximal identifiers in order:
+  `en-Latn-US`, `en-Latn-GB`, `en-Latn-AU`, `en-Latn-IN`, and `zh-Hans-CN`.
 - U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
   `en_US@rg=gbzzzz`, with `en-US` for the language identifier. It records `zh-HK` as
   the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
@@ -400,7 +402,10 @@ All probe names in this section are under `Foundation/Locale`.
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
 - U12. `exemplar_character_set` records a non-nil set for English, Japanese, Arabic and the
-  unknown locale `xx_YY`. The latter includes `a` and `z`.
+  unknown locale `xx_YY`. It observes membership with
+  [`CharacterSet.contains(_:)`](https://developer.apple.com/documentation/foundation/characterset/contains(_:)).
+  For both locale types, the English and unknown sets contain `a` and `z` among the sampled
+  scalars, the Japanese set contains `あ`, and the Arabic set contains `ا`.
 - U13. `nslocale_symbols_of_locales` records strings for all seven symbols and separators for
   each input, including empty and unknown identifiers.
 - U16. `nslocale_display_name_for_key` records a display name for a calendar identifier
@@ -409,6 +414,8 @@ All probe names in this section are under `Foundation/Locale`.
   record complete lists of 257, 620 and 124 identifiers. `list_relations` records that
   the deprecated region list differs from the modern list even after sorting. The deprecated
   currency and language lists match their modern counterparts mapped to identifiers.
+  `nslocale_lists` records 1,040 available identifiers for `NSLocale` and reports that
+  its array differs from the Swift array.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
@@ -437,10 +444,6 @@ All probe names in this section are under `Foundation/Locale`.
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
   language-components initializer.
-- `exemplar_character_set` uses `CharacterSet.contains(_:)` to read the set.
-  The scalar membership method needs a documented API inventory entry and a
-  target implementation so the public probe can compile.
-
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
   `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's

@@ -101124,6 +101124,15 @@
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "Foundation/URLRequest",
       "compileProbe": "Foundation/URLRequest/compile_NSURLRequest_encode_with"
+    },
+    {
+      "name": "CharacterSet.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ member: Unicode.Scalar) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/characterset/contains(_:)",
+      "area": "Foundation/Locale"
     }
   ]
 }
