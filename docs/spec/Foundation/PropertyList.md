@@ -19,7 +19,7 @@ compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream pr
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
 fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
-stream probes were answered in fb8b23719, N16–N18 in e1303f6e7 N22 in cd637fadd and N24 in f3dc2859d.
+stream probes were answered in fb8b23719, N16–N18 in e1303f6e7, N22 in cd637fadd, and N24 in f3dc2859d.
 All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
@@ -1062,7 +1062,7 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 |---|---|---|---|
 | `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, N18, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
 | `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7, S17 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, N22, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, N22, N24, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
