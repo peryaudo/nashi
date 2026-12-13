@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/NSCoding
 
-**Ten-entry replacement (ADR-0140): done.** At main `86940bbc4` each of the ten
+**Ten-entry replacement (ADR-0140): done.** At main `7acd407ad` each of the ten
 entries has main's keys, order and values, and no listing entry names the
 compile probes kept for them (see [Target dependencies](#target-dependencies)).
 A trial merge (`git merge-tree`) reports no conflict in
