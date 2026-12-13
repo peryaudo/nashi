@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSCoding/y19_g_counted_1e6",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "count": 1,
+        "counts": {
+          "a": "1000000"
+        },
+        "is_counted": true,
+        "members": ["a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74402db481fdce44ec540ec0271d8d6102963cd6ef6df00a4fa4953687547b1"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/NSCoding/y15_h_error_subclass_secure",
+  "records": [
+    {
+      "key": "archive_error",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unmapped_got",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unmapped_code",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "unmapped_is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unmapped_failed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mapped_got",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mapped_code",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "mapped_is_subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mapped_failed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5a0a6904ba095bd1b6330a3658959a080cd93205110850bfa4d82ea8f2381c2"
+}
