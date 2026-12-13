@@ -497,12 +497,13 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_coder_keyed_state_setter_struct`).
 
 - U54. `coding_coder_keyed_state_each_setter_mutable` and
-  `coding_coder_keyed_state_each_setter_struct` store a cleared marker and a
-  cleared bit 2, decode a fresh request for each entry, change one property and
-  record both fields on re-encoding. The entries are no change, each settable
-  property of the request and the two header methods. These probes ask which
-  changes other than the timeout setter in U53 set bit 2; this memo states no
-  answer until the oracle has recorded one.
+  `coding_coder_keyed_state_each_setter_struct` decode a mutable request with
+  the marker and bit 2 both cleared. The second probe bridges through
+  `URLRequest` before re-encoding. Both preserve the cleared marker and
+  set bit 2 even in the control case without any assignment. Each tested
+  mutation also re-encodes with bit 2 set. Cache policy, cellular access,
+  cookie handling and pipelining additionally set bits 7, 3, 1 and 6,
+  respectively, for the values assigned by the probes.
 
 ### Not probed
 
