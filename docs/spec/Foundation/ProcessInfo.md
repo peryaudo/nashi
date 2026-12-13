@@ -200,10 +200,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`compile_superclass_NSObject`).
 - K2. Direct construction returns an object distinct from the shared agent
   (`compile_ProcessInfo_init`).
-- K3. The tested versions compare equal or different by their components
-  (`compile_OperatingSystemVersion_equatable`), duplicate versions occupy one set
-  entry (`compile_OperatingSystemVersion_hashable`), and the tested version round-trips
-  through JSON (`compile_OperatingSystemVersion_codable`).
+- K3. Whether `OperatingSystemVersion` itself conforms to Equatable, Hashable, Encodable and
+  Decodable is recorded by a dynamic cast to each protocol existential
+  (`compile_OperatingSystemVersion_equatable`, `_hashable`, `_codable`); the goldens hold the answer.
 - K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
   All three components can be reassigned and read back
   (`compile_OperatingSystemVersion_mutable`).
@@ -278,10 +277,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   deprecated OS diagnostic questions are K5–K7. The deprecated OS return values
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
-  and gethostname value differ. The unique-string suffix requires a probe comparing its
-  numeric change over controlled waits to distinguish a clock from a counter. The PID
-  field can also be checked on the oracle with one- to four-digit PIDs to establish
-  that the observed unpadded format holds for those widths.
+  and gethostname value differ. The unique-string suffix is probed by `g5_suffix_counter_or_clock`
+  (step between back-to-back reads and across a 0.2 s driven wait). The PID field width is recorded
+  by `g6_pid_field_width`; a probe cannot choose a one- to four-digit PID, so padding of short
+  PIDs stays unobserved beyond the recorded pid and field widths.
+- `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
+  the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
