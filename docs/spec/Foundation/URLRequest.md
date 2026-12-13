@@ -283,13 +283,14 @@ The overlay's storage and forwarding details are historical implementation detai
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
   Property assignments of the defaults are probed (U33).
-- Compare the HTTP section after setting `URLRequest.httpMethod` to PUT and then
-  nil before bridging and archiving. The GET reassignment probe uses the
+- Probe `coding_archive_fields_method_nil_after_put` records the HTTP section after
+  `URLRequest.httpMethod` goes PUT then nil before bridging and archiving. The GET reassignment probe uses the
   non-optional `NSMutableURLRequest.httpMethod`.
-- Re-archive requests decoded from archives with explicit true and false
-  pipelining assignments and compare the flags and HTTP section.
+- Probes `coding_rearchive_decoded_pipelining_true` and `_false` re-archive requests decoded
+  from archives with explicit pipelining assignments and record the flag and HTTP section.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
-- Once `InputStream` is available, assign a stream after setting a data body and
+- Blocked: the target has no `InputStream`, so body-stream probes (assignment exclusion, copying,
+  bridging, coding) cannot be written in public or holdout yet. Once `InputStream` is available, assign a stream after setting a data body and
   reverse the assignment order. Check which property stays populated after each
   assignment, then check whether copying and keyed archiving preserve a stream.
