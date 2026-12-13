@@ -856,3 +856,12 @@ Apply the legacy Serbian, Moldavian, and Mandarin language alias behavior
 observed by `canonical_script_adding_aliases` (Foundation/Locale memo, U30).
 
 File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
+
+### `locale-legacy-script-defaults`
+
+Apply language defaults to legacy underscore script elision, with regional
+defaults for Chinese locale identifiers. Preserve explicit scripts where the
+legacy alias keeps them, and normalize the Serbian and Mandarin regional forms
+described by the Foundation/Locale memo, U32–U36.
+
+File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.

@@ -888,7 +888,7 @@ public struct Locale : Hashable, Equatable, Sendable {
         let suffixStart = identifier.firstIndex(where: { $0 == "@" || $0 == "." }) ?? identifier.endIndex
         let base = identifier[..<suffixStart]
         var language = ""
-        var languageOverride: String?
+        var canonicalLanguage = ""
         var subtags = ""
         var start = base.startIndex
         var separator: Character?
@@ -908,20 +908,35 @@ public struct Locale : Hashable, Equatable, Sendable {
                 let delimiter = languageForm ? "-" : separator
                 if !hasScript && isScript {
                     let script = Script(String(subtag))
-                    let defaultScript = languageForm
-                        ? _localeHasDefaultScript(String(base[..<end]))
-                        : _localeHasDefaultScript(String(base))
-                    if separator != "_" || end == base.endIndex || base[end] != "_" || !defaultScript {
+                    let region = legacyRegion(in: base[end...])
+                    if language == "sh", let region, ["RS", "CS", "YU"].contains(region) {
+                        canonicalLanguage = "sr"
+                    }
+                    if language == "no", separator == "-" {
+                        canonicalLanguage = language
+                    }
+                    let usesLegacySeparators = separator == "_" && end < base.endIndex && base[end] == "_"
+                    let elidesDefaultScript = (usesLegacySeparators || language == "in") && region != nil
+                    // Chinese locale identifiers use a regional default. Language identifiers keep the script.
+                    let scriptRegion = canonicalLanguage == "zh" && !languageForm ? region : nil
+                    let scriptComponents = Language.Components(
+                        languageCode: LanguageCode(canonicalLanguage), script: script,
+                        region: scriptRegion.map { Region($0) }
+                    )
+                    let keepsExplicitScript = language == "jw" || (canonicalLanguage == "zh" && languageForm)
+                    if !elidesDefaultScript || keepsExplicitScript || !_localeHasDefaultScript(scriptComponents.identifier) {
                         subtags += "-" + script._normalizedIdentifier
                     }
                     hasScript = true
                 } else if !hasRegion && isRegion {
-                    let region = subtag.uppercased()
-                    if language == "sh", region == "RS" {
-                        languageOverride = "sr"
+                    var region = subtag.uppercased()
+                    if language == "sh", ["RS", "CS", "YU"].contains(region) {
+                        canonicalLanguage = "sr"
+                        region = "RS"
                     }
-                    if languageForm, language == "cmn", region == "TW", !hasScript {
-                        subtags += "-Hant"
+                    if languageForm && language == "cmn" && separator == "_" && !hasScript,
+                       region == "CN" || region == "TW" {
+                        subtags += region == "CN" ? "-Hans" : "-Hant"
                     } else {
                         subtags.append(delimiter)
                         subtags += region
@@ -940,11 +955,11 @@ public struct Locale : Hashable, Equatable, Sendable {
                 language = subtag.lowercased()
                 switch language {
                 case "sh", "mo":
-                    languageOverride = language
+                    canonicalLanguage = language
                 case "cmn":
-                    languageOverride = "zh"
+                    canonicalLanguage = "zh"
                 default:
-                    break
+                    canonicalLanguage = _localeCanonicalLanguageSubtag(language)
                 }
             }
 
@@ -953,7 +968,13 @@ public struct Locale : Hashable, Equatable, Sendable {
             start = base.index(after: end)
         }
 
-        return (languageOverride ?? _localeCanonicalLanguageSubtag(language)) + subtags + identifier[suffixStart...]
+        return canonicalLanguage + subtags + identifier[suffixStart...]
+    }
+
+    private static func legacyRegion(in suffix: Substring) -> String? {
+        let region = suffix.dropFirst().prefix { $0 != "-" && $0 != "_" }
+        let isNumericRegion = region.utf8.count == 3 && region.utf8.allSatisfy { (48...57).contains($0) }
+        return region.utf8.count == 2 || isNumericRegion ? region.uppercased() : nil
     }
 #endif
 

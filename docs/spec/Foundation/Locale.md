@@ -535,13 +535,39 @@ All probe names in this section are under `Foundation/Locale`.
   explicitly supplied script when checking whether the region makes it
   redundant in the language identifier.
 
+- U32. `canonical_sh_regions_and_scripts` records Serbian for RS and the older CS
+  and YU codes, with region RS in the result. It retains `sh` in ME, XK, US and
+  BA and for the script-only inputs. In RS, Latin stays explicit and the
+  underscore form drops Cyrillic.
+- U33. `canonical_cmn_regions_and_scripts` records the alias to `zh`. The language
+  form turns bare underscore CN and TW into Hans and Hant, while the hyphen
+  forms keep their region. An explicit script and region survive in the language
+  form. The locale form drops the regional default in the underscore inputs for
+  CN and HK and keeps the differing scripts in CN and TW.
+- U34. `canonical_legacy_aliases_with_scripts` records that the Indonesian alias
+  elides Latin in both observed separator forms while the Javanese alias keeps
+  it. Moldavian retains its language code and explicit Cyrillic. Tagalog and
+  Hebrew take their modern codes and drop the recorded default scripts.
+  Norwegian uses Bokmål in the underscore input and retains `no` and the
+  script in the hyphen input.
+- U35. `canonical_scripts_by_region` records that underscore Azerbaijani,
+  Serbian and Uzbek identifiers elide the language default in IR, ME and AF
+  respectively. The Chinese locale forms elide regional defaults while the
+  language forms preserve explicit Chinese scripts.
+- U36. `nslocale_language_identifier_scripts_by_region` records language-default
+  script elision in `languageIdentifier` for Punjabi, Azerbaijani, Serbian and
+  Uzbek. The corresponding underscore inputs also give a nil `scriptCode`.
+  Chinese uses the regional default in `languageIdentifier`, and the CN
+  inputs show that the hyphen form retains Hans in `scriptCode`.
+
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
 
 - The full set of legacy language and region aliases used by the canonicalizers, and script
-  elision for every language and region. U30 to U36 record selected inputs; no page lists the
-  domain, so an input they do not name stays unobserved.
+  elision for every language and region. Inputs that would extend U30 to U36 include
+  `sh-Cyrl-CS`, `no-Latn-NO`, and `id-Latn-SG` in both canonicalizers and as an
+  `NSLocale`.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
