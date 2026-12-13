@@ -1018,14 +1018,14 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   individually with the pinned Linux reader found conversion failures for 81,
   8D, 8F, 90 and 9D. ICU decodes those five to C1 controls. Nashi rejects them
   as the Linux reader does. Check that range with both windows-1252 and cp1252.
-  These cases have no simulator result here.
+  Public probes `n16_*` ask these reads; the oracle's goldens will settle them.
 - N17. Repeat R8 and O9 without a byte-order mark, with and without a leading
   space, and with an odd trailing byte. The pinned Core Foundation reader [O-P]
   on Linux consumes the first two bytes when either is zero and reads the remaining
   whole units in native byte order. On little-endian hosts this reads UTF-16LE
   ` <string>ab</string>` as `ab` and ` (a,b)` as two strings. Test 20 00 FF FE
   41 00 too. The Linux reader treats the second pair as content. Nashi follows
-  that behavior pending a simulator result.
+  that behavior pending a simulator result. Public probes `n17_*` ask these inputs.
 - N18. Repeat B6 with pairs of positive zero, one, negative zero, infinity and
   NaN, as Float, Double and mixed widths. Also try two separately constructed
   decimal ones and a NaN with a payload. With the pinned
@@ -1034,6 +1034,7 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   within each floating width. Negative zero and separately created decimals
   remain distinct. Each infinity and the canonical positive NaN share a double
   reference across widths. Nashi follows those results pending simulator coverage.
+  Public probes `n18_*` ask these pairs.
 
 ## Ended the process
 
