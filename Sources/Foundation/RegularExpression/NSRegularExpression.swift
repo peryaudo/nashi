@@ -147,39 +147,39 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                 uregex_useTransparentBounds(matcher, options.contains(.withTransparentBounds) ? 1 : 0, &status)
                 uregex_useAnchoringBounds(matcher, options.contains(.withoutAnchoringBounds) ? 0 : 1, &status)
                 let anchored = options.contains(.anchored)
+                let context = Unmanaged.passUnretained(reporting).toOpaque()
+                if anchored {
+                    // Stop ICU before it tries a later start, preserving the original region.
+                    uregex_setFindProgressCallback(matcher, { _, _ in 0 }, nil, &status)
+                } else if options.contains(.reportProgress) {
+                    uregex_setFindProgressCallback(matcher, { context, _ in
+                        regexProgress(context)
+                    }, context, &status)
+                }
                 if options.contains(.reportProgress) {
-                    let context = Unmanaged.passUnretained(reporting).toOpaque()
-                    if !anchored {
-                        uregex_setFindProgressCallback(matcher, { context, _ in
-                            regexProgress(context)
-                        }, context, &status)
-                    }
                     uregex_setMatchCallback(matcher, { context, _ in
                         regexProgress(context)
                     }, context, &status)
                 }
 
-                var next = Int64(range.location)
                 var previousMatchWasEmpty = false
                 var completion: MatchingFlags = [.completed]
                 while status.rawValue <= 0 {
                     let found = uregex_findNext(matcher, &status) != 0
                     if reporting.stopped { return }
+                    if anchored && status == U_REGEX_STOPPED_BY_CALLER { status = U_ZERO_ERROR }
                     guard status.rawValue <= 0 else { break }
                     var flags: MatchingFlags = []
                     if uregex_hitEnd(matcher, &status) != 0 { flags.insert(.hitEnd) }
                     if uregex_requireEnd(matcher, &status) != 0 { flags.insert(.requiredEnd) }
-                    let foundAtAnchor = found && (!anchored || uregex_start64(matcher, 0, &status) == next)
                     if anchored {
-                        // Exhausting a scan past the anchor does not report hitEnd.
-                        let useAttemptFlags = foundAtAnchor || (previousMatchWasEmpty
-                            ? found
-                            : next == Int64(range.location) || next == regionEnd)
-                        completion = useAttemptFlags ? flags.union(.completed) : [.completed]
+                        completion = flags.union(.completed)
                     } else {
                         completion.formUnion(flags)
                     }
-                    guard foundAtAnchor else { break }
+                    // After an empty match ICU advances by one code point, so
+                    // a subsequent match cannot start at the previous match's end.
+                    guard found && (!anchored || !previousMatchWasEmpty) else { break }
 
                     let ranges = (0...captureCount).map { index -> NSRange in
                         let start = Int(uregex_start64(matcher, Int32(index), &status))
@@ -189,10 +189,7 @@ open class NSRegularExpression: NSObject, NSCopying, NSSecureCoding, @unchecked 
                     guard status.rawValue <= 0 else { break }
                     reporting.send(regexResult(ranges, self), flags)
                     if reporting.stopped { return }
-                    if anchored {
-                        next = Int64(NSMaxRange(ranges[0]))
-                        previousMatchWasEmpty = ranges[0].length == 0
-                    }
+                    previousMatchWasEmpty = ranges[0].length == 0
                 }
                 if options.contains(.reportCompletion) {
                     if status.rawValue > 0 { completion.insert(.internalError) }
