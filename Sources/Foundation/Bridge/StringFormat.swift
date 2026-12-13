@@ -241,9 +241,15 @@ extension String {
             let value = integer(signed: conversion == UInt8(ascii: "d") || conversion == UInt8(ascii: "i"), modifier: modifier, word: word)
             return filled(percent + Array("ll".utf8) + [conversion]) { formatInteger($0, $1, $2, value) }
         case UInt8(ascii: "c"):
-            return filled(percent + [conversion]) { formatCharacter($0, $1, $2, Int32(truncatingIfNeeded: word)) }
+            // CFStringAppendCString stops at the first zero in this field (String memo X19).
+            let bytes = filled(percent + [conversion]) { formatCharacter($0, $1, $2, Int32(truncatingIfNeeded: word)) }
+            return Array(String(decoding: bytes.prefix { $0 != 0 }.map(UInt16.init), as: UTF16.self).utf8)
         case UInt8(ascii: "s"):
-            return filled(percent + [conversion]) { formatPointer($0, $1, $2, UnsafeRawPointer(bitPattern: word)) }
+            guard let pointer = UnsafeRawPointer(bitPattern: word) else {
+                return Array("(null)".utf8)
+            }
+            let bytes = filled(percent + [conversion]) { formatPointer($0, $1, $2, pointer) }
+            return Array(String(bytes: bytes, encoding: .macOSRoman)!.utf8)
         case UInt8(ascii: "p"):
             // A pointer is its address in base 16 after `0x`. The C library prints one that is
             // not null so and writes a word for the null one, which is printed here.

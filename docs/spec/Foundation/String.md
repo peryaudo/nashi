@@ -1052,6 +1052,21 @@ assumes least, and the probe that would settle it:
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
+- X19. For byte fields Nashi follows `__CFStringAppendFormatCore` in
+  swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` at
+  swift-6.4.3-RELEASE. Each `%c` result is a separate C string ending at the
+  first zero, with the bytes widened individually. For `%s` Nashi uses the
+  Mac Roman system encoding of that file's Apple branch, after applying the
+  byte precision and width. A null pointer gives `(null)`. The public
+  `format_characters` and `format_c_string` cover ASCII byte fields only.
+  Check `[%3c][%-3c][%C]` with zeroes, `%c%c` with C3 A9 and `[%4.2s]` with
+  41 8E 42 00 and with a null pointer.
+- X20. The same function replaces the decimal point after formatting a
+  floating-point field with the C library. Nashi uses the locale's separator
+  even for `%a` and `%A`, keeping the hexadecimal digits and exponent intact.
+  `format_float_hex` records `0x1p+0 0X1P-1` for 1 and 0.5 with nil locale.
+  Check `[%10.2a][%A]` with 1.25 and -1.5 in de_DE and ar_EG, and `%a` with
+  infinity and NaN.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 

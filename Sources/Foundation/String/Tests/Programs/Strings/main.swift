@@ -737,4 +737,19 @@ check(String(format: "[%3$*1$.*2$f]", locale: nil, 7, 2, 3.5) == "[   3.50]", "p
 check(String(format: "[%2$*1$d][%1$d]", arguments: [4, 7]) == "[   7][4]", "reused positional width")
 check(String(format: "[%-05d][%0-5d]", locale: english, 7, 7) == "[7    ][7    ]", "left alignment overrides localized zero padding")
 
+// String.md X19: each C field is decoded before appending the next field.
+check(String(format: "[%3c][%-3c][%C]", 0, 0, 0) == "[  ][][\0]", "C terminators and a UTF-16 zero")
+check(String(format: "%c%c", 0xC3, 0xA9) == "\u{C3}\u{A9}", "independent eight-bit character fields")
+let byteFields = [UInt8](arrayLiteral: 0x41, 0x8E, 0x42, 0).withUnsafeBufferPointer { buffer in
+    String(format: "[%4.2s][%-5s]", buffer.baseAddress!, buffer.baseAddress!)
+}
+check(byteFields == "[  Aé][AéB  ]", "system encoding and byte precision of a C string")
+
+// String.md X20: localize the radix point of a C floating-point conversion.
+let german = Locale(identifier: "de_DE")
+check(String(format: "[%10.2a][%A]", locale: german, 1.25, -1.5) == "[ 0x1,40p+0][-0X1,8P+0]", "hexadecimal fractions with a comma")
+check(String(format: "%a|%a", locale: Locale(identifier: "ar_EG"), 1.5, 2.0) == "0x1٫8p+0|0x1p+1", "only the hexadecimal radix point is localized")
+check(String(format: "%a|%A", locale: nil, 1.5, 1.25) == "0x1.8p+0|0X1.4P+0", "hexadecimal fractions without a locale")
+check(String(format: "%a|%A|%a", locale: german, Double.infinity, -Double.infinity, Double.nan) == "inf|-INF|nan", "hexadecimal special values")
+
 print("checks: \(checks)")
