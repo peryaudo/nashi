@@ -1360,16 +1360,17 @@ locale they are given and only say whether there was one.
   initializer D79 names for this method. The oracle records the same text,
   `(\n    "1.5"\n)`, with `fr_FR` and with a `nil` locale in
   `h18_explicit_locale_array_number`. The number inside the array retains its decimal point
-  in both calls.
+  in both calls, limiting D79's description of locale-aware object formatting: the array's
+  number is not localized in this case.
 - H19. `%@` of an object that overrides `description` (`"plain"`) and answers
   `descriptionWithLocale:` with `"withLocale"` or `"nilLocale"` by whether the argument is nil.
-  By D79 `localizedStringWithFormat(_:_:)` gives `"withLocale"`; `"plain"` or `"nilLocale"`
-  would contradict it (`h19_object_with_locale_description`).
+  The oracle records `"withLocale"` from `localizedStringWithFormat(_:_:)` in
+  `h19_object_with_locale_description`, consistent with D79 for this object.
 - H20. The boundary of H19: an object with `description` only, in the format `"<%@>"`; by D79
-  `"<plain>"` (`h20_object_without_locale_description`).
-- H21. The object of H19 as the one element of an `NSArray`, under `%@`: the text tells whether
-  the element was asked with a locale, without one, or for its `description`
-  (`h21_array_element_locale_description`).
+  `"<plain>"`, which the oracle records in `h20_object_without_locale_description`.
+- H21. With the object of H19 as the sole element of an `NSArray`, the oracle records
+  `(\n    plain\n)` from `localizedStringWithFormat(_:_:)` in
+  `h21_array_element_locale_description`. The text contains the element's plain description.
 
 ### A: asked after the run
 
@@ -2388,8 +2389,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
   is for an area whose probes may set the locale of the run. For the `NSArray` case, H18 asks
   the formatting D79 names, with the locale as an argument; it does not observe this method.
-  H19 and H21 observe through this method that an object is asked for its locale-aware
-  description; the decimal separator stays unobserved through it.
+  H19 observes locale-aware description for a direct custom object argument. H21 observes
+  plain description text for a custom array element. Neither records the decimal separator
+  through this method. The probes also leave open which description method the formatter
+  calls on the array itself. An `NSArray` subclass whose `description` and
+  `descriptionWithLocale:` return distinct fixed strings would distinguish them under `%@`
+  without reading the current locale.
 - N32. A negative field in the reverse conversion other than the two calls under "Ended the
   process" (for example `{-1, 0}`, `{0, -1}` or `{-1, 2}` on `"abc"`) is not asked: it breaks
   the precondition stated there. The same precondition applies when the target is a
