@@ -292,6 +292,12 @@ unimplemented. Their goldens stand as oracle observations. What would close the 
 §2.1.4 source of the system's type declarations, which is outside what this area's probes
 can produce.
 
+Raised once more, the finding names two missing inputs, and no probe is added for either.
+For the system's declarations, a further suffix probe would answer only for the extensions
+it names. For the running app's declarations, the documented form is known (B24), but
+handing those entries to the target is bundle support in the implementation, and observing
+their effect needs an oracle app with its own declaration (see "Not probed").
+
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
 regular file, including those with `.app`, `.bundle`, `.rtfd` and `.APP` extensions.
