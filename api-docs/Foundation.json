@@ -66683,6 +66683,1488 @@
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/islamicummalqura",
       "area": "Foundation/DateComponents",
       "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamicUmmAlQura"
+    },
+    {
+      "name": "ProcessInfo:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.processInfo",
+      "kind": "property",
+      "declaration": "class var processInfo: ProcessInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/processinfo",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.arguments",
+      "kind": "property",
+      "declaration": "var arguments: [String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/arguments",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.environment",
+      "kind": "property",
+      "declaration": "var environment: [String : String] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/environment",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.globallyUniqueString",
+      "kind": "property",
+      "declaration": "var globallyUniqueString: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/globallyuniquestring",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.isMacCatalystApp",
+      "kind": "property",
+      "declaration": "var isMacCatalystApp: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/ismaccatalystapp",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.isiOSAppOnMac",
+      "kind": "property",
+      "declaration": "var isiOSAppOnMac: Bool { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/isiosapponmac",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.isiOSAppOnVision",
+      "kind": "property",
+      "declaration": "var isiOSAppOnVision: Bool { get }",
+      "availability": {
+        "iOS": "26.1",
+        "iPadOS": "26.1",
+        "macCatalyst": "26.1",
+        "macOS": "26.1",
+        "tvOS": "26.1",
+        "visionOS": "26.1",
+        "watchOS": "26.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/isiosapponvision",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.processIdentifier",
+      "kind": "property",
+      "declaration": "var processIdentifier: Int32 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/processidentifier",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.processName",
+      "kind": "property",
+      "declaration": "var processName: String { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/processname",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.userName",
+      "kind": "property",
+      "declaration": "var userName: String { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.12",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/username",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.fullUserName",
+      "kind": "property",
+      "declaration": "var fullUserName: String { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.12",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/fullusername",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.automaticTerminationSupportEnabled",
+      "kind": "property",
+      "declaration": "var automaticTerminationSupportEnabled: Bool { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.7",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/automaticterminationsupportenabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.hostName",
+      "kind": "property",
+      "declaration": "var hostName: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/hostname",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.operatingSystemVersionString",
+      "kind": "property",
+      "declaration": "var operatingSystemVersionString: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemversionstring",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.operatingSystemVersion",
+      "kind": "property",
+      "declaration": "var operatingSystemVersion: OperatingSystemVersion { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.processorCount",
+      "kind": "property",
+      "declaration": "var processorCount: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/processorcount",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.activeProcessorCount",
+      "kind": "property",
+      "declaration": "var activeProcessorCount: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activeprocessorcount",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.physicalMemory",
+      "kind": "property",
+      "declaration": "var physicalMemory: UInt64 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/physicalmemory",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.systemUptime",
+      "kind": "property",
+      "declaration": "var systemUptime: TimeInterval { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/systemuptime",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.thermalState",
+      "kind": "property",
+      "declaration": "var thermalState: ProcessInfo.ThermalState { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.property",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.isLowPowerModeEnabled",
+      "kind": "property",
+      "declaration": "var isLowPowerModeEnabled: Bool { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "12.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/islowpowermodeenabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.thermalStateDidChangeNotification",
+      "kind": "property",
+      "declaration": "class let thermalStateDidChangeNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangenotification",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.disableSuddenTermination()",
+      "kind": "method",
+      "declaration": "func disableSuddenTermination()",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.6",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/disablesuddentermination()",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.enableSuddenTermination()",
+      "kind": "method",
+      "declaration": "func enableSuddenTermination()",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.6",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/enablesuddentermination()",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.disableAutomaticTermination(_:)",
+      "kind": "method",
+      "declaration": "func disableAutomaticTermination(_ reason: String)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.7",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/disableautomatictermination(_:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.enableAutomaticTermination(_:)",
+      "kind": "method",
+      "declaration": "func enableAutomaticTermination(_ reason: String)",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": "10.7",
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/enableautomatictermination(_:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.isOperatingSystemAtLeast(_:)",
+      "kind": "method",
+      "declaration": "func isOperatingSystemAtLeast(_ version: OperatingSystemVersion) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/isoperatingsystematleast(_:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.operatingSystem()",
+      "kind": "method",
+      "declaration": "func operatingSystem() -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystem()",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.operatingSystemName()",
+      "kind": "method",
+      "declaration": "func operatingSystemName() -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemname()",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.beginActivity(options:reason:)",
+      "kind": "method",
+      "declaration": "func beginActivity(options: ProcessInfo.ActivityOptions = [], reason: String) -> any NSObjectProtocol",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/beginactivity(options:reason:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.endActivity(_:)",
+      "kind": "method",
+      "declaration": "func endActivity(_ activity: any NSObjectProtocol)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/endactivity(_:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.performActivity(options:reason:using:)",
+      "kind": "method",
+      "declaration": "func performActivity(options: ProcessInfo.ActivityOptions = [], reason: String, using block: @escaping () -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/performactivity(options:reason:using:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.performExpiringActivity(withReason:using:)",
+      "kind": "method",
+      "declaration": "func performExpiringActivity(withReason reason: String, using block: @escaping @Sendable (Bool) -> Void)",
+      "availability": {
+        "iOS": "8.2",
+        "iPadOS": "8.2",
+        "macCatalyst": "13.1",
+        "macOS": null,
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/performexpiringactivity(withreason:using:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "NSNotification.Name.NSProcessInfoPowerStateDidChange",
+      "kind": "property",
+      "declaration": "static let NSProcessInfoPowerStateDidChange: NSNotification.Name",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "12.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsprocessinfopowerstatedidchange",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion",
+      "kind": "struct",
+      "declaration": "struct OperatingSystemVersion",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/init()",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion.init(majorVersion:minorVersion:patchVersion:)",
+      "kind": "init",
+      "declaration": "init(majorVersion: Int, minorVersion: Int, patchVersion: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/init(majorversion:minorversion:patchversion:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion.majorVersion",
+      "kind": "property",
+      "declaration": "var majorVersion: Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/majorversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion.minorVersion",
+      "kind": "property",
+      "declaration": "var minorVersion: Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/minorversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion.patchVersion",
+      "kind": "property",
+      "declaration": "var patchVersion: Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/patchversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension OperatingSystemVersion : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion:Sendable",
+      "kind": "conformance",
+      "declaration": "extension OperatingSystemVersion : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "OperatingSystemVersion:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension OperatingSystemVersion : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions",
+      "kind": "struct",
+      "declaration": "struct ActivityOptions",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt64)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/init(rawvalue:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.rawValue",
+      "kind": "property",
+      "declaration": "let rawValue: UInt64",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.idleDisplaySleepDisabled",
+      "kind": "property",
+      "declaration": "static var idleDisplaySleepDisabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/idledisplaysleepdisabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.idleSystemSleepDisabled",
+      "kind": "property",
+      "declaration": "static var idleSystemSleepDisabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/idlesystemsleepdisabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.suddenTerminationDisabled",
+      "kind": "property",
+      "declaration": "static var suddenTerminationDisabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/suddenterminationdisabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.automaticTerminationDisabled",
+      "kind": "property",
+      "declaration": "static var automaticTerminationDisabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/automaticterminationdisabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.userInitiated",
+      "kind": "property",
+      "declaration": "static var userInitiated: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinitiated",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.userInteractive",
+      "kind": "property",
+      "declaration": "static var userInteractive: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinteractive",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.userInitiatedAllowingIdleSystemSleep",
+      "kind": "property",
+      "declaration": "static var userInitiatedAllowingIdleSystemSleep: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinitiatedallowingidlesystemsleep",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.background",
+      "kind": "property",
+      "declaration": "static var background: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/background",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.latencyCritical",
+      "kind": "property",
+      "declaration": "static var latencyCritical: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/latencycritical",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.animationTrackingEnabled",
+      "kind": "property",
+      "declaration": "static var animationTrackingEnabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/animationtrackingenabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions.trackingEnabled",
+      "kind": "property",
+      "declaration": "static var trackingEnabled: ProcessInfo.ActivityOptions { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/trackingenabled",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : OptionSet",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ActivityOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ActivityOptions : SetAlgebra",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState",
+      "kind": "enum",
+      "declaration": "enum ThermalState",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.nominal",
+      "kind": "case",
+      "declaration": "case nominal",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/nominal",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.fair",
+      "kind": "case",
+      "declaration": "case fair",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/fair",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.serious",
+      "kind": "case",
+      "declaration": "case serious",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.critical",
+      "kind": "case",
+      "declaration": "case critical",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/critical",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/init(rawvalue:)",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:Equatable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:Sendable",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
+    },
+    {
+      "name": "ProcessInfo.ThermalState:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension ProcessInfo.ThermalState : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10.3",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
+      "area": "Foundation/ProcessInfo"
     }
   ]
 }
