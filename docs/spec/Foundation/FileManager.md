@@ -943,3 +943,8 @@ before producing a build result or a public probe verdict.
 After the U41 golden was recorded, `make conform FILTER=Foundation/FileManager`
 printed only the `tools/conform` invocation. The harness reported `state=exited`
 and `exit=killed` before the judge printed a verdict.
+
+The latest rerun, tracked as `filemanager`, also printed only the
+`tools/conform` invocation and ended with `state=exited` and `exit=killed`.
+The judge supplied no verdict. Both TypeIndex entries were verified against
+main in key order and values, and the target area listing was confirmed.
