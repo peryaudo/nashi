@@ -32,7 +32,9 @@ second apart. The exact URL of every symbol is in `api-docs/Foundation.json` und
   `NSCopying`, `NSCoding` and `NSSecureCoding` require; the bridge between the two (the
   conformance of `IndexPath` to `ReferenceConvertible` and `_ObjectiveCBridgeable`, and the
   custom `AnyHashable` form of `NSIndexPath`), which only [OSS] describes. `api-docs` lists them
-  under the area `Foundation/IndexPath`: 88 entries.
+  in 88 entries. The `struct IndexPath` entry retains main's area `Foundation/TypeIndex`
+  and compile probe `Foundation/TypeIndex/compile_IndexPath` (ADR-0137). The other 87
+  entries are under `Foundation/IndexPath`.
 - Out: `row`, `section`, `item`, `init(row:section:)`, `init(item:section:)` of `IndexPath` and
   `row`, `section`, `item`, `init(forRow:inSection:)`, `init(forItem:inSection:)` of
   `NSIndexPath`. [IP] and [NIP] list them, but they are added by UIKit (the identifier of the
