@@ -8,6 +8,7 @@ internal import Synchronization
 private struct DecodingScope {
     let fields: NSDictionary
     var position = 0
+    var allowsNilObject = false
 
     mutating func next() -> String {
         defer { position += 1 }
@@ -19,7 +20,7 @@ private struct DecodingScope {
 open class NSKeyedUnarchiver: NSCoder {
     private let objects: NSArray
     private var scope: DecodingScope
-    private var decoded: [Int: Result<AnyObject, any Error>] = [:]
+    private var decoded: [Int: Result<AnyObject?, any Error>] = [:]
     private var allowed: [AnyClass]?
     // NotificationCenter C1/C3: the initial secure default can be changed before reading.
     // Once explicitly enabled or used, secure coding stays on (NSCoding D28).
@@ -282,7 +283,8 @@ open class NSKeyedUnarchiver: NSCoder {
             case .failure(let error):
                 failWithError(error)
                 return nil
-            case .success(let object):
+            case .success(let value):
+                guard let object = value else { return nil }
                 // D8, D19. Remapping a name cannot change the class of a cached instance.
                 if entry is NSDictionary && !accepts(type(of: object)) { return corrupt(nil) }
                 return object
@@ -310,6 +312,10 @@ open class NSKeyedUnarchiver: NSCoder {
         return result
     }
 
+    internal func allowNilDecodedObject() {
+        scope.allowsNilObject = true
+    }
+
     // O3. A back reference must see the allocation while init(coder:) is still running.
     private func initialize(_ cls: AnyClass, index: Int, fields: NSDictionary) -> AnyObject? {
         typealias Allocate = @convention(c) (AnyClass, Selector) -> UnsafeMutableRawPointer
@@ -324,6 +330,10 @@ open class NSKeyedUnarchiver: NSCoder {
         scope = DecodingScope(fields: fields)
         defer { scope = previous }
         guard let made = unsafeBitCast(initializer, to: Initialize.self)(raw, initialize, self) else {
+            if scope.allowsNilObject && error == nil {
+                decoded[index] = .success(nil)
+                return nil
+            }
             let failure = error ?? codingError(NSCoderValueNotFoundError)
             decoded[index] = .failure(failure)
             if error == nil { failWithError(failure) }

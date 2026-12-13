@@ -204,7 +204,7 @@ Coding, copying and types
   pipelining. The relative URL reads back absolute and empty data remains present.
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
   returns nil without throwing (`coding_root_is_string`).
-- The archive probes for both mutable and immutable requests distinguish the two
+- U32. The archive probes for both mutable and immutable requests distinguish the two
   decoding entry points. For an archive written with secure coding enabled,
   `unarchiveTopLevelObjectWithData` returns nil and `unarchivedObject(ofClass:from:)`
   returns a request with method `PUT` (`coding_archive_immutable_secure`,
@@ -212,11 +212,20 @@ Coding, copying and types
   disabled, the first call returns a request with method `PUT` and the second
   throws (`coding_archive_immutable_nonsecure`, `coding_archive_mutable_nonsecure`).
   The latter result accounts for the nil method and equality recorded through
-  `try?` in `coding_nonsecure_round_trip`.
+  `try?` in `coding_nonsecure_round_trip`. With a secure archive, a direct unarchiver
+  configured for nonsecure decoding returns nil with no recorded error, both with and
+  without an allowed class. A direct secure read without an allowed class returns nil
+  and records NSCocoaErrorDomain code 4864. The secure read with an allowed request
+  class returns method `PUT` (`coding_decode_direct_unarchiver`).
+  `coding_decode_error_toplevel_secure` confirms that the convenience nonsecure read
+  returns nil without throwing. The target records the writer's mode in its own keyed
+  request representation and accepts older target archives that omit this field.
 - `coding_archive_keys_nonsecure` records a single top key, `root`, and three
   class names in the archive object table: `NSMutableURLRequest`,
   `NSMutableDictionary` and `NSURL`. The probe records a union of 62 keys across
   the object table. It does not associate any of those keys with an object or value.
+  All seven `coding_archive_fields_*` probes record `parsed = false` in both modes,
+  leaving the request's fields and values unresolved.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
@@ -229,6 +238,7 @@ Coding, copying and types
 - The request archive layout and the reason for the decoding difference remain open.
   For each secure-coding setting, record the request object's own keys, value types and
   referenced payloads for a default request and for requests varying one public property
-  at a time. Record the NSError domain and code for the thrown decode and the decoded
-  result from a configured `NSKeyedUnarchiver`. These inputs would show how public
-  property values map to each archive and where the two decoding paths diverge.
+  at a time. The XML probes need a way to read archive references. Record the NSError
+  domain and code thrown when a secure reader reads a nonsecure request archive.
+  Cross-decode simulator and target archives to settle wire compatibility once the
+  request layout has been identified.
