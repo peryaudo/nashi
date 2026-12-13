@@ -45,8 +45,8 @@ both `make build` and `make conform FILTER=Foundation/NSCoding` reported
 The conformance attempt printed no probe count. A retry at kept branch
 revision `82fe481d4` also reported `exit=killed` after printing
 `tools/conform --filter Foundation/NSCoding`, with no probe count.
-The next retry at kept branch revision `47a206288` produced the same output
-and ended before a verdict.
+Retries at kept branch revisions `47a206288` and `a364e8e8d` produced the
+same output and ended before a verdict.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
