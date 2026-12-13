@@ -764,8 +764,11 @@ The following gaps include the answers from later runs where a public golden now
   pointer before masking and record a copied item with name `a b` and value `%2B&`.
   Also compare a bridged item with an empty value to the direct case.
 
-- N15. U31 (e) remains open. To settle it, compile the call with the argument
-  label `URL:` and record the compiler's response (A31). Both spellings on the
+- N15. U31 (e) remains open and no probe settles it: a `URL:` call that the compiler
+  rejects stops the area's build and leaves no golden, a compile probe records only a
+  successful build, and the probe `compile_NSURLComponents_initWithUppercaseURLBase`
+  (kept for its golden, so not renamed) calls the lower-case `url:`. A `URL:` probe is
+  to be added only with the oracle's compiler diagnostic for the spelling in hand (A31). Both spellings on the
   target use the same resolution flag. The target delegates to the value type
   [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
   - A31 (f) records identity only for an assigned Int. The target reuses an ordinary
