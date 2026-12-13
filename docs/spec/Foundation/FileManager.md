@@ -982,3 +982,8 @@ the judge returned a verdict.
 The verification run at `accd8bcd5` again printed only the conform invocation
 before the harness reported `state=exited` and `exit=killed`. The target area
 is listed, and the current suite still has no target verdict.
+
+At `cd5aea214`, the `filemanager-current` run of
+`make conform FILTER=Foundation/FileManager` printed only the conform
+invocation. The harness reported `state=exited` and `exit=killed` before
+the judge returned a verdict.
