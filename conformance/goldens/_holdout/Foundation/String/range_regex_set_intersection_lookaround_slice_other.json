@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/String/range_regex_set_intersection_lookaround_slice_other",
+  "records": [
+    {
+      "key": "beforeMark behind",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "beforeMark notBehind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeMark aheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeMark notAheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "beforeMark behindAheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeMark behindNotAheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "beforeMark greekAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark behind",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "afterMark notBehind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark aheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "afterMark notAheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark behindAheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "afterMark behindNotAheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterMark greekAhead",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther behind",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "oneFurther notBehind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther aheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "oneFurther notAheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther behindAheadMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "oneFurther behindNotAheadMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneFurther greekAhead",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e630b4a7241a83ae6d8ad320d7ee69aa47758e4850112287e17cdb62322d647"
+}

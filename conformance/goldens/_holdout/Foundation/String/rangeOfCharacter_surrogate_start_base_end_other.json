@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_base_end_other",
+  "records": [
+    {
+      "key": "to6 scalarAndBase forward",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to6 scalarAndBase anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 scalarAndBase backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to6 scalarAndBase anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to6 inverse forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "to6 inverse anchored",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "to6 inverse backwards",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "to6 inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 scalarAndBase forward",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to7 scalarAndBase anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 scalarAndBase backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to7 scalarAndBase anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 inverse forward",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "to7 inverse anchored",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "to7 inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f0855e73ab2b68d05b461fd67d3242422673761bc0de4011700f546e4ba2378"
+}
