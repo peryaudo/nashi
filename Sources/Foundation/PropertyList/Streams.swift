@@ -127,7 +127,7 @@ open class InputStream: Stream {
 open class OutputStream: Stream {
     private var buffer: UnsafeMutableBufferPointer<UInt8>?
 
-    public required init(toMemory: ()) {
+    public init(toMemory: ()) {
         super.init()
         memory = Data()
     }
