@@ -56,11 +56,11 @@ public golden records is under "Not probed".
   the two types; they are recorded in `api-docs` with `requirementOf` and the protocol's page.
 - `Copyable`, `Escapable`, and `SendableMetatype` are also listed on the type pages; every struct
   has them without a declaration, so `api-docs` carries no entry for them.
-- Out: the members of `NSURLComponents`, and of `NSURLQueryItem` its coding. The two classes are
-  in `api-docs` because `ReferenceConvertible.ReferenceType` names them, with
-  `membersTranscribed: false`; since M4 `api-docs` also carries `copy(with:)` of both, the
-  initializer and two properties of `NSURLQueryItem`, and the bridging members of the two
-  structures ("On the target", T1).
+- M4 also covers the reference types `NSURLComponents` and `NSURLQueryItem`, their initializers
+  `init()` and `init(name:value:)` respectively, copying, the query item's `name` and `value`,
+  and conversions to and from the structures (T1). The other `NSURLComponents` members have
+  declarations in `api-docs` and on the target but no probes yet (U31, T4). Coding for
+  `NSURLQueryItem` remains out of scope (`membersTranscribed: false`).
 - `URL` itself is the area `Foundation/URL`. Probes here use `URL(string:)`,
   `URL(string:relativeTo:)`, `absoluteString`, `relativeString`, `relativePath`, and `baseURL` only
   to observe what `URLComponents` produced.
@@ -728,8 +728,9 @@ No public probe replaces the conversion probes; N10 stays open.
   Foundation has no `URLQueryItem.ReferenceType`). D-item lists the conformance and the
   oracle records `compiled: true`.
 - On 2026-12-12 `make conform FILTER=Foundation/URLComponents` reported
-  `Foundation/URLComponents: public 327/327 PASS` against the Nashi target. This includes
-  the reference type (T1), both user and password setters (T2) and the conditional cast (A33).
+  `Foundation/URLComponents: public 329/329 PASS` against the Nashi target. This includes
+  the reference type (T1), both user and password setters (T2), and the class and reference
+  bits observed after conditionally casting a subclass copy from `Any` to `AnyObject` (A33).
 
 ## On the target (M4)
 
