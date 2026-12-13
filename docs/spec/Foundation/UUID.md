@@ -307,8 +307,8 @@ golden of that text; each is repaired under its id.
   `make conform FILTER=Foundation/UUID`, run through `harness/long-run`, exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
   check for `random(using:)`. The UUID declarations, sources, probes, goldens, and target
-  area list are identical to that run. On the rerun from `c814855b5`,
-  `harness/long-run wait uuid-conform` reported `state=exited` and `exit=killed`
+  area list are identical to that run. On the rerun from `41f8ed6e7`,
+  `harness/long-run wait uuid-final` reported `state=exited` and `exit=killed`
   after printing the `tools/conform` invocation and before the judge issued a verdict.
   The checked-in `conformance/PASSING.txt`
   contains no UUID area entries, so the completed area run is the recorded target evidence.
