@@ -332,9 +332,10 @@ split the text
   lookbehind, with and without `backwards`, with a nil locale on a nonzero-origin slice, in
   ranges that start on the first or second combining mark of a grapheme and end after two
   following letters: `range_regex_icu_only_anchored_backwards_split_grapheme`. Patterns
-  for the marks, for the last letter, for the base before the lower bound and for the first
-  letter after the grapheme tell apart anchoring at either end, a rounded lower bound and
-  no match.
+  for the contiguous marks match 4..<6 from the first mark and 5..<6 from the
+  second. The mark after the lookbehind matches 4..<5 from the first mark only.
+  The base and the patterns for letters after the grapheme give nil at both bounds.
+  Adding `backwards` leaves every result unchanged.
 - A case-insensitive lookbehind, positive and negative, whose preceding character is just
   outside the search range, inside or outside the slice, with and without `anchored`, with
   nil and `en_US` locales: `range_regex_lookbehind_outside_range`. In both locales the
@@ -438,15 +439,22 @@ split the text
 - Case-insensitive, variable-length lookbehind combined with `\b` or `\B` at the lower
   bound of a search range, unanchored and anchored, with nil, `en_US` and `tr_TR` locales,
   on a nonzero-origin slice that holds the preceding letter and on one equal to the range:
-  `range_regex_lookbehind_word_boundary_slice`. A match of the lookbehind with `\b` there
-  means the lookbehind sees the preceding letter while the boundary assertion does not.
+  `range_regex_lookbehind_word_boundary_slice`. With the preceding letter in the
+  slice, positive lookbehind matches on its own and with `\b`. When the slice equals
+  the search range, only negative lookbehind with `\b` matches. Every `\B`
+  variant gives nil. All successful matches are 4..<6 in base-relative UTF-16 units,
+  with identical results across the three locales and both anchoring choices.
 - Case-insensitive, variable-length lookbehind combined with `$`, with positive and negative
   lookahead, and with both, anchored, with nil, `en_US` and `tr_TR` locales, in ranges that
   end before the combining mark of a decomposed grapheme, after it, or one unit further, on
   a slice that holds the text after the range:
-  `range_regex_lookbehind_end_anchor_grapheme`. A lookahead for the mark or for the
-  following hyphen tells whether it sees past the upper bound, and `$` whether that bound
-  ends the input, for each locale.
+  `range_regex_lookbehind_end_anchor_grapheme`. All three locales record the same
+  results. Ending before the mark gives 4..<5 for the base or dot followed by `$`,
+  and for negative lookahead for the mark with or without `$`. With either later
+  upper bound, only positive lookahead for the mark without `$` matches the base.
+  For the pattern consuming the base and mark, negative lookahead for the hyphen
+  matches 4..<6 when the range ends just after the mark. Positive lookahead for the
+  hyphen matches 4..<6 when the range includes it. The other searches give nil.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
