@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n1_chain_nocapture_other",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "call",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c75936e8cf944728c81a98e80316b9f35875dedf66008f3d7b5d09bf3f7de53"
+}

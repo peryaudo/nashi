@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n3_identity_copy_capture_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "items",
+      "kind": "value",
+      "value": [3, 5, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94c5d781230f42eba0ffa4e6ec893d12a8d0a90a342714cc19f30024037d0b25"
+}
