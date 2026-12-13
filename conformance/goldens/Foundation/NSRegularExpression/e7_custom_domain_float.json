@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/e7_custom_domain_float",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=probe.domain Code=2048 \"(null)\" UserInfo={NSInvalidValue=0.10000000149011612}"
+    },
+    {
+      "key": "boxed_description",
+      "kind": "value",
+      "value": "Error Domain=probe.domain Code=2048 \"(null)\" UserInfo={NSInvalidValue=0.10000000149011612}"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (probe.domain error 2048.)"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b321bb973538f05015abe63623812398414d382042afdbb798f45781af87ef"
+}

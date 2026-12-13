@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/e7_other_key_infinity",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=+infinity}"
+    },
+    {
+      "key": "boxed_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=+infinity}"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value is invalid."
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22b612962f401cbf1a6ba8dfa8d73fcf3c3fd2ede10bb52ff544cb20d309e378"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/e7_other_code_infinity",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2049 \"(null)\" UserInfo={NSInvalidValue=+infinity}"
+    },
+    {
+      "key": "boxed_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2049 \"(null)\" UserInfo={NSInvalidValue=+infinity}"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The operation couldn’t be completed. (Cocoa error 2049.)"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51a5aac35b9d23532a7b13d9a2abd39ff2ebd8b2294b08ebdf6d1f928da5294b"
+}

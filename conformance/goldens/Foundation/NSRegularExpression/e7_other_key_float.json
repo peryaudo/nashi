@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/e7_other_key_float",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=0.10000000149011612}"
+    },
+    {
+      "key": "boxed_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=0.10000000149011612}"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value is invalid."
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1927dc1bbda89e104eb1abe245b5e3791bf9b8a4f8a5ef609b7d64a30a4dcdf9"
+}

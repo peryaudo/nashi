@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_other_key_boolean",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=false}"
+    },
+    {
+      "key": "boxed_description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value is invalid.\" UserInfo={ProbeValue=false}"
+    },
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value is invalid."
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99361d3af153a3b1007b213d4bca88d872b1dc822c1a990c99bfa2314f18fd60"
+}
