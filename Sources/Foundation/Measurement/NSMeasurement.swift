@@ -53,10 +53,8 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     open override var hash: Int {
-        // The Measurement memo records magnitude-sensitive finite hashes and collisions
-        // among signed zeros, infinities and NaNs.
-        let magnitude = doubleValue.isFinite ? doubleValue.magnitude : 0
-        return unit.hash ^ magnitude.hashValue
+        // Measurement.md N4–N6. Use CoreFoundation's numeric hash for the amount.
+        unit.hash ^ NSNumber(value: doubleValue).hash
     }
 
     @objc(copyWithZone:)

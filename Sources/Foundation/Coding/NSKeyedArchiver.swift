@@ -242,17 +242,15 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // Measurement.md U5. App subclasses that change the decoding initializer
-    // must override supportsSecureCoding.
-    private static func supportsSecureArchive(_ object: AnyObject, archiveClass: AnyClass) -> Bool {
+    // Measurement.md U5, U8 and U11. Outside the tested class clusters, a
+    // distinct decoding initializer requires its own secure coding declaration.
+    private static func supportsSecureArchive(_ object: AnyObject) -> Bool {
         let cls: AnyClass = type(of: object)
         guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
-        // Built-in class clusters code their contents through the normalized archive class.
-        if cls != archiveClass {
-            return (archiveClass as? NSSecureCoding.Type)?.supportsSecureCoding == true
+        if object is NSArray || object is NSDictionary || object is NSString ||
+            object is NSSet || object is NSData || object is NSNumber {
+            return true
         }
-        // Foundation classes can inherit the secure coding contract of their superclass.
-        guard !String(reflecting: cls).hasPrefix("Foundation.") else { return true }
         let superclass: AnyClass? = class_getSuperclass(cls)
         let initializer = sel_registerName("initWithCoder:")
         guard let method = class_getInstanceMethod(cls, initializer) else { return true }
@@ -267,15 +265,14 @@ open class NSKeyedArchiver: NSCoder {
     }
 
     private static func codingClass(_ object: AnyObject) -> AnyClass {
-        (object as? NSObject)?.classForKeyedArchiver ?? archiveClass(object)
+        (object as? NSObject)?.classForKeyedArchiver ?? defaultCodingClass(object)
     }
 
     private func reference(to object: AnyObject, codingClass: AnyClass) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
-        let cls: AnyClass = defaultCodingClass(object)
         guard let coding = object as? NSCoding,
-              !secure || Self.supportsSecureArchive(object, archiveClass: cls) else {
+              !secure || Self.supportsSecureArchive(object) else {
             rejectInvalidCodingValue()
             return nil
         }
@@ -291,6 +288,7 @@ open class NSKeyedArchiver: NSCoder {
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
         // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
+        let cls: AnyClass = defaultCodingClass(object)
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)

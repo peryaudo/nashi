@@ -418,7 +418,7 @@ open class UnitTemperature: Dimension, @unchecked Sendable {
     }
 }
 
-// A predefined unit archives under its public unit class (units_coder_class_*).
+// Measurement.md U3. A predefined unit archives under its public unit class.
 private final class PredefinedLength: UnitLength, @unchecked Sendable {
     override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitLength.self }

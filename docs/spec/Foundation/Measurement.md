@@ -986,6 +986,17 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
 - N5 With one shared meters unit, amounts 1 and 1 have equal hashes, as do 3 and −3.
   The pairs 1 and 2, 1 and 1.5, and 7 and 1000000 have different hashes
   (`nsmeasurement_hash_amounts`).
+- N6 With a shared meters unit, both signs of 1.5, 0.5 and the greatest finite magnitude
+  have matching hashes. The greatest finite magnitude also collides with its next value down
+  and with zero (`nsmeasurement_hash_signs`). The smallest subnormal collides with zero, its
+  negation, its double and the least normal magnitude, which also collides with its own
+  negation (`nsmeasurement_hash_subnormal`). Both infinities and the tested NaN collide
+  with zero and with each other in the pairs tested (`nsmeasurement_hash_nonfinite`).
+  Each pair reported in these three probes compares unequal.
+- U11 The tested `NSData` and runtime-created `NSNumber` subclasses inherit a true
+  `supportsSecureCoding` and archive successfully. The number probe additionally records
+  that its `initWithCoder:` implementation differs from its superclass's
+  (`secure_cluster_data_own_coder`, `secure_cluster_number_own_coder`).
 - U9 A meters archive rewritten through property-list serialization with the specifier left
   untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
   still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
@@ -1000,10 +1011,16 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   by U7 and U9 leave the plist scalar type unspecified. U10 directly compares the same
   value encoded as an integer and as a real.
 
+- P4 Converting one centigram to milligrams produces the symbol `mg` and the double
+  immediately above 10 (`units_mass_centigrams_convert`).
+
 ### Not probed (unit members)
 
-- The `NSMeasurement` hash beyond the amounts of N5 and N6. The probes sample pairs of
-  amounts; they do not record a rule over the whole range of doubles.
+- The `NSMeasurement` hash beyond the pairs in N4–N6. Nashi combines the unit hash with
+  the existing numeric hash derived from Apple's open-source CoreFoundation (`CFNumber.c`).
+  The recorded collisions and distinctions are consistent with that choice. Compare hashes
+  for 1 and `Double(1).nextUp`, zero and powers of two around 2⁶⁴, and measurements of the same amount
+  with unequal units to distinguish numeric precision, wrapping and unit contributions.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
@@ -1029,8 +1046,10 @@ Source: the oracle run `001797182282399-a88b2aa8` of this area. The four public
   and "span" and a linear converter).
 - Precondition: the class of an object given to a secure archiver, when it is a subclass of a
   secure-coding class and has a distinct `initWithCoder:` implementation in the Objective-C runtime,
-  must override `supportsSecureCoding` itself. The two tested runtime-created subclasses
-  shared both method implementations with their superclass and archived successfully (U5).
+  must override `supportsSecureCoding` itself. The class cluster families tested in U8 and
+  U11 accept an inherited true declaration even with a distinct initializer. The two
+  runtime-created subclasses in U5 shared both method implementations with their superclass
+  and archived successfully.
 - One step short and nearest inputs: `unit_secure_named_before_encode` (everything up to the
   encode, and the inherited `supportsSecureCoding`), `unit_secure_named_plain_unsecured` and
   `unit_secure_named_dimension_unsecured` (the same kinds of subclass, archived and read with
