@@ -280,9 +280,12 @@ def start_long_run(request, role, deadline, sandboxed):
         return 1, "", check.stderr or "long-run: supervisor hook rejected the start\n"
 
     command = [script, "start", name, *args]
+    launch_cwd = cwd
     if sandboxed:
-        command = sandbox_command() + command
-    _, result = launch_long_run(command, cwd, env, deadline)
+        command = sandbox_command() + ["bash", "-c", 'cd -- "$1" && shift && exec "$@"',
+                                       "long-run", str(cwd), *command]
+        launch_cwd = worktree
+    _, result = launch_long_run(command, launch_cwd, env, deadline)
     return result
 
 

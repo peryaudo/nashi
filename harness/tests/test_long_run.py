@@ -72,10 +72,11 @@ if args[0] == "sandbox":
                 child.wait()
                 print(ack, end="", flush=True)
             sys.exit(0)
-    if command[1:3] == ["start", "worker"]:
+    if "worker" in command:
         assert os.environ.get("NASHI_LONG_RUN_SUPERVISED") == "1"
         assert "-c" in args and 'sandbox_mode="workspace-write"' in args
-        Path("sandbox-started-worker").touch()
+        assert Path.cwd() == Path(os.environ["TEST_WORKSPACE"]), Path.cwd()
+        Path(os.environ["TEST_REPO"], "sandbox-started-worker").touch()
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
@@ -86,10 +87,11 @@ prompt = sys.stdin.read()
 
 def run(*argv):
     command = [script, *argv]
+    cwd = os.environ["TEST_START_CWD"] if argv[0] == "start" else repo
     if argv[0] == "start" and os.environ.get("TEST_TOOL_CLEANUP") == "1":
-        done = run_with_tree_cleanup(command, cwd=repo, capture_output=True, text=True)
+        done = run_with_tree_cleanup(command, cwd=cwd, capture_output=True, text=True)
     else:
-        done = subprocess.run(command, cwd=repo, capture_output=True, text=True, check=True)
+        done = subprocess.run(command, cwd=cwd, capture_output=True, text=True, check=True)
     return done.stdout
 
 def status():
@@ -100,7 +102,10 @@ if "resume" in args:
     assert "Reaped process results: exit 7." in prompt, prompt
     answer = status()
 else:
-    if case == "wait":
+    if case == "subdirectory":
+        command = "test -f local-input || exit 9; touch ../build-output && " + (
+            "until [ -f ../release ]; do sleep 0.05; done; echo finished; exit 7")
+    elif case == "wait":
         command = ("until [ -f release ]; do sleep 0.05; done; echo finished; exit 7")
     elif case == "early":
         command = "sleep 1; echo finished; exit 7"
@@ -111,7 +116,7 @@ else:
     observed = run("wait", "worker", "0")
     if observed != "state=running\\n":
         sys.exit(f"long-run failed across tool calls: {observed.splitlines()!r}")
-    if case == "wait":
+    if case in ("wait", "subdirectory"):
         Path(repo, "release").touch()
         answer = status()
     else:
@@ -457,19 +462,37 @@ class AgentLongRunTest(unittest.TestCase):
     def run_case(self, sandbox, case, *, tool_cleanup=False):
         scratch = Path(HARNESS).parent / ".harness"
         scratch.mkdir(exist_ok=True)
+        if case == "subdirectory":
+            items = Path(HARNESS).parent / ".worktrees"
+            items.mkdir(exist_ok=True)
+            item_temp = tempfile.TemporaryDirectory(dir=items, prefix="test-long-run-")
+            self.addCleanup(item_temp.cleanup)
         with tempfile.TemporaryDirectory(dir=scratch, prefix="test-long-run-") as temp:
             root = Path(temp)
             fake = root / "codex"
             fake.write_text(FAKE_CODEX)
             fake.chmod(0o755)
-            repo = root / "repo"
-            subprocess.run(["git", "init", "-q", repo], check=True)
+            if case == "subdirectory":
+                repo = Path(item_temp.name)
+                subprocess.run(["git", "init", "-q", "--separate-git-dir", root / "git", repo], check=True)
+                start_cwd = repo / "source files"
+                start_cwd.mkdir()
+                (start_cwd / "local-input").touch()
+                workspace = repo
+            else:
+                repo = root / "repo"
+                subprocess.run(["git", "init", "-q", repo], check=True)
+                start_cwd = repo
+                workspace = Path(HARNESS).parent
             env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
                        NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
                        TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="15",
+                       TEST_WORKSPACE=str(workspace), TEST_START_CWD=str(start_cwd),
                        TEST_TOOL_CLEANUP="1" if tool_cleanup else "0",
                        NASHI_AGENT_STEP_CAP_S="3" if case == "deadline" else "10")
             env.pop("NASHI_ITEM", None)
+            if case == "subdirectory":
+                env["NASHI_ITEM"] = repo.name
             done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
                                   input="test a long command", capture_output=True,
                                   env=env, text=True, timeout=20)
@@ -487,6 +510,8 @@ class AgentLongRunTest(unittest.TestCase):
                 self.assertEqual(done.returncode, 0, done.stderr)
                 self.assertEqual(json.loads(done.stdout), expected)
                 self.assertEqual(settled.stdout, expected)
+                if case == "subdirectory":
+                    self.assertTrue((repo / "build-output").is_file())
             continuations = record.get("continuations", [])
             if case == "early":
                 self.assertEqual(len(continuations), 1)
@@ -500,6 +525,9 @@ class AgentLongRunTest(unittest.TestCase):
         for sandbox in ("on", "off"):
             with self.subTest(sandbox=sandbox):
                 self.run_case(sandbox, "wait")
+
+    def test_sandbox_uses_item_workspace_for_a_start_from_a_subdirectory(self):
+        self.run_case("on", "subdirectory")
 
     def test_codex_worker_is_continued_after_early_answer(self):
         for sandbox in ("on", "off"):
