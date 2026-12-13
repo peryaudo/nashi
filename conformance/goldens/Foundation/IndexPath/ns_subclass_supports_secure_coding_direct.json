@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_supports_secure_coding_direct",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overrideSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plainInstanceClass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c32fb22e0505129006287e3239703b0d0b176950849e57ea8a3ae7af10ddc956"
+}

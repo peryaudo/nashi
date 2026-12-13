@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/IndexPath/ns_identity_of_equal_paths_buffer",
+  "records": [
+    {
+      "key": "sameBuffer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherBuffer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lengthOne",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "459ebfed334b78247cecb6326ca5f4132b042965bb9e1ea104a579afd43e81ee"
+}
