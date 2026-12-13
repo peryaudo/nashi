@@ -521,8 +521,8 @@ which prevents recording a golden for such a check. The 69 supported symbols eac
 cataloged compile probe with a golden. The public behavior goldens for the documented
 conformance are `unitconverterlinear_sendable_overload` (the selected fallback overload),
 `unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
-`unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). No holdout twin
-asks which overload a type selects.
+`unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). A holdout twin
+asks the overload question again of values instead of metatypes.
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
