@@ -297,8 +297,9 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
   The last completed run of `make conform FILTER=Foundation/UUID` exited 0; the judge reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target build, including the Linux
-  compile check for `random(using:)`. The latest rerun via `harness/long-run` reported
-  `exit=killed` before the judge printed a verdict.
+  compile check for `random(using:)`. The latest rerun (`uuid-implementer-verify`) via
+  `harness/long-run` reported `state=exited` and `exit=killed` after printing
+  `tools/conform --filter Foundation/UUID`, before the judge printed a verdict.
   The metadata audit confirmed the struct's area and probe link, the target-area entry,
   and that each of the 47 current documentation entries links to a public compile probe
   whose golden names that probe and matches its source hash.
