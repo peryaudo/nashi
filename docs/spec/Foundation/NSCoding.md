@@ -4,7 +4,7 @@
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
-All ten entries match main at `5bf7c9ea5` in keys, key order and values,
+All ten entries match main at `a4b4f0dff` in keys, key order and values,
 including `area`, `compileProbe` and `membersTranscribed`. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
@@ -2091,6 +2091,12 @@ These cases lack direct observations. The inputs that would settle them are name
   Another point between the two bounds would repeat a timeout. Giving
   up on the read after a delay would make the record depend on elapsed
   time (R20, R21) and leave the read running in the oracle host (R19).
+  A review asked again for a bounded observation at the acceptance
+  boundary. None is known. The nearest read below the first observed
+  rejection is the discarded 2⁶⁰ − 1 attempt, so asking the same read
+  under a new name would add no smaller or faster case. The maximum is
+  therefore left unspecified, and Nashi's range check above is its own
+  choice rather than an observed limit.
   Try counts 2 and 3 on the same reference and compare the result with a
   single field holding 5. On success, archive the merged set again and
   read it back to check both directions.
@@ -2192,7 +2198,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json` at
-main `5bf7c9ea5`: each has the same keys, key order and values. A request that
+main `a4b4f0dff`: each has the same keys, key order and values. A request that
 writes the function as `NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)`
 entry: the listing has three parameters and no entry under the four-label name.
 The entries name `Foundation/TypeIndex` compile probes from main. Those probe
