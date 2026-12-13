@@ -47006,7 +47006,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit/symbol",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_symbol"
     },
     {
       "name": "Unit.init(symbol:)",
@@ -47023,7 +47024,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit/init(symbol:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_init_symbol"
     },
     {
       "name": "Unit.init(coder:)",
@@ -47040,7 +47042,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit/init(coder:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_init_coder"
     },
     {
       "name": "Dimension.init(symbol:converter:)",
@@ -47057,7 +47060,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/dimension/init(symbol:converter:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_dimension_init"
     },
     {
       "name": "Dimension.converter",
@@ -47074,7 +47078,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/dimension/converter",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_dimension_converter"
     },
     {
       "name": "Dimension.baseUnit()",
@@ -47091,7 +47096,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/dimension/baseunit()",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_dimension_base_unit"
     },
     {
       "name": "UnitConverter.baseUnitValue(fromValue:)",
@@ -47108,7 +47114,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverter/baseunitvalue(fromvalue:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverter_methods"
     },
     {
       "name": "UnitConverter.value(fromBaseUnitValue:)",
@@ -47125,7 +47132,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverter/value(frombaseunitvalue:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverter_methods"
     },
     {
       "name": "UnitConverterLinear.coefficient",
@@ -47142,7 +47150,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/coefficient",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_properties"
     },
     {
       "name": "UnitConverterLinear.constant",
@@ -47159,7 +47168,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/constant",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_properties"
     },
     {
       "name": "UnitConverterLinear.init(coefficient:)",
@@ -47176,7 +47186,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_inits"
     },
     {
       "name": "UnitConverterLinear.init(coefficient:constant:)",
@@ -47193,7 +47204,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:constant:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_inits"
     },
     {
       "name": "NSMeasurement.init(doubleValue:unit:)",
@@ -47210,7 +47222,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/init(doublevalue:unit:)",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_nsmeasurement_members"
     },
     {
       "name": "NSMeasurement.unit",
@@ -47227,7 +47240,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/unit",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_nsmeasurement_members"
     },
     {
       "name": "NSMeasurement.doubleValue",
@@ -47244,7 +47258,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmeasurement/doublevalue",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_nsmeasurement_members"
     },
     {
       "name": "UnitLength.megameters",
@@ -47261,7 +47276,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/megameters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.kilometers",
@@ -47278,7 +47294,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/kilometers",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.hectometers",
@@ -47295,7 +47312,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/hectometers",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.decameters",
@@ -47312,7 +47330,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/decameters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.meters",
@@ -47329,7 +47348,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/meters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.decimeters",
@@ -47346,7 +47366,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/decimeters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.centimeters",
@@ -47363,7 +47384,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/centimeters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.millimeters",
@@ -47380,7 +47402,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/millimeters",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.micrometers",
@@ -47397,7 +47420,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/micrometers",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.nanometers",
@@ -47414,7 +47438,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/nanometers",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.picometers",
@@ -47431,7 +47456,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/picometers",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.inches",
@@ -47448,7 +47474,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/inches",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.feet",
@@ -47465,7 +47492,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/feet",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.yards",
@@ -47482,7 +47510,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/yards",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.miles",
@@ -47499,7 +47528,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/miles",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.scandinavianMiles",
@@ -47516,7 +47546,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/scandinavianmiles",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.lightyears",
@@ -47533,7 +47564,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/lightyears",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.nauticalMiles",
@@ -47550,7 +47582,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/nauticalmiles",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.fathoms",
@@ -47567,7 +47600,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/fathoms",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.furlongs",
@@ -47584,7 +47618,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/furlongs",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.astronomicalUnits",
@@ -47601,7 +47636,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/astronomicalunits",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitLength.parsecs",
@@ -47618,7 +47654,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitlength/parsecs",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_length"
     },
     {
       "name": "UnitMass.kilograms",
@@ -47635,7 +47672,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/kilograms",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.grams",
@@ -47652,7 +47690,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/grams",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.decigrams",
@@ -47669,7 +47708,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/decigrams",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.centigrams",
@@ -47686,7 +47726,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/centigrams",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.milligrams",
@@ -47703,7 +47744,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/milligrams",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.micrograms",
@@ -47720,7 +47762,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/micrograms",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.nanograms",
@@ -47737,7 +47780,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/nanograms",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.picograms",
@@ -47754,7 +47798,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/picograms",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.ounces",
@@ -47771,7 +47816,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/ounces",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.pounds",
@@ -47788,7 +47834,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/pounds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.stones",
@@ -47805,7 +47852,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/stones",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.metricTons",
@@ -47822,7 +47870,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/metrictons",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.shortTons",
@@ -47839,7 +47888,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/shorttons",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.carats",
@@ -47856,7 +47906,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/carats",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.ouncesTroy",
@@ -47873,7 +47924,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/ouncestroy",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitMass.slugs",
@@ -47890,7 +47942,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitmass/slugs",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_mass"
     },
     {
       "name": "UnitDuration.hours",
@@ -47907,7 +47960,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/hours",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.minutes",
@@ -47924,7 +47978,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/minutes",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.seconds",
@@ -47941,7 +47996,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/seconds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.milliseconds",
@@ -47958,7 +48014,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/milliseconds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.microseconds",
@@ -47975,7 +48032,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/microseconds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.nanoseconds",
@@ -47992,7 +48050,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/nanoseconds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitDuration.picoseconds",
@@ -48009,7 +48068,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitduration/picoseconds",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_duration"
     },
     {
       "name": "UnitTemperature.kelvin",
@@ -48026,7 +48086,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unittemperature/kelvin",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_temperature"
     },
     {
       "name": "UnitTemperature.celsius",
@@ -48043,7 +48104,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unittemperature/celsius",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_temperature"
     },
     {
       "name": "UnitTemperature.fahrenheit",
@@ -48060,7 +48122,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unittemperature/fahrenheit",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_units_temperature"
     },
     {
       "name": "Unit:NSCopying",
@@ -48077,7 +48140,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_conformances"
     },
     {
       "name": "Unit:NSSecureCoding",
@@ -48094,7 +48158,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_conformances"
     },
     {
       "name": "Unit:Sendable",
@@ -48111,7 +48176,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unit",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unit_conformances"
     },
     {
       "name": "UnitConverterLinear:NSSecureCoding",
@@ -48128,7 +48194,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_conformances"
     },
     {
       "name": "UnitConverterLinear:Sendable",
@@ -48145,7 +48212,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/unitconverterlinear",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_unitconverterlinear_conformances"
     },
     {
       "name": "NSMeasurement:NSCopying",
@@ -48162,7 +48230,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmeasurement",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_nsmeasurement_conformances"
     },
     {
       "name": "NSMeasurement:NSSecureCoding",
@@ -48179,7 +48248,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmeasurement",
-      "area": "Foundation/Measurement"
+      "area": "Foundation/Measurement",
+      "compileProbe": "Foundation/Measurement/compile_nsmeasurement_conformances"
     },
     {
       "name": "Formatter.init(coder:)",

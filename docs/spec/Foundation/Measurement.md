@@ -57,9 +57,9 @@ in BACKLOG.md): `Unit` [Unit], `Dimension` [Dim], `UnitLength` [UL], `UnitMass` 
 (`NSObject` for `Unit`, `UnitConverter`, and `NSMeasurement`; `Unit` for `Dimension`;
 `Dimension` for the four `Unit*` classes; `UnitConverter` for `UnitConverterLinear`), and
 availability from iOS 10.0. Each class has a `compile_class_*` probe that names the type and its
-superclass. The members are listed under "The units" below; they have `api-docs` entries
-without `compileProbe`, since no compile probe of this area names them one by one (the
-behavior probes use most of them).
+superclass. The members are listed under "The units" below; their compile probes, which
+`api-docs` names under `compileProbe`, and their own behavior probes are specified under
+"Members of the unit classes" at the end of this memo.
 
 Not in this area, and absent from `api-docs` until their own areas add them:
 
@@ -461,8 +461,9 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
-`Sendable` and `ReferenceConvertible` conformances have only their compile probe; their behavior
-belongs to their own areas. The holdout repeats the main groups with other units and amounts. A
+`Sendable` and `ReferenceConvertible` conformances have only their compile probe; the members of
+those classes get compile and behavior probes of their own, listed under "Members of the unit
+classes". The holdout repeats the main groups with other units and amounts. A
 compile probe records one value because a probe that records nothing stops the run;
 `compile_unit` records that the key path to `unit` is not writable, which is how
 a probe can tell `let` from `var`. `compile_less` and `compile_equal` bind the operators to a
@@ -476,8 +477,8 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 `ThirdParty/swift-overlay/Sources/Foundation/Measurement.swift` (the struct, its operators and
 conformances, and the `_ObjectiveCBridgeable` requirements) and, in
 `Sources/Foundation/Measurement/`, `Units.swift` (`Unit`,
-`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`. Everything is
-implemented except `init?(coder:)` of every class, which is `nashiUnimplemented`. The classes carry the Objective-C names of the pages'
+`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`, including
+`init?(coder:)` of every class. The classes carry the Objective-C names of the pages'
 Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,
 `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`, `NSMeasurement`). Beyond
 the page members they declare what the listed conformances require: `init?(coder:)` (also on
@@ -499,3 +500,318 @@ the units" states. No probe ended the process.
   `equal_length_same_symbol_other_coefficient`, `equal_length_mass_same_symbol`.
 - `baseUnit()` on the unit classes and on a user subclass: `unit_base_unit_class` (one step short),
   `unit_base_unit_subclass`, and `unit_subclass_convert` (a subclass instance converting).
+
+## Members of the unit classes
+
+Added 2026-12-13 for the 70 current symbols of this area in `api-docs/Foundation.json` that had
+no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`,
+`NSMeasurement`, the 47 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
+`UnitTemperature`, and the conformances `Unit : NSCopying, NSSecureCoding, Sendable`,
+`UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`.
+It extends "The units" above and does not repeat it. Every statement is an own-words summary of
+the cited page or golden; nothing is quoted. The probes named here are public probes of this
+area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat them
+with other units and amounts.
+
+### Sources of this section
+Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
+
+| Tag | Page |
+|---|---|
+| [Unit] | https://developer.apple.com/documentation/foundation/unit |
+| [U.symbol] | https://developer.apple.com/documentation/foundation/unit/symbol |
+| [U.init] | https://developer.apple.com/documentation/foundation/unit/init(symbol:) |
+| [U.coder] | https://developer.apple.com/documentation/foundation/unit/init(coder:) |
+| [D.init] | https://developer.apple.com/documentation/foundation/dimension/init(symbol:converter:) |
+| [D.conv] | https://developer.apple.com/documentation/foundation/dimension/converter |
+| [D.base] | https://developer.apple.com/documentation/foundation/dimension/baseunit() |
+| [UC] | https://developer.apple.com/documentation/foundation/unitconverter |
+| [UC.to] | https://developer.apple.com/documentation/foundation/unitconverter/baseunitvalue(fromvalue:) |
+| [UC.from] | https://developer.apple.com/documentation/foundation/unitconverter/value(frombaseunitvalue:) |
+| [UCL] | https://developer.apple.com/documentation/foundation/unitconverterlinear |
+| [UCL.c] | https://developer.apple.com/documentation/foundation/unitconverterlinear/coefficient |
+| [UCL.k] | https://developer.apple.com/documentation/foundation/unitconverterlinear/constant |
+| [UCL.i1] | https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:) |
+| [UCL.i2] | https://developer.apple.com/documentation/foundation/unitconverterlinear/init(coefficient:constant:) |
+| [NSM] | https://developer.apple.com/documentation/foundation/nsmeasurement |
+| [NSM.init] | https://developer.apple.com/documentation/foundation/nsmeasurement/init(doublevalue:unit:) |
+| [NSM.unit] | https://developer.apple.com/documentation/foundation/nsmeasurement/unit |
+| [NSM.dv] | https://developer.apple.com/documentation/foundation/nsmeasurement/doublevalue |
+| [UL.km] | https://developer.apple.com/documentation/foundation/unitlength/kilometers (one class property page; the others have the same shape, URLs in `api-docs`) |
+| [UD.ms] | https://developer.apple.com/documentation/foundation/unitduration/milliseconds |
+
+The unit class pages [UL], [UM], [UD], [UT] and [Dim] are cited under "Sources" above.
+
+Goldens cited (oracle answers): `conformance/goldens/Foundation/Measurement/<name>.json` for the
+names this memo cites, and `conformance/goldens/Foundation/NSCoding/` `r10_measurement_classes`,
+`r10_measurement_class_only`, `y10_archive_measurement`, `y10_archive_measurement_mass`,
+`y10a_calls_measurement`.
+
+### Documented behavior (unit members)
+
+`Unit` [Unit], [U.symbol], [U.init], [U.coder]
+- An abstract unit of measure made of a symbol; meant to be subclassed, a direct subclass being a
+  unit without dimension (a count, a score). Dimensional units should use a `Dimension` subclass.
+- `symbol` is read-only. The page describes it as the short, standard text that marks a number
+  as a quantity of the unit, falling back on the unit's lowercase name when there is no standard
+  abbreviation; it may carry a metric prefix (`kg`, `µg`). Nothing is said about validation.
+- `init(symbol:)` makes a unit with that symbol; no restriction on the text is stated.
+- `init?(coder:)` has a page with the declaration only (no text).
+
+`Dimension` [D.init], [D.conv], [D.base]
+- `init(symbol:converter:)` is the designated initializer and stores the symbol and the
+  converter, which expresses the unit in the dimension's base unit.
+- `converter` is read-only and declared `@NSCopying`.
+- `baseUnit()` gives the unit the subclass defines all its other units from. On `Dimension`
+  itself the page says the class is not to be used directly (it describes a `nil` return, which
+  the Swift declaration `-> Self` cannot express); a subclass must override it and give its base
+  unit a converter that returns its input both ways, for example a linear converter of
+  coefficient 1.
+
+`UnitConverter` [UC], [UC.to], [UC.from]
+- Abstract; a subclass must implement both methods and may use any mapping (logarithmic,
+  exponential, ...). Linear units should use `UnitConverterLinear` instead.
+- `baseUnitValue(fromValue:)` turns an amount of the converter's unit into the base unit;
+  `value(fromBaseUnitValue:)` does the reverse. The pages' examples (1 mile is 1609.34 m,
+  2.20462 base kilograms are 1 pound) are illustrations; the oracle's table (`units_table_*`)
+  gives miles 1609.344.
+
+`UnitConverterLinear` [UCL], [UCL.c], [UCL.k], [UCL.i1], [UCL.i2]
+- To the base unit: coefficient times value plus constant. From the base unit: the value minus
+  the constant, divided by the coefficient. A pure scale has constant 0.
+- `init(coefficient:constant:)` stores both; `init(coefficient:)` is a convenience initializer
+  equal to the former with a constant of 0. Both properties are read-only.
+- No validation of a zero, negative or non-finite coefficient is described.
+
+`NSMeasurement` [NSM], [NSM.init], [NSM.unit], [NSM.dv]
+- An immutable reference object holding a `Double` and a `Unit`; `init(doubleValue:unit:)`
+  stores both; `unit` (`@NSCopying`) and `doubleValue` are read-only. `Measurement` bridges to it.
+
+Predefined units [UL.km], [UD.ms] and the class pages
+- Each is a read-only `@NSCopying class var` of its class with a one-line page. All from iOS 10.0
+  except `milliseconds`, `microseconds`, `nanoseconds`, `picoseconds`, from iOS 13.0.
+
+Conformances
+- [Unit] lists `NSCopying`, `NSSecureCoding`, `Sendable`; [UCL] lists `NSSecureCoding` and
+  `Sendable`; [NSM] lists `NSCopying` and `NSSecureCoding`. [UC] lists none of them.
+
+### Oracle answers already recorded
+
+- Symbols, coefficients and constants of all 47 predefined units, to the bit, and that each
+  class property is one object on every read: see "Oracle answers about the units" above
+  (`units_table_*`, `units_duration_subsecond`, `units_class_property_identity`).
+- `copy()` of a plain unit, a predefined unit, a custom dimension and an `NSMeasurement` is the
+  receiver (`unit_copy_identity`, `nsmeasurement_copy_identity`).
+- `baseUnit()` of the four classes and of empty user subclasses (`unit_base_unit_*`).
+- `isEqual` of units and of linear converters (`equal_length_*`, `equal_plain_unit_*`).
+- Keyed archive of `NSMeasurement(doubleValue: 1.5, unit: UnitLength.meters)`, secure coding off
+  (`y10_archive_measurement`): the measurement's dictionary has `NS.value` (a real) and `NS.unit`;
+  the unit's has `NS.symbol`, `NS.converter` and `NS.specifier` (1280.0 for meters); the
+  converter's has `NS.coefficient` and `NS.constant` (reals); the class chains are
+  `NSMeasurement, NSObject`, `NSUnitLength, NSDimension, NSUnit, NSObject` and
+  `NSUnitConverterLinear, NSUnitConverter, NSObject`. For 7.5 g (`y10_archive_measurement_mass`)
+  `NS.specifier` is 1536.0, the class `NSUnitMass`. `encode(with:)` of an `NSMeasurement` sends
+  exactly two calls: the double under `NS.value`, then the unit object under `NS.unit`
+  (`y10a_calls_measurement`).
+- An archived `NSMeasurement` of 2.5 m decodes with `ofClasses: [NSMeasurement, UnitLength]` to
+  2.5 and symbol `m` with a unit that is not `===` `UnitLength.meters`, and also decodes with
+  `ofClass: NSMeasurement.self` alone without throwing and not nil (`r10_measurement_classes`,
+  `r10_measurement_class_only`).
+
+`NS.specifier` is no API; it is a number per predefined unit that no rule given anywhere
+generates (two points known). If Nashi's archives are to match the simulator's, the domain must
+be recorded whole: `unit_coder_specifier_table` records it for all 47 predefined units (and for
+a custom dimension and a plain unit, whether the key is present at all). Until that golden
+exists the implementation is to write no `NS.specifier`.
+
+### Compile probes (unit members)
+
+Each records one value (a probe that records nothing stops the run). `api-docs` names them under
+`compileProbe`.
+
+| Probe | Symbols | What it records |
+|---|---|---|
+| `compile_unit_symbol` | `Unit.symbol` | `\Unit.symbol` is not a `WritableKeyPath`; the symbol as `String` |
+| `compile_unit_init_symbol` | `Unit.init(symbol:)` | `Unit.init(symbol:)` bound to `(String) -> Unit` |
+| `compile_unit_init_coder` | `Unit.init(coder:)` | `Unit.init(coder:)` bound to `(NSCoder) -> Unit?` |
+| `compile_dimension_init` | `Dimension.init(symbol:converter:)` | bound to `(String, UnitConverter) -> Dimension` |
+| `compile_dimension_converter` | `Dimension.converter` | key path not writable, typed `UnitConverter` |
+| `compile_dimension_base_unit` | `Dimension.baseUnit()` | `UnitLength.baseUnit()` typed `UnitLength` (the `Self` result) |
+| `compile_unitconverter_methods` | `UnitConverter.baseUnitValue(fromValue:)`, `UnitConverter.value(fromBaseUnitValue:)` | both bound to `(UnitConverter) -> (Double) -> Double`; a subclass overriding both compiles |
+| `compile_unitconverterlinear_properties` | `UnitConverterLinear.coefficient`, `.constant` | both key paths not writable, typed `Double` |
+| `compile_unitconverterlinear_inits` | `UnitConverterLinear.init(coefficient:)`, `.init(coefficient:constant:)` | bound to `(Double) -> UnitConverterLinear` and `(Double, Double) -> UnitConverterLinear` |
+| `compile_nsmeasurement_members` | `NSMeasurement.init(doubleValue:unit:)`, `.unit`, `.doubleValue` | init bound to `(Double, Unit) -> NSMeasurement`; both key paths not writable |
+| `compile_units_length` | the 22 `UnitLength` class properties | each typed `UnitLength`; the count 22 |
+| `compile_units_mass` | the 16 `UnitMass` class properties | each typed `UnitMass`; the count 16 |
+| `compile_units_duration` | the 7 `UnitDuration` class properties | each typed `UnitDuration`; the count 7 |
+| `compile_units_temperature` | the 3 `UnitTemperature` class properties | each typed `UnitTemperature`; the count 3 |
+| `compile_unit_conformances` | `Unit:NSCopying`, `Unit:NSSecureCoding`, `Unit:Sendable` | `Unit` passed to generic functions constrained to each protocol |
+| `compile_unitconverterlinear_conformances` | `UnitConverterLinear:NSSecureCoding`, `UnitConverterLinear:Sendable` | as above |
+| `compile_nsmeasurement_conformances` | `NSMeasurement:NSCopying`, `NSMeasurement:NSSecureCoding` | as above |
+
+### Unspecified: confirm with a probe (unit members)
+
+Each item names the inputs, the open answers and the value that tells them apart, then the
+probes (three behavior probes per symbol: normal, boundary, interaction; a probe may serve
+several symbols). Doubles are recorded as the hex of `bitPattern` wherever the last bit decides.
+
+#### U: `Unit`
+
+- U1 `symbol` is the text given, unchanged: `Unit(symbol: "pts").symbol`
+  (`unit_symbol_plain`); the empty string, a symbol with spaces, `"µ"` (U+00B5) against `"μ"`
+  (U+03BC), and `"e\u{301}"`: whether each comes back with the same scalars (record the scalar
+  values, not only the string) or normalized (`unit_symbol_unicode`); the symbol of a custom
+  `UnitLength` and of `UnitLength.kilometers` read through a `Unit`-typed reference
+  (`unit_symbol_dimension`).
+- U2 `init(symbol:)`: whether two calls with one symbol give two objects (`!==`) that are
+  `isEqual` with equal `hash` (`unit_init_symbol_distinct`); on a user subclass of `Unit`
+  whether `type(of:)` is the subclass and the symbol kept (`unit_init_symbol_subclass`); a
+  symbol of 10 000 characters: its `count` afterwards (`unit_init_symbol_long`).
+- U3 `init?(coder:)`, driven through `NSKeyedArchiver.archivedData(withRootObject:
+  requiringSecureCoding: true)` and `NSKeyedUnarchiver.unarchivedObject(ofClasses:from:)`:
+  - `Unit(symbol: "pts")` read with `[Unit.self]`: whether it reads, the symbol, `isEqual` and
+    `===` to the original, whether `type(of:) == Unit.self` (`unit_coder_plain_round_trip`).
+  - `UnitLength(symbol: "hand", converter: UnitConverterLinear(coefficient: 0.1016))` and
+    `UnitTemperature.fahrenheit` read with `[UnitLength.self, UnitTemperature.self,
+    UnitConverterLinear.self]`: symbol, coefficient and constant bits, `isEqual` to the
+    original, the class (`unit_coder_dimension_round_trip`).
+  - `UnitMass.grams` alone as root: whether the read gives `===` `UnitMass.grams` or a new equal
+    object (r10 shows a new object inside a measurement; a root may differ); and
+    `UnitLength.kilometers` read with `ofClass: Unit.self` only: whether it throws (record
+    domain and code), gives nil, or reads (`unit_coder_predefined`).
+  - The archive's unit dictionary keys (sorted) for a plain unit, a custom `UnitLength` and
+    `UnitLength.kilometers`, read back with `PropertyListSerialization`; and `NS.specifier`
+    for every predefined unit, `null` where the key is absent (`unit_coder_specifier_table`;
+    the whole domain, see above).
+- U4 `NSCopying`: `copy(with: nil)` against `copy()` (both `===` the receiver or not) for a
+  plain unit and a user `Unit` subclass (`unit_copy_zone`); a copy used as a `Measurement` unit
+  gives `===` on `Measurement.unit` (`unit_copy_measurement`); a copy of a custom dimension keeps
+  `converter` `===` (`unit_copy_converter`).
+- U5 `NSSecureCoding`: `supportsSecureCoding` of `Unit`, `Dimension`, `UnitLength`,
+  `UnitTemperature` and a user subclass of `Unit` that does not override it
+  (`unit_supports_secure_coding`); a secure archive of a user `Unit` subclass read with
+  `ofClasses: [Unit.self]`: throws, nil or reads, and the class read
+  (`unit_secure_subclass_read`); a secure archive of `Unit` inside an `NSArray` read with
+  `[NSArray.self, Unit.self]` (`unit_secure_in_array`).
+- U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
+  symbol and `===` (`unit_sendable_task`); the same for a converter
+  (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
+  concurrent tasks: both reads `===` (`units_sendable_first_read`).
+
+#### D: `Dimension`
+
+- D1 `init(symbol:converter:)`: whether `converter` is the object passed (`===`) or a copy, given
+  `@NSCopying` and that `UnitConverter` is not `NSCopying` (`dimension_init_converter_identity`);
+  a coefficient of 0, of `-1`, of `.infinity` and of `.nan`: the value of 1 m converted to such
+  a unit and of 1 such unit converted to meters, bits (`dimension_init_degenerate_converter`); a
+  user subclass of `UnitConverter` (base = value squared, value = square root) as the converter
+  of a `UnitLength`: 3 of it converted to meters and 16 m converted to it
+  (`dimension_init_custom_converter`).
+- D2 `converter`: the class and values of `UnitLength.kilometers.converter` (is it a
+  `UnitConverterLinear`, coefficient, constant) (`dimension_converter_predefined`); two reads `===`
+  (`dimension_converter_identity`); `UnitLength.meters.converter`: `baseUnitValue(fromValue:)`
+  and `value(fromBaseUnitValue:)` of `-0.0`, `.nan`, `.infinity`, `5e-324` give the input bits
+  back or not (`dimension_converter_base_unit`).
+- D3 `baseUnit()`: `UnitLength.baseUnit() === UnitLength.meters` and the same for the other
+  three classes (`dimension_base_unit_identity`); two calls `===` (`dimension_base_unit_repeated`);
+  a user subclass of `Dimension` that overrides `baseUnit()` with a unit of symbol `b`: whether
+  `Measurement` addition of two different units of it gives a result of symbol `b`
+  (`dimension_base_unit_override`).
+
+#### C: `UnitConverter` and `UnitConverterLinear`
+
+- C1 `baseUnitValue(fromValue:)`: 1.5 km and 32 °F to the base unit, bits
+  (`converter_to_base_linear`); `.infinity`, `-.infinity`, `.nan`, `-0.0` through
+  `kilometers` and `celsius` (whether `-0.0 * 1000 + 0` stays `-0.0`: an implementation that
+  adds the constant gives `+0.0`, one that skips a zero constant gives `-0.0`)
+  (`converter_to_base_nonfinite`); with coefficient `1.0 / 3.0`, constant `-1`, value 3:
+  `+0.0` (product rounded first: the exact product lies halfway below 1 and rounds to 1.0) or
+  `-0x1p-54` (fused multiply-add)
+  (`converter_to_base_fused`).
+- C2 `value(fromBaseUnitValue:)`: 1500 m to km and 273.15 K to °F, bits
+  (`converter_from_base_linear`); the non-finite and `-0.0` inputs of C1
+  (`converter_from_base_nonfinite`); coefficient 10, constant 0, base value 7:
+  `0x3fe6666666666666` (a true division, 0.7) or `0x3fe6666666666667` (multiplying by the
+  reciprocal 0.1); and coefficient 3, base value 7: `0x4002aaaaaaaaaaab` or `0x4002aaaaaaaaaaaa`
+  in the same order (`converter_from_base_division`).
+- C3 A user subclass of `UnitConverter` that logs its calls, as the converter of two
+  `UnitLength`s `a`, `b`: the calls (method and argument) made by `Measurement(value: 2, unit:
+  a).converted(to: b)`, by `converted(to: .meters)` and by `==` between them
+  (`converter_subclass_calls`). Counted for both methods.
+- C4 `coefficient` and `constant` store what they are given: `0`, `-0.0`, `-2.5`, `.infinity`,
+  `.nan`, `.leastNonzeroMagnitude`, bits (`linear_properties_stored`); two reads give the same
+  bits (`linear_properties_repeated`); a unit built from them reports the same through
+  `(unit.converter as! UnitConverterLinear)` (`linear_properties_through_dimension`).
+- C5 `init(coefficient:)`: the constant is `+0.0` (bits) (`linear_init_coefficient_constant`);
+  `isEqual` and `hash` against `init(coefficient: x, constant: 0)` and against
+  `init(coefficient: x, constant: -0.0)` (`linear_init_coefficient_equal`); a `UnitMass` made
+  with it converts 4 units of coefficient 0.25 to 1 kg (`linear_init_coefficient_convert`).
+- C6 `init(coefficient:constant:)`: two calls give distinct objects that are `isEqual`
+  (`linear_init_distinct`); two converters with a `.nan` coefficient: `isEqual` or not (an
+  implementation comparing with `==` says no) (`linear_init_nan_equal`); coefficient 0 with
+  constant 5: `value(fromBaseUnitValue: 5)` is `nan` (0/0) and of 6 is `inf`
+  (`linear_init_zero_coefficient`).
+- C7 `UnitConverterLinear : NSSecureCoding`: `supportsSecureCoding` (`linear_supports_secure_coding`);
+  a secure archive of `UnitConverterLinear(coefficient: 2, constant: 3)` alone read with
+  `[UnitConverterLinear.self]`: coefficient, constant, the archive's keys
+  (`linear_coder_round_trip`); with a `.nan` coefficient: bits after reading
+  (`linear_coder_nan`).
+- C8 `Sendable`: see U6.
+
+#### N: `NSMeasurement`
+
+- N1 `init(doubleValue:unit:)`, `doubleValue`, `unit`: 2.5 with `UnitLength.meters`:
+  `doubleValue`, `unit === UnitLength.meters` (`@NSCopying` and a unit whose copy is itself)
+  (`nsmeasurement_init_stores`); `-0.0`, `.nan`, `.infinity`, `.leastNonzeroMagnitude` (bits)
+  (`nsmeasurement_init_nonfinite`); a plain `Unit` and a user subclass of `Unit` that overrides
+  `copy(with:)` to return a new object: whether `unit` is the passed object or that copy
+  (`nsmeasurement_unit_copying`).
+- N2 `NSCopying`: `copy(with: nil)` `===` (`nsmeasurement_copy_zone`); a copy's `doubleValue`
+  and `unit` (`nsmeasurement_copy_fields`); `isEqual` of two distinct measurements with one value
+  and unit (`nsmeasurement_isequal`).
+- N3 `NSSecureCoding`: `supportsSecureCoding` (`nsmeasurement_supports_secure_coding`); a secure
+  archive of 7.25 `UnitTemperature.celsius` read with `[NSMeasurement.self,
+  UnitTemperature.self, UnitConverterLinear.self]`: value, symbol, constant bits
+  (`nsmeasurement_coder_round_trip`); a measurement of a plain `Unit` read with
+  `[NSMeasurement.self]` only: throws (domain, code), nil or reads
+  (`nsmeasurement_coder_classes`).
+
+#### P: the predefined units
+
+For each class three probes, with every unit of the class in one probe; doubles as bits.
+- P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
+  (whether it equals `3 * coefficient + constant` rounded once)
+  (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
+  `units_temperature_to_base`).
+- P2 From the base unit: `Measurement(value: 1000, unit: base).converted(to: u).value` for each
+  `u` (`(1000 - constant) / coefficient` by true division, or another rounding)
+  (`units_length_from_base`, `units_mass_from_base`, `units_duration_from_base`,
+  `units_temperature_from_base`).
+- P3 Between two non-base units, through the base: length 1 mi in ft, 1 in in cm, 1 NM in km,
+  1 pc in ly, 1 au in km, 1 smi in mi, 1 fur in yd, 1 ftm in ft, 1 µm in nm, 1 Mm in hm, 1 dam
+  in dm, 1 mm in pm; mass 1 lb in oz, 1 st in lb, 1 ton in t, 1 oz t in g, 1 ct in mg, 1 slug in
+  lb, 1 dg in cg, 1 µg in ng, 1 pg in ng; duration 1 hr in min, 1 min in ms, 1 ms in µs, 1 ns in
+  ps; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
+  (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
+  `units_temperature_pairwise`).
+
+### Not probed (unit members)
+
+A process that ends gets no golden (PROMPT.md §7.2):
+- `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
+  called on an instance of `UnitConverter` itself. Preconditions: the receiver is the abstract
+  class. Bounding probes: `dimension_base_unit_identity` (a subclass returns) and
+  `converter_subclass_calls` (an overriding subclass is called). The implementation stops the
+  process there, as the pages require an override.
+- `NSKeyedUnarchiver` reading an archive of a unit whose `NS.symbol` is missing or not a
+  string: what `init?(coder:)` does is open; settled by an archive built with
+  `NSKeyedArchiver` and a custom root class that encodes only `NS.converter` under the class
+  name `NSUnitLength` (`setClassName(_:for:)`), read with `[UnitLength.self]`: throws, nil, or a
+  unit and its symbol.
+
+### Declarations (unit members)
+
+No declaration is added: all 70 symbols are already declared in
+`Sources/Foundation/Measurement/Units.swift` and `NSMeasurement.swift` (see "Declarations"
+above). The probes U3, C7 and N3 check `init?(coder:)` against the archive keys listed under
+"Oracle answers already recorded". The `api-docs` entries name the compile probes of the table.
