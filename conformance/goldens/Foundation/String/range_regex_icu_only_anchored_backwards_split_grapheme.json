@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/range_regex_icu_only_anchored_backwards_split_grapheme",
+  "records": [
+    {
+      "key": "anchored fromFirstMark marksAtStart",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "anchored fromFirstMark lastLetterAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromFirstMark baseBeforeBound",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromFirstMark letterAfterGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromFirstMark lettersToEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromFirstMark markAfterLookbehind",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "anchored fromSecondMark marksAtStart",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "anchored fromSecondMark lastLetterAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromSecondMark baseBeforeBound",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromSecondMark letterAfterGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromSecondMark lettersToEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored fromSecondMark markAfterLookbehind",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark marksAtStart",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark lastLetterAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark baseBeforeBound",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark letterAfterGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark lettersToEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromFirstMark markAfterLookbehind",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark marksAtStart",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark lastLetterAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark baseBeforeBound",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark letterAfterGrapheme",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark lettersToEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards fromSecondMark markAfterLookbehind",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54de804453b6f28f9dbfc3f0e00b626eb4a090d3002d36faaaa1f457c97f6fa7"
+}
