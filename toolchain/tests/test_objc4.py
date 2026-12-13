@@ -618,11 +618,15 @@ class Blocks(Case):
     def test_a_class_with_the_name_of_a_class_of_blocks_is_refused_when_the_blocks_runtime_arrives(self):
         for variant in VARIANTS:
             with self.subTest(variant=variant):
-                taken = self.class_names(variant)[0]
-                named = self.library_of(variant, "blocksnamed", "blocks_named.m", ["-DSTACK_BLOCK_CLASS=" + taken])
-                self.aborts(self.host(variant), [named, self.plugin(variant)], "loaded 1 (nothing to run)\n",
-                            r"^objc\[[0-9]+\]: the class %s for blocks cannot be made: a class of that "
-                            r"name is registered already\n$" % re.escape(taken))
+                host = self.host(variant)
+                plugin = self.plugin(variant)
+                # The heap class name differs from the symbol that supplies its storage.
+                for taken in self.class_names(variant):
+                    with self.subTest(name=taken):
+                        named = self.library_of(variant, "blocksnamed", "blocks_named.m", ["-DBLOCK_CLASS_NAME=" + taken])
+                        self.aborts(host, [named, plugin], "loaded 1 (nothing to run)\n",
+                                    r"^objc\[[0-9]+\]: the class %s for blocks cannot be made: a class of that "
+                                    r"name is registered already\n$" % re.escape(taken))
 
 
 class Unsupported(unittest.TestCase):

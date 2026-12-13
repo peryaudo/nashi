@@ -128,10 +128,11 @@ of inspection. They do not establish where the original literal was stored (D4â€
 | N4, same copy operation for N1 | `n4_name_copy_nocapture` | `n4_chain_copy_nocapture` | Same object (`n4_identity_copy_nocapture`) |
 | N5, `{ n += 1 }` inspected inside `withoutActuallyEscaping` on a non-escaping block parameter | `n5_name_nonescaping` | `n5_chain_nonescaping` | â€” |
 
-`n6_names_compare` makes both copies before reading any names. All four comparisons
-are true. The separate N1 and N2 probes give the names and chains without calling
-`copy()`. `n6_copy_of_copy` finds the second copy of the capturing block identical
-to the first, consistent with D6. The captured counters remain 1.
+`n6_names_compare` makes both copies before reading any names. It records equal
+names for the two originals, each original and its copy, and the two copies.
+The separate N1 and N2 probes give the names and chains without calling `copy()`.
+`n6_copy_of_copy` finds the second copy of the capturing block identical to the
+first, consistent with D6. The captured counters remain 1.
 
 ### Mapping the observation to the runtime
 
@@ -164,6 +165,15 @@ function reference in N8.
 therefore inspect the same heap object. N8 gives no separate observation of the
 class before copying. Copy identity alone would also be consistent with a global
 block (D6).
+
+## On the target
+
+`make conform FILTER=Foundation/BlockClasses` reported 17/17 public probes passing
+against the Nashi target. The native collision test in `toolchain/tests/test_objc4.py`
+also checks a distinction the Swift probes do not exercise. It registers each block
+class name in a separate process before loading the Blocks runtime. The port must
+report the occupied class name, which for the heap class is `__NSMallocBlock__`
+even though the loader finds its storage by the symbol `_NSConcreteMallocBlock`.
 
 ## Not probed
 
