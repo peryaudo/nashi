@@ -403,7 +403,9 @@ Packages
   `resource_values_missing_item_empty_keys`.
 - U31. Does URL enumeration leave out a `._`-prefixed symbolic link (to a file, a directory or
   nothing, with or without a companion) or FIFO as it does a regular file? See
-  `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`.
+  `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`. Does it leave
+  out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
+  walk or below it? See `enumerator_url_appledouble_sockets`.
 
 ## Observed
 
@@ -601,9 +603,11 @@ Packages
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
   record. Settled by: an observation of each further extension.
-- AppleDouble filtering for sockets and device nodes in URL enumeration. Settled by: a
-  walk containing a `._`-prefixed entry of each type alongside a plain entry of the same type,
-  where the sandbox permits creating them.
+- AppleDouble filtering of device nodes in URL enumeration. Making a device node with
+  `mknod` needs superuser privilege
+  (https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/mknod.2.html), which the sandboxed oracle process does not have, so no
+  probe can put a `._`-prefixed one in a directory of its own. Settled by: nothing a probe
+  of the sandbox can make.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
   probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
   [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same
