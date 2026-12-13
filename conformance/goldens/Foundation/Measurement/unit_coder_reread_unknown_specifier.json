@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_unknown_specifier",
+  "records": [
+    {
+      "key": "custom.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "custom.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "metersContent.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "metersContent.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957209599739484f2393cfa3dccbb7e62d0e84fc06e17c9043006fac3cd06e22"
+}

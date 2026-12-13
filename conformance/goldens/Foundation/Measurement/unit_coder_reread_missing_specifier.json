@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_missing_specifier",
+  "records": [
+    {
+      "key": "custom.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.symbol"]
+    },
+    {
+      "key": "custom.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom.symbol",
+      "kind": "value",
+      "value": "zz"
+    },
+    {
+      "key": "custom.coefficient",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "custom.isMeters",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "custom.keys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "custom.specifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "metersContent.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.symbol"]
+    },
+    {
+      "key": "metersContent.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metersContent.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "metersContent.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "metersContent.isMeters",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metersContent.keys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "metersContent.specifier",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edf1c5aaa2bc83723238269f177e01c3ae8cc7fa892033660a3a5e41bf6da817"
+}

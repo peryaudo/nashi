@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_known_specifier_mismatch",
+  "records": [
+    {
+      "key": "custom.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "custom.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7710ecece8c2059e572ffadccf3a479661317faf825fcc3fcaba7bedc0cd7fa8"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_known_specifier",
+  "records": [
+    {
+      "key": "meters.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "meters.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83ea5e61f01e959478e74639ed95e86188f38b177778af84cd91493e445ad048"
+}

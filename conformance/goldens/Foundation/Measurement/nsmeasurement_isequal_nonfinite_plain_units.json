@@ -1,0 +1,533 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_isequal_nonfinite_plain_units",
+  "records": [
+    {
+      "key": "nan.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,negativeZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nan,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,negativeZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeNan,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNan,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,negativeZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "payloadNan,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "payloadNan,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,zero.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,negativeZero.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,zero.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,negativeZero.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeZero,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,negativeZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,infinity.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinity,negativeInfinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinity,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,nan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,nan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,negativeNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,negativeNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,payloadNan.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,payloadNan.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,negativeZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,negativeZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,infinity.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity,infinity.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,negativeInfinity.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity,negativeInfinity.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96b234c88fd2130bf62eb1748b36b4b5756313c8f0c7cbb9a7fe5588c32be22f"
+}

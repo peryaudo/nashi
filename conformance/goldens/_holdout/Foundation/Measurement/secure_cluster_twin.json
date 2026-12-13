@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/secure_cluster_twin",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "294cc21f2d4844c18ebbc4655ecea3bddaf520f71d4ade2f1a75dacf41c0dc57"
+}

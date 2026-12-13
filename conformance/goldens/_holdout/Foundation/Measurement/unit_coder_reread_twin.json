@@ -1,0 +1,69 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_twin",
+  "records": [
+    {
+      "key": "missing.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.symbol"]
+    },
+    {
+      "key": "missing.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing.symbol",
+      "kind": "value",
+      "value": "sack"
+    },
+    {
+      "key": "missing.coefficient",
+      "kind": "value",
+      "value": 50.0
+    },
+    {
+      "key": "missing.isKilograms",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "missing.keys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "missing.specifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "unknown.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "unknown.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "known.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "known.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dff089580e808cfd1e83352eb4736f7bd5a843dc2c54ddffa73f7f623a8a54d"
+}

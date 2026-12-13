@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/secure_cluster_dictionary_own_coder",
+  "records": [
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "443cf1583f0ab3e8178eaddb676d4f7ac6ff7d47a8b9be621b9db876baf631d9"
+}
