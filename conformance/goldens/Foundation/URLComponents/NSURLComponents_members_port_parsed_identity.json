@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_parsed_identity",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 81
+    },
+    {
+      "key": "sameAcrossReads",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyValue",
+      "kind": "value",
+      "value": 81
+    },
+    {
+      "key": "objCTypeIsInteger",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cea67c37c7dd6edec29e2732620796e1a7ae76e071ee8d4817eca358a0cd7498"
+}
