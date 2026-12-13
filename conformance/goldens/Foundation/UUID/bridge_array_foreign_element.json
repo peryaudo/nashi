@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_array_foreign_element",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a92c641029bd2a8b7c98976c757ca95f7de5ca580de562e50b49c1f23632f45a"
+}
