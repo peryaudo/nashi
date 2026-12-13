@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s2_unwrap_int_negative",
+  "records": [
+    {
+      "key": "from_negative_half",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "from_negative_near_four",
+      "kind": "value",
+      "value": -3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1db7432abd8477fe5ef5abf009523d5f1972d5e10e654257770b074ec2a4899"
+}
