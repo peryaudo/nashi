@@ -130,6 +130,7 @@ component (`linux17`). Write the version with its minor component (`linux17.0`).
 | 0021 | Concurrency runs on the libdispatch of Linux on the target: the executors of Linux, no vouchers, and the headers of libdispatch read without `TARGET_OS_MAC`, which the Objective-C runtime of the target sets. |
 | 0022 | A CMake option names the iOS version the libraries of the target are built for, and `StdlibDeploymentTarget` is held to it. |
 | 0023 | The driver links with lld, the linker of the target's libraries, which lies beside the clang of the toolchain; `-use-ld=` still names another. |
+| 0024 | Objective-C metadata for native Swift Bool properties and their accessors uses `B` on the target so KVC selects Boolean conversion. The accessor thunk still passes a byte. |
 
 Every other triple keeps what it had, among them `<arch>-unknown-linux-gnu`,
 `<arch>-unknown-linux17.0-gnu`, `<arch>-nashi-linux-musl` and `<arch>-nashi-linux-android`,
