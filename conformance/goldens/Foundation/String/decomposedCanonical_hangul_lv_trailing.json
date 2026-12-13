@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_hangul_lv_trailing",
+  "records": [
+    {
+      "key": "acThenKiyeok",
+      "kind": "value",
+      "value": ["1100", "1161", "11a8"]
+    },
+    {
+      "key": "ac",
+      "kind": "value",
+      "value": ["1100", "1161"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629e3136b6e2b3ade3067241cd388da0cc03a0eefcebaa9f817eff1b13508264"
+}

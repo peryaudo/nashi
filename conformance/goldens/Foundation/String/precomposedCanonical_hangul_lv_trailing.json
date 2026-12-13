@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_hangul_lv_trailing",
+  "records": [
+    {
+      "key": "acThenKiyeok",
+      "kind": "value",
+      "value": ["ac00", "11a8"]
+    },
+    {
+      "key": "acThenNieun",
+      "kind": "value",
+      "value": ["ac00", "11ab"]
+    },
+    {
+      "key": "acThenTwoTrailing",
+      "kind": "value",
+      "value": ["ac00", "11a8", "11a8"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e13df7924d60d738d77f0c1b913715c6183b9137e41d2b47456c89dfd1c305e"
+}

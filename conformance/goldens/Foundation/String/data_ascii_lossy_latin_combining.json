@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_latin_combining",
+  "records": [
+    {
+      "key": "qAcute",
+      "kind": "value",
+      "value": [113, 255]
+    },
+    {
+      "key": "eTwoMarks",
+      "kind": "value",
+      "value": [101, 255, 255]
+    },
+    {
+      "key": "xDiaeresis",
+      "kind": "value",
+      "value": [120, 255, 121]
+    },
+    {
+      "key": "markFirst",
+      "kind": "value",
+      "value": [255, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "766d1ec4b126937336c764e6ec4df15e720325a8e25486e0ac2246d2b41776c9"
+}

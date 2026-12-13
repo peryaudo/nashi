@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_latin_combining_holdout",
+  "records": [
+    {
+      "key": "kRing",
+      "kind": "value",
+      "value": [107, 255]
+    },
+    {
+      "key": "nTilde",
+      "kind": "value",
+      "value": [110, 255, 110]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c861aa3cab2cdd51f23b8bbf470327b8866b7785a286bc0f3b707a9385f5fbf"
+}
