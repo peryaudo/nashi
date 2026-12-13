@@ -319,12 +319,15 @@ The overlay's storage and forwarding details are historical implementation detai
   (`coding_archive_fields_body_stream_nil_fresh`,
   `coding_archive_fields_body_stream_nil_after_set`). The untouched request
   has no HTTP section (`coding_archive_fields_default`).
+  Whether an HTTP section remains after `httpBody` is set to nil is open until
+  the oracle answers `coding_archive_fields_body_nil_after_stream`. It is to be
+  compared with `coding_archive_fields_body_nil_fresh` (the data setter alone) and
+  `coding_archive_fields_body_nil_after_data` (assigned data, then nil). The
+  target currently retains the section after an explicit stream assignment and
+  adds none for a nil data body alone.
 
 ## Not probed
 
-- Archive a request after assigning a stream and then setting `httpBody` to nil
-  to check whether clearing the stream through the data setter retains the HTTP
-  section. The target retains the section after an explicit stream assignment.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - The legacy `URL:` initializer diagnostic cannot be recorded by a runtime probe; left open.
