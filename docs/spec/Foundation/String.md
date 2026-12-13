@@ -346,9 +346,12 @@ split the text
   precomposed letters and `\w`) with nil, `en_US` and `tr_TR` locales on a nonzero-origin
   slice, with no lookaround, in ranges that start on a base letter and end inside its
   decomposed grapheme, just after it, or one unit further:
-  `range_regex_explicit_locale_grapheme_end`. Open: whether each match covers the base alone,
-  some of its marks or the whole grapheme, and whether the explicit locales differ from nil.
-  No result is recorded yet.
+  `range_regex_explicit_locale_grapheme_end`. Both explicit locales match only the base
+  with dot, `[a-z]`, the negated class and `\w`, and give nil for the precomposed class.
+  With nil locale, dot, the negated class and `\w` match the portion of the first grapheme
+  inside the range. `[a-z]` matches only when the range ends before the first mark.
+  The precomposed class matches `a` plus diaeresis when the range ends before the dot below,
+  and `I` plus dot above whenever the range includes the dot. Its other results are nil.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
@@ -776,6 +779,12 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
+- Nil-locale `range(of:)` with `regularExpression` and a pattern accepted by ICU but rejected
+  by Swift Regex, beyond the recorded lookbehind cases. Try an anchored case-insensitive
+  search with an ICU Unicode set intersection on a nonzero-origin slice, ending the range
+  before and after a combining mark. The vendored swift-foundation search in
+  `String+Comparison.swift` propagates a Swift Regex compilation error to its caller.
+  Nashi tries ICU, following the lookbehind observations above.
 
 ## Probes
 
