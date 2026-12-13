@@ -44,7 +44,8 @@ extension Range where Bound == String.Index {
     }
 
     public init?<S: StringProtocol>(_ range: NSRange, in string: S) {
-        guard range.location != NSNotFound, range.location >= 0, range.length >= 0 else {
+        precondition(range.location >= 0 && range.length >= 0, "NSRange fields must be non-negative")
+        guard range.location != NSNotFound else {
             return nil
         }
         let units = string.utf16

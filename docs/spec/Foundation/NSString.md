@@ -1353,7 +1353,7 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   nearest inputs without a negative field are `{0, 1}` in `h17_range_zero_location`, `{1, 0}`
   in `h17_range_zero_length` and `{0, 0}` in `h17_range_zero_both`. Each records whether the
   result is nil and, if it is not, its UTF-16 bounds. The oracle records bounds `[0, 1]` for
-  `{0, 1}` and `[1, 1]` for `{1, 0}`; `{0, 0}` has not yet been answered.
+  `{0, 1}`, `[1, 1]` for `{1, 0}`, and `[0, 0]` for `{0, 0}`.
 
 ### A: asked after the run
 
@@ -2372,6 +2372,5 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   is for an area whose probes may set the locale of the run.
 - N32. A negative field in the reverse conversion other than the two calls under "Ended the
   process" (for example `{-1, 0}`, `{0, -1}` or `{-1, 2}` on `"abc"`) is not asked: it breaks
-  the precondition stated there, and it is reached only by analogy with those calls. Nashi
-  returns nil for negative fields, which is not an observation. Both calls go through
-  `Range.init(_:in:)`.
+  the precondition stated there. The same precondition applies when the target is a
+  `Substring`, for example a slice spanning all of `"abc"` with range `{-1, 1}`.
