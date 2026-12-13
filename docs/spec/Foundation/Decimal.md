@@ -364,10 +364,6 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 
 ## Not probed
 
-- The separator key and its raw string share an AnyHashable representation.
-  Compare a custom key made with `NSLocale.Key(rawValue: "custom")` against
-  `AnyHashable("custom")` to verify this for other raw values.
-
 - Round zero and NaN at scale −1 and −127 in each named mode and record the
   exponent. The target preserves their original representation at these scales.
 - AnyHashable uses the stored Decimal for decimal number objects. Compare
@@ -405,6 +401,9 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   typed key and the string are one key; they ask for a rendering only in that case (three
   keys: when two entries remain), since two distinct keys of one string would leave the value
   read to the dictionary's order.
+- Whether a key with a raw value of its own shares an AnyHashable entry with that string, as
+  the separator key does, is asked with `nashi.custom` in both lookup directions and in a set
+  (`locale_key_custom_anyhashable`; U5).
 
 ## Ended the process
 
