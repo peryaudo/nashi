@@ -525,6 +525,9 @@ repaired in `c641e38d3` have no golden for the failing call.
   `NSDecimalNumberOverflowException` for `@avg.self` on a single NSNumber made from
   `Double.leastNonzeroMagnitude` (discarded `o11_avg_least_nonzero`, commit `ad34e6718`).
   Nashi permits the underflow case above only for `@sum`.
+  `@avg.self` on a single NSNumber of 1e-100 also ended the process, with
+  `NSDecimalNumberUnderflowException` (discarded `o11_avg_small_e100`, no golden); `@sum` of the
+  same value succeeds (`o11_sum_small_e100`).
 - M4. A read or mutation through a mutable array proxy requires a readable relationship
   when there are no accessors or accessible ivars. With only the undefined-key setter
   overridden, reading `count` and calling `add` separately each ended the process with
