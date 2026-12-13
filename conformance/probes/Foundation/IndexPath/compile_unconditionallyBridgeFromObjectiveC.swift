@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe: IndexPath._unconditionallyBridgeFromObjectiveC(_:).
+// Compile probe: NSIndexPath to IndexPath with `as`.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_IndexPath_compile_unconditionallyBridgeFromObjectiveC(_ r: Recorder) {
-    let f: (NSIndexPath?) -> IndexPath = { IndexPath._unconditionallyBridgeFromObjectiveC($0) }
+    let f: (NSIndexPath) -> IndexPath = { $0 as IndexPath }
     _ = f
     r.record("compiles", true)
 }

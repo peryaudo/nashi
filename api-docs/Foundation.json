@@ -69328,7 +69328,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_conformance_IndexPath_ObjectiveCBridgeable"
+      "compileProbe": null
     },
     {
       "name": "IndexPath._ObjectiveCType",
@@ -69338,7 +69338,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_typealias_ObjectiveCType"
+      "compileProbe": null
     },
     {
       "name": "IndexPath._bridgeToObjectiveC()",
@@ -69348,7 +69348,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_bridgeToObjectiveC"
+      "compileProbe": null
     },
     {
       "name": "IndexPath._forceBridgeFromObjectiveC(_:result:)",
@@ -69358,7 +69358,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_forceBridgeFromObjectiveC"
+      "compileProbe": null
     },
     {
       "name": "IndexPath._conditionallyBridgeFromObjectiveC(_:result:)",
@@ -69368,7 +69368,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_conditionallyBridgeFromObjectiveC"
+      "compileProbe": null
     },
     {
       "name": "IndexPath._unconditionallyBridgeFromObjectiveC(_:)",
@@ -69378,7 +69378,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_unconditionallyBridgeFromObjectiveC"
+      "compileProbe": null
     },
     {
       "name": "NSIndexPath:_HasCustomAnyHashableRepresentation",
@@ -69388,7 +69388,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_conformances_NSIndexPath"
+      "compileProbe": null
     },
     {
       "name": "NSIndexPath._toCustomAnyHashable()",
@@ -69398,7 +69398,7 @@
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
       "area": "Foundation/IndexPath",
-      "compileProbe": "Foundation/IndexPath/compile_toCustomAnyHashable"
+      "compileProbe": null
     },
     {
       "name": "NSIndexPath",

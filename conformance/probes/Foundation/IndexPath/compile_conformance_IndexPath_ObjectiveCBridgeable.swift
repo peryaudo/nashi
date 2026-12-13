@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe: the protocols named by the conformances.
+// Compile probe: [NSIndexPath] to [IndexPath] with `as`.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_IndexPath_compile_conformance_IndexPath_ObjectiveCBridgeable(_ r: Recorder) {
-    func need<T: _ObjectiveCBridgeable>(_: T.Type) {}
-    need(IndexPath.self)
+    let f: ([NSIndexPath]) -> [IndexPath] = { $0 as [IndexPath] }
+    _ = f
     r.record("compiles", true)
 }

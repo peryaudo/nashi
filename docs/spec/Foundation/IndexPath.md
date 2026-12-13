@@ -35,6 +35,9 @@ second apart. The exact URL of every symbol is in `api-docs/Foundation.json` und
   in 88 entries. The `struct IndexPath` entry retains main's area `Foundation/TypeIndex`
   and compile probe `Foundation/TypeIndex/compile_IndexPath` (ADR-0137). The other 87
   entries are under `Foundation/IndexPath`.
+- The bridge's members and the two protocols with a leading underscore are not public, so no
+  probe names them (PROMPT.md §2.3a) and their eight `api-docs` entries name no compile probe.
+  The bridge is observed through public syntax alone: `as`, `as?`, `as!` and `AnyHashable`.
 - Out: `row`, `section`, `item`, `init(row:section:)`, `init(item:section:)` of `IndexPath` and
   `row`, `section`, `item`, `init(forRow:inSection:)`, `init(forItem:inSection:)` of
   `NSIndexPath`. [IP] and [NIP] list them, but they are added by UIKit (the identifier of the

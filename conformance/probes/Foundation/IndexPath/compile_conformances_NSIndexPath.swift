@@ -8,7 +8,5 @@ func probe_Foundation_IndexPath_compile_conformances_NSIndexPath(_ r: Recorder) 
     need(NSIndexPath.self)
     let x: any NSObjectProtocol = NSIndexPath()
     _ = x
-    let h: any _HasCustomAnyHashableRepresentation = NSIndexPath()
-    _ = h
     r.record("compiles", true)
 }
