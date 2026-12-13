@@ -17,8 +17,23 @@
 - The run gave no individual records, so which call raised is not known. No
   precondition can be given yet.
 - The probe under that name now records the strict mode only, one step short of
-  the lossy call. `data_japanese_hiragana_lossy_run_<base>_<run>` asks each base
-  and run in lossy mode by itself, and
-  `data_japanese_hiragana_lossy_single_mark_other` asks the nearest shorter runs.
-  If one of the lossy probes ends the process, its base and run identify the
-  input; record that here before discarding it.
+  the lossy call, and has a golden.
+- 2026-12-13, oracle result `001797205317803-bdfce045`. The same exception ended
+  the process in five lossy-mode probes, all since discarded:
+  `data_japanese_hiragana_lossy_run_<base>_<run>` for `ko_semivoicedTwice`,
+  `n_four`, `n_semivoicedTwice` and `n_voicedSemivoiced`, and
+  `data_japanese_hiragana_lossy_single_mark_other`.
+- Call: `data(using:allowLossyConversion: true)` with Shift JIS or Japanese EUC.
+- Receiver and state: the native String and the two slices named above. No
+  single call was isolated: each probe gave no individual records.
+- Inputs: U+3053 with 309A 309A; U+3093 with 309A 309A, 3099 309A and
+  3099 309A 3099 3099; and, in the single-mark probe, U+3053, U+3075, U+3093 and
+  U+1F40C each with 3099 and with 309A.
+- Nearest inputs that did not raise: the lossy run probes of U+3075 and U+1F40C
+  with all three runs, U+3053 with 3099 309A and 3099 309A 3099 3099, and the
+  strict mode on every base and run.
+- Precondition: none can be given. The crashing inputs are on U+3053 and U+3093,
+  but other bases with no composed form convert in the public probe
+  `data_japanese_hiragana_voicing_runs`. Nashi adds no trap.
+- `data_japanese_hiragana_lossy_single_mark_composing_other` asks again the
+  single marks on bases whose longer runs did not raise.
