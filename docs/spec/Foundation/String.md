@@ -319,7 +319,8 @@ Each item is followed by the public probes that record it.
 - With default options either half of CR LF can match independently. For `a\r\nb`,
   `replacing_crlf_cr` gives `a|\nb` and `replacing_crlf_lf` gives `a\r|b`. When the target
   is the whole pair, `replacing_crlf_crlf_in_crcrlf` turns `\r\r\nb` into `\r|b`, leaving
-  the first CR intact.
+  the first CR intact. The Base64 line-ending probes in [ValueClasses](ValueClasses.md)
+  also use this behavior (E2).
 - An empty target leaves `abc` unchanged (`replacing_empty_target`). Matches consume
   pairs from the selected end, giving `bba` forwards and `abb` backwards
   (`replacing_overlapping`, `replacing_backwards`), and `xy` for `xx` replaced by `y`
@@ -654,7 +655,7 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 687 probes (495 when the area was first written; the later ones record
+The public set has 689 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, locale-dependent casing,
 comparison, search, number formatting, the input classes the holdout covered alone, and the
 localized format conversions listed above).
@@ -662,12 +663,16 @@ localized format conversions listed above).
 On the item branch, `make conform FILTER=Foundation/String` reported **637/637 PASS** on the
 Nashi target on 2026-12-12. Later that day,
 `tools/conform --filter Foundation/String --results .build/StringLocaleCheck/results --no-write`
-reported **667/667 PASS** for public probes run by ProbeHost on the Nashi target.
+reported **667/667 PASS** for public probes run by ProbeHost on the Nashi target. On
+2026-12-13, `tools/conform --filter Foundation/String --results .build/StringX23/results --no-write`
+reported **672/672 PASS** for public probes run by ProbeHost on the Nashi target.
 The run used a fresh build of Foundation with the value type modules from the
-worktree's target build. The 30 additions since the 637-probe run cover supplementary
+worktree's target build. The five additions since the 667-probe run cover CR LF
+replacement and case expansions without a locale (X23). The preceding 30 additions
+cover supplementary
 alphanumeric membership (Y5), Japanese EUC decoding (X13), emoji modifiers (X14),
 localized comparison (X16), Japanese conversions and Turkic folding on slices (X21),
-and format fields (X17, X19, X20 and X22). Both runs came before the localized format probes
+and format fields (X17, X19, X20 and X22). All three runs came before the localized format probes
 from `main` joined the set; the full set has not been judged together since.
 
 Every one of the 41 entries has one compile
@@ -1066,16 +1071,10 @@ assumes least, and the probe that would settle it:
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
-- X23. For case-insensitive comparison and search without a locale Nashi checks
-  each character in a case expansion, including when the argument expands.
-  The Swift 6.4.3 release of swift-corelibs-foundation on Linux distinguishes
-  `sT` from `ß` and finds no match ([NSString](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSString.swift)).
-  The vendored swift-foundation `String+Comparison.swift` can skip this difference
-  when the receiver also produces a fold buffer. Nashi follows [CmpOpt] and the
-  corelibs result here. The public `folding_sharp_s` records the expansion to
-  `ss`. X16 covers a mismatch with an explicit locale only. Check `sT` against
-  `ß` in both orders without a locale, search for `ß` in `StSSst` forwards and
-  backwards, and search for `ﬃ` in `foo` and `ffi`, with and without `literal`.
+- X23 follow-up. Nashi uses the same buffer rule for an anchored search on a
+  slice and resumes comparison when the expansion ends. Check both ends of
+  the slice `StSSst` in `😀StSSst!` with `ß`, compare `sTx` to `ßy`, and search
+  for `foo` in `ﬃ` with `caseInsensitive`, with and without `literal`.
 
 Oracle results for the target:
 
@@ -1154,6 +1153,20 @@ Oracle results for the target:
   `18,446,744,073,709,551,488|18,446,744,073,709,518,848|18,446,744,071,562,067,968`
   and nil locale gives `128|32768|2147483648`. For 127, 32767 and Int32.max,
   en_US gives `127|32,767|2,147,483,647` and nil gives `127|32767|2147483647`.
+- X23. Without a locale, `compare_nolocale_case_expansion_mismatch` records
+  `caseInsensitive` equality for `sT` against `ß`, but −1 for `ß` against `sT`.
+  `SS` and `ß` compare equal in both orders. `FFI` compares equal to `ﬃ` and
+  `ﬃ` sorts before `FFO`. In `range_nolocale_case_expansion`, searching for
+  `ß` in `StSSst` gives UTF-16 offsets 0..<2 forwards and 4..<6 backwards.
+  Searching for `ﬃ` gives 0..<3 in both `foo` and `ffi`, with or without
+  `literal`, and 1..<4 in `aFFIb` with `caseInsensitive` alone.
+  These matches go beyond the case differences described by [CmpOpt].
+  In particular, adding `literal` still allows `foo` to match `ﬃ`.
+  Nashi follows swift-foundation's `String+Comparison.swift` (swift-6.4.3-RELEASE,
+  `_compare` and `_range`). When the argument still has buffered elements and
+  the receiver folds into a buffer too, comparison resumes at the next positions
+  in both buffers. The difference at the current position can thus go unchecked.
+  X16 covers comparisons with an explicit locale.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 

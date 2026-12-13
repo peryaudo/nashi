@@ -170,9 +170,9 @@ private func compareElements<E: ComparedElement>(_ text1: [E], _ text2: [E], _ o
                     position1 = 1
                 }
             }
-            // A buffered argument is already folded. Compare its current
-            // element before advancing either buffer (String.md X23).
-            if !buffer2.isEmpty && c1 != c2 {
+            // As in swift-foundation, when both folds are buffered, resume
+            // at their next positions. This is asymmetric (String.md X23).
+            if buffer1.isEmpty && !buffer2.isEmpty {
                 return order(c1, c2)
             }
             if buffer2.isEmpty && (buffer1.isEmpty || c1 != c2) {
@@ -296,7 +296,7 @@ private func rangeOfElements<E: ComparedElement>(_ wanted: [E], in text: [E], _ 
                         position1 = 1
                     }
                 }
-                if !buffer2.isEmpty && c1 != c2 {
+                if buffer1.isEmpty && !buffer2.isEmpty {
                     break
                 }
                 if buffer2.isEmpty && (buffer1.isEmpty || c1 != c2) {
