@@ -53,14 +53,15 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     open override var hash: Int {
-        // Measurement.md N4–N7. Keep the whole and fractional parts of the magnitude.
+        // Measurement.md N5–N8.
         let magnitude = doubleValue.magnitude
         guard magnitude.isFinite else { return 0 }
         let scale = 0x1p64
-        let whole = magnitude.rounded(.towardZero)
-        let integer = UInt64(whole.truncatingRemainder(dividingBy: scale))
-        let fraction = UInt64((magnitude - whole) * scale)
-        return Int(truncatingIfNeeded: integer ^ fraction)
+        let rounded = magnitude.rounded(.toNearestOrAwayFromZero)
+        let integer = UInt64(rounded.truncatingRemainder(dividingBy: scale))
+        let fraction = Int64((magnitude - rounded) * scale)
+        let mixed = (integer &* 2_654_435_761) &+ UInt64(bitPattern: fraction)
+        return Int(truncatingIfNeeded: mixed)
     }
 
     @objc(copyWithZone:)

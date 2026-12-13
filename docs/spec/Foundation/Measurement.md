@@ -374,7 +374,7 @@ Hashing (no member pages)
   dimension, and for plain units with equal symbols: `hash_equal_same_unit`,
   `hash_equal_mixed_units`, `hash_non_dimension`, and through `Set` and `Dictionary`:
   `hash_set_dedup`, `hash_dictionary_key`. These record only equality, never a `hashValue`,
-  which is seeded and differs from run to run. N8 below asks for `NSMeasurement`'s raw `hash`.
+  which is seeded and differs from run to run. N8 below records `NSMeasurement`'s raw `hash`.
 
 Coding (no member pages)
 - The keys and nesting an encoder is given, for a dimension, a plain unit, and a converter with
@@ -937,9 +937,6 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   feet, meters and kilograms, meters and a same-symbol length unit of another converter, two
   plain symbols, a plain unit and meters of one symbol, and two equal plain units; also 1 km
   against 1000 m (`nsmeasurement_hash_units`).
-- N8 How `NSMeasurement`'s `hash` mixes the whole and fractional parts of an amount: the raw
-  `hash` as a decimal string for 0, 1, 0.5, 1.5, 2, 0.25, 2.25, 0.1, 1000000 and 1000000.5 and
-  their negatives, with one shared meters unit (`nsmeasurement_hash_values`).
 - U11 The U8 question for two more class clusters, a secure archive with
   `archivedData(withRootObject:requiringSecureCoding:)` and the inherited
   `supportsSecureCoding`: an `NSData` subclass that declares `init(coder:)`
@@ -1009,6 +1006,13 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   tested signed multiples of 2⁶⁴ have matching hashes (`nsmeasurement_hash_wide`).
   At each of the tested amounts 0 and 3, changing the unit leaves the hash unchanged.
   One kilometer and 1000 meters have different hashes (`nsmeasurement_hash_units`).
+- N8 With one shared meters unit, the raw hash matches for both signs of every tested
+  amount. The integer amounts 0, 1, 2 and 1000000 give their product with 2654435761.
+  The quarter and tenth give their fractional magnitude scaled by 2⁶⁴ and truncated
+  to an integer. The 2.25 case adds the contributions of 2 and 0.25. For 0.5, 1.5
+  and 1000000.5, the signed hash is the next integer's contribution minus 2⁶³
+  (`nsmeasurement_hash_values`). Together with N6 and N7, these samples support
+  mixing a rounded whole magnitude with its signed fractional remainder.
 - U11 The tested `NSData` and runtime-created `NSNumber` subclasses inherit a true
   `supportsSecureCoding` and archive successfully. The number probe additionally records
   that its `initWithCoder:` implementation differs from its superclass's
@@ -1031,6 +1035,9 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
+
+- Raw hashes immediately above and below 0.5 and 1.5 with a shared meters unit
+  would distinguish where the whole-number contribution changes.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
