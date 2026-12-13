@@ -995,4 +995,5 @@ The judge supplied no verdict for the current public suite.
 The runs at `a62c66165`, `0008f97a2`, and `568ff1f39` of
 `make conform FILTER=Foundation/FileManager` ended with `state=exited`
 and `exit=killed` from `harness/long-run wait`. Each printed only the conform
-invocation. The judge printed no verdict.
+invocation. The rerun at `96d0426e7`, tracked as `filemanager`, ended the same
+way. The judge printed no verdict for these runs.
