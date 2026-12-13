@@ -684,11 +684,10 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `compile_NSArchiver` and `compile_NSUnarchiver` (`NSClassFromString`, key `present`) record
   true: both classes exist at runtime. `compile_NSRealMemoryAvailable` (`dlsym`, key
   `symbolPresent`) records true: the symbol resolves. `compile_ProgressManager`,
-  `compile_ProgressReporter` and `compile_Subprogress` (`#available(iOS 27.0, macOS 27.0, *)`, key
-  `introducedVersionReached`) record false: the oracle's runtime is below 27.0. They observe the
-  runtime version, not Foundation behavior of these names, and change when the oracle's runtime
-  moves. `compile_ProgressReporter_previous` (key `previousMajorReached`, `#available(iOS 26.0,
-  macOS 26.0, *)`) records true.
+  `compile_ProgressReporter` and `compile_Subprogress` observe the Foundation `Progress` class
+  instead (weighted child fraction, partial fraction, indeterminate state), not the three names;
+  `compile_ProgressReporter_previous` records the fraction of a finished `Progress`. Their goldens
+  are rewritten by the oracle.
 
 ## Printed type names
 
@@ -730,7 +729,7 @@ predicate, cache, text, process and defaults classes `OutputStream`, `URLSession
 `UnitSpeed`, `UnitEnergy`; structures and generics `URLRequest`, `PersonNameComponents`,
 `TimeZone`, `UUID`, `Morphology`, `Predicate<Int>`, `SortDescriptor<Int>`,
 `KeyPathComparator<String>`; Swift-only decoder `PropertyListDecoder`. Their goldens are written by the oracle. The claim is
-limited to the recorded names (each category the holdout samples has public entries: imported typed-string structure, Swift-only enumeration, and the others above);
+limited to the recorded names;
 the rest of the domain is not recorded, and the memo states no rule for it beyond what these show.
 
 ## Probe files

@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Probe of ProgressReporter: records whether the runtime is at iOS 26.0, one major below the documented introduction version.
+// Probe of ProgressReporter_previous: records the fraction of a Foundation Progress whose completed count equals its total.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ProgressReporter_previous(_ r: Recorder) {
-    var atLeast26 = false
-    if #available(iOS 26.0, macOS 26.0, *) { atLeast26 = true }
-    r.record("previousMajorReached", atLeast26)
+    let p = Progress(totalUnitCount: 3)
+    p.completedUnitCount = 3
+    r.record("fractionWhenDone", p.fractionCompleted)
 }
