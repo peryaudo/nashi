@@ -73247,6 +73247,115 @@
       "url": "https://developer.apple.com/documentation/foundation/nslocale/key/decimalseparator",
       "area": "Foundation/Decimal",
       "compileProbe": "Foundation/Decimal/compile_static_NSLocale_Key_decimalSeparator"
+    },
+    {
+      "name": "NSLocale.Key:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSLocale.Key : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Equatable"
+    },
+    {
+      "name": "NSLocale.Key:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSLocale.Key : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Hashable"
+    },
+    {
+      "name": "NSLocale.Key:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension NSLocale.Key : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_RawRepresentable"
+    },
+    {
+      "name": "NSLocale.Key:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSLocale.Key : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/key",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Sendable"
+    },
+    {
+      "name": "NSLocale.Key.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nslocale/key/init(rawvalue:)",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_init_NSLocale_Key_rawValue"
+    },
+    {
+      "name": "NSLocale.Key.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/Decimal/compile_property_NSLocale_Key_rawValue"
     }
   ]
 }

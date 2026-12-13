@@ -57,7 +57,9 @@ The pages were read in their JSON form (`https://developer.apple.com/tutorials/d
   the four `_ObjectiveCBridgeable` requirements are recorded as OSS declares them for Apple's
   framework build (`Decimal+Compatibility.swift`, the `FOUNDATION_FRAMEWORK` branch).
 - `NSLocale.Key` is a string-backed `RawRepresentable` with `init(rawValue:)` and
-  `rawValue` (D-key). Its `decimalSeparator` identifies the dictionary entry read by
+  `rawValue`; it is also `Equatable`, `Hashable` and `Sendable` (D-key). The page of
+  `init(rawValue:)` under it declares a non-failable initializer taking a `String`. The raw
+  string of `decimalSeparator` is not stated (U5). Its `decimalSeparator` identifies the dictionary entry read by
   `NSDecimalString`. `NSLocale` itself keeps its entries.
 - Not here: `NSDecimalNumber` itself and `NSDecimalNumberHandler` and the protocol
   `NSDecimalNumberBehaviors`, which keep the entries they have (ADR-0142); the format styles
@@ -355,10 +357,6 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 
 ## Not probed
 
-- Record `NSLocale.Key.decimalSeparator.rawValue` and render 1.25 with a dictionary
-  keyed by that string alone and alongside the typed key and `NSDecimalSeparator`,
-  with a different separator for each key. The target checks the typed key first,
-  then follows the OSS order for the two string keys.
 - Round zero and NaN at scale −1 and −127 in each named mode and record the
   exponent. The target preserves their original representation at these scales.
 - AnyHashable uses the stored Decimal for decimal number objects. Compare
@@ -385,6 +383,17 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
   `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
   `…multiplybypowerof10…`, `nsdecimalnormalize_unnamed_mode`; U5, U12).
+
+- The separator key's raw string is recorded (`locale_key_rawValue_decimalSeparator`) and
+  never spelled in a probe. `init(rawValue:)`, equality and hashing are asked in
+  `locale_key_init_rawValue` and `locale_key_rawValue_equality`. `NSDecimalString` gets the
+  raw string alone, a key rebuilt from it, and it next to `NSDecimalSeparator` and the typed
+  key (`nsdecimalstring_dictionary_raw_value_key`, `…_built_key`, `…_raw_value_and_legacy`,
+  `…_typed_and_raw_value`, `…_three_keys`; U5). The last two fill the dictionary by
+  assignment, because a literal traps if two of its keys are equal, and record whether the
+  typed key and the string are one key; they ask for a rendering only in that case (three
+  keys: when two entries remain), since two distinct keys of one string would leave the value
+  read to the dictionary's order.
 
 ## Ended the process
 
