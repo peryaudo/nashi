@@ -1476,3 +1476,10 @@ package-skipping enumeration. The judge could not open the shared
 compile-failure record lock. The two TypeIndex entries matched main
 `394d81563` in field order and values, and the target list contained
 `Foundation/FileManager` once.
+
+The target judge at `3f7df0c8d` reported `Foundation/FileManager: public
+318/332 PASS (14 TRAP)` and exited with status 2. The trap diagnostics name
+`URLResourceValues.isPackage` in direct lookups and package-skipping
+enumeration. The judge could not open the shared compile-failure record lock.
+Both TypeIndex entries match main in field order and values, and the target
+area list contains `Foundation/FileManager` once.
