@@ -169,6 +169,13 @@ open class PropertyListSerialization: NSObject {
 
 // MARK: - Types
 
+// PropertyList.md N18. swift-foundation's framework bridge boxes Decimal
+// as NSDecimalNumber, which retains its own identity in the binary object table.
+internal func propertyListNumber(_ object: AnyObject) -> NSNumber? {
+    if let number = object as? NSNumber { return number }
+    return (object as? Decimal).map(NSDecimalNumber.init(decimal:))
+}
+
 /// The classes that are one type with a Core Foundation one, by the list of
 /// https://developer.apple.com/library/archive/documentation/General/Conceptual/CocoaEncyclopedia/Toll-FreeBridgin/Toll-FreeBridgin.html:
 /// a message about an object names that type. Any other object is of the type `CFType`.
@@ -181,7 +188,7 @@ private let bridgedClasses = [
 ]
 
 internal func coreFoundationName(of object: AnyObject) -> String {
-    if let number = object as? NSNumber {
+    if let number = propertyListNumber(object) {
         return number.isBoolean ? "CFBoolean" : "CFNumber"
     }
     for (name, coreName) in bridgedClasses {

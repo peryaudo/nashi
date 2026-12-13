@@ -146,6 +146,12 @@ let decimal = NSDecimalNumber(string: "1.5")
 expect(validity([decimal]), [false, true, true], "v8_decimal")
 expect(xml(decimal), "<real>1.5</real>\n", "w9_kind_decimal_1_5")
 expect(binary(decimal), binary(Double(1.5))!, "a decimal writes a binary double")
+expect(validity(["value": Decimal(1)]), [false, true, true], "Swift decimal in a dictionary")
+expect(xml(Decimal(string: "-0.125")!), "<real>-0.125</real>\n", "Swift decimal fraction")
+expect(binary(Decimal.nan), binary(Double.nan)!, "Swift decimal NaN")
+for value in [Decimal.leastNonzeroMagnitude, Decimal.greatestFiniteMagnitude] {
+    expect(binary(value), binary(NSDecimalNumber(string: value.description))!, "Swift decimal bound \(value)")
+}
 
 // S18. The description keeps decimal precision even though the writers use binary64.
 let digits = "12345678901234567890.0123456789"
@@ -253,11 +259,15 @@ for (pair, objects) in [
     ([1.0, 1.0], ["a20101", "233ff0000000000000"]),
     ([Float(0), Float(0)], ["a20101", "2200000000"]),
     ([Float(1), Float(1)], ["a20101", "223f800000"]),
+    ([Float(0), Double(0)], ["a20102", "2200000000", "230000000000000000"]),
     ([Float(1), Double(1)], ["a20102", "223f800000", "233ff0000000000000"]),
+    ([0.0, -0.0], ["a20102", "230000000000000000", "238000000000000000"]),
     ([-0.0, -0.0], ["a20102", "238000000000000000", "238000000000000000"]),
     ([Double.infinity, Float.infinity], ["a20101", "237ff0000000000000"]),
     ([-Double.infinity, -Double.infinity], ["a20101", "23fff0000000000000"]),
+    ([Float.nan, Double.nan], ["a20101", "237ff8000000000000"]),
     ([-Double.nan, Double(bitPattern: 0x7FF8000000000001)], ["a20101", "237ff8000000000000"]),
+    ([Decimal(1), Decimal(string: "1")!], ["a20102", "233ff0000000000000", "233ff0000000000000"]),
     ([NSDecimalNumber(string: "1"), NSDecimalNumber(string: "1")], ["a20102", "233ff0000000000000", "233ff0000000000000"]),
 ] as [([Any], [String])] {
     expect(binary(pair), hex(list(objects)), "binary references for \(pair)")
@@ -493,6 +503,7 @@ for (name, bytes, expected) in [
     ("ISO-8859-3", [0xA1], "Ħ"), ("latin3", [0xA1], "Ħ"), ("ISO-8859-15", [0xA4], "€"),
     ("ISO-8859-12", [0x41], "A"), ("ISO-8859-16", [0xA4], "€"),
     ("windows-1252", [0x80], "€"), ("cp1251", [0xDF], "Я"), ("Shift_JIS", [0x82, 0xA0], "あ"),
+    ("EUC-JP", [0xA4, 0xA2], "あ"), ("cp1252", [0x80], "€"),
     ("ISO-2022-JP", [0x1B, 0x24, 0x42, 0x24, 0x22, 0x1B, 0x28, 0x42], "あ"),
 ] as [(String, [UInt8], String)] {
     var format = Format.binary
@@ -527,6 +538,15 @@ expect(read(declared("UTF-16", "é", .utf16)) as? String, "é", "UTF-16 with a m
 // R8, O9, N17. A zero in the first pair selects native UTF-16 and consumes that pair.
 expect(read(" <string>ab</string>".data(using: .utf16LittleEndian)!) as? String, "ab", "unmarked native XML")
 expect(read(" (a,b)".data(using: .utf16LittleEndian)!) as? [String], ["a", "b"], "unmarked native OpenStep")
+for (encoding, text, unexpected) in [
+    (String.Encoding.utf16LittleEndian, "<string>ab</string>", "s"),
+    (.utf16BigEndian, " <string>ab</string>", "ã"),
+] {
+    var format = Format.binary
+    let error = thrown { try Serialization.propertyList(from: text.data(using: encoding)!, format: &format) }
+    expect(reason(of: error), "Unexpected character \(unexpected) at line 1", "unmarked XML in \(encoding)")
+    expect(format, .binary, "failed unmarked XML preserves format")
+}
 expect(read(Data([0, 65, 66, 0])) as? String, "B", "zero first byte also consumes the first pair")
 expect(read(Data([32, 0, 65, 0, 66])) as? String, "A", "only whole native code units")
 expect(reason(of: thrown { try Serialization.propertyList(from: Data([32, 0, 65]), format: nil) }),

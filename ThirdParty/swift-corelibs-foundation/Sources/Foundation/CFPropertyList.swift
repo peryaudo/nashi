@@ -61,7 +61,7 @@ internal enum PropertyListKind {
     init(_ object: AnyObject) {
         if let string = object as? NSString {
             self = .string(string)
-        } else if let number = object as? NSNumber {
+        } else if let number = propertyListNumber(object) {
             self = number.isBoolean ? .boolean(number.boolValue) : .number(number)
         } else if let array = object as? NSArray {
             self = .array(array)

@@ -22,7 +22,10 @@ open class NSDecimalNumber: NSNumber, @unchecked Sendable {
     }
 
     public convenience init(string numberValue: String?) {
-        let value = numberValue.flatMap { Decimal(string: $0) } ?? .nan
+        self.init(decimal: numberValue.flatMap { Decimal(string: $0) } ?? .nan)
+    }
+
+    internal convenience init(decimal value: Decimal) {
         self.init(value: value._doubleValue)
         decimal = value
     }

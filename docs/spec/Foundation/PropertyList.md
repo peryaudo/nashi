@@ -19,7 +19,7 @@ compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream pr
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
 fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
-stream probes were answered in fb8b23719. All these goldens are under
+stream probes were answered in fb8b23719 and N16–N18 in e1303f6e7. All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -946,6 +946,40 @@ the raw values recorded by the simulator.
 - E1. `e1_read_error_bridging` and `e1_write_error_bridging` catch CocoaError with codes
   3840 and 3851 respectively. Each NSError has the same code and both views have one
   user info entry.
+- N16 (R10, S16). These successful reads all report XML. ISO-8859-3 byte A1
+  gives Ħ (`n16_iso8859_3_a1`) and ISO-8859-12 byte 61 gives `a`
+  (`n16_iso8859_12_ascii`). Byte 80 gives € with both windows-1252 and cp1252
+  (`n16_windows1252_80`, `n16_cp1252_80`). Shift_JIS bytes 82 A0 and EUC-JP
+  bytes A4 A2 both give あ (`n16_shift_jis_82_a0`, `n16_eucjp_a4_a2`). The
+  latter differs from the pinned Linux reader [O-P], which rejected A4 A2.
+  The failures in `n16_iso8859_3_a5`, `n16_iso8859_12_a1`, `n16_shift_jis_isolated_82`,
+  `n16_cp1252_81`, `n16_windows1252_81`, `n16_windows1252_8d`,
+  `n16_windows1252_8f`, `n16_windows1252_90` and `n16_windows1252_9d` give Cocoa
+  3840 and leave the format at binary. The sole user info key is NSDebugDescription
+  with “Could not determine the encoding of the XML data (string creation failed)”.
+- N17 (R8, O9). Without a byte-order mark, UTF-16LE ` <string>ab</string>`
+  yields `ab` and XML with or without a trailing byte 41
+  (`n17_utf16le_odd_trailing_byte`, `n17_utf16le_no_bom_leading_space`).
+  UTF-16LE ` (a,b)` yields the strings `a` and `b` in an OpenStep array
+  (`n17_utf16le_no_bom_array`). Removing the leading space from the XML
+  gives “Unexpected character s at line 1” (`n17_utf16le_no_bom_no_space`).
+  The same diagnostic names `ã` for big-endian XML with the space
+  (`n17_utf16be_no_bom_leading_space`) and `ï` for 20 00 FF FE 41 00
+  (`n17_space_then_fffe`). These three failures leave the format at binary
+  and give Cocoa 3840 with NSDebugDescription and kCFPropertyListOldStyleParsingError.
+  This agrees with [O-P] consuming the first pair and reading whole native units.
+- N18 (B6). Each binary array of two equal positive zeros or ones references
+  object 1 twice, with marker 0x22 for Float and 0x23 for Double
+  (`n18_equal_float_zeros`, `n18_equal_float_ones`, `n18_equal_double_zeros`,
+  `n18_equal_double_ones`). Mixing widths gives references 1 and 2 with
+  markers 0x22 and 0x23 (`n18_mixed_zeros`, `n18_mixed_ones`). Two negative
+  Double zeros and the pair +0 and −0 also give distinct references, preserving
+  both sign bits (`n18_negative_zeros`, `n18_zero_and_negative_zero`).
+  `n18_decimal_ones` writes `Decimal(1)` and `Decimal(string: "1")!` as two
+  separate double reals. Positive infinities share a single double
+  (`n18_infinities_double`, `n18_infinities_mixed`). The NaN pairs share
+  one double with bits 7ff8000000000000, including when the second double
+  has payload 1 (`n18_nans_double`, `n18_nans_mixed`, `n18_nan_payload`).
 
 ## Boundaries and interactions of each symbol
 
@@ -954,9 +988,9 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 
 | Symbol | Normal | Boundary | Interaction |
 |---|---|---|---|
-| `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
+| `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, N18, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
 | `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7, S17 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
@@ -1005,36 +1039,20 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   any zero-length read, then record the status and next ordinary read.
   `t_read_nonpositive_file_input` tries negative lengths only at end. Nashi returns
   0 for a negative length on an open file and leaves the stream open.
-- N16. Extend R10 and S16 to other legacy XML declarations. The pinned
-  [swift-corelibs-foundation reader](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFPropertyList.c)
-  on Linux reads A1 as Ħ in ISO-8859-3, 80 as € in windows-1252 and 82 A0 as あ
-  in Shift_JIS. It rejects A5 in ISO-8859-3 and an isolated 82 in Shift_JIS with
-  a string creation error. For ISO-8859-12 it reads an ASCII document but rejects
-  byte A1. Repeat those reads on the simulator, including the format after a failure.
-  Try A4 A2 in EUC-JP too. The Linux reader rejected it. Nashi uses the pinned ICU
-  converter for each recognized legacy name it can resolve, with strict conversion
-  across input chunks. A recognized name without a converter such as x-nextstep
-  still reaches the unimplemented reader. For windows-1252, testing bytes 80–FF
-  individually with the pinned Linux reader found conversion failures for 81,
-  8D, 8F, 90 and 9D. ICU decodes those five to C1 controls. Nashi rejects them
-  as the Linux reader does. Check that range with both windows-1252 and cp1252.
-  Public probes `n16_*` ask these reads; the oracle's goldens will settle them.
-- N17. Repeat R8 and O9 without a byte-order mark, with and without a leading
-  space, and with an odd trailing byte. The pinned Core Foundation reader [O-P]
-  on Linux consumes the first two bytes when either is zero and reads the remaining
-  whole units in native byte order. On little-endian hosts this reads UTF-16LE
-  ` <string>ab</string>` as `ab` and ` (a,b)` as two strings. Test 20 00 FF FE
-  41 00 too. The Linux reader treats the second pair as content. Nashi follows
-  that behavior pending a simulator result. Public probes `n17_*` ask these inputs.
-- N18. Repeat B6 with pairs of positive zero, one, negative zero, infinity and
-  NaN, as Float, Double and mixed widths. Also try two separately constructed
-  decimal ones and a NaN with a payload. With the pinned
-  [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
-  and binary writer [O-B] on Linux, positive zero and one share references
-  within each floating width. Negative zero and separately created decimals
-  remain distinct. Each infinity and the canonical positive NaN share a double
-  reference across widths. Nashi follows those results pending simulator coverage.
-  Public probes `n18_*` ask these pairs.
+- N19. Repeat N16 with the remaining high bytes of windows-1252 and cp1252,
+  and with an ASCII document declared as x-nextstep. The pinned Linux reader [O-P]
+  rejected only 81, 8D, 8F, 90 and 9D in the windows-1252 range 80–FF. Nashi uses
+  strict ICU conversion and rejects those five bytes, which ICU maps to C1 controls.
+  A recognized name without a converter such as x-nextstep still reaches the
+  unimplemented reader.
+- N20. Try Swift `Decimal` as an XML root, a dictionary value and a dictionary key,
+  and write `Decimal.nan`, `leastNonzeroMagnitude` and `greatestFiniteMagnitude` in
+  binary. Nashi follows the [swift-foundation framework bridge](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift)
+  to NSDecimalNumber and uses the [decimal conversion to Double](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Math.swift)
+  for the real payload, as for S18. N18 records only two Swift decimal ones.
+- N21. Repeat N18 with negative Float zeros, negative infinity and a negative NaN.
+  Nashi follows the pinned [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
+  and binary writer [O-B] for sharing constants.
 
 ## Ended the process
 
@@ -1072,7 +1090,7 @@ The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
 The first 15 direct stream probes brought the public total to 783. Four more compile
 probes and three direct stream probes brought it to 790. The S18 negative fraction
 probe brought the public total to 791. The S6 binary failure and five more direct
-stream probes bring it to 797.
+stream probes brought it to 797. The 35 probes of N16–N18 bring it to 832.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
@@ -1091,6 +1109,7 @@ The holdout column retains the earlier counts.
 | `s*` | 46 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
+| `n*` | 35 | — | N16 to N18 |
 
 - Every holdout probe repeats the behavior of a public probe of the same item with other inputs
   (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the
