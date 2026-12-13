@@ -487,6 +487,9 @@ Errors
   A paired build with and without a document-type declaration is outside what probe files can
   supply, so no probe change is possible. Until an authoritative rule exists, the observed
   directories are the only settled facts and nothing else is claimed.
+  Added `enumerator_url_package_suffixes_extra`: 24 further suffixes (installer, script, disk-image,
+  compiled-resource and unregistered ones) widen the sampled default domain; a golden from the oracle
+  is still needed and no declaration-varying build is claimed.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
