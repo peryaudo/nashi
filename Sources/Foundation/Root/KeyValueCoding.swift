@@ -142,7 +142,7 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
             return NSArray(array: values)
         }
         let unique = NSSet(array: values)
-        if distinctSets { return unique }
+        if collection is NSSet { return unique }
         return NSArray(array: unique.allObjects)
     default:
         nashiUnimplemented("NSObject.value(forKeyPath:)")
@@ -173,7 +173,7 @@ public var NSKeyValueValidationError: Int { 1024 }
 // M0. Use the same indexed mutation search as mutableArrayValue(forKey:).
 @_silgen_name("_NashiEditRelationship")
 private func editRelationship(_ owner: NSObject, _ key: NSString, _ index: Int,
-                              _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool, _ api: UnsafePointer<CChar>)
+                              _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool, _ ordered: Bool, _ api: UnsafePointer<CChar>)
 
 private final class OrderedRelationship: NSMutableOrderedSet {
     let owner: NSObject
@@ -204,17 +204,17 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     override func index(of object: Any) -> Int { current.index(of: object) }
 
     override func insert(_ object: Any, at idx: Int) {
-        editRelationship(owner, key as NSString, idx, object as AnyObject, false, false,
+        editRelationship(owner, key as NSString, idx, object as AnyObject, false, false, true,
                          "NSObject.mutableOrderedSetValue(forKey:)")
     }
 
     override func removeObject(at idx: Int) {
-        editRelationship(owner, key as NSString, idx, nil, false, false,
+        editRelationship(owner, key as NSString, idx, nil, false, false, true,
                          "NSObject.mutableOrderedSetValue(forKey:)")
     }
 
     override func replaceObject(at idx: Int, with object: Any) {
-        editRelationship(owner, key as NSString, idx, object as AnyObject, true, false,
+        editRelationship(owner, key as NSString, idx, object as AnyObject, true, false, true,
                          "NSObject.mutableOrderedSetValue(forKey:)")
     }
 }

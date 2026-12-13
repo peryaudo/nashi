@@ -93,8 +93,9 @@ id _NashiRelationship(id owner, NSString *key) {
 
 // M0. A setter takes a replacement. Only the two relationship ivar
 // spellings allow mutation in place, even if a getter also exists.
-static id mutationTarget(id owner, NSString *key, SEL *setter, const char *api) {
+static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, const char *api) {
     *setter = accessor(owner, key, "set", ":");
+    *storage = NULL;
     Class cls = object_getClass(owner);
     if (!*setter && [cls accessInstanceVariablesDirectly]) {
         Ivar ivar = class_getInstanceVariable(cls, sel_getName(_NashiKeySelector(key, "_", NO, "")));
@@ -102,9 +103,8 @@ static id mutationTarget(id owner, NSString *key, SEL *setter, const char *api) 
         if (ivar) {
             const char *type = ivar_getTypeEncoding(ivar);
             if (!type || *type != '@') NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
-            id target = object_getIvar(owner, ivar);
-            if (!target) NASHI_UNIMPLEMENTED(api);
-            return [target retain];
+            *storage = ivar;
+            return [object_getIvar(owner, ivar) retain];
         }
     }
     if (!*setter) *setter = @selector(setValue:forUndefinedKey:);
@@ -122,21 +122,26 @@ static void finishMutation(id owner, NSString *key, SEL setter, id target) {
 
 // Arrays and ordered sets have the same indexed mutation methods. Use them
 // only when both insertion and removal are available.
-void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace, _Bool atEnd, const char *api) {
+void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object, _Bool replace, _Bool atEnd, _Bool ordered, const char *api) {
     SEL insert = accessor(owner, key, "insertObject:in", "AtIndex:");
     SEL remove = accessor(owner, key, "removeObjectFrom", "AtIndex:");
     SEL insertMany = accessor(owner, key, "insert", ":atIndexes:");
     SEL removeMany = accessor(owner, key, "remove", "AtIndexes:");
     if (!(insert || insertMany) || !(remove || removeMany)) {
         SEL setter;
-        id target = mutationTarget(owner, key, &setter, api);
+        Ivar storage;
+        id target = mutationTarget(owner, key, &setter, &storage, api);
+        BOOL initializeArray = !target && object && !replace && !ordered;
+        if (initializeArray) target = [[NSMutableArray alloc] init];
+        if (!target) NASHI_UNIMPLEMENTED(api);
         if (atEnd && object) [target addObject:object];
         else if (atEnd) {
-            if (![target count]) NASHI_UNIMPLEMENTED("NSMutableArray.removeLastObject()");
+            if (!setter && ![target count]) NASHI_UNIMPLEMENTED("NSMutableArray.removeLastObject()");
             [target removeLastObject];
         } else if (!object) [target removeObjectAtIndex:index];
         else if (replace) [target replaceObjectAtIndex:index withObject:object];
         else [target insertObject:object atIndex:index];
+        if (initializeArray) object_setIvarWithStrongDefault(owner, storage, target);
         finishMutation(owner, key, setter, target);
         return;
     }
@@ -187,19 +192,19 @@ void _NashiEditRelationship(id owner, NSString *key, NSUInteger index, id object
     return [[owner valueForKey:key] objectAtIndex:index];
 }
 - (void)addObject:(id)object {
-    _NashiEditRelationship(owner, key, 0, object, NO, YES, "NSObject.mutableArrayValue(forKey:)");
+    _NashiEditRelationship(owner, key, 0, object, NO, YES, NO, "NSObject.mutableArrayValue(forKey:)");
 }
 - (void)removeLastObject {
-    _NashiEditRelationship(owner, key, 0, nil, NO, YES, "NSObject.mutableArrayValue(forKey:)");
+    _NashiEditRelationship(owner, key, 0, nil, NO, YES, NO, "NSObject.mutableArrayValue(forKey:)");
 }
 - (void)insertObject:(id)object atIndex:(NSUInteger)index {
-    _NashiEditRelationship(owner, key, index, object, NO, NO, "NSObject.mutableArrayValue(forKey:)");
+    _NashiEditRelationship(owner, key, index, object, NO, NO, NO, "NSObject.mutableArrayValue(forKey:)");
 }
 - (void)removeObjectAtIndex:(NSUInteger)index {
-    _NashiEditRelationship(owner, key, index, nil, NO, NO, "NSObject.mutableArrayValue(forKey:)");
+    _NashiEditRelationship(owner, key, index, nil, NO, NO, NO, "NSObject.mutableArrayValue(forKey:)");
 }
 - (void)replaceObjectAtIndex:(NSUInteger)index withObject:(id)object {
-    _NashiEditRelationship(owner, key, index, object, YES, NO, "NSObject.mutableArrayValue(forKey:)");
+    _NashiEditRelationship(owner, key, index, object, YES, NO, NO, "NSObject.mutableArrayValue(forKey:)");
 }
 @end
 
@@ -251,9 +256,15 @@ id _NashiMutableArray(id owner, NSString *key) {
         return;
     }
     SEL setter;
-    NSMutableSet *set = mutationTarget(owner, key, &setter, "NSObject.mutableSetValue(forKey:)");
+    Ivar storage;
+    const char *api = "NSObject.mutableSetValue(forKey:)";
+    NSMutableSet *set = mutationTarget(owner, key, &setter, &storage, api);
+    BOOL initializeSet = !set && adding;
+    if (initializeSet) set = [[NSMutableSet alloc] init];
+    if (!set) NASHI_UNIMPLEMENTED(api);
     if (adding) [set addObject:object];
     else [set removeObject:object];
+    if (initializeSet) object_setIvarWithStrongDefault(owner, storage, set);
     finishMutation(owner, key, setter, set);
 }
 @end

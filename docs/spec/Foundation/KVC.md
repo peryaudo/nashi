@@ -90,6 +90,7 @@ the constants. See the oracle answers below for the cases exercised.
   validation and batch operations. `KeyValueProxies.m` supplies live array and set views.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
+  An insertion into a nil array or set ivar installs a new mutable collection.
   Without mutation accessors, a setter or a usable ivar, all three proxies read
   the current value through `value(forKey:)` before sending the edited copy to
   the undefined-key setter (M4).
@@ -289,6 +290,8 @@ Probe names below are relative to `Foundation/KVC`.
   `getK`, `k`, `isK`, `_k`, confirming G1.
 - G10. With only `getK` available, `g10_get_prefix` returns 11 for `k`.
   `g10_uppercase_key` returns "u" for the key and property spelled `URL`.
+- G11. In `g11_swift_stored_ivars`, the Swift-only properties reach the
+  undefined-key override with direct ivar access enabled and with it disabled.
 - G12. In `g12_nsobject_keys`, description casts to String, hash as an NSNumber has the
   receiver's hash as its intValue, self preserves identity and isProxy gives false.
 - G14. `g14_array_proxy` gets an NSArray of count 3 with elements 10, 20, 30 from count and
@@ -304,7 +307,12 @@ Probe names below are relative to `Foundation/KVC`.
   writes 3, 3, 1 for 3, 3.9 and true. `s2_unwrap_string` writes 12 for the string "12".
   `s2_unwrap_double` writes 4.0 and 2.25 for integer and floating-point inputs.
 - S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
-  writes 42 for "42". `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
+  writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
+  and false for "YES" and "no", and `s3_bool_computed_number` records true and
+  false for 1 and 0. The Nashi compiler gives computed Bool and Int8 properties
+  identical Objective-C property and method type encodings. The stored-field
+  lookup used by KVC cannot distinguish these computed properties.
+  `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
@@ -340,6 +348,7 @@ Probe names below are relative to `Foundation/KVC`.
   `o11_avg_type` records encoding `d` for both the fractional and whole results,
   with values of 2.333333 and 3. `o11_sum_large` preserves 9007199254740993 in
   the decimal value and description, while its Double value rounds to 2^53.
+  `o11_sum_fractions` records a sum of 1.875 and mean of 0.625.
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
 - O13. `o13_union_objects` returns an NSArray with strings "b", "a", "b", "c" in that
@@ -360,9 +369,10 @@ Probe names below are relative to `Foundation/KVC`.
   empty inner set, `o15_union_sets_multiplicity` records sorted values
   ["a", "a", "b"] for the ordinary union and ["a", "b"] for the distinct union.
   Nashi deduplicates the projection of each inner set before concatenating the
-  projections. The distinct union also accepts an NSArray of sets and removes
-  duplicates across those projections. The multiplicity probe does not record
-  the distinct result's class on an NSArray receiver.
+  projections. The distinct union on an NSArray of sets returns an NSArray with
+  duplicates removed across projections (`o15_distinct_union_sets_class`).
+  `o15_union_sets_empty_first` records sorted ["a", "b"] both when the empty
+  set precedes and when it follows the nonempty set.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   For `@distinctUnionOfObjects.name` on an NSSet with names "a", "a", "b",
@@ -382,6 +392,12 @@ Probe names below are relative to `Foundation/KVC`.
 - V2. In `v2_replace`, validation changes "orig" to "fixed" without throwing.
   `v2_throws` catches an error with domain "d" and code 7.
 - V3. `v3_key_path` logs the inner validator once and reads "inner".
+- M0. Adding "x" through a proxy for a nil direct array or set ivar installs a
+  collection containing "x" (`m0_nil_array_add_ivar`, `m0_nil_set_add_ivar`).
+  `m0_nonnil_set_add_setter` records one setter call and the stored values "a"
+  and "x". `m0_remove_last_setter_empty` records a setter call and counts of 0
+  before and after removal, including in the backing store.
+  `m0_remove_last_setter_nonempty` records one setter call and leaves ["a"].
 - M1. `m1_array_proxy` grows from one to two and the property becomes ["a", "x"].
   M2. `m2_indexed_methods` logs one insertion and the store becomes [1, 7].
   M3. In both `m3_set_proxy` and `m3_ordered_set_proxy` the count grows from one to
@@ -446,15 +462,8 @@ Earlier areas’ goldens send keys to the root class's getter:
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-- Requested of the oracle and not yet answered: `m0_remove_last_{setter,ivar,indexed}_empty`
-  (empty `removeLastObject()` per backing), `m0_nil_*` (add or insert through array, set
-  and ordered-set proxies over a nil relationship, setter-backed and ivar-backed, with the
-  setter log and final value), `s3_{u8,i16,u16}_string` (other narrow encodings; the
-  Int8 string probe stays discarded), `s3_bool_computed` (computed Swift Bool given
-  strings; an Objective-C BOOL cannot be declared from Swift, so only the computed Bool is
-  asked), `o15_distinct_union_sets_class` (result class) and `o15_union_sets_empty_first`
-  (position of the empty inner set). One-step-short probes: `m0_remove_last_setter_nonempty`,
-  `m0_nonnil_set_add_setter`, `s3_bool_computed_number`.
+- M0. Add to a nil direct ordered-set ivar. For nil direct array ivars, try
+  explicit insertion at index zero and record the relationship afterward.
 - M5 with an empty set and ordered set at `inner.tags`.
 
 ## Ended the process
@@ -495,14 +504,14 @@ repaired in `c641e38d3` have no golden for the failing call.
 - M4. With the same setter-only receiver, `add` alone on a mutable set or ordered-set proxy
   (no read) also ended the process with `NSUnknownKeyException` from `valueForKey:`. Both
   isolated probes were discarded in `f80e9a902` and have no golden. Creation alone succeeds.
-- M4. With nil-valued relationships (getter returns nil) a mutable array, set or ordered-set
-  proxy's `add`, `insert` or count ended the process with `NSInternalInconsistencyException`
+- M4. With getter-backed nil relationships in the discarded cases, a mutable array, set or
+  ordered-set proxy's `add`, `insert` or count ended the process with `NSInternalInconsistencyException`
   ("value for key ... is nil"); `removeLastObject` on an empty array-valued ivar ended it with
   an unrecognized selector, and on an empty indexed accessor receiver with `Index out of range`.
   The probes for the `add` and `insert` setter forms, the two empty `remove last` forms,
   and the signed/unsigned 16-bit and unsigned 8-bit string assignments (S3: `shortValue`,
   `unsignedShortValue`, `unsignedCharValue` unrecognized on NSString) were discarded and have no
-  golden. The ivar forms of the nil `add` and the setter `remove last` probes stay short of them.
+  golden. The successful direct-ivar additions and setter-backed removals are recorded in M0.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
