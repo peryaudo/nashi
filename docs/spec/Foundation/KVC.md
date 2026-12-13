@@ -489,6 +489,9 @@ repaired in `c641e38d3` have no golden for the failing call.
   ordered-set proxy ended the process. For each kind, a separate probe calling
   `add` followed by `count` also ended the process. The four probes discarded
   in `526e559a2` have no goldens. The latter two do not isolate the failing call.
+- M4. With the same setter-only receiver, `add` alone on a mutable set or ordered-set proxy
+  (no read) also ended the process with `NSUnknownKeyException` from `valueForKey:`. Both
+  isolated probes were discarded and have no golden. Creation alone succeeds.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
