@@ -75,7 +75,8 @@ conformances [UA] lists that the class has through `NSObject` (`CVarArg`,
 The implementation is in `Sources/Foundation/UserActivity/NSUserActivity.swift`.
 The conformances come from `NSObject`. The delegate is weak and its three Objective-C
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
-declaration until the target has main-bundle metadata lookup.
+declaration until the target has main-bundle metadata lookup. The area is registered in
+`conformance/TARGET_AREAS.txt`.
 
 The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 221 of 222
 public probes passing. The sole failure is `c3_info_types_absent`, whose oracle golden records
@@ -88,9 +89,8 @@ the initializer itself.
 The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
-Completion is pending until `Foundation/Bundle` lands and the existing golden passes
-on the target.
-The oracle already built the probe and recorded the missing key.
+The queued Bundle work must expose both members before the target can compile this
+probe and compare its result with the existing oracle golden.
 
 ### Not in this area
 
