@@ -509,45 +509,25 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Target verification
 
-The latest flow invocation of `toolchain/build` exited 0 after launching the
-compiler job. `toolchain/build --status` exited 4 and reported the job still
-running. The focused property-encoding test continued to report the previous
-compiler's patch series. The long-run wrapper reported `state=exited` and
-`exit=killed` for the public conformance rerun, so the latest judge result
-is still the one below.
+The supplied flow result for `make conform FILTER=Foundation/KVC` exited 2.
+Rejudging the saved public target results with
+`tools/conform --filter Foundation/KVC --results .build/conform/results --no-write`
+exited 1 and reproduced 172 of 185 passes, 11 failures and two traps.
+A fresh run through the long-run wrapper ended with `exit=killed`
+before producing a judge result.
 
-The supplied flow result for `make conform FILTER=Foundation/KVC` reports exit 2,
-with 172 of 185 public probes passing, 11 failures and two traps. Judging the
-saved public target results with `tools/conform --filter Foundation/KVC --results
-.build/conform/results --no-write` reproduced those counts and exited 1. This
-comparison used the existing build results. The capped conform command is a
-flow step. A rerun with the patched compiler can verify Boolean and Int8
-assignment independently of geometry support. An all-passing result also
-requires the six geometry probes to compile and exercise their setters.
-Of the 11 failures, five report wrong Boolean values and six report build
-errors before reaching a geometry setter. The two traps occur on NSString
-assignments to Boolean properties.
-
-- Boolean setters. The judge reports false for NaN in
-  `s3_bool_computed_number_nan`, for 0.5 in `s3_bool_inherited_setter`, and
-  for the inputs 256, 0.5, 1e-300, −0.5 and negative infinity in
-  `s3_bool_computed_number_256`, `s3_bool_computed_number_fraction` and
-  `s3_bool_computed_number_infinity`. The NSString assignments in `s3_bool`
-  and `s3_bool_computed` trap at `NSObject.setValue(_:forKey:)`. These results
-  are consistent with dispatch through the older `c` encoding. That route
-  reads `charValue` for NSNumber inputs and rejects NSString conversions.
-  The focused check
-  `python3 toolchain/tests/test_stdlib.py PropertyEncodings` still exits 5
-  during setup with zero tests run. The installed compiler's recorded patch
-  series ends at 0023 and the worktree requires 0024. This setup failure
-  leaves the encodings emitted by the patched compiler unverified. The flow
-  needs a successful `toolchain/build` of this worktree's patch series before
-  the focused check can verify the property, getter and setter encodings.
-  After that check, rebuild the target, ProbeKit and probes with the new
-  compiler and judge the Boolean and Int8 probes together. The inheritance case
-  checks that dispatch uses the inherited setter's encoding. Changing the conversion
-  for the shared `c` encoding would also change Int8 assignment, whose
-  truncation is recorded by `s3_int8_number`.
+- Boolean setters. The judge reports false for 256, 0.5, 1e-300, −0.5,
+  negative infinity and NaN in the computed-setter probes, and for 0.5
+  in `s3_bool_inherited_setter`. The NSString assignments in `s3_bool` and
+  `s3_bool_computed` trap at `NSObject.setValue(_:forKey:)`. These results
+  are consistent with the installed compiler emitting the shared `c`
+  encoding for Swift Bool and Int8. KVC reads `charValue` on that route.
+  The truncation recorded by `s3_int8_number` requires retaining that
+  conversion for Int8. The focused `PropertyEncodings` test exited 5
+  during setup because the installed compiler ends at patch 0023 and the
+  worktree requires 0024. `toolchain/build --status` reported a running
+  compiler job. Verification of S3 requires a successful compiler build,
+  the focused metadata test, and a fresh target and probe build.
 - Geometry setters. `s8_responder_to_point`, `s8_responder_to_size`,
   `s8_responder_to_rect`, `s8_value_to_point`, `s8_value_to_size` and
   `s8_value_to_rect` compiled on the simulator with `import Foundation`.
