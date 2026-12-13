@@ -26,7 +26,9 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     tools/next-work from main's committed BACKLOG.md that is not held, when tools/load says there
     is room; one item per tick. Kind area or baseline runs the flow `area`, kind fix, fuzz or app
     the flow `fix`.
- 3. Start the nightly when tools/nightly --due says so and none runs.
+ 3. Start the nightly when tools/nightly --due says so and none runs or is held. Report failures
+    to the planner and wait an hour before retrying. After three consecutive failures also wait
+    for main to advance. `release nightly` clears both holds and the count.
  4. Run the planner (harness/agent-run planner) when its inbox holds something, or when nothing is
     runnable or running and BACKLOG.md changed since it last found nothing to add. A runnable
     item waiting to retry still counts as work, a cancelled item does not.
@@ -55,6 +57,8 @@ ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
 HISTORY_KEPT = 100
 PLANNER = "_planner"
+NIGHTLY = "nightly"
+NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
 
 
@@ -177,13 +181,41 @@ class Loop:
             self.said.add(key)
             event(name, **more)
 
+    def release(self, item):
+        self.memory["hold"].pop(item, None)
+        self.memory["fails"].pop(item, None)
+        if item == NIGHTLY:
+            self.memory.pop("nightly_block", None)
+
     def prune_holds(self, work):
         now = time.time()
+        block = self.memory.get("nightly_block")
+        if block and now >= block["until"] and main_commit() != block["main"]:
+            self.release(NIGHTLY)
+            event("nightly-released", reason="main advanced")
         listed = set(work["listed"])
         self.memory["hold"] = {item: until for item, until in self.memory["hold"].items()
-                               if until > now and (item == PLANNER or item in listed)}
+                               if until > now and (item in (PLANNER, NIGHTLY) or item in listed)}
 
     # -- 1. record
+    def record_nightly(self, item, result):
+        status = result.get("status") if isinstance(result, dict) else None
+        if status in ("clean", "regressed"):
+            self.release(NIGHTLY)
+        else:
+            reason = "the run ended without a result"
+            if isinstance(result, dict):
+                reason = result.get("reason") or f"tools/nightly returned status {status!r}"
+            fails = self.memory["fails"].get(NIGHTLY, 0) + 1
+            until = time.time() + NIGHTLY_HOLD_S
+            if fails >= NIGHTLY_FAILURE_LIMIT:
+                self.memory["nightly_block"] = {"main": main_commit(), "until": until}
+                until = FOREVER
+            self.memory["fails"][NIGHTLY] = fails
+            self.memory["hold"][NIGHTLY] = until
+            self.add_inbox({"from": item, "forPlanner": {"status": "failed", "reason": reason, "failures": fails}})
+        event("nightly-ended", result=result if isinstance(result, dict) else None)
+
     def record(self, slug, run):
         meta, result = run["meta"], run["result"]
         if meta.get("flow") == PLANNER:
@@ -199,8 +231,8 @@ class Loop:
             event("planner-ended", ok=bool(ok), answer=tail[0][-600:])
             return True
         item = meta["id"]
-        if meta.get("flow") == "nightly":
-            event("nightly-ended", result=result if isinstance(result, dict) else None)
+        if meta.get("flow") == NIGHTLY:
+            self.record_nightly(item, result)
             return True
         if isinstance(result, dict) and result.get("item") != item:
             event("result-mismatch", item=item, result_item=result.get("item"))
@@ -255,6 +287,23 @@ class Loop:
     def add_inbox(self, entry):
         add_inbox(entry)
 
+    # -- 3. nightly
+    def nightly_due(self, found):
+        if NIGHTLY in self.memory["hold"] or any(run["meta"].get("flow") == NIGHTLY for run in found.values()):
+            return False
+        try:
+            check = tool("tools/nightly", "--due")
+        except OSError as error:
+            self.once("nightly-due", "nightly-due-failed", error=str(error))
+            return False
+        answer = check.stdout.strip()
+        if check.returncode or answer not in ("due", "not due"):
+            self.once("nightly-due", "nightly-due-failed", exit=check.returncode,
+                      error=(check.stderr.strip() or answer or "no answer")[-300:])
+            return False
+        self.said.discard("nightly-due")
+        return answer == "due"
+
     # -- 4. the planner
     def plan(self, live, work):
         holds = self.memory["hold"]
@@ -297,8 +346,7 @@ class Loop:
             self.memory["hold"][item] = FOREVER
             event("item-cancelled", item=item)
         for item in control.get("release", []):
-            self.memory["hold"].pop(item, None)
-            self.memory["fails"].pop(item, None)
+            self.release(item)
             event("item-released", item=item)
         if control.get("cancel") or control.get("release"):
             update_control(lambda c: c.update(cancel=[i for i in c.get("cancel", []) if i not in control.get("cancel", [])],
@@ -341,10 +389,10 @@ class Loop:
                 event("item-started", item=item["id"], kind=item["kind"], pid=pid)
                 live.add(slug)
                 break
-            if not any(run["meta"].get("flow") == "nightly" for run in found.values()) and tool("tools/nightly", "--due").stdout.strip() == "due":
+            if self.nightly_due(found):
                 date = time.strftime("%Y-%m-%d")
-                pid = start("nightly-" + date, {"flow": "nightly", "id": "nightly-" + date},
-                            [os.path.join(ROOT, "harness", "run-flow"), "nightly", json.dumps({"date": date})])
+                pid = start("nightly-" + date, {"flow": NIGHTLY, "id": "nightly-" + date},
+                            [os.path.join(ROOT, "harness", "run-flow"), NIGHTLY, json.dumps({"date": date})])
                 event("nightly-started", date=date, pid=pid)
                 live.add("nightly-" + date)
         if not control.get("paused"):
@@ -370,6 +418,11 @@ def read_json_text(text):
         return value if isinstance(value, dict) else {}
     except ValueError:
         return {}
+
+
+def main_commit():
+    return subprocess.run(["git", "-C", ROOT, "rev-parse", "--verify", "refs/heads/main^{commit}"],
+                          capture_output=True, text=True, check=True).stdout.strip()
 
 
 def committed_backlog():

@@ -712,6 +712,113 @@ class PlannerHoldTest(Scratch):
         self.assert_tick([ITEM.replace("/", "_")], held)
 
 
+class NightlyHoldTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        Path(self.root, "BACKLOG.md").write_text("# Backlog\n")
+        write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho due\n", 0o755)
+        git(self.root, "commit", "-qm", "nightly due, no items", "--", "BACKLOG.md", "tools/nightly")
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.now = 1000
+
+    def tick(self, expected, advance=0):
+        # Reopen memory on every tick, as if the dispatcher restarted between runs.
+        self.now += advance
+        with patch.object(self.dispatcher.time, "time", return_value=self.now), \
+                patch.object(self.dispatcher, "start", return_value=123) as start:
+            self.dispatcher.Loop().tick()
+        self.assertEqual([call.args[1]["flow"] for call in start.call_args_list], expected)
+        return start
+
+    def ended(self, status, reason="", date="2026-12-12"):
+        item = "nightly-" + date
+        run = Path(self.dispatcher.RUNS, item)
+        write(run / "meta.json", json.dumps({"id": item, "flow": "nightly"}))
+        if status is not None:
+            write(run / "result.json", json.dumps({"item": item, "status": status, "reason": reason}))
+
+    def test_failed_run_is_held_an_hour_and_does_not_hide_idle_from_the_planner(self):
+        self.ended("failed", "record refused")
+        start = self.tick(["_planner"])
+        self.assertTrue(self.events()[-1]["idle"])
+        entry, = self.dispatcher.Loop().inbox()
+        self.assertEqual(entry["forPlanner"]["reason"], "record refused")
+        self.assertIn(json.dumps(entry), start.call_args.kwargs["stdin"].splitlines())
+        self.dispatcher.Loop().write_inbox([])
+        self.tick(["_planner"], 3599)
+        self.tick(["nightly"], 1)
+
+    def test_missing_result_also_holds_and_reports_a_reason(self):
+        self.ended(None)
+        self.tick(["_planner"])
+        self.tick(["_planner"], 3599)
+        entry, = self.dispatcher.Loop().inbox()
+        self.assertEqual(entry["forPlanner"]["reason"], "the run ended without a result")
+        self.tick(["nightly", "_planner"], 1)
+
+    def three_failures(self):
+        for day in (12, 13, 14):
+            self.ended("failed", f"failure {day}", f"2026-12-{day}")
+            self.tick(["_planner"])
+            self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
+        self.tick(["_planner"], 86400)
+        self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
+                         ["failure 12", "failure 13", "failure 14"])
+
+    def test_third_failure_waits_for_main_even_with_unchanged_backlog(self):
+        self.three_failures()
+        git(self.root, "commit", "-qm", "advance main", "--allow-empty")
+        self.tick(["nightly", "_planner"])
+
+    def test_release_nightly_ends_the_third_hold_and_resets_the_count(self):
+        self.three_failures()
+        self.assertEqual(self.dispatch("release", "nightly").returncode, 0)
+        self.tick(["nightly", "_planner"])
+        self.ended("failed", "again")
+        self.tick(["_planner"])
+        self.tick(["nightly", "_planner"], 3600)
+
+    def assert_resets_count(self, verdict):
+        for reason in ("first", "second"):
+            self.ended("failed", reason)
+            self.tick(["_planner"])
+            self.tick(["nightly", "_planner"], 3600)
+        self.ended(verdict)
+        self.tick(["nightly", "_planner"])
+        self.ended("failed", "again")
+        self.tick(["_planner"])
+        self.tick(["nightly", "_planner"], 3600)
+        self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
+                         ["first", "second", "again"])
+
+    def test_clean_resets_count(self):
+        self.assert_resets_count("clean")
+
+    def test_regressed_resets_count(self):
+        self.assert_resets_count("regressed")
+
+    def test_failed_command_with_clean_json_is_a_failure(self):
+        write(os.path.join(self.root, "tools/nightly"),
+              """#!/bin/sh
+if [ "$1" = --due ]; then echo due; exit 0; fi
+echo '{"status":"clean"}'
+echo 'could not tag' >&2
+exit 3
+""", 0o755)
+        self.ended(None)
+        result = self.flow("nightly", {"date": "2026-12-12"})
+        self.assertEqual(result["status"], "failed")
+        self.tick(["_planner"])
+        entry, = self.dispatcher.Loop().inbox()
+        self.assertEqual(entry["forPlanner"]["reason"].splitlines()[-1], "could not tag")
+
+    def test_failed_due_check_cannot_start_a_nightly_or_prevent_planning(self):
+        write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho due\necho 'bad tag' >&2\nexit 2\n", 0o755)
+        self.tick(["_planner"])
+        failure, = [e for e in self.events() if e["event"] == "nightly-due-failed"]
+        self.assertEqual((failure["exit"], failure["error"]), (2, "bad tag"))
+
+
 class DispatchTest(Scratch):
     def test_cleanup_reaps_a_writing_flow_and_its_detached_child_before_removal(self):
         write(os.path.join(self.root, "harness/run-flow"), """#!/usr/bin/env python3

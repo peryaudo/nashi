@@ -10,4 +10,9 @@ const RUN = { type: 'object', properties: { exit: { type: 'integer' }, json: { t
 const id = `nightly-${args.date}`
 phase('Nightly')
 const ran = await shell({ name: id, dir: '.', command: `tools/nightly ${args.date}`, phase: 'Nightly' })
-try { return JSON.parse(ran.json) } catch { return { status: 'failed', item: id, reason: ran ? ran.tail.slice(-300) : 'no answer' } }
+if (ran.json) {
+  const result = JSON.parse(ran.json)
+  if (ran.exit === 0 || result.status === 'failed') return result
+  return { status: 'failed', item: id, reason: `tools/nightly exited ${ran.exit}\n${ran.tail.slice(-300)}` }
+}
+return { status: 'failed', item: id, reason: ran.tail.slice(-300) || `no answer from tools/nightly (exit ${ran.exit})` }
