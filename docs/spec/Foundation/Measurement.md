@@ -463,11 +463,12 @@ The target judge reported 301/301 public probes passing. Every member and operat
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
-`Sendable` and `ReferenceConvertible` conformances have only their compile probe; the members of
-those classes get compile and behavior probes of their own, listed under "Members of the unit
-classes". The holdout repeats the main behavior groups with other units and amounts; for the unit
-members it has no compile twins. A
-compile probe records one value because a probe that records nothing stops the run;
+`Measurement` conformances to `Sendable` and `ReferenceConvertible` have only compile probes.
+For the members and conformances of the unit and converter classes and `NSMeasurement`, see
+"Members of the unit classes" for the compile mapping and the behavior groups. That section also
+records the simulator's rejection of a positive `UnitConverterLinear: Sendable` check. The
+holdout repeats the main behavior groups with other units and amounts. A compile probe records
+one value because a probe that records nothing stops the run;
 `compile_unit` records that the key path to `unit` is not writable, which is how
 a probe can tell `let` from `var`. `compile_less` and `compile_equal` bind the operators to a
 function type with two different unit types, which only the two-parameter generic form accepts.
