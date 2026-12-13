@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n8_filescope_literal",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6ccf9419e5acfc6498d81ee0e79fcb84a3be5c0c9516638f288188d5c7c085e"
+}
