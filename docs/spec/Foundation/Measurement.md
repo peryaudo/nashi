@@ -399,7 +399,8 @@ The goldens of the public probes (`conformance/goldens/Foundation/Measurement/`)
   `convert_same_unit`); 26.2 mi to km and back is exact (`converted_round_trip`); 100 °C is
   373.15 K (`converted_temperature`); infinity stays infinite and NaN stays NaN
   (`converted_nonfinite`); 2 km converted to `UnitMass.grams` as a `Measurement<Dimension>` gives
-  2000000 g, through the base amount 2000 (`converted_other_dimension`).
+  2000000 g, through the base amount 2000 (`converted_other_dimension`). Converting a copy
+  from 3 km to 3000 m leaves the original at 3 km (`convert_copy_independent`).
 - The plain `+` and `-` keep the left unit, and two plain units of one symbol are equal
   (`add_unit_basic`, `add_unit_equal_symbols`, `subtract_unit_equal_symbols`); the dimension `+`
   keeps an equal unit and otherwise gives the base unit (`add_dimension_same_unit`,
@@ -741,9 +742,9 @@ Conformances
 - A secure linear converter archive carries `NS.coefficient` and `NS.constant`. The round
   trips recover coefficient 2 and constant 3 in one case, and a NaN coefficient and negative
   zero constant in the other (`linear_coder_round_trip`, `linear_coder_nan`).
-- Four units made with the one-argument linear initializer and coefficient 0.25 convert to
-  1 kg (`linear_init_coefficient_convert`). An `NSMeasurement` initialized with 2.5 and the
-  predefined meters unit stores 2.5 and exposes the same unit instance
+- A value of 4 in a custom mass unit whose converter was initialized with coefficient 0.25
+  converts to 1 kg (`linear_init_coefficient_convert`). An `NSMeasurement` initialized with
+  2.5 and the predefined meters unit stores 2.5 and exposes the same unit instance
   (`nsmeasurement_init_stores`).
 - `NSMeasurement` preserves the tested negative zero, NaN, positive infinity and least
   positive subnormal (`nsmeasurement_init_nonfinite`). A copy retains the value and unit
