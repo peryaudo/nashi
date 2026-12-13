@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_encode_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool allowOnlyPartitionedCookies number(c):0", "Bool allowPrivateAccessTokensForThirdParty number(c):0", "Bool allowsPersistentDNS number(c):0", "Bool assumesHTTP3Capable number(c):0", "Bool blockTrackers number(c):0", "Bool failInsecureLoadWithHTTPSDNSRecord number(c):0", "Bool ignoreHSTS number(c):0", "Bool isWebSearchContent number(c):0", "Bool knownTracker number(c):0", "Bool preventHSTSStorage number(c):0", "Bool privacyProxyFailClosed number(c):0", "Bool privacyProxyFailClosedForUnreachableHosts number(c):0", "Bool privacyProxyFailClosedForUnreachableNonMainHosts number(c):0", "Bool privacyProxyStrictFailClosed number(c):0", "Bool prohibitPrivacyProxy number(c):0", "Bool requiresShortConnectionTimeout number(c):0", "Bool schemeWasUpgradedDueToDynamicHSTS number(c):0", "Bool unsafeAllowedInEarlyData number(c):0", "Bool useEnhancedPrivacyMode number(c):0", "CInt allowedProtocolTypes number(i):0", "CInt allowsConstrainedNetworkAccess number(i):2", "CInt allowsExpensiveNetworkAccess number(i):0", "CInt allowsUCA number(i):0", "CInt requiresDNSSECValidation number(i):0", "Double payloadTransmissionTimeout number(d):0", "Double startTimeoutTime number(d):0", "Int attribution number(q):0", "object boundInterfaceIdentifier nil", "object contentDispositionEncodingFallbackArray nil", "object cookiePartitionIdentifier string:other-part", "object data:9,8,7", "object dict{string:Cache-Control=string:no-cache,max-age=0;string:__hhaa__=headerPayload{Cache-Control=[no-cache,max-age=0]}}", "object nil", "object nil", "object nil", "object nil", "object nil", "object nil", "object number(c):0", "object number(c):1", "object number(c):1", "object number(c):1", "object number(d):0", "object number(d):0", "object number(d):7.25", "object number(i):2", "object number(q):-1", "object number(q):0", "object number(q):3", "object number(q):3", "object number(q):388", "object string:DELETE", "object trackerContext nil", "object url:http://example.org/other/path#f", "value i number(i):2", "value i number(i):22", "value i number(i):9"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f05e262b77b2ee97de804fc4800c2974fb0e5a7bdd8aad869a88170913516b07"
+}

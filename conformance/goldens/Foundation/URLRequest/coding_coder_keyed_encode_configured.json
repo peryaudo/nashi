@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_encode_configured",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool allowOnlyPartitionedCookies number(c):0", "Bool allowPrivateAccessTokensForThirdParty number(c):0", "Bool allowsPersistentDNS number(c):1", "Bool assumesHTTP3Capable number(c):1", "Bool blockTrackers number(c):0", "Bool failInsecureLoadWithHTTPSDNSRecord number(c):0", "Bool ignoreHSTS number(c):0", "Bool isWebSearchContent number(c):0", "Bool knownTracker number(c):0", "Bool preventHSTSStorage number(c):0", "Bool privacyProxyFailClosed number(c):0", "Bool privacyProxyFailClosedForUnreachableHosts number(c):0", "Bool privacyProxyFailClosedForUnreachableNonMainHosts number(c):0", "Bool privacyProxyStrictFailClosed number(c):0", "Bool prohibitPrivacyProxy number(c):0", "Bool requiresShortConnectionTimeout number(c):0", "Bool schemeWasUpgradedDueToDynamicHSTS number(c):0", "Bool unsafeAllowedInEarlyData number(c):0", "Bool useEnhancedPrivacyMode number(c):0", "CInt allowedProtocolTypes number(i):0", "CInt allowsConstrainedNetworkAccess number(i):2", "CInt allowsExpensiveNetworkAccess number(i):2", "CInt allowsUCA number(i):1", "CInt requiresDNSSECValidation number(i):1", "Double payloadTransmissionTimeout number(d):0", "Double startTimeoutTime number(d):0", "Int attribution number(q):1", "object boundInterfaceIdentifier nil", "object contentDispositionEncodingFallbackArray nil", "object cookiePartitionIdentifier string:part", "object data:0,1,254,255", "object dict{string:Accept=string:text/plain,application/json;string:X-Test=string:v;string:__hhaa__=headerPayload{Accept=[text/plain,application/json];X-Test=[v]}}", "object nil", "object nil", "object nil", "object nil", "object nil", "object number(c):0", "object number(c):0", "object number(c):0", "object number(c):1", "object number(d):0", "object number(d):0", "object number(d):12.5", "object number(i):2", "object number(q):-1", "object number(q):0", "object number(q):2", "object number(q):2", "object number(q):462", "object string:PATCH", "object trackerContext nil", "object url:https://example.com/doc", "object url:https://example.com/p?q=1", "value i number(i):2", "value i number(i):22", "value i number(i):9"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3506937ad381039365f9f2e8d39320b558d56b30a925fd80ccd0941f852c4ae"
+}

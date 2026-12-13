@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_unkeyed_encode_default",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value i number(i):2", "value i number(i):9", "value i number(i):16", "object number(c):0", "object url:https://example.com/a", "object number(d):60", "object number(q):0", "object nil", "object number(c):1", "object number(q):0", "object nil", "object nil", "object number(c):1", "object number(c):0", "object number(q):0", "object number(d):0", "object number(d):0", "object number(q):0", "object number(q):-1", "object nil"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a87fd6630f956bcc6f234cf8bfcc7f2ef05daa1d755088d0aa904f73eae4004"
+}

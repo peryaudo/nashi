@@ -1,0 +1,145 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_unkeyed_decode_other",
+  "records": [
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["decodeValue i", "decodeValue i", "decodeValue i", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject"]
+    },
+    {
+      "key": "consumed",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "http://example.org/other/path#f"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "DELETE"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Cache-Control": "no-cache,max-age=0"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [9, 8, 7]
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 7.25
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "persistentDNS",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "600e57b9555e07e1887bbdac4161abbf1a1c10f82a653aff9937923e303a0c98"
+}

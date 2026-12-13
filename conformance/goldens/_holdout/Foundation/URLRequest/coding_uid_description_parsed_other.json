@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_uid_description_parsed_other",
+  "records": [
+    {
+      "key": "parsedCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "uid_2_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_2_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 2}"
+    },
+    {
+      "key": "uid_2_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 2}"
+    },
+    {
+      "key": "uid_42_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_42_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 42}"
+    },
+    {
+      "key": "uid_42_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 42}"
+    },
+    {
+      "key": "uid_4096_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_4096_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 4096}"
+    },
+    {
+      "key": "uid_4096_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 4096}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "379f49537c53a7c0408e6ad912498e110ade210b955ce1aad1e5d5eda1a2b66f"
+}

@@ -1,0 +1,146 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_unkeyed_decode_round_trip",
+  "records": [
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["decodeValue i", "decodeValue i", "decodeValue i", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject"]
+    },
+    {
+      "key": "consumed",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "written",
+      "kind": "value",
+      "value": 26
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?q=1"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Accept": "text/plain,application/json",
+        "X-Test": "v"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 1, 254, 255]
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.com/doc"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "persistentDNS",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7017c234a1eecf8c0a1fef4f9b421032201b05942687aa7f35b44fdf9fb4326"
+}

@@ -1,0 +1,136 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_decode_round_trip",
+  "records": [
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Bool allowOnlyPartitionedCookies", "Bool allowPrivateAccessTokensForThirdParty", "Bool allowsPersistentDNS", "Bool assumesHTTP3Capable", "Bool blockTrackers", "Bool failInsecureLoadWithHTTPSDNSRecord", "Bool ignoreHSTS", "Bool isWebSearchContent", "Bool knownTracker", "Bool preventHSTSStorage", "Bool privacyProxyFailClosed", "Bool privacyProxyFailClosedForUnreachableHosts", "Bool privacyProxyFailClosedForUnreachableNonMainHosts", "Bool privacyProxyStrictFailClosed", "Bool prohibitPrivacyProxy", "Bool requiresShortConnectionTimeout", "Bool schemeWasUpgradedDueToDynamicHSTS", "Bool unsafeAllowedInEarlyData", "Bool useEnhancedPrivacyMode", "CInt allowedProtocolTypes", "CInt allowsConstrainedNetworkAccess", "CInt allowsExpensiveNetworkAccess", "CInt allowsUCA", "CInt requiresDNSSECValidation", "Double payloadTransmissionTimeout", "Double startTimeoutTime", "Int attribution", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeObject", "decodeValue i", "decodeValue i", "decodeValue i", "object boundInterfaceIdentifier", "object contentDispositionEncodingFallbackArray", "object cookiePartitionIdentifier", "object trackerContext"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?q=1"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Accept": "text/plain,application/json",
+        "X-Test": "v"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 1, 254, 255]
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.com/doc"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "constrained",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ultraConstrained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": "part"
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "persistentDNS",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dnssec",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce27eb4e445f400873fc7f0e105158b7f721d614d74d6e81d9062c397df55ae"
+}

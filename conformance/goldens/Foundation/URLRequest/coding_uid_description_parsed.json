@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/URLRequest/coding_uid_description_parsed",
+  "records": [
+    {
+      "key": "parsedCount",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "uid_0_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_0_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 0}"
+    },
+    {
+      "key": "uid_0_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 0}"
+    },
+    {
+      "key": "uid_1_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_1_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 1}"
+    },
+    {
+      "key": "uid_1_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 1}"
+    },
+    {
+      "key": "uid_7_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_7_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 7}"
+    },
+    {
+      "key": "uid_7_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 7}"
+    },
+    {
+      "key": "uid_255_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_255_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 255}"
+    },
+    {
+      "key": "uid_255_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 255}"
+    },
+    {
+      "key": "uid_65536_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "uid_65536_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 65536}"
+    },
+    {
+      "key": "uid_65536_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 65536}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1623222366ae85add026763fa6083508588b57d0abee8d448401e77045079fe4"
+}

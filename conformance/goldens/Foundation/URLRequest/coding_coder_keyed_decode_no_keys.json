@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_decode_no_keys",
+  "records": [
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["decodeValue i", "exhausted"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f46c4f4b4033d185b4e40a7c5a8af1b21e4fdd32b4467104fdab276498cca515"
+}

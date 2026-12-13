@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_uid_description_archive_root",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root_isDictionary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "root_describing",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 1}"
+    },
+    {
+      "key": "root_reflecting",
+      "kind": "value",
+      "value": "<CFKeyedArchiverUID 0x# [0x#]>{value = 1}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efca0afb36780602b248a24dc060f349a60fa2b44e89bf7ab8787e0499c92207"
+}

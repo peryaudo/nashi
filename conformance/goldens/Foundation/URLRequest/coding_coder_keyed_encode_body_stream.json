@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_encode_body_stream",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Bool allowOnlyPartitionedCookies number(c):0", "Bool allowPrivateAccessTokensForThirdParty number(c):0", "Bool allowsPersistentDNS number(c):0", "Bool assumesHTTP3Capable number(c):0", "Bool blockTrackers number(c):0", "Bool failInsecureLoadWithHTTPSDNSRecord number(c):0", "Bool ignoreHSTS number(c):0", "Bool isWebSearchContent number(c):0", "Bool knownTracker number(c):0", "Bool preventHSTSStorage number(c):0", "Bool privacyProxyFailClosed number(c):0", "Bool privacyProxyFailClosedForUnreachableHosts number(c):0", "Bool privacyProxyFailClosedForUnreachableNonMainHosts number(c):0", "Bool privacyProxyStrictFailClosed number(c):0", "Bool prohibitPrivacyProxy number(c):0", "Bool requiresShortConnectionTimeout number(c):0", "Bool schemeWasUpgradedDueToDynamicHSTS number(c):0", "Bool unsafeAllowedInEarlyData number(c):0", "Bool useEnhancedPrivacyMode number(c):0", "CInt allowedProtocolTypes number(i):0", "CInt allowsConstrainedNetworkAccess number(i):0", "CInt allowsExpensiveNetworkAccess number(i):0", "CInt allowsUCA number(i):0", "CInt requiresDNSSECValidation number(i):0", "Double payloadTransmissionTimeout number(d):0", "Double startTimeoutTime number(d):0", "Int attribution number(q):0", "object boundInterfaceIdentifier nil", "object contentDispositionEncodingFallbackArray nil", "object cookiePartitionIdentifier nil", "object dict{string:__hhaa__=headerPayload{}}", "object nil", "object nil", "object nil", "object nil", "object nil", "object nil", "object nil", "object number(c):0", "object number(c):1", "object number(c):1", "object number(c):1", "object number(d):0", "object number(d):0", "object number(d):60", "object number(i):2", "object number(q):-1", "object number(q):0", "object number(q):0", "object number(q):0", "object number(q):4", "object string:GET", "object trackerContext nil", "object url:https://example.com/a", "value i number(i):2", "value i number(i):22", "value i number(i):9"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21ea68f1e9f001183e5bc388229ed52eeb39e0d01b24cea9b801910c7373412c"
+}
