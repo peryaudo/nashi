@@ -1000,6 +1000,12 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   negation (`nsmeasurement_hash_subnormal`). Both infinities and the tested NaN collide
   with zero and with each other in the pairs tested (`nsmeasurement_hash_nonfinite`).
   Each pair reported in these three probes compares unequal.
+- N7 Every adjacent-value pair tested has different hashes (`nsmeasurement_hash_adjacent`).
+  At the upper end, 2³², 2⁶³ and both neighbors of 2⁶⁴ differ from zero. The value just
+  below 2⁶⁴ differs from 2048, and the value just above 2⁶⁴ matches 4096. Zero and the
+  tested signed multiples of 2⁶⁴ have matching hashes (`nsmeasurement_hash_wide`).
+  At each of the tested amounts 0 and 3, changing the unit leaves the hash unchanged.
+  One kilometer and 1000 meters have different hashes (`nsmeasurement_hash_units`).
 - U11 The tested `NSData` and runtime-created `NSNumber` subclasses inherit a true
   `supportsSecureCoding` and archive successfully. The number probe additionally records
   that its `initWithCoder:` implementation differs from its superclass's
@@ -1023,10 +1029,10 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
 
 ### Not probed (unit members)
 
-- The `NSMeasurement` hash beyond the pairs in N4–N7. Nashi combines the unit hash with
-  the existing numeric hash derived from Apple's open-source CoreFoundation (`CFNumber.c`).
-  The collisions and distinctions recorded for N4–N6 are consistent with that choice; the N7
-  goldens decide numeric precision, wrapping and the unit's contribution for their pairs.
+- The exact `NSMeasurement` hash and how it mixes fractional and integral components.
+  Nashi hashes the absolute amount by combining the whole part modulo 2⁶⁴ with a
+  64-bit fixed-point fraction. Compare raw hash values for 0, 1, 0.5 and 1.5 and their
+  negatives, with one shared unit, to distinguish this choice from other mixes.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`

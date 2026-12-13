@@ -53,8 +53,14 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     open override var hash: Int {
-        // Measurement.md N4–N6. Use CoreFoundation's numeric hash for the amount.
-        unit.hash ^ NSNumber(value: doubleValue).hash
+        // Measurement.md N4–N7. Keep the whole and fractional parts of the magnitude.
+        let magnitude = doubleValue.magnitude
+        guard magnitude.isFinite else { return 0 }
+        let scale = 0x1p64
+        let whole = magnitude.rounded(.towardZero)
+        let integer = UInt64(whole.truncatingRemainder(dividingBy: scale))
+        let fraction = UInt64((magnitude - whole) * scale)
+        return Int(truncatingIfNeeded: integer ^ fraction)
     }
 
     @objc(copyWithZone:)
