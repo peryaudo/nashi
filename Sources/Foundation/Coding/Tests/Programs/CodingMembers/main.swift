@@ -155,10 +155,21 @@ check(NSCountedSet(coder: counters) == nil)
 counters.objects["NS.object1"] = "p"
 check(NSCountedSet(coder: counters) == nil)
 
-// NSCoding D6. Keyless data and dates pair the sequential primitives.
+// NSCoding Y18. Send Data through a coder that stores its count and bytes sequentially.
 final class Sequential: NSCoder {
     var types: [String] = []
     var words: [Data] = []
+    var dataCalls: [String] = []
+    override func encode(_ data: Data) {
+        dataCalls.append("encode")
+        data.withUnsafeBytes { encodeBytes($0.baseAddress, length: $0.count) }
+    }
+    override func decodeData() -> Data? {
+        dataCalls.append("decode")
+        var length = 0
+        guard let bytes = decodeBytes(withReturnedLength: &length) else { return nil }
+        return Data(bytes: bytes, count: length)
+    }
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
         let name = String(cString: type)
         types.append(name)
@@ -178,7 +189,7 @@ NSDate(timeIntervalSinceReferenceDate: -3.25).encode(with: sequential)
 check(sequential.types == ["I", "[3c]", "d"])
 check(NSMutableData(coder: sequential)?.isEqual(to: payload) == true)
 check(NSDate(coder: sequential)?.timeIntervalSinceReferenceDate == -3.25)
-check(sequential.words.isEmpty)
+check(sequential.words.isEmpty && sequential.dataCalls == ["encode", "decode"])
 
 // NSCoding D19. A back reference shares the instance under initialization.
 let cycle = NSMutableArray()

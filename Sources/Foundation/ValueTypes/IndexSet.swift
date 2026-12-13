@@ -488,13 +488,17 @@ extension Range where Bound == Int {
     /// The run of one 64-bit word that stands for a non-empty range ending at 64 or below: from
     /// the lower bound modulo 64, of the length less one modulo 64 plus one integers, cut at 64.
     fileprivate var runInWord: Range<Int> {
-        let start = lowerBound & 63
-        return start..<Swift.min(64, start + ((count - 1) & 63) + 1)
+        Self.runInWord(location: lowerBound, length: count)
+    }
+
+    internal static func runInWord(location: Int, length: Int) -> Range<Int> {
+        let start = location & 63
+        return start..<Swift.min(64, start + ((length &- 1) & 63) + 1)
     }
 }
 
 extension Array where Element == Range<Int> {
-    fileprivate var lieInOneWord: Bool {
+    internal var lieInOneWord: Bool {
         allSatisfy { $0.lowerBound >= 0 && $0.upperBound <= 64 }
     }
 

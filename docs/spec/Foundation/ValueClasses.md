@@ -1268,9 +1268,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - R2. The keyed recording decoder trials yielded no request logs. To distinguish
   the `NS.bytes` call from the `NS.data` archive field, observe a successful
   `NSKeyedUnarchiver` decode of [7, 0, 255] with the byte requests logged.
-  The baseline uses `NS.data` for all keyed coders. Try a missing key
-  alongside an empty payload, and valid bytes with a preexisting coder error.
-  Nashi returns nil for a missing payload or a coder error.
+  [NSCoding Y18](NSCoding.md) records a successful custom reader with
+  `NS.data` absent. Nashi checks for `NS.data`, reads that field when
+  present and otherwise reads `NS.bytes` followed by `NS.zeroing`.
+  Try a missing payload, valid bytes with a preexisting error, and a true
+  zeroing flag. Nashi returns nil for a missing payload or coder error
+  and copies the bytes regardless of the flag.
 - N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
   `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
   whose location lies beyond the length in `replaceBytes(in:withBytes:)` and

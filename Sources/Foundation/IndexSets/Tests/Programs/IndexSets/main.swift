@@ -68,6 +68,11 @@ if CommandLine.arguments.count > 1 {
     case "shift-past-notfound":
         set.add(5)
         set.shiftIndexesStarting(at: 3, by: Int.max)
+    case "decode-past-notfound": try checkCorrupt(1, location: Int.max, length: 1)
+    case "decode-packed-past-notfound":
+        try checkCorrupt(2, bytes: [0, 1] + [UInt8](repeating: 255, count: 8) + [127, 1])
+    case "decode-negative-end": try checkCorrupt(1, length: -1)
+    case "decode-minimum-length": try checkCorrupt(1, length: Int.min)
     case "init-coder": _ = NSIndexSet(coder: NSCoder())
     case "mutable-init-coder": _ = NSMutableIndexSet(coder: NSCoder())
     case "encode-with": set.encode(with: NSCoder())
@@ -225,18 +230,33 @@ do {
     check(NSIndexSet(coder: reader)?.count == 0 && reader.error == nil, "empty keyed set")
 }
 
-// As in [CL], the set sends the keyed messages even when allowsKeyedCoding is false.
+// R1–R4, R7–R9. Record the typed read, presence check and failure callback.
 final class RangeCoder: NSCoder {
     var integers: [String: Int] = [:]
     var objects: [String: NSData] = [:]
     var failure: (any Error)?
     var requested: [String] = []
+    var calls: [String] = []
+    var failures: [NSError] = []
+    override var allowsKeyedCoding: Bool { true }
+    override func containsValue(forKey key: String) -> Bool {
+        calls.append("contains " + key)
+        return objects[key] != nil || integers[key] != nil
+    }
+    override func failWithError(_ error: any Error) {
+        failures.append(error as NSError)
+        super.failWithError(error)
+    }
     override var decodingFailurePolicy: DecodingFailurePolicy { .setErrorAndReturn }
     override var error: (any Error)? { super.error ?? failure }
     override func encode(_ value: Int, forKey key: String) { integers[key] = value }
     override func encode(_ object: Any?, forKey key: String) { objects[key] = object as? NSData }
-    override func decodeInteger(forKey key: String) -> Int { integers[key]! }
+    override func decodeInteger(forKey key: String) -> Int {
+        calls.append("integer " + key)
+        return integers[key]!
+    }
     override func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any? {
+        calls.append("object " + key)
         requested = (classes ?? []).map { String(cString: class_getName($0)) }
         return objects[key]
     }
@@ -245,8 +265,9 @@ final class RangeCoder: NSCoder {
 do {
     let empty = RangeCoder()
     NSIndexSet().encode(with: empty)
-    check(empty.integers == ["NSRangeCount": 0] && empty.objects.count == 1 &&
-          empty.objects["NSRangeData"]?.length == 0, "empty archive fields")
+    check(empty.integers == ["NSRangeCount": 0] && empty.objects.isEmpty, "empty archive has only a count")
+    empty.objects["NSRangeData"] = NSData()
+    check(NSIndexSet(coder: empty)?.count == 0 && empty.calls == ["integer NSRangeCount"], "accept empty data from [CL]")
     empty.objects = [:]
     check(NSIndexSet(coder: empty)?.count == 0 && empty.requested.isEmpty, "zero needs no data")
     empty.integers["NSRangeCount"] = -1
@@ -269,19 +290,28 @@ do {
     set.encode(with: coder)
     let packed = Data([2, 7, 128, 1, 129, 1, 128, 128, 1, 1])
     check(coder.integers == ["NSRangeCount": 3] && coder.objects.count == 1 &&
-          coder.objects["NSRangeData"] as Data? == packed, "packed locations and lengths")
+          coder.objects["NSRangeData"] is NSMutableData && coder.objects["NSRangeData"] as Data? == packed, "packed locations and lengths")
     check(NSIndexSet(coder: coder)?.isEqual(set) == true && coder.requested == ["NSData"], "typed range data")
+    check(coder.calls == ["integer NSRangeCount", "contains NSRangeData", "object NSRangeData"], "key order")
     let failure = NSError(domain: "RangeCoder", code: 1)
     coder.failure = failure
     check(NSIndexSet(coder: coder)?.isEqual(set) == true && coder.error as NSError? === failure,
           "a complete record does not clear an existing error")
+    check(coder.failures.isEmpty, "complete records leave an earlier error intact")
     coder.objects["NSRangeData"] = packed.dropLast() as NSData
     let truncated = NSIndexSet(coder: coder)
     let reported = coder.error as NSError?
     check(truncated == nil && reported?.domain == NSCocoaErrorDomain && reported?.code == NSCoderReadCorruptError,
           "a truncated record reports corruption even after a previous error")
 
+    check(coder.failures.count == 1 && coder.failures.first === reported, "one failure for truncated range data")
+
+    let maximum = [UInt8](repeating: 255, count: 8) + [127]
+    let minusOne = [UInt8](repeating: 255, count: 9) + [1]
     let accepted: [([UInt8], [[Int]])] = [
+        ([5] + minusOne + [40, 3], [[5, 59]]),
+        ([0] + maximum + [0, 1], [[0, Int.max]]),
+        ([0] + maximum + [1, 2], [[0, Int.max]]),
         ([0, 4, 4, 2], [[0, 6]]), ([0, 4, 3, 3], [[0, 6]]), ([4, 2, 0, 2], [[0, 2], [4, 2]]),
         ([0, 4, 7, 0], [[0, 4]]), ([128, 0, 1, 4, 1], [[0, 1], [4, 1]])
     ]
@@ -289,7 +319,9 @@ do {
         let reader = RangeCoder()
         reader.integers["NSRangeCount"] = 2
         reader.objects["NSRangeData"] = Data(bytes) as NSData
-        check(NSIndexSet(coder: reader).map(ranges) == expected && reader.error == nil, "decoded ranges: \(bytes)")
+        let result = NSIndexSet(coder: reader)
+        check(result.map(ranges) == expected && result?.count == expected.reduce(0, { $0 + $1[1] }) &&
+              reader.error == nil && reader.failures.isEmpty, "decoded ranges: \(bytes)")
     }
 }
 
@@ -309,17 +341,78 @@ func checkCorrupt(_ count: Int, bytes: [UInt8]? = nil, location: Int = 0, length
 
 try checkCorrupt(2)
 try checkCorrupt(Int.max, bytes: [0, 1, 3, 1])
-try checkCorrupt(1, location: Int.max, length: 1)
-for length in [Int.min, -1] { try checkCorrupt(1, length: length) }
+try checkCorrupt(1, location: Int.min, length: -1)
 let maximum = [UInt8](repeating: 255, count: 8) + [127]
 let invalid: [[UInt8]] = [
     [], [0], [0, 1], [0, 1, 4], [0, 1, 4, 128], [0, 1, 4, 1, 7], [0, 1, 4, 1, 7, 1],
-    [0, 1] + maximum + [1], [0] + maximum + [0, 1],
+    [0, 1] + maximum + [128],
     [0, 1, 4] + [UInt8](repeating: 128, count: 9) + [1],
     [0, 1] + [UInt8](repeating: 128, count: 9) + [2, 1],
     [0, 1] + [UInt8](repeating: 128, count: 10) + [0, 1]
 ]
 for bytes in invalid { try checkCorrupt(2, bytes: bytes) }
+
+// R5. An error can accompany any field, even a supplied zero.
+final class WordCoder: NSCoder {
+    var words: [UInt32] = []
+    var offset = 0
+    var errorAt: Int?
+    let marker = NSError(domain: "WordCoder", code: 1)
+    override var error: (any Error)? { errorAt.map { offset >= $0 } == true ? marker : nil }
+    override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
+        precondition(String(cString: type) == "I")
+        words.append(address.load(as: UInt32.self))
+    }
+    override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer, size: Int) {
+        precondition(String(cString: type) == "I" && size == MemoryLayout<UInt32>.size)
+        address.storeBytes(of: words[offset], as: UInt32.self)
+        offset += 1
+    }
+}
+
+do {
+    let coder = WordCoder()
+    let source = NSMutableIndexSet(indexesIn: R(8, 2))
+    source.add(Int(UInt32.max))
+    source.encode(with: coder)
+    check(coder.words == [2, 8, 2, UInt32.max, 1], "one unsigned int per field")
+    check(NSMutableIndexSet(coder: coder)?.isEqual(source) == true && coder.offset == 5, "unsigned round trip")
+    let wide = WordCoder()
+    NSIndexSet(indexesIn: R(Int(UInt32.max) + 1, Int(UInt32.max) + 3)).encode(with: wide)
+    check(wide.words == [1, 0, 2], "both wide fields truncate")
+    for position in 0...3 {
+        for length: UInt32 in [0, 3] {
+            let reader = WordCoder()
+            reader.words = [1, 0, length]
+            reader.errorAt = position
+            let decoded = NSIndexSet(coder: reader)
+            let expected = length == 0 ? [] : [[0, Int(length)]]
+            check(decoded.map(ranges) == expected && decoded?.count == Int(length) &&
+                  reader.offset == 3 && reader.error as NSError? === reader.marker, "error at field \(position)")
+        }
+    }
+
+    for (location, length, count) in [(12, -4, 52), (1, -1, 63), (65, -1, 63), (67, -2, -2)] {
+        let reader = RangeCoder()
+        reader.integers = ["NSRangeCount": 1, "NSLocation": location, "NSLength": length]
+        let decoded = NSMutableIndexSet(coder: reader)
+        let expected = [[count < 0 ? location : location & 63, count]]
+        check(decoded.map(ranges) == expected && decoded?.count == count && reader.error == nil, "negative length")
+        let copy = decoded?.copy() as? NSIndexSet
+        let output = RangeCoder()
+        copy?.encode(with: output)
+        check(copy.map(ranges) == expected && output.integers == ["NSRangeCount": 1, "NSLocation": expected[0][0],
+              "NSLength": count], "copy and re-encode a decoded range")
+    }
+    let low = NSMutableIndexSet(index: 63)
+    low.add(in: R(-6, 9))
+    check(low.count == 6 && ranges(low) == [[58, 6]], "merge in the low word")
+    let high = NSMutableIndexSet(index: 64)
+    high.add(in: R(-6, 9))
+    check(high.count == 10 && ranges(high).isEmpty, "wrapped start outside the low word")
+    high.removeAllIndexes()
+    check(high.count == 0 && ranges(high).isEmpty, "clear all stored runs")
+}
 
 // The selectors of the Objective-C names.
 do {

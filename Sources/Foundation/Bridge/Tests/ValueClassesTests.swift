@@ -15,7 +15,7 @@ private let datePrograms = repository.appendingPathComponent("Sources/Foundation
 
 final class ValueClassesTests: XCTestCase {
     func testDataMembersAgreeWithModelsAndTheRecordedChoices() throws {
-        try expectChecks(9676, of: try FrameworkBuild.made().program("DataObjects", in: dataPrograms))
+        try expectChecks(9693, of: try FrameworkBuild.made().program("DataObjects", in: dataPrograms))
     }
 
     func testDateMembersAgreeWithTheRecordedChoices() throws {
@@ -59,11 +59,11 @@ final class ValueClassesTests: XCTestCase {
     func testCodingMembersReachAbstractCoderPrimitives() throws {
         let data = try FrameworkBuild.made().program("DataObjects", in: dataPrograms)
         let dates = try FrameworkBuild.made().program("Dates", in: datePrograms)
-        for program in [data, dates] {
-            try expectAbstractCoder("decodeValue(ofObjCType:at:)", of: program, reaching: "init-coder")
-            try expectAbstractCoder("encodeValue(ofObjCType:at:)", of: program, reaching: "encode-with")
-        }
-        try expectAbstractCoder("decodeValue(ofObjCType:at:)", of: data, reaching: "mutable-init-coder")
+        try expectAbstractCoder("decodeData()", of: data, reaching: "init-coder")
+        try expectAbstractCoder("decodeData()", of: data, reaching: "mutable-init-coder")
+        try expectAbstractCoder("encode(_:)", of: data, reaching: "encode-with")
+        try expectAbstractCoder("decodeValue(ofObjCType:at:)", of: dates, reaching: "init-coder")
+        try expectAbstractCoder("encodeValue(ofObjCType:at:)", of: dates, reaching: "encode-with")
     }
 
     func testUnimplementedMembersTrap() throws {

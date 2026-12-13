@@ -21,6 +21,15 @@ public typealias NSRangePointer = UnsafeMutablePointer<NSRange>
 @objc(NSIndexSet)
 open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     internal var ranges: [Range<Int>]
+    // R8, R10. Outside the bit mask, unsigned runs whose end wraps below
+    // their start can contribute to count without forming an iterable Range.
+    fileprivate var wrapped: [NSRange] = []
+
+    private var records: [NSRange] {
+        let ordinary = ranges.map { NSRange(location: $0.lowerBound, length: $0.upperBound &- $0.lowerBound) }
+        if wrapped.isEmpty { return ordinary }
+        return (ordinary + wrapped).sorted { $0.location < $1.location }
+    }
 
     internal init(normalizedRanges: [Range<Int>]) {
         ranges = normalizedRanges
@@ -48,35 +57,70 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
-    // NSIndexSet.md [CL], NSCoding.md D7–D11. A single range has its own integer
-    // fields. Multiple ranges share one data object of packed locations and lengths.
+    // R5, R7–R9. A decoder can supply a field and report an error together.
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        let count = coder.decodeInteger(forKey: "NSRangeCount")
-        if count <= 0 {
-            ranges = []
-        } else if count == 1 {
-            let location = coder.decodeInteger(forKey: "NSLocation")
-            let length = coder.decodeInteger(forKey: "NSLength")
-            let (end, overflow) = location.addingReportingOverflow(length)
-            guard !overflow, length >= 0 else {
-                coder.failWithError(codingError())
-                return nil
-            }
-            ranges = length == 0 ? [] : [location..<end]
-        } else {
-            guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
-                  let decoded = NSIndexSet.unpack(data as Data, count: count) else {
-                coder.failWithError(codingError())
-                return nil
-            }
-            ranges = decoded
-        }
+        ranges = []
         super.init()
+        if !coder.allowsKeyedCoding {
+            func read() -> Int {
+                var field: UInt32 = 0
+                coder.decodeValue(ofObjCType: "I", at: &field, size: MemoryLayout<UInt32>.size)
+                return Int(field)
+            }
+            for _ in 0..<read() {
+                let location = read()
+                let length = read()
+                if length > 0 { ranges.append(location..<(location + length)) }
+            }
+        } else {
+            let count = coder.decodeInteger(forKey: "NSRangeCount")
+            if count == 1 {
+                let location = coder.decodeInteger(forKey: "NSLocation")
+                let length = coder.decodeInteger(forKey: "NSLength")
+                if location >= 0 && length < -location {
+                    fatalError("NSIndexSet.init(coder:): the range must end at or above zero")
+                }
+                guard appendDecoded(location: location, length: length) else {
+                    coder.failWithError(codingError())
+                    return nil
+                }
+            } else if count > 1 {
+                guard coder.containsValue(forKey: "NSRangeData"),
+                      let object = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
+                      unpack(object as Data, count: count) else {
+                    coder.failWithError(codingError())
+                    return nil
+                }
+            }
+        }
+        // R8. Merge before counting. Overlap can make the sum of input lengths overflow.
+        if zip(ranges, ranges.dropFirst()).contains(where: { $0.upperBound >= $1.lowerBound }) {
+            var normalized: [Range<Int>] = []
+            for range in ranges.sorted(by: { $0.lowerBound < $1.lowerBound }) {
+                normalized.insertRange(range)
+            }
+            ranges = normalized
+        }
     }
 
-    private static func unpack(_ data: Data, count: Int) -> [Range<Int>]? {
-        guard count <= data.count / 2 else { return nil }
+    private func appendDecoded(location: Int, length: Int) -> Bool {
+        let range = NSRange(location: location, length: length)
+        if length > 0 {
+            ranges.append(NSIndexSet.span(of: range, member: "NSIndexSet.init(coder:)"))
+        } else if length < 0 {
+            guard location >= 0, location + length >= 0 else { return false }
+            if location + length <= UInt64.bitWidth {
+                ranges.append(.runInWord(location: location, length: length))
+            } else {
+                wrapped.append(range)
+            }
+        }
+        return true
+    }
+
+    private func unpack(_ data: Data, count: Int) -> Bool {
+        guard count <= data.count / 2 else { return false }
         var bytes = data.makeIterator()
         func read() -> Int? {
             var bits: UInt = 0
@@ -90,37 +134,36 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
             return nil
         }
 
-        var decoded: [Range<Int>] = []
-        var total = 0
         for _ in 0..<count {
-            guard let location = read(), let length = read(), length >= 0,
-                  location <= Int.max - length, total <= Int.max - length else { return nil }
-            if length > 0 {
-                decoded.append(location..<(location + length))
-                total += length
-            }
+            guard let location = read(), let length = read(),
+                  appendDecoded(location: location, length: length) else { return false }
         }
-        guard bytes.next() == nil else { return nil }
-        // D1, D3 and M2: even if the records are out of order or touch,
-        // the set holds each index once in ascending order.
-        if zip(decoded, decoded.dropFirst()).contains(where: { $0.upperBound >= $1.lowerBound }) {
-            var normalized: [Range<Int>] = []
-            for range in decoded.sorted(by: { $0.lowerBound < $1.lowerBound }) {
-                normalized.insertRange(range)
-            }
-            return normalized
-        }
-        return decoded
+        return bytes.next() == nil
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        let snapshot = ranges
+        let snapshot = records
+        // R5. Each field is one unsigned int, including the range count.
+        if !coder.allowsKeyedCoding {
+            func write(_ value: Int) {
+                var field = UInt32(truncatingIfNeeded: value)
+                coder.encodeValue(ofObjCType: "I", at: &field)
+            }
+            write(snapshot.count)
+            for range in snapshot {
+                write(range.location)
+                write(range.length)
+            }
+            return
+        }
+
+        // R1–R4, R6. Only multiple ranges have a packed data object.
         coder.encode(snapshot.count, forKey: "NSRangeCount")
         if snapshot.count == 1 {
-            coder.encode(snapshot[0].lowerBound, forKey: "NSLocation")
-            coder.encode(snapshot[0].count, forKey: "NSLength")
-        } else {
+            coder.encode(snapshot[0].location, forKey: "NSLocation")
+            coder.encode(snapshot[0].length, forKey: "NSLength")
+        } else if snapshot.count > 1 {
             var data = Data()
             func write(_ value: Int) {
                 var bits = UInt(bitPattern: value)
@@ -131,10 +174,10 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
                 data.append(UInt8(bits))
             }
             for range in snapshot {
-                write(range.lowerBound)
-                write(range.count)
+                write(range.location)
+                write(range.length)
             }
-            coder.encode(NSData(data: data), forKey: "NSRangeData")
+            coder.encode(NSMutableData(data: data), forKey: "NSRangeData")
         }
     }
 
@@ -170,7 +213,8 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc
     open var count: Int {
-        ranges.reduce(0) { $0 + $1.count }
+        let total = ranges.reduce(0) { $0 &+ ($1.upperBound &- $1.lowerBound) }
+        return wrapped.reduce(total) { $0 &+ $1.length }
     }
 
     @objc(countOfIndexesInRange:)
@@ -180,7 +224,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(isEqualToIndexSet:)
     open func isEqual(to indexSet: IndexSet) -> Bool {
-        ranges == indexSet.ranges
+        wrapped.isEmpty && ranges == indexSet.ranges
     }
 
     // Neighbours (D14, D15, N1 to N4)
@@ -297,11 +341,15 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     /// X3: the walk covers the ranges as they were when it began.
     private func enumerateRanges(in window: Range<Int>?, options opts: NSEnumerationOptions, using block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) {
-        let parts = ranges.clipped(to: window)
+        // R10. An unsigned walk cannot start above NSNotFound.
+        let parts = window.map { bounds in
+            ranges.clipped(to: bounds).map { NSRange(location: $0.lowerBound, length: $0.count) }
+        } ?? records
+        if wrapped.contains(where: { $0.location < 0 }) { return }
         var stop = ObjCBool(false)
         withUnsafeMutablePointer(to: &stop) { flag in
             for part in opts.contains(.reverse) ? Array(parts.reversed()) : parts {
-                block(NSRange(location: part.lowerBound, length: part.count), flag)
+                block(part, flag)
                 if flag.pointee.boolValue { return }
             }
         }
@@ -370,7 +418,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         guard let other = object as? NSIndexSet else {
             return false
         }
-        return ranges == other.ranges
+        return ranges == other.ranges && wrapped == other.wrapped
     }
 
     /// Made of the ranges alone, so that two sets that are equal have one hash.
@@ -390,7 +438,9 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(mutableCopyWithZone:)
     open func mutableCopy(with zone: NSZone? = nil) -> Any {
-        NSMutableIndexSet(normalizedRanges: ranges)
+        let result = NSMutableIndexSet(normalizedRanges: ranges)
+        result.wrapped = wrapped
+        return result
     }
 
     // Text (T1 to T4)
@@ -473,7 +523,17 @@ open class NSMutableIndexSet: NSIndexSet {
 
     @objc(addIndexesInRange:)
     open func add(in range: NSRange) {
-        ranges.insertRange(NSIndexSet.span(of: range, member: "NSMutableIndexSet.add(in:)"))
+        let span = NSIndexSet.span(of: range, member: "NSMutableIndexSet.add(in:)")
+        // R10, IndexSet.md "Negative locations and lengths".
+        if span.lowerBound < 0, !span.isEmpty, span.upperBound >= 0 {
+            if span.upperBound <= UInt64.bitWidth, ranges.lieInOneWord, wrapped.isEmpty {
+                ranges.insertRange(.runInWord(location: range.location, length: range.length))
+            } else {
+                wrapped.append(range)
+            }
+        } else {
+            ranges.insertRange(span)
+        }
     }
 
     /// NSNotFound is never stored, so there is nothing to remove there (M4).
@@ -494,6 +554,7 @@ open class NSMutableIndexSet: NSIndexSet {
     @objc
     open func removeAllIndexes() {
         ranges.removeAll()
+        wrapped.removeAll()
     }
 
     @objc(removeIndexesInRange:)
@@ -534,6 +595,8 @@ open class NSMutableIndexSet: NSIndexSet {
     /// The copy of a mutable set is an immutable set of its indexes (C5, P3).
     @objc(copyWithZone:)
     open override func copy(with zone: NSZone? = nil) -> Any {
-        NSIndexSet(normalizedRanges: ranges)
+        let result = NSIndexSet(normalizedRanges: ranges)
+        result.wrapped = wrapped
+        return result
     }
 }

@@ -147,6 +147,75 @@ if CommandLine.arguments.count > 1 {
     exit(0)
 }
 
+// ValueClasses R2 and NSCoding Y18. Record both directions independently.
+final class DataCoder: NSCoder {
+    var calls: [String] = []
+    var value: Data?
+    override func encode(_ data: Data) {
+        calls.append("encode")
+        value = data
+    }
+    override func decodeData() -> Data? {
+        calls.append("decode")
+        return value
+    }
+}
+
+final class KeyedBytes: NSCoder {
+    override var allowsKeyedCoding: Bool { true }
+    var calls: [String] = []
+    var payload: [UInt8] = []
+    let buffer = UnsafeMutablePointer<UInt8>.allocate(capacity: 3)
+    deinit { buffer.deallocate() }
+
+    override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
+        calls.append("encode " + key)
+        payload = Array(UnsafeBufferPointer(start: bytes, count: length))
+    }
+    override func containsValue(forKey key: String) -> Bool {
+        calls.append("contains " + key)
+        return key == "NS.bytes"
+    }
+    override func decodeBytes(forKey key: String, returnedLength length: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? {
+        calls.append("decode " + key)
+        precondition(payload.count <= 3)
+        for (i, value) in payload.enumerated() { buffer[i] = value }
+        length?.pointee = payload.count
+        return UnsafePointer(buffer)
+    }
+    override func decodeBool(forKey key: String) -> Bool {
+        calls.append("bool " + key)
+        return false
+    }
+}
+
+do {
+    let missing = DataCoder()
+    check(NSData(coder: missing) == nil && missing.error == nil && missing.calls == ["decode"], "missing unkeyed data")
+    for payload: [UInt8] in [[], [7, 0, 255]] {
+        let source = mutable(payload)
+        for object in [immutable(payload), source] {
+            let keyed = KeyedBytes()
+            object.encode(with: keyed)
+            check(keyed.calls == ["encode NS.bytes"] && keyed.payload == payload, "keyed bytes")
+            let decoded = type(of: object).init(coder: keyed)
+            check(decoded.map(bytes) == payload && (decoded is NSMutableData) == (object is NSMutableData) &&
+                  keyed.calls == ["encode NS.bytes", "contains NS.data", "decode NS.bytes", "bool NS.zeroing"], "keyed reads")
+            let coder = DataCoder()
+            object.encode(with: coder)
+            let restored = type(of: object).init(coder: coder)
+            check(restored.map(bytes) == payload && (restored is NSMutableData) == (object is NSMutableData) &&
+                  coder.calls == ["encode", "decode"], "unkeyed data")
+        }
+        let archive = try NSKeyedArchiver.archivedData(withRootObject: source, requiringSecureCoding: true)
+        source.length = 0
+        let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableData.self, from: archive)
+        check(restored.map(bytes) == payload, "archive snapshot")
+        restored?.append(Data([1]))
+        check(restored.map(bytes) == payload + [1] && source.length == 0, "decoded storage is independently mutable")
+    }
+}
+
 // The changing members against an array of bytes.
 do {
     var numbers = Numbers()

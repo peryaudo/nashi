@@ -140,31 +140,38 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        // ValueClasses.md R2, NSCoding.md [CL]. Copy while the coder owns the buffer.
+        // ValueClasses R2, NSCoding Y16 and Y18. Copy before the next coder call.
         super.init()
-        var length = 0
-        let buffer: UnsafeRawPointer?
         if coder.allowsKeyedCoding {
-            guard let bytes = coder.decodeBytes(forKey: "NS.data", returnedLength: &length) else { return nil }
-            buffer = UnsafeRawPointer(bytes)
+            let inline = coder.containsValue(forKey: "NS.data")
+            var length = 0
+            guard let bytes = coder.decodeBytes(forKey: inline ? "NS.data" : "NS.bytes", returnedLength: &length),
+                  length >= 0 else { return nil }
+            keepCopy(of: bytes, length)
+            if !inline { _ = coder.decodeBool(forKey: "NS.zeroing") }
         } else {
-            buffer = UnsafeRawPointer(coder.decodeBytes(withReturnedLength: &length))
+            guard let data = coder.decodeData() else { return nil }
+            keep(data)
         }
-        guard length >= 0, buffer != nil || length == 0, coder.error == nil else { return nil }
-        keepCopy(of: buffer, length)
+        if coder.error != nil { return nil }
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        // A nil pointer would encode a nil reference instead of empty data.
-        var empty: UInt8 = 0
-        let size = length
-        withUnsafePointer(to: &empty) { start in
-            let buffer = size == 0 ? start : bytes.assumingMemoryBound(to: UInt8.self)
-            if coder.allowsKeyedCoding {
-                coder.encodeBytes(buffer, length: size, forKey: "NS.data")
+        let snapshot = self as Data
+        guard coder.allowsKeyedCoding else {
+            coder.encode(snapshot)
+            return
+        }
+        // NSIndexSet R6 and ValueClasses R2 distinguish the archive field and custom key.
+        let key = coder is NSKeyedArchiver ? "NS.data" : "NS.bytes"
+        snapshot.withUnsafeBytes { buffer in
+            if let bytes = buffer.bindMemory(to: UInt8.self).baseAddress {
+                coder.encodeBytes(bytes, length: buffer.count, forKey: key)
             } else {
-                coder.encodeBytes(buffer, length: size)
+                // A nil pointer encodes a nil reference.
+                var empty: UInt8 = 0
+                coder.encodeBytes(&empty, length: 0, forKey: key)
             }
         }
     }

@@ -677,33 +677,46 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   to `Data` to log its bytes. The archive lists `NSMutableData`. To check
   whether the custom coder also receives mutable data, record
   `isKind(of: NSMutableData.self)` on the object before the cast for each
-  set class. The baseline passes an immutable `NSData` to both coders.
+  set class. Nashi passes the same mutable data object to either kind of coder.
 - R5, R7. The logs show which overrides ran. They cannot distinguish a
   direct call from one forwarded by `NSCoder`. For [1, 40, 3], log both
   `decodeValue` overloads separately, including the size when present.
   For the R7 two-range record, log both `decodeObject(forKey:)` and the
-  array-of-classes overload, including the requested classes. The baseline
-  requests `NSData` for `NSRangeData` and has no unkeyed reader.
+  array-of-classes overload, including the requested classes. Nashi requests
+  `NSData` for `NSRangeData` and uses the sized overload with a four-byte
+  buffer. The base coder forwards both calls to the recorded overrides.
 - R5, R9. The [unkeyed error probes](#archive-fields-and-malformed-records-observed)
   supply every field, including the zero location and zero length below.
   Try [1, 0, 3] with an error already set before the count. For comparison
   with `r5_unkeyed_decode_zero_length_with_new_error`, supply [1, 40] and
   set the same error on the third request while leaving the length unwritten.
   Record the requests, result, final error and failure calls. The result
-  when the coder leaves the field unwritten remains open.
+  when the coder leaves the field unwritten remains open. Nashi initializes
+  each field to zero. The void reader gives no separate indication of a write.
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
   read their bytes. For the integer form, try (65, -1) and (1, -1) to check
   ends at 64 and 0. A negative location with a positive length, e.g. (-3, 5)
   as integer fields, would test whether decoding preserves the location as
-  Nashi does.
+  Nashi does. Nashi masks negative lengths with ends in 0...64 as in
+  [IndexSet](IndexSet.md#negative-locations-and-lengths) and keeps the
+  original pair above that word. A packed negative length ending below
+  zero or starting below zero reports corrupt data. Try re-encoding (67, -2),
+  copying the result and checking membership at 67. Nashi retains the
+  record for count, copying, encoding and full range enumeration, with no
+  individual indexes from that record.
 - R10. To locate the change between the two observed nonempty sets, add
   (-6, 9) to {63} and {64} separately. Record first and last indexes and
   membership of -6, 0 and the original index as well as count and ranges.
   The empty enumeration for {70} alone cannot establish membership.
   Also try adding (-2, 3) to a set already holding (58, 6) and (70, 1).
-  Neither R10 insertion probe starts with two ranges.
+  Neither R10 insertion probe starts with two ranges. Nashi uses the same
+  one-word insertion rule as `IndexSet.insert(integersIn:)`. Outside that
+  representation, an added range whose unsigned end wraps below its
+  location contributes its length but no searchable indexes, and range
+  enumeration stops at the wrapped start. Try removing the original
+  singleton and repeating the membership and enumeration checks.
 - R11 adds an existing index. To observe a change after the same round trip
   with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
   the ranges again. R10 already shows insertion of a separate range.
@@ -1014,39 +1027,22 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-After the oracle recorded the first 52 coding probes and the probe author
-discarded the quarantined `s6_concurrent_indexes` (see [Not stable](#not-stable)),
-the flow's
-`harness/limited make conform FILTER=Foundation/NSIndexSet` reported
-290/335 PASS (45 FAIL) on the Nashi target. [Known gaps](../../known-gaps.md)
-lists the 18 value mismatches and 27 build failures for `Foundation/NSIndexSetCoding`.
+Both classes use the coding members in `Sources/Foundation/IndexSets/`.
+The target now follows [R1–R11](#archive-fields-and-malformed-records-observed)
+for the keyed fields, mutable packed data, sequential words and reader
+callbacks. The decoder unions overlapping records before counting. The
+R10 change is in insertion, before archiving. `NSCoder.failWithError(_:)`
+is overridable. [ValueClasses R2](ValueClasses.md#r-archiving) covers the
+separate data coder calls.
 
-- Seven coding probes passed in that run. For both classes, the keyed logs for
-  one and two ranges and the single-range archive matched. The mutable R11
-  round trip also passed.
-- R1, R5, R6. The target wrote empty data for the empty set, used keyed calls
-  even for an unkeyed coder and archived the two-range bytes as a standalone
-  data element. The two wide R5 inputs reached the keyed calls as full-width
-  integers. The simulator results are [below](#archive-fields-and-malformed-records-observed).
-- R5, R7–R9. The target declares `failWithError(_:)` in an `NSCoder`
-  extension that prevents the recording decoder from overriding it.
-  All 27 decoder probes failed to compile, including both R5 cases that
-  supply zero and set an error on the same request. These runs give no
-  target decoder observations.
-- R10. The difference started before archiving. The target enumerated (-3, 5)
-  where the simulator enumerates (61, 3). The counts after decoding are 6
-  and 4 respectively, then 7 and 5 after `add(2)`. Adding (-6, 9) to {8}
-  or {70} on the target gave count 10 and enumerated (-6, 9) followed by
-  the original singleton in each case.
+Before these corrections, `harness/limited make conform FILTER=Foundation/NSIndexSet`
+reported 290/335 PASS and 45 FAIL (18 mismatches and 27 build failures).
+The subsequent stored-range round trip alone reported 1/1 PASS.
+[Not probed](#not-probed) covers the remaining questions about unwritten
+fields, malformed ranges, mutation outside the first word and interchange
+with the simulator.
 
-For the 53rd coding probe,
-`harness/limited make conform FILTER=Foundation/NSIndexSet/r10_stored_range_roundtrip`
-reported 1/1 PASS on the target. Starting directly with (61, 3) and
-(`Int.max - 1`, 1) reproduced the simulator's ranges before archiving and
-after decoding, with decoded count 4.
-
-`NSIndexSet` implements `init(coder:)` and `encode(with:)` and
-`NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
+The golden of `Foundation/NSCoding/r9_indexset` records
 successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decoding with
 `[NSIndexSet.self]` and the indexes [1, 2, 5]. That probe observes only the bridge.
 R1–R11 below separately cover the archive fields and coder calls on the simulator.
