@@ -1172,11 +1172,12 @@ A process that ends gets no golden (PROMPT.md §7.2):
   class. Bounding probes: `dimension_base_unit_identity` (a subclass returns) and
   `converter_subclass_calls` (an overriding subclass is called). The implementation stops the
   process there, as the pages require an override.
-- `NSKeyedUnarchiver` reading an archive of a unit whose `NS.symbol` is missing or not a
-  string: what `init?(coder:)` does is open; settled by an archive built with
-  `NSKeyedArchiver` and a custom root class that encodes only `NS.converter` under the class
-  name `NSUnitLength` (`setClassName(_:for:)`), read with `[UnitLength.self]`: throws, nil, or a
-  unit and its symbol.
+- A unit archive with a missing or non-string `NS.symbol` has no oracle result. `Unit.init(coder:)`
+  asks the decoder for an `NSString` and returns nil if the decoder returns no string. To distinguish
+  the two inputs, archive a custom root under the class name `NSUnitLength` with a valid linear
+  `NS.converter` and integer `NS.specifier`. Omit `NS.symbol` in one archive and encode an `NSNumber`
+  for it in the other. Read both archives with `UnitLength` as the allowed root class and record
+  whether each read produces a unit, returns nil, or reports a decoding error.
 
 ## Ended the process
 
