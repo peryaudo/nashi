@@ -3,7 +3,7 @@
 
 @_spi(Reflection) import Swift
 import ObjectiveC
-import FoundationEssentials
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
 
 // G1–G4, T1–T2. The argument is the original key even for an uppercase initial.
@@ -54,13 +54,17 @@ private func compare(_ lhs: NSObject, _ rhs: NSObject) -> Int {
 @_silgen_name("_NashiKeyDoubleValue")
 private func keyDoubleValue(_ object: AnyObject) -> Double
 
-private func decimal(_ value: NSObject) -> Decimal {
+private func decimal(_ value: NSObject, allowingUnderflow: Bool) -> Decimal {
     let number = (value as? NSNumber)
         ?? NSNumber(value: (value as? NSString)?.doubleValue ?? keyDoubleValue(value))
     let result = number.decimalValue
-    // O11. An unsuccessful decimal conversion ends the key-path operation.
-    guard !result.isNaN else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
-    return result
+    if !result.isNaN { return result }
+    // O11. Sum propagates decimal underflow as NaN. Average requires conversion.
+    let magnitude = number.doubleValue.magnitude
+    if allowingUnderflow, magnitude > 0, magnitude < Decimal.leastNonzeroMagnitude._doubleValue {
+        return .nan
+    }
+    nashiUnimplemented("NSObject.value(forKeyPath:)")
 }
 
 private func elements(_ collection: NSObject) -> [Any] {
@@ -87,11 +91,12 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
     }
     switch op {
     case .sumKeyValueOperator, .averageKeyValueOperator:
+        let averaging = op == .averageKeyValueOperator
         var total = Decimal.zero
         for member in members {
-            if let value = project(member) { total += decimal(value) }
+            if let value = project(member) { total += decimal(value, allowingUnderflow: !averaging) }
         }
-        if op == .averageKeyValueOperator {
+        if averaging {
             guard !members.isEmpty else { return nil }
             total /= Decimal(members.count)
         }

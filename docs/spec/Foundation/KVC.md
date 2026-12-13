@@ -361,6 +361,10 @@ Probe names below are relative to `Foundation/KVC`.
   with values of 2.333333 and 3. `o11_sum_large` preserves 9007199254740993 in
   the decimal value and description, while its Double value rounds to 2^53.
   `o11_sum_fractions` records a sum of 1.875 and mean of 0.625.
+  For an array containing only an NSNumber made from `Double.leastNonzeroMagnitude`,
+  `o11_sum_least_nonzero` records a present NSNumber whose Double value has bit pattern
+  `0x7ff8000000000000` (quiet NaN) and compares unequal to zero. Nashi propagates an
+  unrepresentably small nonzero magnitude as decimal NaN in `@sum`.
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
 - O13. `o13_union_objects` returns an NSArray with strings "b", "a", "b", "c" in that
@@ -477,7 +481,8 @@ Earlier areas’ goldens send keys to the root class's getter:
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
-- O11 (answered by o11_sum_least_nonzero and o11_avg_least_nonzero, awaiting oracle).
+- O11. Test both operators with signed magnitudes around the minimum nonzero decimal
+  magnitude, and with an underflowing member alongside a representable nonzero member.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
@@ -507,11 +512,13 @@ repaired in `c641e38d3` have no golden for the failing call.
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`
   was discarded and has no golden. `o11_sum_fractions` and `o11_sum_large` cover
-  successful conversions. When conversion of a projected member produces a decimal
-  NaN on Nashi, KVC stops at `nashiUnimplemented("NSObject.value(forKeyPath:)")`
-  before adding that member. The target regression program exercises this path with
+  successful conversions. Nashi stops at `nashiUnimplemented("NSObject.value(forKeyPath:)")`
+  for failed conversions of nonfinite or excessive magnitudes. The target regression program exercises this path with
   NaN, both infinities, and the greatest finite double in `@sum`, and with the greatest
-  finite double in `@avg`. The oracle underflow case is listed under "Not probed".
+  finite double in `@avg`. The oracle also ended the process with
+  `NSDecimalNumberOverflowException` for `@avg.self` on a single NSNumber made from
+  `Double.leastNonzeroMagnitude` (discarded `o11_avg_least_nonzero`, commit `ad34e6718`).
+  Nashi permits the underflow case above only for `@sum`.
 - M4. A read or mutation through a mutable array proxy requires a readable relationship
   when there are no accessors or accessible ivars. With only the undefined-key setter
   overridden, reading `count` and calling `add` separately each ended the process with
