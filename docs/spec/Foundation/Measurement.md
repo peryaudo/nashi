@@ -957,7 +957,10 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   `.leastNonzeroMagnitude`, and classification for `.nan`
   (`nsmeasurement_init_nonfinite`); a plain `Unit` and a user subclass of `Unit` that overrides
   `copy(with:)` to return a new object: whether `unit` is the passed object or that copy
-  (`nsmeasurement_unit_copying`).
+  (`nsmeasurement_unit_copying`). Sign and payload of a NaN amount: the `bitPattern` of
+  `doubleValue` for a positive quiet NaN of payload 1 (`0x7ff8000000000001`) and a negative one
+  of payload `0xabc` (`0xfff8000000000abc`) with `UnitMass.grams`, which tells preserved bits
+  from a replaced NaN (`nsmeasurement_init_nan_payload`).
 - N2 `NSCopying`: `copy(with: nil)` `===` (`nsmeasurement_copy_zone`); a copy's `doubleValue`
   and `unit` (`nsmeasurement_copy_fields`); `isEqual` of two distinct measurements with one value
   and unit, and of two whose plain units are distinct objects of one symbol
@@ -1185,11 +1188,6 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   predefined unit’s while still returning the archived symbol and converter.
 
 ### Not probed (unit members)
-
-- Preservation of the NaN payload and sign in `NSMeasurement.doubleValue`. A probe could
-  initialize measurements with positive and negative quiet NaNs with distinct payloads and
-  record the returned `bitPattern` for each. `nsmeasurement_init_nonfinite` records all NaNs
-  as `"nan"`.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
