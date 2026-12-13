@@ -10,6 +10,7 @@
 
 extern NSIndexPath *_NashiShareIndexPath(NSIndexPath *, const NSInteger *, NSInteger);
 extern NSInteger _NashiIndexPathHash(const NSInteger *, NSInteger);
+extern NSString *_NashiIndexPathDescription(NSString *, const NSInteger *, NSInteger);
 extern void _NashiEncodeIndexPath(NSIndexPath *, NSCoder *, const NSInteger *, NSInteger);
 extern _Bool _NashiDecodeIndexPath(NSIndexPath *, NSCoder *,
                                      void (*store)(NSIndexPath *, const NSInteger *, NSInteger));
@@ -106,6 +107,10 @@ static void storeIndexes(NSIndexPath *path, const NSInteger *indexes, NSInteger 
 
 - (NSUInteger)hash {
     return (NSUInteger)_NashiIndexPathHash(_indexes, _length);
+}
+
+- (NSString *)description {
+    return _NashiIndexPathDescription([super description], _indexes, _length);
 }
 
 - (id)copyWithZone:(NSZone *)zone {

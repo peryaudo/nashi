@@ -260,6 +260,8 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
   for each. Archive a negative singleton to check the signed scalar representation.
+- C12. Describe `NSIndexPath(index: -1)` and a path containing both `Int.min` and
+  `Int.max` to check how the reference description renders signed indexes.
 
 ## Oracle answers
 
@@ -303,9 +305,13 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   with zero length. Missing positions include -1, the end index, and `Int.max`, and return
   `NSNotFound`. Probes `ns_init_indexes_length_prefix_and_nil`,
   `ns_length_and_index_atposition_basic`, and `ns_index_atposition_out_of_range`.
-- U18 and U34 are probed, awaiting the oracle: `ns_description_address_normalized` (hex
-  addresses replaced by a token, for empty, `(index: 0)`, two and three indexes) and
-  `ns_description_bridged_vs_constructed` (bridged against constructed text).
+- U18 and U34. For the empty path, `[0]`, `[1, 2]`, and `[1, 2, 3]`,
+  `description` and `debugDescription` agree after address normalization. The text
+  has the form `<NSIndexPath: <addr>> {length = 2, path = 1 - 2}` for `[1, 2]`.
+  Nodes are separated by ` - `, and the empty path has no text after `path = `.
+  Bridged and directly constructed paths give the same normalized text for all four
+  inputs. Probes `ns_description_address_normalized` and
+  `ns_description_bridged_vs_constructed`.
 - U19–U20. Appending preserves the receiver and the supplied signed index. Removing the sole
   node or removing from an empty path gives an empty path. Reference comparison puts
   `[-1]` after `[0]` and `[Int.min]` after `[Int.max]`, opposite to value comparison.

@@ -95,6 +95,15 @@ private func decodePath(with coder: NSCoder) -> IndexPath? {
 
 extension NSIndexPath: @unchecked Sendable {}
 
+@_cdecl("_NashiIndexPathDescription")
+internal func indexPathDescription(
+    _ prefix: NSString, _ indexes: UnsafePointer<Int>?, _ length: Int
+) -> NSString {
+    let path = UnsafeBufferPointer(start: indexes, count: length)
+    let nodes = path.lazy.map { String($0) }.joined(separator: " - ")
+    return "\(prefix as String) {length = \(length), path = \(nodes)}"._bridgeToObjectiveC()
+}
+
 extension NSIndexPath {
     private var path: IndexPath {
         IndexPath._unconditionallyBridgeFromObjectiveC(self)
