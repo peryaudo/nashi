@@ -1,21 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/NSCoding
 
-**Ten-entry replacement (ADR-0140): done.** The kept branch already
-contains the probe author's replacement, commit `624394bf2`, which changes
-those ten entries and no other; a finding stated at `8b47f2448` predates it.
-Each of the ten entry blocks matches main at `aadbfaccc` byte for byte,
-including `area`, `compileProbe` and `membersTranscribed`. The
-compile probes and goldens it asks to keep are present (two under NSCoding, the
-eight `Unit` classes' under Foundation/Measurement), and no listing entry names
-them. The entry names and their placement
-in the branch's file are described under [Target dependencies](#target-dependencies).
-The same request made again asks for no further change: a diff against the merge
-base shows the ten as added by the branch only because main added them after that
-base, and their text is already main's.
-At main `5dcfb165c` the ten blocks are again byte for byte main's, and a trial
-merge (`git merge-tree`) reports no conflict in `api-docs/Foundation.json`. It
-does report conflicts in other files, so it does not show that the branch lands.
+**Ten-entry replacement (ADR-0140): done.** At main `86940bbc4` each of the ten
+entries has main's keys, order and values, and no listing entry names the
+compile probes kept for them (see [Target dependencies](#target-dependencies)).
+A trial merge (`git merge-tree`) reports no conflict in
+`api-docs/Foundation.json`. It does report conflicts in this memo and in other
+files, so it does not show that the branch lands.
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding`), for the abstract class `NSCoder`
