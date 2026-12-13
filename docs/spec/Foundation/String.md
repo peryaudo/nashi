@@ -557,7 +557,14 @@ split the text
   is nil: `range_regex_equivalent_lookbehind_inside_grapheme` alternates a precomposed and
   decomposed class range, and two orders of two combining marks. Each spelling goes first
   on its own patterns, in both case settings, anchored and unanchored, with the upper bound
-  after the following letters or between the marks.
+  after the following letters or between the marks. The golden records the
+  same result each time a spelling is repeated, in either order and with
+  either case setting. On the acute-first receiver the decomposed class
+  matches 4..<5 for both upper bounds. The precomposed class has no match.
+  Each mark-order pattern matches 4..<6 on the receiver with the same order
+  when the upper bound includes the following letters. Both mark-order
+  patterns give nil with the upper bound between the marks. Anchoring leaves
+  these results unchanged.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
@@ -1526,8 +1533,10 @@ assumes least, and the probe that would settle it:
   `data_strict_stacked_acute_isoLatin1`, `data_lossy_stacked_acute_isoLatin1`,
   `data_strict_stacked_acute_windows1252`, `data_lossy_stacked_acute_windows1252`,
   `data_strict_stacked_acute_macRoman` and `data_lossy_stacked_acute_macRoman`.
-  Their oracle results are pending; the rule above is a reading of the source
-  until then.
+  All six oracle records give nil. Strict conversion agrees with the source
+  rule above. The observed lossy conversions give nil where that rule would
+  emit a composed byte followed by a question mark. The probes establish this
+  for the sampled two-acute sequence in all three encodings.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
@@ -1562,10 +1571,12 @@ Oracle results for the target:
   and their alternate numbering systems. The probes
   `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
   and `format_locale_swiss_separators_italian` record both properties and the
-  formatted text for each language's default, `arab` and `arabext` numbering;
-  their oracle results are pending. A property that matches the formatted text
-  puts the difference in the `Locale` data; one that differs from it puts it in
-  String formatting.
+  formatted text for each language's default, `arab` and `arabext` numbering.
+  In all three locales both properties match the separators in the formatted
+  text. Default numbering uses U+2019 and a period. Both alternate numbering
+  systems use U+066C for grouping and U+066B for the radix, with their
+  respective digits. The French Swiss discrepancy described above is also
+  present in the separator properties.
 - X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
   to include the preceding character and back up over marks and punctuation.
   It applies `__CompareSpecials` with `literal`. The probes record the resulting
