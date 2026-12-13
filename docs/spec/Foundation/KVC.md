@@ -91,6 +91,9 @@ the constants. See the oracle answers below for the cases exercised.
 - `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
   operators and constants. It supplies the ordered-set proxies as `@objc` members of an
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
+- O11 uses the `NSDecimalNumber` type from Foundation/NumberFormatter [DN]
+  (see `NumberFormatter.md`). Its implementation in `Number/NSDecimalNumber.swift`
+  keeps the decimal value and supplies a double for NSNumber bridging.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
@@ -199,7 +202,8 @@ the constants. See the oracle answers below for the cases exercised.
   duplicates. `@distinctUnionOfSets` works the same way on a set of sets and returns an
   NSSet. [op] also names `@unionOfSets`, which the guide does not describe.
 - O7. The guide says the array and nesting operators raise an exception if a leaf value
-  is nil. The simulator contradicts this for `@unionOfObjects` (O14, `o14_union_nil`).
+  is nil. The simulator contradicts this for `@unionOfObjects` (O14, `o14_union_nil`)
+  and `@distinctUnionOfObjects` (O23, `o23_distinct_union_nil`) on NSArray.
 - O8. The guide's examples for O3–O6 give numbers for sample data (13 elements, total 5935,
   mean shown as 456.54 in currency, the distinct payees). A probe may reproduce that data. The
   guide gives no order for the distinct operators.
@@ -320,13 +324,13 @@ Probe names below are relative to `Foundation/KVC`.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   `o19_set_distinct_union` gives an NSSet with sorted strings "a", "b".
-- O20–O23, M4 (added). `o20_ordered_set_*` run distinct union, union, count, sum and max on an
-  NSOrderedSet; `o21_array_union_of_sets` runs `@distinctUnionOfSets` on an NSArray;
-  `o22_set_union_objects` and `o22_set_union_arrays` run those operators on an NSSet;
-  `o23_distinct_union_nil` and `o23_nested_union_nil` record nil leaves and empty lists in
-  distinct and nested unions. `m4_unknown_key_proxy` mutates a proxy for an unknown key with
-  both undefined-key overrides; `m4_indexed_getters_only` reads a proxy with only indexed getters.
-  Direct-ivar mutation without a setter is not probed (Swift cannot declare such an ivar).
+- O20. For an ordered set containing items with numbers 1, 2 and 4,
+  `o20_ordered_set_sum` records count 3, sum 7 and maximum 4. See "Ended the process"
+  for the other O20 calls and O21–O22.
+- O23. Despite O7, `o23_distinct_union_nil` gives an array of count 1 containing "a"
+  for "a", nil, "a". In `o23_nested_union_nil`, the right path names an array on each
+  item. With ["a"], [] and ["a", "b"], the distinct union is an array whose strings
+  sort to "a", "b".
 
 ### Validation and mutable proxies
 
@@ -337,6 +341,9 @@ Probe names below are relative to `Foundation/KVC`.
   M2. `m2_indexed_methods` logs one insertion and the store becomes [1, 7].
   M3. `m3_set_proxy` and `m3_ordered_set_proxy` grow from one to two with "a" and "b"
   (set contents sorted for recording). `m5_key_path_proxy` appends "x" to the inner array.
+- M4. `m4_unknown_key_proxy` reads counts 0 then 1 around an append, records ["x"]
+  in the backing store and sees both undefined-key hooks. It does not record their order.
+  With only indexed getters, `m4_indexed_getters_only` reads count 3, first 0 and last 20.
 
 ## Boundaries and interactions of each symbol
 
@@ -386,14 +393,17 @@ Earlier areas’ goldens send keys to the root class's getter:
   operations accumulate as Decimal and use NSNumber's decimal conversion (nonfinite
   inputs and unrepresentable exponents become decimal NaN). Test O12 with an empty
   minimum and equal extrema.
-- O13–O15. Check distinct order with collisions and repeated runs. The array uses NSSet
-  enumeration. Check the actual elements for a nil leaf in an object union and separately
-  exercise nil in distinct and nested unions. Only the ordinary object union has a count
-  observation with nil. Other unions follow O7. Test operators on NSOrderedSet with
-  the same inputs as O10–O15.
-- M4. Create a proxy for an unknown key and then mutate it, recording undefined-key
-  overrides. Also test indexed bulk accessors alone and direct-ivar mutations without a
-  setter. The searches follow G2–G4 and M0.
+- O13–O15, O23. Check distinct order with collisions and repeated runs. The array uses
+  NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
+  (assumed omitted as in O23), and nil in nested unions (O7). O23 uses an empty array.
+- O20–O22. Test `@unionOfSets.self` on an NSArray and an NSOrderedSet of sets, and
+  `@distinctUnionOfSets.self` on an NSArray of sets. The operator paths without a
+  documented or observed result remain unimplemented.
+- M4. Mutate array, set and ordered-set proxies with only an undefined-key setter and
+  record its argument. Without a readable relationship Nashi sends nil to that setter.
+  With both hooks, record the calls for an append without surrounding reads. Test bulk
+  accessors alone and check identity before and after mutation with only a writable
+  collection ivar. The searches follow G2–G4 and M0.
 
 ## Ended the process
 
