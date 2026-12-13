@@ -754,6 +754,9 @@ After the additional punctuation membership and regex range probes were added,
 With the next public combination probes and the Swiss French grouping correction (X4),
 the same command exited 0 and reported **901/901 PASS** on the Nashi target.
 
+With the receiver, range and locale changes in Y7–Y9, the same command
+exited 0 and reported **908/908 PASS** on the Nashi target.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
@@ -1391,7 +1394,7 @@ in Y5 (Nashi uses the documented letter category there). For X16, check the same
 comparisons on slices after dropping one leading character from each string.
 For Y8, check an upper bound inside a surrogate pair, and an empty range
 inside a pair, with forward, backward and anchored searches. For Y9, compare
-concrete, sliced and generic receivers for lossy non-lossy ASCII and for
+concrete, sliced and generic receivers for lossy and non-lossy ASCII and for
 lossy ISO Latin 1 and Mac Roman with decomposed letters and supplementary
 scalars. For Y7, record the fractional separators of Swiss French scientific
 formats and Swiss French fixed formats with Arabic digits.
