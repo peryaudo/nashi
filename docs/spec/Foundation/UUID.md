@@ -255,6 +255,9 @@ golden of that text; each is repaired under its id.
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
   `UInt64`), recording the bytes. D-random and OSS describe the API pending that observation.
+  No such probe is added under the current pin: on the iOS 26.2 simulator it would have to skip
+  the call, so its golden would hold no bytes to compare and a target that makes the call would
+  record bytes the golden lacks. It is added when the pin reaches iOS 26.4 or later.
 - Constant time of `compare(_:)` and `<`: not observable by a probe.
 - The unconditional conversion of a nil `NSUUID` to `UUID` (OSS-bridge force-unwraps it): public
   code reaches it only through a cast of `nil`, which the Swift runtime handles before the
