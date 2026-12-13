@@ -222,7 +222,10 @@ repaired under their ids to calls the oracle completes, and no probe asks either
 - The discarded `ns_init_coder_non_keyed_bytes` used a non-keyed coder whose
   `decodeBytes(forKey:returnedLength:)` yields 16 bytes. The discard commit `acfaf8ca4`
   records that the oracle ended with an uncaught `NSInvalidUnarchiveOperationException`.
-  This observation has no golden. Nashi currently returns `nil` for that coder.
+  This observation has no golden, and a process exit cannot be recorded as one. Precondition (observed
+  for no bytes and for 16 bytes): the coder does not allow keyed coding. Nashi must trap for such a
+  coder whatever bytes it yields; returning `nil` differs from the oracle. Other lengths stay unverified;
+  the bounding probes above are the public probes one step short of the call.
 
 ## Not probed
 
