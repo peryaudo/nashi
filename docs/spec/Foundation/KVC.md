@@ -346,10 +346,11 @@ Probe names below are relative to `Foundation/KVC`.
   excerpt shows two of those mismatches: false for NaN in
   `s3_bool_computed_number_nan` and false for 0.5 in
   `s3_bool_inherited_setter`. NSNumber's `boolValue` treats both as nonzero.
-  The focused `PropertyEncodings` test still stopped in setup with zero
-  tests run because the installed compiler's recorded series ends at 0023.
-  The flow needs a compiler built through 0024, a passing metadata test and
-  fresh target, ProbeKit and probe builds to verify the Boolean setters.
+  `python3 toolchain/tests/test_stdlib.py PropertyEncodings` exited 5 in
+  setup with zero tests run. The installed compiler's recorded patch series
+  ends at 0023, while this tree requires 0024. The flow needs a compiler built
+  through 0024, a passing metadata test and fresh target, ProbeKit and probe
+  builds to verify the Boolean setters.
 
   The same run reports six compile errors in the Point, Size and Rect
   variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
@@ -358,8 +359,8 @@ Probe names below are relative to `Foundation/KVC`.
   available through the same import. `docs/spec/Foundation/CGFloat.md`
   leaves them to areas of their own, and PROMPT.md §9.1 puts them in M5.
   `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an NSRange
-  setter on the target. The six geometry probes can exercise the other
-  structure conversions once their types compile.
+  setter on the target. The six geometry compile failures leave the Point,
+  Size and Rect setter conversions unjudged on the target.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
