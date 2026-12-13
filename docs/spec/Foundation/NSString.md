@@ -1296,7 +1296,7 @@ as "Means of observation" says. No probe of `localizedStringWithFormat(_:_:)` ma
 current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with `String` or
 `NSString` arguments, `%%`, and positional `%n$@`, whose output no locale changes by D79. Whether
 `%d` is also free of the locale (digits other than ASCII in some locales) is not asked; see N31.
-H19 to H21 also use `%@` with an object of the probe's own, whose descriptions do not read the
+H19 to H22 also use `%@` with an object of the probe's own, whose descriptions do not read the
 locale they are given and only say whether there was one.
 
 - H1. `NSRange(s.startIndex..<s.endIndex, in: s)` and `NSRange(s.startIndex..., in: s)` for
@@ -1371,6 +1371,12 @@ locale they are given and only say whether there was one.
 - H21. With the object of H19 as the sole element of an `NSArray`, the oracle records
   `(\n    plain\n)` from `localizedStringWithFormat(_:_:)` in
   `h21_array_element_locale_description`. The text contains the element's plain description.
+- H22. Which description method the formatter calls on the array argument itself: an `NSArray`
+  subclass (no elements) whose `description` gives `"plain"`, whose `description(withLocale:)`
+  gives `"withLocale"` or `"nilLocale"`, and whose `description(withLocale:indent:)` gives
+  `"indentWithLocale"` or `"indentNilLocale"`, under `%@` in
+  `localizedStringWithFormat(_:_:)`. The five texts tell the method, and whether it got a
+  locale, apart (`h22_array_subclass_description_method`).
 
 ### A: asked after the run
 
@@ -1836,7 +1842,7 @@ above. A conformance without behavior of its own is covered when it builds.
 | `NSRange.init(_:in:)` | D75, D76, H1, H2 | H1 (empty string, whole string), H3 (a cluster of several scalars), H5 (inside a pair), N30 | H4 (`Substring`), H6 (`Range.init?(_:in:)`, `substring(with:)`) |
 | `Range.init?(_:in:)` (both forms) | D82, H6, H13 | H13 (empty at the end, past the end), H14, H15, H17 (zero fields; a negative field ends the process) | H16 (`Substring`), H6 (`NSRange.init(_:in:)`) |
 | `String: CVarArg` | D81, H7 | H12 (beyond ASCII), H11 | H8, H9 (`String(format:)`) |
-| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8, H19 | H11 (empty format, extra argument), H12 (beyond ASCII), H20 (no locale-aware description), H21 (element of an array), N31 | H9 (`String(format:)`), H10 (`NSMutableString`), H18 (explicit locale) |
+| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8, H19 | H11 (empty format, extra argument), H12 (beyond ASCII), H20 (no locale-aware description), H21 (element of an array), H22 (array subclass), N31 | H9 (`String(format:)`), H10 (`NSMutableString`), H18 (explicit locale) |
 
 The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the
 initializers from bytes and data, `data(using:allowLossyConversion:)` and
@@ -2387,14 +2393,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the probe would depend on the current locale,
   which PROMPT.md §7.1 forbids, and the method takes no locale. What it gives under a locale
   the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
-  is for an area whose probes may set the locale of the run. For the `NSArray` case, H18 asks
-  the formatting D79 names, with the locale as an argument; it does not observe this method.
-  H19 observes locale-aware description for a direct custom object argument. H21 observes
-  plain description text for a custom array element. Neither records the decimal separator
-  through this method. The probes also leave open which description method the formatter
-  calls on the array itself. An `NSArray` subclass whose `description` and
-  `descriptionWithLocale:` return distinct fixed strings would distinguish them under `%@`
-  without reading the current locale.
+  is for an area whose probes may set the locale of the run. The French-locale result through
+  this method stays unobserved here: no parameter passes a locale, Foundation documents no
+  call that sets the current one, and a probe that read the run's own locale would break
+  PROMPT.md §7.1. For the `NSArray` case, H18 asks the formatting D79 names, with the locale
+  as an argument; it does not observe this method. H19 observes locale-aware description for
+  a direct custom object argument, H21 the text of a custom array element, and H22 which
+  description method is called on the array itself. None records the decimal separator
+  through this method.
 - N32. A negative field in the reverse conversion other than the two calls under "Ended the
   process" (for example `{-1, 0}`, `{0, -1}` or `{-1, 2}` on `"abc"`) is not asked: it breaks
   the precondition stated there. The same precondition applies when the target is a
