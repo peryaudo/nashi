@@ -222,7 +222,8 @@ final class RangeCoder: NSCoder {
     var objects: [String: NSData] = [:]
     var failure: (any Error)?
     var requested: [String] = []
-    override var error: (any Error)? { failure }
+    override var decodingFailurePolicy: DecodingFailurePolicy { .setErrorAndReturn }
+    override var error: (any Error)? { super.error ?? failure }
     override func encode(_ value: Int, forKey key: String) { integers[key] = value }
     override func encode(_ object: Any?, forKey key: String) { objects[key] = object as? NSData }
     override func decodeInteger(forKey key: String) -> Int { integers[key]! }
@@ -265,6 +266,11 @@ do {
     coder.failure = failure
     check(NSIndexSet(coder: coder)?.isEqual(set) == true && coder.error as NSError? === failure,
           "a complete record does not clear an existing error")
+    coder.objects["NSRangeData"] = packed.dropLast() as NSData
+    let truncated = NSIndexSet(coder: coder)
+    let reported = coder.error as NSError?
+    check(truncated == nil && reported?.domain == NSCocoaErrorDomain && reported?.code == NSCoderReadCorruptError,
+          "a truncated record reports corruption even after a previous error")
 
     let accepted: [([UInt8], [[Int]])] = [
         ([0, 4, 4, 2], [[0, 6]]), ([0, 4, 3, 3], [[0, 6]]), ([4, 2, 0, 2], [[0, 2], [4, 2]]),

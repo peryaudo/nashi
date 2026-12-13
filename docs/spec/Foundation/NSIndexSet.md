@@ -223,11 +223,14 @@ false for `allowsKeyedCoding`.
   `NSNotFound - 1` give `00 01 fe ff ff ff ff ff ff ff 7f 01`.
 - The decoder reads the count first. Counts 0 and -1 return an empty set without
   requesting data. Count 1 reads the two integers. For count 2 it requests
-  `NSData` by class. With no object, an empty object, three or six one-byte
+  `NSData` by class. With no object, an empty object, three, five or six one-byte
   integers or a fourth byte of 0x80 with no continuation it calls
   `failWithError(_:)` with `NSCocoaErrorDomain` code 4864 and returns nil
-  (see also NSCoding D10–D11 and C1). With a complete pair of ranges it
-  returns a set even if a custom coder already reports an error.
+  (see also NSCoding D10–D11 and C1). A recording coder with a pre-existing
+  error still receives that call for each of these malformed inputs. With
+  `00 01 05 01` it receives no failure and the set contains 0 and 5 whether
+  or not the coder already reports an error. On the simulator, NSCoding
+  `f5_fail_twice` records that the last error supplied to the unarchiver wins.
 - [CL] accepts adjacent, overlapping and unordered ranges. For (0, 4) then
   (4, 2), (0, 4) then (3, 3), and (4, 2) then (0, 2) it enumerates both
   input ranges in their original order. See "Not probed" for how this

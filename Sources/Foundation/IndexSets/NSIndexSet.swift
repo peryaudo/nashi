@@ -64,7 +64,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         } else {
             guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
                   let decoded = NSIndexSet.unpack(data as Data, count: count) else {
-                if coder.error == nil { coder.failWithError(codingError()) }
+                coder.failWithError(codingError())
                 return nil
             }
             ranges = decoded
