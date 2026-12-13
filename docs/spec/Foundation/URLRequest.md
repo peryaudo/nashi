@@ -30,7 +30,7 @@ The iOS 26.2 observations below cite public goldens in
 ## Scope
 
 - In scope:
-  - `URLRequest`: the initializer, its 19 properties (18 declared on the target; `httpBodyStream` is not), the three header methods,
+  - `URLRequest`: the initializer, its 19 properties, the three header methods,
     `==`, `hash(into:)`, `description`, `debugDescription`, `customMirror`, the three type
     aliases and `ReferenceType`, and bridging to `NSURLRequest`.
   - `NSURLRequest`: `init(url:)`, `init(url:cachePolicy:timeoutInterval:)`, `init(coder:)`, the
@@ -40,12 +40,11 @@ The iOS 26.2 observations below cite public goldens in
     `addValue(_:forHTTPHeaderField:)`.
   - `NSURLRequest.CachePolicy`, `.NetworkServiceType` and `.Attribution`, with their cases,
     `init(rawValue:)` and `rawValue`, plus `CachePolicy.reloadIgnoringCacheData`.
-- `httpBodyStream`: all three types declare it with type `InputStream?`. It is recorded in
-  `api-docs` but not declared on the target, because the target has no `InputStream` yet. The
-  same holds for the stream members of `PropertyListSerialization`. See `docs/known-gaps.md`.
-  The stream probes run on the oracle. On the target they require declarations for
-  `InputStream` and `InputStream.init(data:)`, now recorded in `api-docs/Foundation.json`
-  with compile probes `compile_class_InputStream` and `compile_InputStream_init_data`.
+- All three request types expose `httpBodyStream` as `InputStream?`. This area
+  supplies the data-backed `InputStream.init(data:)` dependency
+  (https://developer.apple.com/documentation/foundation/inputstream/init(data:)).
+  The declaration and initializer compile on the oracle in `compile_class_InputStream`
+  and `compile_InputStream_init_data`. General stream operations are outside this area.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
@@ -99,7 +98,7 @@ Body (D-member `…/httpbody`, `…/httpbodystream`)
 - B2. A body and a body stream exclude each other. Setting one clears the other
   (D-member `nsmutableurlrequest/httpbody`, `…/httpbodystream`).
 - B3. Copying keeps a body stream. Archiving with `NSCoding` loses it. See U34 for the
-  oracle observations and Scope for the target dependency.
+  oracle observations.
 
 Cache, timeout and the other properties
 
@@ -291,11 +290,20 @@ The overlay's storage and forwarding details are historical implementation detai
   assigned bytes (`body_after_stream_struct`). Copying a mutable reference preserves
   stream presence and a nil data body. Bridging that mutable request to the structure
   also preserves stream presence (`body_stream_copy_ns`).
-  Archiving a mutable request that holds a stream, in the secure and the plain mode,
-  then decoding it records archive success, decode success, stream presence and the
-  data body (`coding_stream_dropped_secure`, `coding_stream_dropped_plain`).
+  Archiving a mutable request with a stream succeeds in both modes. Secure decoding
+  of the secure archive returns a request with a nil stream and a nil data body
+  (`coding_stream_dropped_secure`). Secure decoding of the plain archive produces no
+  request through `try?` (`coding_stream_dropped_plain`), consistent with U32.
 
 ## Not probed
+
+- Assign a nil stream to a data-backed request, or a nil body to a stream-backed request,
+  to distinguish clearing the other property on nil assignments from keeping it. The
+  target applies mutual exclusion on every assignment.
+- Compare stream identity before and after copy and bridging. The target retains the
+  reference. Compare and hash requests differing only in stream presence.
+- Inspect archive fields for a request with only a stream set in both coding modes
+  to determine whether the assignment adds an HTTP section.
 
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.

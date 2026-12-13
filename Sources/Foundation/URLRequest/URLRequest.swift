@@ -100,6 +100,11 @@ public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
         set { state.setBody(newValue) }
     }
 
+    public var httpBodyStream: InputStream? {
+        get { state.httpBodyStream }
+        set { state.setBodyStream(newValue) }
+    }
+
     public var httpShouldHandleCookies: Bool {
         get { state.httpShouldHandleCookies }
         set { state.httpShouldHandleCookies = newValue }
@@ -152,7 +157,7 @@ extension URLRequest: CustomStringConvertible, CustomDebugStringConvertible, Cus
             "httpMethod": httpMethod as Any,
             "allHTTPHeaderFields": allHTTPHeaderFields as Any,
             "httpBody": httpBody as Any,
-            "httpBodyStream": Optional<AnyObject>.none as Any,
+            "httpBodyStream": httpBodyStream as Any,
             "httpShouldHandleCookies": httpShouldHandleCookies,
         ], displayStyle: .struct)
     }

@@ -40,6 +40,8 @@ extension NSURLRequest {
 
     @objc open var httpBody: Data? { requestState.httpBody }
 
+    @objc open var httpBodyStream: InputStream? { requestState.httpBodyStream }
+
     @objc open var httpShouldHandleCookies: Bool { requestState.httpShouldHandleCookies }
 
     @available(*, deprecated, message: "HTTP/1.1 pipelining; HTTP/2 and later ignore it")
@@ -130,6 +132,11 @@ extension NSMutableURLRequest: @unchecked Sendable {
     @objc open override var httpBody: Data? {
         get { super.httpBody }
         set { requestStorage.value.setBody(newValue) }
+    }
+
+    @objc open override var httpBodyStream: InputStream? {
+        get { super.httpBodyStream }
+        set { requestStorage.value.setBodyStream(newValue) }
     }
 
     @objc open override var httpShouldHandleCookies: Bool {

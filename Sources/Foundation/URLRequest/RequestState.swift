@@ -27,6 +27,8 @@ internal struct RequestState: Sendable {
     var attribution: NSURLRequest.Attribution = .developer
     var allHTTPHeaderFields: [String : String]? = nil
     var httpBody: Data? = nil
+    // Request copies retain the stream reference. Request state never operates it.
+    nonisolated(unsafe) private(set) var httpBodyStream: InputStream? = nil
     var httpShouldHandleCookies: Bool = true
     private(set) var explicitPipelining: Bool?
     var httpShouldUsePipelining: Bool {
@@ -71,7 +73,13 @@ internal struct RequestState: Sendable {
 
     mutating func setBody(_ data: Data?) {
         httpBody = data
+        httpBodyStream = nil
         if data != nil && allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
+    }
+
+    mutating func setBodyStream(_ stream: InputStream?) {
+        httpBodyStream = stream
+        httpBody = nil
     }
 
     private var comparisonHeaders: [String: String] {
