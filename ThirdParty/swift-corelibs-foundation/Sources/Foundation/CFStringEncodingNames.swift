@@ -18,6 +18,8 @@ import FoundationEssentials
 
 internal enum NamedEncoding {
     case implemented(String.Encoding)
+    /// A canonical converter name, never the spelling supplied by the document.
+    case icu(String)
     /// An encoding upstream converts and Foundation does not yet.
     case known
     /// Mac Roman, whose value upstream is 0, the one its reader of property lists takes for a failure.
@@ -89,11 +91,17 @@ internal enum NamedEncoding {
         case 10000: self = .macRoman
         case 20127: self = .implemented(.ascii)
         case 28591: self = .implemented(.isoLatin1)
-        case 28592: self = .implemented(.isoLatin2)
-        case 28593...28606, 65000: self = .known
-        case _ where NamedEncoding.codePages.contains(page): self = .known
+        case 28592...28606: self = .icu("ISO-8859-\(page - 28590)")
+        case 65000: self = .icu("utf-7")
+        case _ where NamedEncoding.codePages.contains(page):
+            self = Self.converter("windows-\(page)") ?? Self.converter("cp\(page)") ?? .known
         default: return nil
         }
+    }
+
+    private static func converter(_ name: String) -> NamedEncoding? {
+        var status = U_ZERO_ERROR
+        return swift_ucnv_countAliases(name, &status) > 0 ? .icu(name) : nil
     }
 
     /// The digits after the prefix, 0 without any, or nil for another prefix.
@@ -117,17 +125,23 @@ internal enum NamedEncoding {
             "utf-16": .implemented(.utf16), "utf-16be": .implemented(.utf16BigEndian), "utf-16le": .implemented(.utf16LittleEndian),
             "utf-32": .implemented(.utf32), "utf-32be": .implemented(.utf32BigEndian), "utf-32le": .implemented(.utf32LittleEndian),
         ]
-        let known = [
-            "utf-7", "japanese", "trad-chinese", "korean", "arabic", "hebrew", "greek", "cyrillic", "devanagari", "gurmukhi",
+        let mac = [
+            "japanese", "trad-chinese", "korean", "arabic", "hebrew", "greek", "cyrillic", "devanagari", "gurmukhi",
             "gujarati", "oriya", "bengali", "tamil", "telugu", "kannada", "malayalam", "sinhalese", "burmese", "khmer", "thai",
             "laotian", "georgian", "armenian", "simp-chinese", "tibetan", "mongolian", "ethiopic", "centraleurroman",
             "vietnamese", "symbol", "dingbats", "turkish", "croatian", "icelandic", "romanian", "celtic", "gaelic", "farsi",
-            "ukrainian", "inuit", "gb18030", "iso-2022-jp", "iso-2022-jp-2", "iso-2022-jp-1", "iso-2022-jp-3", "iso-2022-cn",
+            "ukrainian", "inuit",
+        ]
+        for name in mac {
+            names[name] = converter("x-mac-" + name) ?? .known
+        }
+        let known = [
+            "utf-7", "gb18030", "iso-2022-jp", "iso-2022-jp-2", "iso-2022-jp-1", "iso-2022-jp-3", "iso-2022-cn",
             "iso-2022-cn-ext", "iso-2022-kr", "euc-jp", "gb2312", "euc-tw", "euc-kr", "shift_jis", "koi8-r", "big5",
             "roman-latin1", "hz-gb-2312", "big5-hkscs", "viscii", "koi8-u", "utf7-imap", "x-nextstep", "ibm037",
         ]
         for name in known {
-            names[name] = .known
+            names[name] = converter(name) ?? .known
         }
         return names
     }()

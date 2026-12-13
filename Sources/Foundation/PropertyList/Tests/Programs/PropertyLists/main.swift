@@ -109,16 +109,12 @@ func nested(_ levels: Int) -> NSArray {
 if CommandLine.arguments.count > 1 {
     let what = CommandLine.arguments[1]
     switch what {
-    case "shift-jis":
-        _ = read(Data("<?xml version=\"1.0\" encoding=\"Shift_JIS\"?><plist><array/></plist>".utf8))
-    case "latin3":
-        _ = read(declared("ISO-8859-3", "a", .utf8))
+    case "x-mac-japanese", "x-nextstep", "cp10002":
+        _ = read(declared(what, "a", .utf8))
     case "openstep-stream":
         let stream = OutputStream(toMemory: ())
         stream.open()
         _ = Serialization.writePropertyList(["a", "b"], to: stream, format: .openStep, options: 0, error: nil)
-    case "code-page":
-        _ = read(Data("<?xml version=\"1.0\" encoding=\"windows-1252\"?><plist><array/></plist>".utf8))
     default: break
     }
     print("returned from \(what)")
@@ -459,6 +455,45 @@ let latin2 = try Serialization.propertyList(from: declared("latin2", "a", .utf8)
 expect(latin2 as? String, "a", "r10_declared_latin2")
 expect(declaredFormat, .xml, "the format of Latin-2 text")
 expect(read(declared("ISO-8859-2", "¡", .isoLatin1)) as? String, "Ą", "byte A1 in Latin-2")
+
+// R10, S16, N16. Exercise the declared encoding through the public reader, including
+// the ASCII documents that previously reached the unimplemented converter.
+for name in ["Shift_JIS", "windows-1252"] {
+    let document = Data("<?xml version=\"1.0\" encoding=\"\(name)\"?><plist><array/></plist>".utf8)
+    expect(read(document) as? NSArray, [], "empty array declared as \(name)")
+}
+expect(read(declared("ISO-8859-3", "a", .utf8)) as? String, "a", "Latin-3 ASCII")
+
+func encodedDocument(_ name: String, _ bytes: [UInt8]) -> Data {
+    Data("<?xml version=\"1.0\" encoding=\"\(name)\"?><plist><string>".utf8) + Data(bytes) + Data("</string></plist>".utf8)
+}
+
+for (name, bytes, expected) in [
+    ("ISO-8859-3", [0xA1], "Ħ"), ("latin3", [0xA1], "Ħ"), ("ISO-8859-15", [0xA4], "€"),
+    ("ISO-8859-12", [0x41], "A"), ("ISO-8859-16", [0xA4], "€"),
+    ("windows-1252", [0x80], "€"), ("cp1251", [0xDF], "Я"), ("Shift_JIS", [0x82, 0xA0], "あ"),
+    ("ISO-2022-JP", [0x1B, 0x24, 0x42, 0x24, 0x22, 0x1B, 0x28, 0x42], "あ"),
+] as [(String, [UInt8], String)] {
+    var format = Format.binary
+    let value = try Serialization.propertyList(from: encodedDocument(name, bytes), format: &format)
+    expect(value as? String, expected, "read text declared as \(name)")
+    expect(format, .xml, "reported format of \(name)")
+}
+let hiragana: [UInt8] = [0x82, 0xA0]
+let multibyte = Array(repeating: hiragana, count: 2500).flatMap { $0 }
+for prefix in ["", "a"] {
+    let document = encodedDocument("Shift_JIS", Array(prefix.utf8) + multibyte)
+    expect(read(document) as? String, prefix + String(repeating: "あ", count: 2500), "split multibyte text")
+}
+for (name, byte) in [("Shift_JIS", 0x82), ("ISO-8859-3", 0xA5), ("ISO-8859-12", 0xA1)] as [(String, UInt8)] {
+    var format = Format.binary
+    let error = thrown { try Serialization.propertyList(from: encodedDocument(name, [byte]), format: &format) }
+    expect(error?.domain, NSCocoaErrorDomain, "invalid \(name) domain")
+    expect(error?.code, NSPropertyListReadCorruptError, "invalid \(name) code")
+    expect(reason(of: error), "Could not determine the encoding of the XML data (string creation failed)", "invalid \(name) reason")
+    expect(format, .binary, "invalid \(name) preserves format")
+}
+
 expect(read(declared("cp819", "é", .isoLatin1)) as? String, "é", "Latin-1 by its ICU alias")
 expect(read(declared("ascii7", "a", .ascii)) as? String, "a", "ASCII by its ICU alias")
 expect(read(declared("unicode-1-1-utf-8", "é", .utf8)) as? String, "é", "UTF-8 by its ICU alias")

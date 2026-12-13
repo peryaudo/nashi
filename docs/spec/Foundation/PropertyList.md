@@ -994,6 +994,16 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   any zero-length read, then record the status and next ordinary read.
   `t_read_nonpositive_file_input` tries negative lengths only at end. Nashi returns
   0 for a negative length on an open file and leaves the stream open.
+- N16. Extend R10 and S16 to other legacy XML declarations. The pinned
+  [swift-corelibs-foundation reader](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFPropertyList.c)
+  on Linux reads A1 as Ħ in ISO-8859-3, 80 as € in windows-1252 and 82 A0 as あ
+  in Shift_JIS. It rejects A5 in ISO-8859-3 and an isolated 82 in Shift_JIS with
+  a string creation error. For ISO-8859-12 it reads an ASCII document but rejects
+  byte A1. Repeat those reads on the simulator, including the format after a failure.
+  Try A4 A2 in EUC-JP too. The Linux reader rejected it. Nashi uses the pinned ICU
+  converter for each recognized legacy name it can resolve, with strict conversion
+  across input chunks. A recognized name without a converter such as x-nextstep
+  still reaches the unimplemented reader. These cases have no simulator result here.
 
 ## Ended the process
 

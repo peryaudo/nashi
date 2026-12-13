@@ -16,7 +16,7 @@ final class PropertyListTests: XCTestCase {
     /// What is a property list, the bytes of both formats that are written, the three formats that
     /// are read with their options, encodings and errors, the obsolete members, and damaged data.
     func testPropertyListsAnswerAsTheOracleDoes() throws {
-        try expectChecks(292, of: try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms))
+        try expectChecks(327, of: try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms))
     }
 
     func testOpenStepStreamWriteEndsTheProcess() throws {
@@ -30,7 +30,7 @@ final class PropertyListTests: XCTestCase {
     /// process with the member's name.
     func testAnEncodingThatIsNotConvertedIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("PropertyLists", in: propertyListPrograms)
-        for argument in ["shift-jis", "code-page", "latin3"] {
+        for argument in ["x-mac-japanese", "x-nextstep", "cp10002"] {
             try expectUnimplemented("PropertyListSerialization.propertyList(from:options:format:)", of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)

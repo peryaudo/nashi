@@ -462,6 +462,7 @@ extension Int {
 private enum XMLEncoding {
     case utf8(skipping: Int)
     case other(UInt, skipping: Int)
+    case icu(String)
 
     init(_ bytes: [UInt8]) throws(NSError) {
         func starts(_ mark: [UInt8]) -> Bool {
@@ -484,6 +485,8 @@ private enum XMLEncoding {
             switch name.map(NamedEncoding.init(name:)) ?? .implemented(.utf8) {
             case .implemented(let encoding):
                 self = encoding == .utf8 ? .utf8(skipping: 0) : .other(encoding.rawValue, skipping: 0)
+            case .icu(let converter):
+                self = .icu(converter)
             case .known:
                 nashiUnimplemented("PropertyListSerialization.propertyList(from:options:format:)")
             case .macRoman:
@@ -584,17 +587,23 @@ private struct PropertyListText {
 
     init(_ bytes: [UInt8]) throws(NSError) {
         whole = bytes
+        let decoded: [UInt16]?
         switch try XMLEncoding(bytes) {
         case .utf8(let skipped):
             xml = bytes[skipped...]
             converted = nil
+            return
         case .other(let encoding, let skipped):
-            guard let units = bytes.withUnsafeBytes({ decodePropertyListText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), encoding) }) else {
-                throw corruptPropertyList("Could not determine the encoding of the XML data (string creation failed)")
-            }
-            converted = units
-            xml = PropertyListText.utf8(units)[...]
+            let codec = StringEncoding(encoding, for: "PropertyListSerialization.propertyList(from:options:format:)")
+            decoded = bytes.withUnsafeBytes { decodeText(UnsafeRawBufferPointer(rebasing: $0[skipped...]), codec) }
+        case .icu(let name):
+            decoded = bytes.withUnsafeBytes { decodePropertyListText($0, name) }
         }
+        guard let units = decoded else {
+            throw corruptPropertyList("Could not determine the encoding of the XML data (string creation failed)")
+        }
+        converted = units
+        xml = PropertyListText.utf8(units)[...]
     }
 
     func units() -> [UInt16]? {
