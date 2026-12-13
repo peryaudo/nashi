@@ -314,13 +314,15 @@ Probe names below are relative to `Foundation/KVC`.
   writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
   false for 1 and 0. `s3_bool_computed_number_two` records true for 2.
-  The Nashi compiler gives computed Bool and Int8 properties
-  identical Objective-C property and method type encodings. The stored-field
-  lookup used by KVC can distinguish stored properties. Computed Swift Bool
-  assignments from NSString currently trap on the Nashi target. Matching the Bool conversion while preserving the Int8 behavior requires the
-  target toolchain to expose the computed property's scalar type to KVC.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
+
+  The target compiler emits `Tc` property types and `v20@0:8c16` setter encodings
+  for both computed Swift Bool and Int8. A computed property has no backing
+  ivar for KVC's stored-field type lookup. The target judge reported 156/157
+  public passes and a trap in `s3_bool_computed` at `NSObject.setValue(_:forKey:)`.
+  The compiler must expose the scalar distinction to KVC so it can apply
+  NSString's `boolValue` for Bool and preserve the Int8 precondition below.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
@@ -465,6 +467,9 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
+- S3. Assign an NSNumber with value 256 to a computed Swift Bool. The computed
+  Bool goldens cover 0, 1 and 2. Value 256 distinguishes a Boolean conversion
+  of the original number from one performed after narrowing to a byte.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
