@@ -470,6 +470,11 @@ Errors
   document-type declarations. A paired app-build probe could settle the effect of a declaration
   on that suffix. It would still take a general rule or a complete authoritative source for
   the default suffix domain to implement package classification under R68.
+  Answer to review findings on the five package goldens: the suffix domain is every string, so
+  no probe can record it whole (R68); the goldens already sample 40+ suffixes, cases and nesting.
+  A paired build with and without a document-type declaration is outside what probe files can
+  supply, so no probe change is possible. Until an authoritative rule exists, the observed
+  directories are the only settled facts and nothing else is claimed.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
