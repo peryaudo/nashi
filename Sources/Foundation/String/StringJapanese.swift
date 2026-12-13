@@ -78,11 +78,22 @@ struct JapaneseTable {
     func encode(_ units: [UInt16], lossy: Bool) -> [UInt8]? {
         var bytes: [UInt8] = []
         var remaining = units[...]
+        let voicingMarks: ClosedRange<UInt16> = 0x3099...0x309A
+        if lossy, let first = remaining.first, voicingMarks.contains(first) {
+            // A leading mark is replaced on its own. The rest of the initial run
+            // shares a replacement in both Japanese encodings (String.md).
+            remaining.removeFirst()
+            bytes.append(0x3F)
+            if let next = remaining.first, voicingMarks.contains(next) {
+                remaining = remaining.drop(while: voicingMarks.contains)
+                bytes.append(0x3F)
+            }
+        }
         while let unit = remaining.popFirst() {
             if lossy, foldsVoicingMarks, !isHighSurrogate(UInt32(unit)), !isLowSurrogate(UInt32(unit)),
-               let next = remaining.first, (0x3099...0x309A).contains(next) {
+               let next = remaining.first, voicingMarks.contains(next) {
                 // String.md: a BMP base and its combining voicing marks use one replacement byte.
-                remaining = remaining.drop(while: { (0x3099...0x309A).contains($0) })
+                remaining = remaining.drop(while: voicingMarks.contains)
                 bytes.append(0x3F)
             } else if let unitBytes = written[unit] {
                 bytes += unitBytes
