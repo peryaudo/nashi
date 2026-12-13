@@ -203,7 +203,9 @@ the constants. See the oracle answers below for the cases exercised.
 - O4. `@max` and `@min` compare the right path's values with `compare:` and return the largest
   or smallest. Nil values are skipped.
 - O5. `@unionOfObjects` returns an array of the right path's values. `@distinctUnionOfObjects`
-  returns the same without duplicates.
+  returns the same without duplicates. The guide's array result matches an NSArray
+  receiver (O13). On the simulator an NSSet receiver returns an NSSet for the distinct
+  operator (O19, `o19_set_distinct_union`). The ordinary union on NSSet ended the process.
 - O6. `@unionOfArrays` and `@distinctUnionOfArrays` work on a collection of arrays. They
   combine the right path's values of every inner element into one array, the second without
   duplicates. `@distinctUnionOfSets` works the same way on a set of sets and returns an
@@ -337,10 +339,11 @@ Probe names below are relative to `Foundation/KVC`.
   the original order open.
 - O14. Despite O7, `o14_union_nil` returns an array of count 2 for "a", nil, "c".
   Its contents were not recorded.
-- O15. `o15_union_arrays` returns an NSArray with strings "a", "b", "b", "c" in that
-  order. `o15_distinct_union_arrays` passes the NSArray test. `o15_distinct_union_sets`
-  passes the NSSet test and fails the NSArray test. Both distinct probes sort the
-  strings before recording "a", "b", "c".
+- O15. On an NSArray of two arrays, `o15_union_arrays` returns an NSArray with strings
+  "a", "b", "b", "c" in that order. With the same input, `o15_distinct_union_arrays`
+  passes the NSArray test. On an NSSet of two sets, `o15_distinct_union_sets` passes
+  the NSSet test and fails the NSArray test. All three paths project `name` on the
+  inner items. Both distinct probes sort the strings before recording "a", "b", "c".
   In `o15_union_sets_array` and `o15_union_sets_orderedset` the receiver is an **NSArray**
   of two sets in both cases. For `@unionOfSets.name` both record an NSArray, a negative
   NSSet test and sorted strings "a", "b", "b", "c". The duplicate across sets survives.
@@ -388,7 +391,7 @@ Probe names below are relative to `Foundation/KVC`.
 |---|---|---|---|
 | `value(forKey:)` | G8, G9, G12 | G8 (nil property) | G13, U6 |
 | `setValue(_:forKey:)` | S1, S2, S6, T4 (structure) | S4, S5 | U5 |
-| `value(forKeyPath:)` | P1, P2, P3, O10–O16 | P1 (nil middle), O10/O11 empty | P4, O17, O18 |
+| `value(forKeyPath:)` | P1–P3, O10–O16, O19, O20 | P1 (nil middle), O10/O11 empty, O14/O23 nil leaves | P4, O15, O17, O18, O20–O22 |
 | `setValue(_:forKeyPath:)` | P5 | — | P4 |
 | `value(forUndefinedKey:)` | U4 | — | U6 |
 | `setValue(_:forUndefinedKey:)` | U5 | — | U6 analog |
