@@ -406,11 +406,13 @@ statement about Apple's behavior.
   as the item says: the format it reports (as the name of the case, found with a `switch`), the
   keys of the top-level dictionary sorted, the values under `$archiver` and `$version`, the keys
   of the dictionary under `$top` sorted, the number of elements of `$objects`, and the elements
-  of `$objects` that are strings, in order. Section Y also records the object table with
-  numbers, data, arrays and dictionaries. The references inside an archive come
-  out of `PropertyListSerialization` as objects of a class no page documents, and are read only
-  as "not one of the recorded kinds". The first bytes of an archive are recorded only as a
-  string decoded from at most the first eight bytes, where the item asks about the format.
+  of `$objects` that are strings, in order. Y10, Y10b, Y14 and Y15 also record numbers,
+  data, arrays and dictionaries in the object table. Their `describe` helpers record
+  `NSNumber.doubleValue`, so the numeric fields alone cannot distinguish integer and
+  floating-point encodings. They use `<ref>` for anything outside the recognized kinds.
+  This preserves the position of each reference but leaves its target index unknown.
+  Where an item asks about the format, probes that record a prefix decode at most the
+  first eight bytes as a string.
 - **Malformed archives.** A probe builds bad input from constants: an empty `Data`, the bytes of
   a short ASCII string, a property list that is not an archive (from
   `PropertyListSerialization.data(fromPropertyList:format:options:)` of a dictionary of its own),
@@ -1242,7 +1244,6 @@ The archive probes read the property list with `PropertyListSerialization` (see
   containing only a `root` reference, and `$objects` starting with `"$null"`. Each object
   dictionary below also has a `$class` reference. The class dictionaries name the class in
   `$classname` and list it followed by its ancestors through `NSObject` in `$classes`.
-  The probes mark references as `<ref>` without recording their indices.
 
   - `y10_archive_string` has just `["$null", "abc"]`. In `y10_archive_mutable_string` the
     dictionary holds `NS.string` inline (`"abc"`), followed by the `NSMutableString` class
@@ -1285,7 +1286,10 @@ The archive probes read the property list with `PropertyListSerialization` (see
   | Notification | `NS.name` NSString | `NS.object` nil | `NS.userinfo` NSDictionary |
   | Measurement | `NS.value` Double 1.5 | `NS.unit` other | — |
 
-  For the strings, compare the leaf and inline `NS.string` in Y10 with the `NS.bytes` call here.
+  The call log and archive fields differ for strings and collections. Both strings send
+  `NS.bytes`, while Y10 shows a leaf and an inline `NS.string`. The collections send
+  each key and value separately under indexed names. In Y10 the array has one
+  `NS.objects` array and the dictionary has parallel `NS.keys` and `NS.objects` arrays.
 - Y10b. `encodeEncodable(_:forKey:)` of an `Int` succeeds. In `y10b_archive_scalar` and
   `y10b_archive_scalar_negative` the binary archive has the Y10 archiver and version, one
   reference under `s` or `n` in `$top`, and `$objects` equal to `["$null", 7]` or
@@ -1357,9 +1361,14 @@ The archive probes read the property list with `PropertyListSerialization` (see
     `y15_string_decode` and `y15_mutable_string_decode` return a string `"abc"` of length 3
     without error. Neither result is an instance of the application subclass. Both reads
     explicitly allow `NSString` alongside the subclass.
-  - `y15_array_archive` and `y15_dictionary_archive` name `NSArray` and `NSDictionary`,
-    respectively, each followed by `NSObject` in `$classes`. `y15_array_decode` and
-    `y15_dictionary_decode` both return `nil` with error 4864.
+  - In `y15_array_archive`, the two `NS.objects` references precede the leaves `"a"` and 1
+    in the table. The last entry names `NSArray` and lists `["NSArray", "NSObject"]`.
+    In `y15_dictionary_archive`, the entire recorded object table matches
+    `y10_archive_dictionary`, including the leaves `"k"` and 1, `$classname` of
+    `NSDictionary` and `$classes` of `["NSDictionary", "NSObject"]`. Neither archive
+    contains the assigned subclass name. The allowed lists omit the respective collection
+    base classes. Both `y15_array_decode` and `y15_dictionary_decode` return `nil` with
+    error 4864.
   - `y15_error_archive` records `NSCode` 5, `NSDomain` and `NSUserInfo` references, the
     domain `"probe.y15"` and a class dictionary with only `$classname` equal to the mapped
     name `"probe.y15.error.Sub"`. `y15_error_decode` returns `nil` with error 4864.
@@ -1496,6 +1505,12 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 - D30, F3: `unarchiveTopLevelObjectWithData(_:)` does not throw for data that is not an archive:
   for the empty input and for the ASCII bytes `"hello"` it returns `nil` without a throw
   (`f3_empty`, `f3_ascii`).
+- D10, D24, P5, P12, F7, U7. An absent key need not cause a decoding failure.
+  In `p5_missing_values` the primitive reads give the defaults in D24 and leave `error`
+  at `nil`. In `p12_cint_absent` the C integer is zero, with no observation of `error`.
+  For a missing key in `f7_forkey_missing` and past the sequential value in
+  `u7_keyless_past_end`, the top-level read returns `nil` without throwing and the
+  reader's `error` is `nil`.
 - D8, D10, S1, S2, F7, R3, R11: an archived object of a property-list class that matches none of
   the classes asked for is not a decode failure that sets `error`. `decodeObject(of:
   NSString.self, forKey:)` of a key holding an `NSNumber` answers `nil` with no error, and the
@@ -1567,6 +1582,9 @@ These cases lack direct observations. The inputs that would settle them are name
 - S10. For `unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)`, try `[Node: "v"]`
   and `["k": 1]` with only `NSString` in each list. Record the values, throw, error text
   and node initialization count as in S10(d,e). R13 uses a different overload.
+  To test whether the key list also admits a custom value, repeat S10(f,k) with
+  `["k": Node]` and add `Node.self` only to the key list. S10(g,l) use a number,
+  which already survives the initializer read in S10(e).
 - Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
   reversed. Record identity, the error after each read and both initialization counts
   to isolate the effect of changing the class mapping.
