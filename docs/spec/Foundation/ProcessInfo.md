@@ -233,6 +233,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   The field had zero extra digits over the decimal PID. The short-PID check also
   returned true. It returns true for any PID of at least five digits, so this
   result leaves the observed PID width unspecified.
+  Minimum-width-five padding versus plain decimal is settled only by a run whose PID is
+  below 10000; a probe cannot choose its PID and recording the PID width would make the
+  golden run-dependent, so the question stays open and no probe is added.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
