@@ -459,7 +459,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-The target judge reported 303/303 public probes passing. Every member and operator of `Measurement` has
+The target judge reported 303/305 public probes passing, the other two having no golden yet. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -1182,10 +1182,13 @@ it returns a non-nil `UnitLength` (`unit_coder_number_symbol`). The fixtures wri
 a custom root under the class name `NSUnitLength` with a linear converter and
 an integer specifier.
 
-Not probed: the returned unit's `symbol` and the type and value of the symbol field
-when archived again. Read `symbol` and re-archive units decoded from integer 7
-and fractional −2.5 symbol fields to settle this. Nashi uses the number's
-`stringValue` for the unit's Swift string property.
+Unspecified: the returned unit's `symbol`, and the type and value of the symbol field
+when that unit is archived again. `unit_coder_number_symbol_read` reads `symbol`, and
+`unit_coder_number_symbol_rearchive` archives the unit again and reads the field through a
+stand-in class, each for integer 7 and fractional −2.5 symbol fields beside a string control.
+The two are separate so that a failure in reading the property does not hide the archived
+field. The holdout repeats both with other unit classes and values. No golden is recorded
+yet. Nashi uses the number's `stringValue` for the unit's Swift string property.
 
 ## Ended the process
 
