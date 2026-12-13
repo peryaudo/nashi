@@ -460,7 +460,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-The target judge reported 303/305 public probes passing, the other two having no golden yet. Every member and operator of `Measurement` has
+Every public probe of the area has a golden. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
