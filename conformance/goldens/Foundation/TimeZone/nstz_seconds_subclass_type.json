@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/nstz_seconds_subclass_type",
+  "records": [
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSTimeZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isKindOfSubclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesBaseResult",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ae1836bd38fce008b23131be12707438684dcda8bccb5df6163aba827892ed3"
+}

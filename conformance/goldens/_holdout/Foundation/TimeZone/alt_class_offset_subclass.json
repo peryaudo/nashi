@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/TimeZone/alt_class_offset_subclass",
+  "records": [
+    {
+      "key": "isSubclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isNSTimeZone",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isKindOfSubclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesBaseResult",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2c007673c9eb919df91162999e92a3eb0956734f5444bf129302904a7d79c8"
+}
