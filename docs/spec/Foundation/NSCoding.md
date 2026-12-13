@@ -2192,3 +2192,6 @@ in a scratch repository holding only that file, with main's
 `tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
 result holds every entry of main unchanged and in main's order, followed by the
 entries only the branch has. No entry is moved on the branch.
+
+The request to replace the ten entries is therefore met. It needs no new report
+unless main's copy of one of them changes.
