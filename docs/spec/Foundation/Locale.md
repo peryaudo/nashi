@@ -381,6 +381,23 @@ Further questions
 - U31. `nslocale_language_identifier_separators`: `languageIdentifier` and `scriptCode` of
   `zh_Hant_HK`, `zh_Hans_HK`, `zh_Hant_TW` and `uz_Arab_AF` in underscore and hyphen forms:
   whether the separator or the region's default script decides that the script is left out.
+- U32. `canonical_sh_regions_and_scripts`: both canonicalizers of `Locale` and `NSLocale` for
+  `sh` with the regions `ME`, `XK`, `CS`, `YU` and `US`, with an explicit `Latn` or `Cyrl`
+  script and no region, and with both: whether the replacement by `sr` depends on the region,
+  and whether an explicit script is kept, dropped, or changes the replacement.
+- U33. `canonical_cmn_regions_and_scripts`: the same four functions for bare `cmn`, for `cmn`
+  with the regions `CN`, `HK`, `TW` and `US`, and with `Hans` or `Hant` given: whether `cmn` is
+  replaced everywhere, and whether the script in the result comes from the input, from the
+  region, or is left out.
+- U34. `canonical_legacy_aliases_with_scripts`: the same four functions for `mo`, `in`, `jw`,
+  `tl`, `iw` and `no` with further regions or an explicit script: whether the script or region
+  changes which language subtag comes back, and whether the script is kept.
+- U35. `canonical_scripts_by_region`: the same four functions for Punjabi, Azerbaijani,
+  Serbian, Uzbek and Chinese with scripts that are or are not usual in the region: whether a
+  script is left out by the language's default, by the region's default, or never.
+- U36. `nslocale_language_identifier_scripts_by_region`: `languageIdentifier` and `scriptCode`
+  of `NSLocale` for the same languages in underscore form, with some hyphen forms: the same
+  question as U35, and whether the separator changes the script code outside U31's inputs.
 
 ### Answers used by the implementation
 
@@ -522,15 +539,9 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The full set of legacy language and region aliases used by the canonicalizers.
-  U30 distinguishes selected Apple and ICU behaviors. Identifiers with explicit
-  script subtags (such as `sh-Latn-RS`), other regions for `sh` (such as
-  `sh_ME`), and other regions for `cmn` (such as `cmn_CN` and `cmn_HK`)
-  would help distinguish a regional alias from suppression of a redundant
-  component.
-- Script elision for further languages whose inferred script varies by region.
-  Inputs such as `pa_Arab_PK` and `pa-Arab-PK` would distinguish elision based
-  on the language default from elision based on the region.
+- The full set of legacy language and region aliases used by the canonicalizers, and script
+  elision for every language and region. U30 to U36 record selected inputs; no page lists the
+  domain, so an input they do not name stays unobserved.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
