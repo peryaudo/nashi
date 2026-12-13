@@ -12,7 +12,8 @@
 #   harness/long-run wait <name> [seconds]
 #       Waits for the run's end, at most the given seconds (default and maximum 200, so that the call stays inside the 240 s cap of a tool call). Prints
 #       "state=running", or "state=exited" and "exit=<status>" followed by the last 60 lines of
-#       what the command printed. Repeat it while it prints "state=running".
+#       what the command printed. Worker runs stopped at the one-hour limit also say so.
+#       Repeat it while it prints "state=running".
 #   harness/long-run show <name>
 #       Prints everything the command has printed so far, standard error included.
 #   harness/long-run path <name>
@@ -24,39 +25,52 @@ set -uo pipefail
 usage() { sed -n '8,20p' "$0" | sed 's/^# \{0,1\}//' >&2; exit 2; }
 [ $# -ge 2 ] || usage
 verb="$1"; name="$2"; shift 2
-case "$name" in ''|*[!A-Za-z0-9._-]*) echo "long-run: bad name: $name" >&2; exit 2 ;; esac
+case "$name" in ''|.|..|*[!A-Za-z0-9._-]*) echo "long-run: bad name: $name" >&2; exit 2 ;; esac
 top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "long-run: not in a worktree" >&2; exit 2; }
 dir="$top/.harness/long-run/$name"
-# A run is over once its exit file is written. A process whose parent does not reap it (a subreaper such
-# as harness/agent-run reaps only at the end of its step) stays a zombie that kill -0 still finds.
+# An unreaped wrapper still has a process entry after it exits.
 alive() {
-  [ ! -f "$dir/exit" ] && [ -s "$dir/pid" ] || return 1
-  local pid; pid="$(cat "$dir/pid")"
-  kill -0 "$pid" 2>/dev/null || return 1
-  [ "$(awk '/^State:/{print $2}' "/proc/$pid/status" 2>/dev/null)" != Z ]
+    local pid stat state
+    [ ! -f "$dir/exit" ] && [ -s "$dir/pid" ] || return 1
+    read -r pid < "$dir/pid" || return 1
+    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
+    read -r stat 2>/dev/null < "/proc/$pid/stat" || return 1
+    state=${stat##*) }
+    [[ "$state" != Z\ * && "$state" != X\ * ]]
 }
 case "$verb" in
   start)
     [ $# -ge 1 ] || usage
     if alive; then echo "start=busy"; exit 3; fi
     if [ $# -eq 1 ] && [[ "$1" == *" "* ]] && [ ! -e "$1" ]; then set -- bash -c "$1"; fi
-    mkdir -p "$dir" && rm -f "$dir/exit" && : > "$dir/pid" && : > "$dir/out" || exit 1
-    # shellcheck disable=SC2016
-    setsid bash -c 'echo $$ > "$0/pid"; "$@"; echo $? > "$0/exit.tmp"; mv "$0/exit.tmp" "$0/exit"' \
-      "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
-    for _ in $(seq 100); do [ -s "$dir/pid" ] && break; sleep 0.1; done
-    [ -s "$dir/pid" ] || { echo "long-run: the command did not start" >&2; exit 1; }
+    mkdir -p "$dir" && rm -f "$dir/exit" "$dir/limit" && : > "$dir/pid" && : > "$dir/out" || exit 1
+    setsid python3 "$(dirname "$0")/long_run_worker.py" "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
+    launcher=$!
+    for _ in $(seq 100); do
+        [ -s "$dir/pid" ] && break
+        kill -0 "$launcher" 2>/dev/null || break
+        sleep 0.1
+    done
+    if [ ! -s "$dir/pid" ]; then
+        echo "long-run: the command did not start" >&2
+        tail -n 60 "$dir/out" >&2
+        exit 1
+    fi
     echo "start=ok"
     ;;
   wait)
     [ -f "$dir/pid" ] || { echo "long-run: no run named $name" >&2; exit 2; }
     seconds="${1:-200}"
-    case "$seconds" in ''|*[!0-9]*) usage ;; esac
+    [[ "$seconds" =~ ^0*([1-9][0-9]*|0)$ ]] || usage
+    seconds=${BASH_REMATCH[1]}
+    [ "${#seconds}" -le 3 ] || seconds=200
     [ "$seconds" -le 200 ] || seconds=200
-    end=$((SECONDS + seconds)); while alive && [ "$SECONDS" -lt "$end" ]; do sleep 1; done
+    deadline=$((SECONDS + seconds))
+    while alive && [ "$SECONDS" -lt "$deadline" ]; do sleep 0.1; done
     if alive; then echo "state=running"; exit 0; fi
     echo "state=exited"
     if [ -f "$dir/exit" ]; then echo "exit=$(cat "$dir/exit")"; else echo "exit=killed"; fi
+    if [ -f "$dir/limit" ]; then echo "long-run: stopped at the one-hour limit"; fi
     tail -n 60 "$dir/out"
     ;;
   show)

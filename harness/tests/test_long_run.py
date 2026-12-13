@@ -25,6 +25,60 @@ HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LONG_RUN = os.path.join(HARNESS, "long-run")
 AGENTS = os.path.join(os.path.dirname(HARNESS), ".claude", "agents")
 
+FAKE_CODEX = """#!/usr/bin/env python3
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+args = sys.argv[1:]
+if args[0] == "sandbox":
+    command = args[args.index("--") + 1:]
+    if os.environ["TEST_CASE"] == "preflight-killed":
+        if command[1] == "start":
+            print("start=ok")
+        else:
+            print("state=exited\\nexit=killed")
+        sys.exit(0)
+    sys.exit(subprocess.run(command).returncode)
+
+mode, case, script, repo = (os.environ[k] for k in
+                          ("NASHI_CODEX_SANDBOX", "TEST_CASE", "TEST_LONG_RUN", "TEST_REPO"))
+assert ("-s" in args) == (mode == "on"), args
+assert ("--dangerously-bypass-approvals-and-sandbox" in args) == (mode == "off"), args
+prompt = sys.stdin.read()
+
+def run(*argv):
+    done = subprocess.run([script, *argv], cwd=repo, capture_output=True, text=True, check=True)
+    return done.stdout
+
+def status():
+    return run("wait", "worker", "5")
+
+if "resume" in args:
+    assert case == "early", case
+    assert "Reaped process results: exit 7." in prompt, prompt
+    answer = status()
+else:
+    if case == "wait":
+        command = ("until [ -f release ]; do sleep 0.05; done; echo finished; exit 7")
+    elif case == "early":
+        command = "sleep 1; echo finished; exit 7"
+    else:
+        command = "sleep 30; exit 7"
+    assert run("start", "worker", command) == "start=ok\\n"
+    assert run("wait", "worker", "0") == "state=running\\n"
+    if case == "wait":
+        Path(repo, "release").touch()
+        answer = status()
+    else:
+        answer = "early answer"
+
+Path(args[args.index("-o") + 1]).write_text(answer)
+print(json.dumps({"type": "thread.started", "thread_id": "test-session"}))
+"""
+
 
 class LongRunTest(unittest.TestCase):
     def setUp(self):
@@ -33,8 +87,9 @@ class LongRunTest(unittest.TestCase):
         self.repo = os.path.realpath(self.tmp.name)
         subprocess.run(["git", "init", "-q", self.repo], check=True)
 
-    def run_it(self, *argv):
-        return subprocess.run([LONG_RUN, *argv], cwd=self.repo, capture_output=True, text=True, timeout=60)
+    def run_it(self, *argv, env=None):
+        return subprocess.run([LONG_RUN, *argv], cwd=self.repo, capture_output=True, text=True,
+                              timeout=60, env=env)
 
     def test_a_run_is_started_waited_for_and_read(self):
         began = time.time()
@@ -92,9 +147,43 @@ class LongRunTest(unittest.TestCase):
 
     def test_bad_requests_are_refused(self):
         self.assertEqual(self.run_it("start", "a/b", "true").returncode, 2)
+        self.assertEqual(self.run_it("start", ".", "true").returncode, 2)
+        self.assertEqual(self.run_it("start", "..", "true").returncode, 2)
         self.assertEqual(self.run_it("wait", "none").returncode, 2)
         self.assertEqual(self.run_it("show", "none").returncode, 2)
         self.assertEqual(self.run_it("start", "a").returncode, 2)
+
+    def test_worker_limit_kills_a_child_that_created_a_new_session(self):
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="2")
+        child_script = ('import os; print(os.getpid(), os.getsid(0), os.getsid(os.getppid()), flush=True); '
+                        'os.execlp("sleep", "sleep", "30")')
+        started = self.run_it("start", "bounded", "bash", "-c",
+                              'setsid python3 -c "$1" & wait', "worker", child_script, env=env)
+        self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
+        result = self.run_it("wait", "bounded", "5")
+        header, pid_line = result.stdout.rsplit("\n", 2)[:2]
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(header, "state=exited\nexit=124\nlong-run: stopped at the one-hour limit")
+        child, child_session, parent_session = map(int, pid_line.split())
+        self.assertEqual(child, child_session)
+        self.assertNotEqual(child_session, parent_session)
+        self.assertFalse(Path(f"/proc/{child}").exists(), "escaped child survived the limit")
+
+    def test_supervisor_run_ignores_worker_limit(self):
+        env = dict(os.environ, NASHI_LONG_RUN_LIMIT_S="1")
+        env.pop("NASHI_AGENT_SESSION", None)
+        started = self.run_it("start", "unbounded", "sleep 2; echo finished; exit 6", env=env)
+        self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
+        result = self.run_it("wait", "unbounded", "5")
+        self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=6\nfinished\n"))
+
+    def test_worker_rejects_invalid_limit_values(self):
+        for value in ("NaN", "inf", "-1", "0", "3601"):
+            with self.subTest(value=value):
+                env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S=value)
+                result = self.run_it("start", "invalid", "true", env=env)
+                self.assertEqual(result.returncode, 1)
+                self.assertIn("NASHI_LONG_RUN_LIMIT_S must be an integer from 1 to 3600", result.stderr)
 
     def test_the_runner_names_the_script_and_a_wait_stays_inside_a_tool_call(self):
         # Only the runner runs long commands; every other role is told to keep its calls under four minutes.
@@ -274,6 +363,81 @@ class LongRunZombieTest(unittest.TestCase):
         self.assertEqual(self.process_state(old_pid), "Z")
         self.await_zombie(new_pid)
         self.wait_for_run("state=exited\nexit=0\nnew\n")
+
+
+class AgentLongRunTest(unittest.TestCase):
+    def test_sandbox_preflight_requires_the_detached_run_to_survive(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            fake = root / "codex"
+            fake.write_text(FAKE_CODEX)
+            fake.chmod(0o755)
+            (root / "claude").symlink_to(fake)
+            for case in ("preflight-live", "preflight-killed"):
+                with self.subTest(case=case):
+                    env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
+                               NASHI_CODEX_SANDBOX="on", TEST_CASE=case)
+                    done = subprocess.run([os.path.join(HARNESS, "agent-run"), "--preflight"],
+                                          capture_output=True, env=env, text=True, timeout=20)
+                    if case == "preflight-live":
+                        self.assertEqual((done.returncode, done.stdout, done.stderr), (0, "", ""))
+                    else:
+                        self.assertEqual(done.returncode, 1)
+                        self.assertIn("the run did not survive its starting command", done.stdout)
+                        self.assertIn("state=exited\nexit=killed", done.stdout)
+
+    def run_case(self, sandbox, case):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            fake = root / "codex"
+            fake.write_text(FAKE_CODEX)
+            fake.chmod(0o755)
+            repo = root / "repo"
+            subprocess.run(["git", "init", "-q", repo], check=True)
+            env = dict(os.environ, PATH=str(root) + os.pathsep + os.environ["PATH"],
+                       NASHI_CODEX_SANDBOX=sandbox, TEST_CASE=case, TEST_LONG_RUN=LONG_RUN,
+                       TEST_REPO=str(repo), NASHI_RUN_DIR=str(root), NASHI_LONG_RUN_LIMIT_S="15",
+                       NASHI_AGENT_STEP_CAP_S="3" if case == "deadline" else "10")
+            env.pop("NASHI_ITEM", None)
+            done = subprocess.run([os.path.join(HARNESS, "agent-run"), "implementer"],
+                                  input="test a long command", capture_output=True,
+                                  env=env, text=True, timeout=20)
+            record = json.loads((root / "steps.jsonl").read_text())
+            settled = subprocess.run([LONG_RUN, "wait", "worker", "0"], cwd=repo,
+                                     capture_output=True, text=True, check=True, timeout=5)
+            if case == "deadline":
+                self.assertEqual((done.returncode, done.stdout), (1, ""), done.stderr)
+                self.assertIn("a descendant process ran past the 3-second step cap", done.stderr)
+                self.assertTrue(record["terminated_descendants"])
+                self.assertEqual(settled.stdout, "state=exited\nexit=killed\n")
+            else:
+                expected = "state=exited\nexit=7\nfinished\n"
+                self.assertEqual(done.returncode, 0, done.stderr)
+                self.assertEqual(json.loads(done.stdout), expected)
+                self.assertEqual(settled.stdout, expected)
+            continuations = record.get("continuations", [])
+            if case == "early":
+                self.assertEqual(len(continuations), 1)
+                self.assertEqual(continuations[0]["session"], "test-session")
+                self.assertEqual(continuations[0]["reason"], "running command")
+                self.assertGreater(continuations[0]["seconds_waited"], 0)
+            else:
+                self.assertEqual(continuations, [])
+
+    def test_codex_worker_waits_for_its_run_between_commands(self):
+        for sandbox in ("on", "off"):
+            with self.subTest(sandbox=sandbox):
+                self.run_case(sandbox, "wait")
+
+    def test_codex_worker_is_continued_after_early_answer(self):
+        for sandbox in ("on", "off"):
+            with self.subTest(sandbox=sandbox):
+                self.run_case(sandbox, "early")
+
+    def test_codex_worker_run_is_killed_at_step_deadline(self):
+        for sandbox in ("on", "off"):
+            with self.subTest(sandbox=sandbox):
+                self.run_case(sandbox, "deadline")
 
 
 if __name__ == "__main__":

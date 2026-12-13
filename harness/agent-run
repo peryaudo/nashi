@@ -19,7 +19,8 @@ other place names a role's model. The session starts in the root checkout, as ev
 
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and, for codex with the sandbox on, the
-                                  sandbox starts. Exit 0 when all can, 1 with the reasons otherwise.
+                                  a detached long-run survives its starting command. Exit 0 when
+                                  all can, 1 with the reasons otherwise.
 
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
 an answer, 1 without one (the reason on stderr), 2 for a bad command line, 75 after a batch of
@@ -55,7 +56,12 @@ CLAUDE_DISALLOWED = "Agent,Task,Workflow,CronCreate,RemoteTrigger"
 LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overloaded|too many requests|\b(429|529|503)\b|quota", re.I)
 LIMIT_WAIT_S = int(os.environ.get("NASHI_LIMIT_WAIT_S", "600"))
 LIMIT_TRIES = int(os.environ.get("NASHI_LIMIT_TRIES", "72"))  # twelve hours of ten-minute waits
-STEP_CAP_S = 6 * 3600
+try:
+    STEP_CAP_S = int(os.environ.get("NASHI_AGENT_STEP_CAP_S", str(6 * 3600)))
+    if not 1 <= STEP_CAP_S <= 6 * 3600:
+        raise ValueError
+except ValueError:
+    sys.exit("agent-run: NASHI_AGENT_STEP_CAP_S must be an integer from 1 to 21600")
 MAX_CONTINUATIONS = 3
 # What a sandboxed Codex session writes besides the root checkout: git's own directory (the
 # worktrees commit into it) and the caches of the build.
@@ -78,8 +84,34 @@ def codex_sandbox():
     return value == "on"
 
 
+def check_sandbox_long_run():
+    sandbox = ["codex", "sandbox", "-c", 'sandbox_mode="workspace-write"',
+               "-c", f"sandbox_workspace_write.writable_roots={json.dumps(CODEX_WRITABLE)}",
+               "-c", "sandbox_workspace_write.network_access=true", "--"]
+    script = os.path.join(ROOT, "harness", "long-run")
+    scratch = Path(ROOT, ".harness")
+    scratch.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=scratch, prefix="preflight-") as cwd:
+        subprocess.run(["git", "init", "-q"], cwd=cwd, check=True, timeout=10)
+        start = subprocess.run(
+            sandbox + [script, "start", "preflight", "bash", "-c",
+                       "for ((i=0; i<150; i++)); do "
+                       "if [ -f release ]; then echo preflight-ran; exit 7; fi; sleep 0.1; done; exit 8"],
+            cwd=cwd, capture_output=True, text=True, timeout=20)
+        if start.returncode or start.stdout.splitlines() != ["start=ok"]:
+            raise RuntimeError(f"start returned {start.returncode}: {(start.stderr or start.stdout).strip()}")
+        wait = subprocess.run(
+            sandbox + ["bash", "-c", 'touch release && exec "$@"', "preflight",
+                       script, "wait", "preflight", "10"],
+            cwd=cwd, capture_output=True, text=True, timeout=20)
+        if wait.returncode or wait.stdout.splitlines() != ["state=exited", "exit=7", "preflight-ran"]:
+            detail = (wait.stdout + wait.stderr).strip()
+            raise RuntimeError(f"the run did not survive its starting command (wait returned {wait.returncode}: {detail})")
+
+
 def preflight():
     errors = []
+    sandbox_checked = False
     for name in sorted(os.listdir(AGENTS)):
         role = name[len("nashi-"):-len(".md")]
         front, _ = definition(role)
@@ -88,15 +120,12 @@ def preflight():
             errors.append("%s: the harness %s is neither claude nor codex" % (name, harness))
         elif not shutil.which(harness):
             errors.append("%s: the program `%s` is not installed" % (name, harness))
-        elif harness == "codex" and codex_sandbox():
-            done = subprocess.run(["codex", "sandbox", "--", "true"], capture_output=True, text=True, cwd=ROOT, timeout=60)
-            if done.returncode != 0:
-                errors.append(
-                    "%s: Codex's sandbox does not start here (%s). Either let it start (it needs unprivileged user "
-                    "namespaces: on Ubuntu, `sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0`, or an AppArmor "
-                    "profile for bwrap), or decide to run Codex without it by adding the line "
-                    "`NASHI_CODEX_SANDBOX=off` to ~/.nashi.env; the hook .claude/hooks/codex.py then is the only guard."
-                    % (name, (done.stderr or done.stdout).strip().splitlines()[-1:] or ["no output"]))
+        elif harness == "codex" and not sandbox_checked and codex_sandbox():
+            sandbox_checked = True
+            try:
+                check_sandbox_long_run()
+            except (RuntimeError, OSError, subprocess.SubprocessError) as error:
+                errors.append(f"Codex sandbox long-run check failed: {error}")
     for error in errors:
         print("agent-run: " + error)
     return 1 if errors else 0
@@ -183,6 +212,7 @@ def child_env(role):
     """The environment of the session: nothing of a Claude Code session this script may run under."""
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
     env["NASHI_ROLE"] = role
+    env["NASHI_AGENT_SESSION"] = "1"
     return env
 
 
