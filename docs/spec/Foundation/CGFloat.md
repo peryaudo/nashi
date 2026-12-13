@@ -55,7 +55,7 @@ https://developer.apple.com/documentation/swift/double/init(_:)-7ag2w lists amon
 initializers (iOS 2.0), and the `CVarArg` requirements `CGFloat._cVarArgEncoding` and
 `CGFloat._cVarArgAlignment`, cited from the Swift standard library's `VarArgs.swift` (Apple's
 official OSS) because Nashi declares them publicly. `Double.init(_:)` names the compile probe
-`compile_Double_init_CGFloat` (not written yet): it binds `Double.init(_:)` to
+`compile_Double_init_CGFloat`: it binds `Double.init(_:)` to
 `(CGFloat) -> Double` and records `compiles` true, like `compile_init_CGFloat`. [DI] gives the
 declaration `init(_ value: CGFloat)` and availability iOS 2.0, iPadOS 2.0, Mac Catalyst 2.0,
 macOS 10.0, tvOS 9.0, visionOS 1.0, watchOS 1.0, as the entry states. The two `_cVarArg`
@@ -207,18 +207,18 @@ Where Nashi differs from these answers:
 
 ## Probes
 
-252 probes: 203 public and 49 holdout (19.4%). The 49 holdout probes have no golden yet: the oracle
-has not run them, and only an oracle run can write it.
+258 probes: 209 public and 49 holdout (19.0%). `compile_Double_init_CGFloat` has no golden until the
+oracle runs it.
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
-| `compile_*` | 93 | 0 | one per `api-docs` entry with a compile probe; `api-docs` names 94, `compile_Double_init_CGFloat` is still to be written |
+| `compile_*` | 94 | 0 | one per `api-docs` entry with a compile probe |
 | `description_*` | 9 | 4 | `description` and the printing forms |
 | `mirror_*` | 5 | 2 | `customMirror`, `Mirror(reflecting:)`, `dump` |
 | `hash_*` | 7 | 4 | `hashValue`, `hash(into:)`, sets, dictionaries, `AnyHashable` |
 | `type_*` | 6 | 1 | type names, aliases, layout, bit counts |
-| `decode_*` | 14 | 6 | `init(from:)` through `JSONDecoder` |
-| `encode_*` | 8 | 4 | `encode(to:)` through `JSONEncoder` |
+| `decode_*` | 18 | 6 | `init(from:)` through `JSONDecoder` |
+| `encode_*` | 9 | 4 | `encode(to:)` through `JSONEncoder` |
 | `init_*` | 13 | 5 | every initializer and the literals |
 | `native_*` | 3 | 1 | `native` |
 | `constants_*` | 2 | 0 | the static constants |
