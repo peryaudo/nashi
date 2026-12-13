@@ -357,8 +357,10 @@ The overlay's storage and forwarding details are historical implementation detai
 - Cross-system decoding would require supplying a secure and a nonsecure
   archive of the same request to the other system and comparing the decoded
   properties or errors. The wire graphs compare the archives as written.
-- The 19-entry binary archive summary does not show the object table or UID
-  sharing. Record the entries and reference indices for a mutable request with
+- The target shares integral zero and one among numerically equal positional
+  flags and fixed zero values when writing binary archives. To determine the
+  simulator's binary scalar types and UID sharing, record the object table,
+  scalar types, and reference indices for a mutable request with
   `httpMethod = "PUT"` and otherwise default properties at an HTTPS URL.
 - Archive a header set twice with different casing and a header appended more
   than once with different casing. Record the outer dictionary and payload keys.

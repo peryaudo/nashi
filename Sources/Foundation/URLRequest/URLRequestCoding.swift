@@ -76,6 +76,10 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         numbers[value] = object
         return object
     }
+    let writesXML = coder.outputFormat == .xml
+    func boolean(_ value: Bool) -> NSNumber {
+        writesXML ? NSNumber(value: value) : number(value ? 1 : 0)
+    }
     coder.encode(number(2))
     coder.encode(number(9))
     coder.encode(number(hasHTTPProperties ? 22 : 16))
@@ -85,12 +89,12 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
     if state.hasExplicitCachePolicy { flags |= RequestArchiveFlag.explicitCachePolicy }
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
-    let zeroTime = NSNumber(value: 0.0)
+    let zeroTime = writesXML ? NSNumber(value: 0.0) : number(0)
     var properties: [Any?] = [
-        NSNumber(value: true), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        boolean(true), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
-        NSNumber(value: state.httpShouldHandleCookies), number(flags), nil, nil, NSNumber(value: state.allowsCellularAccess),
-        NSNumber(value: false), number(0), zeroTime, zeroTime,
+        boolean(state.httpShouldHandleCookies), number(flags), nil, nil, boolean(state.allowsCellularAccess),
+        boolean(false), number(0), zeroTime, zeroTime,
         number(Int64(bitPattern: UInt64(state.networkServiceType.rawValue))), number(-1)
     ]
     if hasHTTPProperties {
