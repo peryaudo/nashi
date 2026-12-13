@@ -411,16 +411,15 @@ The overlay's storage and forwarding details are historical implementation detai
   payload in both coding modes. The first sequence records `X-Key` with `a,b,c`.
   The second records `x-key` with `a,b,c,d`. The payload wraps each joined value
   in a single-element array.
+- U45. U39 covers a set after one append.
+  `coding_archive_header_case_set_after_appends` sets `X-Key` to `a`, appends `b` as
+  `x-key` and `c` as `X-KEY`, then sets `x-Key` to `d`. The original set, the latest
+  append and the final set each use a different spelling, so the recorded keys tell
+  which one the public dictionary, the outer archive dictionary and the decoded
+  header payload use in both coding modes.
 
 ### Not probed
 
-- U39 covers a set after one append. U41–U44 cover the spelling after further
-  appends. To distinguish whether a later set reuses the most recent spelling
-  or supplies its own, set `X-Key` to `a`, append `b` as `x-key` and `c` as
-  `X-KEY`, then set `x-Key` to `d`. Record the public dictionary, the outer
-  archive dictionary and the decoded header payload in both coding modes. The
-  target uses the final set's spelling once the earlier appends no longer
-  preserve the original set's spelling.
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
   bytes reach a source file only through a golden, and a probe recording them
