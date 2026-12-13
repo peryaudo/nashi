@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/DateComponents/identifier_constant_raw_values",
+  "records": [
+    {
+      "key": "gregorian",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "buddhist",
+      "kind": "value",
+      "value": "buddhist"
+    },
+    {
+      "key": "chinese",
+      "kind": "value",
+      "value": "chinese"
+    },
+    {
+      "key": "coptic",
+      "kind": "value",
+      "value": "coptic"
+    },
+    {
+      "key": "ethiopicAmeteMihret",
+      "kind": "value",
+      "value": "ethiopic"
+    },
+    {
+      "key": "ethiopicAmeteAlem",
+      "kind": "value",
+      "value": "ethiopic-amete-alem"
+    },
+    {
+      "key": "hebrew",
+      "kind": "value",
+      "value": "hebrew"
+    },
+    {
+      "key": "ISO8601",
+      "kind": "value",
+      "value": "iso8601"
+    },
+    {
+      "key": "indian",
+      "kind": "value",
+      "value": "indian"
+    },
+    {
+      "key": "islamic",
+      "kind": "value",
+      "value": "islamic"
+    },
+    {
+      "key": "islamicCivil",
+      "kind": "value",
+      "value": "islamic-civil"
+    },
+    {
+      "key": "japanese",
+      "kind": "value",
+      "value": "japanese"
+    },
+    {
+      "key": "persian",
+      "kind": "value",
+      "value": "persian"
+    },
+    {
+      "key": "republicOfChina",
+      "kind": "value",
+      "value": "roc"
+    },
+    {
+      "key": "islamicTabular",
+      "kind": "value",
+      "value": "islamic-tbla"
+    },
+    {
+      "key": "islamicUmmAlQura",
+      "kind": "value",
+      "value": "islamic-umalqura"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3385612c55b881f7c7e167342cbf5596e92683606f8eade732be39154bca62b0"
+}
