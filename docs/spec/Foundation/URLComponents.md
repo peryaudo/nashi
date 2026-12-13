@@ -608,6 +608,8 @@ The following gaps include the answers from later runs where a public golden now
   `let object = Sub().copy(with: nil) as AnyObject` has zero reference bits on iOS remains
   open. A probe checking the word of that direct result for zero would settle it.
   The target uses a null reference for the direct result, consistent with A28.
+  Public probe `NSURLComponents_subclass_copy_direct_bits_zero` (key `directReferenceBitsAreZero`)
+  now asks this; it awaits the oracle.
 - N10. A program's own subclass of `NSURLComponents` without a copy (`final class Sub:
   NSURLComponents {}`, and a `Sub` with a designated `init(tag:)` that calls `super.init()`):
   what the conversion of its object to `URLComponents` (`s as NSURLComponents as URLComponents`)
@@ -729,7 +731,12 @@ probes and `NSURLComponents_subclass_upcast` (the upcast returns the receiver, s
 The current `NSURLComponents_subclass_copy_class_name` reuses the retired name. It reads
 the class after a conditional cast from `Any`, as described in A33. The companion bits
 probe also examines that conditional cast. The direct reference bits remain open (N9).
-No public probe replaces the conversion probes; N10 stays open.
+Two new public probes, `NSURLComponents_subclass_convert_inherited` and
+`NSURLComponents_subclass_convert_designated`, ask the conversion again under new names; they await
+the oracle, and N10 stays open until they have goldens. U31 now has one compile probe per member
+(`compile_NSURLComponents_<member>`; the `URL:` spelling shares the `url:` probe, since Swift
+imports both as `url:`) and behavior probes `NSURLComponents_members_getters`, `_setters`,
+`_ranges`, `_init_failable` and `_query_items`; all await the oracle.
 
 ## Probes
 

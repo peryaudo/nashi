@@ -55730,7 +55730,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init(string:)",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init_string"
     },
     {
       "name": "NSURLComponents.init(string:encodingInvalidCharacters:)",
@@ -55748,7 +55748,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init(string:encodinginvalidcharacters:)",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init_string_encodingInvalidCharacters"
     },
     {
       "name": "NSURLComponents.init(url:resolvingAgainstBaseURL:)",
@@ -55766,7 +55766,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init(url:resolvingagainstbaseurl:)-3bbte",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init_url_resolvingAgainstBaseURL"
     },
     {
       "name": "NSURLComponents.string",
@@ -55784,7 +55784,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/string",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_string"
     },
     {
       "name": "NSURLComponents.url",
@@ -55802,7 +55802,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/url",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_url"
     },
     {
       "name": "NSURLComponents.url(relativeTo:)",
@@ -55820,7 +55820,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/url(relativeto:)",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_url_relativeTo"
     },
     {
       "name": "NSURLComponents.fragment",
@@ -55838,7 +55838,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/fragment",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_fragment"
     },
     {
       "name": "NSURLComponents.host",
@@ -55856,7 +55856,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/host",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_host"
     },
     {
       "name": "NSURLComponents.encodedHost",
@@ -55874,7 +55874,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/encodedhost",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_encodedHost"
     },
     {
       "name": "NSURLComponents.password",
@@ -55892,7 +55892,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/password",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_password"
     },
     {
       "name": "NSURLComponents.path",
@@ -55910,7 +55910,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/path",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_path"
     },
     {
       "name": "NSURLComponents.port",
@@ -55928,7 +55928,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/port",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_port"
     },
     {
       "name": "NSURLComponents.query",
@@ -55946,7 +55946,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/query",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_query"
     },
     {
       "name": "NSURLComponents.queryItems",
@@ -55964,7 +55964,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/queryitems",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_queryItems"
     },
     {
       "name": "NSURLComponents.scheme",
@@ -55982,7 +55982,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/scheme",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_scheme"
     },
     {
       "name": "NSURLComponents.user",
@@ -56000,7 +56000,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/user",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_user"
     },
     {
       "name": "NSURLComponents.percentEncodedFragment",
@@ -56018,7 +56018,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedfragment",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedFragment"
     },
     {
       "name": "NSURLComponents.percentEncodedHost",
@@ -56045,7 +56045,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedhost",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedHost"
     },
     {
       "name": "NSURLComponents.percentEncodedPassword",
@@ -56063,7 +56063,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedpassword",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedPassword"
     },
     {
       "name": "NSURLComponents.percentEncodedPath",
@@ -56081,7 +56081,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedpath",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedPath"
     },
     {
       "name": "NSURLComponents.percentEncodedQuery",
@@ -56099,7 +56099,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedquery",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedQuery"
     },
     {
       "name": "NSURLComponents.percentEncodedUser",
@@ -56117,7 +56117,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodeduser",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedUser"
     },
     {
       "name": "NSURLComponents.percentEncodedQueryItems",
@@ -56135,7 +56135,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/percentencodedqueryitems",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_percentEncodedQueryItems"
     },
     {
       "name": "NSURLComponents.rangeOfFragment",
@@ -56153,7 +56153,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeoffragment",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfFragment"
     },
     {
       "name": "NSURLComponents.rangeOfHost",
@@ -56171,7 +56171,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofhost",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfHost"
     },
     {
       "name": "NSURLComponents.rangeOfPassword",
@@ -56189,7 +56189,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofpassword",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfPassword"
     },
     {
       "name": "NSURLComponents.rangeOfPath",
@@ -56207,7 +56207,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofpath",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfPath"
     },
     {
       "name": "NSURLComponents.rangeOfPort",
@@ -56225,7 +56225,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofport",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfPort"
     },
     {
       "name": "NSURLComponents.rangeOfQuery",
@@ -56243,7 +56243,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofquery",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfQuery"
     },
     {
       "name": "NSURLComponents.rangeOfScheme",
@@ -56261,7 +56261,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofscheme",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfScheme"
     },
     {
       "name": "NSURLComponents.rangeOfUser",
@@ -56279,7 +56279,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/rangeofuser",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_rangeOfUser"
     },
     {
       "name": "NSURLComponents.init(URL:resolvingAgainstBaseURL:)",
@@ -56297,7 +56297,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init(url:resolvingagainstbaseurl:)-5k5ld",
       "area": "Foundation/URLComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init_url_resolvingAgainstBaseURL"
     },
     {
       "name": "NSURL.init()",
