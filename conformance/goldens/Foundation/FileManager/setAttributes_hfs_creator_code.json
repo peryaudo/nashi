@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_hfs_creator_code",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "present": false,
+        "read": true
+      }
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "present": false,
+        "read": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed3d745addb48805dd9c8250b66f7a6dad2b4526e271185096bd7947980b5286"
+}

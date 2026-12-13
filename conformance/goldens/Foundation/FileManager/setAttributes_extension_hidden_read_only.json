@@ -1,0 +1,42 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_extension_hidden_read_only",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 292
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "code": 513,
+        "description": "You don’t have permission to save the file “f.txt” in the folder “nashi_FM_setAttributes_extension_hidden_read_only”.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSURLKeysOfUnsetValuesKey", "NSUnderlyingError"],
+        "path": "f.txt",
+        "threw": true,
+        "underlyingCode": 13,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "f.txt"
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": false
+      }
+    },
+    {
+      "key": "modeAfter",
+      "kind": "value",
+      "value": 292
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc18e3b473c70c5105ebed27aa47744a2cbbdef5c4b9ba77e30bbfaed74f10e1"
+}

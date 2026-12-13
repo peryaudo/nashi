@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_hfs_code_other",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "present": false,
+        "read": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cf233f6c3ff1e9be09dc4f948a32208a29e3923278e46edfc6caab89f983a73"
+}

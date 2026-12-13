@@ -1,0 +1,34 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_read_only",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 292
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": 1000000000
+      }
+    },
+    {
+      "key": "modeAfter",
+      "kind": "value",
+      "value": 292
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0add2c65b5a1718110980eea15a1b7edf6a0bde795d7711fd6ac3d2022fa7790"
+}

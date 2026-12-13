@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_busy",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "present": false,
+        "read": true
+      }
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": {
+        "present": false,
+        "read": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8c45e3cf816b492b2e0af4e4a9a6e8dfdee78794a667646d394304de1c7532f"
+}

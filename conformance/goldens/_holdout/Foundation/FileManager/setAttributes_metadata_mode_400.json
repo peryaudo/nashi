@@ -1,0 +1,69 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_metadata_mode_400",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "hide",
+      "kind": "value",
+      "value": {
+        "code": 513,
+        "description": "You don’t have permission to save the file “note.md” in the folder “nashi_FM_setAttributes_metadata_mode_400”.",
+        "domain": "NSCocoaErrorDomain",
+        "keys": ["NSFilePath", "NSURL", "NSURLKeysOfUnsetValuesKey", "NSUnderlyingError"],
+        "path": "note.md",
+        "threw": true,
+        "underlyingCode": 13,
+        "underlyingDomain": "NSPOSIXErrorDomain",
+        "url": "note.md"
+      }
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": false
+      }
+    },
+    {
+      "key": "date",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "created",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": 1500000000
+      }
+    },
+    {
+      "key": "show",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f405f5850ddbd7011d4de84b9b8fbf6bc3cb314316c870a198645ea32a98e6f"
+}

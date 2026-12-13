@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_extension_hidden",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": false
+      }
+    },
+    {
+      "key": "hide",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": true
+      }
+    },
+    {
+      "key": "show",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "shown",
+      "kind": "value",
+      "value": {
+        "present": true,
+        "read": true,
+        "value": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e68735c5a9eb48c4738e098731bd7b1e653ac60fed21dd55ce81fcd21661c4"
+}
