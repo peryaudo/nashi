@@ -506,6 +506,17 @@ split the text
   I literals match with a leading `\b` or a trailing `\B` when their base is in
   range.
 
+`range(of:options:range:locale:)` with patterns that are equal as strings
+- Whether a case-insensitive search with a nil locale, starting inside a grapheme, depends
+  on an earlier search for a canonically equivalent pattern with other scalars. The
+  swift-foundation `RegexPatternCache.swift` keys compiled expressions by `String`
+  equality. A class range ending in a precomposed é and one ending in `e` plus U+0301 are
+  equal strings, but Swift Regex in the Linux 6.4.3 toolchain compiles only the first:
+  `range_regex_equivalent_class_range_inside_grapheme` searches the second, the first and
+  the second again, anchored and unanchored. Two orders of two combining marks, each
+  searched before and after the other:
+  `range_regex_equivalent_mark_order_inside_grapheme`.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
   the scalar and with a set that inverts one BMP letter, in all four combinations of
