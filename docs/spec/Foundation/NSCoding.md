@@ -692,6 +692,13 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   back by `(unarchiver as NSCoder).decodeCInt(forKey: "c")` (123), `c.encodeCInt(-7, forKey:
   "n")` read with `decodeInt64(forKey:)` (-7 by D25), `Int64(5)` read with `decodeCInt` (5 by
   D25), and `decodeCInt(forKey: "absent")` (0 by D24), each in a probe of its own.
+  Unspecified: confirm with a probe. No golden records any of these calls. The open answers
+  differ as follows: a build refusal naming the `Int32` methods, as the concrete receivers get
+  (the probe then records nothing and the diagnostic is the answer); a build whose calls give
+  exactly 123, -7, 5 and 0; or a build where some call gives another value or ends the process.
+  For a holdout twin, use other values with the same signs, for example 77, -3 and `Int64(9)`.
+  The carrier's choice until then: through the base type the two methods behave as
+  `encodeInt32(_:forKey:)` and `decodeInt32(forKey:)`.
 
 ### B: bytes
 
@@ -801,6 +808,11 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   supplies. May end the process.
   Observed in `u3_array_count_one`, `u3_array_round_trip`. Integer arrays of lengths one and three
   round-trip. A following object is readable. The double array remains unobserved.
+  Unspecified: confirm with a probe. For `d` with `[1.5, 2.5]` and count 2, the possible
+  answers are both values exactly, values changed by the format, or an ended process (see
+  "Ended the process", U3, for the bound that count 1 and count 3 of `i` give). Record each value
+  as a `Double`, and record whether it equals the input bit for bit. The holdout twin uses
+  values of its own, for example `[-0.25, 1e300]`.
 - U4. `encodeBytes(_:length:)` of `[7, 8, 9]` and `decodeBytes(withReturnedLength:)`: the bytes
   and the length; and `decodeBytes(withMinimumLength: 4)` (iOS 18.4) of the same encoding in a
   second archive: `nil` and `error` by D13, or the bytes. May end the process.
@@ -830,6 +842,13 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   the first call on an unarchiver from `init(forReadingFrom:)` with secure coding left on (the
   string, or a throw: whether the keyless form is allowed under secure coding, S5). Each case in a
   probe of its own. May end the process.
+  Unspecified: confirm with a probe. No golden records the keyless form, and no public probe of
+  the area calls it. The probes record three things for each case: whether the call threw, the
+  domain and code of the throw, and the value as a `String` or `nil`. The first case tells the
+  string apart from `nil` and from a throw. The second separates `nil` with no throw and no
+  `error` from a throw or a recorded `error`, and it records the code. The third tells whether
+  secure coding refuses the keyless form, by a throw, `nil` or an ended process. The holdout twin
+  encodes a string of its own, for example `"q"`.
 
 ### R: round trips of the classes of the earlier areas
 
@@ -927,6 +946,30 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   nested values.
   Observed in `r12_nested_as_numbers`, `r12_nested_classes`. Both typed array readers throw 4864 for
   the nested array, including when NSArray is in the element list.
+  Unspecified: confirm with a probe. The goldens above settle only an `NSArray` element one level
+  deep, read by the array readers. The remaining cases each go in a probe of their own, archived
+  with `archivedData(withRootObject:requiringSecureCoding: true)`. For each case, record whether
+  the reader threw, the domain and code, whether the result is `nil`, and the values the result
+  holds.
+  (a) `[["a": 1]]`, an `NSDictionary` element one level deep, read with
+  `unarchivedArrayOfObjects(ofClasses: [NSDictionary.self, NSString.self, NSNumber.self],
+  from:)`.
+  (b) `[[["a": 1]]]`, an `NSDictionary` two levels deep inside an `NSArray` element, read with
+  `unarchivedArrayOfObjects(ofClasses: [NSArray.self, NSDictionary.self, NSString.self,
+  NSNumber.self], from:)`.
+  (c) `[[[1]]]`, an `NSArray` two levels deep, read with the same class list.
+  (d) `["k": [1]]`, an `NSArray` value one level deep, read with
+  `unarchivedDictionary(keysOfClasses: [NSString.self], objectsOfClasses: [NSArray.self,
+  NSNumber.self], from:)`.
+  (e) `["k": ["j": 1]]`, an `NSDictionary` value one level deep, read with the object classes
+  `[NSDictionary.self, NSString.self, NSNumber.self]`.
+  (f) `["k": [[1]]]` and (g) `["k": ["j": ["i": 1]]]`, two levels deep, read with the same
+  readers.
+  Each case tells apart three answers: the nested containers are refused at every depth (a
+  throw of 4864, as R12 found for arrays); the containers are accepted at one level only; or the
+  containers are accepted at any depth, so the nested values come back. Each holdout twin uses
+  keys and numbers of its own. The carrier's choice until then: the typed readers accept containers
+  to one level only (Y12).
 - R13. An `NSArray` root read with `unarchivedDictionary(ofKeyClass: NSString.self, objectClass:
   NSNumber.self, from:)`: threw or `nil`, domain and code.
   Observed in `r13_array_as_dictionary`, `r13_dictionary_wrong_value`. An array as dictionary throws
@@ -1033,6 +1076,17 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   domain and code) and of a key holding a `Node` (a probe class) under the secure coding of
   `init(forReadingFrom:)` (the node, `nil`, or a throw with domain and code), each in a probe of
   its own.
+  Observed in `f7_top_level_wrong_class`, `f7_top_level_probe_class`, `f7_top_level_classes`,
+  `f7_top_level_forkey`. Reading a number as `NSString` gives `nil` with no throw and no error.
+  The probe class throws 4864, its `init(coder:)` does not run, and `error` is `nil` afterwards. The class-array form returns
+  the `NSData` it was given. `decodeTopLevelObject(forKey:)` of a key that holds a string returns
+  the string `"top"` without a throw.
+  Unspecified: confirm with a probe. Two cases of `decodeTopLevelObject(forKey:)` remain, each
+  under `init(forReadingFrom:)`. (a) A key that is not in the archive: `nil` with no throw and a
+  `nil` `error`, `nil` with a recorded `error`, or a throw with domain and code. (b) A key that
+  holds a `Node`, which the keyless-class form does not name: the node with its value, `nil`, or a
+  throw with domain and code, plus the number of times `Node.init(coder:)` ran (0 or 1).
+  Each holdout twin uses its own key, and its own node value for (b).
   Observed in `f7_top_level_classes`, `f7_top_level_forkey`, `f7_top_level_probe_class`,
   `f7_top_level_wrong_class`. The unchecked string read returns top. A wrong typed leaf gives nil
   and the classes form returns data. A rejected application class throws 4864 before initialization
@@ -1185,6 +1239,13 @@ its own the name of each overridden method called and the type code it receives 
   number and as whether it equals `NSNotFound`) and for `"probe.NoSuchClass"` (`NSNotFound` by
   D12, or another integer). Keyed archives keep no class versions (D12), so the answers of the
   keyed coders tell whether they return a fixed value, the class's version, or `NSNotFound`.
+  Unspecified: confirm with a probe. No golden records `version(forClassName:)`. Each of the
+  three receivers is asked about the two names, `"NSString"` and `"probe.NoSuchClass"`. The answers
+  that separate the cases are these: both names give `NSNotFound` (keyed coders keep no versions);
+  `"NSString"` gives a small integer such as 0 or 1 and the unknown name gives `NSNotFound` (the
+  runtime's class version); both give the same fixed integer; or the process ends (for the
+  `RecordingCoder`, which would make the base default a raise, like Y2). The holdout twins ask
+  about `"NSNumber"` and an unknown name of their own.
 
 ### G: what every class inherits from NSObject
 
@@ -1196,6 +1257,64 @@ its own the name of each overridden method called and the type code it receives 
 - G2. Two archives of the same `NSString` made by two archivers with the same settings: equal
   bytes (`true`) or not (whether archiving is deterministic for one string).
   Observed in `g2_deterministic`. The two archives have equal bytes.
+
+### Y: what the archives of other classes hold, class names and exception names
+
+These items were under "Not probed" (Y10, Y13); Y10a is new. Each needs only public API, so a
+probe can settle it. The `encode(with:)` called here is the `NSCoding` requirement that each class
+conforms to ([Cg]). `PropertyListSerialization` reads an archive as a property list, which
+`Foundation/PropertyList` specifies.
+
+- Y10. The fields of the archives of eight objects, each archived alone in a probe of its own:
+  `NSString(string: "abc")`, `NSMutableString(string: "abc")`, `NSArray(array: [1, "a"])`,
+  `NSDictionary(dictionary: ["k": 1])`, `NSValue(range: NSRange(location: 2, length: 3))`,
+  `NSError(domain: "probe.e", code: 7, userInfo: ["k": "v"])`,
+  `NSNotification(name: Notification.Name("probe.n"), object: nil, userInfo: ["k": 1])` and
+  `NSMeasurement(doubleValue: 1.5, unit: UnitLength.meters)`. Each object is the root of
+  `archivedData(withRootObject:requiringSecureCoding: false)`, read back with
+  `PropertyListSerialization.propertyList(from:options:format:)`. For each archive, record:
+  - the format read;
+  - the sorted keys of the top dictionary, and the values of `$archiver` and `$version`;
+  - the count of `$objects`;
+  - for each element of `$objects`, in order, what kind of value it is. A string, number or data
+    is recorded as its value. A dictionary is recorded as its sorted keys, with each value that is
+    a string, number or data, and with the kind of every other value.
+  Element 0 shows whether there is a `$null` marker. The dictionaries with `$classname` and
+  `$classes` show the class names and their chains. A value that is not of a property-list type
+  (the object references) is recorded only by the word for its kind. The probe records its type
+  name only if that text holds no address. An ended process or a failed read is an answer too.
+  Unspecified: confirm with a probe. No page names any field. The answer is the full set of keys
+  and leaf values each archive holds, so the domain must be recorded whole, one probe per class
+  (`nashi-spec-author.md` R68). Each holdout twin archives an object of the same class with
+  values of its own: other text, other elements, another range, domain and code, name and unit.
+  The carrier's choices until then are UTF-16 bytes for mutable strings, type and storage for
+  values, named fields for errors, notifications and measurements, and indexed keys for
+  collections.
+- Y10a. The calls each of the same eight objects makes from `encode(with:)` on a `RecordingCoder`.
+  The subclass overrides `allowsKeyedCoding` to `true`, and also overrides `encode(_ object: Any?,
+  forKey:)`, `encodeConditionalObject(_:forKey:)`, the keyed `encode` of `Bool`, `Int`, `Int32`,
+  `Int64`, `Float` and `Double`, `encodeBytes(_:length:forKey:)`, `encode(_:)`,
+  `encodeValue(ofObjCType:at:)` and `requiresSecureCoding`, which answers `false`. For each call
+  the log keeps the method, the key and the scalar value. For an object it keeps only which of
+  these it is: `NSString`, `NSNumber`, `NSArray`, `NSDictionary`, `NSData`, other, or `nil`.
+  Unspecified: confirm with a probe. The answers are the logs themselves, compared with the
+  fields of Y10. A coder that is not an `NSKeyedArchiver` may make a class refuse to encode, and
+  then the process ends; record that per class with its bound (`nashi-probe-author.md` R64). The
+  holdout twins use the values of the Y10 twins.
+- Y13. `NSStringFromClass(_:)` ([Names]: the page says only that it returns the name of the
+  class) for `NSObject.self`, a top-level Swift class of the probe, a Swift class nested in
+  another type of the probe, and a class declared with `@objc(ProbeNamed)`. Each answer is
+  recorded as a string. Also record the `rawValue` of `NSExceptionName.invalidArgumentException`
+  and of `NSExceptionName.rangeException` (no page gives their strings, C2).
+  Unspecified: confirm with a probe. The answers that tell the cases apart are these. For
+  `NSObject`, `"NSObject"` or another string. For the top-level class, the module-qualified Swift
+  name (`"<module>.<Class>"`), the bare name, or a mangled name. For the nested class, the dotted
+  path or a mangled name. For the `@objc` class, `"ProbeNamed"` or the Swift name. For the
+  exception names, the Objective-C names the pages use (`NSInvalidArgumentException`,
+  `NSRangeException`) or other text. The probe module's name is part of a Swift answer. A probe
+  records it as the text before the first `.` and also as whether that text equals the module of
+  `String(reflecting:)` of the same class, so that the golden does not depend on the module the
+  oracle's build chose. The holdout twins use other class names.
 
 ## Boundaries and interactions of each symbol
 
@@ -1373,20 +1492,15 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - Y9. A coder passed as a `CVarArg` (formatting with `%@`): the area that takes the format
   members.
 
-- Y10. The public round trips leave most field names and representations inside objects
-  unobserved. Inspect the property-list fields for a mutable string, a range, an error with
-  user info, collections, a notification, a measurement and a Codable scalar and record
-  the calls to a recording coder passed directly to their coding members. Nashi uses UTF-16
-  bytes for mutable strings, type and storage for values, named fields for errors,
-  notifications and measurements, indexed keys for collections and a one-element binary
-  property list for Codable. These are choices for round trips. Interchange with an archive
-  made on another platform is unverified. U2 and U3 inspect keys and results only. Nashi
-  stores the fixed-size bytes for those values on the little-endian targets.
+- Y10. Moved to the items Y10 and Y10a under "Unspecified" (section Y). The carrier's choices
+  are stated there. Interchange with an archive made on another platform stays unverified (Y7).
+  Nashi stores the fixed-size bytes for the U2 and U3 values in the order of the little-endian
+  targets.
 - Y11. Read `systemVersion` on a freshly opened reader and compare it with A1. Nashi uses
-  the writer's 2000. Pending X8, it looks up the runtime class version, returning NSNotFound
-  for an unknown name. Pending P12, C integers through the base type use Int32. Pending U7
-  and the remaining F7 calls, the top-level forms use the corresponding ordinary read,
-  throwing a recorded failure and restoring the earlier error.
+  the writer's 2000. The other choices that were pending here are now items with probes: the
+  class version (X8), C integers through the base type (P12), the keyless top-level read (U7) and
+  the remaining top-level reads (F7). Each item states the carrier's choice or the open
+  answers.
 - Y12. Try reading a class-bearing custom object without an allowed class list on a secure
   reader, and a class rejected on a second read after an allowed first read. Nashi checks
   the list on every read and requires an allowed class for these objects. Change the class
@@ -1394,17 +1508,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   cached class, preserving identity (D8, D19). Repeat a throwing top-level read of an object
   whose initializer reports an error and then returns an instance as in F6. Nashi remembers
   the failure for the reference and throws it again without a second initialization (D1).
-  Try nested dictionaries as array elements to distinguish them from R12. Nashi limits the typed array
-  readers to one level of containers. Try replacing the object table, null marker or a
+  Nested dictionaries and arrays given to the typed readers are now R12 (a) to (g). Try replacing the object table, null marker or a
   reference with a malformed value and record the error text as well as its code. Nashi
   reports corrupt input for malformed references and supplies a diagnostic of its own.
-- Y13. A1 and A2 see nil allowed classes, so they never call `NSStringFromClass(_:)`.
-  Record its result for `NSObject`, a Swift class with an explicit Objective-C name and a
-  top-level Swift class without one. Nashi uses the Objective-C name when supplied and
-  otherwise the module-qualified Swift name [Names]. C2 does not record the raw strings of
-  `invalidArgumentException` and `rangeException`. Read both directly to check the use of
-  the Objective-C exception names `NSInvalidArgumentException` and `NSRangeException`
-  from [KUm] and [KU].
+- Y13. Moved to the item Y13 under "Unspecified" (section Y). The carrier's choice: the
+  `@objc` name when one is given, and otherwise the module-qualified Swift name; the exception
+  names are the Objective-C names the pages use.
 - Y14. Inspect the object table for the bridged dates and data of R9 in both formats,
   then decode a fractional date from XML and dates with extreme or nonfinite intervals
   from binary data. Nashi stores these immutable values as native property-list leaves
@@ -1425,4 +1534,5 @@ declarations live with Formatter in FoundationEssentials. The keyed coders use t
 property-list implementation, including its binary and XML UID support (the adaptations of
 Apple's swift-corelibs-foundation in `CFBinaryPList.swift` and `CFPropertyList*.swift`).
 The carrier's target programs are Coders and Archives. The later area item owns the
-target listing and the outstanding observations in P12, U3, U7, F7 and X8.
+target listing as the line `Foundation/NSCodingListing`. The probes still to come with their
+goldens are those of P12, U3 (doubles), U7, F7 (a, b), R12 (a to g), X8, Y10, Y10a and Y13.
