@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_range_dollar",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "aXb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e874939cd1e92b0daf718148815d6fa3d344e8b64d8e5b51e019f332d455f990"
+}

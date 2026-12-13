@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_template_absent_group",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "617ae2f99ec9363081f2e4fb34783e32f0f96fa6ad1f1ca458dd7003d4e6852c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_template_backslash_dollar",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "$1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517b67988200bbb61c8bfb242c89c83ccdf1645f157d2f83c8c9a37bb79c9ea2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_lookbehind",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "aX cb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7644c775722a8489365ee95c0301bb97cf206278090ec990e5690446547ae14"
+}

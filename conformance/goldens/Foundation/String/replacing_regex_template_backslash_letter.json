@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_template_backslash_letter",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "n\\"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5bf76f04fcd938634ed95a828f89c47c8a0a1b5ff1ec0169323776714da47e"
+}

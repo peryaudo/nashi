@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_range_caret",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "bXa"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "272d0ed6ee13079a6a4b7565dedd24b297ddf383976e37c94aace37d9c45fb74"
+}

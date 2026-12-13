@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_regex_template_two_digit_group",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46f3a51ba91b121c10bb2f17f522f079ea40739eb77669bc1737ed8b6fe0da3"
+}
