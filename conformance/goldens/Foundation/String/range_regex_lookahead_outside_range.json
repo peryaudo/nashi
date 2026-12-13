@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/range_regex_lookahead_outside_range",
+  "records": [
+    {
+      "key": "nil sliceHoldsY positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceHoldsY negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "nil sliceEndsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil sliceEndsAtA negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceHoldsY positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceHoldsY negative",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "en_US sliceEndsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US sliceEndsAtA negative",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a8ccaed47fdab3e61403a934b1137504c358faf225cd72b1bc832d51405f5e4"
+}

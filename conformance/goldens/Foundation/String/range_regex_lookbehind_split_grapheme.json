@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_split_grapheme",
+  "records": [
+    {
+      "key": "nil beforeMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil afterMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil pastDash",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US beforeMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US afterMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US pastDash",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "760d9fd3a965e7ca58504712aeef68c0a7ec4d0bae15c987640cf6093ee5db27"
+}
