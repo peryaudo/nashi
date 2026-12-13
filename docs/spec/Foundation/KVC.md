@@ -366,6 +366,17 @@ Probe names below are relative to `Foundation/KVC`.
   When no typed conversion selector is available, Nashi copies an exact encoding
   match. For point and size, it also copies a foreign struct encoded with two
   double fields and uses zero for foreign structs with other field encodings.
+- S8. Open until the oracle answers: a box holding a bare scalar rather than a struct.
+  `s8_scalar_value_to_point` and `s8_scalar_value_to_size` assign an NSValue of encoding `d`
+  holding 1.5. They record the first component and whether the second kept its old value
+  (9 and 3), and `s8_scalar_value_to_point_y` records y for a box holding -2.5, which tells
+  zero, a copy and the old value apart. `s8_number_value_to_point` and
+  `s8_number_value_to_size` ask the same of `NSNumber(value: 1.5)`.
+- S8. Open until the oracle answers: encodings that name their fields.
+  `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
+  `{Pair="first"d"second"d}`. `s8_named_point_value_to_point` and
+  `s8_named_size_value_to_size` add field names to the destination's own struct name. A copy
+  gives 1.5 and -2, zeroing gives two zeros, and no change keeps (7, 9) or (2, 3).
 - S8. `s8_string_to_pointer`, `s8_string_to_selector` and `s8_string_to_cstring`
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
@@ -666,6 +677,10 @@ stores 10000000000000000000 from a receiver answering `unsignedLongLongValue`.
 `s3_int_string_above_range` stores 9223372036854775807 from "10000000000000000000".
 `s3_float_string` and `s3_double_string` store 2.25 and −0.125 respectively.
 Assigning an NSString to a UInt setter ended the process (see "Ended the process").
+Open until the oracle answers: text a UInt32 cannot hold. `s3_uint32_string_negative`
+assigns "-7" and `s3_uint32_string_above_range` assigns "5000000000" to a property holding 5.
+The stored value tells wrapping (4294967289, 705032704), clamping to UInt32 (0, 4294967295),
+clamping to Int32 (2147483647 above the range) and no change apart.
 
 ### Review verification
 
