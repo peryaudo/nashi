@@ -1510,6 +1510,10 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
   back with the same key does not find it: `decodeInteger(forKey:)` answers 0 and
   `containsValue(forKey:)` `false` for each of the three (`p10_unusual_keys`).
 
+## Holdout coverage
+
+Eight holdout probes were added from the behaviors the holdout did not cover (A6, A10, C1, K2, F10, F12, X3, Y11), each with other inputs than its public probe (R27, R60). They have no golden until the oracle runs; the protected account is under `conformance/goldens/_holdout/`.
+
 ## Not probed
 
 These cases lack direct observations. The inputs that would settle them are named
