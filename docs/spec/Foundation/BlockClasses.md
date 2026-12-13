@@ -30,6 +30,10 @@ Fetched 2026-12-12, one page at a time, more than one second apart.
 | [Osup] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass() |
 | [Bh] | apple-oss-distributions/libclosure, `Block.h` (fetched 2026-12-13): https://github.com/apple-oss-distributions/libclosure/blob/main/Block.h |
 | [msz] | `malloc_size(3)` manual page (fetched 2026-12-13): https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man3/malloc_size.3.html |
+| [LDd] | apple-oss-distributions/libdispatch, `src/data.c` and `src/data.m` (fetched 2026-12-13): https://github.com/apple-oss-distributions/libdispatch/blob/main/src/data.c |
+| [LDh] | apple-oss-distributions/libdispatch, `dispatch/data.h` (fetched 2026-12-13): https://github.com/apple-oss-distributions/libdispatch/blob/main/dispatch/data.h |
+| [DDf] | https://developer.apple.com/documentation/dispatch/dispatch_data_destructor_free |
+| [DDm] | https://developer.apple.com/documentation/dispatch/dispatch_data_destructor_munmap |
 
 [BPT] and [POC] give no concrete class names. [libclosure] and [ABI] identify the
 storage areas by symbol (`_NSConcreteStackBlock`, `_NSConcreteMallocBlock`,
@@ -84,6 +88,12 @@ in the Swift resource directory so clients load that version of the runtime.
   uses it as a stand-in superclass for blocks. It names no concrete block class.
 - D8. `NSStringFromClass` gives a class's name [FcS]. `superclass()` gives the superclass, or
   `nil` for a root class [Osup].
+- D9. `DISPATCH_DATA_DESTRUCTOR_FREE` and `DISPATCH_DATA_DESTRUCTOR_MUNMAP` are public
+  constants of Dispatch for releasing the buffer of a data object [DDf] [DDm]. The header
+  declares each as an exported variable of block type and marks it unavailable in Swift
+  [LDh]. Apple's source initializes them with block literals at file scope, without captures;
+  where Mach is present the `munmap` name is a linker alias of the literal for
+  `vm_deallocate` [LDd].
 
 ## Means of observation
 
@@ -113,6 +123,14 @@ name and `allocated`: whether `malloc_size` of its address is nonzero [msz]. The
 `classObjectAllocated` asks the same of the `NSObject` class object, which is static data. On
 Linux the probe cannot use `malloc_size` and records instead that the address lies in no
 loaded image (`dladdr`).
+
+N13 takes a block that Swift did not build: the value of each constant of D9, which by D4
+is a literal of the global area. The probe finds the exported symbol with `dlsym`, loads
+the pointer in that variable and takes it as `AnyObject`, with no conversion to a Swift
+function type and no `copy` message. `dlsym` is needed only because Swift cannot name the
+constant [LDh]; the object read is the value of the public constant. The probes record
+`found` and the chain, and the copy probe records the chain of the copy and copy identity
+(D6). N13 has public chain probes for both constants and a public copy probe for `FREE`.
 
 ## Unspecified by the sources
 
@@ -247,11 +265,13 @@ The simulator evidence for the pairing differs from row to row.
 |---|---|---|---|
 | `_NSConcreteStackBlock` | `__NSStackBlock__` | `n9_stack_class_lookup` | None. Inferred from the name |
 | `_NSConcreteMallocBlock` | `__NSMallocBlock__` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `allocated` in `n12_heap_storage_capture` and `n12_heap_storage_nocapture` |
-| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | None. Inferred from the name |
+| `_NSConcreteGlobalBlock` | `__NSGlobalBlock__` | `n9_global_class_lookup` | `chain` in `n13_chain_dispatch_destructor_free` and `n13_chain_dispatch_destructor_munmap`, literals of this area by D4 and D9 |
 
 N9 shows that classes of the stack and global names exist under `NSBlock`. It
-does not show which blocks have them. See
-[Pairing of the stack and global names](#pairing-of-the-stack-and-global-names).
+does not show which blocks have them. N13 asks that of a literal of the global
+area, so the global row rests on the goldens of its two chain probes. For the
+stack row there is no such observation. See
+[Pairing of the stack name](#pairing-of-the-stack-name).
 
 Registration uses `NSBlock` as the immediate superclass for all three,
 following the superclass chains above. D4 and D6 identify the storage
@@ -259,8 +279,8 @@ areas by their roles in construction and copying. The simulator records
 the heap name on Swift objects, including the file-scope Swift literal
 before copying in `n8_filescope_literal`. N9 confirms the registered stack
 and global names and ancestry by class lookup. Giving the stack name to the
-stack area and the global name to the global area is Nashi's inference from
-the names. The Linux BlockLiterals test below checks
+stack area is Nashi's inference from the name. The global name goes to the
+global area, the pairing N13 asks the simulator about. The Linux BlockLiterals test below checks
 which registered classes the original Objective-C literals and their copies use. The
 native runtime checks also compare each class address with its storage area. They
 verify that Linux does what the table says, not that the simulator does.
@@ -315,7 +335,7 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
 
-### Pairing of the stack and global names
+### Pairing of the stack name
 
 A Swift program could compare the address of each runtime area with the class
 that `NSClassFromString` returns, for example after `dlsym`. No probe does this,
@@ -326,26 +346,29 @@ declared there. Its appearance in Apple's OSS lets Nashi implement it, but does
 not make it an API a probe may call (PROMPT.md §2.3a).
 
 The public route is to inspect a block that lives in the area. N12 does this for
-the heap. For the stack and global areas, the Swift constructions of N1–N11 have
-produced no block of either name, and the sources name no documented API that
-promises to hand one back. The two pairings therefore have no simulator evidence.
-The inputs that would settle them are the Objective-C literals below: the class
-of an uncopied capturing literal for the stack, and of a file-scope literal for
-the global area (D4).
+the heap and N13 for the global area. No such route is known for the stack. A
+constant cannot live there, the Swift constructions of N1–N11 have produced no
+block of that name, and no documented API found here promises to hand a Swift
+caller an uncopied stack block. A framework method might pass one to a method
+that a subclass overrides, but which method does so is undocumented, and the
+answer would describe that framework's internals. The stack pairing therefore
+has no simulator evidence. The input that would settle it is the class of an
+uncopied Objective-C literal that captures a local variable (D4).
 
 ### Dynamic classes of Objective-C literals
 
 N9 measures class registrations and ancestry. The Swift observations in N1–N5,
-N7, N8 and N10 identify heap objects. To observe the object-to-class
-mapping directly on the simulator, inspect a literal capturing a local variable
-in its defining scope and a file-scope literal without captures, both before
-copying (D4). This observation requires an Objective-C helper compiled with
+N7, N8 and N10 identify heap objects, and N13 reads file-scope literals built by
+libdispatch. To observe the mapping for literals compiled as Objective-C,
+inspect a literal capturing a local variable in its defining scope and a
+file-scope literal without captures, both before copying (D4). This observation
+requires an Objective-C helper compiled with
 `-fblocks -fno-objc-arc`, as in BlockLiterals. A probe cannot carry that
 helper: `harness/oracle-request` takes only `<name>.swift` files as probes.
 A Swift literal does not stand in for the Objective-C one, since both inputs
 of N8 already have the heap class at first inspection. The N9 name lookups are
-therefore the only simulator evidence for the stack and global classes, and it
-covers their names and ancestry. The Linux BlockLiterals test checks the target
+therefore the only simulator evidence for the stack class, and they cover its
+name and ancestry. The Linux BlockLiterals test checks the target
 against the inferred pairing. N11 reads a
 Swift-built block before any copy message, which needs no helper, but it
 is not an Objective-C literal either. Should the oracle
