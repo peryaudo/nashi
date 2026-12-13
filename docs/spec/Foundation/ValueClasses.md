@@ -587,7 +587,12 @@ are in "What the oracle's build refused".
   (no page lists `Comparable`; not probed, a refusal cannot be a probe).
 - K12. Can a caller use `NSTemporaryDirectory()` in a closure of type `() -> String`?
   The golden `compile_func_NSTemporaryDirectory` records `compiled = true`. The closure is
-  never called there. In `f1_write_to_file_atomically_true` the probe appends a directory
+  never called there. In `k12_temporary_directory_slash`, the returned path is nonempty
+  and ends in `/`. In `k12_temporary_directory_url_equal`, constructing a URL with
+  `URL(fileURLWithPath: p, isDirectory: true)` from that path gives a URL equal to
+  `FileManager.default.temporaryDirectory`. Their `path` strings are equal too, and
+  the file manager URL's `absoluteString` ends in `/`.
+  In `f1_write_to_file_atomically_true` the probe appends a directory
   name to the returned path, writes a file there and reads back all five bytes (F1).
 
 ### C: creating data
@@ -1190,7 +1195,7 @@ above. Conformances are with the member that shows them.
 
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
-| `NSTemporaryDirectory()` | K12 | No arguments (path spelling in N22) | F1, F2, C10, X3 |
+| `NSTemporaryDirectory()` | K12 | K12 (nonempty path, trailing slash) | K12 (FileManager), F1, F2, C10, X3 |
 | `NSData.init(bytes:length:)` | C1 | C2, C3 | Q1, B4 |
 | `init(bytesNoCopy:length:)`, `init(bytesNoCopy:length:freeWhenDone:)`, `init(bytesNoCopy:length:deallocator:)` | C4 (`c4_bytes_no_copy_length_4`, `c4_free_when_done_true_4`, `c4_no_copy_sees_change`), C5 | C4 (`c4_bytes_no_copy_length_0`, `c4_free_when_done_true_0`), C5 (0 bytes), K7 | C4 on `NSMutableData` (`c4_bytes_no_copy_length_mutable_append`, `c4_free_when_done_true_mutable_append`, D5), C6, C10 |
 | `NSData.init(data:)` | C7 | C7 (empty) | C7 (bridged source), C10 |
@@ -1321,12 +1326,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   answers the hash of the `NSNumber` of the interval, a choice that fits them. Input: for each of
   the intervals 1, 1.25, 1.75, -1.25, 86400 and 700000000.5, whether the hash of the date equals
   that of `NSNumber(value:)` of the same `Double`; where it does not, the hash itself.
-- N22. The file probes do not record the spelling of the temporary directory. A probe could
-  record `NSTemporaryDirectory().hasSuffix("/")` and whether the directory URL built from
-  that path equals `FileManager.default.temporaryDirectory`. Neither check needs to disclose
-  the host path.
-  Public probes `k12_temporary_directory_slash` and `k12_temporary_directory_url_equal` record
-  both; their goldens settle the answer.
 
 ## Ended the process
 
@@ -1365,8 +1364,8 @@ G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/ValueClasses/`: 183 compile probes
-  (170 named by this area's entries and 13 for shared declarations) and 594 other probes
-  (777 in all). The oracle's first
+  (170 named by this area's entries and 13 for shared declarations) and 596 other probes
+  (779 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
@@ -1386,12 +1385,13 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `f7_url_write_then_read`, whose source did not build: it passed an `NSData` where
   `isEqual(to:)` takes `Data`. With the cast `as Data` written, the oracle's eighth run answered
   it, and it passes on Linux against the toolchain's Foundation. The subsequent oracle run
-  answered `compile_func_NSTemporaryDirectory` (K12). Each non-compile probe's name begins with the
+  answered `compile_func_NSTemporaryDirectory`, and a later run answered both K12 probes
+  of the path and directory URL (formerly N22). Each non-compile probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (`nashi-probe-author.md` R59), except E8 and S9, whose members do not
   build, and the inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
-  section answers: K (18, beside the compile probes, which hold K1 to K6, K12 and the
+  section answers: K (20, beside the compile probes, which hold K1 to K6, K12 and the
   declarations of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
   B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
@@ -1434,7 +1434,7 @@ Not a statement about Apple's behavior.
   [String.temporaryDirectoryPath](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/String+Path.swift),
   the same path [FileManager](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/FileManager/FileManager+Directories.swift)
   uses to construct its temporary directory URL. That implementation supplies the trailing
-  slash on Linux (N22).
+  slash on Linux (K12).
 - `NSMutableData.init(capacity:)` and `init(length:)` are designated initializers, as their
   pages show them (without `convenience`), so a subclass can chain to them; the class therefore
   overrides every initializer of `NSData`, which a subclass of it inherits in turn.
