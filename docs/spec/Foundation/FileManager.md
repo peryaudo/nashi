@@ -1211,3 +1211,8 @@ At `0ba43acbc`, the `filemanager-conform` run of
 `make conform FILTER=Foundation/FileManager` returned `state=exited` and
 `exit=killed` without a target verdict. Both TypeIndex entries matched main
 in key order and values.
+
+At `e19028897`, `harness/long-run wait filemanager-public` reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
+The judge printed only `tools/conform --filter Foundation/FileManager` and
+returned no target verdict.
