@@ -211,7 +211,8 @@ N9 measures class registrations and ancestry. To observe the object-to-class
 mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). The Swift-only probe build would need to link an Objective-C
-helper compiled with `-fblocks -fno-objc-arc`, as in BlockLiterals. For each
+helper compiled with `-fblocks -fno-objc-arc`, as in BlockLiterals. Probes are Swift-only sources (R41), so no probe can
+observe this; it stays open by design and no probe was added for it. For each
 input, walk the class obtained in Objective-C and the Swift dynamic class in
 the callback, then repeat for the copy and record copy identity (D6).
 
