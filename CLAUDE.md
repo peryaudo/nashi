@@ -39,7 +39,7 @@ It reimplements Apple's frameworks from official documentation and oracle observ
 
 - One item = one branch `item/<slug>` = one fresh worktree `.worktrees/<slug>` (`<slug>` is the item id with `/` replaced by `_`). Work and commit only inside it; it is removed when the item ends.
 - Commit by explicit path: subject `[M<n>][<module>] <summary>` of at most 72 characters, blank line, what changed and why. Never `git add -A`, `git add .`, or `git commit -a`.
-- Every tool call returns within four minutes. Long commands are steps of the item's flow (`harness/run-flow`), never of a worker; if a command of yours times out or is moved to the background, do not wait or retry: end with a note.
+- Every tool call returns within four minutes. Run a longer command of your work with `harness/long-run start` and repeated `harness/long-run wait`, and go on in the same session; never end a session to have a command run. Item start, landing and oracle requests are steps of the flow (`harness/run-flow`).
 - Nobody edits goldens, `PASSING.txt`, `STATUS.json` or `quarantine.txt` by hand; implementers never edit probes and never read the holdout.
 - Workers never edit `CLAUDE.md`, `PROMPT.md`, `.claude/`, `harness/`, `tools/`, `Makefile` or `Package.swift`, except in an item whose id is under `harness/`.
 - Agents are launched only as the `nashi-*` types, each with the model and harness its definition names; workers only by `harness/agent-run`, items only by the dispatcher (`tools/dispatch`).

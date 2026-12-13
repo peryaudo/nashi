@@ -250,9 +250,9 @@ Shared rules:
 ### 4.7 No agent waits on a long command
 
 A prompt cache must never expire while an agent waits.
-- Agents run no long command: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds are commands of a flow, run by `harness/run-flow`, which has no context to keep.
-- Workers never wait across a long command: a worker commits and ends before any long step, and a fresh worker starts after it. Implementers iterate with narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). If a command of theirs hits the cap they do not retry it; they end with a note and the flow runs that command itself.
-- For every worker the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s. The supervisor runs a longer command of its own through `harness/long-run`: `start` runs it detached, each `wait` returns within 240 s, repeated until `state=exited`.
+- The flow's own steps are not an agent's: item start with the first build, `land` (with `make check`), `oracle-request`, the nightly, fuzz runs and app builds are commands of a flow, run by `harness/run-flow`, which has no context to keep.
+- A worker keeps its session across a long command of its own work. It runs the command through `harness/long-run`: `start` runs it detached in the item worktree, each `wait` returns within 240 s, repeated until `state=exited`, and the worker goes on in the same session with the result. Because each call returns within the cap, the session's next request comes before its cache expires. Ending a session to have a command run and starting a fresh worker to read the result drops the whole cache and the context, and is never the means (ADR-0143). Implementers still prefer narrow, fast commands (`make build` of their module, `make conform FILTER=<Module>/<Area>`). Only if `harness/long-run` is refused or fails does a worker end with a note naming the command, and the flow runs it.
+- For every agent the hook denies Bash with `run_in_background` and any `timeout` above 240000 ms; the settings cap the Bash timeout at 240 s. `harness/long-run` is how the supervisor and every role that runs builds or tests run a longer command.
 - The planner, the spec author and the reviewer run no builds, tests or oracle requests at all (hook-enforced).
 - A worker starts and steers no item, flow or agent session: `tools/dispatch`, `harness/run-flow` and `harness/agent-run` are denied to it (hook-enforced).
 
