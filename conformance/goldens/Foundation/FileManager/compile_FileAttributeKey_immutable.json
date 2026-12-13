@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeKey_immutable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2b40d681d2016c4ea7ffd42e622d8b11b78cc3d12f96047444d6e71910398d0"
+}

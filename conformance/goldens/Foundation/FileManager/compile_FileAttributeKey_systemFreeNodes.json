@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeKey_systemFreeNodes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8fb1e0a415049202253c5507fdd568a02c5889eb8dfe6aefadbfe331394da5"
+}

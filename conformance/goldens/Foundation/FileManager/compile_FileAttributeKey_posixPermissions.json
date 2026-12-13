@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeKey_posixPermissions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2c8b30a073af01fdc7cbc5fc3377c28659a800185dedae209835e4d61b2484"
+}

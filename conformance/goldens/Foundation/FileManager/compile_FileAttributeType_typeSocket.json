@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeType_typeSocket",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0398791c9270e62d41af36d87e04c103bf336cb7d9f49aae4771b9c6d4773cd"
+}

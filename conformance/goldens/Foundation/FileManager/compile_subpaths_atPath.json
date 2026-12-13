@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_subpaths_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e4e539469977a7b554b21647f9e933dc1a8e9fab88d56f662268a1bd485288"
+}

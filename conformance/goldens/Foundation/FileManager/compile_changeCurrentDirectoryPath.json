@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_changeCurrentDirectoryPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c44b1039dec5fb99f358dc320bf9f84fb89144f09b2e940c1171e04fb924ca4"
+}

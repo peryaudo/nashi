@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeType_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5c922284be557738a307fccdcff565e6a6f1a590e9e6d8da831791b6a136079"
+}

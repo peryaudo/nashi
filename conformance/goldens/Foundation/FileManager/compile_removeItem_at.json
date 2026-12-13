@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_removeItem_at",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92fdb518dcdd652aaed84295b0bfc3b2dd30ba7fbc442533d53dd2fd465a1687"
+}

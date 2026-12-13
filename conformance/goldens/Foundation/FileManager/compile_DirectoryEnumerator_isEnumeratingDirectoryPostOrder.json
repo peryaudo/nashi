@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_DirectoryEnumerator_isEnumeratingDirectoryPostOrder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d86ef08265f69f800fbcdb0524091c288d85beb88fbcfc5a2e54b9382e1a07"
+}

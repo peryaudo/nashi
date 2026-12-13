@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeType_typeCharacterSpecial",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf85491d1782dfa9019356d4f42d8974ed10aa41332a34a7c2eb1ed935247904"
+}

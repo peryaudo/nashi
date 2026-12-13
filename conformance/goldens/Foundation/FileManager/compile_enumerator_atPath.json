@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_enumerator_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d2ef91580a3f29113d443ff8d10237377785f0ac37317da43160287b0f8e23c"
+}

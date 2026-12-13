@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_delegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa4386c1875aa58b9b394f17c3e4d391263ed339223bef2b3f1dfd33a61794ac"
+}

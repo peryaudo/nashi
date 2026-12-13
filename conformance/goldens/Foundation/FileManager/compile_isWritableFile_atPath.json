@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_isWritableFile_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e335cf27507b9a6ef45b59cce75b2522260026b777a1af7615f1e5375513ca3c"
+}

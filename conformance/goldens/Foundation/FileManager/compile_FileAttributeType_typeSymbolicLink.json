@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeType_typeSymbolicLink",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a3cf450ce0f29e3bbc8290b9dfeaadaedbcd4632d6aa8421dfbb8389f5ee78f"
+}

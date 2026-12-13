@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_DirectoryEnumerationOptions_producesRelativePathURLs",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1193b2c21de27344e729560a3348e614ad05674ecf29d4f0cca1a1561c86b1d3"
+}

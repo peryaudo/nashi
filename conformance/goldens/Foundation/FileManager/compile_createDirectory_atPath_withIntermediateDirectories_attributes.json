@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_createDirectory_atPath_withIntermediateDirectories_attributes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4614b55b7d940ac9cc482444575a7392d2ea6c49edc8d8941bcada3f8f465cf4"
+}

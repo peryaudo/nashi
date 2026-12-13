@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_DirectoryEnumerationOptions",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc0c783380e88184c1ad6aa2c1af20a17e34c9f61dbb3ca826d5db2eebcebdb4"
+}

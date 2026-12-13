@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_isReadableFile_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfaf8e7691e7db4d5452fde8be5683ddcfe01e6e6cce4af4e1e0eafc5a0b5b82"
+}

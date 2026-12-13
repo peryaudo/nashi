@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_enumerator_at_includingPropertiesForKeys_options_errorHandler",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a6cd07a0a1442ced4827d478f1995a623cb716b63213e6c4d9ce34b633b5409"
+}

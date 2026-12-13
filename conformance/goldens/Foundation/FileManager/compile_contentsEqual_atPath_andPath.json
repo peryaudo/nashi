@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_contentsEqual_atPath_andPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c02aa1a09a89f0ac2125237bddd04c2eab177a9a276cc7064fb20a2a5deb995"
+}

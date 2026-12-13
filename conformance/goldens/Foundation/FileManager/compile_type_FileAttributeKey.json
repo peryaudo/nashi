@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_FileAttributeKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f080498fd44a6305e05aa6c069d3fd8624b9f4f87b11998c43e2b557eaa26aa9"
+}

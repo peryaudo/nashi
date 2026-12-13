@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_DirectoryEnumerationOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e43b52fc5fe7b3bbb1157334ec2c82206c2b597c9cbdb2e6f2b94f4d408d17e"
+}

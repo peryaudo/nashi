@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_FileAttributeKey",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f30705ed7e22f4c7c7732225ef66e888098876c3a54f7c281aeedef292c4c83d"
+}

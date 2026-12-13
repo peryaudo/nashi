@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_isExecutableFile_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04df22e0f0366d9dc5a0aa9b0858a205423a10ca42c50745628aa04cff56daf3"
+}

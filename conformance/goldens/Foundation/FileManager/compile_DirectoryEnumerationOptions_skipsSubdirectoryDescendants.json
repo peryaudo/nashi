@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_DirectoryEnumerationOptions_skipsSubdirectoryDescendants",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4453e0533e880697ac95940d288bd66792f53530f8eb7390d1e5fcd60d127cd5"
+}

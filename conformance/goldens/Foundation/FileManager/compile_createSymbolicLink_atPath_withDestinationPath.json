@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_createSymbolicLink_atPath_withDestinationPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "906b5b62fd5325bf8d99a4f9cab608cd03019619568abe08dda3221c7b40f022"
+}

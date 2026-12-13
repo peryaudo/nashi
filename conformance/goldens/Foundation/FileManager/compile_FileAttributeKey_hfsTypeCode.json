@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeKey_hfsTypeCode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb741c5135cd8e77d4a1759b6f5d85c4f2bb121a9fc818bc0a0633c4f1f23fe1"
+}

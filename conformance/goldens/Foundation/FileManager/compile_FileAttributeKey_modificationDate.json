@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_FileAttributeKey_modificationDate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77ab6c56fd1e6aaf21e82cd1f85ae373a0f92d06140a9e8b9e6a40a8df1efa1e"
+}

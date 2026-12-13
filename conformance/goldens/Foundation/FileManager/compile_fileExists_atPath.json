@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_fileExists_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f40e2055da3ef262850e4e1ebbb17ffaf5155015e6a7c3ea4962602f8c76e39"
+}

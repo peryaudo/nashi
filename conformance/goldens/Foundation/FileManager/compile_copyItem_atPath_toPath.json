@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_copyItem_atPath_toPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2148e93fb57020e72418764bf1a010d14487ceed7c0b051e53aaee27f6121749"
+}

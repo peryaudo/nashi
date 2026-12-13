@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_isDeletableFile_atPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68df5e58fa08e1070367e3f5134e969db157058f7b881be431a8639b599bc95a"
+}

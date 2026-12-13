@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_type_DirectoryEnumerator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e071b51c53d994571d262faf9092703d61680f37087d07f2e08df36ec807b0d1"
+}
