@@ -438,6 +438,40 @@ class RunFlowTest(Scratch):
         result = self.flow("nightly", {"date": "2026-12-12"})
         self.assertEqual((result["status"], result["reason"]), ("failed", "broken"))
 
+    def test_nightly_truncates_diagnostics_by_utf16_units_and_preserves_the_command_output(self):
+        item = "nightly-2026-12-12"
+        run = Path(self.root, "harness/state/runs", item)
+        for count, first in ((298, "\U0001d11e"), (299, "\udd1e"), (300, "")):
+            with self.subTest(count=count):
+                message = "prefix\U0001d11e" + "x" * count
+                write(Path(self.root, "tools/nightly"), f"#!/bin/sh\necho '{message}' >&2\nexit 1\n", 0o755)
+                expected = {"status": "failed", "item": item, "reason": first + "x" * count}
+                self.assertEqual(self.flow("nightly", {"date": "2026-12-12"}), expected)
+                self.assertEqual(json.loads((run / "result.json").read_text()), expected)
+                self.assertEqual((run / (item + ".out")).read_text(), message + "\n")
+
+    def test_eight_hour_command_limit_and_run_log_read_by_the_profiler(self):
+        driver = Path(self.root, "harness/run-flow")
+        source = driver.read_text()
+        cap = "COMMAND_CAP = 8 * 3600"
+        self.assertEqual(source.count(cap), 1)
+        driver.write_text(source.replace(cap, "COMMAND_CAP = 1"))
+        write(Path(self.root, "tools/nightly"), "#!/bin/sh\necho running\nexec sleep 20\n", 0o755)
+        item = "nightly-2026-12-12"
+        run = Path(self.root, "harness/state/runs", item)
+        write(run / "result.json", '{"status":"clean"}\n')
+        result = self.flow("nightly", {"date": "2026-12-12"}, timeout=10)
+        self.assertEqual(result, {"status": "failed", "item": item, "reason": "running"})
+        self.assertEqual(json.loads((run / "result.json").read_text()), result)
+        self.assertEqual((run / (item + ".out")).read_text(), "running\n")
+        log = run / "log"
+        self.assertRegex(log.read_text(), r" shell end \d+s exit -1 \[\.\] tools/nightly 2026-12-12\n")
+        reader = self.load_script(os.path.join(ROOT, "tools/profiler")).FlowLog(str(log))
+        reader.read({})
+        self.assertEqual(reader.item, item)
+        self.assertEqual([category for _, _, category in reader.tools], ["test"])
+        self.assertEqual(reader.running, {"tools/nightly 2026-12-12": []})
+
     def test_malformed_json_cannot_publish_a_success_or_replace_a_valid_answer(self):
         date = "2026-12-12"
         item = "nightly-" + date
@@ -672,6 +706,17 @@ sys.exit(3)
                 self.assertEqual(result["reason"], "pretool.py is missing or not a regular file")
                 if kind in ("symlink", "fifo"):
                     self.hook.unlink()
+
+    def test_unreadable_hook_is_a_driver_failure_even_when_python_would_exit_two(self):
+        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
+            module = self.load_script("harness/run-flow")
+        driver = module.Driver("fix", ITEM)
+        with patch.object(os, "access", return_value=False) as access, patch.object(subprocess, "run") as run:
+            with self.assertRaises(module.Stuck) as error:
+                driver.shell("step", ".worktrees/Foundation_Demo", "true", "Work", as_implementer=True)
+        self.assertEqual(str(error.exception), "pretool.py is not readable")
+        access.assert_called_once_with(self.hook, os.R_OK)
+        run.assert_not_called()
 
     def test_an_allowed_command_that_changes_a_probe_stops_even_on_failure(self):
         probe = "conformance/probes/Foundation/Demo/p.swift"

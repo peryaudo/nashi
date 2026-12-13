@@ -2,7 +2,7 @@
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
 import re
 
-from flow_common import QUARANTINED, canonical, compact, digest, parse_json
+from flow_common import QUARANTINED, canonical, compact, digest, parse_json, utf16_tail
 
 META = {
     'name': 'fix',
@@ -128,12 +128,12 @@ class Item:
         return self.steps.shell(f"{self.slug}-{self.step}", directory, command, phase,
                                 capture=capture, as_implementer=as_implementer)
 
-    def worker(self, role, task, phase):
-        prompt = f"{task}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
-        return self.steps.agent(role, prompt, phase, f"{role.removeprefix('nashi-')}: {self.item}", WORK)
+    def prompt(self, task):
+        return f"{task}\nMilestone (for commit subjects): M{self.milestone}\nITEM: {self.item}"
 
     def author(self, task, phase):
-        return self.worker("nashi-probe-author", f"{task}\n{QUARANTINED}", phase)
+        return self.steps.agent("nashi-probe-author", self.prompt(f"{task}\n{QUARANTINED}"),
+                                phase, f"probe-author: {self.item}", WORK)
 
     def check_goldens(self, phase):
         return self.run(self.wt, "tools/conform --goldens", phase, True)
@@ -227,10 +227,10 @@ class Item:
             if oracle["exit"] == 6:
                 self.finish("waiting-for-oracle", "the Mac is unreachable")
             if oracle["exit"] not in (0, 1):
-                self.stuck(f"oracle-refused (exit {oracle['exit']}): {oracle['tail'][-300:]}")
+                self.stuck(f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
             committed = self.run(self.wt, f"../../harness/commit-goldens {self.milestone} {area}", phase)
             if not committed or committed["exit"] != 0:
-                tail = committed["tail"][-300:] if committed else "no answer"
+                tail = utf16_tail(committed["tail"]) if committed else "no answer"
                 self.stuck(f"the goldens of {area} could not be committed: {tail}")
             paths.append(oracle_path(oracle))
         if paths:
@@ -247,7 +247,7 @@ class Item:
     def implement(self, task, phase, after_probes=False):
         findings, prompt = [], task
         while True:
-            done = self.worker("nashi-implementer", prompt, phase)
+            done = self.steps.agent("nashi-implementer", self.prompt(prompt), phase, f"implementer: {self.item}", WORK)
             if not isinstance(done, dict) or not isinstance(done.get("summary"), str):
                 self.stuck("the implementer gave no valid answer")
             findings.extend(done.get("probeFindings") or [])
@@ -280,7 +280,7 @@ class Item:
             if not started:
                 self.stuck("harness/item start gave no answer")
             if started["exit"] != 0:
-                self.stuck(f"harness/item start failed (exit {started['exit']}): {started['tail'][-300:]}")
+                self.stuck(f"harness/item start failed (exit {started['exit']}): {utf16_tail(started['tail'])}")
             if not self.run(self.wt, "make build", "Start"):
                 self.stuck("the first build gave no answer")
 
@@ -298,7 +298,7 @@ class Item:
             ran = self.run(self.wt, match[1], "Work")
             if not ran:
                 self.stuck("the run gave no answer")
-            self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or ran["tail"][-1500:])
+            self.planner = dict(item=self.item, exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
         elif not self.args.get("baseline"):
             self.implement(f"Do the item: implement it in the item worktree and commit.\nGoal of the item: {self.goal}", "Work")
 
@@ -307,7 +307,7 @@ class Item:
         if not ran:
             self.stuck(prefix + "the runner gave no answer")
         if ran["exit"] != 0:
-            self.stuck(prefix + f"exit {ran['exit']}: {ran['tail'][-300:]}")
+            self.stuck(prefix + f"exit {ran['exit']}: {utf16_tail(ran['tail'])}")
         return parsed(ran) or {}
 
     def naming_holdout(self, findings):
@@ -412,7 +412,7 @@ class Item:
         ran = self.run(".", f"harness/preland-lints {self.item}", "Land", True)
         land = parsed(ran)
         if land is None or ran.get("output") != ran.get("json"):
-            detail = f"exit {ran['exit']}: {ran['tail'][-300:]}" if ran else "no answer"
+            detail = f"exit {ran['exit']}: {utf16_tail(ran['tail'])}" if ran else "no answer"
             self.stuck(f"harness/preland-lints gave no valid result: {detail}")
         output = text(land.get("output"))
         if output and "\0" in output:
@@ -434,7 +434,7 @@ class Item:
             ran = self.run(".", f"harness/land {self.item}", "Land")
             land = parsed(ran)
             if land is None:
-                self.stuck("harness/land gave no result: " + (ran["tail"][-300:] if ran else "no answer"))
+                self.stuck("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
         elif code != 1 or status not in ("dirty", "conflict") or not valid_paths(land, self.item):
             self.stuck(f"invalid report from harness/preland-lints (exit {code})")
         return ran["exit"], land

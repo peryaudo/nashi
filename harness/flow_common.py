@@ -6,7 +6,15 @@ QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout 
 
 
 def compact(value):
-    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    line = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    # A diagnostic cut between two surrogate halves must still be valid UTF-8 JSON.
+    return line.encode("utf-8", "backslashreplace").decode("utf-8")
+
+
+def utf16_tail(value, limit=300):
+    """The previous driver counted UTF-16 code units when shortening diagnostics."""
+    data = value[-limit:].encode("utf-16-le", "surrogatepass")
+    return data[-2 * limit:].decode("utf-16-le", "surrogatepass")
 
 
 def unique_keys(pairs):
@@ -40,7 +48,7 @@ def utf16_order(value):
 
 def canonical(findings):
     """The canonical text of harness/review-findings.md: keys in UTF-16 order, no spaces, no \\u escapes."""
-    return json.dumps(utf16_order(findings), separators=(",", ":"), ensure_ascii=False)
+    return compact(utf16_order(findings))
 
 
 def digest(text):

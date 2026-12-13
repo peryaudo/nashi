@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-from flow_common import QUARANTINED
+from flow_common import QUARANTINED, utf16_tail
 
 META = {
     'name': 'area',
@@ -24,7 +24,7 @@ def flow(args, steps):
     steps.phase("Start")
     started = run("start", ".", f"harness/item start {item}", "Start")
     if not started or started["exit"] != 0:
-        return result("stuck", "harness/item start failed: " + (started["tail"][-300:] if started else "no answer"))
+        return result("stuck", "harness/item start failed: " + (utf16_tail(started["tail"]) if started else "no answer"))
 
     def write_area():
         extra = " This is a baseline area: write nothing under Sources/." if baseline else ""
@@ -49,11 +49,11 @@ def flow(args, steps):
     if oracle["exit"] == 6:
         return result("waiting-for-oracle", "the Mac is unreachable")
     if oracle["exit"] not in (0, 1):
-        return result("stuck", f"oracle-refused (exit {oracle['exit']}): {oracle['tail'][-300:]}")
+        return result("stuck", f"oracle-refused (exit {oracle['exit']}): {utf16_tail(oracle['tail'])}")
     # A parked branch may predate the commit script. Run the root checkout's.
     committed = run("goldens", wt, f"../../harness/commit-goldens {milestone} {item}", "Oracle")
     if not committed or committed["exit"] != 0:
-        tail = committed["tail"][-300:] if committed else "no answer"
+        tail = utf16_tail(committed["tail"]) if committed else "no answer"
         return result("stuck", f"the goldens could not be committed: {tail}")
     check = run("check", wt, "tools/conform --goldens", "Oracle")
     return steps.workflow("fix", dict(follow, initial=dict(oracle=oracle, check=check)))

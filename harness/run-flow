@@ -12,7 +12,6 @@ import re
 import runpy
 import shutil
 import signal
-import stat
 import subprocess
 import sys
 import time
@@ -21,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from flow_common import compact, parse_json
+from flow_common import compact, parse_json, utf16_tail
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
@@ -55,7 +54,7 @@ class Driver:
 
     def log(self, text):
         stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
-        with (self.run_dir / "log").open("a", encoding="utf-8") as log:
+        with (self.run_dir / "log").open("a", encoding="utf-8", errors="backslashreplace") as log:
             log.write(f"{stamp} {text}\n")
 
     def stop(self, signum, frame):
@@ -78,7 +77,7 @@ class Driver:
             if deleted and ran.returncode == 1:
                 return ""
             if ran.returncode:
-                why = ran.stderr.decode(errors="replace").strip()[-200:]
+                why = utf16_tail(ran.stderr.decode(errors="replace").strip(), 200)
                 raise Stuck(f"git {' '.join(args)} failed in the item worktree: {why}")
             return ran.stdout.decode(errors="surrogateescape")
 
@@ -124,7 +123,7 @@ class Driver:
                 del self.children[child]
             if child.returncode:
                 code = child.returncode if child.returncode > 0 else "null"
-                why = err.decode(errors="replace")[-2000:].strip().split("\n")[-1]
+                why = utf16_tail(err.decode(errors="replace"), 2000).strip().split("\n")[-1]
                 reason = f"exit {code}: {why}"
             else:
                 try:
@@ -147,6 +146,9 @@ class Driver:
         hook = ROOT / ".claude/hooks/pretool.py"
         if not regular(hook):
             raise Stuck("pretool.py is missing or not a regular file")
+        # Python also exits 2 when it cannot read the script. That is no hook verdict.
+        if not os.access(hook, os.R_OK):
+            raise Stuck("pretool.py is not readable")
         cwd = ROOT / directory
         event = dict(hook_event_name="PreToolUse", agent_type="nashi-implementer", cwd=str(cwd),
                      tool_name="Bash", tool_input={"command": command})
@@ -161,7 +163,7 @@ class Driver:
         if checked.returncode < 0:
             raise Stuck(f"pretool.py failed: {signal.Signals(-checked.returncode).name}")
         if checked.returncode:
-            raise Stuck(f"pretool.py failed (exit {checked.returncode}): {checked.stderr.strip()[-300:]}")
+            raise Stuck(f"pretool.py failed (exit {checked.returncode}): {utf16_tail(checked.stderr.strip())}")
         before = self.protected_state()
         ran = self.command(name, directory, command, capture, True)
         self.check_protected(before)

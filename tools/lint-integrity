@@ -395,6 +395,7 @@ def check_flows(errors, root):
         source = regular_text(root, path)
         try:
             tree = ast.parse(source, path)
+            compile(tree, path, "exec")
         except SyntaxError as error:
             raise CannotCheck("%s: invalid Python: %s" % (path, error))
         if path != "harness/flow_common.py" and sum(isinstance(n, ast.FunctionDef) and n.name == "flow"
@@ -405,12 +406,12 @@ def check_flows(errors, root):
 
 def check_flow_source(errors, path, source, tree):
     # Only pure helpers and driver steps are available to the decision code.
-    if re.search(r"""\bmodel['"]?\s*[:=]|claude-(fable|opus|sonnet|haiku)|\bgpt-""", source, re.I):
+    if re.search(r"""\bmodel(?:['"]\s*\]?)?\s*[:=]|claude-(fable|opus|sonnet|haiku)|\bgpt-""", source, re.I):
         errors.append("%s: flows name no model; a role's model is in its agent definition (§4)" % path)
     forbidden = {"open", "input", "print", "exec", "eval", "globals", "locals", "getattr",
                  "setattr", "vars", "breakpoint", "help", "os", "sys", "subprocess", "pathlib", "io",
                  "system", "popen", "read_text", "read_bytes", "write_text", "write_bytes", "run_dir",
-                 "protected_state", "log"}
+                 "protected_state", "log", "env", "children"}
     clocks = {"time", "datetime", "now", "today", "monotonic", "perf_counter", "random", "secrets", "urandom"}
     for expr in ast.walk(tree):
         where = "%s:%s" % (path, getattr(expr, "lineno", 0))
@@ -428,8 +429,6 @@ def check_flow_source(errors, path, source, tree):
             name = getattr(expr.func, "attr", getattr(expr.func, "id", None))
             if name in ("worker", "agent"):
                 role = expr.args[0] if expr.args else None
-                if name == "agent" and isinstance(role, ast.Name) and role.id == "role":
-                    continue  # worker forwards the role checked at its call sites.
                 if not isinstance(role, ast.Constant) or role.value not in REQUIRED_MODELS:
                     errors.append("%s: agent type %s is not one of the roles" % (where, ast.unparse(expr)[:90]))
 
@@ -438,9 +437,10 @@ def check_flow_source(errors, path, source, tree):
 NODE_CALL = re.compile(
     r"""(?:^[ \t]*[@+\-]*[ \t]*|\#![^\n]*?[/\s]|(?:[;|]|&&|\$\()\s*|=[ \t]*|"""
     r"""\b(?:exec|env|sudo|shell|command|time|xargs|if|then|else|while|do)\s+|\bcommand\s+-v\s+|"""
+    r"""['"]command['"]\s*:\s*|\benv\s+-S\s+|"""
     r"""\b\w+=\S+\s+|[\[(]\s*['"]|['"](?:[\w./+\-]+/)?env['"]\s*,\s*['"]|"""
     r"""['"`](?=(?:[\w./+\-]+/)?node(?:js)?\s))"""
-    r"""(?:[\w./+\-]+/)?node(?:js)?(?=[\s'";&|)`]|$)""", re.M)
+    r"""['"]?(?:[\w./+\-]+/)?node(?:js)?(?=[\s'";&|)`<>]|$)""", re.M)
 
 
 def check_no_javascript(errors, root):
@@ -472,8 +472,10 @@ def check_no_javascript(errors, root):
                 elif os.path.islink(path):
                     raise CannotCheck("%s is a link" % relative)
                 elif name in dirs:
-                    if relative == "harness/state" or name == "__pycache__":
+                    if relative == "harness/state":
                         dirs.remove(name)
+                elif os.path.basename(base) == "__pycache__" and name.endswith(".pyc") and os.path.isfile(path):
+                    continue
                 else:
                     inspect(relative)
 
@@ -951,6 +953,7 @@ class SelfTest(unittest.TestCase):
         for i, bad in enumerate(("import os", "from pathlib import Path", "import subprocess as p",
                                  "import random", "from time import time", "import datetime", "open('f')",
                                  "exec('')", "__import__('os')", "steps.agent('bad')", "self.worker('bad')",
+                                 "role = 'bad'; steps.agent(role)", "steps.env.get('HOME')", "options['model'] = 'x'",
                                  "steps.agent('nashi-reviewer', model='x')", "options = {'model': 'x'}",
                                  "choice = 'gpt-something'", "choice = 'claude-opus'")):
             path = paths[i % len(paths)]
@@ -965,19 +968,24 @@ class SelfTest(unittest.TestCase):
         errors = []
         check_flows(errors, self.root)
         self.assertEqual(errors, ["harness/flows: the flows must be exactly %s" % FLOWS])
-        self.write(paths[0], "def flow(")
-        self.assertIn("invalid Python", self.refuses(check_flows))
+        for invalid in ("def flow(", good + "return 1"):
+            self.write(paths[0], invalid)
+            self.assertIn("invalid Python", self.refuses(check_flows))
 
     def test_no_javascript_or_node_calls_in_the_loop(self):
         runtime = "no" + "de"
         files = {"harness/.hidden/old.JS": "", "tools/code.mjs": "", ".claude/test.cjs": "",
+                 "tools/__pycache__/old.js": "",
                  "harness/script": "#!/usr/bin/env " + runtime,
+                 "harness/quoted": 'exec "/usr/bin/' + runtime + '" script',
+                 "tools/quoted": "env -S '" + runtime + " -e test'",
                  "tools/script": 'subprocess.run(["' + runtime + '", script])',
                  "tools/env": 'subprocess.run(["/usr/bin/env", "' + runtime + '", script])',
                  "harness/check": "if " + runtime + " script; then exit 1; fi",
                  "harness/with-env": "MODE=check " + runtime + " script",
                  ".claude/agents/old.md": "Run `" + runtime + " script`.",
                  ".claude/config.json": '{"command": "/usr/bin/' + runtime + ' script"}',
+                 ".claude/bare.json": '{"command": "' + runtime + '"}',
                  ".claude/hooks/check": 'os.system("' + runtime + ' script")',
                  "tools/nested/test": "true && /usr/bin/" + runtime + " script",
                  "Makefile": "all:\n\t@" + runtime + " script"}
