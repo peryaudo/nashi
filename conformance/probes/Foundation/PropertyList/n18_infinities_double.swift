@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // N18: [inf, inf] Double as [Any] in the binary format: one object in the table or several (the whole output).
-// SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
 

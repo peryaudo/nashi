@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // N17: UTF-16 XML without a byte-order mark, bytes 20 00 FF FE 41 00: the value read, or the error.
-// SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
 

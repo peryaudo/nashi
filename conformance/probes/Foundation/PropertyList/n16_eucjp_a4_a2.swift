@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // N16: an XML input declaring EUC-JP with string bytes 0xA4, 0xA2: the string read, or the error.
-// SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
 

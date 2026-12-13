@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // N17: UTF-16 XML without a byte-order mark, no leading space, little endian: the value read, or the error.
-// SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
 

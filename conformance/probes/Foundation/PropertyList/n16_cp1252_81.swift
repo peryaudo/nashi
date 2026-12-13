@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
 // N16: an XML input declaring cp1252 with string bytes 0x81: the string read, or the error.
-// SPDX-License-Identifier: Apache-2.0
 import Foundation
 import ProbeKit
 
