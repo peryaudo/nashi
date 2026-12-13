@@ -900,3 +900,10 @@ read permission. Reuse the pinned-item permission retry for creation-date
 reads and restore the original mode afterward.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-saturation`
+
+Clamp finite and infinite creation dates to the inferred signed nanosecond
+range, matching the rounded readbacks in FileManager memo U36 and U38.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

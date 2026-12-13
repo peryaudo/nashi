@@ -245,15 +245,10 @@ private let extensionHiddenAttribute = "user.nashi.extension-hidden"
 
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
     let seconds = date.timeIntervalSince1970
-    let storedSeconds: TimeInterval
-    // The FileManager oracle records whole seconds at the signed nanosecond limits.
-    if seconds.isNaN {
-        storedSeconds = 0
-    } else if seconds.isInfinite {
-        storedSeconds = (Double(seconds.sign == .minus ? Int64.min : Int64.max) / 1_000_000_000).rounded()
-    } else {
-        storedSeconds = seconds
-    }
+    // The oracle readbacks in U36 and U38 suggest a signed nanosecond range.
+    let minimum = Double(Int64.min) / 1_000_000_000
+    let maximum = Double(Int64.max) / 1_000_000_000
+    let storedSeconds = seconds.isNaN ? 0 : min(max(seconds, minimum), maximum)
     let value = Data(String(storedSeconds).utf8)
     try creationDateAttribute.withCString { key in
         try value.withUnsafeBytes { bytes in

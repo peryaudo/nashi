@@ -634,14 +634,22 @@ Creation dates
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
   `setAttributes_creation_date_positive_infinity` and `setAttributes_creation_date_negative_infinity`.
-- U37. `setAttributes_extension_hidden_unset_keys` records an error with
-  `NSURLKeysOfUnsetValuesKey` present and `names` equal to `["NSURLHasHiddenExtensionKey"]`
-  (the golden of the earlier probe source, which normalized the payload before recording).
-  The probe now records separately whether the value casts to `[String]`, `[URLResourceKey]`,
-  `String` or `URLResourceKey`, and takes `names` from the string-array cast; it uses no
-  `URLResourceKey` member outside the API inventory. The cast results await the next oracle run.
+- U37. `setAttributes_extension_hidden_unset_keys` records one unset key,
+  `NSURLHasHiddenExtensionKey`. The payload casts to both `[String]` and
+  `[URLResourceKey]`. Both scalar casts return false. The Linux implementation
+  stores the names as strings. Its Swift `URLResourceKey` struct has no Objective-C
+  bridging, so the resource-key array cast differs.
+- U38. The `setAttributes_creation_date_within_upper_limit` and
+  `setAttributes_creation_date_within_lower_limit` writes succeed and read back as
+  ±9,223,372,036 seconds after rounding. The corresponding `beyond` probes and
+  `setAttributes_creation_date_far_future` and `setAttributes_creation_date_far_past`
+  also succeed and read back as ±9,223,372,037 seconds after rounding.
 
 ## Not probed
+
+- The exact fractional creation-date bounds in U38. The target uses the inferred
+  signed 64-bit nanosecond range around 1970. A probe that writes fractional
+  seconds near each endpoint and records the unrounded readback would test it.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
@@ -729,3 +737,7 @@ reported `Foundation/FileManager: public 287/292 PASS (5 FAIL)`. After the metad
 implementation changes, the flow ran `make conform FILTER=Foundation/FileManager`
 against the Nashi target build. It exited 0 and reported
 `Foundation/FileManager: public 292/292 PASS`.
+
+After the U37 and U38 goldens were added, the worker's build and conformance
+runs ended with `harness/long-run` reporting `exit=killed`. They printed no
+target verdict.
