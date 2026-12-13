@@ -316,7 +316,10 @@ golden of that text; each is repaired under its id.
   entries had public compile probes whose goldens matched the probe IDs and source hashes
   and contained a single `compiles: true` record. A diff at `768f3b175` against the passing
   revision was empty for the API index, UUID public probes and goldens, target area list,
-  Nashi sources, and vendored swift-foundation.
+  Nashi sources, and vendored swift-foundation. At `da943a6cf`, those inputs still
+  matched `8b91788bf`, and all 47 current documentation entries still had matching
+  public compile goldens. The target rerun ended with `state=exited` and `exit=killed`
+  before reporting a judge verdict.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
