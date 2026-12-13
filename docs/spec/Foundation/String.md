@@ -755,7 +755,9 @@ With the next public combination probes and the Swiss French grouping correction
 the same command exited 0 and reported **901/901 PASS** on the Nashi target.
 
 With the receiver, range and locale changes in Y7–Y9, the same command
-exited 0 and reported **908/908 PASS** on the Nashi target.
+exited 0 and reported **908/908 PASS** on the Nashi target. After the plane 1
+letter exclusions, split-surrogate bounds and protocol non-lossy ASCII changes
+(Y5, Y10–Y11), it exited 0 with **922/922 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member

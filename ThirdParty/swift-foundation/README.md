@@ -992,3 +992,5 @@ Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.sw
 Route protocol calls to the existing Core Foundation encoding hook for non-lossy ASCII.
 Concrete String retains the scalar conversion in FoundationEssentials. The receiver-specific
 behavior is recorded by `data_non_lossy_ascii_receivers` (Foundation/String).
+
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.
