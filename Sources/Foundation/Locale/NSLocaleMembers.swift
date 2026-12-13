@@ -116,12 +116,22 @@ extension NSLocale {
 
     // Information about the locale.
     public var localeIdentifier: String { locale.identifier }
+    private var explicitLanguageComponents: Locale.Language.Components {
+        let identifier = identifierForLanguageComponents
+        var components = Locale.Language.Components(identifier: Self.canonicalLanguageIdentifier(from: identifier))
+        if components.script == nil {
+            let original = Locale.Language.Components(identifier: identifier)
+            components.script = original.omittingDefaultScript.script
+        }
+        return components
+    }
+
     public var languageIdentifier: String {
         let identifier = identifierForLanguageComponents
         let base = identifier.prefix { $0 != "@" && $0 != "." }
         let language: Locale.Language.Components
         if base.contains("_") {
-            language = Locale.Language.Components(identifier: Self.canonicalLanguageIdentifier(from: identifier))
+            language = explicitLanguageComponents
         } else {
             language = locale.language._components.omittingDefaultScript
         }
@@ -132,8 +142,7 @@ extension NSLocale {
     public var regionCode: String? { locale.region?.identifier }
     public var languageCode: String { locale.language.languageCode?.identifier ?? "" }
     public var scriptCode: String? {
-        Locale.Language(identifier: Self.canonicalLanguageIdentifier(from: identifierForLanguageComponents))
-            ._components.script?.identifier
+        explicitLanguageComponents.script?.identifier
     }
     public var variantCode: String? { locale.variant?.identifier }
     public var exemplarCharacterSet: CharacterSet { locale.exemplarCharacterSet ?? CharacterSet() }

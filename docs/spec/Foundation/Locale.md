@@ -429,10 +429,12 @@ All probe names in this section are under `Foundation/Locale`.
   `uz_Arab_AF`, and `zh_Hant`, respectively, with each script also returned by
   `scriptCode`. It records `en-US` and a nil
   script code for `en_Latn_US` and `en_US_POSIX`. The target derives the script
-  code from the initializer input when available, before locale canonicalization
-  can remove the script. For the language identifier, it uses legacy language
-  canonicalization for underscore forms and omits the region's inferred script
-  for hyphenated forms. The separator comparison below remains unprobed.
+  code from the initializer input when available. It keeps the legacy language
+  canonicalizer's script and restores an explicit script that canonicalization
+  removed if that script differs from the inferred default for the language and
+  region. The language identifier uses those components for underscore forms
+  and omits the inferred default script for hyphenated forms. The separator
+  comparison below remains unprobed.
 - U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
   zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
   empty identifier for empty components. The US region override on British English
