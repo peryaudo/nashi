@@ -950,7 +950,7 @@ The `filemanager` and `filemanager-conform` reruns each printed only the
 suite. Both TypeIndex entries were previously verified against main in key
 order and values, and the target area listing was confirmed.
 
-At branch head `61ed60bc5`, `make conform FILTER=Foundation/FileManager`
-printed `tools/conform --filter Foundation/FileManager` before `harness/long-run`
-reported `state=exited` and `exit=killed`. Verification of the current public
-suite remains blocked by the harness exit.
+At branch heads `61ed60bc5` and `5aa73c2fc`,
+`make conform FILTER=Foundation/FileManager` printed only the `tools/conform`
+invocation before `harness/long-run` reported `state=exited` and `exit=killed`.
+The judge printed no verdict for the current public suite.
