@@ -98,7 +98,7 @@ def report(root, module, tally, verdicts_path):
     targets = set(judge.parse_target_areas(coverage.decoded(data, judge.TARGET_AREAS)))
     why_not_passing, verdicts = coverage.load_verdicts(root, verdicts_path)
     public = set(coverage.public_probes(root))
-    calls, _ = coverage.find_traps(root)
+    calls, _ = coverage.find_traps(root, required=True)
     trapped = {name for _, _, name in calls}
 
     owners, entries = index_symbols(symbols)

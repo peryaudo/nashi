@@ -28,6 +28,7 @@ class UsageCoverage(unittest.TestCase):
         self.put("conformance/PASSING.txt", PROBE + "\n")
         self.put(TARGETS, "# Areas\nKit/Main\n")
         self.docs(symbol("Value", "struct"))
+        (self.root / "Sources").mkdir()
 
     def put(self, path, text):
         path = self.root / path
@@ -203,6 +204,24 @@ sys.exit(module["main"]())
         self.put(self.tally, '{"version":1,"apps":[{"name":"One","types":{},"members":{}},'
                  '{"name":"one","types":{},"members":{}}]}')
         self.assertIn("repeats app", self.cli(status=3))
+
+    def test_missing_source_tree_cannot_establish_the_absence_of_traps(self):
+        self.usage({"Value": 1})
+        self.assertTrue(self.cli("--complete")["complete"])
+        (self.root / "Sources").rmdir()
+        self.assertEqual(self.cli("--complete", status=3), "api-usage coverage: Sources is missing\n")
+
+    def test_bare_global_function_checks_all_current_signatures(self):
+        self.docs(symbol("Make(_:)", "function"),
+                  symbol("Make(value:)", "function", area="Kit/Other"),
+                  symbol("Make(old:)", "function", deprecated=True, compileProbe=None))
+        self.usage({"Make": 1})
+        result = self.cli("--complete", status=1)
+        self.assertEqual(result["unimplemented"], [dict(name="Make", count=1, kind="types", gaps=[
+            dict(area="Kit/Other", reason=f"area is not listed in {TARGETS}"),
+        ])])
+        self.put(TARGETS, "Kit/Main\nKit/Other\n")
+        self.assertTrue(self.cli("--complete")["complete"])
 
     def test_target_file_rejects_missing_malformed_and_duplicate_inputs(self):
         self.usage({"Value": 1})

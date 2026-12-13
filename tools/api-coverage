@@ -230,7 +230,7 @@ def load_verdicts(root, path):
     return why, path
 
 
-def source_files(root, top):
+def source_files(root, top, *, required=False):
     """The regular files below Sources/<top...>, as tuples of path components, sorted. A symbolic
     link or anything else that is neither a directory nor a regular file is an error."""
     found = []
@@ -258,6 +258,8 @@ def source_files(root, top):
     try:
         mode = os.lstat(os.path.join(root, *top)).st_mode
     except FileNotFoundError:
+        if required:
+            raise Unusable("%s is missing" % "/".join(top))
         return found
     except OSError as error:
         raise Unusable("%s cannot be examined: %s" % ("/".join(top), error.strerror))
@@ -270,11 +272,11 @@ def source_files(root, top):
     return found
 
 
-def find_traps(root):
+def find_traps(root, *, required=False):
     """(calls, mentions) of the trap under Sources/: a call is (path, line, the text of its one
     string literal), a mention is (path, line) of the word used in any other way."""
     calls, mentions = [], []
-    for parts in source_files(root, ("Sources",)):
+    for parts in source_files(root, ("Sources",), required=required):
         path = "/".join(parts)
         data = read(root, parts, path)
         if data is None:
