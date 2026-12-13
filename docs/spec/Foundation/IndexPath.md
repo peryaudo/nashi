@@ -255,6 +255,25 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `ns_archive_negative_singleton`.
 - U41. `description` and `debugDescription` of `[-1]` and `[Int.min, Int.max]`: signed decimals,
   unsigned ones or another form. Probe `ns_description_signed_indexes`.
+- U42. `hash` where a large first index and a large last index reach the same shifted bits:
+  paths of two, three and seven nodes with zeros between, for the first and last indexes
+  `(1 << 28, 1)`, `(3 << 28, 1)`, `(-1, -1)`, `(Int.max, Int.max)` and `(1 << 40, 1 << 10)`, each
+  alone and together. Probe `ns_hash_endpoint_overlap`.
+- U43. `isEqual`, `==` and `hash` between a base instance and a subclass instance of `[1, 2]` and
+  `[8192, -1]`, in both directions. Probe `ns_subclass_equality_and_hash`.
+- U44. A coder without keyed coding: the type encodings and values `encode(with:)` passes to it
+  for `[]`, `[5]`, `[1, 2]` and `[-1, 8192, 3]`, and what `init(coder:)` returns from a matching
+  reader. Probes `ns_coder_unkeyed_encode`, `ns_coder_unkeyed_decode`.
+- U45. Range subscript set on paths of fewer than three nodes: inserting two or three nodes at
+  `1..<1` and replacing `1..<2` with two or three on `[1, 2]`; other length changes on `[]`,
+  `[5]` and `[1, 2]`. Probes `range_set_pair_insert`, `range_set_pair_replace_tail`,
+  `range_set_short_paths`.
+- U46. `===` between separate initializations of equal paths of five through nine small indexes,
+  which locates the identity cutoff between the four- and ten-node samples of U35. Probe
+  `ns_identity_middle_lengths`.
+- U47. Secure and nonsecure archiving, and reading back, of a subclass that inherits a
+  `supportsSecureCoding` override from an intermediate subclass. Probe
+  `ns_subclass_archive_inherited_secure`.
 
 ## Not probed
 
@@ -272,16 +291,6 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
-- C6. Vary large first and last indexes together to distinguish how their contributions
-  combine when their shifted fields overlap. Compare equal base and subclass instances.
-- C8. Construct a custom unkeyed coder that records the type encodings and values passed by
-  `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
-- C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
-  These cases extend the range replacement coverage of U8.
-- C10. Compare separately constructed equal paths of five through nine small indexes to
-  locate the identity cutoff between the four- and ten-node samples of U35.
-- C11. Archive a subclass that inherits an override of `supportsSecureCoding` from an
-  intermediate subclass. Try both secure and nonsecure writes and read the resulting archives.
 
 ## Oracle answers
 
@@ -423,7 +432,7 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
   both sides of the selected range in the three-node oracle sample (U8). The setter
-  retains the vendored behavior for the unprobed two-node cases (C9).
+  retains the vendored behavior for the two-node cases that await the oracle (U45).
 - `NSIndexPath` owns an immutable copy of its indexes. Its comparison uses the unsigned bit
   representation of each index to match U20. The open comparison method uses Objective-C
   dispatch with the vendored `ComparisonResult` enum so base-typed calls reach subclass
