@@ -525,6 +525,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Answers from the follow-up oracle run
 
+- E5–E6. For the malformed patterns in `e5_error_description_open_paren` and
+  `e5_error_description_lone_star`, the localized failure reason gives the pattern
+  in curly double quotes. The error description includes that text and the original
+  user info. The integer and fractional values in `e6_invalid_value_integer` and
+  `e6_invalid_value_double` appear without quotes or digit grouping in the
+  localized description, localized failure reason and error description.
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
   `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
@@ -553,6 +559,11 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_partial`).
 
 ## Not probed
+
+- E6. Numeric invalid-value rendering beyond the recorded integer and fraction.
+  Nashi uses its ordinary error-value rendering. Values such as a boxed Boolean,
+  a large unsigned integer, NaN, and both infinities would settle their spelling
+  and whether the value appears in the localized text.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:

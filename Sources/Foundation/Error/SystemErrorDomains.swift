@@ -170,11 +170,22 @@ internal enum SystemErrorDomains {
         guard var texts = cocoaTexts[code] else {
             return nil
         }
-        // NSRegularExpression.md, E1.
-        if code == 2048, let invalid = userInfo["NSInvalidValue"] as? String {
-            let text = "The value “\(invalid)” is invalid."
-            texts.description = text
-            texts.failureReason = text
+        // NSRegularExpression.md, E1, E5 and E6.
+        if code == 2048, let invalid = userInfo["NSInvalidValue"] {
+            let rendered: String?
+            switch invalid {
+            case let string as String:
+                rendered = "“\(string)”"
+            case is NSNumber, is any BinaryInteger, is any BinaryFloatingPoint:
+                rendered = ErrorText.of(invalid)
+            default:
+                rendered = nil
+            }
+            if let rendered {
+                let text = "The value \(rendered) is invalid."
+                texts.description = text
+                texts.failureReason = text
+            }
         }
         switch key {
         case NSLocalizedDescriptionKey: return texts.description
