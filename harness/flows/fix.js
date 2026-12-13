@@ -173,8 +173,16 @@ async function implement(task, phase, afterProbes = false) {
 
 if (!args.started) {
   phase('Start')
-  const started = await run('.', `bash -c 'cd "$(harness/item start ${id})" && make build'`, 'Start')
-  if (!started) return result('stuck', 'the first build gave no answer')
+  // Check stdout separately from diagnostics before the runner combines them.
+  const start = `worktree=$(harness/item start ${id}) || { code=$?; echo "$worktree"; exit "$code"; }; ` +
+    `[[ -n "$worktree" ]] || { echo "no worktree printed"; exit 1; }; ` +
+    `[[ "$worktree" == "$PWD/${wt}" && ! -L "$worktree" && -f "$worktree/.git" ]] || { echo "expected worktree ${wt}"; exit 1; }`
+  const started = await run('.', start, 'Start')
+  if (!started) return result('stuck', 'harness/item start gave no answer')
+  if (started.exit !== 0) return result('stuck', `harness/item start failed (exit ${started.exit}): ${started.tail.slice(-300)}`)
+  // A build failure in the started worktree is for the implementer to fix.
+  const built = await run(wt, 'make build', 'Start')
+  if (!built) return result('stuck', 'the first build gave no answer')
 }
 
 // A standalone fix can resume a parked branch with probes still awaiting goldens.

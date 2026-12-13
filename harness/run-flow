@@ -57,7 +57,11 @@ class Stuck extends Error {}
 // The item branch's own changes of protected paths: {path: blob id, or "" for a deleted file}.
 function protectedState() {
   const wt = path.join(ROOT, '.worktrees', slug)
-  if (name === 'nightly' || !fs.existsSync(wt)) return null
+  // Without the linked worktree's .git file, git -C can find the root checkout instead.
+  if (!fs.lstatSync(wt, { throwIfNoEntry: false })?.isDirectory() ||
+      !fs.lstatSync(path.join(wt, '.git'), { throwIfNoEntry: false })?.isFile()) {
+    throw new Stuck(`missing item worktree: .worktrees/${slug}`)
+  }
   const git = (...argv) => {
     const ran = spawnSync('git', ['-C', wt, ...argv], { encoding: 'utf8', maxBuffer: 1 << 28 })
     if (ran.status !== 0) throw new Stuck(`git ${argv.join(' ')} failed in the item worktree: ${String(ran.stderr).trim().slice(-200)}`)
@@ -65,12 +69,12 @@ function protectedState() {
   }
   const guarded = file => PROTECTED.test(file) || (!item.startsWith('harness/') && RULES.test(file))
   const state = {}
-  for (const file of git('diff', '--name-only', '-z', 'main...HEAD').split('\0').filter(Boolean)) {
+  for (const file of git('diff', '--no-renames', '--name-only', '-z', 'main...HEAD').split('\0').filter(Boolean)) {
     if (!guarded(file)) continue
     const blob = spawnSync('git', ['-C', wt, 'rev-parse', '-q', '--verify', `HEAD:${file}`], { encoding: 'utf8' })
     state[file] = blob.status === 0 ? blob.stdout.trim() : ''
   }
-  for (const line of git('status', '--porcelain', '-z', '--untracked-files=all').split('\0').filter(Boolean)) {
+  for (const line of git('status', '--no-renames', '--porcelain', '-z', '--untracked-files=all').split('\0').filter(Boolean)) {
     const file = line.slice(3)
     if (guarded(file)) state[file] = 'uncommitted'
   }
@@ -79,7 +83,6 @@ function protectedState() {
 
 function checkProtected(before) {
   const after = protectedState()
-  if (!after) throw new Stuck('the item worktree disappeared during an implementer step')
   const changed = Object.keys({ ...before, ...after }).filter(file => before[file] !== after[file])
   if (changed.length) throw new Stuck(`the implementer changed paths it may not change: ${changed.slice(0, 5).join(', ')}`)
 }
@@ -106,7 +109,7 @@ function agentRun(role, task, schema) {
 async function agent(task, opts) {
   const role = String((opts && opts.agentType) || '').replace(/^nashi-/, '')
   if (!/^[a-z][a-z-]*$/.test(role)) throw new Stuck(`a flow step names no role: ${opts && opts.agentType}`)
-  const before = role === 'implementer' ? protectedState() : null
+  const before = role === 'implementer' && name !== 'nightly' ? protectedState() : null
   const started = Date.now()
   note(`agent ${role} start`)
   const { answer, reason } = await agentRun(role, task, opts && opts.schema)
@@ -134,7 +137,6 @@ async function shell(step) {
   }
   if (checked.status !== 0) throw new Stuck(`pretool.py failed (exit ${checked.status}): ${checked.stderr.trim().slice(-300)}`)
   const before = protectedState()
-  if (!before) throw new Stuck('no item worktree for the capped command')
   const ran = await runShell(step)
   checkProtected(before)
   return ran
@@ -166,8 +168,9 @@ function runShell({ name: step, dir, command, asImplementer, capture }) {
       note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
       resolve({ exit, json, tail: lines.slice(-20).join('\n'), ...(capture ? { output } : {}) })
     }
-    child.on('error', error => { fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`); done(-1) })
-    child.on('close', code => done(code === null ? -1 : code))
+    // A failed spawn emits close after error. Finish and close the output only once.
+    child.on('error', error => fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`))
+    child.on('close', code => done(code === null || code < 0 ? -1 : code))
   })
 }
 

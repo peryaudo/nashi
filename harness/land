@@ -45,10 +45,14 @@ def main():
         print(json.dumps(answer))
         return 0 if status == "merged" else 1
 
+    def changed_paths(*args):
+        paths = git(wt, "diff", "--no-renames", "--name-only", "-z", *args).stdout
+        return [path for path in paths.split("\0") if path]
+
     def rebase():
         if git(wt, "rebase", "main", check=False).returncode == 0:
             return None
-        paths = git(wt, "diff", "--name-only", "--diff-filter=U").stdout.split()
+        paths = changed_paths("--diff-filter=U")
         git(wt, "rebase", "--abort", check=False)
         return {"paths": paths, "protected": any(PROTECTED.match(path) for path in paths)}
 
@@ -70,7 +74,7 @@ def main():
     conflict = rebase()
     if conflict:
         return end("conflict", **conflict)
-    changed = git(wt, "diff", "--name-only", "main...HEAD").stdout.split()
+    changed = changed_paths("main...HEAD")
     backlog = git(root, "cat-file", "blob", "refs/heads/main:BACKLOG.md").stdout
     kinds = re.findall(r"^- \[.\] (\S+) %s( |$)" % re.escape(item), backlog, re.M)
     if any(JUDGES.match(path) for path in changed) and not (item.startswith("harness/") and [kind for kind, _ in kinds] == ["fix"]):

@@ -55,8 +55,11 @@ wt = os.path.join(root, ".worktrees", item.replace("/", "_"))
 if role == "implementer":
     path = os.path.join(wt, how.get("write", "Sources/demo.txt"))
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "a") as f:
-        f.write("x\n")
+    if "move" in how:
+        subprocess.run(["git", "-C", wt, "mv", "--", how["move"], path], check=True)
+    else:
+        with open(path, "a") as f:
+            f.write("x\n")
     if not how.get("uncommitted"):
         subprocess.run(["git", "-C", wt, "add", "--", path], check=True)
         subprocess.run(["git", "-C", wt, "commit", "-q", "-m", "implement"], check=True)
@@ -329,6 +332,52 @@ class RunFlowTest(Scratch):
                 self.assertEqual(git(self.root, "log", "--oneline", "main").count("\n"), 1)
                 subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
 
+    def check_probe_move(self, uncommitted):
+        probe = "conformance/probes/Foundation/Demo/p.swift"
+        git(self.root, "config", "diff.renames", "true")
+        git(self.root, "config", "status.renames", "true")
+        self.scenario({"implementer": {"move": probe, "uncommitted": uncommitted}})
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the implementer changed paths it may not change: " + probe))
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer"])
+        self.assertEqual(git(self.root, "show", "main:" + probe), "// probe\n")
+
+    def test_an_implementer_that_moves_a_probe_away_ends_the_run_stuck(self):
+        self.check_probe_move(uncommitted=False)
+
+    def test_a_staged_move_of_a_probe_is_caught_before_review(self):
+        self.check_probe_move(uncommitted=True)
+
+    def test_an_implementer_step_requires_a_worktree_even_after_start(self):
+        # Enter fix.js as the area flow does, after the initial check succeeded.
+        initial = {"oracle": {"output": '{"id":"job"}'}, "check": {"exit": 0}}
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        wt.parent.mkdir()
+        for kind in ("missing", "file", "fifo", "symlink", "directory without .git"):
+            with self.subTest(kind=kind):
+                if kind == "file":
+                    wt.touch()
+                elif kind == "fifo":
+                    os.mkfifo(wt)
+                elif kind == "symlink":
+                    wt.symlink_to(self.root)
+                elif kind == "directory without .git":
+                    wt.mkdir()
+                result = self.flow("fix", dict(ARGS, kind="area", started=True, initial=initial))
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", "missing item worktree: .worktrees/Foundation_Demo"))
+                self.assertEqual(self.calls(), [])
+                if kind in ("file", "fifo", "symlink"):
+                    wt.unlink()
+
+    def test_missing_worktree_at_the_goldens_check_returns_one_failure(self):
+        result = self.flow("fix", dict(ARGS, started=True))
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertTrue(result["reason"].startswith("tools/conform --goldens failed (exit -1):\n"
+                                                   "run-flow: the command could not be started: "), result)
+        self.assertEqual(self.calls(), [])
+
     def test_an_item_under_harness_may_change_a_tool_but_no_probe(self):
         args = dict(ARGS, id="harness/demo")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n- [ ] fix harness/demo -- repair the tool\n")
@@ -391,6 +440,37 @@ exit 1
             ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, env=scratch_env(),
                                  capture_output=True, text=True, timeout=60)
             self.assertEqual(ran.returncode, 2, argv)
+
+
+class FixStartTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.builds = Path(self.root, "harness/state/runs/Foundation_Demo/builds")
+        write(Path(self.root, "Makefile"), 'build:\n\t@pwd >> "$$NASHI_RUN_DIR/builds"\n\t@false\ncheck:\n\ttrue\n')
+        git(self.root, "commit", "-q", "-m", "record failed builds", "--", "Makefile")
+
+    def assert_start_stopped(self, script, reason):
+        write(Path(self.root, "harness/item"), "#!/bin/sh\n" + script + "\n", 0o755)
+        result = self.flow("fix", ARGS)
+        self.assertFalse(self.builds.exists(), "make build ran despite a failed start")
+        self.assertEqual((result["status"], result["reason"]), ("stuck", reason))
+        self.assertEqual(self.calls(), [])
+
+    def test_failed_start_never_builds_in_the_root(self):
+        self.assert_start_stopped("echo 'cannot create worktree' >&2\nexit 17",
+                                  "harness/item start failed (exit 17): cannot create worktree")
+
+    def test_no_worktree_printed_even_on_success_stops_before_build(self):
+        self.assert_start_stopped("exit 0", "harness/item start failed (exit 1): no worktree printed")
+
+    def test_start_printing_the_root_is_refused(self):
+        self.assert_start_stopped("pwd", "harness/item start failed (exit 1): expected worktree .worktrees/Foundation_Demo")
+
+    def test_failed_first_build_in_the_worktree_still_goes_on(self):
+        result = self.flow("fix", ARGS)
+        self.assertEqual(self.builds.read_text().splitlines(), [os.path.join(self.root, ".worktrees/Foundation_Demo")])
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
+        self.assertEqual(result["status"], "landed", result)
 
 
 class CappedCommandTest(Scratch):
@@ -647,6 +727,14 @@ class LandingTest(Scratch):
             clock.sleep.side_effect = sleep
             code = land.main()
         return code, json.loads(out.getvalue())
+
+    def test_a_product_item_moving_a_judge_away_is_refused(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        git(wt, "config", "diff.renames", "true")
+        git(wt, "mv", "--", "tools/conform", "tools/elsewhere")
+        git(wt, "commit", "-q", "-m", "move judge", "--", "tools/conform", "tools/elsewhere")
+        code, result = self.land()
+        self.assertEqual((code, result["status"], result.get("paths")), (1, "judge-changed", ["tools/conform"]))
 
     def test_planner_can_commit_during_wait_and_item_rebases_onto_it(self):
         commits = []
