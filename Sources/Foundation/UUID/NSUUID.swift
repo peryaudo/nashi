@@ -34,10 +34,13 @@ open class NSUUID: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     @objc(initWithUUIDString:)
-    public convenience init?(uuidString string: String) {
+    public init?(uuidString string: String) {
+        guard let value = UUID(uuidString: string) else { return nil }
+        storage = value
+        super.init()
         // X5 records that the inherited string initializer returns nil for a subclass.
-        guard Self.self == NSUUID.self, let value = UUID(uuidString: string) else { return nil }
-        self.init(value: value)
+        guard type(of: self) == NSUUID.self else { return nil }
+        selectConcreteClass()
     }
 
     private static func value(at bytes: UnsafePointer<UInt8>) -> UUID {
