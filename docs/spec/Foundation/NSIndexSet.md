@@ -1012,23 +1012,29 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-On 2026-12-12, after the oracle recorded the first 35 coding probes and the
-quarantined `s6_concurrent_indexes` was discarded ("Not stable"),
-`make conform FILTER=Foundation/NSIndexSet` reported 290/318 PASS (28 FAIL)
-against the Nashi target. [Known gaps](../../known-gaps.md) lists all 28 for
-`Foundation/NSIndexSetCoding`.
+After the oracle recorded all 52 coding probes and the probe author
+discarded the quarantined `s6_concurrent_indexes` (see [Not stable](#not-stable)),
+the flow's
+`harness/limited make conform FILTER=Foundation/NSIndexSet` reported
+290/335 PASS (45 FAIL) on the Nashi target. [Known gaps](../../known-gaps.md)
+lists the 18 value mismatches and 27 build failures for `Foundation/NSIndexSetCoding`.
 
 - Seven new probes pass. For both classes, the keyed logs for one and two
   ranges and the single-range archive match. The mutable R11 round trip also passes.
 - R1, R5, R6. The target wrote empty data for the empty set, used keyed calls
   even for an unkeyed coder and archived the two-range bytes as a standalone
-  data element. The simulator results are [below](#archive-fields-and-malformed-records-observed).
-- R7–R9. All 14 decoder probes failed to compile. The target declared
-  `failWithError(_:)` in an `NSCoder` extension that prevented the recording
-  coder from overriding it. These results give no target decoder observations.
+  data element. The two wide R5 inputs reached the keyed calls as full-width
+  integers. The simulator results are [below](#archive-fields-and-malformed-records-observed).
+- R5, R7–R9. The target declares `failWithError(_:)` in an `NSCoder`
+  extension that prevents the recording decoder from overriding it.
+  All 27 decoder probes failed to compile, including both R5 cases that
+  supply zero and set an error on the same request. These runs give no
+  target decoder observations.
 - R10. The difference started before archiving. The target enumerated (-3, 5)
   where the simulator enumerates (61, 3). The counts after decoding are 6
-  and 4 respectively, then 7 and 5 after `add(2)`.
+  and 4 respectively, then 7 and 5 after `add(2)`. Adding (-6, 9) to {8}
+  or {70} on the target gave count 10 and enumerated (-6, 9) followed by
+  the original singleton in each case.
 
 `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
 `NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
