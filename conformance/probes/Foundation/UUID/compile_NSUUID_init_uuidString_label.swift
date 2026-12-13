@@ -5,6 +5,7 @@ import ProbeKit
 
 func probe_Foundation_UUID_compile_NSUUID_init_uuidString_label(_ r: Recorder) {
     let o: NSUUID? = NSUUID(uuidString: "E621E1F8-C36C-495A-93FC-0C247A3E6E5F")
-    _ = o
+    let g: (String) -> NSUUID? = NSUUID.init(uuidString:)
+    _ = (o, g)
     r.record("compiles", true)
 }
