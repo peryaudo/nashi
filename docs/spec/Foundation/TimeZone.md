@@ -482,6 +482,9 @@ Only what the cited goldens record (R70); everything else is open above.
   (`unarchive_known_name_data_omitted`).
 - U40. The reference initializer returns a zero reference bit pattern for both `Int.min`
   and `Int.min + 1` (`nstz_seconds_int_min`, `nstz_seconds_int_min_neighbor`).
+- U41. In `nstz_seconds_subclass_type`, initializing the subclass gives the same
+  concrete type as the call on `NSTimeZone`. The result is neither `NSTimeZone` itself
+  nor the caller's subclass or any of its descendants.
 
 ## On the target
 
@@ -490,13 +493,12 @@ Only what the cited goldens record (R70); everything else is open above.
   for other locales and identifiers. The returned data version is the ICU version.
 - `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
   from the target zoneinfo files, and its secure coding preserves the local-zone
-  archive representation.
+  archive representation. Fixed-offset reference objects archive under the public
+  `NSTimeZone` class name (`archive_offset_zone`).
 - `NSTimeZone(forSecondsFromGMT:)` keeps the nonfailable Swift declaration. Its allocating
   entry point returns a zero reference for offsets outside ±64800 seconds, including
-  `Int.min` (U37, U40). Valid offsets use the value initializer and the receiver's metatype.
-  A subclass of `NSTimeZone` that adds no member cannot name this initializer on the target:
-  the build of `nstz_seconds_subclass_type` rejects the call, accepting only `init(coder:)`,
-  so no subclass metatype reaches that path from Swift source (U41).
+  `Int.min` (U37, U40). Valid offsets use the value initializer and allocate a concrete
+  fixed-offset class shared by base and inherited calls (U41).
   `TimeZone(secondsFromGMT:)` has its own precondition for `Int.min` as recorded above.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.

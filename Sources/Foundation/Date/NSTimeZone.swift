@@ -14,6 +14,8 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
     open class var supportsSecureCoding: Bool { true }
     internal let value: TimeZone
 
+    // Keep convenience initializer inheritance available across module boundaries.
+    @usableFromInline
     internal init(_ value: TimeZone) {
         self.value = value
         super.init()
@@ -110,16 +112,7 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
         guard seconds != .min, let value = TimeZone(secondsFromGMT: seconds) else {
             return unsafeBitCast(nil as NSTimeZone?, to: NSTimeZone.self)
         }
-        return allocateFixedOffsetZone(value)
-    }
-
-    // Use the convenience initializer's metatype so inheriting subclasses still allocate themselves.
-    @_silgen_name("_NashiNSTimeZoneAllocateFixedOffsetZone")
-    private static func allocateFixedOffsetZone(_ value: TimeZone) -> NSTimeZone
-
-    @_silgen_name("_NashiNSTimeZoneAllocateFixedOffsetZone")
-    private convenience init(fixedOffset value: TimeZone) {
-        self.init(value)
+        return NSFixedOffsetTimeZone(value)
     }
 
     open class var knownTimeZoneNames: [String] {
@@ -195,6 +188,9 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
         self
     }
 }
+
+// Concrete storage for the offset initializer (TimeZone memo, U41).
+internal final class NSFixedOffsetTimeZone: NSTimeZone, @unchecked Sendable {}
 
 // The local-zone archive carries its identity entirely in the class record (U12).
 @objc(NSLocalTimeZone)

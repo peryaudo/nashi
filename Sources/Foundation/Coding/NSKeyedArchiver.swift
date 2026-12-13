@@ -161,6 +161,8 @@ open class NSKeyedArchiver: NSCoder {
         if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
         // Foundation/UUID, C2. The concrete UUID uses its public superclass in archives.
         if cls == ConcreteUUID.self { return NSUUID.self }
+        // Foundation/TimeZone, archive_offset_zone.
+        if cls == NSFixedOffsetTimeZone.self { return NSTimeZone.self }
         switch String(cString: class_getName(cls)) {
         case "_NashiUTF16String": return NSString.self
         case "_NashiSet", "_NashiSingleObjectSet": return NSSet.self
