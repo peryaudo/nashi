@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/TimeZone/datecomponents_description_zero_offset_calendar",
+  "records": [
+    {
+      "key": "seconds0.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "seconds0.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT (0) year: 2024 "
+    },
+    {
+      "key": "static.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "static.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT (0) year: 2024 "
+    },
+    {
+      "key": "gmt.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "gmt.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT (0) year: 2024 "
+    },
+    {
+      "key": "utc.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "utc.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT year: 2024 "
+    },
+    {
+      "key": "gmtPlus0.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "gmtPlus0.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT year: 2024 "
+    },
+    {
+      "key": "abbreviation.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 year: 2024 "
+    },
+    {
+      "key": "abbreviation.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_US_POSIX time zone: GMT (0) firstWeekday: 1 minDaysInFirstWeek: 1 timeZone: GMT (0) year: 2024 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec8137c21f741f223754f4e8e2de8cbd7315cd67a648383ec4c22503bedc1bee"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/TimeZone/alt_components_zone_text",
+  "records": [
+    {
+      "key": "abbreviationUTC.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: GMT firstWeekday: 2 minDaysInFirstWeek: 4 month: 3 day: 9 "
+    },
+    {
+      "key": "abbreviationUTC.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: Asia/Kolkata firstWeekday: 2 minDaysInFirstWeek: 4 timeZone: Asia/Kolkata month: 3 day: 9 "
+    },
+    {
+      "key": "gmtMinus0.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: GMT firstWeekday: 2 minDaysInFirstWeek: 4 month: 3 day: 9 "
+    },
+    {
+      "key": "gmtMinus0.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: Asia/Kolkata firstWeekday: 2 minDaysInFirstWeek: 4 timeZone: Asia/Kolkata month: 3 day: 9 "
+    },
+    {
+      "key": "secondsNegativeZero.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: GMT (0) firstWeekday: 2 minDaysInFirstWeek: 4 month: 3 day: 9 "
+    },
+    {
+      "key": "secondsNegativeZero.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: Asia/Kolkata firstWeekday: 2 minDaysInFirstWeek: 4 timeZone: Asia/Kolkata month: 3 day: 9 "
+    },
+    {
+      "key": "foundationStatic.withoutTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: GMT (0) firstWeekday: 2 minDaysInFirstWeek: 4 month: 3 day: 9 "
+    },
+    {
+      "key": "foundationStatic.withTimeZone",
+      "kind": "value",
+      "value": "calendar: gregorian (gregorian) locale: en_GB time zone: Asia/Kolkata firstWeekday: 2 minDaysInFirstWeek: 4 timeZone: Asia/Kolkata month: 3 day: 9 "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47cba26f4f0c1eb42697cadf216f1fad4b53037f499b847a47ee66033d1a55d3"
+}
