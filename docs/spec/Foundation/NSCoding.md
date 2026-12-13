@@ -23,10 +23,10 @@ under "Unspecified" also cite public goldens. Coder error numbers there refer to
 `NSCocoaErrorDomain` unless a different domain is named. Where a documented statement and
 a golden disagree, the golden decides (PROMPT.md §3), and the statement says so.
 
-This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
-`Package.swift` and the area is not listed in `conformance/TARGET_AREAS.txt` (PROMPT.md §6.3), so
-the unit is this memo, the `api-docs` entries, the probes, and their goldens, and nothing under
-`Sources/` at baseline. The subsequent carrier is described at the end of this memo.
+This is a baseline area (PROMPT.md §7.6). The unit covers this memo, the `api-docs` entries,
+the probes and their goldens. Until `Foundation/NSCodingListing` adds the area to
+`conformance/TARGET_AREAS.txt`, Linux judges these probes against the official toolchain's
+Foundation (PROMPT.md §6.3). Changes to the coders under `Sources/` cannot affect this baseline.
 
 The reference pages say which coding methods a subclass must override, what a keyed unarchiver
 returns for a missing key, which numeric coercions it allows and which raise, that secure coding
@@ -441,14 +441,13 @@ statement about Apple's behavior.
   is asked of objects of the probe's own classes and of `NSMutableString` and `NSMutableArray` only;
   the identity of decoded immutable strings and numbers is not recorded, except where an item asks
   for it by name.
-- **The probe's own classes.** A probe that needs a class of its own declares a `final class`
-  that inherits from `NSObject` and adopts `NSSecureCoding` (with `static var
-  supportsSecureCoding: Bool { true }`) or only `NSCoding`, as the item says, whose
-  `init?(coder:)` and `encode(with:)` use only the documented coder methods. Its name in an
-  archive contains the name of the module it was built in, which differs between the two
-  platforms: a probe never records the name under which such a class is archived, nor any
-  `$classname` of it, and where an archive must carry a fixed name for it, the item sets one
-  with the instance method `setClassName(_:for:)` of its archiver.
+- **The probe's own classes.** Custom coding classes generally inherit from `NSObject` and
+  adopt `NSSecureCoding` or `NSCoding`. Y15 exercises subclasses that inherit their coding
+  methods. The Swift module name can differ between platforms. Y13 checks it against
+  `String(reflecting:)` for the top-level class and replaces the module token in the nested
+  name. Where an archive needs a fixed name, the probe sets it with the instance method
+  `setClassName(_:for:)` of its archiver. For example, `y15_error_archive` records the mapped
+  `$classname`.
 - **Process-wide state.** The class methods `NSKeyedArchiver.setClassName(_:for:)` and
   `NSKeyedUnarchiver.setClass(_:forClassName:)` change every archiver and unarchiver of the
   process. A probe that calls them uses names made from its own id, maps only classes of its
@@ -466,11 +465,9 @@ statement about Apple's behavior.
   question, and is handled by `nashi-probe-author.md` R64 if it ends the process. A probe that sets
   the policy `setErrorAndReturn` on an unarchiver made with a deprecated initializer sets it before
   its first decode.
-- **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
-  Members that module may lack or spell differently (the `@nonobjc` decoders, the two
-  `...minimumLength:` decoders, `NSCoder.DecodingFailurePolicy`, the CoreGraphics forms) are found
-  with `harness/build-request`, not from this memo. `@objc(Name)` is not available there, so no
-  probe uses it.
+- **Building on Linux.** A baseline build failure leaves the oracle observation intact.
+  For example, `y13_objc_named_class` uses `@objc(NSCProbeNamedY13R2)` and records that name
+  on the simulator (Y13). The Linux baseline could not build that probe (`docs/known-gaps.md`).
 
 ## What the oracle's build refused
 
