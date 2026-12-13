@@ -342,12 +342,6 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   decimal values beyond binary64 precision to settle cross-type canonicalization.
 - The unconditional bridge with a nil source follows OSS and returns zero.
   Call `Decimal._unconditionallyBridgeFromObjectiveC(nil)` to verify the fields.
-- The behavior of arithmetic with unnamed rounding modes is open. Round ±1.25
-  at scale 1 and normalize operands with widely separated exponents using
-  `RoundingMode(rawValue: 4)` to distinguish error handling from truncation.
-- Rounding at `Int.min` uses the coarsest scale needed to distinguish zero from
-  an unrepresentable directed result. Round ±1 under all modes into a nonzero
-  destination to verify the stored result.
 - The extreme negative power `pow(Decimal(1), Int.min)` and the same power
   with base −1 would settle the result at the minimum representable exponent argument.
 
@@ -358,6 +352,14 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   no locale's separator takes part.
 - `codable_decode_wrong_type` matches the cases of `DecodingError` and records the case name,
   not a description, whose text differs between platforms.
+- Rounding at scales coarser than the exponent range is asked at −127, −128, −165, −166, −200
+  and `Int.min`, for ±1, a large value and both finite extremes, into a nonzero destination
+  (`nsdecimalround_scale_minus_127`, `…_minus_128`, `…_minus_165`, `…_minus_166`,
+  `…_minus_200`, `…_int_min`; U5).
+- The modes with raw values 4, 5 and `UInt.max` stand next to the four named ones on inputs
+  that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
+  `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
+  `…multiplybypowerof10…`, `nsdecimalnormalize_unnamed_mode`; U5, U12).
 
 ## Ended the process
 
