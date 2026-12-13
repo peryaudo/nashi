@@ -214,18 +214,15 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   06c83add4 used an `NSCoder` subclass whose `allowsKeyedCoding` is false and whose
   `decodeBytes(forKey:returnedLength:)` returns nil, recorded `allowsKeyedCoding` (false), then
   called `NSUUID(coder:)`: the process ended with an uncaught `NSInvalidUnarchiveOperationException`
-  before the result was recorded. Precondition: the coder does not allow keyed coding and yields
-  no bytes. Bounding probes: `ns_init_coder_non_keyed` (golden: the coder reports `false`, no
-  call), and `ns_init_coder_missing_bytes`, `ns_init_coder_short_bytes`,
-  `ns_init_coder_long_bytes` (a keyed archive without proper bytes gives no object, the process
-  continues). Nashi traps when the coder does not allow keyed coding and yields no bytes.
+  before the result was recorded. The golden for `ns_init_coder_non_keyed` records only that the
+  coder reports `false`. For keyed coders, `ns_init_coder_missing_bytes`,
+  `ns_init_coder_short_bytes`, and `ns_init_coder_long_bytes` record no decoded object.
 - The discarded `ns_init_coder_non_keyed_bytes` used a non-keyed coder whose
   `decodeBytes(forKey:returnedLength:)` yields 16 bytes. The discard commit `acfaf8ca4`
   records that the oracle ended with an uncaught `NSInvalidUnarchiveOperationException`.
-  This observation has no golden, and a process exit cannot be recorded as one. Precondition (observed
-  for no bytes and for 16 bytes): the coder does not allow keyed coding. Nashi must trap for such a
-  coder whatever bytes it yields; returning `nil` differs from the oracle. Other lengths stay unverified;
-  the bounding probes above are the public probes one step short of the call.
+  The two process exits establish the keyed-coding requirement for the observed cases.
+  Nashi enforces that requirement by trapping whenever `allowsKeyedCoding` is false, before
+  calling `decodeBytes(forKey:returnedLength:)`.
 
 ## Not probed
 
