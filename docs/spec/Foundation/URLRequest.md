@@ -336,7 +336,7 @@ The overlay's storage and forwarding details are historical implementation detai
   a request with many properties set and records everything reachable from the root object, with
   references followed, the type of each value as written, the class chains and the decoded
   header payload. A target whose records equal the golden writes the archive content the
-  simulator writes, for the shapes sampled, so either system reads it as its own. The order of
+  simulator writes for the shapes sampled. The order of
   the object table and of the property list bytes inside the header payload is not compared.
 
   The four wire graphs record a `NSMutableURLRequest` class record with
@@ -347,12 +347,18 @@ The overlay's storage and forwarding details are historical implementation detai
   fields are booleans. The named access fields for expensive, constrained
   and ultra-constrained networks, `allowedProtocolTypes` and
   `requiresDNSSECValidation` are integers. Both `payloadTransmissionTimeout`
-  and `startTimeoutTime` are reals. The `Accept` header
-  appears as one array element containing the comma-joined value in the
-  decoded header payload.
+  and `startTimeoutTime` are reals. The probes set `Accept` and append through
+  `accept`. The archive uses `Accept` both in the outer dictionary and in the
+  decoded payload, where the comma-joined value is one array element. The public
+  header dictionary follows the latest spelling as recorded in U6–U13.
 
 ### Not probed
 
 - Cross-system decoding would require supplying a secure and a nonsecure
   archive of the same request to the other system and comparing the decoded
   properties or errors. The wire graphs compare the archives as written.
+- The 19-entry binary archive summary does not show the object table or UID
+  sharing. Record the entries and reference indices for a mutable request with
+  `httpMethod = "PUT"` and otherwise default properties at an HTTPS URL.
+- Archive a header set twice with different casing and a header appended more
+  than once with different casing. Record the outer dictionary and payload keys.

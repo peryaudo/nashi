@@ -25,7 +25,14 @@ internal struct RequestState: Sendable {
     var allowsPersistentDNS: Bool = false
     var cookiePartitionIdentifier: String? = nil
     var attribution: NSURLRequest.Attribution = .developer
-    var allHTTPHeaderFields: [String : String]? = nil
+    private(set) var allHTTPHeaderFields: [String : String]? = nil
+    private var appendedHeaderNames: [String: String] = [:]
+
+    var archiveHeaderFields: [String: String] {
+        Dictionary(uniqueKeysWithValues: (allHTTPHeaderFields ?? [:]).map { name, value in
+            (appendedHeaderNames[name.lowercased()] ?? name, value)
+        })
+    }
     var httpBody: Data? = nil
     // Request copies retain the stream reference. Request state never operates it.
     nonisolated(unsafe) private(set) var httpBodyStream: InputStream? = nil
@@ -55,15 +62,22 @@ internal struct RequestState: Sendable {
 
     mutating func setHeader(_ value: String?, for field: String) {
         if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
+        storeHeader(value, for: field)
+    }
+
+    private mutating func storeHeader(_ value: String?, for field: String, archiveName: String? = nil) {
         let existing = headerKey(for: field)
+        appendedHeaderNames[field.lowercased()] = archiveName
         if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
         if let existing { allHTTPHeaderFields?.removeValue(forKey: existing) }
         allHTTPHeaderFields?[field] = value
     }
 
     mutating func addHeader(_ value: String, for field: String) {
+        guard !value.utf8.contains(where: { $0 == 10 || $0 == 13 }) else { return }
         let combined = self.value(for: field).map { $0 + "," + value } ?? value
-        setHeader(combined, for: field)
+        let archiveName = appendedHeaderNames[field.lowercased()] ?? headerKey(for: field)
+        storeHeader(combined, for: field, archiveName: archiveName == field ? nil : archiveName)
     }
 
     mutating func mergeHeaders(_ fields: [String: String]?) {
