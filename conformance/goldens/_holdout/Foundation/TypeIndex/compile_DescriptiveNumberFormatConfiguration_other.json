@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_DescriptiveNumberFormatConfiguration_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "DescriptiveNumberFormatConfiguration"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c1ae0d31ae3dcdcf707b24d47be30cc3905e5fb5fd355382a3604f430af11951"
+  "source_sha256": "82f12822bf24ab21c43d2eabd07c1dd4a81a848dfdcfe9ccde79d1652e61b29d"
 }

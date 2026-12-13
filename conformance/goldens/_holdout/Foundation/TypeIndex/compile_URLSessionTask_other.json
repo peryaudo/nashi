@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_URLSessionTask_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSURLSessionTask"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4711c720e9a5a8625a9bc7083388eaf57ddcf5528d6a95cfc682827f93de0159"
+  "source_sha256": "3a2a694983aca3d0543319dcdcbfe7abe2dbb85f2f503ca4a235fe4dde8ddc5c"
 }

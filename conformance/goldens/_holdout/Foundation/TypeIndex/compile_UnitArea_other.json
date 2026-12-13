@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_UnitArea_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUnitArea"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "b7cbb4155ba435432121d8b1b73973596c829080a1311a43fb14df1efad6043d"
+  "source_sha256": "c0332cbb44fe6269cffa94a3cb47f7b59e3c985ba57348e3747611f573c9d1f7"
 }

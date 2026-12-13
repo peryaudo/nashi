@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSKeyValueOperator_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSKeyValueOperator"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "50c3ea3562294283ecbb104d22d4c8da967c34f7f4e681e11183be421f1bf10f"
+  "source_sha256": "88788b606d71658fa212164d71750cbf41bbd3f436d439a31a272cc676a7073f"
 }

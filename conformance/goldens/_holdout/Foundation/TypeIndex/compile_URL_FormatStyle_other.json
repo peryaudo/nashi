@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_URL_FormatStyle_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "FormatStyle"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a72be837cbffc8ba841e469c7b36115d38669bbdbf5c805310873cd70ad5f3b1"
+  "source_sha256": "b47157043a0536965c01792a6f7faa3c026c4883da560174cea6127f2a07f92f"
 }

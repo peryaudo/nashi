@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_UnitPower_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUnitPower"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "96af22b847efd806a3fb852bf076e5f3704abd1d8cbfbc60ead96788a22b6632"
+  "source_sha256": "84b171ae61b21d735ea56e7855b8a225ba5a8a1db1ef151a1a60626b1c7a8d6b"
 }

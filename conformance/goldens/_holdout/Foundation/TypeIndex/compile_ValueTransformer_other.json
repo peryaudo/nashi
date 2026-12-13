@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_ValueTransformer_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSValueTransformer"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "c416f8cecbeb5397f517e6364ff8a8d1d921f6281de55ec56614cdd29059f099"
+  "source_sha256": "d90fa2c832d3036b83a5b7bcc58629071a1abeb769f7040bedeb7c31837eac32"
 }

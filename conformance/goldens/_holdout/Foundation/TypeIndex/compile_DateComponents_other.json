@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_DateComponents_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "DateComponents"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a37ed6021cba2e4562decf7b52245ce512544ff037cd132feefbee0f194fbdd5"
+  "source_sha256": "5094a638642273ce0c6498fae771444000faa44a7abd89341be9046a64c4552c"
 }

@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSPointerArray_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSPointerArray"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7fbe1e824f8c18cb9fa7b25979bb531c3e66f1544cda60bf3ed0d8fed965aeba"
+  "source_sha256": "5bedb14ec1446ef1f1daa9562926a6bc3a5a60ce2859f356c65ddb143770c8d5"
 }

@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_URLResponse_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSURLResponse"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f78884e4783e6a4b0a3c0fb0bac9158f8d6771a46876f2d2c2f0c597a078007f"
+  "source_sha256": "38ddbd7f3bc53ffc61b96b80a4107cc303919dcbce02b46ce6fe5afc83cec55c"
 }

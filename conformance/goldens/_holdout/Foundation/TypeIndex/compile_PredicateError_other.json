@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_PredicateError_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "PredicateError"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4b20e682ce20ceb3b2080ca9bfe8392f0fa6fedf3449fdbc76ace68aabb92323"
+  "source_sha256": "326ef2cd4aa121f47f869583ccefc4a15662c1a9f76403fc530d73259d80ea25"
 }

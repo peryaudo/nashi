@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_Morphology_Pronoun_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "Pronoun"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a1513fddb4de47e05a75a8aff0d29cf70762c334fa7990bd469f4ab79feca599"
+  "source_sha256": "5b1e93a18bc7ee87dda0c95e6b92a7e64b7551e959decdd81721259266990081"
 }

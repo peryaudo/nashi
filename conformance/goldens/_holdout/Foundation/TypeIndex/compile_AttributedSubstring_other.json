@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_AttributedSubstring_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "AttributedSubstring"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ef042da52c15e7eb904b76954bdaaf2361d21b09f25df8dd47954a35a1ef0bd7"
+  "source_sha256": "1c546c9726d17d20144d5e24692a942d02e1fa3c60ac030765ca559d43537922"
 }

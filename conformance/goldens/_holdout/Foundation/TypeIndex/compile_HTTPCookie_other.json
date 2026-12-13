@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_HTTPCookie_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSHTTPCookie"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "39fef0019896433404a0890cddce9bf7b41e8edc47b82fc009b6183282513015"
+  "source_sha256": "7639c062b44c5c7de8295554bd9d885e38bcd94030dffce0efb6d4b8f78087a6"
 }

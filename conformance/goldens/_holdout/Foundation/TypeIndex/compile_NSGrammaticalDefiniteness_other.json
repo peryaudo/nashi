@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSGrammaticalDefiniteness_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSGrammaticalDefiniteness"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "39e2e15bbaddbb706263e047f304706e24d85faa6c2b641995687486f11db1a5"
+  "source_sha256": "dec2c5ea29bcbc9e6674c0b278fae5fb42a62ab0d03011cfbd0c3504df03f4a3"
 }

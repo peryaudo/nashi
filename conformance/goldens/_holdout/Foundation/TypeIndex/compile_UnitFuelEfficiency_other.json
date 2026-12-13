@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_UnitFuelEfficiency_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUnitFuelEfficiency"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f6810faf40e09637bf24973eec6aae666b00673474fbce5de9bea4050f26d7cd"
+  "source_sha256": "2f8fb3224e50c3c942146d226ca8aeacadef555d0aace81ed4909286ad915bfb"
 }

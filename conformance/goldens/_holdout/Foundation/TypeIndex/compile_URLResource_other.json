@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_URLResource_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "URLResource"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6619db50dd0e1011312da97cda5126d9a32c2411b14806250137e600cea3d105"
+  "source_sha256": "9c72a77f8cd3420b447d3453039114236bc4af43303431164fe0c3230aacf6cc"
 }

@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_UnitAcceleration_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUnitAcceleration"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "553a6d020a5445da379456edabd0ea26ec976a35f140076622d71373c5ed5553"
+  "source_sha256": "d5308e36c026eea7974ce6a6a2184de9648bc96ff2a9c7764778df6ca30f0e16"
 }

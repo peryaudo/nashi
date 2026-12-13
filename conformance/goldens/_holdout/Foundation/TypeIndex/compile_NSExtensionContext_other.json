@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSExtensionContext_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSExtensionContext"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "fcd80390dde1c0e28d86f719fb8a5dd7d1278e03a2bba9441dea37271d61c08e"
+  "source_sha256": "e679d6c6de0eec305123cc98981627f1856b59037f9d89147c5d0caaa51f7faf"
 }

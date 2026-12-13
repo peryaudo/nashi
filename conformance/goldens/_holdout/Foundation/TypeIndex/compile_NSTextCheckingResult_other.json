@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSTextCheckingResult_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSTextCheckingResult"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9a6f4e99c536dd64d73e8602d59fa6d09ff220ca2be5b50d368249f1127276e2"
+  "source_sha256": "255d7157cc2cea2d538e1f73e39aa92815662d833acac6e0dc7906773cfe640c"
 }

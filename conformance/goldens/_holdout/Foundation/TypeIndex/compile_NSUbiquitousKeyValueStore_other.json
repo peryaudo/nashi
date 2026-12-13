@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSUbiquitousKeyValueStore_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUbiquitousKeyValueStore"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "90df1ac04eea4021c315a1f10b8a723fc4207d99d39ef5b5584ec5505a2c131d"
+  "source_sha256": "1ecdb649fb75392890df39aaba917f39bfeca17a54ce9d48cda7b9fff9603e6a"
 }

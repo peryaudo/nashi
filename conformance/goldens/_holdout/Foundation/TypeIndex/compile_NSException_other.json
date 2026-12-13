@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSException_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSException"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ed43e2e7b4a581774ff3cf9f9ffed9c971eb35465a33a1b88ee2f2ecb3eb331"
+  "source_sha256": "4b4af3c1f5617a6933bf055d3fa78215525df2bbaf2d54f4764940996769fd58"
 }

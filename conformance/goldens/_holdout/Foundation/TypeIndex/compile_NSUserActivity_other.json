@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSUserActivity_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSUserActivity"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "a4e57ade76632b9a1f48e1d592c22aab46c6ac8570b2f8aaa6cf4f98bcb1c71b"
+  "source_sha256": "fbb0362d3899f422f8c8c1e4cfa31c98b480437c8ef03831f5724155e9ce8281"
 }

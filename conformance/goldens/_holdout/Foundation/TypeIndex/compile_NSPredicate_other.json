@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_NSPredicate_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "NSPredicate"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "9511cc52e5255d336877435a3b346d122552118e2a3410f7f1b0fffa02d992b2"
+  "source_sha256": "257b48f7e280629d3dfdd9030f44923c11197584f8b9ba281014dd99626d98bd"
 }

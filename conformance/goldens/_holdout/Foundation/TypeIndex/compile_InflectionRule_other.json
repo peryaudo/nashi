@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_InflectionRule_other",
   "records": [
     {
-      "key": "name",
+      "key": "isType",
       "kind": "value",
-      "value": "InflectionRule"
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "706db31437c07949826cc4ae8c315a9dfd5a55ae6e2188c097b636570bd096cc"
+  "source_sha256": "354916c09e88b34510e2185dbdd72aa041d4865520b0e9eff26474b2e902b5be"
 }
