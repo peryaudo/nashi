@@ -1,0 +1,253 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_suffixes_wide",
+  "records": [
+    {
+      "key": "descends_x0.xcworkspace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x1.xcassets",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x2.xcdatamodeld",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x3.xcdatamodel",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x4.xcappdata",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x5.xcarchive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x6.xctest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x7.ipa",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x8.playground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x9.swiftpm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x10.docx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x11.pptx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x12.xlsx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x13.pages-tef",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_x14.download",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x15.rtfd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_x16.sdef",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x17.osax",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x18.component",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x19.vst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x20.vst3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x21.dylib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x22.framework",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x23.dSYM",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_x24.lproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x25.iconset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x26.icns",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x27.imageset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x28.appiconset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x29.car",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x30.aaplcatalog",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x31.tbd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x32.musiclibrary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x33.tvlibrary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x34.aplibrary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x35.fcpbundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x36.imovielibrary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_x37.logicx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x38.band",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_x39.gcx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x40.hfs",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x41.dmg",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x42.webarchive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x43.safariextz",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x44.qtz",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x45.terminal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x46.amlib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x47.ichat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dirs_listed",
+      "kind": "value",
+      "value": 48
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6a37b5c0f9b700282b064c8027b42c0435de575ad610383b3ee87b10da773d"
+}
