@@ -29,7 +29,9 @@ extension Locale: ReferenceConvertible {
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSLocale?) -> Locale {
-        source?.locale ?? Locale(identifier: "")
+        var result: Locale?
+        _forceBridgeFromObjectiveC(source!, result: &result)
+        return result!
     }
 }
 

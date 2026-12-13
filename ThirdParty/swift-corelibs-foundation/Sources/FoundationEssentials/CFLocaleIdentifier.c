@@ -1,5 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0 WITH Swift-exception
 // Copyright (c) 2002-2019, Apple Inc. and the Swift project authors
+// Licensed under Apache License v2.0 with Runtime Library Exception
+// See http://swift.org/LICENSE.txt for license information
+// See http://swift.org/CONTRIBUTORS.txt for the list of Swift project authors
+//
 // Adapted from swift-corelibs-foundation, swift-6.4.3-RELEASE,
 // Sources/CoreFoundation/CFLocaleIdentifier.c. Nashi retains the two legacy
 // canonicalizers and their tables, with a C string interface in place of CFString.

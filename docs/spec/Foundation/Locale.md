@@ -679,6 +679,8 @@ whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference 
   (`ReferenceType = NSLocale`) with the four requirements of `_ObjectiveCBridgeable`;
   `isoLanguageCodes`, `isoRegionCodes`, `isoCurrencyCodes`,
   `components(fromIdentifier:)`, `characterDirection(forLanguage:)`, `lineDirection(forLanguage:)`.
+  Following [SF]’s `Locale_ObjC.swift`, `_unconditionallyBridgeFromObjectiveC(_:)`
+  requires a non-nil `NSLocale` and traps on nil.
 - `Sources/Foundation/Locale/LocaleExemplar.swift`: `exemplarCharacterSet` uses ICU’s
   standard exemplar set with case mappings, as in [SF]’s `Locale_ICU.swift`.
 - `Sources/Foundation/Number/NSLocale.swift`: the class keeps `init(localeIdentifier:)` (which
