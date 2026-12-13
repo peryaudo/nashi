@@ -1015,3 +1015,8 @@ target verdict.
 At `bea273d6f`, `fm-public-verify` printed only the conform invocation.
 The harness reported `state=exited` and `exit=killed` before the judge
 returned a verdict.
+
+At `c3e06ba2f`, the `filemanager-codex` run of
+`make conform FILTER=Foundation/FileManager` printed only the conform invocation
+before `harness/long-run wait` reported `state=exited` and `exit=killed`.
+The judge returned no verdict.
