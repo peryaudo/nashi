@@ -113,6 +113,30 @@ void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
 typedef struct { double x, y; } Pair;
 typedef struct { Pair origin, size; } Rect;
 
+static BOOL isRangeEncoding(const char *type) {
+    return strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0;
+}
+
+static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInteger size) {
+    const char *source = [value objCType];
+    if (strcmp(source, type) == 0) {
+        [value getValue:bytes size:size];
+        return YES;
+    }
+    if (strcmp(type, "{CGPoint=dd}") != 0) return NO;
+
+    // S8. A size supplies its two components. A range yields a zero point.
+    if (strcmp(source, "{CGSize=dd}") == 0) {
+        [value getValue:bytes size:size];
+        return YES;
+    }
+    if (isRangeEncoding(source)) {
+        *(Pair *)bytes = (Pair){0, 0};
+        return YES;
+    }
+    return NO;
+}
+
 static BOOL isPointerEncoding(const char *type) {
     return *type == '^' || *type == ':' || *type == '*';
 }
@@ -133,7 +157,7 @@ static id readValue(id object, NSString *key, Method method, Ivar ivar, const ch
 #undef BOX
     if (ivar) return [[[NSValue alloc] initWithBytes:address(object, ivar) objCType:type] autorelease];
 #define VALUE(T) do { T result = READ(T); return [[[NSValue alloc] initWithBytes:&result objCType:type] autorelease]; } while (0)
-    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0) VALUE(NSRange);
+    if (isRangeEncoding(type)) VALUE(NSRange);
     if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
     if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
 #undef VALUE
@@ -170,22 +194,20 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         SCALARS(UNBOX)
     }
 #undef UNBOX
-// S8. Geometry boxes can supply bytes with the destination encoding.
+// S8. Prefer the typed conversion selector, then handle supported geometry boxes.
 #define STRUCTURE(T, selectorName, boxedBytes) do { \
     SEL selector = sel_registerName(selectorName); \
     T item; \
     if ([value respondsToSelector:selector]) { \
         IMP implementation = [value methodForSelector:selector]; \
         item = ((T (*)(id, SEL))implementation)(value, selector); \
-    } else if (boxedBytes && [value isKindOfClass:[NSValue class]] && \
-               strcmp([(NSValue *)value objCType], type) == 0) { \
-        [(NSValue *)value getValue:&item size:sizeof item]; \
-    } else { \
+    } else if (!boxedBytes || ![value isKindOfClass:[NSValue class]] || \
+               !unboxGeometry(value, type, &item, sizeof item)) { \
         NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
     } \
     WRITE(T, item); \
 } while (0)
-    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0)
+    if (isRangeEncoding(type))
         STRUCTURE(NSRange, "rangeValue", NO);
     if (strcmp(type, "{CGPoint=dd}") == 0) STRUCTURE(Pair, "pointValue", YES);
     if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, "sizeValue", YES);

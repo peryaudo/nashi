@@ -615,14 +615,21 @@ It printed no probe results.
 
 ### Same-size struct boxes on a CGPoint setter
 
-S8 leaves open what a CGPoint setter does with an NSValue whose encoding differs but whose
-byte count matches. `s8_range_value_to_point` passes an NSRange box whose two words are the
-bit patterns of 1.5 and 2.5. `s8_size_value_to_point` passes a box with the CGSize encoding
-holding (1.5, −2). The property starts at (7, 9), so a byte copy, a numeric conversion, a
-zeroed value and an ignored assignment give different records. Neither probe has a golden
-yet. Nashi traps on this fallback path.
+S8. `s8_range_value_to_point` assigns an NSRange box whose words are the bit
+patterns for 1.5 and 2.5. The oracle records (0, 0) after assignment to the
+CGPoint property. `s8_size_value_to_point` records (1.5, −2) from a CGSize box
+and confirms that the box has a different encoding from the CGPoint getter's
+box. KVC handles both conversions when the box supplies no `pointValue` method.
+
+The fresh `make conform FILTER=Foundation/KVC` run (`kvc-verify`) ended with
+`state=exited` and `exit=killed`. It printed no judge output. The two new geometry
+results are oracle records.
 
 ## Not probed
+
+- S8. Assign boxes for another two-double struct and for a single-double struct
+  to a CGPoint setter. Assign a CGPoint box to a CGSize setter. The implementation
+  retains the existing unsupported-conversion behavior for these encodings.
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
