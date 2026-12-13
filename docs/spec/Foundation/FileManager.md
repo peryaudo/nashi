@@ -475,6 +475,17 @@ Change time across a creation-date read
   later mode change shows in the same comparison. A holdout probe observes the same behavior
   with other inputs.
 
+Post-order combined with skipping
+- U42. With `.includesDirectoriesPostOrder`, does a directory still get its post-order visit
+  after `skipDescendants()` or `skipDescendents()` on its first visit; what follows the same
+  call made on the post-order visit; and does a package directory that
+  `.skipsPackageDescendants` keeps closed get a post-order visit? U20 takes the options one at a
+  time and B16 describes skipping and the options apart. See
+  `enumerator_url_post_order_skip_descendants` (skips at two depths of a chain),
+  `enumerator_url_post_order_skip_on_post_visit` and `enumerator_url_post_order_package_skip`,
+  which record the names, the post-order flag and the level of each visit. Holdout probes
+  observe the skip on a first visit and the package case with other inputs.
+
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -828,7 +839,7 @@ Change time across a creation-date read
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U41. Every behavior probe works only below a directory it makes under
+for U1–U42. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
