@@ -1355,10 +1355,10 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   result is nil and, if it is not, its UTF-16 bounds. The oracle records bounds `[0, 1]` for
   `{0, 1}`, `[1, 1]` for `{1, 0}`, and `[0, 0]` for `{0, 0}`.
 - H18. `%@` of `NSArray(object: NSNumber(value: 1.5))` through `String(format:locale:_:)`, the
-  initializer D79 names for this method: under `fr_FR` the element is written with a comma
-  (the array's locale-aware description reaches it) or with a point (it does not); with a
-  `nil` locale the text is recorded for comparison. `h18_explicit_locale_array_number` asks
-  both; no golden records them yet.
+  initializer D79 names for this method. The oracle records the same text,
+  `(\n    "1.5"\n)`, with `fr_FR` and with a `nil` locale in
+  `h18_explicit_locale_array_number`. The number inside the array retains its decimal point
+  in both calls.
 
 ### A: asked after the run
 
