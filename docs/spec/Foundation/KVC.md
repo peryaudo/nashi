@@ -517,9 +517,11 @@ The latest retry through `harness/long-run` reported `state=exited` and
 `exit=killed` before producing a fresh judge result. The 172 of 185 passes
 therefore describe the saved results.
 
-- Boolean setters. The judge reports false for 256, 0.5, 1e-300, −0.5,
-  negative infinity and NaN in the computed-setter probes, and for 0.5
-  in `s3_bool_inherited_setter`. The NSString assignments in `s3_bool` and
+- Boolean setters account for five failures and two traps. The judge reports
+  false for 256 in `s3_bool_computed_number_256`, for 0.5, 1e-300 and −0.5
+  in `s3_bool_computed_number_fraction`, for negative infinity in
+  `s3_bool_computed_number_infinity`, for NaN in `s3_bool_computed_number_nan`,
+  and for 0.5 in `s3_bool_inherited_setter`. The NSString assignments in `s3_bool` and
   `s3_bool_computed` trap at `NSObject.setValue(_:forKey:)`. These results
   are consistent with the installed compiler emitting the shared `c`
   encoding for Swift Bool and Int8. KVC reads `charValue` on that route.
@@ -531,7 +533,7 @@ therefore describe the saved results.
   metadata. Verification of S3 requires a successful compiler build, the
   focused metadata test, and a fresh target and probe build. The saved judge
   results do not verify the behavior with that patch installed.
-- Geometry setters. `s8_responder_to_point`, `s8_responder_to_size`,
+- Geometry setters account for six build failures. `s8_responder_to_point`, `s8_responder_to_size`,
   `s8_responder_to_rect`, `s8_value_to_point`, `s8_value_to_size` and
   `s8_value_to_rect` compiled on the simulator with `import Foundation`.
   The target compiler reports that `CGPoint`, `CGSize` and `CGRect` are out
