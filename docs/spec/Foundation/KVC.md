@@ -513,9 +513,11 @@ The supplied flow result for `make conform FILTER=Foundation/KVC` exited 2.
 Rejudging the saved public target results with
 `tools/conform --filter Foundation/KVC --results .build/conform/results --no-write`
 exited 1 and reproduced 172 of 185 passes, 11 failures and two traps.
-The latest retry through `harness/long-run` reported `state=exited` and
-`exit=killed` before producing a fresh judge result. The 172 of 185 passes
-therefore describe the saved results.
+On this continuation, the fresh `make conform FILTER=Foundation/KVC` run
+(`kvc-verify` through `harness/long-run`) stopped after invoking
+`tools/conform --filter Foundation/KVC`. The harness reported
+`state=exited` and `exit=killed` without a fresh judge result. The 172
+passes are from the saved results.
 
 - Boolean setters account for five failures and two traps. The judge reports
   false for 256 in `s3_bool_computed_number_256`, for 0.5, 1e-300 and −0.5
