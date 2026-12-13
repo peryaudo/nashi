@@ -89,6 +89,10 @@ rewritten around the missing API (PROMPT.md §2.3.3) nor discarded, and it has n
 `PASSING.txt` to protect. It can pass once `Foundation/Bundle` provides the lookup; no oracle
 request is needed for that.
 
+No replacement probe is added: the question is about the app bundle, and asking it some other
+way only so that it builds would fit the probe to the implementation. Until then the item's goal
+of public probes passing on the target is unmet for this one probe.
+
 ### Not in this area
 
 Left out, each with its reason; none has an entry here:
