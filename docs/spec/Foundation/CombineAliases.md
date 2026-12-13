@@ -21,6 +21,7 @@ for the page `https://developer.apple.com/documentation/<path>`).
 | [CPub] | https://developer.apple.com/documentation/combine/published |
 | [COO] | https://developer.apple.com/documentation/combine/observableobject |
 | [TI] | `docs/spec/Foundation/TypeIndex.md` and its public goldens `Foundation/TypeIndex/compile_Published`, `Foundation/TypeIndex/compile_ObservableObject` |
+| [SE0444] | https://github.com/swiftlang/swift-evolution/blob/main/proposals/0444-member-import-visibility.md (Swift project's OSS; its "Introduction", on the rules without the `MemberImportVisibility` feature) |
 | [CombineMemo] | `docs/spec/Combine/Published.md`: the behavior of Combine's `Published`, `ObservableObject` and `ObservableObjectPublisher`, with its goldens |
 
 ## Scope
@@ -91,10 +92,8 @@ This answers the Foundation-only half of U3 and U4: those names are not visible,
 does not re-export Combine and Nashi declares only the two aliases. A build failure leaves no
 golden; the seven probes now import `Combine` too and record what each name denotes.
 
-Caveat for U5: the probes of an area are compiled as one module, and without Swift's member
-import visibility rule an extension member can be found through another file's import
-(https://github.com/swiftlang/swift-evolution/blob/main/proposals/0444-member-import-visibility.md),
-so the `compile_member_*` goldens do not show that a lone Foundation-only file finds those members.
+For U5, the probes of an area are compiled as one module, so the `compile_member_*` goldens
+alone do not say what a lone file finds; "U5 in a file that imports only Foundation" answers that.
 
 ## Answers from the public goldens
 
@@ -137,28 +136,32 @@ so the `compile_member_*` goldens do not show that a lone Foundation-only file f
 - `published_optional_values` records `["<nil>", "a", "<nil>"]` for the initial nil, a
   string assignment, and the subsequent nil assignment.
 
-## U5 in a probe module without an explicit Combine import
+## U5 in a file that imports only Foundation
 
-The separate `Foundation/CombineMemberLookup` oracle run records member lookup for probe files
+Observed: the `Foundation/CombineMemberLookup` oracle run records member lookup in probe files
 that import `Foundation` and `ProbeKit`. Its public goldens record:
 
 - `sink` receives `[3, 8]` from the projected property.
 - `assign_to` records the destination values `[4, 9]` after subscription and mutation.
 - `map` reflects `Combine.Publishers.Map<Combine.Published<Swift.Int>.Publisher, Swift.Int>`.
 
-The oracle host files in this build import `Foundation`, `ProbeKit` and `UIKit`
-(`oracle/OracleHost/Sources`).
+That build is not a lone file: it is one module with the host's files
+(`oracle/OracleHost/Sources`), and both `main.swift` there and ProbeKit
+(`conformance/ProbeKit/Sources/UIKitSnapshot.swift`) import `UIKit`.
+
+Derived, not observed: a lone file that imports only `Foundation` finds the same members.
+[SE0444] states that without the `MemberImportVisibility` feature a member is in scope even when
+the module that declares it is only imported transitively, for example as a dependency of a
+direct dependency. Foundation declares `Published` as an alias of Combine's type ([FPub]), and
+`compile_qualified_attribute` names it as `Foundation.Published`, so Combine is a dependency of
+Foundation. The other files and their `UIKit` imports are therefore not needed for the lookup,
+and no separate compile step of the oracle is needed to answer U5.
+
+For Nashi this means that a file which imports only `Foundation` can call `sink`, `assign(to:)`
+and `map` on the projected publisher of an `@Published` property.
 
 ## Not probed
 
-- Isolated member lookup: one source file that imports only `Foundation`, declares an
-  `@Published var value = 3`, and calls `sink`, `assign(to:)`, and `map` on the projected
-  publisher, in a module with no other file. No probe can settle this. The oracle builds every
-  probe in one module together with the oracle host's sources and the registration table
-  (`oracle/OracleHost/run.py`, `build_host`); its build of a probe "by itself"
-  (`oracle/OracleHost/README.md`) follows only a failed build and includes the host's sources
-  too. A compile probe in an area of its own would therefore build in the same setting as
-  `Foundation/CombineMemberLookup`, whose probe files already import only `Foundation` and
-  `ProbeKit`. What stays open is only whether the `UIKit` import of a host file contributes to
-  the lookup. Settling it takes a separate compile step in the oracle, which is a change under
-  `oracle/` and not a probe.
+- Member lookup with the `MemberImportVisibility` feature enabled. The oracle compiles in Swift 6
+  language mode without it (`oracle/OracleHost/run.py`, `swiftc`), and the answer to U5 above
+  does not extend to it.
