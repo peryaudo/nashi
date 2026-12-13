@@ -400,9 +400,11 @@ Each item is followed by the public probes that record it.
 - Escapes use uppercase hex (`percent_add_utf8`). Decomposed é gives `%65%CC%81`
   and precomposed é `%C3%A9` with an empty set (`percent_add_no_normalization`).
 - Query and fragment keep `/` and `?` and escape `#` (`percent_add_query`,
-  `percent_add_fragment_set`). Path keeps `;` and escapes `?` and `#`. Host escapes
-  `:` and `/` (`percent_add_path`, `percent_add_host`, E4). User and password escape
-  `:`, `@`, `/` and `?` (`percent_add_user_set`, `percent_add_password_set`).
+  `percent_add_fragment_set`). Path keeps `;` and escapes `?` and `#` (`percent_add_path`).
+  User and password escape `:`, `@`, `/` and `?` (`percent_add_user_set`, `percent_add_password_set`).
+- Both path and host sets contain `:` (Y4). Path escapes it before the first slash
+  and host keeps it only inside a bracketed host (E4). Host escapes `/` in both
+  `ex ample.com:80/p` and `[a/b@c]` (`percent_add_host`, `percent_host_bracketed`).
 - NUL, LF and DEL give `%00`, `%0A` and `%7F` (`percent_add_control_characters`).
   See “Not probed” for nil.
 
@@ -881,9 +883,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E4. `urlPathAllowed` holds `;` (`percent_add_path`), as swift-foundation's mask says and
   `kURLPathAllowedCharacters` of `CFURLComponents_URIParser.c` does not: the simulator follows
   swift-foundation. Nashi uses its masks for encoding all six components (Y4).
-  Encoding with `urlHostAllowed` escapes `:` and
-  `/` (`percent_add_host`). The path set's mask allows `:`, but a lone `:` is escaped
-  (`percent_set_ascii_urlPathAllowed` has no 58): Nashi takes the rule of
+  The path set's mask allows `:`, but a lone `:` becomes `%3A`
+  (`percent_path_colon_without_slash`). Nashi takes the rule of
   `URLEncoder.percentEncode(path:)` in swift-foundation `URLEncoder.swift`, which escapes every
   `:` before the first `/` and writes the rest by the mask. The host set, for a string that
   starts with `[` and ends with `]`, keeps the two brackets and writes what is between them by
@@ -891,7 +892,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   confirms both rules (formerly X11). `a:b/c:d` becomes `a%3Ab/c:d`, `a/b:c` stays unchanged
   and `a:b:c` becomes `a%3Ab%3Ac` (`percent_path_colon_before_slash`,
   `percent_path_colon_after_slash`, `percent_path_colon_without_slash`). The host set keeps
-  `[::1]`, turns `[[x]]` into `[%5Bx%5D]` and turns `[::1` into `%5B%3A%3A1`
+  `[::1]`, turns `[[x]]` into `[%5Bx%5D]` and turns `a[::1]` into `a%5B%3A%3A1%5D`.
+  An unmatched opening bracket gives `%5B%3A%3A1` for `[::1`
   (`percent_host_bracketed`, `percent_host_brackets_unpaired`).
 - E5. `precomposedStringWithCompatibilityMapping` does not compose U+FF76 U+FF9E to U+30AC and
   is not idempotent (`precomposedCompatibility_voiced_kana`, `normalization_idempotent`).
@@ -1216,9 +1218,11 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `characterSet_contains_high_<set>`.
   For single characters from U+0020 through U+007E, `percent_set_ascii_<set>` leaves
   exactly the members unchanged except for a path colon and the three extra host
-  delimiters. E4 gives the rules for these characters in context. In
-  `percent_set_high_<set>`, each set escapes every scalar from U+0080 through U+00FF
-  as well as U+3042, U+20AC and U+1F600.
+  delimiters. E4 gives the rules for these characters in context.
+  `percent_set_high_<set>` records no unchanged inputs for any set over U+0080
+  through U+00FF, U+3042, U+20AC and U+1F600. With a custom set containing
+  U+00E9 and U+1F600, `percent_add_non_ascii_allowed_ignored` records the actual
+  escapes `%C3%A9` and `%F0%9F%98%80` for those two scalars.
 
 - Y5. `CharacterSet.alphanumerics.contains(_:)` agrees with the target's `letters` plus
   the number categories Nd, Nl and No for every BMP scalar
