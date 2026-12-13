@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_non_lossy_ascii_receivers",
+  "records": [
+    {
+      "key": "lengthString",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "lengthSubstring",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "lengthGenericString",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "lengthGenericSubstring",
+      "kind": "value",
+      "value": 25
+    },
+    {
+      "key": "strictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "strictSubstring",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    },
+    {
+      "key": "strictGenericString",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    },
+    {
+      "key": "strictGenericSubstring",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    },
+    {
+      "key": "lossyString",
+      "kind": "value",
+      "value": [97, 63, 63, 92, 63]
+    },
+    {
+      "key": "lossySubstring",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    },
+    {
+      "key": "lossyGenericString",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    },
+    {
+      "key": "lossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 92, 51, 53, 49, 92, 117, 51, 48, 52, 50, 92, 92, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8849211fb7ef084f5877e11671b66893adf6d12526329a7a72c22c6ec5e4b91e"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_non_lossy_ascii_receiver_forms",
+  "records": [
+    {
+      "key": "lengthString",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lengthSubstring",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lengthGenericString",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lengthGenericSubstring",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "strictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "strictSubstring",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "strictGenericString",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "strictGenericSubstring",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lossyString",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "lossySubstring",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lossyGenericString",
+      "kind": "value",
+      "value": 27
+    },
+    {
+      "key": "lossyGenericSubstring",
+      "kind": "value",
+      "value": 27
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7ee082f12b4fddd5f9369be35e7093da60776a76fe9513d26295d11a5e5b957"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/range_regex_substring_dot_grapheme",
+  "records": [
+    {
+      "key": "regex dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "regex prefixDot",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "regex dotBang",
+      "kind": "value",
+      "value": [5, 11]
+    },
+    {
+      "key": "ci dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "ci prefixDot",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "ci dotBang",
+      "kind": "value",
+      "value": [5, 11]
+    },
+    {
+      "key": "anchored dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "anchored prefixDot",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored dotBang",
+      "kind": "value",
+      "value": [5, 11]
+    },
+    {
+      "key": "anchoredCI dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "anchoredCI prefixDot",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "anchoredCI dotBang",
+      "kind": "value",
+      "value": [5, 11]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5853742a93a57df003c70c1e2948cb3c9101c57f2876c4084bf3081e012f335a"
+}

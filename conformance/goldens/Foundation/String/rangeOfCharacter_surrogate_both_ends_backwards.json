@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_both_ends_backwards",
+  "records": [
+    {
+      "key": "adjacent lowerPair",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "adjacent upperPair",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent others",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated lowerPair",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "separated upperPair",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated others",
+      "kind": "value",
+      "value": [6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff94217bd61f7674d4d988ab4b33085c45a6f0d20fb65193e4e9241b35837d2f"
+}

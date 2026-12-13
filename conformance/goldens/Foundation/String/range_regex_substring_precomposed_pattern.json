@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/range_regex_substring_precomposed_pattern",
+  "records": [
+    {
+      "key": "regex from5 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "regex from5 otherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "regex from4 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "regex from4 otherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ci from5 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "ci from5 otherCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "ci from4 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "ci from4 otherCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "anchored from5 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "anchored from5 otherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored from4 sameCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchored from4 otherCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredCI from5 sameCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "anchoredCI from5 otherCase",
+      "kind": "value",
+      "value": [5, 10]
+    },
+    {
+      "key": "anchoredCI from4 sameCase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredCI from4 otherCase",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a5d7a48b7d5adeb5576a3f86bcc30f41e615652d2b4eb1a414eba31f07f929"
+}

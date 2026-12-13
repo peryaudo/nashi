@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_grapheme_end",
+  "records": [
+    {
+      "key": "to4 scalar",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to4 marks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to4 others",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to5 scalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to5 marks",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to5 others",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f401f61ddb15b2ea27169708ee79837539a3ea94f04c25e4987d19f2820c95c"
+}
