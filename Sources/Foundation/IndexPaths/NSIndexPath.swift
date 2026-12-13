@@ -108,7 +108,7 @@ extension NSIndexPath {
         path.dropLast()
     }
 
-    public func compare(_ otherObject: IndexPath) -> ComparisonResult {
+    @objc(compare:) open func compare(_ otherObject: IndexPath) -> ComparisonResult {
         let path = self.path
         // U20 observes the unsigned ordering of the Objective-C indexes.
         for (left, right) in zip(path, otherObject) where left != right {
