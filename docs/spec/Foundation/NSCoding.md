@@ -4,7 +4,7 @@
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
-All ten entries match main at `1d494c2ad` in keys, key order and values,
+All ten entries match main at `070909bde` in keys, key order and values,
 including `area`, `compileProbe` and `membersTranscribed`. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
