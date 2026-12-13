@@ -620,8 +620,9 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   `Int.max`? See also [Ended the process](#ended-the-process).
 - R9. Does an existing coder error change the result of a complete decode?
 - R10–R11. Does a mutable set survive secure archiving, decoding and a subsequent
-  addition, including when built with a negative location? How does an existing
-  low or high index affect insertion of a range starting below zero?
+  addition, including when built with a negative location? Does archiving
+  the resulting ranges directly preserve them? How does an existing low or
+  high index affect insertion of a range starting below zero?
 
 ## Boundaries and interactions of each symbol
 
@@ -664,12 +665,12 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 - `Foundation/NSCoding/r9_indexset` covers the bridged round trip and
   [R1–R11](#archive-fields-and-malformed-records-observed) cover the class
   records. A round trip with a stored negative location remains open.
-  `r10_negative_build` already enumerates (61, 3) for the input (-3, 5)
-  before archiving. Try `add(-1)` alone (`m1_add_negative` records first index
-  -1). Record the first index, count and ranges on the same object that
-  goes into the archive. Repeat those observations and check mutability
-  after decoding and after `add(2)`. This separates a change during insertion
-  from one during the round trip.
+  `r10_negative_build` already enumerates (61, 3) for the input (-3, 5).
+  `r10_stored_range_roundtrip` starts with that nonnegative range and the
+  singleton (`Int.max - 1`, 1) and preserves both. Try `add(-1)` alone
+  (`m1_add_negative` records first index -1). Record the first index, count
+  and ranges on the object sent to the archiver. Repeat those observations
+  and check mutability after decoding and after `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
 - R1, R6. The two-range recording encoders cast the object at `NSRangeData`
@@ -809,7 +810,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 263 probes
+`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 264 probes
 of behavior. A behavior probe takes its name from the letter and number of the item
 (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. The calls the items mark
@@ -824,8 +825,9 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-All 52 public coding probes have goldens, including the corrected two-range
-`r8_negative_length_data` and the boundary case `r8_at_limit_data`.
+All 53 public coding probes have goldens, including the corrected two-range
+`r8_negative_length_data`, the boundary case `r8_at_limit_data` and the direct
+archive of the stored ranges in `r10_stored_range_roundtrip`.
 
 ## What the goldens answered
 
@@ -1012,15 +1014,16 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-After the oracle recorded all 52 coding probes and the probe author
+After the oracle recorded the first 52 coding probes and the probe author
 discarded the quarantined `s6_concurrent_indexes` (see [Not stable](#not-stable)),
 the flow's
 `harness/limited make conform FILTER=Foundation/NSIndexSet` reported
 290/335 PASS (45 FAIL) on the Nashi target. [Known gaps](../../known-gaps.md)
 lists the 18 value mismatches and 27 build failures for `Foundation/NSIndexSetCoding`.
 
-- Seven new probes pass. For both classes, the keyed logs for one and two
-  ranges and the single-range archive match. The mutable R11 round trip also passes.
+- Seven coding probes passed in that run. For both classes, the keyed logs for
+  one and two ranges and the single-range archive matched. The mutable R11
+  round trip also passed.
 - R1, R5, R6. The target wrote empty data for the empty set, used keyed calls
   even for an unkeyed coder and archived the two-range bytes as a standalone
   data element. The two wide R5 inputs reached the keyed calls as full-width
@@ -1035,6 +1038,12 @@ lists the 18 value mismatches and 27 build failures for `Foundation/NSIndexSetCo
   and 4 respectively, then 7 and 5 after `add(2)`. Adding (-6, 9) to {8}
   or {70} on the target gave count 10 and enumerated (-6, 9) followed by
   the original singleton in each case.
+
+For the 53rd coding probe,
+`harness/limited make conform FILTER=Foundation/NSIndexSet/r10_stored_range_roundtrip`
+reported 1/1 PASS on the target. Starting directly with (61, 3) and
+(`Int.max - 1`, 1) reproduced the simulator's ranges before archiving and
+after decoding, with decoded count 4.
 
 `NSIndexSet` implements `init(coder:)` and `encode(with:)` and
 `NSMutableIndexSet` inherits them. The golden of `Foundation/NSCoding/r9_indexset` records
@@ -1128,9 +1137,10 @@ for the `NS.bytes` key seen by a custom data encoder. The recorded `$classname` 
 - `NSMutableIndexSet` followed by [`NSMutableIndexSet`, `NSIndexSet`, `NSObject`] for mutable sets.
 - `NSMutableData` followed by [`NSMutableData`, `NSData`, `NSObject`] before the set class in both two-range archives.
 
-**R7.** The decoder and round-trip probes in R7–R11 record mutability
-with `isKind(of: NSMutableIndexSet.self)`. In `r7_decode_*`, each initializer
-returns a set enumerating the input ranges above. Only
+**R7.** The R7–R9 decoder probes and the R10–R11 round trips that call
+`add(_:)` check mutability with `isKind(of: NSMutableIndexSet.self)`.
+In `r7_decode_*`, each initializer returns a set enumerating the input
+ranges above. Only
 `NSMutableIndexSet(coder:)` passes the mutable class check. Neither reports
 an error or calls `failWithError(_:)`. Both first request
 `decodeInteger(forKey: "NSRangeCount")`.
@@ -1180,14 +1190,19 @@ two-range requests and an immutable result of count 136 enumerating (2, 7),
 (128, 129). The error still has domain `R9` and code 1. The failure logs are
 empty and [`R9 1`] respectively, the latter from the call before decoding.
 
-**R10–R11.** Both secure round trips succeed with `NSMutableIndexSet` and
-`NSIndexSet` allowed. Both decoded objects pass the mutable class check and cast
-before `add(_:)`. The probes then record the count and ranges on that object.
+**R10–R11.** All three secure round trips succeed with `NSMutableIndexSet` and
+`NSIndexSet` allowed. In `r10_negative_roundtrip_add` and `r11_roundtrip_add`,
+the decoded object passes the mutable class check and cast before `add(_:)`.
+Each probe then records the count and ranges on that object.
 
 - `r10_negative_build` adds (-3, 5) and (`NSNotFound - 1`, 1). Already before
   archiving, count is 4 and the ranges are (61, 3), (`Int.max - 1`, 1).
   `r10_negative_roundtrip_add` records the same result after decoding.
   `add(2)` gives count 5 and (2, 1), (61, 3), (`Int.max - 1`, 1).
+- `r10_stored_range_roundtrip` inserts (61, 3) and (`NSNotFound - 1`, 1)
+  directly into a mutable set. It enumerates those two ranges on the object
+  sent to the archiver and again on the decoded `NSIndexSet`, whose count
+  is 4. This probe does not check mutability or call `add(_:)` after decoding.
 - Two R10 probes check insertion before any archiving. Adding (-6, 9) to
   {8} gives count 7 and (8, 1), (58, 6) in `r10_negative_add_to_low`.
   Adding the same range to {70} gives count 10 but no calls to the range
