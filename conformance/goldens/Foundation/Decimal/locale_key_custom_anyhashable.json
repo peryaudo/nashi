@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Decimal/locale_key_custom_anyhashable",
+  "records": [
+    {
+      "key": "same_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string_finds_typed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typed_finds_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2fb3d4824712b4f251e24eaf0565133ea20744d67127f545af8b3a0274851ab"
+}
