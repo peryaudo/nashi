@@ -2203,3 +2203,9 @@ in a scratch repository holding only that file, with main's
 `tools/api-docs-merge` as the merge driver. The rebase succeeded, and its
 result holds every entry of main unchanged and in main's order, followed by the
 entries only the branch has. No entry is moved on the branch.
+
+Main later moved the `NSCalendar.Identifier` entry to
+`Foundation/DateComponents` (main `5eb3e398f`), so a trial merge listed that
+name twice: main's entry and the branch's. The branch's entry is now main's,
+taken verbatim, as for the ten above. `compile_type_NSCalendar_Identifier` and
+its golden stay as coverage that no API listing entry names.
