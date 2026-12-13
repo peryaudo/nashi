@@ -7,11 +7,14 @@
 
 import ObjectiveC
 
+public func NSStringFromClass(_ aClass: AnyClass) -> String {
+    let runtimeName = String(cString: class_getName(aClass))
+    return runtimeName.hasPrefix("_Tt") ? _typeName(aClass, qualified: true) : runtimeName
+}
+
 @_cdecl("_NashiFoundationDescribe")
 internal func describe(_ object: AnyObject) -> NSString {
-    let type: AnyClass = Swift.type(of: object)
-    let runtimeName = String(cString: class_getName(type))
-    let name = runtimeName.hasPrefix("_Tt") ? _typeName(type, qualified: true) : runtimeName
+    let name = NSStringFromClass(Swift.type(of: object))
     let address = String(UInt(bitPattern: Unmanaged.passUnretained(object).toOpaque()), radix: 16)
     return "<\(name): 0x\(address)>"._bridgeToObjectiveC()
 }

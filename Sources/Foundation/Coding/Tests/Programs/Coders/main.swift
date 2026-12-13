@@ -55,6 +55,10 @@ if let argument = CommandLine.arguments.dropFirst().first {
 }
 
 let base = Recording()
+let className: (AnyClass) -> String = NSStringFromClass
+check(className(NSObject.self) == "NSObject")
+check(className(NSKeyedArchiver.self) == "NSKeyedArchiver")
+check(className(Recording.self) == "Coders.Recording")
 check(!base.requiresSecureCoding && !base.allowsKeyedCoding && base.allowedClasses == nil)
 check(base.error == nil && base.decodingFailurePolicy == .raiseException && base.systemVersion == 1000)
 base.encodeRootObject("root")
@@ -68,6 +72,8 @@ check(count == 2 && result?.loadUnaligned(as: UInt16.self) == 0x1234)
 check(base.types == ["@", "@", "@", "@", "[3C]", "I", "[2c]"])
 check(NSCoder.DecodingFailurePolicy(rawValue: -1)?.rawValue == -1)
 check(NSCoder.DecodingFailurePolicy.raiseException.rawValue == 0 && NSCoder.DecodingFailurePolicy.setErrorAndReturn.rawValue == 1)
+check(NSExceptionName.invalidArgumentException.rawValue == "NSInvalidArgumentException")
+check(NSExceptionName.rangeException.rawValue == "NSRangeException")
 check(NSExceptionName.invalidArchiveOperationException.rawValue == "NSInvalidArchiveOperationException")
 check(NSExceptionName.invalidUnarchiveOperationException.rawValue == "NSInvalidUnarchiveOperationException")
 check([NSCoderErrorMinimum, NSCoderErrorMaximum, NSCoderReadCorruptError, NSCoderValueNotFoundError, NSCoderInvalidValueError] == [4864, 4991, 4864, 4865, 4866])

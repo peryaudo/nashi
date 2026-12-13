@@ -6,6 +6,8 @@ import FoundationEssentials
 public let NSKeyedArchiveRootObjectKey = "root"
 
 extension NSExceptionName {
+    public static let invalidArgumentException = NSExceptionName(rawValue: "NSInvalidArgumentException")
+    public static let rangeException = NSExceptionName(rawValue: "NSRangeException")
     public static let invalidArchiveOperationException = NSExceptionName(rawValue: "NSInvalidArchiveOperationException")
     public static let invalidUnarchiveOperationException = NSExceptionName(rawValue: "NSInvalidUnarchiveOperationException")
 }

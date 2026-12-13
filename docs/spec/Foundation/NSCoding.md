@@ -8,7 +8,7 @@ error it records, the default implementations a subclass inherits), for the enum
 `NSCoder.DecodingFailurePolicy`, for the concrete classes `NSKeyedArchiver` and
 `NSKeyedUnarchiver` (creating archives and reading them back, the one-call class methods, output
 formats, class-name translation, `Codable` values inside an archive), for the five coder error
-code constants, the two exception names and the root object key, and for the `init(coder:)`
+code constants, four exception names, `NSStringFromClass(_:)`, the root object key and the `init(coder:)`
 initializers of `NSString`, `NSNumber`, `NSValue` and `NSError` (PROMPT.md §7.6 step 2). It also
 takes the archiving round trips that earlier areas handed to this one (`Foundation/NSString`
 N7, `Foundation/NSNumber`, `Foundation/NSError` N5, `Foundation/NotificationCenter` X5).
@@ -61,6 +61,7 @@ pages named. The exact URL of each symbol is in `api-docs/Foundation.json` under
 | [Co] | https://developer.apple.com/documentation/foundation/nscoder (the lists of members and conformances, inherited by) |
 | [Com] | the member pages under [Co] that `api-docs` lists for `NSCoder`, among them `allowskeyedcoding`, `containsvalue(forkey:)`, `decodingfailurepolicy-swift.property`, `requiressecurecoding`, `allowedclasses`, `decodeobject(of:forkey:)` (both), `decodetoplevelobject(of:forkey:)` (both), `failwitherror(_:)`, `error`, `systemversion`, `version(forclassname:)`, `encode(_:)` (object and data), `encoderootobject(_:)`, `encodeconditionalobject(_:)`, `encodebycopyobject(_:)`, `encodebyrefobject(_:)`, `encodearray(ofobjctype:count:at:)`, `decodearray(ofobjctype:count:at:)`, `decodebytes(withreturnedlength:)`, `decodedata()`, `decodevalue(ofobjctype:at:size:)`, `decodepropertylist(forkey:)`, `decodebytes(forkey:minimumlength:)`, `decodebytes(withminimumlength:)` |
 | [Pol] | https://developer.apple.com/documentation/foundation/nscoder/decodingfailurepolicy-swift.enum and its pages `raiseexception`, `seterrorandreturn`, `init(rawvalue:)` |
+| [Names] | The additional entries in `api-docs/Foundation.json` cite https://developer.apple.com/documentation/foundation/nsexceptionname/invalidargumentexception, https://developer.apple.com/documentation/foundation/nsexceptionname/rangeexception and https://developer.apple.com/documentation/foundation/nsstringfromclass(_:) |
 | [KA] | https://developer.apple.com/documentation/foundation/nskeyedarchiver (overview, lists of members and conformances) |
 | [KAm] | the member pages under [KA] that `api-docs` lists for `NSKeyedArchiver`, among them `init(requiringsecurecoding:)`, `init(forwritingwith:)`, `archiveddata(withrootobject:requiringsecurecoding:)`, `archiveddata(withrootobject:)`, `archiverootobject(_:tofile:)`, `finishencoding()`, `encodeddata`, `outputformat`, `requiressecurecoding`, `encodeencodable(_:forkey:)`, `encodeconditionalobject(_:forkey:)`, the two `setclassname(_:for:)` and the two `classname(for:)` |
 | [KU] | https://developer.apple.com/documentation/foundation/nskeyedunarchiver (overview: scope, missing keys, coercions; lists of members and conformances) |
@@ -88,7 +89,7 @@ Swift none of them can be caught.
 
 ### The declarations
 
-161 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSCoding"`:
+164 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSCoding"`:
 
 - `NSCoding.init(coder:)`, `NSCoding.encode(with:)` [Cg] and
   `NSSecureCoding.supportsSecureCoding` [SC]: the requirements of the two protocols, whose
@@ -151,6 +152,10 @@ Swift none of them can be caught.
   as `NSKeyedArchiver`.
 - `NSExceptionName.invalidArchiveOperationException`,
   `NSExceptionName.invalidUnarchiveOperationException` and `NSKeyedArchiveRootObjectKey` [Cst].
+- `NSExceptionName.invalidArgumentException`, `NSExceptionName.rangeException` and
+  `NSStringFromClass(_:)` [Names]. The oracle accepted the two properties as `NSExceptionName`
+  in `compile_NSExceptionName_invalidArgumentException` and `compile_NSExceptionName_rangeException`.
+  It accepted the function as `(AnyClass) -> String` in `compile_func_NSStringFromClass`.
 - `NSString.init(coder:)`, `NSNumber.init(coder:)`, `NSValue.init(coder:)`,
   `NSError.init(coder:)` [Cls]. `NSNotification.init(coder:)` already has an entry of
   `Foundation/NotificationCenter`; its behavior is taken here (group R).
@@ -161,7 +166,7 @@ the probes themselves are the probe author's stage.
 ### Decisions taken from the pages
 
 - Availability is as each page gives it. From iOS 2.0: the three classes and most of their
-  members, the two protocols and their requirements, the exception names. Later:
+  members, the two protocols and their requirements, the exception names and `NSStringFromClass(_:)`. Later:
   `requiresSecureCoding` and `allowedClasses` of `NSCoder` and `requiresSecureCoding` of both
   subclasses and `decodePropertyList(forKey:)` from 6.0; `NSKeyedArchiveRootObjectKey` from 7.0;
   the two generic `decodeObject(of:forKey:)` from 8.0; `decodingFailurePolicy`, the enumeration,
@@ -531,7 +536,8 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   Observed in `c2_exception_name_rawvalue`, `c2_exception_names`, `c2_exception_names_differ`,
   `c2_root_object_key`. The strings are `NSInvalidArchiveOperationException`,
   `NSInvalidUnarchiveOperationException` and `root`, respectively. Both names round-trip by raw
-  value.
+  value. In `c2_exception_names_differ` the two archiving names compare unequal. The archive
+  name also differs from `invalidArgumentException` and the unarchive name from `rangeException`.
 - C3. `rawValue` of `raiseException` and of `setErrorAndReturn`; `init(rawValue:)` with each of
   them (the case it gives, by name), and with `2` and with `-1` (`nil`, or a case).
   Observed in `c3_init_rawvalue_cases`, `c3_init_rawvalue_outside`, `c3_raw_values`. Raise is 0 and
@@ -1225,6 +1231,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `version(forClassName:)` | X8 (unarchiver) | X8 (no such class) | X8 (archiver, the base class) |
 | the five error constants | C1 | C1 (ranges) | F1 |
 | `NSExceptionName` constants, `NSKeyedArchiveRootObjectKey` | C2 | A8 | A8 |
+| `NSStringFromClass(_:)` | `compile_func_NSStringFromClass` | Y13 | A1, A2 (nil allowed classes) |
 | `NSKeyedArchiver` (the class, its 7 conformances), `init(requiringSecureCoding:)` | A1 | G1 | A9 |
 | `init()`, `init(forWritingWith:)`, `init(forWritingWithMutableData:)` | A2 | A2 | A2 (encoding into the data), A8 |
 | `archivedData(withRootObject:requiringSecureCoding:)` | A8 | O8, O9 | R1 |
@@ -1379,6 +1386,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   readers to one level of containers. Try replacing the object table, null marker or a
   reference with a malformed value and record the error text as well as its code. Nashi
   reports corrupt input for malformed references and supplies a diagnostic of its own.
+- Y13. A1 and A2 see nil allowed classes, so they never call `NSStringFromClass(_:)`.
+  Record its result for `NSObject`, a Swift class with an explicit Objective-C name and a
+  top-level Swift class without one. Nashi uses the Objective-C name when supplied and
+  otherwise the module-qualified Swift name [Names]. C2 does not record the raw strings of
+  `invalidArgumentException` and `rangeException`. Read both directly to check the use of
+  the Objective-C exception names `NSInvalidArgumentException` and `NSRangeException`
+  from [KUm] and [KU].
 
 ## For the implementer
 
