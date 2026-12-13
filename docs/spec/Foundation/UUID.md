@@ -309,10 +309,11 @@ golden of that text; each is repaired under its id.
   check for `random(using:)`. Reruns at `9a7ac451c` and `b93294c51` ended before a judge verdict.
   The long-run harness printed `state=exited` and `exit=killed` after
   `tools/conform --filter Foundation/UUID` on both reruns and again at `1f8a33119`,
-  `25fe8aaa9`, `f54479add`, `450c3254f`, and `34fa41a21`. The latest attempt produced no judge
-  verdict. At `34fa41a21`, all 47 linked documentation entries had public compile probes whose
-  goldens matched the probe IDs and source hashes and contained a single `compiles: true` record. The API index, public probe sources, goldens, target area list,
-  Nashi UUID sources, and vendored swift-foundation match the passing revision.
+  `25fe8aaa9`, `f54479add`, `450c3254f`, `34fa41a21`, and `b9b3023ae`. The latest attempt
+  produced no judge verdict. At `b9b3023ae`, all 47 linked documentation entries had public
+  compile probes whose goldens matched the probe IDs and source hashes and contained a single
+  `compiles: true` record. The API index, public probe sources, goldens, target area list,
+  Nashi sources, and vendored swift-foundation match the passing revision.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
