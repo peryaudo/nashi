@@ -666,8 +666,10 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   records. A round trip with a stored negative location remains open.
   `r10_negative_build` already enumerates (61, 3) for the input (-3, 5)
   before archiving. Try `add(-1)` alone (`m1_add_negative` records first index
-  -1), record the ranges before archiving and after decoding, then call
-  `add(2)` and record the class, count and ranges again.
+  -1). Record the first index, count and ranges on the same object that
+  goes into the archive. Repeat those observations and check mutability
+  after decoding and after `add(2)`. This separates a change during insertion
+  from one during the round trip.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
 - R1, R6. The two-range recording encoders cast the object at `NSRangeData`
@@ -675,6 +677,13 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   whether the custom coder also receives mutable data, record
   `isKind(of: NSMutableData.self)` on the object before the cast for each
   set class. Nashi supplies mutable data to both kinds of coder.
+- R5, R7. The logs show which overrides ran. They cannot distinguish a
+  direct call from one forwarded by `NSCoder`. For [1, 40, 3], log both
+  `decodeValue` overloads separately, including the size when present.
+  For the R7 two-range record, log both `decodeObject(forKey:)` and the
+  array-of-classes overload, including the requested classes. Nashi calls
+  the sized method with four bytes and requests `NSData` for `NSRangeData`.
+  Its base coder forwards both requests to the overrides these probes log.
 - R5, R9. The [unkeyed error probes](#archive-fields-and-malformed-records-observed)
   supply every field, including the zero location and zero length below.
   Try [1, 0, 3] with an error already set before the count. For comparison
@@ -695,14 +704,20 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   (-6, 9) to {63} and {64} separately. Record first and last indexes and
   membership of -6, 0 and the original index as well as count and ranges.
   The empty enumeration for {70} alone cannot establish membership.
+  Also try adding (-2, 3) to a set already holding (58, 6) and (70, 1).
+  The target's IndexSets test expects all three ranges in ascending order.
+  Neither R10 insertion probe starts with two ranges.
 - R11 adds an existing index. To observe a change after the same round trip
   with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
   the ranges again. R10 already shows insertion of a separate range.
 - For `NSRangeCount` 2, try absent or truncated data, an extra pair, or nine
   bytes of 0x80 followed by 0x02 as the first location and then 01 05 01.
   Nashi reports corrupt data (NSCoding D10–D11). R8 uses complete records.
-  To isolate the length sum from the end of a range, try overlapping
-  (0, `Int.max`) and (1, 1). Nashi rejects a sum above `Int.max` before merging.
+  To isolate the length sum from the end of a range, compare two packed
+  records in separate probes. Use (0, `Int.max - 1`), (1, 1) for a sum of
+  `Int.max` and change the second range to (1, 2) to exceed it by one.
+  Both records have the same union and all ends fit. Enumerate ranges
+  only. Nashi checks the sum before merging and rejects the second record.
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
 - The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
@@ -1015,9 +1030,18 @@ lists all four for `Foundation/NSIndexSetCoding`.
   for the zero length. Both coders still report the error.
 - R8. The target rejects (66, -1) in `r8_negative_length_end_above_64_single`
   because the end exceeds 64. The simulator returns an immutable set of
-  count -1 and enumerates (66, -1).
-- R10. `r10_negative_add_to_high` enumerates two ranges on the target.
-  The simulator enumerates none. Both report count 10.
+  count -1 and enumerates (66, -1). This result cannot be expressed as
+  an ascending Swift `Range<Int>` with the same bounds.
+- R10. Both sides report count 10 in `r10_negative_add_to_high`. On the
+  target the existing index 70 puts the set outside the first 64 indexes.
+  `add(in:)` inserts the signed range unchanged and `enumerateRanges`
+  visits both ranges. The simulator makes no range callbacks.
+
+A separate R8 discrepancy has no golden and is outside the four failures.
+For integer fields (0, -1) the [oracle process ended](#ended-the-process).
+Nashi's `decodedSpan` rejects the negative end and the initializer calls
+`failWithError(_:)`. The IndexSets test with a keyed unarchiver expects
+nil and a corruption error. The discarded probe used a custom decoder.
 
 Before the two R5 zero-field probes, the same command went from
 **327/331 PASS (4 FAIL)** to **329/331 PASS (2 FAIL)** after the reader
@@ -1192,7 +1216,8 @@ two-range requests and an immutable result of count 136 enumerating (2, 7),
 empty and [`R9 1`] respectively, the latter from the call before decoding.
 
 **R10–R11.** Both secure round trips succeed with `NSMutableIndexSet` and
-`NSIndexSet` allowed. Both decoded objects pass the mutable class check and cast.
+`NSIndexSet` allowed. Both decoded objects pass the mutable class check and cast
+before `add(_:)`. The probes then record the count and ranges on that object.
 
 - `r10_negative_build` adds (-3, 5) and (`NSNotFound - 1`, 1). Already before
   archiving, count is 4 and the ranges are (61, 3), (`Int.max - 1`, 1).
