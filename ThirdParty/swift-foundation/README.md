@@ -537,3 +537,11 @@ process-local counter. See the oracle results in `docs/spec/Foundation/ProcessIn
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`,
 `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
+
+### `process-info-unique-string-pid-padding`
+
+Pad the decimal PID field of the target's unique string to a minimum width of five
+digits, preserving larger PIDs in full. The public `g2_shape` golden records the
+minimum width and equality with the process identifier after decimal parsing.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.

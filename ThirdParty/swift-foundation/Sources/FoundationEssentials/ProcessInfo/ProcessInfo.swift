@@ -146,7 +146,9 @@ final class _ProcessInfo: Sendable {
         }
         let hex = String(count, radix: 16, uppercase: true)
         let counter = String(repeating: "0", count: 16 - hex.count) + hex
-        return "\(uuid)-\(processIdentifier)-\(counter)"
+        let pid = String(processIdentifier)
+        let paddedPID = String(repeating: "0", count: max(0, 5 - pid.count)) + pid
+        return "\(uuid)-\(paddedPID)-\(counter)"
 #else
         let uuid = UUID().uuidString
         let pid = processIdentifier

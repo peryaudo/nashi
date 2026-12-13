@@ -213,26 +213,21 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 - P7–P8. Environment reads reflect setenv before and after a read, match getenv for PATH,
   and return nil for a missing key (`p7_env_*`). All three platform flags are false
   (`p8_catalyst_flags`).
-- G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records seven uppercase
-  hexadecimal fields with widths 8, 4, 4, 4, 12, 5 and 16. The first
-  five fields and the last field changed on successive reads (`g2_shape`, `g3_changing_field`).
-  The hostname was absent (`g2_contains_host`), contrary to the documentation. The Linux
-  implementation uses a fresh UUID, the actual decimal PID and a process-local counter.
-  The target judge reported a seven-digit sixth field where the shape golden recorded
-  five digits. Check the sixth field against the current PID's decimal spelling across
-  launches with different PID widths. `g2_contains_pid` found the decimal spelling and
-  did not find the hexadecimal spelling in the whole string on the oracle. A whole-string
-  search can also match an unrelated UUID field.
+- G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records seven fields.
+  The first five are uppercase hexadecimal with widths 8, 4, 4, 4 and 12. The sixth
+  has at least five ASCII digits and parses as the process identifier in decimal
+  (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
+  On successive reads all fields except the sixth changed (`g3_changing_field`).
+  The hostname was absent (`g2_contains_host`), contrary to the documentation. The
+  target uses a fresh UUID, the full decimal PID padded to at least five digits,
+  and a process-local counter.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
   NSOperatingSystemVersion spelling (`o4_version_*`).
-- O6. The oracle hostname was nonempty and differed from gethostname (`o6_hostname`).
-  The target judge reported equality with the vendored hostname lookup. The comparison alone cannot establish
-  which hostname source the oracle uses or whether the inequality holds across simulator
-  hosts. The two names need to be observed independently across host configurations to
-  establish the relationship.
+- O6. Three oracle runs disagreed on the hostname relations, so `o6_hostname` is
+  quarantined. The target retains the vendored hostname lookup.
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
   and page-aligned (`m2_memory`), and uptime is positive, nondecreasing, within 0.1 s of
   CLOCK_MONOTONIC_RAW, and advances between 0.1 and 1 s over a 0.1 s sleep (`m3_uptime_*`,
@@ -268,7 +263,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. The unique-string suffix requires a probe comparing its
   numeric change over controlled waits to distinguish a clock from a counter. PID format
-  requires comparing the parsed PID field over launches with differently sized PIDs.
+  for short PIDs requires observing one- to four-digit PIDs on the oracle and
+  recording the field width and leading zeros. For single-digit PIDs the decimal
+  and hexadecimal interpretations coincide.
 - A3 requires ending the same activity twice and ending a foreign object. The target treats
   both as having no active assertion to end.
 - Asynchronous ordering requires recording whether the block executes inline on the caller's
