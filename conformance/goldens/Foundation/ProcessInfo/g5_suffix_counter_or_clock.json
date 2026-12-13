@@ -12,12 +12,17 @@
       "value": true
     },
     {
-      "key": "back_to_back_step_small",
+      "key": "back_to_back_step_within_elapsed",
       "kind": "value",
       "value": true
     },
     {
       "key": "after_wait_increases",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_wait_step_within_elapsed",
       "kind": "value",
       "value": true
     },
@@ -34,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5477df40330ae421b44383b62b2e8b47e975a32e9892f6cdb1cab4f1cbc5af5a"
+  "source_sha256": "a6e24ed333da0a718b23e3c14f3a4f3b7e1c849ee52eaae5dc244eb6e29b02dd"
 }
