@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m3_set_set_methods_add",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["addSet:[\"b\"]"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1353aa13b26c39180745c3bd230cf8cb8339525119c73307240303274801ba0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m3_set_both_methods_remove",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["removeObject:c"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e06612ffcdd8fd7dd7708c5154aebd6e900209ef978ae09f77d68b6c4ad2f1"
+}

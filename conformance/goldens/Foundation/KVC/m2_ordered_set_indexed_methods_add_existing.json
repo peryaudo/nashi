@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m2_ordered_set_indexed_methods_add_existing",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["insert:3"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["p", "q", "s", "q"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9844e9eb06a06526d7c9b9dcf465d670470b064e0ee4ad3bad1b510c8926cd0e"
+}

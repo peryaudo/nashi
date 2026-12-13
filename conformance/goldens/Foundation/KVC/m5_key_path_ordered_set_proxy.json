@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/m5_key_path_ordered_set_proxy",
+  "records": [
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": ["x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbc407a9c0e20bc3b698c5aeb3372e37310983e7329f19ae0860e5b2d9f0c75e"
+}

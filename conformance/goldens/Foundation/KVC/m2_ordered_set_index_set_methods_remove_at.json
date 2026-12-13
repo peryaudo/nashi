@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m2_ordered_set_index_set_methods_remove_at",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove:[1]"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["p", "s"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14236e445531363b56159d484c5ed48199fa498ddfa534bc79d3a040ce033df7"
+}
