@@ -20,6 +20,32 @@ final class IndexSetTests: XCTestCase {
         try expectChecks(4890, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
+    /// Exchange secure archives with the toolchain's Foundation (NSIndexSet.md [CL]).
+    func testSecureArchivesInteroperateWithCorelibs() throws {
+        let program = try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms)
+        let run = IndexSet(128..<257)
+        let disjoint = run.union([0, 1, 16384, NSNotFound - 1])
+        let cases = [NSIndexSet(), NSIndexSet(indexSet: run), NSIndexSet(indexSet: disjoint),
+                     NSMutableIndexSet(indexSet: disjoint)]
+        for original in cases {
+            let archive = try NSKeyedArchiver.archivedData(withRootObject: original, requiringSecureCoding: true)
+            let ended = try execute([program.path, "rearchive", archive.base64EncodedString()], seconds: 120)
+            XCTAssertFalse(ended.signalled)
+            XCTAssertEqual(ended.status, 0, ended.errors)
+            XCTAssertEqual(ended.errors, "")
+            let lines = ended.output.components(separatedBy: "\n")
+            XCTAssertEqual(lines.count, 3)
+            let expected = (original as IndexSet).rangeView.map { [$0.lowerBound, $0.count] }
+            XCTAssertEqual(lines.first, String(describing: expected))
+            XCTAssertEqual(lines.last, "")
+            let text = try XCTUnwrap(lines.dropFirst().first)
+            let data = try XCTUnwrap(Data(base64Encoded: text))
+            let restored = try XCTUnwrap(NSKeyedUnarchiver.unarchivedObject(ofClass: NSIndexSet.self, from: data))
+            XCTAssertTrue(type(of: restored) == type(of: original))
+            XCTAssertEqual(restored as IndexSet, original as IndexSet)
+        }
+    }
+
     /// A call that breaks a precondition of "Ended the process" ends the process in that call,
     /// with a message that names the member, and is not an unimplemented member.
     func testBrokenPreconditionsEndTheProcess() throws {

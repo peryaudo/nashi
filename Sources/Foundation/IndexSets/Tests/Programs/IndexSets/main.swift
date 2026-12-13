@@ -5,8 +5,8 @@
 // the oracle did not record, checked against a plain model (a Swift Set of the indexes), the
 // selectors of the Objective-C names, and the choices recorded as unobserved. Without an
 // argument it prints one line for every check that fails and, last, the number of checks made,
-// which the test states. With an argument it reaches the call the argument names and must not
-// come back.
+// which the test states. With "rearchive" it exchanges archives with the host. Each other
+// argument reaches the call it names and must not come back.
 
 import Foundation
 
@@ -47,6 +47,15 @@ struct Numbers {
 if CommandLine.arguments.count > 1 {
     let set = NSMutableIndexSet()
     switch CommandLine.arguments[1] {
+    case "rearchive":
+        guard CommandLine.arguments.count == 3,
+              let archive = Data(base64Encoded: CommandLine.arguments[2]),
+              let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSIndexSet.self, from: archive)
+        else { exit(1) }
+        print(ranges(decoded))
+        let encoded = try NSKeyedArchiver.archivedData(withRootObject: decoded, requiringSecureCoding: true)
+        print(encoded.base64EncodedString())
+        exit(0)
     case "init-index-notfound": _ = NSIndexSet(index: NSNotFound)
     case "init-range-past-notfound": _ = NSIndexSet(indexesIn: R(NSNotFound - 1, 2))
     case "init-range-overflow": _ = NSIndexSet(indexesIn: R(NSNotFound - 1, Int.max))

@@ -873,6 +873,14 @@ successful secure archiving of `IndexSet([1, 2, 5])`, no throw or error on decod
 `[NSIndexSet.self]` and the indexes [1, 2, 5]. The field layout and decoding
 checks above come from [CL]. The simulator golden records no archive fields.
 
+In a separate interoperability check with [CL], Swift 6.4.3 on Linux wrote
+secure archives of an empty set, one range (128, 129), and four ranges
+(0, 2), (128, 129), (16384, 1), (`NSNotFound - 1`, 1). The target read
+and enumerated those ranges and wrote new secure archives. [CL] read back
+the original indexes and class in each case, including the four ranges
+sent as an `NSMutableIndexSet`. `IndexSetTests.testSecureArchivesInteroperateWithCorelibs`
+checks both directions. This leaves iOS archive interchange unverified.
+
 The coding compile probes, `Foundation/NSCoding/r9_indexset` and the G1–G6 buffer
 probes type-check against the rebuilt target. Type-checking all 283 public files together
 reported one error in `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. The target
