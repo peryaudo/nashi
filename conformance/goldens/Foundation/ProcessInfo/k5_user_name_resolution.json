@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/k5_user_name_resolution",
+  "records": [
+    {
+      "key": "user_name_is_string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "process_name_is_string",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4690660c7975a87ee9ba84b7348a4b964b2799ea6012b9003b8a921ffccfd846"
+}
