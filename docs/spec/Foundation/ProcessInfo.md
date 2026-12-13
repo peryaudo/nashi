@@ -243,10 +243,13 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   PID fields matched the process's unpadded decimal PID, and the whole strings differed.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID and the unpadded decimal PID.
-- G5. The `g5_suffix_counter_or_clock` golden records an increase of fewer than
-  1,000 ticks across consecutive samples and more than 100,000 across the driven
-  wait. The consecutive interval includes splitting the first string and parsing
-  its suffix, so the upper bound also depends on parsing time and scheduling.
+- G5. `g5_suffix_counter_or_clock` checks the step between two back-to-back reads and
+  across a driven 0.2 s wait against the `CLOCK_MONOTONIC_RAW` time measured around
+  each read, at 24 MHz with margins of 2% and 240 ticks, so parsing and scheduling
+  delays widen the accepted range with the step. It also records that the step across
+  the wait exceeds 100,000 ticks. Its golden is the oracle's answer to this form; an
+  earlier form bounded the back-to-back step by a fixed 1,000 ticks and could fail on
+  elapsed time alone.
   The three rates measured by `g5_suffix_tick_rate`
   all classified within 2% of 24 MHz over driven intervals of 0.1, 0.2, and
   0.3 s. Apple's OSS reads `mach_absolute_time()`. Nashi converts raw monotonic
@@ -370,14 +373,6 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemName`; K6 by
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`.
-
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The latest target
-judge exited with status 2 and reported `Foundation/ProcessInfo: public 164/165
-PASS (1 FAIL)`. Only `g5_suffix_counter_or_clock` failed, on
-`back_to_back_step_small`. At the nominal rate, that check requires the
-interval between suffix timestamps to be under approximately 42 microseconds.
-`g5_suffix_tick_rate` passed. A run-independent clock check needs to account for
-measured elapsed time, as the tick-rate probe does.
 
 The public `o4_version_description` and `o4_version_description_reported` goldens
 record the default description of a memberwise-initialized value and of
