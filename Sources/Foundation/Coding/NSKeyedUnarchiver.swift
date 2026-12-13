@@ -479,10 +479,11 @@ extension NSKeyedUnarchiver {
 
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public class func unarchiveObject(withFile path: String) -> Any? {
-        // Y1. A readable file can still fail archive initialization.
+        // Y1. The file API returns nil on archive initialization or root decoding failure.
         guard let data = try? Data(contentsOf: URL(fileURLWithPath: path)),
               let reader = try? NSKeyedUnarchiver(legacyData: data) else { return nil }
-        return reader.decodeLegacyRoot()
+        defer { reader.finishDecoding() }
+        return try? reader.decodeTopLevelObject(forKey: NSKeyedArchiveRootObjectKey)
     }
 
     private func decodeLegacyRoot() -> Any? {
