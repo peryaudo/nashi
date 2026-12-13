@@ -1100,3 +1100,8 @@ At branch head `3a966ca54`, the conformance harness reported `state=exited`
 and `exit=killed` after printing only the conform invocation. The judge
 printed no verdict. Both TypeIndex entries match main in key order and
 values, and the target area is listed.
+
+At branch head `838c403ea`, `harness/long-run wait fm-conform` reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
+The command printed only the conform invocation. The current public suite
+still lacks a target verdict.
