@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_identifier_separators",
+  "records": [
+    {
+      "key": "i:zh_Hant_HK",
+      "kind": "value",
+      "value": ["zh-HK", "nil"]
+    },
+    {
+      "key": "i:zh-Hant-HK",
+      "kind": "value",
+      "value": ["zh-HK", "Hant"]
+    },
+    {
+      "key": "i:zh_Hans_HK",
+      "kind": "value",
+      "value": ["zh-Hans-HK", "Hans"]
+    },
+    {
+      "key": "i:zh-Hans-HK",
+      "kind": "value",
+      "value": ["zh-Hans-HK", "Hans"]
+    },
+    {
+      "key": "i:zh_Hant_TW",
+      "kind": "value",
+      "value": ["zh-TW", "nil"]
+    },
+    {
+      "key": "i:zh-Hant-TW",
+      "kind": "value",
+      "value": ["zh-TW", "Hant"]
+    },
+    {
+      "key": "i:uz_Arab_AF",
+      "kind": "value",
+      "value": ["uz-Arab-AF", "Arab"]
+    },
+    {
+      "key": "i:uz-Arab-AF",
+      "kind": "value",
+      "value": ["uz-Arab-AF", "Arab"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67925cbd1ce07c7611173f302ac7a3060eff609941508b21a74f33d7de8da8a1"
+}

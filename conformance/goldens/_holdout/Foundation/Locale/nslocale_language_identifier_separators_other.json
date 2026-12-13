@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_identifier_separators_other",
+  "records": [
+    {
+      "key": "i:sr_Cyrl_RS",
+      "kind": "value",
+      "value": ["sr-RS", "nil"]
+    },
+    {
+      "key": "i:sr-Cyrl-RS",
+      "kind": "value",
+      "value": ["sr-RS", "nil"]
+    },
+    {
+      "key": "i:pa_Guru_PK",
+      "kind": "value",
+      "value": ["pa-PK", "nil"]
+    },
+    {
+      "key": "i:pa-Guru-PK",
+      "kind": "value",
+      "value": ["pa-PK", "nil"]
+    },
+    {
+      "key": "i:az_Latn_AZ",
+      "kind": "value",
+      "value": ["az-AZ", "nil"]
+    },
+    {
+      "key": "i:az-Latn-AZ",
+      "kind": "value",
+      "value": ["az-AZ", "nil"]
+    },
+    {
+      "key": "i:zh_Hant_MO",
+      "kind": "value",
+      "value": ["zh-MO", "nil"]
+    },
+    {
+      "key": "i:zh-Hant-MO",
+      "kind": "value",
+      "value": ["zh-MO", "Hant"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fab2871a1e0ece061612e552ff2905877a45ed1b94489db5ca2aa250817d913"
+}

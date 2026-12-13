@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/available_identifiers_many_reads",
+  "records": [
+    {
+      "key": "swift_more_than_two_orders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ns_more_than_two_orders",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41385b242aa3f96a8164504fce8c41256609192ab618e7cecec7ffe20e311d44"
+}

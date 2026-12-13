@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/Locale/canonical_script_adding_aliases",
+  "records": [
+    {
+      "key": "c:sh",
+      "kind": "value",
+      "value": "sh"
+    },
+    {
+      "key": "l:sh",
+      "kind": "value",
+      "value": "sh"
+    },
+    {
+      "key": "nc:sh",
+      "kind": "value",
+      "value": "sh"
+    },
+    {
+      "key": "nl:sh",
+      "kind": "value",
+      "value": "sh"
+    },
+    {
+      "key": "c:sh_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:sh_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:sh_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "nl:sh_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:sh-RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "l:sh-RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:sh-RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nl:sh-RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:sh_BA",
+      "kind": "value",
+      "value": "sh_BA"
+    },
+    {
+      "key": "l:sh_BA",
+      "kind": "value",
+      "value": "sh-BA"
+    },
+    {
+      "key": "nc:sh_BA",
+      "kind": "value",
+      "value": "sh_BA"
+    },
+    {
+      "key": "nl:sh_BA",
+      "kind": "value",
+      "value": "sh-BA"
+    },
+    {
+      "key": "c:mo",
+      "kind": "value",
+      "value": "mo"
+    },
+    {
+      "key": "l:mo",
+      "kind": "value",
+      "value": "mo"
+    },
+    {
+      "key": "nc:mo",
+      "kind": "value",
+      "value": "mo"
+    },
+    {
+      "key": "nl:mo",
+      "kind": "value",
+      "value": "mo"
+    },
+    {
+      "key": "c:mo_MD",
+      "kind": "value",
+      "value": "mo_MD"
+    },
+    {
+      "key": "l:mo_MD",
+      "kind": "value",
+      "value": "mo-MD"
+    },
+    {
+      "key": "nc:mo_MD",
+      "kind": "value",
+      "value": "mo_MD"
+    },
+    {
+      "key": "nl:mo_MD",
+      "kind": "value",
+      "value": "mo-MD"
+    },
+    {
+      "key": "c:in_SG",
+      "kind": "value",
+      "value": "id_SG"
+    },
+    {
+      "key": "l:in_SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "nc:in_SG",
+      "kind": "value",
+      "value": "id_SG"
+    },
+    {
+      "key": "nl:in_SG",
+      "kind": "value",
+      "value": "id-SG"
+    },
+    {
+      "key": "c:jw_ID",
+      "kind": "value",
+      "value": "jv_ID"
+    },
+    {
+      "key": "l:jw_ID",
+      "kind": "value",
+      "value": "jv-ID"
+    },
+    {
+      "key": "nc:jw_ID",
+      "kind": "value",
+      "value": "jv_ID"
+    },
+    {
+      "key": "nl:jw_ID",
+      "kind": "value",
+      "value": "jv-ID"
+    },
+    {
+      "key": "c:tl",
+      "kind": "value",
+      "value": "fil"
+    },
+    {
+      "key": "l:tl",
+      "kind": "value",
+      "value": "fil"
+    },
+    {
+      "key": "nc:tl",
+      "kind": "value",
+      "value": "fil"
+    },
+    {
+      "key": "nl:tl",
+      "kind": "value",
+      "value": "fil"
+    },
+    {
+      "key": "c:cmn_TW",
+      "kind": "value",
+      "value": "zh_TW"
+    },
+    {
+      "key": "l:cmn_TW",
+      "kind": "value",
+      "value": "zh-Hant"
+    },
+    {
+      "key": "nc:cmn_TW",
+      "kind": "value",
+      "value": "zh_TW"
+    },
+    {
+      "key": "nl:cmn_TW",
+      "kind": "value",
+      "value": "zh-Hant"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "037a5440ffef3f8a7ec43bc116f9b0f4598f953910e4172d7df826d2295bfeb8"
+}

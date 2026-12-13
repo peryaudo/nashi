@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/Locale/canonical_script_adding_aliases_other",
+  "records": [
+    {
+      "key": "c:sh_HR",
+      "kind": "value",
+      "value": "hr_HR"
+    },
+    {
+      "key": "l:sh_HR",
+      "kind": "value",
+      "value": "hr-HR"
+    },
+    {
+      "key": "nc:sh_HR",
+      "kind": "value",
+      "value": "hr_HR"
+    },
+    {
+      "key": "nl:sh_HR",
+      "kind": "value",
+      "value": "hr-HR"
+    },
+    {
+      "key": "c:sh-ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "l:sh-ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "nc:sh-ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "nl:sh-ME",
+      "kind": "value",
+      "value": "sh-ME"
+    },
+    {
+      "key": "c:prs",
+      "kind": "value",
+      "value": "prs"
+    },
+    {
+      "key": "l:prs",
+      "kind": "value",
+      "value": "prs"
+    },
+    {
+      "key": "nc:prs",
+      "kind": "value",
+      "value": "prs"
+    },
+    {
+      "key": "nl:prs",
+      "kind": "value",
+      "value": "prs"
+    },
+    {
+      "key": "c:prs_AF",
+      "kind": "value",
+      "value": "prs_AF"
+    },
+    {
+      "key": "l:prs_AF",
+      "kind": "value",
+      "value": "prs-AF"
+    },
+    {
+      "key": "nc:prs_AF",
+      "kind": "value",
+      "value": "prs_AF"
+    },
+    {
+      "key": "nl:prs_AF",
+      "kind": "value",
+      "value": "prs-AF"
+    },
+    {
+      "key": "c:swc_CD",
+      "kind": "value",
+      "value": "swc_CD"
+    },
+    {
+      "key": "l:swc_CD",
+      "kind": "value",
+      "value": "swc-CD"
+    },
+    {
+      "key": "nc:swc_CD",
+      "kind": "value",
+      "value": "swc_CD"
+    },
+    {
+      "key": "nl:swc_CD",
+      "kind": "value",
+      "value": "swc-CD"
+    },
+    {
+      "key": "c:scc_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:scc_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "nc:scc_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "nl:scc_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:scr",
+      "kind": "value",
+      "value": "hr"
+    },
+    {
+      "key": "l:scr",
+      "kind": "value",
+      "value": "hr"
+    },
+    {
+      "key": "nc:scr",
+      "kind": "value",
+      "value": "hr"
+    },
+    {
+      "key": "nl:scr",
+      "kind": "value",
+      "value": "hr"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "576e962528429c991fef36c9282188d1617a3bb1f719d19669c3042eb8b38cc3"
+}
