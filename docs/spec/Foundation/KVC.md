@@ -341,14 +341,15 @@ Probe names below are relative to `Foundation/KVC`.
   Boolean behavior and Int8 truncation.
 
   The flow's target judge reported 172 of 185 passing (11 failures and two
-  traps). Its output includes false for NaN in `s3_bool_computed_number_nan`
-  and false for 0.5 in `s3_bool_inherited_setter`. The `boolValue` conversion
-  treats both as nonzero. Running `python3 toolchain/tests/test_stdlib.py
-  PropertyEncodings` stopped in setup with zero tests run. The installed
-  compiler's recorded series ends at 0023, and this tree requires 0024.
-  After the flow rebuilds the compiler, verify both encodings with
-  `PropertyEncodings` and rebuild the target and ProbeKit before judging
-  the Boolean probes again.
+  traps). The saved results after the S8 setter changes accounted for five
+  NSNumber-to-Bool mismatches and two NSString-to-Bool traps. The latest
+  excerpt shows two of those mismatches: false for NaN in
+  `s3_bool_computed_number_nan` and false for 0.5 in
+  `s3_bool_inherited_setter`. NSNumber's `boolValue` treats both as nonzero.
+  The focused `PropertyEncodings` test still stopped in setup with zero
+  tests run because the installed compiler's recorded series ends at 0023.
+  The flow needs a compiler built through 0024, a passing metadata test and
+  fresh target, ProbeKit and probe builds to verify the Boolean setters.
 
   The same run reports six compile errors in the Point, Size and Rect
   variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
