@@ -406,6 +406,14 @@ Packages
   `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`. Does it leave
   out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
   walk or below it? See `enumerator_url_appledouble_sockets`.
+- U32. `setAttributes` of `.hfsCreatorCode`, `.hfsTypeCode` and `.busy`, each alone on a
+  regular file: does it throw, and what does `attributesOfItem` then hold for the key? See
+  `setAttributes_hfs_creator_code`, `setAttributes_hfs_type_code` and `setAttributes_busy`.
+- U33. `.extensionHidden` set to `true`, then `false`, on a writable file: the result of each
+  call and the readback. See `setAttributes_extension_hidden`.
+- U34. `.creationDate` and `.extensionHidden`, each on a file of mode `0o444`: does the call
+  throw, and does the readback change? See `setAttributes_creation_date_read_only` and
+  `setAttributes_extension_hidden_read_only`.
 
 ## Observed
 
@@ -607,14 +615,6 @@ Packages
 
 ## Not probed
 
-- `setAttributes` of `.hfsCreatorCode`, `.hfsTypeCode`, and `.busy`. Set each key
-  separately on a regular file in the temporary directory and record the result and
-  attribute readback. The target retains the vendored `featureUnsupported` error.
-- Setting `.extensionHidden` and refusal of creation-date or extension-visibility
-  changes. Set `.extensionHidden` to true and false on a writable file and read it back.
-  On a file with mode `0o444`, try each metadata change separately and record the
-  result and attribute readback. The target propagates failures of its extended
-  attribute writes as file-write errors.
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
@@ -641,7 +641,7 @@ Packages
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U31. Every behavior probe works only below a directory it makes under
+for U1–U34. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
