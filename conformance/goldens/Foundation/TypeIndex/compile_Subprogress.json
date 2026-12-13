@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_Subprogress",
   "records": [
     {
-      "key": "name",
+      "key": "introducedVersionReached",
       "kind": "value",
-      "value": "NSProgress"
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f86ed97d5499235a0b0017c713839ad35c4aa98742adf70130e840414a7c7c5b"
+  "source_sha256": "7242ab13fd801940fedbe64f5b1af2c4fbccc3bd22d919c6e90db71d5b24e864"
 }

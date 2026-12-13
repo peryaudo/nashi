@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSProgress"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d25f0032a2723b9aeef137a9f0ea47a711d15795c2a3200966eace1a877eb6"
+}

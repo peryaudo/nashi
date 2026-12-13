@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_ProgressManager_other",
   "records": [
     {
-      "key": "present",
+      "key": "previousMajorReached",
       "kind": "value",
-      "value": false
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "315527d5d2c6961777e55eac6ac5a17b3e7d27046b575e2b497c4bf6201f5ec3"
+  "source_sha256": "07050046aa58c5751b4ef908e21b1f4e31ac4f2c1613dfbb5286ad2ad6b07fc2"
 }

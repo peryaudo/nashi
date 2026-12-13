@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FormatStyleCapitalizationContext_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "FormatStyleCapitalizationContext"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b1eabfba3d762030d2d3c3d01c160b316355a4b5873239d1d2a3c7a836a5e5a"
+}
