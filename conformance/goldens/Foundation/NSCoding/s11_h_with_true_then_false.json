@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/s11_h_with_true_then_false",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bd79bdaf035a218350bcc6624c333ad98c2f4f0d5c50a63e4b3d1b6ae3ef5ca"
+}

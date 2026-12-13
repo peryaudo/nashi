@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s11_f_read_flag",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e58efaec9e046bfb72a394c802f925e4a27c21930430caf42a7e2741a80de36f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/s11_c_default_decode",
+  "records": [
+    {
+      "key": "is_plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 4864
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "469cc80d09d92703ac0c98ccdb99ac3bc315edced5cf14aa69600910c1cd5f3f"
+}

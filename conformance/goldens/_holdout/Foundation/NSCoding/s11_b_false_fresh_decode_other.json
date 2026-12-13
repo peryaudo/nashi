@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/s11_b_false_fresh_decode_other",
+  "records": [
+    {
+      "key": "is_plain",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f13d8cfeb4b53d3bdd85e831f411027dd2eb53caca3512d7886cc9302db82dc"
+}

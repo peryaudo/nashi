@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/s11_a_false_fresh_flag",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3343c49f1fec4ef8c9990c194db081fd313d6380e0db11c9e1ab7d99fbcc7dc4"
+}
