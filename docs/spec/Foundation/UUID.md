@@ -275,16 +275,10 @@ golden of that text; each is repaired under its id.
   (https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4-release-notes).
   An oracle pinned to it or later compiles the call when it makes the golden again, with no
   change of the probe. Until then the Apple signature stays unconfirmed by the oracle.
-  No probe repair or added probe in this item can close that gap: any call that names the method
-  on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
-  with a re-capture of the goldens (ADR-0037), outside this area.
-  Both compiler branches record `compiles: true`. To confirm the signature, check the Xcode
-  version used to build the probe for the oracle run. Confirming runtime behavior also requires
-  an iOS 26.4 or later simulator and the deterministic generator case above.
-  The review finding that the golden predates an SDK declaring the method stands, and is not
-  answered by an oracle request: `oracle/ORACLE_ENV.json`, last changed at `fe3ef136a`, pins
-  Xcode 26.3 with iOS 26.2 both here and on `main`. A repeat of the finding under that pin has
-  this same answer. `docs/known-gaps.md` lists the gap.
+  Both compiler branches record `compiles: true`, so the golden must be read alongside
+  the Xcode version used to build it. Confirming runtime behavior also requires an iOS
+  26.4 or later simulator and the deterministic generator case above.
+  `docs/known-gaps.md` tracks this gap.
 
 ## Declarations
 
@@ -305,7 +299,7 @@ golden of that text; each is repaired under its id.
 - `Foundation/UUID` appears once in `conformance/TARGET_AREAS.txt`.
   At commit `8b91788bf`, `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
-  check for `random(using:)`. Reruns at `1ea8ad9f9` and `3f98e1d78` returned
+  check for `random(using:)`. The latest rerun at `526baf004` returned
   `state=exited` and `exit=killed` from `harness/long-run` before the judge issued a verdict. All 47
   current documentation entries link to public compile probes whose goldens match
   the probe IDs and source hashes and record `compiles: true`.
