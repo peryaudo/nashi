@@ -507,24 +507,21 @@ Probe names below are relative to `Foundation/KVC`.
 - M5. `m5_key_path_set_proxy` and `m5_key_path_ordered_set_proxy` both record
   ["x"] in the initially empty collection at `inner.tags` after an add.
 
-- M6. What reads through a mutable ordered-set proxy answer, directly and after edits, and
-  what lookup answers for a member that indexed accessors hold at two positions.
-  `m6_ordered_set_proxy_reads_indexed` (indexed accessors) and
-  `m6_ordered_set_proxy_reads_property` (property with a setter) record the count, every
-  element, and the first and last member before and after an insertion and a removal.
-  Lookup is asked in separate probes. On accessors over ["p", "q", "s"] that include
-  `indexInItemsOfObject:`, `m6_ordered_set_proxy_contains_indexed` and
-  `m6_ordered_set_proxy_index_of_indexed` call `contains` and `index(of:)` (-1 for
-  `NSNotFound`) with "s" and "zz" and record whether that method was asked.
-  `m6_ordered_set_proxy_contains_property` and `m6_ordered_set_proxy_index_of_property` make
-  the same calls on a setter-backed proxy. For the duplicate,
-  `m6_ordered_set_proxy_duplicate_elements` adds "q" and reads the count and elements without
-  a lookup (count 4 or 3 tells apart a proxy that keeps every indexed position from one that
-  removes duplicates), and `m6_ordered_set_proxy_index_of_duplicate` calls `index(of: "q")`
-  on accessors holding "q" at indexes 1 and 3 whose `indexInItemsOfObject:` answers the
-  later one (3 is the accessor's answer, 1 the first position). The fetched pages do not
-  name this accessor; the oracle's record of whether it is asked settles its use. See
-  "Ended the process".
+- M6. Both ordered-set read probes record live count and element reads, including the first
+  and last members. `m6_ordered_set_proxy_reads_indexed` records ["p", "q", "s"],
+  then ["p", "t", "q", "s"] after insertion and ["t", "q", "s"] after removal.
+  `m6_ordered_set_proxy_reads_property` records ["a", "b", "c"], then
+  ["a", "d", "b", "c"] and ["d", "b", "c"] for the same operations.
+- M6. `m6_ordered_set_proxy_contains_indexed` and
+  `m6_ordered_set_proxy_index_of_indexed` record that both present and absent member
+  lookups call `indexInItemsOfObject:`. Membership is true for "s" and false for "zz".
+  Index lookup returns 2 for "s" and `NSNotFound` (recorded as -1) for "zz".
+  The property-backed lookup probes `m6_ordered_set_proxy_contains_property` and
+  `m6_ordered_set_proxy_index_of_property` record the same membership and index results.
+  `m6_ordered_set_proxy_duplicate_elements` records all four positions ["p", "q", "s", "q"]
+  after adding "q". `m6_ordered_set_proxy_index_of_duplicate` records that the accessor was
+  called and the proxy returned its answer, index 3. See "Ended the process" for lookup
+  on indexed accessors without an index-by-member method.
 
 ## Boundaries and interactions of each symbol
 
@@ -676,6 +673,12 @@ record both components of the zero point for that conversion.
 
 The `kvc-conform` target run exited `killed` after printing the
 `tools/conform` invocation. It produced no probe verdicts.
+
+### Ordered-set lookup verification
+
+The fresh `make conform FILTER=Foundation/KVC` run (`kvc-final` through
+`harness/long-run`) reported `state=exited` and `exit=killed` with no judge
+output. The M6 results above are oracle observations.
 
 ## Not probed
 

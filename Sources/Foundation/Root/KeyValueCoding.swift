@@ -169,6 +169,9 @@ extension NSKeyValueOperator {
 
 public let NSKeyValueValidationError: Int = 1024
 
+@_silgen_name("_NashiOrderedRelationshipIndex")
+private func orderedRelationshipIndex(_ relationship: NSArray, _ key: NSString, _ object: AnyObject) -> Int
+
 // M0. Use the same indexed mutation search as mutableArrayValue(forKey:).
 @_silgen_name("_NashiEditRelationship")
 private func editRelationship(_ owner: NSObject, _ key: NSString, _ index: Int,
@@ -216,7 +219,7 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     override func index(of object: Any) -> Int {
         switch owner.value(forKey: key) {
         case let relationship as NSOrderedSet: return relationship.index(of: object)
-        case let relationship as NSArray: return relationship.index(of: object)
+        case let relationship as NSArray: return orderedRelationshipIndex(relationship, key as NSString, object as AnyObject)
         default: nashiUnimplemented("NSObject.mutableOrderedSetValue(forKey:)")
         }
     }

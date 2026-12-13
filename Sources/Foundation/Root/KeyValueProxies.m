@@ -46,6 +46,17 @@ static SEL accessor(id owner, NSString *key, const char *prefix, const char *suf
 }
 @end
 
+// M6. Ordered-set lookup uses the indexed relationship's lookup accessor.
+NSUInteger _NashiOrderedRelationshipIndex(NSArray *relationship, NSString *key, id object) {
+    if (object_getClass(relationship) == [_NashiKeyArray class]) {
+        _NashiKeyArray *array = (_NashiKeyArray *)relationship;
+        SEL lookup = accessor(array->owner, key, "indexIn", "OfObject:");
+        if (!lookup) NASHI_UNIMPLEMENTED("NSObject.mutableOrderedSetValue(forKey:)");
+        return ((NSUInteger (*)(id, SEL, id))objc_msgSend)(array->owner, lookup, object);
+    }
+    return [relationship indexOfObject:object];
+}
+
 @interface _NashiKeySet : NSSet {
 @public
     id owner;
