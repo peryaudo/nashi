@@ -4,26 +4,26 @@ import Foundation
 import ProbeKit
 
 
-private func NSCy17_array_decode_errorInfo(_ error: (any Error)?) -> [String: Any]? {
+private func NSCy17_array_decode_o_errorInfo(_ error: (any Error)?) -> [String: Any]? {
     guard let error = error else { return nil }
     let ns = error as NSError
     return ["domain": ns.domain, "code": ns.code]
 }
 
-private func NSCy17_array_decode_describe(_ v: Any) -> Any {
+private func NSCy17_array_decode_o_describe(_ v: Any) -> Any {
     if let s = v as? String { return s }
     if let d = v as? Data { return ["data": [UInt8](d).map { Int($0) }] }
     if let d = v as? [String: Any] {
         var out: [String: Any] = [:]
-        for (k, x) in d { out[k] = NSCy17_array_decode_describe(x) }
+        for (k, x) in d { out[k] = NSCy17_array_decode_o_describe(x) }
         return ["dict": out]
     }
-    if let a = v as? [Any] { return a.map { NSCy17_array_decode_describe($0) } }
+    if let a = v as? [Any] { return a.map { NSCy17_array_decode_o_describe($0) } }
     if let n = v as? NSNumber { return n.doubleValue }
     return "<ref>"
 }
 
-private func NSCy17_array_decode_record(_ r: Recorder, _ data: Data) {
+private func NSCy17_array_decode_o_record(_ r: Recorder, _ data: Data) {
     var format = PropertyListSerialization.PropertyListFormat.xml
     guard let top = try? PropertyListSerialization.propertyList(from: data, options: [], format: &format) as? [String: Any] else {
         r.record("read", false)
@@ -33,11 +33,11 @@ private func NSCy17_array_decode_record(_ r: Recorder, _ data: Data) {
     r.record("top_keys", top.keys.sorted())
     let objects = (top["$objects"] as? [Any]) ?? []
     r.record("objects_count", objects.count)
-    r.record("objects", objects.map { NSCy17_array_decode_describe($0) })
-    r.record("top", NSCy17_array_decode_describe(top["$top"] ?? "<nil>"))
+    r.record("objects", objects.map { NSCy17_array_decode_o_describe($0) })
+    r.record("top", NSCy17_array_decode_o_describe(top["$top"] ?? "<nil>"))
 }
 
-final class NSCy17_array_decode_Sub: NSMutableArray {
+final class NSCy17_array_decode_o_Sub: NSMutableArray {
     var items: [Any] = []
     override var count: Int { items.count }
     override func object(at index: Int) -> Any { items[index] }
@@ -49,7 +49,7 @@ final class NSCy17_array_decode_Sub: NSMutableArray {
 }
 
 func probe_Foundation_NSCoding_y17_array_decode_other(_ r: Recorder) {
-    let o = NSCy17_array_decode_Sub()
+    let o = NSCy17_array_decode_o_Sub()
     o.items = [2, "b", "c"]
     let archiver = NSKeyedArchiver(requiringSecureCoding: false)
     archiver.setClassName("probe.y17.array.Other", for: type(of: o))
@@ -62,9 +62,9 @@ func probe_Foundation_NSCoding_y17_array_decode_other(_ r: Recorder) {
     u.setClass(type(of: o), forClassName: "probe.y17.array.Other")
     let v = u.decodeObject(of: [type(of: o), NSString.self, NSNumber.self], forKey: NSKeyedArchiveRootObjectKey)
     r.record("result_is_nil", v == nil)
-    r.record("is_subclass", v is NSCy17_array_decode_Sub)
+    r.record("is_subclass", v is NSCy17_array_decode_o_Sub)
     r.record("is_mutable", v is NSMutableArray)
-    r.record("error", NSCy17_array_decode_errorInfo(u.error))
+    r.record("error", NSCy17_array_decode_o_errorInfo(u.error))
     if let v = v {
         let a = v as? NSArray
         r.record("fields", ["is_array": v is NSArray, "count": a?.count ?? -1, "elements": (a.map { $0 as [AnyObject] } ?? []).map { ($0 as? NSString).map { $0 as String } ?? (($0 as? NSNumber).map { "n\($0.intValue)" } ?? "<other>") }] as [String: Any])

@@ -4,30 +4,30 @@ import Foundation
 import ProbeKit
 
 
-private func NSCy18_counted_set_unkeyed_text(_ o: Any?) -> String {
+private func NSCy18_counted_set_unkeyed_o_text(_ o: Any?) -> String {
     guard let o = o else { return "nil" }
     if let s = o as? NSString { return "String:" + (s as String) }
     if let n = o as? NSNumber { return "Number:\(n.doubleValue)" }
     if let d = o as? NSData { return "Data:" + [UInt8](d as Data).map { String($0) }.joined(separator: ",") }
-    if let a = o as? NSArray { return "Array:[" + a.map { NSCy18_counted_set_unkeyed_text($0) }.joined(separator: ",") + "]" }
+    if let a = o as? NSArray { return "Array:[" + a.map { NSCy18_counted_set_unkeyed_o_text($0) }.joined(separator: ",") + "]" }
     return "other"
 }
 
-private enum NSCy18_counted_set_unkeyed_Item {
+private enum NSCy18_counted_set_unkeyed_o_Item {
     case object(Any?)
     case data(Data)
     case bytes([UInt8])
     case value(String, [UInt8])
 }
 
-final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
+final class NSCy18_counted_set_unkeyed_o_Coder: NSCoder {
     let keyed: Bool
     var encodeLog: [String] = []
     var decodeLog: [String] = []
     private var objects: [String: Any] = [:]
     private var numbers: [String: Double] = [:]
     private var blobs: [String: [UInt8]] = [:]
-    private var queue: [NSCy18_counted_set_unkeyed_Item] = []
+    private var queue: [NSCy18_counted_set_unkeyed_o_Item] = []
     private var cursor = 0
     private var buffers: [UnsafeMutablePointer<UInt8>] = []
     init(keyed: Bool) { self.keyed = keyed; super.init() }
@@ -43,11 +43,11 @@ final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
     }
 
     override func encode(_ object: Any?, forKey key: String) {
-        encodeLog.append("encode(_:forKey:) " + key + " " + NSCy18_counted_set_unkeyed_text(object))
+        encodeLog.append("encode(_:forKey:) " + key + " " + NSCy18_counted_set_unkeyed_o_text(object))
         objects[key] = object
     }
     override func encodeConditionalObject(_ object: Any?, forKey key: String) {
-        encodeLog.append("encodeConditionalObject " + key + " " + NSCy18_counted_set_unkeyed_text(object))
+        encodeLog.append("encodeConditionalObject " + key + " " + NSCy18_counted_set_unkeyed_o_text(object))
         objects[key] = object
     }
     override func encode(_ value: Bool, forKey key: String) { encodeLog.append("encode(Bool) " + key + " \(value)"); numbers[key] = value ? 1 : 0 }
@@ -62,7 +62,7 @@ final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
         blobs[key] = list
     }
     override func encode(_ object: Any?) {
-        encodeLog.append("encode(_:) " + NSCy18_counted_set_unkeyed_text(object))
+        encodeLog.append("encode(_:) " + NSCy18_counted_set_unkeyed_o_text(object))
         queue.append(.object(object))
     }
     override func encode(_ data: Data) {
@@ -115,7 +115,7 @@ final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
         let item = queue[cursor]
         cursor += 1
         switch item {
-        case .object(let o): decodeLog.append("decodeObject() " + NSCy18_counted_set_unkeyed_text(o)); return o
+        case .object(let o): decodeLog.append("decodeObject() " + NSCy18_counted_set_unkeyed_o_text(o)); return o
         case .data(let d): decodeLog.append("decodeObject() found data"); return d as NSData
         case .bytes: decodeLog.append("decodeObject() found bytes"); return nil
         case .value(let c, _): decodeLog.append("decodeObject() found value " + c); return nil
@@ -127,7 +127,7 @@ final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
         cursor += 1
         switch item {
         case .data(let d): decodeLog.append("decodeData() \([UInt8](d))"); return d
-        case .object(let o): decodeLog.append("decodeData() found object " + NSCy18_counted_set_unkeyed_text(o)); return nil
+        case .object(let o): decodeLog.append("decodeData() found object " + NSCy18_counted_set_unkeyed_o_text(o)); return nil
         case .bytes: decodeLog.append("decodeData() found bytes"); return nil
         case .value(let c, _): decodeLog.append("decodeData() found value " + c); return nil
         }
@@ -160,7 +160,7 @@ final class NSCy18_counted_set_unkeyed_Coder: NSCoder {
     }
 }
 
-private func NSCy18_counted_set_unkeyed_content(_ o: Any?) -> Any {
+private func NSCy18_counted_set_unkeyed_o_content(_ o: Any?) -> Any {
     guard let o = o else { return "nil" }
     var out: [String: Any] = [:]
     if let s = o as? NSSet {
@@ -187,7 +187,7 @@ private func NSCy18_counted_set_unkeyed_content(_ o: Any?) -> Any {
 }
 
 func probe_Foundation_NSCoding_y18_counted_set_unkeyed_other(_ r: Recorder) {
-    let coder = NSCy18_counted_set_unkeyed_Coder(keyed: false)
+    let coder = NSCy18_counted_set_unkeyed_o_Coder(keyed: false)
     let object: NSCoding = NSCountedSet(array: ["z", "z", "z"])
     object.encode(with: coder)
     r.record("encode_count", coder.encodeLog.count)
@@ -195,5 +195,5 @@ func probe_Foundation_NSCoding_y18_counted_set_unkeyed_other(_ r: Recorder) {
     let result: Any? = NSCountedSet(coder: coder)
     r.record("decode_count", coder.decodeLog.count)
     r.record("decode_log", coder.decodeLog)
-    r.record("result", NSCy18_counted_set_unkeyed_content(result))
+    r.record("result", NSCy18_counted_set_unkeyed_o_content(result))
 }
