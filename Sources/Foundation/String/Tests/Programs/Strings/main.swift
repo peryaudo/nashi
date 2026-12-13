@@ -712,12 +712,14 @@ for identifier in ["trv_TW", "azb_IR"] {
           "matching both forms of I in \(identifier)")
 }
 
-// String.md X5: the unaccented side must not get ahead while the other
+// String.md X16: the unaccented side must not get ahead while the other
 // side still has a combining mark in its comparison buffer.
 let english = Locale(identifier: "en_US")
 check("côté".compare("cote", locale: english) == .orderedDescending, "accent in the receiver")
 check("cote".compare("côté", locale: english) == .orderedAscending, "accent in the argument")
 check("fîle2".compare("file10", locale: english) == .orderedDescending, "difference after an accent")
+check("file10".compare("fîle2", locale: english) == .orderedAscending, "reverse difference after an accent")
+check("file10".compare("fîle2", options: .numeric, locale: english) == .orderedDescending, "reverse numeric difference after an accent")
 check("fîle2".compare("file10", options: .numeric, locale: english) == .orderedAscending, "numeric difference after an accent")
 
 // String.md X16: the text with the expansion sorts last at an ASCII

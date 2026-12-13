@@ -654,13 +654,23 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 657 probes (495 when the area was first written; the later ones record
+The public set has 687 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, locale-dependent casing,
 comparison, search, number formatting, the input classes the holdout covered alone, and the
-localized format conversions listed above). On the item branch,
-`make conform FILTER=Foundation/String` reported **637/637 PASS** on the Nashi target on
-2026-12-12, before the localized format probes from `main` joined the set; the full set has
-not been judged together since. Every one of the 41 entries has one compile
+localized format conversions listed above).
+
+On the item branch, `make conform FILTER=Foundation/String` reported **637/637 PASS** on the
+Nashi target on 2026-12-12. Later that day,
+`tools/conform --filter Foundation/String --results .build/StringLocaleCheck/results --no-write`
+reported **667/667 PASS** for public probes run by ProbeHost on the Nashi target.
+The run used a fresh build of Foundation with the value type modules from the
+worktree's target build. The 30 additions since the 637-probe run cover supplementary
+alphanumeric membership (Y5), Japanese EUC decoding (X13), emoji modifiers (X14),
+localized comparison (X16), Japanese conversions and Turkic folding on slices (X21),
+and format fields (X17, X19, X20 and X22). Both runs came before the localized format probes
+from `main` joined the set; the full set has not been judged together since.
+
+Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
@@ -1038,23 +1048,9 @@ assumes least, and the probe that would settle it:
   Swift-foundation's `StringProtocol+Essentials.swift` handles `data` separately and
   substitutes a question mark per non-ASCII scalar when lossy. Check the same input
   with lossy conversion. Other encodings outside the list above remain unimplemented.
-- X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
-  For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
-  gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
-  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). For 1234.5,
-  `%e` gives `1,234500E+03` and `%g` gives `1.234,5` (`format_locale_exponent_general`).
-  For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
-  (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
-- X5. A comparison with a locale starts the collator one character before the difference and
-  over the marks and punctuation before it (`__extendLocationBackward`), and with `literal` adds
-  `__CompareSpecials`. Public probes settle it: `compare_locale_marks_before`,
-  `compare_locale_literal`, `compare_locale_punctuation_before`, and the options
-  `caseInsensitive`, `diacriticInsensitive`, `numeric` and `forcedOrdering` with a locale in
-  `compare_locale_case_insensitive`, `compare_locale_diacritic_insensitive`,
-  `compare_locale_numeric` and `compare_locale_forced_ordering`. Their goldens are the oracle's;
-  the reading passes all but the last, which E17 settles. For supplementary
-  marks Nashi steps back by whole scalars within the comparison range.
-  Check `"z\u{1D165}a"` from UTF-16 offset 1 against `"\u{1D165}b"` in `en_US`.
+- X5. For supplementary marks Nashi steps back by whole scalars within the
+  comparison range. Check `"z\u{1D165}a"` from UTF-16 offset 1 against
+  `"\u{1D165}b"` in `en_US`.
 - X6. `enumerateSubstrings` with `localized` uses `Locale.current` for the boundaries of words
   and sentences; kinds other than the five declared trap.
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
@@ -1073,6 +1069,29 @@ assumes least, and the probe that would settle it:
 
 Oracle results for the target:
 
+- X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
+  For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
+  gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
+  (`%8.5d` gives `[  00.042]` in `format_locale_integer_precision`). For 1234.5,
+  `%e` gives `1,234500E+03` and `%g` gives `1.234,5` (`format_locale_exponent_general`).
+  For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
+  (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
+- X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
+  to include the preceding character and back up over marks and punctuation.
+  It applies `__CompareSpecials` with `literal`. The probes record the resulting
+  orders. X16 describes where this backward step starts.
+  - `aäb` precedes `az` in de_DE and en_US and follows it in sv_SE and with
+    no locale (`compare_locale_marks_before`). With `literal` the German and
+    Swedish orders persist, and in de_DE precomposed ä follows its decomposed
+    spelling where the default comparison gives equality (`compare_locale_literal`).
+  - In de_DE, `co-op` precedes `coop`, `a b` precedes `ab` and a leading U+0301
+    puts `a` after plain `a` (`compare_locale_punctuation_before`). Ignoring case
+    equates `Straße` with `STRASSE` (`compare_locale_case_insensitive`). Ignoring
+    diacritics equates `äbc` with `abc` in both de_DE and sv_SE
+    (`compare_locale_diacritic_insensitive`).
+  - In en_US, `item10` precedes `item2` by default and follows it with `numeric`,
+    which also equates `a007` with `a7` (`compare_locale_numeric`). See E17 for
+    `forcedOrdering`.
 - X13. In `data_euc_mixed_sequence`, Japanese EUC reads `41 A0 42 A4 22 8E 01 43`
   as U+0041 U+00A9 U+3042 U+FEC1 U+0043. The first five bytes give just the first
   three scalars. Appending an unpaired 8E to the full input gives nil. This agrees
