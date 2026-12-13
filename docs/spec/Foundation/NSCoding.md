@@ -517,6 +517,9 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - A file with a valid archive envelope and an integer in place of the root
   reference under `$top` returns nil (`y1_file_invalid_root`). The target
   uses a top-level read to turn a root decoding error into nil.
+- A file with a valid root reference whose archived array holds a member whose
+  `init(coder:)` returns nil is read by `unarchiveObject(withFile:)`; the result (nil, or an
+  array with fewer elements or a null) is recorded in `y1_file_corrupt_member`.
 
 ### K: what the compiler decides
 
@@ -1864,8 +1867,6 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y19, Y2/D28 limit and flag transitions: no new probe. A multiplicity between 2^28 and 2^60
   exceeds the one-second budget (R19) on the oracle, so the largest accepted value stays open;
   the flag-transition cases stay under this list.
-- Y1. Read a file with a valid root reference whose archived object contains
-  a corrupt member to observe how the file API handles a nested decoding failure.
 - Y2, D28. Read back the flag after the assignment in Y10b and decode an object
   without secure coding support. Repeat the assignment after explicitly setting
   the flag to true and separately after reading a field with the secure default.
