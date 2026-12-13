@@ -557,6 +557,28 @@ recorded only through reading back (B8).
   the name as declared, for the two parts (`r10_declared_iso8859_0`,
   `r10_declared_iso8859_17`).
 
+- R10 (continued). The same document, one declared name to a probe, for the names that N10
+  listed before this item: other names of Mac Roman (`windows-10000`, `mac_intosh`, `mac`,
+  `csMacintosh`, `macroman`, `x-mac-roman`, `macos-0_2-10.2`, `x-mac-macintosh`), a name joining
+  the Mac prefix to a Latin-1 name (`x-mac-iso-8859-1`), an ISO 8859 part whose number fits no
+  64-bit integer (`ISO-8859-9223372036854775808`), and aliases of encodings that a name does
+  select elsewhere: `ascii7` (US-ASCII), `cp819` (ISO-8859-1), `unicode-1-1-utf-8` (UTF-8),
+  `latin2` (ISO-8859-2) and `UTF32LE` (UTF-32 little-endian without separators). The record of
+  each is the one of R10: the string read with its kind, or the error record with the format
+  pointee (preset `.binary`). The open answers per name are four, and the record tells them
+  apart: (a) success with the string `a`; (b) code 3840 with the debug description of the
+  failure to determine the encoding (R10's answer for `macintosh`); (c) code 3840 with the debug
+  description of an unknown encoding naming the declared name as written (R10's answer for the
+  parts); (d) any other error record (for `UTF32LE` the bytes are no valid UTF-32, so a name
+  that selects that encoding may fail in conversion rather than in the lookup). Unspecified:
+  confirm with a probe. What the open source predicts is N10's paragraph (the toolchain's ICU
+  maps `mac`, `csMacintosh`, `macroman`, `x-mac-roman` and `macos-0_2-10.2` to `windows-10000`,
+  which the table then refuses as Mac Roman; `x-mac-macintosh` and `x-mac-iso-8859-1` are
+  unknown; the four aliases resolve; `UTF32LE` is unknown); it is no oracle answer. A holdout
+  probe of R10 declares a name that no public probe of R10 declares (section "Probes": a holdout
+  probe repeats a public one with other inputs), and every probe name spells the declared name
+  in lower case with `_` for each separator (`r10_declared_csmacintosh`, `r10_declared_utf32le`).
+
 ### P. The XML parser
 
 Each input is a full document with the prologue of X1 unless the item varies it; the record is
@@ -800,10 +822,11 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
-- N10. Declared encoding names next to those of R10: other names of Mac Roman (`windows-10000`,
+- N10. Moved to R10 (continued): each name it listed is now read by a public probe of its own;
+  the paragraph below keeps what the open source predicts for them, which is no oracle answer.
+  Declared encoding names next to those of R10: other names of Mac Roman (`windows-10000`,
   `mac_intosh`) and an ISO 8859 part that fits no integer (`ISO-8859-9223372036854775808`).
-  Nashi follows the open source and refuses them as R10's names are refused; R10's document
-  declaring each would settle it.
+  Nashi follows the open source and refuses them as R10's names are refused.
   The same document can test `mac`, `csMacintosh`, `macroman`, `x-mac-roman` and `macos-0_2-10.2`.
   The toolchain's ICU (swift-6.4.3-RELEASE) gives `windows-10000` for all five, so Nashi treats
   them as Mac Roman. For `x-mac-macintosh`, the canonical lookup strips `x-mac-` and rejects
