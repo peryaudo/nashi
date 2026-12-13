@@ -343,7 +343,8 @@ Probe names below are relative to `Foundation/KVC`.
   five failures on NSNumber-to-Bool conversion and two traps when
   assigning NSString to Bool setters. The focused `PropertyEncodings` test
   stopped at setup because the kept compiler's patch series ends at 0023.
-  The focused test stopped at setup again after rebasing onto main. The item
+  The review rerun also reported 168 of 175 passing, and the focused test
+  still stopped at setup with the compiler built through patch 0023. The item
   flow needs to build the compiler with patch 0024, rebuild the target and
   ProbeKit with it, and rerun the focused test and Foundation/KVC judge.
 - S4. `s4_nil_override` delivers
@@ -510,6 +511,9 @@ Earlier areas’ goldens send keys to the root class's getter:
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
+- T4. Assign an NSString to setters for a pointer, a selector, a C string,
+  NSRange, CGPoint, CGSize and CGRect. Nashi reports these conversions as
+  unimplemented before attempting to store a value.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.

@@ -22,7 +22,8 @@ internal func keyNumber(_ value: NSString, _ type: UInt8) -> NSNumber {
     case UInt8(ascii: "f"): return NSNumber(value: value.floatValue)
     case UInt8(ascii: "d"): return NSNumber(value: value.doubleValue)
     case UInt8(ascii: "i"): return NSNumber(value: value.intValue)
-    default: return NSNumber(value: value.longLongValue)
+    case UInt8(ascii: "q"): return NSNumber(value: value.longLongValue)
+    default: nashiUnimplemented("NSObject.setValue(_:forKey:)")
     }
 }
 

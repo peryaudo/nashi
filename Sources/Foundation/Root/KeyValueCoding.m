@@ -148,7 +148,6 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     }
     if ([value isKindOfClass:[NSString class]]) {
         // S3, T4. Convert NSString only for scalars with matching conversion selectors.
-        if (!*type || !strchr("Biqfd", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
         value = _NashiKeyNumber(value, *type);
     }
 #define WRITE(T, v) do { \
