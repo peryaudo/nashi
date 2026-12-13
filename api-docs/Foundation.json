@@ -57266,9 +57266,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/decimal",
-      "area": "Foundation/TypeIndex",
-      "compileProbe": "Foundation/TypeIndex/compile_Decimal",
-      "membersTranscribed": false
+      "area": "Foundation/Decimal",
+      "compileProbe": "Foundation/TypeIndex/compile_Decimal"
     },
     {
       "name": "DataProtocol",
@@ -71222,6 +71221,1884 @@
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
       "area": "Foundation/NSUserActivity",
       "compileProbe": "Foundation/NSUserActivity/compile_conforms_NSObjectProtocol"
+    },
+    {
+      "name": "Decimal:AdditiveArithmetic",
+      "kind": "conformance",
+      "declaration": "extension Decimal : AdditiveArithmetic",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Comparable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension Decimal : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Decodable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Encodable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Equatable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:ExpressibleByFloatLiteral",
+      "kind": "conformance",
+      "declaration": "extension Decimal : ExpressibleByFloatLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:ExpressibleByIntegerLiteral",
+      "kind": "conformance",
+      "declaration": "extension Decimal : ExpressibleByIntegerLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Hashable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Numeric",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Numeric",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:SignedNumeric",
+      "kind": "conformance",
+      "declaration": "extension Decimal : SignedNumeric",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal:Strideable",
+      "kind": "conformance",
+      "declaration": "extension Decimal : Strideable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init()",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(sign:exponent:significand:)",
+      "kind": "init",
+      "declaration": "init(sign: FloatingPointSign, exponent: Int, significand: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(sign:exponent:significand:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Double)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-6wgru",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(floatLiteral:)",
+      "kind": "init",
+      "declaration": "init(floatLiteral value: Double)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(floatliteral:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(exactly:)",
+      "kind": "init",
+      "declaration": "init?<T>(exactly source: T) where T : BinaryInteger",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(exactly:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-2tcho",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int8)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-4gk29",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int16)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-5aznh",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int32)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-7dmlc",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: Int64)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-7a033",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(integerLiteral:)",
+      "kind": "init",
+      "declaration": "init(integerLiteral value: Int)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(integerliteral:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: UInt)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-2lxxy",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: UInt8)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-4gbgq",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: UInt16)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-9lio1",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: UInt32)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-9okou",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ value: UInt64)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(_:)-43cx6",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(signOf:magnitudeOf:)",
+      "kind": "init",
+      "declaration": "init(signOf: Decimal, magnitudeOf magnitude: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(signof:magnitudeof:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(string:locale:)",
+      "kind": "init",
+      "declaration": "init?(string: String, locale: Locale? = nil)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/init(string:locale:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.RoundingMode",
+      "kind": "typealias",
+      "declaration": "typealias RoundingMode = NSDecimalNumber.RoundingMode",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/roundingmode",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.CalculationError",
+      "kind": "typealias",
+      "declaration": "typealias CalculationError = NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/calculationerror",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.sign",
+      "kind": "property",
+      "declaration": "var sign: FloatingPointSign { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/sign",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.exponent",
+      "kind": "property",
+      "declaration": "var exponent: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/exponent",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.significand",
+      "kind": "property",
+      "declaration": "var significand: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/significand",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.magnitude",
+      "kind": "property",
+      "declaration": "var magnitude: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/magnitude",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.floatingPointClass",
+      "kind": "property",
+      "declaration": "var floatingPointClass: FloatingPointClassification { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/floatingpointclass",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isCanonical",
+      "kind": "property",
+      "declaration": "var isCanonical: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/iscanonical",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isFinite",
+      "kind": "property",
+      "declaration": "var isFinite: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isfinite",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isInfinite",
+      "kind": "property",
+      "declaration": "var isInfinite: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isinfinite",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isNaN",
+      "kind": "property",
+      "declaration": "var isNaN: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isnan",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isNormal",
+      "kind": "property",
+      "declaration": "var isNormal: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isnormal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isSignMinus",
+      "kind": "property",
+      "declaration": "var isSignMinus: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/issignminus",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isSignaling",
+      "kind": "property",
+      "declaration": "var isSignaling: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/issignaling",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isSignalingNaN",
+      "kind": "property",
+      "declaration": "var isSignalingNaN: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/issignalingnan",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isSubnormal",
+      "kind": "property",
+      "declaration": "var isSubnormal: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/issubnormal",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isZero",
+      "kind": "property",
+      "declaration": "var isZero: Bool { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/iszero",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.nextDown",
+      "kind": "property",
+      "declaration": "var nextDown: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/nextdown",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.nextUp",
+      "kind": "property",
+      "declaration": "var nextUp: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/nextup",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.ulp",
+      "kind": "property",
+      "declaration": "var ulp: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/ulp",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.greatestFiniteMagnitude",
+      "kind": "property",
+      "declaration": "static let greatestFiniteMagnitude: Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/greatestfinitemagnitude",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.leastFiniteMagnitude",
+      "kind": "property",
+      "declaration": "static let leastFiniteMagnitude: Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/leastfinitemagnitude",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.leastNonzeroMagnitude",
+      "kind": "property",
+      "declaration": "static let leastNonzeroMagnitude: Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/leastnonzeromagnitude",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.leastNormalMagnitude",
+      "kind": "property",
+      "declaration": "static let leastNormalMagnitude: Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/leastnormalmagnitude",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.pi",
+      "kind": "property",
+      "declaration": "static let pi: Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/pi",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.nan",
+      "kind": "property",
+      "declaration": "static var nan: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/nan",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.quietNaN",
+      "kind": "property",
+      "declaration": "static var quietNaN: Decimal { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/quietnan",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.radix",
+      "kind": "property",
+      "declaration": "static var radix: Int { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/radix",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isEqual(to:)",
+      "kind": "method",
+      "declaration": "func isEqual(to other: Decimal) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isequal(to:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isLess(than:)",
+      "kind": "method",
+      "declaration": "func isLess(than other: Decimal) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/isless(than:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isLessThanOrEqualTo(_:)",
+      "kind": "method",
+      "declaration": "func isLessThanOrEqualTo(_ other: Decimal) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/islessthanorequalto(_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.isTotallyOrdered(belowOrEqualTo:)",
+      "kind": "method",
+      "declaration": "func isTotallyOrdered(belowOrEqualTo other: Decimal) -> Bool",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/istotallyordered(beloworequalto:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.distance(to:)",
+      "kind": "method",
+      "declaration": "func distance(to other: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/distance(to:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.advanced(by:)",
+      "kind": "method",
+      "declaration": "func advanced(by n: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/advanced(by:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.negate()",
+      "kind": "method",
+      "declaration": "mutating func negate()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/negate()",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: Decimal, rhs: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/+(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout Decimal, rhs: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/+=(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.-(_:_:)",
+      "kind": "operator",
+      "declaration": "static func - (lhs: Decimal, rhs: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/-(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.-=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func -= (lhs: inout Decimal, rhs: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/-=(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.*(_:_:)",
+      "kind": "operator",
+      "declaration": "static func * (lhs: Decimal, rhs: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/*(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.*=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func *= (lhs: inout Decimal, rhs: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/*=(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal./(_:_:)",
+      "kind": "operator",
+      "declaration": "static func / (lhs: Decimal, rhs: Decimal) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/_(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal./=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func /= (lhs: inout Decimal, rhs: Decimal)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/decimal/_=(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: Decimal, rhs: Decimal) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: Decimal, rhs: Decimal) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSDecimalNumber",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ x: NSDecimalNumber, result: inout Decimal?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ input: NSDecimalNumber, result: inout Decimal?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "Decimal._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSDecimalNumber?) -> Decimal",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalCopy(_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalCopy(_ destination: UnsafeMutablePointer<Decimal>, _ source: UnsafePointer<Decimal>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalcopy(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalCompact(_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalCompact(_ number: UnsafeMutablePointer<Decimal>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalcompact(_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalAdd(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalAdd(_ result: UnsafeMutablePointer<Decimal>, _ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimaladd(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalSubtract(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalSubtract(_ result: UnsafeMutablePointer<Decimal>, _ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalsubtract(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalMultiply(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalMultiply(_ result: UnsafeMutablePointer<Decimal>, _ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalmultiply(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalDivide(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalDivide(_ result: UnsafeMutablePointer<Decimal>, _ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimaldivide(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalPower(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalPower(_ result: UnsafeMutablePointer<Decimal>, _ number: UnsafePointer<Decimal>, _ power: Int, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalpower(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalMultiplyByPowerOf10(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalMultiplyByPowerOf10(_ result: UnsafeMutablePointer<Decimal>, _ number: UnsafePointer<Decimal>, _ power: Int16, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalmultiplybypowerof10(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalRound(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalRound(_ result: UnsafeMutablePointer<Decimal>, _ number: UnsafePointer<Decimal>, _ scale: Int, _ roundingMode: NSDecimalNumber.RoundingMode)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalround(_:_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNormalize(_:_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalNormalize(_ number1: UnsafeMutablePointer<Decimal>, _ number2: UnsafeMutablePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnormalize(_:_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalCompare(_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalCompare(_ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>) -> ComparisonResult",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalcompare(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalString(_:_:)",
+      "kind": "function",
+      "declaration": "func NSDecimalString(_ dcm: UnsafePointer<Decimal>, _ locale: Any?) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalstring(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "pow(_:_:)",
+      "kind": "function",
+      "declaration": "func pow(_ x: Decimal, _ y: Int) -> Decimal",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/pow(_:_:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalMaxSize",
+      "kind": "property",
+      "declaration": "var NSDecimalMaxSize: Int32 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalmaxsize",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNoScale",
+      "kind": "property",
+      "declaration": "var NSDecimalNoScale: Int32 { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnoscale",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode",
+      "kind": "enum",
+      "declaration": "enum RoundingMode",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode.plain",
+      "kind": "case",
+      "declaration": "case plain",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/plain",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode.down",
+      "kind": "case",
+      "declaration": "case down",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/down",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode.up",
+      "kind": "case",
+      "declaration": "case up",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/up",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode.bankers",
+      "kind": "case",
+      "declaration": "case bankers",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/bankers",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.RoundingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/roundingmode/init(rawvalue:)",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError",
+      "kind": "enum",
+      "declaration": "enum CalculationError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.noError",
+      "kind": "case",
+      "declaration": "case noError",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/noerror",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.lossOfPrecision",
+      "kind": "case",
+      "declaration": "case lossOfPrecision",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/lossofprecision",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.overflow",
+      "kind": "case",
+      "declaration": "case overflow",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/overflow",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.underflow",
+      "kind": "case",
+      "declaration": "case underflow",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/underflow",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.divideByZero",
+      "kind": "case",
+      "declaration": "case divideByZero",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/dividebyzero",
+      "area": "Foundation/Decimal"
+    },
+    {
+      "name": "NSDecimalNumber.CalculationError.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/calculationerror/init(rawvalue:)",
+      "area": "Foundation/Decimal"
     }
   ]
 }
