@@ -148,6 +148,8 @@ int main(void)
     // The same through each way of copying and of releasing.
     heap = [stack copy];
     CHECK(heap != stack && [object retainCount] == 2);
+    CHECK(object_getClass(stack) == (Class)_NSConcreteStackBlock);
+    CHECK(object_getClass(heap) == (Class)_NSConcreteMallocBlock);
     objc_release(heap);
     CHECK([object retainCount] == 1);
     heap = objc_retainBlock(stack);

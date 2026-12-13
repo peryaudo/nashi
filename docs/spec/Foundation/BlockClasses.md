@@ -126,19 +126,22 @@ of inspection. They do not establish where the original literal was stored (D4�
 | N4, same copy operation for N1 | `n4_name_copy_nocapture` | `n4_chain_copy_nocapture` | Same object (`n4_identity_copy_nocapture`) |
 | N5, `{ n += 1 }` inspected inside `withoutActuallyEscaping` on a non-escaping block parameter | `n5_name_nonescaping` | `n5_chain_nonescaping` | — |
 
-`n6_names_compare` records equality in all four comparisons of the N1–N4 names.
-`n6_copy_of_copy` finds the second copy identical to the first, consistent with D6.
-The captured counters remain 1.
+`n6_names_compare` makes both copies before reading any names. All four comparisons
+are true. The separate N1 and N2 probes give the names and chains without calling
+`copy()`. `n6_copy_of_copy` finds the second copy of the capturing block identical
+to the first, consistent with D6. The captured counters remain 1.
 
 ### Mapping the observation to the runtime
 
 The N3 probes inspect a copy of a Swift block. On the target, the native test
 `toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
 It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
-`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It checks the
-heap class name against `n3_name_copy_capture` and the hierarchy through the root
-against `n3_chain_copy_capture`. The storage symbols identify the classes in that
-test independently of their registered names.
+`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It also sends
+`[stack copy]` and checks both classes afterwards. The original still uses the stack
+area and the distinct copy uses the malloc area. The test checks the heap class name
+against `n3_name_copy_capture` and the hierarchy through the root against
+`n3_chain_copy_capture`. The storage symbols identify the classes in that test
+independently of their registered names.
 
 ### N7. Block with an argument
 
@@ -181,22 +184,12 @@ on the simulator (D2, D4, D6).
 | A file-scope block without captures | Before conversion to a Swift closure | A global block's copy must be the same object. |
 
 Record the class name and superclass chain through the root for each original and
-its copy. Collect the names before passing results to Swift so the transfer cannot
-change which class is observed.
+its copy. A helper compiled as Objective-C without ARC could take these readings
+in the defining scope and return just the names and identity results to Swift.
+The missing observations are tracked in `docs/known-gaps.md`.
 
 ### Other areas
 
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
-
-### Review answer: stack and global observations
-
-A review asked for simulator observations of a capturing Objective-C literal before
-copying and of a file-scope literal. No probe can supply them. A probe is one Swift
-file, and the oracle builds it with `swiftc` alone, so no Objective-C literal can be
-written. Every Swift route to a block object (`unsafeBitCast` of a
-`@convention(block)` value, a global function reference, a non-escaping parameter) already
-shows the heap class in N1–N8. Any further Swift probe would repeat those results, so
-none is added. The placeholders stay until the oracle build accepts Objective-C
-sources, and the item stays open in `docs/known-gaps.md`. No oracle request is needed.
