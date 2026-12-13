@@ -64415,7 +64415,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/init(calendar:timezone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayordinal:quarter:weekofmonth:weekofyear:yearforweekofyear:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_init"
     },
     {
       "name": "DateComponents.calendar",
@@ -64433,7 +64433,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/calendar",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_calendar"
     },
     {
       "name": "DateComponents.timeZone",
@@ -64451,7 +64451,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/timezone",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_timeZone"
     },
     {
       "name": "DateComponents.isValidDate",
@@ -64469,7 +64469,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/isvaliddate",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_isValidDate"
     },
     {
       "name": "DateComponents.isValidDate(in:)",
@@ -64487,7 +64487,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/isvaliddate(in:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_isValidDate_in"
     },
     {
       "name": "DateComponents.date",
@@ -64505,7 +64505,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/date",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_date"
     },
     {
       "name": "DateComponents.era",
@@ -64523,7 +64523,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/era",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_era"
     },
     {
       "name": "DateComponents.year",
@@ -64541,7 +64541,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/year",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_year"
     },
     {
       "name": "DateComponents.yearForWeekOfYear",
@@ -64559,7 +64559,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/yearforweekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_yearForWeekOfYear"
     },
     {
       "name": "DateComponents.quarter",
@@ -64577,7 +64577,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/quarter",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_quarter"
     },
     {
       "name": "DateComponents.month",
@@ -64595,7 +64595,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/month",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_month"
     },
     {
       "name": "DateComponents.isLeapMonth",
@@ -64613,7 +64613,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/isleapmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_isLeapMonth"
     },
     {
       "name": "DateComponents.weekOfMonth",
@@ -64631,7 +64631,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekofmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_weekOfMonth"
     },
     {
       "name": "DateComponents.weekOfYear",
@@ -64649,7 +64649,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_weekOfYear"
     },
     {
       "name": "DateComponents.weekday",
@@ -64667,7 +64667,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_weekday"
     },
     {
       "name": "DateComponents.weekdayOrdinal",
@@ -64685,7 +64685,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/weekdayordinal",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_weekdayOrdinal"
     },
     {
       "name": "DateComponents.day",
@@ -64703,7 +64703,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/day",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_day"
     },
     {
       "name": "DateComponents.hour",
@@ -64721,7 +64721,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/hour",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_hour"
     },
     {
       "name": "DateComponents.minute",
@@ -64739,7 +64739,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/minute",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_minute"
     },
     {
       "name": "DateComponents.second",
@@ -64757,7 +64757,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/second",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_second"
     },
     {
       "name": "DateComponents.nanosecond",
@@ -64775,7 +64775,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/nanosecond",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_nanosecond"
     },
     {
       "name": "DateComponents.value(for:)",
@@ -64793,7 +64793,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/value(for:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_value_for"
     },
     {
       "name": "DateComponents.setValue(_:for:)",
@@ -64811,7 +64811,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/setvalue(_:for:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_setValue_for"
     },
     {
       "name": "DateComponents.dayOfYear",
@@ -64829,7 +64829,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/dayofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_dayOfYear"
     },
     {
       "name": "DateComponents.isRepeatedDay",
@@ -64847,7 +64847,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents/isrepeatedday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_isRepeatedDay"
     },
     {
       "name": "DateComponents.description",
@@ -64866,7 +64866,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_description"
     },
     {
       "name": "DateComponents.debugDescription",
@@ -64885,7 +64885,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_debugDescription"
     },
     {
       "name": "DateComponents.customMirror",
@@ -64904,7 +64904,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_customMirror"
     },
     {
       "name": "DateComponents.hash(into:)",
@@ -64923,7 +64923,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_hash_into"
     },
     {
       "name": "DateComponents.==(_:_:)",
@@ -64942,7 +64942,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_equals"
     },
     {
       "name": "DateComponents.init(from:)",
@@ -64961,7 +64961,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_init_from"
     },
     {
       "name": "DateComponents.encode(to:)",
@@ -64980,7 +64980,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_encode_to"
     },
     {
       "name": "DateComponents:Equatable",
@@ -64998,7 +64998,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:Hashable",
@@ -65016,7 +65016,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:Sendable",
@@ -65034,7 +65034,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:Decodable",
@@ -65052,7 +65052,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:Encodable",
@@ -65070,7 +65070,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:CustomStringConvertible",
@@ -65088,7 +65088,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:CustomDebugStringConvertible",
@@ -65106,7 +65106,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:CustomReflectable",
@@ -65124,7 +65124,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents:ReferenceConvertible",
@@ -65142,7 +65142,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/datecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_DateComponents"
     },
     {
       "name": "DateComponents.ReferenceType",
@@ -65161,7 +65161,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_DateComponents_ReferenceType"
     },
     {
       "name": "DateComponents._bridgeToObjectiveC()",
@@ -65219,7 +65219,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_type_NSDateComponents"
     },
     {
       "name": "NSDateComponents:NSCopying",
@@ -65237,7 +65237,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_NSDateComponents"
     },
     {
       "name": "NSDateComponents:NSCoding",
@@ -65255,7 +65255,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_NSDateComponents"
     },
     {
       "name": "NSDateComponents:NSSecureCoding",
@@ -65273,7 +65273,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_NSDateComponents"
     },
     {
       "name": "NSDateComponents.init()",
@@ -65283,7 +65283,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_init"
     },
     {
       "name": "NSDateComponents.init(coder:)",
@@ -65301,7 +65301,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/init(coder:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_init_coder"
     },
     {
       "name": "NSDateComponents.encode(with:)",
@@ -65320,7 +65320,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_encode_with"
     },
     {
       "name": "NSDateComponents.supportsSecureCoding",
@@ -65339,7 +65339,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_supportsSecureCoding"
     },
     {
       "name": "NSDateComponents.copy(with:)",
@@ -65358,7 +65358,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_copy_with"
     },
     {
       "name": "NSDateComponents.isEqual(_:)",
@@ -65368,7 +65368,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_isEqual"
     },
     {
       "name": "NSDateComponents.hash",
@@ -65378,7 +65378,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_hash"
     },
     {
       "name": "NSDateComponents.calendar",
@@ -65396,7 +65396,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/calendar",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_calendar"
     },
     {
       "name": "NSDateComponents.timeZone",
@@ -65414,7 +65414,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/timezone",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_timeZone"
     },
     {
       "name": "NSDateComponents.isValidDate",
@@ -65432,7 +65432,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isvaliddate",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_isValidDate"
     },
     {
       "name": "NSDateComponents.isValidDate(in:)",
@@ -65450,7 +65450,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isvaliddate(in:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_isValidDate_in"
     },
     {
       "name": "NSDateComponents.date",
@@ -65468,7 +65468,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/date",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_date"
     },
     {
       "name": "NSDateComponents.era",
@@ -65486,7 +65486,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/era",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_era"
     },
     {
       "name": "NSDateComponents.year",
@@ -65504,7 +65504,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/year",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_year"
     },
     {
       "name": "NSDateComponents.yearForWeekOfYear",
@@ -65522,7 +65522,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/yearforweekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_yearForWeekOfYear"
     },
     {
       "name": "NSDateComponents.quarter",
@@ -65540,7 +65540,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/quarter",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_quarter"
     },
     {
       "name": "NSDateComponents.month",
@@ -65558,7 +65558,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/month",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_month"
     },
     {
       "name": "NSDateComponents.isLeapMonth",
@@ -65576,7 +65576,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isleapmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_isLeapMonth"
     },
     {
       "name": "NSDateComponents.weekday",
@@ -65594,7 +65594,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_weekday"
     },
     {
       "name": "NSDateComponents.weekdayOrdinal",
@@ -65612,7 +65612,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekdayordinal",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_weekdayOrdinal"
     },
     {
       "name": "NSDateComponents.weekOfMonth",
@@ -65630,7 +65630,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekofmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_weekOfMonth"
     },
     {
       "name": "NSDateComponents.weekOfYear",
@@ -65648,7 +65648,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/weekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_weekOfYear"
     },
     {
       "name": "NSDateComponents.day",
@@ -65666,7 +65666,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/day",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_day"
     },
     {
       "name": "NSDateComponents.week()",
@@ -65691,7 +65691,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/week()",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_week"
     },
     {
       "name": "NSDateComponents.setWeek(_:)",
@@ -65716,7 +65716,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/setweek(_:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_setWeek"
     },
     {
       "name": "NSDateComponents.hour",
@@ -65734,7 +65734,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/hour",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_hour"
     },
     {
       "name": "NSDateComponents.minute",
@@ -65752,7 +65752,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/minute",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_minute"
     },
     {
       "name": "NSDateComponents.second",
@@ -65770,7 +65770,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/second",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_second"
     },
     {
       "name": "NSDateComponents.nanosecond",
@@ -65788,7 +65788,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/nanosecond",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_nanosecond"
     },
     {
       "name": "NSDateComponents.value(forComponent:)",
@@ -65806,7 +65806,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/value(forcomponent:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_value_forComponent"
     },
     {
       "name": "NSDateComponents.setValue(_:forComponent:)",
@@ -65824,7 +65824,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/setvalue(_:forcomponent:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_setValue_forComponent"
     },
     {
       "name": "NSDateComponents.dayOfYear",
@@ -65842,7 +65842,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/dayofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_dayOfYear"
     },
     {
       "name": "NSDateComponents.isRepeatedDay",
@@ -65860,7 +65860,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/isrepeatedday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_isRepeatedDay"
     },
     {
       "name": "NSDateComponentUndefined",
@@ -65878,7 +65878,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponentundefined",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSDateComponentUndefined"
     },
     {
       "name": "NSUndefinedDateComponent",
@@ -65905,7 +65905,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsundefineddatecomponent",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_NSUndefinedDateComponent"
     },
     {
       "name": "NSCalendar.Unit",
@@ -65923,7 +65923,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_type_Unit"
     },
     {
       "name": "NSCalendar.Unit:OptionSet",
@@ -65941,7 +65941,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_Unit"
     },
     {
       "name": "NSCalendar.Unit:Sendable",
@@ -65959,7 +65959,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_conformances_Unit"
     },
     {
       "name": "NSCalendar.Unit.init(rawValue:)",
@@ -65977,7 +65977,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/init(rawvalue:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_init_rawValue"
     },
     {
       "name": "NSCalendar.Unit.rawValue",
@@ -65996,7 +65996,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_rawValue"
     },
     {
       "name": "NSCalendar.Unit.era",
@@ -66014,7 +66014,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/era",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_era"
     },
     {
       "name": "NSCalendar.Unit.year",
@@ -66032,7 +66032,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/year",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_year"
     },
     {
       "name": "NSCalendar.Unit.yearForWeekOfYear",
@@ -66050,7 +66050,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/yearforweekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_yearForWeekOfYear"
     },
     {
       "name": "NSCalendar.Unit.quarter",
@@ -66068,7 +66068,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/quarter",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_quarter"
     },
     {
       "name": "NSCalendar.Unit.month",
@@ -66086,7 +66086,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/month",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_month"
     },
     {
       "name": "NSCalendar.Unit.isLeapMonth",
@@ -66104,7 +66104,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/isleapmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_isLeapMonth"
     },
     {
       "name": "NSCalendar.Unit.weekOfYear",
@@ -66122,7 +66122,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_weekOfYear"
     },
     {
       "name": "NSCalendar.Unit.weekOfMonth",
@@ -66140,7 +66140,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekofmonth",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_weekOfMonth"
     },
     {
       "name": "NSCalendar.Unit.weekday",
@@ -66158,7 +66158,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_weekday"
     },
     {
       "name": "NSCalendar.Unit.weekdayOrdinal",
@@ -66176,7 +66176,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/weekdayordinal",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_weekdayOrdinal"
     },
     {
       "name": "NSCalendar.Unit.day",
@@ -66194,7 +66194,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/day",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_day"
     },
     {
       "name": "NSCalendar.Unit.dayOfYear",
@@ -66212,7 +66212,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/dayofyear",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_dayOfYear"
     },
     {
       "name": "NSCalendar.Unit.isRepeatedDay",
@@ -66230,7 +66230,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/isrepeatedday",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_isRepeatedDay"
     },
     {
       "name": "NSCalendar.Unit.hour",
@@ -66248,7 +66248,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/hour",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_hour"
     },
     {
       "name": "NSCalendar.Unit.minute",
@@ -66266,7 +66266,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/minute",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_minute"
     },
     {
       "name": "NSCalendar.Unit.second",
@@ -66284,7 +66284,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/second",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_second"
     },
     {
       "name": "NSCalendar.Unit.nanosecond",
@@ -66302,7 +66302,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/nanosecond",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_nanosecond"
     },
     {
       "name": "NSCalendar.Unit.calendar",
@@ -66320,7 +66320,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/calendar",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_calendar"
     },
     {
       "name": "NSCalendar.Unit.timeZone",
@@ -66338,7 +66338,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/unit/timezone",
       "area": "Foundation/DateComponents",
-      "compileProbe": null
+      "compileProbe": "Foundation/DateComponents/compile_Unit_timeZone"
     }
   ]
 }
