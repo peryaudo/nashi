@@ -325,7 +325,9 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
 
-The Nashi target judge reported 107/107 public probes passing against the refreshed goldens.
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow's
+`make conform FILTER=Foundation/ProcessInfo` exited with status 0 and reported
+`Foundation/ProcessInfo: public 107/107 PASS` against the refreshed goldens on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
