@@ -10,6 +10,9 @@ compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
 them. The entry names and their placement
 in the branch's file are described under [Target dependencies](#target-dependencies).
+The same request made again asks for no further change: a diff against the merge
+base shows the ten as added by the branch only because main added them after that
+base, and their text is already main's.
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding`), for the abstract class `NSCoder`
