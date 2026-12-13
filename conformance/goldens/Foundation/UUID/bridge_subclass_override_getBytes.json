@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/bridge_subclass_override_getBytes",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [200, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2ae1f60518f7942a3d68c6504841dce769edd72812aae97f6a0f6c09ff0a4ab"
+}

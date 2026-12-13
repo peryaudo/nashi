@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/ns_init_coder_non_keyed",
+  "records": [
+    {
+      "key": "keyed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e63fd54f5237c2e94f95eeecef5597fe54870d3ee7caab9d917c12e461373fce"
+}

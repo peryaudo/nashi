@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/UUID/bridge_subclass_init_bytes",
+  "records": [
+    {
+      "key": "isSub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90dca6c5c5053ead24abbb4e7827d4d7247901292ac8cdf3d352a133a990fa06"
+}
