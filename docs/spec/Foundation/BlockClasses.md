@@ -157,14 +157,15 @@ ran 12 native tests and reported `OK`.
 ### Objective-C literals and copies
 
 The Foundation test program [BlockLiterals](../../../Sources/Foundation/Root/Tests/Programs/BlockLiterals/)
-exercises both literals through Swift's `NSStringFromClass` and `superclass()`.
-Its `FRInspectBlock` helper in `manual.m` runs without ARC. It passes
-`[literal class]` to Swift, waits for the walk to finish, sends `copy`, then
-passes the copy's class to Swift. It compares the objects before releasing the
-copy and returns the identity result. Neither block under test crosses the
-language boundary.
+uses `NSStringFromClass(type(of: object))` and walks from the same dynamic
+type to the root. Its `FRInspectBlock` helper in `manual.m` runs without ARC.
+It passes the literal as an `NSObject *` alongside `[literal class]` to a
+synchronous Swift callback. Once the walk finishes, the helper sends `copy`,
+repeats the callback for the result and checks identity before releasing it.
 
-The target run of BlockLiterals printed `checks: 13` with no failures. The names of the
+The target run of BlockLiterals printed `checks: 17` with no failures. In all
+four callbacks Swift's `type(of:)` agreed with the class obtained in Objective-C
+before crossing the language boundary. The names of the
 global literal, capturing literal and copied capturing literal were distinct.
 Each name resolved back to its class through `NSClassFromString`. All four walks
 had `NSBlock` and `NSObject` as their only ancestors. Only the global literal
@@ -229,10 +230,11 @@ The oracle stages Swift probes and builds with `swiftc` (`oracle/OracleHost/run.
 `staged` and `build_host`). The [BlockLiterals helper](#objective-c-literals-and-copies)
 runs only in framework tests. To use this method on the simulator, both probe
 builds need to compile a helper with `-fblocks -fno-objc-arc` and import its
-declaration into Swift. Record both full chains for each literal and the
-identity result. A distinct copy of the capturing literal checks that the
-first walk caught it on the stack (D6). The file-scope declaration establishes
-global storage (D4).
+declaration into Swift. For both literals, record the original and copied
+chains and copy identity. Check Swift's dynamic type against the class passed
+by Objective-C on each walk. A distinct copy identifies the stack input (D6),
+but if the class changes on entry to Swift, the Swift walk will miss that
+input. The file-scope declaration establishes global storage (D4).
 
 ### Other areas
 

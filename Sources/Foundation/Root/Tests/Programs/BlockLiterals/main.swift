@@ -8,16 +8,17 @@ func check(_ holds: Bool, _ what: String) {
     if !holds { print("FAILED", what) }
 }
 
-// Only the class crosses into Swift. Converting a literal to a Swift closure
-// could copy it before its first class lookup.
+// Borrow each block as an object so Swift can inspect its dynamic type
+// without converting it to a closure.
 func inspect(_ capturing: Bool) -> [String] {
     var names: [String] = []
-    let same = FRInspectBlock(capturing) { cls in
-        let name = NSStringFromClass(cls)
+    let same = FRInspectBlock(capturing) { cls, object in
+        check(type(of: object) == cls, "Swift sees the original Objective-C class")
+        let name = NSStringFromClass(type(of: object))
         check(NSClassFromString(name) == cls, "block class lookup by name")
         names.append(name)
         var ancestors: [String] = []
-        var current = cls as! NSObject.Type
+        var current = type(of: object)
         while let parent = current.superclass() {
             ancestors.append(NSStringFromClass(parent))
             current = parent as! NSObject.Type

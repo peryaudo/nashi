@@ -2,4 +2,4 @@
 
 #import <Foundation/Foundation.h>
 
-BOOL FRInspectBlock(BOOL capturing, void (^ _Nonnull inspect)(Class _Nonnull));
+BOOL FRInspectBlock(BOOL capturing, void (^ _Nonnull inspect)(Class _Nonnull, NSObject * _Nonnull));
