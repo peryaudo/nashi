@@ -56297,7 +56297,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsurlcomponents/init(url:resolvingagainstbaseurl:)-5k5ld",
       "area": "Foundation/URLComponents",
-      "compileProbe": "Foundation/URLComponents/compile_NSURLComponents_init_url_resolvingAgainstBaseURL"
+      "compileProbe": null
     },
     {
       "name": "NSURL.init()",

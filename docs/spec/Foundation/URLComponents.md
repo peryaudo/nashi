@@ -779,15 +779,16 @@ The following gaps include the answers from later runs where a public golden now
   to `NSURLComponents(URL: u, resolvingAgainstBaseURL: true)` with
   `u = URL(string: "https://h/a")!` before adding a compile probe for that spelling.
   On the target the `URL:` initializer forwards the URL and resolution flag to
-  the `url:` initializer. The target delegates to the value type
+  the `url:` initializer. The `URL:` spelling is open, so its api-docs entry has no compile probe. The target delegates to the value type
   [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
   - A31 (f) records identity only for an assigned Int. The target reuses an ordinary
     integer number, boxes other conversions as Int and keeps a stable box for each
-    parsed or bridged port. Compare identity, `objCType` and `doubleValue` across
-    reads and copies after assigning Int64.max, 42.75, a Boolean or an NSNumber
-    subclass overriding `intValue`, and after parsing `https://h:81/`. Check negative
-    infinity separately. Its negative integer conversion trips the target's port
-    precondition, with no oracle observation for that input.
+    parsed or bridged port. Public probes `NSURLComponents_members_port_bool`,
+    `..._port_subclass_intvalue`, `..._port_parsed_identity`, `..._port_fraction`,
+    `..._port_infinity` and `..._port_int64_max_step` observe the Boolean, the subclass
+    overriding `intValue`, the parsed port, 42.75, negative infinity and Int64.max.
+    A negative integer conversion (-1, UInt64.max) ends the oracle's process
+    ("negative port number"); see "Ended the process".
   - To check mutation across bridges, copy a bridged object, change its encoded path
     and compare the earlier value and copy with a fresh conversion. For the strict
     initializer, check `a b` with `encodingInvalidCharacters: false`.
