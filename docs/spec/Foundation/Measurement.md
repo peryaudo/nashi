@@ -619,6 +619,12 @@ Conformances
   one answering `true`, and records which is chosen for `UnitConverterLinear`, `UnitConverter`
   and, as the control, `Unit`. The golden records `false` for both converter classes and
   `true` for `Unit`.
+- The detached-task goldens record completion in each case. The round trip returns 7
+  (`unitconverterlinear_sendable_convert`), the task reads coefficient 2 and observes the
+  same instance (`unitconverterlinear_sendable_task`), and the two tasks return 11 in
+  the to-base direction and 2 in the from-base direction
+  (`unitconverterlinear_sendable_two_tasks`). These values describe converter use
+  through the unchecked holder.
 
 ### Oracle answers already recorded
 
