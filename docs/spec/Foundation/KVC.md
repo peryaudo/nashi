@@ -265,7 +265,8 @@ Probe names below are relative to `Foundation/KVC`.
   "set" after assignment.
 - G8 (structure). In `g6_rect`, reading the property `r` initialized to
   `NSRange(location: 1, length: 3)` returns a non-nil value that passes the NSValue
-  test and fails the NSNumber test.
+  test and fails the NSNumber test. For that same range, `g6_range_fields` records
+  `objCType` as `{_NSRange=QQ}` and reads location 1 and length 3 from `rangeValue`.
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
   `getK`, `k`, `isK`, `_k`, confirming G1. G10. `g10_get_prefix` finds `getK` for `k` and
   `g10_uppercase_key` reads the property spelled `URL` for `URL`.
@@ -285,6 +286,9 @@ Probe names below are relative to `Foundation/KVC`.
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
   `s7_set_string` reads back "hello".
+- T4 (structure). In `g6_range_set_roundtrip`, after `setValue(_:forKey:)` assigns
+  an `NSValue(range:)` with location 7 and length 0, both the property and the
+  `rangeValue` read back through `value(forKey:)` give location 7 and length 0.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
   override logs the missing key once for each of a direct set, a one-component path
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
@@ -332,7 +336,7 @@ Probe names below are relative to `Foundation/KVC`.
 | Symbol | Happy path | Edge (empty / nil) | Error |
 |---|---|---|---|
 | `value(forKey:)` | G8, G9, G12 | G8 (nil property) | G13, U6 |
-| `setValue(_:forKey:)` | S1, S2, S6 | S4, S5 | U5 |
+| `setValue(_:forKey:)` | S1, S2, S6, T4 (structure) | S4, S5 | U5 |
 | `value(forKeyPath:)` | P1, P2, P3, O10–O16 | P1 (nil middle), O10/O11 empty | P4, O17, O18 |
 | `setValue(_:forKeyPath:)` | P5 | — | P4 |
 | `value(forUndefinedKey:)` | U4 | — | U6 |
@@ -361,11 +365,6 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- G5, G8, T4. `g6_rect` leaves the box's encoding and contents open. Record `objCType`
-  and both fields of `rangeValue` for the same range. Then use `setValue(_:forKey:)`
-  to assign `NSValue(range: NSRange(location: 4, length: 10))` and read both fields
-  directly from the property. The implementation copies the structure bytes in both
-  directions (see [NSNumber P8–P10](NSNumber.md) for NSValue's range operations).
 - G11, U7. Ask for `hidden`, `_hidden` and `plain` on Swift-only stored Int properties
   `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
   uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
