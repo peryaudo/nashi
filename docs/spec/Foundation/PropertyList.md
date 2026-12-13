@@ -763,6 +763,16 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
 - S15. `InputStream(fileAtPath:)` of a path that does not exist, opened: the error record and
   whether the user info has `NSUnderlyingErrorKey`.
 
+### T. Direct stream calls
+
+Probes `t_*` call the stream members directly, with no serializer: `OutputStream.write(_:maxLength:)`
+into a buffer too short (partial or refused whole), into exactly the room left and one byte more,
+with length 0 and after close; `InputStream.read(_:maxLength:)` and `hasBytesAvailable` on empty,
+partly read, never opened and closed streams, with maxLength 0 and a negative one; the status
+after each `open` (also twice) and `close`; `property(forKey:)` for unset keys; and
+`InputStream(fileAtPath:)` of a missing path. Each records the count, status, error presence and
+buffer, so the open answers (partial write vs. POSIX refusal) come out differently.
+
 ### E. Errors
 
 - E1. The domain of every error of this area (D21 does not name it; A6 to A9: the Cocoa
