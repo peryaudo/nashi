@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSURLRequest_legacy_URL_label",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ce8afb1e4e834cd0c06ca4a42fa2220e35040e76c102b1c5d805e65a1ed976b"
+}
