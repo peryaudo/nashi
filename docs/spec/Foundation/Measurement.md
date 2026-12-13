@@ -1141,9 +1141,10 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   support adding 0.5 before flooring the fractional magnitude and bounding the
   negative remainder at −0.5 before scaling.
 - N10 Every tested measurement compares equal to itself, including measurements of
-  NaN and either infinity. Distinct measurements of the same positive or negative
-  infinity compare unequal, as do the tested pairs involving NaN, even when the
-  NaN bits match. Distinct measurements of either sign of zero compare equal.
+  NaN and either infinity. Distinct measurements of the same signed infinity compare
+  equal, and opposite infinities compare unequal. The tested pairs of distinct
+  measurements involving NaN compare unequal even when the NaN bits match.
+  Distinct measurements of either sign of zero compare equal.
   Both goldens show these results with a shared meters unit and with separately
   created plain units of the same symbol, respectively
   (`nsmeasurement_isequal_nonfinite_same_unit`, `nsmeasurement_isequal_nonfinite_plain_units`).

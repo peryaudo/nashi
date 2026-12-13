@@ -46,9 +46,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
 
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? NSMeasurement else { return false }
-        if self === other { return true }
-        let value = doubleValue
-        return value.isFinite && value == other.doubleValue && unit.isEqual(other.unit)
+        return self === other || (doubleValue == other.doubleValue && unit.isEqual(other.unit))
     }
 
     open override var hash: Int {
