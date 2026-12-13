@@ -146,26 +146,49 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         [object setNilValueForKey:key];
         return;
     }
-    if ([value isKindOfClass:[NSString class]]) {
-        // S3, T4. Convert NSString only for scalars with matching conversion selectors.
-        value = _NashiKeyNumber(value, *type);
-    }
 #define WRITE(T, v) do { \
     if (ivar) *(T *)address(object, ivar) = (v); \
     else ((void (*)(id, SEL, T))method_getImplementation(method))(object, method_getName(method), (v)); \
     return; \
 } while (0)
-#define UNBOX(code, T, name, getter) case code: WRITE(T, [(NSNumber *)value getter]);
+// S3, T4. NSString conversion applies only to scalar destinations.
+#define UNBOX(code, T, name, getter) case code: { \
+    id scalar = [value isKindOfClass:[NSString class]] ? _NashiKeyNumber(value, code) : value; \
+    WRITE(T, [(NSNumber *)scalar getter]); \
+}
     switch (*type) {
         SCALARS(UNBOX)
     }
 #undef UNBOX
-#define VALUE(T) do { T item; [(NSValue *)value getValue:&item size:sizeof item]; WRITE(T, item); } while (0)
-    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0) VALUE(NSRange);
-    if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
-    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
-    if (*type == '^' || *type == ':' || *type == '*') VALUE(void *);
-#undef VALUE
+// S8. Geometry boxes can supply bytes until NSValue has their typed accessors.
+#define STRUCTURE(T, selectorName, boxedBytes) do { \
+    SEL selector = sel_registerName(selectorName); \
+    T item; \
+    if ([value respondsToSelector:selector]) { \
+        IMP implementation = [value methodForSelector:selector]; \
+        item = ((T (*)(id, SEL))implementation)(value, selector); \
+    } else if (boxedBytes && [value isKindOfClass:[NSValue class]]) { \
+        [(NSValue *)value getValue:&item size:sizeof item]; \
+    } else { \
+        NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)"); \
+    } \
+    WRITE(T, item); \
+} while (0)
+    if (strcmp(type, @encode(NSRange)) == 0 || strcmp(type, "{_NSRange=QQ}") == 0)
+        STRUCTURE(NSRange, "rangeValue", NO);
+    if (strcmp(type, "{CGPoint=dd}") == 0) STRUCTURE(Pair, "pointValue", YES);
+    if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, "sizeValue", YES);
+    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) STRUCTURE(Rect, "rectValue", YES);
+#undef STRUCTURE
+    if (*type == '^' || *type == ':' || *type == '*') {
+        if ([value isKindOfClass:[NSString class]]) {
+            [object setValue:value forUndefinedKey:key];
+            return;
+        }
+        void *item;
+        [(NSValue *)value getValue:&item size:sizeof item];
+        WRITE(void *, item);
+    }
 #undef WRITE
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
 }

@@ -347,6 +347,14 @@ Probe names below are relative to `Foundation/KVC`.
   still stopped at setup with the compiler built through patch 0023. The item
   flow needs to build the compiler with patch 0024, rebuild the target and
   ProbeKit with it, and rerun the focused test and Foundation/KVC judge.
+
+  The target judge before the S8 setter fixes reported 168 of 185 passing
+  (12 failures and five traps). The saved results show five Boolean value
+  mismatches and two Boolean string-assignment traps. Six geometry probes
+  fail to compile because Foundation does not expose `CGPoint`, `CGSize`
+  and `CGRect` on the target. The other S8 results are a range conversion
+  crash and three string-assignment traps. The geometry declarations need
+  their public API inventory and a target module available through Foundation.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
@@ -354,19 +362,20 @@ Probe names below are relative to `Foundation/KVC`.
 - T4 (structure). In `g6_range_set_roundtrip`, after `setValue(_:forKey:)` assigns
   an `NSValue(range:)` with location 7 and length 0, both the property and the
   `rangeValue` read back through `value(forKey:)` give location 7 and length 0.
-- S8 (partly open). An NSString assigned to an NSRange, CGPoint, CGSize or CGRect setter
-  ended the process with an unrecognized `rangeValue`, `pointValue`, `sizeValue` or
-  `rectValue` on the string (see "Ended the process"). With pointer, selector and C string
-  properties and no override, the same assignment raised `NSUnknownKeyException` from
-  `setValue:forUndefinedKey:` (oracle observation). `s8_string_to_pointer`,
-  `s8_string_to_selector` and `s8_string_to_cstring` now override that method, start from
-  nonzero values and record the keys it gets and whether the property changed (pointers
-  only compared). `s8_responder_to_range`, `s8_responder_to_point`, `s8_responder_to_size`
-  and `s8_responder_to_rect` assign an object that is no NSValue but answers the selector,
-  recording whether it was asked. These seven have no golden yet. `s8_value_to_point`,
-  `s8_value_to_size` and `s8_value_to_rect` assign an NSValue
-  (`g6_range_set_roundtrip` does so for NSRange). Nashi reports the string conversions as
-  unimplemented before attempting to store a value.
+- S8. The four `s8_responder_to_*` goldens record that the receiver of the conversion
+  message was asked and that the destination received the returned structure. Range,
+  point and size each give components 3 and 4, and the rectangle gives origin (1, 2)
+  and size (3, 4). The source objects answer `rangeValue`, `pointValue`, `sizeValue`
+  and `rectValue` respectively. Nashi calls the matching accessor using the
+  structure's return convention.
+  The `s8_value_to_point`, `s8_value_to_size` and `s8_value_to_rect` goldens also
+  show that NSValue boxed with the encoding obtained from the destination's getter
+  supplies the assigned bytes. Nashi reads those bytes for geometry boxes until
+  NSValue supplies the typed geometry accessors.
+- S8. `s8_string_to_pointer`, `s8_string_to_selector` and `s8_string_to_cstring`
+  each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
+  an unchanged, nonnil property. The selector also differs from the one spelled
+  by the string. Nashi routes these assignments to the undefined-key setter.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
   override logs the missing key once for each of a direct set, a one-component path
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
@@ -524,6 +533,11 @@ Earlier areas’ goldens send keys to the root class's getter:
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
+- S8. Assign nil or a pointer-sized NSValue to a pointer, selector or C string
+  property with both the nil-value and undefined-key hooks overridden. Nashi retains
+  its existing nil hook and NSValue byte extraction for those inputs.
+  Assign a geometry box with a different encoding of the same size to a geometry
+  setter to check whether the conversion compares encodings or accepts the bytes.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
