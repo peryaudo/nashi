@@ -269,6 +269,11 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   (`e6_invalid_value_large_unsigned`: unsigned digits, a signed reading or a rounded form), NaN
   (`e6_invalid_value_nan`) and each infinity (`e6_invalid_value_infinity`,
   `e6_invalid_value_negative_infinity`: the spelling, such as `nan`, `inf`, `+∞` or a word).
+  Whether a value given unboxed reads as its `NSNumber` box does: an infinity and NaN given as
+  `Double` (`e6_native_value_infinity`, `e6_native_value_negative_infinity`,
+  `e6_native_value_nan`), `true` (`e6_native_value_boolean`), `Int.min`
+  (`e6_native_value_integer_min`) and `Float(0.1)` (`e6_native_value_float`: `0.1` or the
+  digits of the widened `Double`).
 
 ### C: creating and reading back
 
@@ -403,6 +408,10 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   zero) in its own probe: the process ends or what range.
 - R6. `isEqual` of two results of the same match taken by two calls; `copy()` identity; a keyed
   archive round trip of a result (whether it succeeds and keeps ranges and expression).
+  In the XML archive, whether equal range components refer to one object or to several when
+  they are `NSNotFound` (two absent captures, `r6_result_archive_xml_two_absent`), when they
+  belong to different results of one archive (`r6_result_archive_xml_two_results`) and when
+  they are large (`1 << 56` in a factory-made result, `r6_result_archive_xml_large_equal`).
 - R7. Whether `type(of: result) == NSTextCheckingResult.self` (or a subclass), printed as a
   Boolean only.
 
