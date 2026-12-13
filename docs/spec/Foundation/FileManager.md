@@ -992,7 +992,7 @@ The rerun at `e991ce4c9`, tracked as `filemanager-verify`, also ended with
 `state=exited` and `exit=killed` after printing only the conform invocation.
 The judge supplied no verdict for the current public suite.
 
-The runs at `a62c66165` and `0008f97a2` of
-`make conform FILTER=Foundation/FileManager` both ended with `state=exited`
+The runs at `a62c66165`, `0008f97a2`, and `568ff1f39` of
+`make conform FILTER=Foundation/FileManager` ended with `state=exited`
 and `exit=killed` from `harness/long-run wait`. Each printed only the conform
 invocation. The judge printed no verdict.
