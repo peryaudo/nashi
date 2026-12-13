@@ -260,7 +260,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   The Swift character-set search returns nil when no scalar matches, as documented in
   [String](String.md).
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
-  and page-aligned (`m2_memory`), and uptime is positive, nondecreasing, within 0.1 s of
+  and page-aligned (`m2_memory`). It equals the sysconf physical page count multiplied by
+  the sysconf page size (`m2_memory_sysconf`). Uptime is positive, nondecreasing, within 0.1 s of
   CLOCK_MONOTONIC_RAW, and advances between 0.1 and 1 s over a 0.1 s sleep (`m3_uptime_*`,
   `m4_uptime_after_sleep`). The target reads raw monotonic uptime. A virtual uptime clock
   would need to share the clock used by POSIX calls in the same process.
@@ -273,7 +274,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   `@unknown default` branch (`t1_thermal_unnamed_unknown_default`). The target imports an open
   integer enum and exposes it as `ProcessInfo.ThermalState`.
   Low Power Mode is false (`t2_low_power`). Both notification names are implemented
-  from `t3_notification_names`.
+  from `t3_notification_names`. An observer filtering by the shared process agent receives
+  one notification when the caller posts either name with that agent
+  (`t3_power_notification_delivery`, `t3_thermal_notification_delivery`).
 - A1–A2. All eleven masks and the empty set are implemented from `a1_option_raw_values`
   and `a1_empty_options`. The option containment relations are recorded in
   `a1_user_initiated_contains`. Each begin returns a distinct _NSActivityAssertion token
@@ -284,7 +287,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`a3_end_after_other_begin`). Beginning a background activity with an empty
   reason returns (`a6_begin_empty_reason`).
 - A4–A5. Synchronous activity calls the block once on the calling thread for empty
-  options, and once with userInitiated (`a4_perform_*`). The foreground expiring
+  options, and once with userInitiated (`a4_perform_*`). A nested activity's callback runs
+  between the start and end of the outer callback, and the outer call returns afterward
+  (`a4_perform_nested`). The foreground expiring
   activity recorded one `false` argument (`a5_expiring_sequence`) and ran off the main
   thread (`a5_expiring_thread`). In the gate probe, the callback finished and observed
   the gate opened after the call returned (`a5_expiring_not_synchronous`). The target
@@ -323,7 +328,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
-- The two notifications being posted: the simulator's thermal state and Low Power Mode cannot be
+- Automatic posting of the two notifications: the simulator's thermal state and Low Power Mode cannot be
   changed by a probe through public API. Settled only by an input that changes them, which no
   probe has.
 - `performExpiringActivity` in the background and the second call on suspension: a probe app runs
@@ -346,9 +351,8 @@ O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemNa
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`.
 
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The flow ran
-`make conform FILTER=Foundation/ProcessInfo` with the K5 user-name probe included.
-The command exited with status 0 and reported `Foundation/ProcessInfo: public 119/119 PASS`
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform FILTER=Foundation/ProcessInfo`
+exited with status 0 and reported `Foundation/ProcessInfo: public 161/161 PASS`
 on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
