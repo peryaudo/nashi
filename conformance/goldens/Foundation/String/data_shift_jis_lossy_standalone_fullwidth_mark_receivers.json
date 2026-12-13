@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/data_shift_jis_lossy_standalone_fullwidth_mark_receivers",
+  "records": [
+    {
+      "key": "standaloneOnce string",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "standaloneOnce substring",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standaloneOnce genericString",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "standaloneOnce genericSubstring",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "standaloneRun string",
+      "kind": "value",
+      "value": [63, 98]
+    },
+    {
+      "key": "standaloneRun substring",
+      "kind": "value",
+      "value": [63, 98]
+    },
+    {
+      "key": "standaloneRun genericString",
+      "kind": "value",
+      "value": [63, 98]
+    },
+    {
+      "key": "standaloneRun genericSubstring",
+      "kind": "value",
+      "value": [63, 98]
+    },
+    {
+      "key": "fullwidthAOnce string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthAOnce substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthAOnce genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthAOnce genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthARun string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthARun substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthARun genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthARun genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "fullwidthKaRun string",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "fullwidthKaRun substring",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "fullwidthKaRun genericString",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "fullwidthKaRun genericSubstring",
+      "kind": "value",
+      "value": [63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d580e54d33027cfa2c09aa2485ff2b2fd30087e306894e140449cc6bd91f554a"
+}

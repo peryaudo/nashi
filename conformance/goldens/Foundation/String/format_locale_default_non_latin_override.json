@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/String/format_locale_default_non_latin_override",
+  "records": [
+    {
+      "key": "fa-IR grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "fa-IR decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "fa-IR fields",
+      "kind": "value",
+      "value": ["200e", "2212", "6f1", "6f2", "6f3", "66c", "6f4", "6f5", "6f6", "66c", "6f7", "6f8", "6f9", "7c", "6f1", "6f2", "66c", "6f3", "6f4", "6f5", "66b", "6f5", "7c", "6f1", "66b", "6f2", "6f3", "6f4", "6f5", "6f0", "6f0", "d7", "6f1", "6f0", "5e", "200e", "2b", "6f0", "6f3"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext fields",
+      "kind": "value",
+      "value": ["200e", "2212", "6f1", "6f2", "6f3", "66c", "6f4", "6f5", "6f6", "66c", "6f7", "6f8", "6f9", "7c", "6f1", "6f2", "66c", "6f3", "6f4", "6f5", "66b", "6f5", "7c", "6f1", "66b", "6f2", "6f3", "6f4", "6f5", "6f0", "6f0", "d7", "6f1", "6f0", "5e", "200e", "2b", "6f0", "6f3"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext-rg-chzzzz grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext-rg-chzzzz decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "fa-IR-u-nu-arabext-rg-chzzzz fields",
+      "kind": "value",
+      "value": ["200e", "2212", "6f1", "6f2", "6f3", "66c", "6f4", "6f5", "6f6", "66c", "6f7", "6f8", "6f9", "7c", "6f1", "6f2", "66c", "6f3", "6f4", "6f5", "66b", "6f5", "7c", "6f1", "66b", "6f2", "6f3", "6f4", "6f5", "6f0", "6f0", "d7", "6f1", "6f0", "5e", "200e", "2b", "6f0", "6f3"]
+    },
+    {
+      "key": "my-MM grouping",
+      "kind": "value",
+      "value": ["2c"]
+    },
+    {
+      "key": "my-MM decimal",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "my-MM fields",
+      "kind": "value",
+      "value": ["2d", "1041", "1042", "1043", "2c", "1044", "1045", "1046", "2c", "1047", "1048", "1049", "7c", "1041", "1042", "2c", "1043", "1044", "1045", "2e", "1045", "7c", "1041", "2e", "1042", "1043", "1044", "1045", "1040", "1040", "45", "2b", "1040", "1043"]
+    },
+    {
+      "key": "my-MM-u-nu-mymr grouping",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "my-MM-u-nu-mymr decimal",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "my-MM-u-nu-mymr fields",
+      "kind": "value",
+      "value": ["2d", "31", "32", "33", "34", "35", "36", "37", "38", "39", "7c", "31", "32", "33", "34", "35", "35", "7c", "31", "32", "33", "34", "35", "30", "30", "65", "2b", "30", "33"]
+    },
+    {
+      "key": "my-MM-u-nu-mymr-rg-dezzzz grouping",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "my-MM-u-nu-mymr-rg-dezzzz decimal",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "my-MM-u-nu-mymr-rg-dezzzz fields",
+      "kind": "value",
+      "value": ["2d", "31", "32", "33", "34", "35", "36", "37", "38", "39", "7c", "31", "32", "33", "34", "35", "35", "7c", "31", "32", "33", "34", "35", "30", "30", "65", "2b", "30", "33"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f16781d221da4377f383324205d218b790bffc6a10aae675a2d8ab8c9d7d53a"
+}

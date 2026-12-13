@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/format_locale_explicit_latin_narrow",
+  "records": [
+    {
+      "key": "fr-CH unsigned",
+      "kind": "value",
+      "value": "18’446’744’073’709’551’615|18’446’744’073’709’551’615|4’464|44"
+    },
+    {
+      "key": "fr-CH signed",
+      "kind": "value",
+      "value": "-25’536|-56|-12’345|+12’345"
+    },
+    {
+      "key": "fr-CH-u-nu-latn unsigned",
+      "kind": "value",
+      "value": "65535|255|4464|44"
+    },
+    {
+      "key": "fr-CH-u-nu-latn signed",
+      "kind": "value",
+      "value": "-25536|-56|-12345|+12345"
+    },
+    {
+      "key": "en-US-u-nu-latn unsigned",
+      "kind": "value",
+      "value": "65535|255|4464|44"
+    },
+    {
+      "key": "en-US-u-nu-latn signed",
+      "kind": "value",
+      "value": "-25536|-56|-12345|+12345"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b908df1cd3d520d5782c7208654f5e75084aad3350b2b6298fc754c6eca59b"
+}

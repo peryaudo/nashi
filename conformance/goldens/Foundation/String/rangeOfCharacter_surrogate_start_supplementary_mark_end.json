@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_supplementary_mark_end",
+  "records": [
+    {
+      "key": "to6 first forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 first forwardAnchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 next forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 next forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 next backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 next backwardsAnchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 last forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 last forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 last backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 last backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 notFirst forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 notFirst forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 notFirst backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 notLast forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 notLast forwardAnchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 notLast backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to6 notLast backwardsAnchored",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to7 first forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to7 first forwardAnchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to7 first backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to7 first backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 next forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to7 next forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 next backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to7 next backwardsAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 last forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 last forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 last backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 last backwardsAnchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 notFirst forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to7 notFirst forwardAnchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to7 notFirst backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 notFirst backwardsAnchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "to7 notLast forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to7 notLast forwardAnchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to7 notLast backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "to7 notLast backwardsAnchored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6623b911c5af14a9686987d4dc6065cb7f257c93d3a6e1cfea80acc44a9673d"
+}

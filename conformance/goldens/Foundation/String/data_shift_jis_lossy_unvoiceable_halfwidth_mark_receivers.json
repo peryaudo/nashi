@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/data_shift_jis_lossy_unvoiceable_halfwidth_mark_receivers",
+  "records": [
+    {
+      "key": "aVoicedOnce string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedOnce substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedOnce genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedOnce genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedThrice string",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedThrice substring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedThrice genericString",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "aVoicedThrice genericSubstring",
+      "kind": "value",
+      "value": [63, 97]
+    },
+    {
+      "key": "ruMixed string",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "ruMixed substring",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "ruMixed genericString",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "ruMixed genericSubstring",
+      "kind": "value",
+      "value": [98, 63, 99]
+    },
+    {
+      "key": "kaSemivoicedTwice string",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "kaSemivoicedTwice substring",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "kaSemivoicedTwice genericString",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "kaSemivoicedTwice genericSubstring",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "moVoicedTwice string",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "moVoicedTwice substring",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "moVoicedTwice genericString",
+      "kind": "value",
+      "value": [63]
+    },
+    {
+      "key": "moVoicedTwice genericSubstring",
+      "kind": "value",
+      "value": [63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ce2cd920c68fab237e188837a874ae139930c0595a8506ee43d7ee2503ee45"
+}

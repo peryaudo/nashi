@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/format_locale_explicit_latin_hex_float",
+  "records": [
+    {
+      "key": "fr-CH 1.5",
+      "kind": "value",
+      "value": "[0x1.8p+0][0X1.8P+0][+0x001.80p+0][     0X1.80P+0]"
+    },
+    {
+      "key": "fr-CH -0.1",
+      "kind": "value",
+      "value": "[-0x1.999999999999ap-4][-0X1.999999999999AP-4][-0x001.9ap-4][    -0X1.9AP-4]"
+    },
+    {
+      "key": "fr-CH-u-nu-latn 1.5",
+      "kind": "value",
+      "value": "[0x18p+0][0X18P+0][+0x00180p+0][     0X180P+0]"
+    },
+    {
+      "key": "fr-CH-u-nu-latn -0.1",
+      "kind": "value",
+      "value": "[-0x1999999999999ap-4][-0X1999999999999AP-4][-0x0019ap-4][    -0X19AP-4]"
+    },
+    {
+      "key": "de-DE 1.5",
+      "kind": "value",
+      "value": "[0x1,8p+0][0X1,8P+0][+0x001,80p+0][     0X1,80P+0]"
+    },
+    {
+      "key": "de-DE -0.1",
+      "kind": "value",
+      "value": "[-0x1,999999999999ap-4][-0X1,999999999999AP-4][-0x001,9ap-4][    -0X1,9AP-4]"
+    },
+    {
+      "key": "de-DE-u-nu-latn 1.5",
+      "kind": "value",
+      "value": "[0x18p+0][0X18P+0][+0x00180p+0][     0X180P+0]"
+    },
+    {
+      "key": "de-DE-u-nu-latn -0.1",
+      "kind": "value",
+      "value": "[-0x1999999999999ap-4][-0X1999999999999AP-4][-0x0019ap-4][    -0X19AP-4]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e158f20da5c32a6de39eefbe191ede85b4be1a20ada449ebc1b1165060e6baa"
+}

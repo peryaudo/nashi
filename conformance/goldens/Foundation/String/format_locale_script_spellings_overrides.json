@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/format_locale_script_spellings_overrides",
+  "records": [
+    {
+      "key": "sr-Latn-RS-u-nu-arab-rg-chzzzz grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "sr-Latn-RS-u-nu-arab-rg-chzzzz decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "sr-Latn-RS-u-nu-arab-rg-chzzzz fields",
+      "kind": "value",
+      "value": ["61c", "2d", "661", "662", "663", "66c", "664", "665", "666", "66c", "667", "668", "669", "7c", "661", "662", "66c", "663", "664", "665", "66b", "665", "7c", "661", "66b", "662", "663", "664", "665", "660", "660", "627", "633", "61c", "2b", "660", "663"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=arab;rg=chzzzz grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=arab;rg=chzzzz decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=arab;rg=chzzzz fields",
+      "kind": "value",
+      "value": ["61c", "2d", "661", "662", "663", "66c", "664", "665", "666", "66c", "667", "668", "669", "7c", "661", "662", "66c", "663", "664", "665", "66b", "665", "7c", "661", "66b", "662", "663", "664", "665", "660", "660", "627", "633", "61c", "2b", "660", "663"]
+    },
+    {
+      "key": "sr-Latn-RS-u-nu-latn-rg-chzzzz grouping",
+      "kind": "value",
+      "value": ["2019"]
+    },
+    {
+      "key": "sr-Latn-RS-u-nu-latn-rg-chzzzz decimal",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "sr-Latn-RS-u-nu-latn-rg-chzzzz fields",
+      "kind": "value",
+      "value": ["2d", "31", "32", "33", "2019", "34", "35", "36", "2019", "37", "38", "39", "7c", "31", "32", "2019", "33", "34", "35", "2e", "35", "7c", "31", "2e", "32", "33", "34", "35", "30", "30", "45", "2b", "30", "33"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=latn;rg=chzzzz grouping",
+      "kind": "value",
+      "value": ["2019"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=latn;rg=chzzzz decimal",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "sr_Latn_RS@numbers=latn;rg=chzzzz fields",
+      "kind": "value",
+      "value": ["2d", "31", "32", "33", "2019", "34", "35", "36", "2019", "37", "38", "39", "7c", "31", "32", "2019", "33", "34", "35", "2e", "35", "7c", "31", "2e", "32", "33", "34", "35", "30", "30", "45", "2b", "30", "33"]
+    },
+    {
+      "key": "zh-Hant-TW-u-nu-arabext-rg-dezzzz grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "zh-Hant-TW-u-nu-arabext-rg-dezzzz decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "zh-Hant-TW-u-nu-arabext-rg-dezzzz fields",
+      "kind": "value",
+      "value": ["200e", "2d", "200e", "6f1", "6f2", "6f3", "66c", "6f4", "6f5", "6f6", "66c", "6f7", "6f8", "6f9", "7c", "6f1", "6f2", "66c", "6f3", "6f4", "6f5", "66b", "6f5", "7c", "6f1", "66b", "6f2", "6f3", "6f4", "6f5", "6f0", "6f0", "d7", "6f1", "6f0", "5e", "2b", "200e", "6f0", "6f3"]
+    },
+    {
+      "key": "zh_Hant_TW@numbers=arabext;rg=dezzzz grouping",
+      "kind": "value",
+      "value": ["66c"]
+    },
+    {
+      "key": "zh_Hant_TW@numbers=arabext;rg=dezzzz decimal",
+      "kind": "value",
+      "value": ["66b"]
+    },
+    {
+      "key": "zh_Hant_TW@numbers=arabext;rg=dezzzz fields",
+      "kind": "value",
+      "value": ["200e", "2d", "200e", "6f1", "6f2", "6f3", "66c", "6f4", "6f5", "6f6", "66c", "6f7", "6f8", "6f9", "7c", "6f1", "6f2", "66c", "6f3", "6f4", "6f5", "66b", "6f5", "7c", "6f1", "66b", "6f2", "6f3", "6f4", "6f5", "6f0", "6f0", "d7", "6f1", "6f0", "5e", "2b", "200e", "6f0", "6f3"]
+    },
+    {
+      "key": "pa-Arab-PK-u-nu-latn-rg-inzzzz grouping",
+      "kind": "value",
+      "value": ["2c"]
+    },
+    {
+      "key": "pa-Arab-PK-u-nu-latn-rg-inzzzz decimal",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "pa-Arab-PK-u-nu-latn-rg-inzzzz fields",
+      "kind": "value",
+      "value": ["200e", "2d", "31", "32", "2c", "33", "34", "2c", "35", "36", "2c", "37", "38", "39", "7c", "31", "32", "2c", "33", "34", "35", "2e", "35", "7c", "31", "2e", "32", "33", "34", "35", "30", "30", "45", "200e", "2b", "30", "33"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=latn;rg=inzzzz grouping",
+      "kind": "value",
+      "value": ["2c"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=latn;rg=inzzzz decimal",
+      "kind": "value",
+      "value": ["2e"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=latn;rg=inzzzz fields",
+      "kind": "value",
+      "value": ["200e", "2d", "31", "32", "2c", "33", "34", "2c", "35", "36", "2c", "37", "38", "39", "7c", "31", "32", "2c", "33", "34", "35", "2e", "35", "7c", "31", "2e", "32", "33", "34", "35", "30", "30", "45", "200e", "2b", "30", "33"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ae583828e10e6618a6d1eef1f0986c0000c9a5b186c426661cdcb53ba9ebf1"
+}
