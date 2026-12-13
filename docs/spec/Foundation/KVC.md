@@ -650,6 +650,14 @@ three getter probes trapped. `toolchain/build --status` subsequently reported a 
 compiler build. The `kvc-s8-build` long run exited `killed` after invoking `tools/build`,
 so there is no fresh target verdict for the rebuilt compiler or the hook changes.
 
+At landing, the saved compiler record predated the restored Git blob index in
+patch 0024. The toolchain tests compare patch digests, so 16 test classes failed
+during setup. Rebuilding with the current patch series exited with status 0.
+The rerun of `python3 toolchain/tests/test_build.py` reported 293 tests, with
+three failures and two skips. All 16 setup errors cleared. The three failures
+were in the build harness tests for the success log and the Objective-C runtime
+and standard-library timeouts.
+
 ### Review findings on the two target gaps (2026-12-13)
 
 Neither finding is settled by a probe change, so the probe sources and goldens stay as they are.
