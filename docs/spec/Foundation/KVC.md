@@ -397,7 +397,7 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Ended the process
 
-G13, P4, U6, S4, O15, O17 and O18. These calls ended the oracle process on an NSObject
+G13, P4, U6, S4, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
 subclass or a collection. Each was the last call in a discarded probe.
 
 - `value(forKey:)` on a receiver with no accessor, ivar or `valueForUndefinedKey:` override,
@@ -407,7 +407,9 @@ subclass or a collection. Each was the last call in a discarded probe.
 - `setValue(nil, forKey:)` on a scalar property without a `setNilValueForKey:` override.
 - `value(forKeyPath: "@count")` on a plain object (the operator is read as a key).
 - `value(forKeyPath:)` with an unknown operator, or `@unionOfObjects`-style operators the
-  receiver class does not implement (`NSSet` and `@unionOfSets`).
+  receiver class does not implement (`NSSet` and `@unionOfSets`; `NSOrderedSet` with
+  `@unionOfObjects` or `@distinctUnionOfObjects`; `NSSet` with `@unionOfObjects` or
+  `@unionOfArrays`; `NSArray` with `@distinctUnionOfSets` over an array-valued key).
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
