@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/replacing_crlf_lf",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a\r|b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69202f1b597e8f3614aff16940222279f8dc065bfe59d4629d5f9d7b136c3a9f"
+}
