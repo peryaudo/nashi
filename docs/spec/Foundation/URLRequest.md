@@ -417,17 +417,29 @@ The overlay's storage and forwarding details are historical implementation detai
   and outer dictionaries hold `d`, and the payload holds `[d]`. U39 records
   that a set after one differently cased append preserves the original spelling.
 
-### Not probed
+### UID descriptions and other coders
 
-- The XML archive field probes resolve references through a dictionary or a
-  substring of the UID description. The oracle results record the resolved
-  fields. A probe that parses an XML archive with `PropertyListSerialization`
-  and records the exact description of a referenced UID would establish the
-  text, including any variable parts.
-- The coding probes use `NSKeyedArchiver` and `NSKeyedUnarchiver`. A custom
-  `NSCoder` that records the keys and values passed by `encode(with:)` and
-  supplies those values to `init(coder:)` would establish the behavior with
-  other coders.
+The oracle has not yet answered the probes of this section.
+
+- U46. The XML archive field probes resolve a reference through a dictionary or
+  through its description. `coding_uid_description_parsed` parses a hand-written
+  XML property list of `CF$UID` entries with the values 0, 1, 7, 255 and 65536.
+  `coding_uid_description_archive_root` parses the archive of a request and takes
+  the reference to its root. Both record whether each parsed value casts to a
+  dictionary, and its describing and reflecting texts with the digits after every
+  `0x` replaced by one mark, since an address differs between runs.
+- U47. The `coding_coder_keyed_*` probes pass a request to a custom `NSCoder`
+  that allows keyed coding. The encode probes record the method, key and value of
+  each call for a fresh request, one with many properties set, the same one with
+  a coder that requires secure coding, and one with a body stream. The two
+  round-trip probes hand the recorded values to `init(coder:)` of the immutable
+  and the mutable class, and `…_decode_no_keys` hands it a coder with no values.
+  The calls are recorded sorted, so their order is not compared.
+- U48. The `coding_coder_unkeyed_*` probes use a coder that does not allow keyed
+  coding. They record the encode calls in order for a fresh request and one with
+  many properties set, and replay the latter's values to `init(coder:)`.
+
+### Not probed
 
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
