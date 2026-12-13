@@ -332,12 +332,14 @@ Probe names below are relative to `Foundation/KVC`.
   `charValue`. For a `c` setter from an older compiler, KVC can recover Bool
   for a stored Swift property from its backing field. Computed properties need
   a target compiler built with patch 0024, including when the setter is inherited.
-  The target run passed 168 of 174 probes with a compiler built through patch
-  0023. A direct encoding check with that compiler emitted `c` for both
-  native Swift Bool and Int8. The six failures cover computed and inherited
-  Bool setters. The item flow needs to run `toolchain/build` from this tree,
-  rebuild the target artifacts with the resulting compiler, and rerun
-  `make conform FILTER=Foundation/KVC` to verify patch 0024.
+  With the compiler built through patch 0023, the target judge reported
+  168 of 174 passing, five failures and one trap. A direct encoding check
+  with that compiler emitted `c` for both native Swift Bool and Int8.
+  The five failures returned false where the Boolean number probes above
+  recorded true. `s3_bool_computed` trapped on the NSString assignment.
+  Verification of patch 0024 requires the item flow to run `toolchain/build`
+  from this tree, rebuild the target and ProbeKit with the resulting
+  compiler, then run `make conform FILTER=Foundation/KVC`.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
