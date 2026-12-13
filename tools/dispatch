@@ -54,6 +54,7 @@ import signal
 import stat
 import subprocess
 import sys
+import tempfile
 import time
 from contextlib import contextmanager
 
@@ -240,12 +241,17 @@ class Loop:
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
             if ok:
-                with control_lock():
-                    upto = meta.get("inbox_upto", 0)
-                    requests_only = meta.get("cause") == "request"
-                    kept = [line for line in self.inbox()
-                            if line["n"] > upto or (requests_only and "request" not in line)]
-                    self.write_inbox(kept)
+                requests_only = meta.get("cause") == "request"
+                try:
+                    with control_lock():
+                        lines = self.inbox()
+                        if lines is not None:
+                            upto = meta.get("inbox_upto", 0)
+                            kept = [line for line in lines
+                                    if line["n"] > upto or (requests_only and "request" not in line)]
+                            self.write_inbox(kept)
+                except OSError as error:
+                    self.once("inbox-write", "inbox-write-failed", error=str(error))
                 if not requests_only:
                     self.memory["planned_at"] = backlog_hash(committed_backlog())
             else:
@@ -306,40 +312,28 @@ class Loop:
         return True
 
     # -- the planner's inbox
-    @staticmethod
-    def inbox():
+    def inbox(self):
         try:
-            with open(path("inbox.jsonl"), opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)) as f:
-                if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
-                    raise ValueError("inbox.jsonl is not a regular file")
-                entries = []
-                seen = set()
-                for number, line in enumerate(f, 1):
-                    try:
-                        entry = json.loads(line)
-                        n = entry["n"]
-                        arrived = entry.get("arrived", 0)
-                        request = "request" in entry
-                        result = "forPlanner" in entry
-                        if (type(n) is not int or n <= 0 or n in seen
-                                or type(arrived) not in (int, float) or not 0 <= arrived <= sys.float_info.max
-                                or request == result or (request and not isinstance(entry["request"], str))):
-                            raise ValueError("invalid or duplicate entry")
-                    except (KeyError, TypeError, ValueError) as error:
-                        raise ValueError(f"inbox.jsonl:{number}: {error}") from error
-                    seen.add(n)
-                    entries.append(entry)
-                return entries
-        except FileNotFoundError:
-            return []
+            entries = read_inbox(lambda error: self.once(str(error), "inbox-line-skipped", error=str(error)))
+        except OSError as error:
+            self.once("inbox-read", "inbox-read-failed", error=str(error))
+            return None
+        self.said.discard("inbox-read")
+        return entries
 
     def write_inbox(self, lines):
-        with open(path("inbox.jsonl.tmp"), "w") as f:
-            f.writelines(json.dumps(line) + "\n" for line in lines)
-        os.replace(path("inbox.jsonl.tmp"), path("inbox.jsonl"))
+        write_inbox(lines)
+        self.said.discard("inbox-write")
 
     def add_inbox(self, entry):
-        add_inbox(entry)
+        try:
+            add_inbox(entry)
+        except (OSError, ValueError) as error:
+            # A failed notification must not cause the completed run to be recorded again.
+            try:
+                event("inbox-add-failed", entry=entry, error=str(error))
+            except OSError as log_error:
+                print(f"dispatch: cannot queue {entry!r}: {error} (event failed: {log_error})", file=sys.stderr)
 
     # -- 3. nightly
     def nightly_due(self, found):
@@ -364,7 +358,7 @@ class Loop:
         if PLANNER in live or PLANNER in holds:
             return
         with control_lock():
-            inbox = self.inbox()
+            inbox = self.inbox() or []
         idle = not live and all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
         requests = [line for line in inbox if "request" in line]
         results = [line for line in inbox if "forPlanner" in line]
@@ -542,14 +536,56 @@ def planner_batch_due(results):
     return None
 
 
+def read_inbox(bad_line=None):
+    try:
+        with regular_file(path("inbox.jsonl"), "rb") as f:
+            entries = []
+            seen = set()
+            for number, line in enumerate(f, 1):
+                try:
+                    entry = json.loads(line.decode("utf-8"))
+                    n = entry["n"]
+                    arrived = entry.get("arrived", 0)
+                    request = "request" in entry
+                    result = "forPlanner" in entry
+                    if (type(n) is not int or n <= 0 or n in seen
+                            or type(arrived) not in (int, float) or not 0 <= arrived <= sys.float_info.max
+                            or request == result or (request and not isinstance(entry["request"], str))):
+                        raise ValueError("invalid or duplicate entry")
+                except (KeyError, TypeError, ValueError, RecursionError) as error:
+                    diagnostic = ValueError(f"inbox.jsonl:{number}: {error}")
+                    if bad_line is None:
+                        raise diagnostic from error
+                    bad_line(diagnostic)
+                    continue
+                seen.add(n)
+                entries.append(entry)
+            return entries
+    except FileNotFoundError:
+        return []
+
+
+def write_inbox(lines):
+    with tempfile.NamedTemporaryFile(mode="w", dir=DISPATCH, prefix="inbox.jsonl.", delete=False) as file:
+        try:
+            file.writelines(json.dumps(line) + "\n" for line in lines)
+            file.close()
+            os.replace(file.name, path("inbox.jsonl"))
+        finally:
+            if os.path.exists(file.name):
+                os.unlink(file.name)
+
+
 def add_inbox(entry):
     with control_lock():
-        last = max((line["n"] for line in Loop.inbox()), default=0)
+        entries = read_inbox(lambda error: event("inbox-line-skipped", error=str(error)))
+        last = max((line["n"] for line in entries), default=0)
         counter = read_json(path("inbox.n"), 0)
+        if type(counter) is not int or counter < 0:
+            raise ValueError("inbox.n: expected a nonnegative integer")
         n = max(last, counter) + 1
         write_json(path("inbox.n"), n)
-        with open(path("inbox.jsonl"), "a") as f:
-            f.write(json.dumps(dict(entry, n=n, arrived=time.time())) + "\n")
+        write_inbox([*entries, dict(entry, n=n, arrived=time.time())])
 
 
 def launch_loop(argv, log):
@@ -781,7 +817,7 @@ def status(as_json):
         d["cgroup"] = loop_cgroup(d["pid"])
     try:
         with control_lock():
-            inbox = Loop.inbox()
+            inbox = read_inbox()
     except (OSError, ValueError) as error:
         sys.exit("dispatch: %s" % error)
     results = [line for line in inbox if "forPlanner" in line]
@@ -864,7 +900,10 @@ def main():
             print("dispatch: %s may be started again from the next tick" % args[1])
         return 0
     if verb == "plan" and len(args) >= 2:
-        add_inbox({"request": " ".join(args[1:])})
+        try:
+            add_inbox({"request": " ".join(args[1:])})
+        except (OSError, ValueError) as error:
+            sys.exit(f"dispatch: cannot queue planner request: {error}")
         print("dispatch: the planner gets the request at the next tick")
         return 0
     if verb == "events" and (len(args) == 1 or (len(args) == 3 and args[1] == "-n" and args[2].isdigit())):

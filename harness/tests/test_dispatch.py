@@ -2455,6 +2455,43 @@ fi
         self.assertEqual(git(self.root, "status", "--porcelain"), "")
         self.assert_recorded(result)
 
+    def test_landed_run_is_retired_when_inbox_cannot_be_written(self):
+        result = self.flow("fix", ARGS)
+        self.assertEqual(result["status"], "landed", result)
+        notification = {"status": "landed"}
+        result["forPlanner"] = notification
+        write(self.run_dir / "result.json", json.dumps(result))
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        inbox.mkdir()
+        self.loop.tick()
+        self.loop.tick()
+
+        archived, = Path(self.dispatcher.HISTORY).glob(self.run_dir.name + ".*/result.json")
+        self.assertEqual(json.loads(archived.read_text()), result)
+        self.assertFalse(self.run_dir.exists())
+        self.assertTrue(inbox.is_dir())
+        failure, ended = self.events()
+        self.assertEqual((failure["event"], failure["entry"]),
+                         ("inbox-add-failed", {"from": ITEM, "forPlanner": notification}))
+        self.assertEqual((ended["event"], ended["status"]), ("item-ended", "landed"))
+
+    def test_requeued_run_persists_one_failure_when_inbox_cannot_be_written(self):
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        write(self.run_dir / "result.json", json.dumps({"item": ITEM, "status": "failed",
+                                                      "forPlanner": {"status": "failed"}}))
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        inbox.mkdir()
+        self.loop.tick()
+        self.dispatcher.Loop().tick()
+
+        self.assertFalse(self.run_dir.exists())
+        memory = json.loads(Path(self.dispatcher.path("memory.json")).read_text())
+        self.assertEqual(memory["fails"], {ITEM: 1})
+        self.assertIn(ITEM, memory["hold"])
+        self.assertEqual([(entry["event"], entry.get("status")) for entry in self.events()],
+                         [("inbox-add-failed", None), ("item-ended", "requeued")])
+
     def test_failed_abandon_still_pushes_and_records_the_merge(self):
         root = Path(self.root)
         (root / "harness/item").rename(root / "harness/real-item")
@@ -2793,6 +2830,39 @@ class PlannerBatchTest(Scratch):
         result = {"n": 1, "from": "nightly", "forPlanner": {"status": "failed"}}
         write(Path(self.dispatcher.path("inbox.jsonl")), json.dumps(result) + "\n")
         self.assert_plan(self.plan(), "batch", results=[result])
+
+    def test_planner_skips_bad_lines_and_append_repairs_torn_tail(self):
+        request = {"n": 4, "request": "preserve this request"}
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        entry = json.dumps(request).encode() + b"\n"
+        inbox.parent.mkdir(parents=True, exist_ok=True)
+        inbox.write_bytes(b"\xff\n" + entry + entry + b"{")
+
+        meta = self.assert_plan(self.plan(), "request", requests=[request])
+        self.assertEqual(meta["inbox_upto"], 4)
+        skipped = [entry["error"].split(":")[:2] for entry in self.events()
+                   if entry["event"] == "inbox-line-skipped"]
+        self.assertEqual(skipped, [["inbox.jsonl", "1"], ["inbox.jsonl", "3"], ["inbox.jsonl", "4"]])
+
+        added = self.queue({"request": "arrived while planning"})
+        self.assertEqual(added["n"], 5)
+        self.assertEqual(self.loop.inbox(), [request, added])
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [added])
+
+    def test_planner_ignores_unreadable_inbox_without_replacing_it(self):
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        target = inbox.with_name(".inbox.jsonl")
+        write(target, "preserve")
+        inbox.symlink_to(target.name)
+        self.loop.memory.pop("planned_at")
+        meta = self.assert_plan(self.plan(idle=True), "idle")
+        self.finish(meta, 0)
+
+        self.assertTrue(inbox.is_symlink())
+        self.assertEqual(target.read_text(), "preserve")
+        self.assertEqual([entry["event"] for entry in self.events()],
+                         ["inbox-read-failed", "planner-started", "planner-ended"])
 
     def test_status_rejects_malformed_and_duplicate_entries(self):
         inbox = Path(self.dispatcher.path("inbox.jsonl"))
