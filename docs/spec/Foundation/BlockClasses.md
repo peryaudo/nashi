@@ -79,8 +79,8 @@ in the Swift resource directory so clients load that version of the runtime.
 ## Means of observation
 
 The probes are Swift programs. For a block value `b` of type `@convention(block) () -> Void`,
-the object is `unsafeBitCast(b, to: AnyObject.self)` [TSPL] D3. Each probe records these values
-for the object `o`:
+the probes use `let o = unsafeBitCast(b, to: AnyObject.self)` (D3). Separate probes record
+the following observations for each case.
 
 - `NSStringFromClass(type(of: o))`.
 - The chain: start with `c = type(of: o)` and repeatedly take
@@ -90,35 +90,15 @@ for the object `o`:
   used.
 - For a copy, also record whether `copy` gave back the same object (`===`).
 
-A probe records strings and booleans only, never addresses.
+The capturing cases also record the counter. The block with an argument records its return
+value. No probe records an address.
 
 ## Unspecified by the sources
 
-### N: the class of each block
-
-- N1. A block that captures nothing:
-  `let b: @convention(block) () -> Void = { }`, made inside a function. Record the name and the
-  chain. The answers to tell apart: a class for global blocks, a class for stack blocks, or a
-  class for heap blocks. Swift might make it a heap block when it converts the closure. Compare
-  the name with N2 and N3.
-- N2. A block that captures: `var n = 1`, then
-  `let b: @convention(block) () -> Void = { n += 1 }`. Record the same values
-  and compare them with N1.
-- N3. A copy of N2: `let c = (o as! NSObject).copy() as AnyObject`. Record the name, the chain,
-  and `c === o`. Under D6, a copy of a stack block is a new object of the heap class, and a copy
-  of a heap block is the same object.
-- N4. A copy of N1: record the name, the chain and `===`. Under D6, a global block copies to
-  itself.
-- N5. A block that captures, passed through a non-escaping parameter:
-  `func f(_ g: @convention(block) () -> Void) -> String { withoutActuallyEscaping(g) { NSStringFromClass(type(of: unsafeBitCast($0, to: AnyObject.self))) } }`,
-  called as `f { n += 1 }`. The name is read inside the call, and the object never leaves it
-  (the chain is read the same way). Under D4 and D5,
-  this is the most likely way for Swift to produce a stack block. Record the name and the chain.
-- N6. The chain of each class seen in N1 to N5. Is the first superclass `NSBlock`, or is there
-  a class between them? Does the chain end at `NSObject` (records `[..., "NSBlock", "NSObject"]`)
-  or somewhere else?
-
-A placeholder whose class no Swift probe reaches stays as it is. See "Not probed" below.
+The sources leave open which class Swift exposes for each block and whether it inherits
+directly from `NSBlock`. A change of identity on copying would distinguish a stack block
+from a heap or global block under D6. An unchanged identity alone cannot distinguish
+heap from global. The class names and chains below settle what Swift exposes.
 
 ## Boundaries and interactions
 
@@ -129,22 +109,28 @@ A placeholder whose class no Swift probe reaches stays as it is. See "Not probed
 
 ## Observed
 
+### N1–N6. Names, superclass chains and copy identity
+
 Each pair of public probes below gives the name `__NSMallocBlock__` and the complete chain
 `__NSMallocBlock__` → `NSBlock` → `NSObject`. This answers N6 for the heap class.
 There is no intervening class. These observations concern the Swift object at the point of
 inspection. They do not establish where the original literal was stored (D4–D5).
 
-| Case | Name | Chain | Identity after copying |
+| Swift input | Name probe | Chain probe | Identity after copying |
 |---|---|---|---|
-| N1, no capture | `n1_name_nocapture` | `n1_chain_nocapture` | — |
-| N2, capture | `n2_name_capture` | `n2_chain_capture` | — |
-| N3, copy of N2 | `n3_name_copy_capture` | `n3_chain_copy_capture` | Same object (`n3_identity_copy_capture`) |
-| N4, copy of N1 | `n4_name_copy_nocapture` | `n4_chain_copy_nocapture` | Same object (`n4_identity_copy_nocapture`) |
-| N5, non-escaping parameter | `n5_name_nonescaping` | `n5_chain_nonescaping` | — |
+| N1, `let b: @convention(block) () -> Void = { }` inside a function | `n1_name_nocapture` | `n1_chain_nocapture` | — |
+| N2, `var n = 1` captured by `let b: @convention(block) () -> Void = { n += 1 }` | `n2_name_capture` | `n2_chain_capture` | — |
+| N3, `(o as! NSObject).copy() as AnyObject` for N2 | `n3_name_copy_capture` | `n3_chain_copy_capture` | Same object (`n3_identity_copy_capture`) |
+| N4, same copy operation for N1 | `n4_name_copy_nocapture` | `n4_chain_copy_nocapture` | Same object (`n4_identity_copy_nocapture`) |
+| N5, `{ n += 1 }` inspected inside `withoutActuallyEscaping` on a non-escaping block parameter | `n5_name_nonescaping` | `n5_chain_nonescaping` | — |
 
 `n6_names_compare` records equality in all four comparisons of the N1–N4 names.
 `n6_copy_of_copy` finds the second copy identical to the first, consistent with D6.
-The captured counters remain 1. `n7_arg_block_name` gives the same name for a block of type
+The captured counters remain 1.
+
+### Other observations
+
+`n7_arg_block_name` gives the same name for a block of type
 `@convention(block) (Int) -> Int` and records 3 for the call with 2.
 `compile_type_block_convention` confirms that conversion and class lookup compile.
 
@@ -152,7 +138,8 @@ The captured counters remain 1. `n7_arg_block_name` gives the same name for a bl
 
 - Neither `StackBlockClassName` nor `GlobalBlockClassName` was observed. Both still use their
   area names and inherit directly from `NSBlock`. To settle their names and chains, inspect
-  an Objective-C capturing literal in its defining scope before any copy, a file-scope literal
-  (D4), and copies of both. Avoid converting the literals to Swift closures before inspection.
+  a capturing Objective-C literal in its defining scope before any copy (including an ARC
+  copy, D2), a file-scope literal (D4), and copies of both. Record the class name and chain
+  through the root for each. Avoid converting the literals to Swift closures before inspection.
 - The classes of blocks that the garbage-collection areas use (`_NSConcreteAutoBlock` and the
   others). They are not used on iOS (README of the port).
