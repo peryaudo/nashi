@@ -55,10 +55,23 @@ def load_tally(path):
     return counts, unattributed
 
 
+def call_parts(name):
+    stem, opening, arguments = name.partition("(")
+    if not opening or not arguments.endswith(")"):
+        return stem, None
+    labels = arguments[:-1]
+    if not labels:
+        return stem, []
+    if not labels.endswith(":"):
+        return stem, None
+    return stem, labels[:-1].split(":")
+
+
 def index_symbols(symbols):
     owners = set()
     entries = defaultdict(list)
     functions = defaultdict(list)
+    member_calls = defaultdict(list)
     for entry in symbols:
         name = entry["name"]
         entries[name].append(entry)
@@ -69,7 +82,28 @@ def index_symbols(symbols):
                 entries[stem].append(entry)
             if entry["kind"] == "function":
                 functions[stem].append(entry)
-    return owners, entries, functions
+        if entry["kind"] in {"init", "method"}:
+            member_stem, labels = call_parts(name)
+            if labels is not None:
+                member_calls[member_stem].append((labels, entry))
+    return owners, entries, functions, member_calls
+
+
+def match_member_call(name, functions, member_calls):
+    stem, labels = call_parts(name)
+    if labels is None:
+        return []
+    owner, _, member = stem.partition(".")
+    if member == "init" and owner in functions:
+        return functions[owner]
+
+    matches = []
+    for documented_labels, entry in member_calls.get(stem, ()):
+        # Each search consumes labels through its match, preserving order and multiplicity.
+        remaining = iter(documented_labels)
+        if all(label in remaining for label in labels):
+            matches.append(entry)
+    return matches
 
 
 def gaps_for(entries, targets, public, why_not_passing, trapped):
@@ -104,7 +138,7 @@ def report(root, module, tally, verdicts_path):
     calls, _ = coverage.find_traps(root, required=True)
     trapped = {name for _, _, name in calls}
 
-    owners, entries, functions = index_symbols(symbols)
+    owners, entries, functions, member_calls = index_symbols(symbols)
     ranked = sorted(((name, kind, count) for (name, kind), count in counts.items()
                      if name.partition(".")[0] in owners),
                     key=lambda row: (-row[2], row[0], row[1]))
@@ -119,9 +153,8 @@ def report(root, module, tally, verdicts_path):
         row = {"name": name, "count": count, "kind": kind}
         top.append(row)
         matches = entries.get(name)
-        owner, _, member = name.partition(".")
-        if matches is None and kind == "members" and member.startswith("init(") and member.endswith(")"):
-            matches = functions.get(owner)
+        if matches is None and kind == "members":
+            matches = match_member_call(name, functions, member_calls)
         gaps = gaps_for(matches, targets, public, why_not_passing, trapped)
         if gaps:
             missing.append(dict(row, gaps=gaps))

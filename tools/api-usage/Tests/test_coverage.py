@@ -239,6 +239,42 @@ sys.exit(module["main"]())
         self.assertEqual(result["unimplemented"], [])
         self.assertTrue(result["complete"])
 
+    def test_shortened_initializer_and_method_calls_check_documented_entries(self):
+        initializer = "Data.init(contentsOf:options:)"
+        method = "Timer.scheduledTimer(withTimeInterval:repeats:block:)"
+        self.docs(symbol("Data", "struct"), symbol("Timer", "class"),
+                  symbol(initializer, "init"), symbol(method, "method"),
+                  symbol("Timer.scheduledTimer(repeats:withTimeInterval:block:)", "method",
+                         compileProbe=None),
+                  symbol("Data.scheduledTimer(withTimeInterval:repeats:block:)", "method",
+                         compileProbe=None))
+        self.usage({}, {"Data.init(contentsOf:)": 2,
+                        "Timer.scheduledTimer(withTimeInterval:repeats:)": 2})
+        self.assertTrue(self.cli("--complete")["complete"])
+
+        self.put("Sources/Kit/stubs.swift", f'nashiUnimplemented("{method}")\n')
+        result = self.cli("--complete", status=1)
+        self.assertEqual(result["unimplemented"], [
+            dict(name="Timer.scheduledTimer(withTimeInterval:repeats:)", kind="members", count=2, gaps=[
+                dict(area="Kit/Main", reason=f"an unimplemented trap names {method}"),
+            ]),
+        ])
+
+    def test_fallback_checks_all_candidates_with_labels_in_order(self):
+        self.docs(symbol("Value", "struct"),
+                  symbol("Value.call(first:option:last:)", "method"),
+                  symbol("Value.call(first:last:completion:)", "method", area="Kit/Other"))
+        name = "Value.call(first:last:)"
+        self.usage({}, {name: 1})
+        result = self.cli("--complete", status=1)
+        self.assertEqual(result["unimplemented"], [
+            dict(name=name, kind="members", count=1, gaps=[
+                dict(area="Kit/Other", reason=f"area is not listed in {TARGETS}"),
+            ]),
+        ])
+        self.put(TARGETS, "Kit/Main\nKit/Other\n")
+        self.assertTrue(self.cli("--complete")["complete"])
+
     def test_target_file_rejects_missing_malformed_and_duplicate_inputs(self):
         self.usage({"Value": 1})
         path = self.root / TARGETS
