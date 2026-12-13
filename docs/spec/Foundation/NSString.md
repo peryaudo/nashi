@@ -1316,12 +1316,14 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
 - H6. Agreement with the round trip: for `s` = `"a😀b"` and the range `r` of H2's `i..<j`,
   the oracle records `Range(NSRange(r, in: s), in: s) == r` as true in `h6_round_trip`.
   The initializer of the reverse conversion is D82.
-- H7. `NSString.localizedStringWithFormat("%@ and %@", "a", "b")` as a `String`: `"a and b"`.
+- H7. The oracle records `"a and b"` for `"%@ and %@"` with two Swift string literals in
+  `h7_two_objects` and `"tea with milk"` for two Swift string variables in `h7_string_variables`.
 - H8. Positional and percent directives: format `"%2$@-%1$@ 100%%"` with `"x"`, `"y"`: `"y-x
   100%"`, recorded in `h8_positional_percent`.
-- H9. Agreement with `String(format:)` on the formats of H7 and H8 and on `"%@"` with an
-  `NSString` argument holding `"e\u{301}"` (recorded as UTF-16 units): equal by D79 when no
-  locale-dependent directive is used.
+- H9. The oracle records agreement with `String(format:)` for two Swift string arguments in
+  `h9_agrees_two_objects` and for positional and percent directives in `h9_agrees_positional`.
+  With a decomposed `NSString` argument, both results contain the UTF-16 units `[101, 769]`
+  in `h9_agrees_nsstring_argument`.
 - H10. A call with `"%@"` and `"a"` produces a mutable result on `NSMutableString`
   (`h10_class_mutable_receiver`) and an immutable result on `NSString`
   (`h10_class_immutable_receiver`).
@@ -1330,16 +1332,17 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   (`h11_extra_argument`).
 - H12. Text beyond ASCII in the format and in an argument: format `"é%@"` with `"😀"` gives the
   units `[0xE9, 0xD83D, 0xDE00]` in `h12_beyond_ascii`.
-- H13. `Range(n, in: s)` for `s` = `"a😀b"`, recorded as `null` or as the UTF-16 offsets of the
-  two bounds: `n` = `{1, 2}` (the pair), `{4, 0}` (the empty range at the end) and `{3, 2}`
-  (past the end). The open answers: a range past the end is `nil` or is clamped to `{3, 1}`.
-- H14. `n` = `{NSNotFound, 0}` on `"abc"`: `null`, or a trap or a range (the probe records
-  whether the result is `nil`).
-- H15. A bound inside a surrogate pair, `n` = `{0, 2}` and `{2, 2}` on `"a😀b"`: `nil`, a range
-  that keeps the UTF-16 boundary (offsets `[0, 2]`, `[2, 4]`), or one rounded to a `Character`.
-- H16. A `Substring` target (the generic initializer): `s` = `"hello 😀 world"`, `sub` the part
-  from offset 6, `n` = `{0, 2}`: the substring of `sub` by the result is `"😀"` if the offsets
-  count from `sub`'s start, and `"he"` if from the start of `s`.
+- H13. On `"a😀b"`, the oracle records UTF-16 bounds `[1, 3]` for `{1, 2}` in
+  `h13_range_pair` and `[4, 4]` for `{4, 0}` in `h13_range_empty_at_end`. It records a nil
+  result for `{3, 2}` in `h13_range_past_end`.
+- H14. The oracle records a nil result for `{NSNotFound, 0}` on `"abc"` in
+  `h14_range_not_found`.
+- H15. The oracle preserves a bound inside a surrogate pair on `"a😀b"`. It records offsets
+  `[0, 2]` for `{0, 2}` in `h15_range_ends_inside_pair` and `[2, 4]` for `{2, 2}` in
+  `h15_range_starts_inside_pair`.
+- H16. With the slice of `"hello 😀 world"` starting at offset 6, converting `{0, 2}` and
+  subscripting the slice by the result gives `"😀"` in `h16_range_substring`. The offsets are
+  relative to the slice.
 
 ### A: asked after the run
 
@@ -2343,3 +2346,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   which PROMPT.md §7.1 forbids, and the method takes no locale. What it gives under a locale
   the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
   is for an area whose probes may set the locale of the run.
+- N32. The reverse conversion has no oracle results for negative fields. Nashi returns nil
+  because those fields cannot describe a forward span from the start of the target. Inputs
+  that settle it are `{-1, 1}` and `{1, -1}` on `"abc"` through `Range.init(_:in:)`.

@@ -25,3 +25,33 @@ extension NSRange {
         self.init(location: lower, length: upper - lower)
     }
 }
+
+// The Foundation overlay supplies the String conformance (NSString memo, D81).
+@_silgen_name("objc_autorelease")
+private func autoreleaseStringReference(_ reference: UnsafeMutableRawPointer) -> UnsafeMutableRawPointer
+
+extension String: @retroactive CVarArg {
+    public var _cVarArgEncoding: [Int] {
+        let reference = Unmanaged.passRetained(self as NSString).toOpaque()
+        return [Int(bitPattern: autoreleaseStringReference(reference))]
+    }
+}
+
+// UTF-16 offsets are relative to the target, including for a slice (D82, H13–H16).
+extension Range where Bound == String.Index {
+    public init?(_ range: NSRange, in string: String) {
+        self.init(range, in: string[...])
+    }
+
+    public init?<S: StringProtocol>(_ range: NSRange, in string: S) {
+        guard range.location != NSNotFound, range.location >= 0, range.length >= 0 else {
+            return nil
+        }
+        let units = string.utf16
+        guard let lower = units.index(units.startIndex, offsetBy: range.location, limitedBy: units.endIndex),
+              let upper = units.index(lower, offsetBy: range.length, limitedBy: units.endIndex) else {
+            return nil
+        }
+        self = lower..<upper
+    }
+}
