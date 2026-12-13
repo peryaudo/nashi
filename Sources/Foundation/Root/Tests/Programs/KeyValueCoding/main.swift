@@ -26,6 +26,7 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "write": NSObject().setValue("value", forKey: "missing")
     case "nil": Scalar().setValue(nil, forKey: "number")
     case "union": _ = NSSet().value(forKeyPath: "@unionOfSets.self")
+    case "orderedSets": _ = NSOrderedSet(array: [NSSet()]).value(forKeyPath: "@unionOfSets.self")
     case "setObjects": _ = NSSet().value(forKeyPath: "@unionOfObjects.self")
     case "orderedObjects": _ = NSOrderedSet().value(forKeyPath: "@distinctUnionOfObjects.self")
     case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
@@ -87,6 +88,15 @@ orderedProxy.insert("first", at: 0)
 orderedProxy.replaceObject(at: 1, with: "changed")
 orderedProxy.removeObject(at: 0)
 check(ordered.count == 1 && ordered[0] as? String == "changed", "ordered edits reach the ivar")
+
+// O15. The ordinary union preserves multiplicity across sets, even
+// with an empty inner set. Set enumeration order is unspecified.
+let groups = NSArray(array: [NSSet(array: ["left", "shared"]), NSSet(), NSSet(array: ["shared"])])
+let joined = groups.value(forKeyPath: "@unionOfSets.self") as? NSArray
+check(joined?.count == 3 && joined?.compactMap { $0 as? String }.sorted() == ["left", "shared", "shared"],
+      "union of sets keeps repeated elements")
+let empty = NSArray().value(forKeyPath: "@unionOfSets.self") as? NSArray
+check(empty?.count == 0, "union of no sets returns an empty array")
 
 // O11. The scalar bridge is a double, but the decimal result keeps all
 // the digits of the sum, including a unit beyond double precision.

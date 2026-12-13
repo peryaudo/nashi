@@ -103,32 +103,35 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
         if collection is NSSet { return unique }
         return NSArray(array: unique.allObjects)
     case .unionOfArraysKeyValueOperator, .distinctUnionOfArraysKeyValueOperator,
-         .distinctUnionOfSetsKeyValueOperator:
-        let sets = op == .distinctUnionOfSetsKeyValueOperator
-        guard sets ? collection is NSSet : collection is NSArray else {
+         .unionOfSetsKeyValueOperator, .distinctUnionOfSetsKeyValueOperator:
+        // O15. Both set operators traverse inner sets. Only the distinct
+        // form takes an outer set and returns a set.
+        let returnsSet = op == .distinctUnionOfSetsKeyValueOperator
+        let innerSets = returnsSet || op == .unionOfSetsKeyValueOperator
+        guard returnsSet ? collection is NSSet : collection is NSArray else {
             nashiUnimplemented("NSObject.value(forKeyPath:)")
         }
         var values: [Any] = []
         for member in members {
             // O15 projects a key on each inner member. O23 also permits
             // a key naming an array on each outer member.
-            if sets ? member is NSSet : member is NSArray {
+            if innerSets ? member is NSSet : member is NSArray {
                 for element in elements(member as! NSObject) {
                     guard let value = project(element) else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
                     values.append(value)
                 }
-            } else if !sets, let array = project(member) as? NSArray {
+            } else if !innerSets, let array = project(member) as? NSArray {
                 values.append(contentsOf: array)
             } else {
                 nashiUnimplemented("NSObject.value(forKeyPath:)")
             }
         }
-        if op == .unionOfArraysKeyValueOperator { return NSArray(array: values) }
+        if op == .unionOfArraysKeyValueOperator || op == .unionOfSetsKeyValueOperator {
+            return NSArray(array: values)
+        }
         let unique = NSSet(array: values)
-        if sets { return unique }
+        if returnsSet { return unique }
         return NSArray(array: unique.allObjects)
-    case .unionOfSetsKeyValueOperator:
-        nashiUnimplemented("NSObject.value(forKeyPath:)")
     default:
         nashiUnimplemented("NSObject.value(forKeyPath:)")
     }

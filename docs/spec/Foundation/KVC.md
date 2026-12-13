@@ -91,7 +91,7 @@ the constants. See the oracle answers below for the cases exercised.
   Array and ordered-set edits share the indexed mutation search. All three mutable
   proxies copy the current collection for a setter and edit a direct ivar in place.
   If neither is available, the proxy can use an undefined-key getter to source the
-  copy (M4). A write does not require overriding that getter.
+  copy (M4). See M4 below for the limit of the setter-only case.
 - `Sources/Foundation/Root/KeyValueCoding.swift` implements selector spelling, collection
   operators and constants. It supplies the ordered-set proxies as `@objc` members of an
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
@@ -328,6 +328,10 @@ Probe names below are relative to `Foundation/KVC`.
   an array of count 2 for "a", nil, "c". Its contents were not recorded.
 - O15. `o15_union_arrays` flattens to "a", "b", "b", "c". `o15_distinct_union_arrays` gives
   an array and `o15_distinct_union_sets` a set, both with sorted strings "a", "b", "c".
+  In `o15_union_sets_array` and `o15_union_sets_orderedset` the receiver is an **NSArray**
+  of two sets in both cases. For `@unionOfSets.name` both record an NSArray, a negative
+  NSSet test and sorted strings "a", "b", "b", "c". The duplicate across sets survives.
+  Neither golden establishes enumeration order.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   `o19_set_distinct_union` gives an NSSet with sorted strings "a", "b".
@@ -350,6 +354,9 @@ Probe names below are relative to `Foundation/KVC`.
   (set contents sorted for recording). `m5_key_path_proxy` appends "x" to the inner array.
 - M4. `m4_unknown_key_proxy` reads counts 0 then 1 around an append, records ["x"]
   in the backing store and sees both undefined-key hooks. It does not record their order.
+  In `m4_unknown_key_proxy_setter_only` the receiver overrides **both** hooks. Creating
+  the array proxy leaves the log empty. Appending "x" logs one undefined-key read
+  followed by one undefined-key write for the same key. The setter records ["x"].
   With only indexed getters, `m4_indexed_getters_only` reads count 3, first 0 and last 20.
 
 ## Boundaries and interactions of each symbol
@@ -407,20 +414,24 @@ Earlier areas’ goldens send keys to the root class's getter:
   (assumed omitted as in O23), and nil in nested unions (O7). O23 uses an empty array.
 - O2. Test `@sum` with no right path on an empty and a nonempty array. The guide
   requires the path but does not say how the receiver handles its absence.
-- O20–O22. Test `@unionOfSets.self` on an NSArray and an NSOrderedSet of sets, and
-  `@distinctUnionOfSets.self` on an NSArray of sets. The operator paths without a
-  documented or observed result remain unimplemented.
-- M4. Mutate array, set and ordered-set proxies with only an undefined-key setter and
-  record its argument. Without a readable relationship Nashi sends nil to that setter.
-  With both hooks, record the calls for an append without surrounding reads. Test bulk
-  accessors alone and check identity before and after mutation with only a writable
+- O15, O20–O22. Test `@unionOfSets.self` on an NSArray of sets, including empty sets
+  and repeated values within distinct sets. Nashi visits the outer array in order
+  and uses each set's enumeration order. Compare two different members of one set
+  with equal projected values to check multiplicity within a set. Also test
+  `@distinctUnionOfSets.self` on an NSArray of sets.
+- M4. With only an undefined-key setter, isolate proxy creation from the first edit,
+  and repeat for set and ordered-set proxies. The repaired array probe now supplies
+  a getter. Without a readable relationship Nashi sends nil to the setter. The existing
+  write-only regression test requires one write per edit and checks only the keys.
+  Test bulk accessors alone and check identity before and after mutation with only a writable
   collection ivar. Repeat with a setter and retain each successive value to check
   that later edits leave earlier values unchanged. The searches follow G2–G4 and M0.
 
 ## Ended the process
 
-G13, P4, U6, S4, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
-subclass or a collection. Each was the last call in a discarded probe.
+G13, P4, U6, S4, M4, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
+subclass or a collection. The discarded probes and the original versions of the two probes
+repaired in `c641e38d3` have no golden for the failing call.
 
 - `value(forKey:)` on a receiver with no accessor, ivar or `valueForUndefinedKey:` override,
   also for the key `""`; likewise `value(forKeyPath:)` with a key path made of `.` only, empty,
@@ -430,8 +441,13 @@ subclass or a collection. Each was the last call in a discarded probe.
 - `value(forKeyPath: "@count")` on a plain object (the operator is read as a key).
 - `value(forKeyPath:)` with an unknown operator, or `@unionOfObjects`-style operators the
   receiver class does not implement (`NSSet` and `@unionOfSets`; `NSOrderedSet` with
-  `@unionOfObjects` or `@distinctUnionOfObjects`; `NSSet` with `@unionOfObjects` or
+  `@unionOfObjects`, `@distinctUnionOfObjects` or `@unionOfSets` (original
+  `o15_union_sets_orderedset` in `c641e38d3`); `NSSet` with `@unionOfObjects` or
   `@unionOfArrays`; `NSArray` with `@distinctUnionOfSets` over an array-valued key).
+- M4. The original `m4_unknown_key_proxy_setter_only` created an array proxy for an
+  unknown key and appended an object with only the undefined-key setter overridden.
+  The probe author reports a crash and added the getter in `c641e38d3`. The repaired
+  golden cannot identify the point of failure in the original sequence.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
