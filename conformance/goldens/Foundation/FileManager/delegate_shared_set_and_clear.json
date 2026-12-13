@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/delegate_shared_set_and_clear",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26cb61f875da08c0ce806cd50da5751784e29a1453769ae54c3d82edcf4ca9b1"
+}

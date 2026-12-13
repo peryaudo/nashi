@@ -1,0 +1,30 @@
+{
+  "probe": "Foundation/FileManager/delegate_other_instance_not_shared",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sharedNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": ["g"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fbfe100e10890dece5bd3090031ad448212850e57d2ce85db23182285dbf42d"
+}

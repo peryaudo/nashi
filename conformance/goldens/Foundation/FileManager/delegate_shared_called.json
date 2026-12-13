@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/FileManager/delegate_shared_called",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "setLog",
+      "kind": "value",
+      "value": ["remove one"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "clearedLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad7f55ab2f7dff1b14d9e50ff5551772687d11e6e4d65904a2c00b98312c4a8"
+}
