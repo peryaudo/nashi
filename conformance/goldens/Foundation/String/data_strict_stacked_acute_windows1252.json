@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_strict_stacked_acute_windows1252",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a3c82bd924baddda94ceabbd3205c49bed67eb01f63f7d802b966cce47769b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_acute_macRoman",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f957a319898a92a2c5f118b5f1de7c587f8f495a40f55dbf04a24317c046737d"
+}

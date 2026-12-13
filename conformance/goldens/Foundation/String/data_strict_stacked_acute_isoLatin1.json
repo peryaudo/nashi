@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_strict_stacked_acute_isoLatin1",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5ab2fdd97a5874f4d2210a004541222b48b28564905f320e8521fa6888a815"
+}

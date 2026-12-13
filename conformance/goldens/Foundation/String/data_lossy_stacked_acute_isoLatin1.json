@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_acute_isoLatin1",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c060db00eae0dee2e7d913b029de665d18aedc324c956e9408a5f8b98cd67bd8"
+}

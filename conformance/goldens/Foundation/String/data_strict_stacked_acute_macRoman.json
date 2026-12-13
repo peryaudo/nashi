@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_strict_stacked_acute_macRoman",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fe3e6227551eda69b4d473bacf5b0fe3e65daae530b23abd73f35562831c43e"
+}

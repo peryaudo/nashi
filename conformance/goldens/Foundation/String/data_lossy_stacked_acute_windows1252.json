@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/data_lossy_stacked_acute_windows1252",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2872ccbdbe5081f58261b22669f35106e92335365cebc4d8fb5b82207ad2885"
+}

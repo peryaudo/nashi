@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/format_locale_swiss_separators_german",
+  "records": [
+    {
+      "key": "defaultGrouping",
+      "kind": "value",
+      "value": "’"
+    },
+    {
+      "key": "defaultDecimal",
+      "kind": "value",
+      "value": "."
+    },
+    {
+      "key": "defaultFormatted",
+      "kind": "value",
+      "value": "12’345|12’345.5"
+    },
+    {
+      "key": "arabGrouping",
+      "kind": "value",
+      "value": "٬"
+    },
+    {
+      "key": "arabDecimal",
+      "kind": "value",
+      "value": "٫"
+    },
+    {
+      "key": "arabFormatted",
+      "kind": "value",
+      "value": "١٢٬٣٤٥|١٢٬٣٤٥٫٥"
+    },
+    {
+      "key": "arabextGrouping",
+      "kind": "value",
+      "value": "٬"
+    },
+    {
+      "key": "arabextDecimal",
+      "kind": "value",
+      "value": "٫"
+    },
+    {
+      "key": "arabextFormatted",
+      "kind": "value",
+      "value": "۱۲٬۳۴۵|۱۲٬۳۴۵٫۵"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2479f2a0776b76ce30da3b7490542b0d2745643fce48fa999c799e0a9ea7976"
+}
