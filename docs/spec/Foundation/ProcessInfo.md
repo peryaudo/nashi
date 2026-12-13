@@ -265,7 +265,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   `a1_user_initiated_contains`. Each begin returns a distinct _NSActivityAssertion token
   and ending its activity returns (`a2_*`).
 - A3 and A6. Ending an already ended token and ending a foreign object both return
-  (`a3_end_twice`, `a3_end_foreign`). Beginning a background activity with an empty
+  (`a3_end_twice`, `a3_end_foreign`). Starting a background activity and then a
+  user-initiated activity, and ending both in the order they started, also returns
+  (`a3_end_after_other_begin`). Beginning a background activity with an empty
   reason returns (`a6_begin_empty_reason`).
 - A4–A5. Synchronous activity calls the block once on the calling thread for empty
   options, and once with userInitiated (`a4_perform_*`). The foreground expiring
