@@ -22,6 +22,13 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     internal var units: [UInt16]
     internal var runs: AttributeRuns
 
+    // NSObject.init() for subclasses that supply their own string and attributes (N6).
+    public override init() {
+        units = []
+        runs = AttributeRuns(length: 0, values: [:])
+        super.init()
+    }
+
     internal init(units: [UInt16], runs: AttributeRuns) {
         self.units = units
         self.runs = runs
@@ -68,10 +75,8 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         let span = checked(range)
         let characters = Array(string.utf16.dropFirst(span.lowerBound).prefix(span.count))
         let part = AttributeRuns(copying: self, in: span)
-        if self is NSMutableAttributedString {
-            return NSMutableAttributedString(units: characters, runs: part)
-        }
-        return NSAttributedString(units: characters, runs: part)
+        // U6, N1. Both receiver classes produce a mutable substring.
+        return NSMutableAttributedString(units: characters, runs: part)
     }
 
     open func attributes(at location: Int, effectiveRange range: NSRangePointer?) -> [Key: Any] {

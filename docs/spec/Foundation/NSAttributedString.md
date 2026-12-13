@@ -313,8 +313,8 @@ The pages say an exception is raised (a range exception unless noted) when:
 - X4. any part of the range of `replaceCharacters(in:with:)` (both), `deleteCharacters(in:)`,
   `setAttributes(_:range:)`, `addAttribute(_:value:range:)`, `addAttributes(_:range:)` or
   `removeAttribute(_:range:)` lies beyond the end [MSm]; contradicted for
-  `addAttribute(_:value:range:)` by `x4_add_beyond_empty`: the empty range at location 7 of a
-  six-character string returned;
+  `addAttribute(_:value:range:)` by `x4_add_beyond_empty`. An empty range at location 7
+  of a six-character string returned. So did one at −1 (`x4_add_negative_empty`).
 - X5. the index of `insert(_:at:)` lies beyond the end [MSm];
 - X6. (an invalid-argument exception) the name or the value of `addAttribute(_:value:range:)`,
   or the dictionary of `addAttributes(_:range:)`, is `nil` [MSm]. The Swift declarations take
@@ -544,22 +544,30 @@ A trailing star denotes every public probe with that prefix.
 | U40 | The object is an equal NSString and the reverse cast recovers the raw value. | `u40_key_as_anyobject`, `u40_nsstring_as_key` |
 | U41 | One dictionary entry remains and the attributes contain the later value. | `u41_dictionary_one_entry`, `u41_attributes_one_entry` |
 
-## Asked of the oracle, golden pending
+### Further oracle answers
 
-These public probes ask what the target relies on; no result is claimed until the oracle writes goldens.
+| Item | Observed result | Public probes |
+|---|---|---|
+| N1 (U6, U1) | The substring at (1, 3) of immutable `abcdef` is an `NSMutableAttributedString` with text `bcd`. Taking just the first unit of U+1F600 gives length 1 and U+FFFD in the Swift string. | `n1_substring_immutable_class`, `n1_substring_surrogate_split` |
+| N2 (U7) | The stored Swift integer casts to `NSNumber` with integer value 5. The stored Swift string casts to `NSString` with text `hi`. | `n2_swift_int_as_nsnumber`, `n2_swift_string_as_nsstring` |
+| N3 (U22, U24) | As text, U+00E9 and U+0065 U+0301 have lengths 1 and 2. Both `isEqual(to:)` and `==` return false and their hashes differ. | `n3_equal_composed_decomposed`, `n3_hash_composed_decomposed` |
+| N4 (U26) | The key `"a b"` prints with quotes. A nested dictionary prints four spaces before each brace and eight before its entry `x = 1;`, consistent with [NSDictionary](NSDictionary.md) D36–D37. | `n4_description_key_with_spaces`, `n4_description_nested_dictionary` |
+| N5 (U22) | For values of a Swift class without `Equatable`, the strings compare equal with the same instance and unequal with distinct instances. | `n5_identity_same_instance`, `n5_identity_different_instances` |
+| N6 (U19, L2) | A subclass calls `super.init()` and supplies `string` and one-unit effective ranges. For one value across all four units, default named enumeration visits (0, 4) once and the longest named range at 0 is (0, 4). | `n6_subclass_effective_ranges` |
+| X4 | Adding one attribute at (−1, 0) returns with text `abcdef`. | `x4_add_negative_empty` |
 
-| Question | Public probes |
-|---|---|
-| Class of `attributedSubstring` of an immutable receiver; the unit kept when a surrogate pair is split | `n1_*` |
-| `NSNumber` and `NSString` casts of stored Swift values | `n2_*` |
-| Composed and decomposed é as text: equality and hash | `n3_*` |
-| Description of a key with spaces; of a dictionary value (see D36-D37 in [NSDictionary](NSDictionary.md)) | `n4_*`, `u26_description_nested_values` |
-| Identity equality of non-Equatable Swift class values | `n5_*` |
-| Subclass with one-unit effective ranges: enumeration and longest range | `n6_*` |
-| Negative location with an empty range for `addAttribute` | `x4_add_negative_empty` (may end the process) |
+## Not probed
 
-Still without a probe: equality callbacks that read the receiver during an edit, deletion during
-reverse enumeration through a second `mutableString` view, and a subclass whose edits go through the M1 primitives.
+- N6 exercises the inherited `NSObject.init()` through a subclass with its own storage.
+  The target initializes empty base storage. Reading `length` and `string` in a subclass
+  that calls `super.init()` without overriding either would test that choice.
+- The target lets attribute equality read the previous runs during an edit. Record the
+  effective range at 0 in an equality callback while changing the second unit of a two-unit run.
+- During reverse enumeration, delete each handed range through a second `mutableString`
+  view and record the ranges and final length. The target resumes in the untouched prefix.
+- For a mutable subclass with separate backing storage, add an attribute and insert text
+  through the view. The target routes those edits through the two M1 primitives. Record
+  the backing text and attributes after each edit.
 
 ## What the oracle's build refused
 
@@ -628,7 +636,8 @@ range. The six bounding probes added after the first run (`x1_attributes_index5`
   Precondition: for the members that change characters, the location of the range is not
   beyond the length, even when the range is empty. Bounded by `x4_delete_at_end_empty` and
   `x4_replace_at_end_empty` (the range (6, 0)). `addAttribute` with the range (7, 0)
-  (`x4_add_beyond_empty`) returned, so this precondition does not hold for `addAttribute`. For
+  (`x4_add_beyond_empty`) and (−1, 0) (`x4_add_negative_empty`) returned, so this
+  precondition does not hold for `addAttribute`. For
   `setAttributes`, `addAttributes`, `removeAttribute` and `replaceCharacters(in:with:)` taking an
   attributed string the range (7, 0) is not probed; whether it returns stays open.
 - X5. `insert("X", at: -1)` (probe `x5_insert_minus1`, removed). Precondition: the index is not
@@ -708,10 +717,10 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 72 compile probes
-  the `api-docs` entries name, and 259 probes of the items above. Each probe's name begins with
+  the `api-docs` entries name, and 271 probes of the items above. Each probe's name begins with
   the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
-  Q (6), M (26), K (7), O (4), U (145) and X (11). Every item of "Unspecified" has at least one
+  Q (6), M (26), K (7), O (4), U (145), N (11) and X (12). Every item of "Unspecified" has at least one
   public probe whose inputs make the answers it leaves open differ (`nashi-probe-author.md` R59).
   The compile probe of `NSMutableAttributedString:Sendable` and nine probes of single calls were
   removed after the oracle's first run ("What the oracle's build refused", "Ended the process").
