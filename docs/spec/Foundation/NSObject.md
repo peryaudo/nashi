@@ -92,7 +92,8 @@ calls it a lead and the item stays Unspecified.
   `NSSelectorFromString(_:)` [FSc] [FsS] [FSs].
 
 `NSStringFromClass(_:)` [FcS] keeps `"area": "Foundation/NSCoding"`, which has its compile
-probe (`compile_func_NSStringFromClass`). This area still specifies how it behaves (N items).
+probe (`compile_func_NSStringFromClass`). This area covers its use in descriptions (S2–S5)
+and class name lookups (R9–R10).
 
 This item moved the `NSObject`, `NSObjectProtocol`, `NSCopying` and `NSMutableCopying` entries
 listed above from `Foundation/Root` to this area. These stay in `Foundation/Root`:
@@ -236,7 +237,7 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
 
 ## Means of observation
 
-- Never record raw addresses or hash values; they change from run to run. Record relations
+- Never record raw addresses or address-based hashes. They change from run to run. Record relations
   instead: equal or not, `===`, and whether a text equals a text the probe builds from the
   object's own address (`Unmanaged.passUnretained(o).toOpaque()` printed in hex) and from
   `NSStringFromClass(type(of: o))`.
@@ -244,8 +245,9 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `@objc(NamedSub)`, a nested class, a generic class) are declared in the probe itself. A
   top-level class's module varies with the build. Compare its name with
   `String(reflecting: T.self)` or check for a suffix of `.T`. A private class can also have a
-  file-specific discriminator. S3 and S4 use S2's comparison against the runtime class
-  name and address in the same process so the goldens need no build-specific names.
+  file-specific discriminator. For default subclass descriptions, S2–S4 compare the text
+  with the runtime class name and address in the same process. This checks the format
+  without recording the discriminator or requiring a particular spelling of the private name.
 - Selectors: build each with `Selector("...")` or `#selector(...)` and record names through
   `NSStringFromSelector`.
 - Protocols: pass `@objc` protocol metatypes (`NSCopying.self`, the probe's own `@objc protocol
@@ -275,38 +277,36 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   rule of D3 (true, false, false, false, true, false, true) or something else.
 - E2. Is `a.hash` equal to the address `Int(bitPattern: Unmanaged.passUnretained(a).toOpaque())`
   (D3)? Also record `a.hashValue == a.hash`, `a.hash == b.hash`, and whether
-  `var h = Hasher(); h.combine(a.hash); h.finalize()` equals `a.hashValue` hashed the same way
-  (the D4 forwarding). Record booleans only.
-- E3. Class side: `NSObject.hash()` against the class object's address
-  (`ObjectIdentifier(NSObject.self)` as an integer, and
-  `Unmanaged.passUnretained(NSObject.self as AnyObject)`), and `Sub.hash() == NSObject.hash()`.
+  `h1.combine(a.hash)` and `a.hash(into: &h2)` give equal results when the two hashers
+  are finalized (the D4 forwarding). Record booleans only.
+- E3. Compare `NSObject.hash()` with the class object's address from
+  `Unmanaged.passUnretained(NSObject.self as AnyObject).toOpaque()`, with a second call
+  and with `Sub.hash()`.
 - E4. A subclass `Point: NSObject` with `x` and `y` that overrides `isEqual(_:)` (same class and
   same fields) and `hash` (`x &* 31 &+ y`). For `p1 = Point(1,2)`, `p2 = Point(1,2)` and
   `p3 = Point(2,1)`, record: `p1 == p2`, `p1 == p3`, `p1.hashValue == p1.hash`,
   `Set([p1, p2, p3]).count`, `[p1: "a"][p2]`, `p1.isEqual(p2)`, and `(p1 as NSObject) == p2`.
   This tests D4.
-- E5. A subclass that overrides only `isEqual(_:)` to return `true` for any `Sub`: `a == b` for
-  two instances, and `Set([a, b]).count` (1 or 2; the count depends on the unchanged hash). Record
-  the count only if three runs with different seeds agree; otherwise this belongs under
-  Not probed.
+- E5. For a subclass that overrides only `isEqual(_:)` to accept instances of its own
+  class, compare two instances with `==`, check whether their hashes differ and call
+  `isEqual(_:)` with a plain NSObject. See N8 for the set count.
 - E6. Optional comparisons: `Optional(a) == nil`, `Optional(a) == Optional(a)`,
   `Optional<NSObject>.none == nil`.
 
 ### S: descriptions
 
-- S1. The text of `NSObject().description`: whether it equals `"<NSObject: 0x" + hex(address)
-  + ">"` with lowercase hex and no zero padding. Also check the variants: uppercase hex, padded
-  to 16 digits, no `0x`. Record which matches (one of them or none) and, with the hex digits of
-  the address replaced by `ADDR`, the masked text.
+- S1. Does `NSObject().description` have the form `"<NSObject: 0x" + hex(address) + ">"`?
+  S3 tests this by comparing the two properties and replacing the lowercase, unpadded
+  hexadecimal address in `debugDescription` with `ADDR`.
 - S2. The same for an instance of the probe's `Sub`: whether the text equals `"<" +
   NSStringFromClass(Sub.self) + ": 0x" + hex + ">"`.
 - S3. `debugDescription` against `description` for `NSObject()`, for `Sub` that overrides only
   `description` (returning `"D"`), and for `Sub2` that overrides only `debugDescription`
-  (returning `"G"`). For each, record both texts (with masking when they come from the
-  default).
-- S4. `String(describing:)`, `String(reflecting:)` and `"\(o)"` against `description` and
-  `debugDescription` for the three objects of S3 (the `CustomStringConvertible` and
-  `CustomDebugStringConvertible` conformances of [O]).
+  (returning `"G"`). For the debug-only subclass, compare the inherited description
+  with the format in S2.
+- S4. Compare `String(describing:)`, `String(reflecting:)` and `"\(o)"` with the plain
+  object's properties. For the two subclasses from S3, record the override text or
+  compare the conversion with S2's default format. See N10 for the limit of that comparison.
 - S5. Class side: `NSObject.description()` (expected `"NSObject"` by D6),
   `NSObject.debugDescription()`, `Sub.description()` compared with `NSStringFromClass(Sub.self)`,
   and `Sub.debugDescription()` compared with `Sub.description()`.
@@ -338,17 +338,16 @@ requirements of the protocol (`retain`, `release`, `autorelease`, `retainCount`,
   `"plain"` of a method declared without `@objc`; the getter and setter of an `@objc var
   prop: Int` (`#selector(getter: Sub.prop)`, `#selector(setter: Sub.prop)`); the getter of a
   non-`@objc` `var hidden`; `"greet:"` (wrong arity).
-- R3. `instancesRespond(to:)`: `Sub` and `NSObject` for `greet`; `NSObject` for
-  `"description"`, `"new"` and `"alloc"` (class methods; D14 says the answer about instances
-  should be false for them).
+- R3. Ask `Sub` and `NSObject` about `greet` and `description` with `instancesRespond(to:)`.
+  Also ask `NSObject` about `new`, `alloc` and a nil selector (D14, D16).
 - R4. Class receivers (spelling as in C3): `responds(to:)` for `"new"`, `"alloc"`,
   `"description"`, `"greet"`, and `"classHello"` (an `@objc class func`).
 - R5. `conforms(to:)` with the probe's `@objc protocol Q` and `@objc protocol P: Q`, and
   `Sub: NSObject, P`, `SubSub: Sub`, `Other: NSObject` declaring nothing. Record for instances
-  and (through `Sub.conforms(to:)`) for classes: `Sub` to `P`, `Sub` to `Q`, `SubSub` to `P`,
-  `Other` to `P`, `NSObject` to `NSObjectProtocol.self`, `NSObject` to `NSCopying.self`, and an
-  `@objc protocol Lonely` whose one required method `Other` implements while not declaring
-  `Lonely` (D15 says false).
+  and classes whether `Sub` conforms to `P` and `Q` and whether `SubSub` and `Other`
+  conform to `P`. Ask an `NSObject` instance about `NSObjectProtocol` and `NSCopying`.
+  Ask an `Other` instance about `Lonely`, whose one required method it implements
+  without declaring conformance (D15 predicts false).
 - R6. `NSStringFromSelector` of `#selector(NSObject.isEqual(_:))`, of `#selector(Sub.greet)`,
   of an `@objc func greet(_ a: Any, with b: Any)`, of an `@objc(customName:) func x(_:)`, of the
   getter and setter selectors of R2, and of `Selector("a:b:")` and `Selector("")`.
@@ -426,7 +425,8 @@ omit the `.json` suffix.
 
 ### Declarations, equality and hashing
 
-- K1. All 42 `compile_*` probes record `compiled` or `conforms` as true.
+- K1. Of the 42 `compile_*` probes, 36 record `compiled` as true and six record
+  `conforms` as true.
 - K2. `k2_class_is_kind`, `k2_class_responds`, `k2_class_perform` and `k2_class_is_equal`
   accept the four direct class calls. The class is a kind of NSObject, responds to
   `new`, makes an instance of itself and compares equal to itself.
@@ -479,8 +479,9 @@ omit the `.json` suffix.
   `r3_instances_respond` finds inherited description and the subclass's greet on its
   instances, with false for nil, new and alloc. `r4_class_responds` casts the class
   successfully and finds new, alloc, description and classHello, excluding greet.
-- R5. `r5_conforms` confirms direct, inherited and refining protocol adoption for both
-  receivers. Implementing the method alone gives false. The root instance reports
+- R5. In `r5_conforms`, both class and instance queries find P and its parent Q on Sub,
+  find P on SubSub and exclude P on Other. An Other instance implements the method
+  of Lonely but reports false for that protocol. The root instance reports
   NSObjectProtocol and lacks NSCopying.
 - R6–R8. `r6_selector_names` gives `isEqual:`, `greet`, `greet:with:`, `customName:`,
   `prop`, `setProp:`, `a:b:` and the empty name. `r7_selector_from_string` agrees with
