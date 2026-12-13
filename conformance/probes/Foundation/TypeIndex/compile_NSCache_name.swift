@@ -4,5 +4,5 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSCache_name(_ r: Recorder) {
-    r.record("name", String(describing: NSCache.self))
+    r.record("name", String(describing: NSCache<NSString, NSString>.self))
 }
