@@ -19,4 +19,4 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
-- **Block class names are placeholders.** No documentation page gives them; they are to be observed on the simulator (`Foundation/BlockClasses`).
+- **Stack and global block classes still need simulator observations.** Every chain in `Foundation/BlockClasses` starts at `__NSMallocBlock__`, which the port now registers directly under `NSBlock`. To resolve the other two placeholders, record the names and chains of a capturing Objective-C literal before copying and a file-scope literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#stack-and-global-classes).

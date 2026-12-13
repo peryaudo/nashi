@@ -169,8 +169,9 @@ block (D6).
 ## On the target
 
 `make conform FILTER=Foundation/BlockClasses` reported 17/17 public probes passing
-against the Nashi target. The native tests in `toolchain/tests/test_objc4.py` also
-check how the port registers classes when the Blocks runtime loads later.
+against the Nashi target. Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
+ran 12 native tests and reported `OK`. These include two checks of registration
+when the Blocks runtime loads later.
 
 - In `objc4/blocks_late.m`, after first use of a block, looking up
   `__NSMallocBlock__` must recover the class of the copied block. The test
@@ -205,9 +206,11 @@ on the simulator (D2, D4, D6).
 | A block capturing a local variable | In its defining scope, before any copy, including an ARC copy | A stack block's copy must be a distinct object. |
 | A file-scope block without captures | Before conversion to a Swift closure | A global block's copy must be the same object. |
 
-Record the class name and superclass chain through the root for each original and
-its copy. A helper compiled as Objective-C without ARC could take these readings
-in the defining scope and return just the names and identity results to Swift.
+Record each original's name and superclass chain through the root **before**
+calling `copy`, then repeat the walk on the result and compare object identity.
+An Objective-C helper compiled without ARC could do both walks in the defining
+scope and return only the strings and identity results to Swift. Passing the
+blocks back to Swift for inspection would leave the original storage in doubt.
 The missing observations are tracked in `docs/known-gaps.md`.
 
 ### Other areas
