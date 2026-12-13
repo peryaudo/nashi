@@ -115,7 +115,13 @@ in the same way.
   it to a nonoptional `Stream.PropertyKey`. The simulator accepts this call. The inventory
   lists the type and the memory stream key but lacks this initializer. The separate
   `compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey` confirms the static key's type.
-  Neither probe reads a key's string value (N13).
+  Neither probe reads a key's string value (N13). Both uses of the initializer
+  (`compile_Stream_PropertyKey` and `t_property_unset_keys`) pass a string literal.
+  A separate compile probe should pass a variable of type `String` and require a
+  nonoptional `Stream.PropertyKey` result.
+- `t_write_exact_room_then_one_more` reads `OutputStream.hasSpaceAvailable` and records
+  a Boolean. The inventory lacks this property. Its compile probe should require a
+  `Bool` result, independently of the buffer state measured in T.
 - For `Stream.property(forKey:)`, the oracle rejected the
   inventory's `AnyObject?` return type (commit 19c81d7dd) and accepted
   `Any?` in `compile_Stream_property_forKey`. The target follows the latter signature.
@@ -779,7 +785,7 @@ the raw values recorded by the simulator.
 - `t_write_exact_room_then_one_more` writes all four bytes and leaves status 2. The next
   write returns −1 with status 7 and an error. The buffer still holds the four bytes.
   The probe reads `OutputStream.hasSpaceAvailable` **after the failure** and gets false.
-  This property lacks an inventory entry and a compile probe.
+  There is no read of the property between the two writes (N14).
 - `t_write_zero_length` on an open memory stream returns 0 with status 5, no error and
   zero bytes of data. `t_write_after_close` returns −1 with status 6, no error and zero
   bytes of data.
@@ -951,7 +957,11 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   static key and a key reconstructed from that string. Record whether the result
   is nil for a key constructed from an unrelated string and for the empty string.
 - N14. Record `hasSpaceAvailable` before opening, after opening, after a partial fill,
-  immediately after filling the buffer and after close. Repeat on a memory output.
+  immediately after filling the buffer and after close. Also read it after a write
+  larger than the remaining nonzero capacity, as in `t_write_two_into_buffer_then_overflow`.
+  This separates an error with room left from the error on a full buffer in
+  `t_write_exact_room_then_one_more`. Repeat the open, write and close observations
+  on a memory output.
 - N15. Try a zero-length write after a successful write on memory and fixed-buffer
   outputs. Nashi applies the observed end status to both and keeps earlier bytes.
   Read with `Int.min` after a partial read and try nonpositive lengths on an open
@@ -1042,6 +1052,12 @@ The holdout column retains the earlier counts.
   `Foundation/PropertyList: public 767/768 PASS (1 FAIL)`. Only
   `compile_Stream_PropertyKey` failed to build on the target, at the call to
   `init(rawValue:)`. All S16–S19 probes passed.
+- With the direct stream probes at `2d8910883`, the flow reported
+  `Foundation/PropertyList: public 780/783 PASS (3 FAIL)` on the Nashi target.
+  All three failures were build errors. `compile_Stream_PropertyKey` and
+  `t_property_unset_keys` need `Stream.PropertyKey.init(rawValue:)`.
+  `t_write_exact_room_then_one_more` needs `OutputStream.hasSpaceAvailable`.
+  The simulator results for those calls are recorded under Scope and T.
 
 ## For the implementer
 
