@@ -52,6 +52,17 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "orderedSets": _ = NSOrderedSet(array: [NSSet()]).value(forKeyPath: "@unionOfSets.self")
     case "setObjects": _ = NSSet().value(forKeyPath: "@unionOfObjects.self")
     case "orderedObjects": _ = NSOrderedSet().value(forKeyPath: "@distinctUnionOfObjects.self")
+    case "sumNaN", "sumPositiveInfinity", "sumNegativeInfinity", "sumOverflow", "averageOverflow":
+        let value: Double
+        switch argument {
+        case "sumNaN": value = .nan
+        case "sumPositiveInfinity": value = .infinity
+        case "sumNegativeInfinity": value = -.infinity
+        default: value = .greatestFiniteMagnitude
+        }
+        let array = NSArray(array: [NSNumber(value: value)])
+        let path = argument == "averageOverflow" ? "@avg.self" : "@sum.self"
+        _ = array.value(forKeyPath: path)
     case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
     case "unknown": _ = NSArray().value(forKeyPath: "@unknown.self")
     default: break
@@ -145,13 +156,5 @@ check(sum?.decimalValue == Decimal(large + 1) && sum?.description == String(larg
       "sum keeps the decimal and its description")
 check(sum.map { String(cString: $0.objCType) } == "d" && sum?.doubleValue == Double(large + 1),
       "sum bridges as a double")
-
-for value in [Double.nan, Double.infinity, -Double.infinity,
-              Double.greatestFiniteMagnitude, Double.leastNonzeroMagnitude] {
-    let array = NSArray(array: [NSNumber(value: value)])
-    let result = array.value(forKeyPath: "@sum.self") as? NSDecimalNumber
-    check(result?.decimalValue.isNaN == true && result?.doubleValue.isNaN == true,
-          "sum outside decimal range: \(value)")
-}
 
 print("checks:", checks)

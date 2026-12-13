@@ -55,9 +55,12 @@ private func compare(_ lhs: NSObject, _ rhs: NSObject) -> Int {
 private func keyDoubleValue(_ object: AnyObject) -> Double
 
 private func decimal(_ value: NSObject) -> Decimal {
-    if let number = value as? NSNumber { return number.decimalValue }
-    let double = (value as? NSString)?.doubleValue ?? keyDoubleValue(value)
-    return double.isFinite ? NSNumber(value: double).decimalValue : .nan
+    let number = (value as? NSNumber)
+        ?? NSNumber(value: (value as? NSString)?.doubleValue ?? keyDoubleValue(value))
+    let result = number.decimalValue
+    // O11. An unsuccessful decimal conversion ends the key-path operation.
+    guard !result.isNaN else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
+    return result
 }
 
 private func elements(_ collection: NSObject) -> [Any] {
