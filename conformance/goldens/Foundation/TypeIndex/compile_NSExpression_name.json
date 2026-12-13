@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSExpression_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSExpression"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d68d1c1b7d24b22ce264af8f2ffb5a50e4f137271d35d429e27f1ae4e0e80ae5"
+}

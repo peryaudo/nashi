@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitLength_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitLength"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0defbed77cf22b1c7028ef9a905255c196b8df44c4bf6e1146b0588c4eb1c38d"
+}

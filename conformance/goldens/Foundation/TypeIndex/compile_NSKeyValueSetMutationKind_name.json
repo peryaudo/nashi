@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSKeyValueSetMutationKind_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSKeyValueSetMutationKind"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7a445c8f48db0c576c0d5d5dd63a7173ad9c92dacbff8fe3355c50e3450e8e6"
+}

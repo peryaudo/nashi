@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Date_FormatStyle_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "FormatStyle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34b7c53340b5bb842d7f03ab46946ad83af20c5627c00b823fff7ed1ac48e66f"
+}
