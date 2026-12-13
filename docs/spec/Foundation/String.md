@@ -767,7 +767,7 @@ resolves to there:
     `https://developer.apple.com/documentation/foundation/characterset/<name in lowercase>`:
     the six URL sets are the characters a URL allows in the query, path, user, password, host
     and fragment component. The page gives L*, M* and N* for `alphanumerics`, but the
-    simulator excludes the Todhri letters (Y5). `newlines`
+    simulator excludes the Todhri letters and Tangut ideographs (Y5). `newlines`
     is the newline characters (the page's list of them did not survive the page's rendering);
     `inverted` is a copy holding every character the receiver does not; `contains(_:)` tells
     whether the set holds a scalar.
@@ -1088,9 +1088,13 @@ Oracle results for the target:
   `cote` and 1 for `fîle2` against `file10`. The latter becomes -1 with `numeric`.
   With `caseInsensitive`, `compare_locale_fold_resume_expansion` records 1 for
   `zß` against `zst` and, adding `numeric`, 1 for `ß7é` against `ss07è`. Each
-  reverse comparison negates the result. Nashi resumes where both fold buffers
-  were last empty before X5's backward extension, following
-  `CFStringCompareWithOptionsAndLocale` in `CFString.c`.
+  reverse comparison negates the result. For the starting positions before X5's
+  backward extension, Nashi follows `CFStringCompareWithOptionsAndLocale` in
+  [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
+  An ASCII mismatch uses the current source positions, even during an expansion.
+  A mismatch in the folding step uses positions saved after the last character
+  match that left both fold buffers empty. Equal digit runs advance the current
+  positions and leave the saved positions unchanged.
 - X17. `format_utf16_char_fields` records U+1F600 for D83D DE00 in adjacent
   `%C` fields. With those units followed by 0061 0000, `format_utf16_string_precision`
   records `[  😀]` for `[%4.2S]` and `[😀a]` for `[%S]`. Width and precision count
@@ -1179,9 +1183,15 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   members. U+1F600, U+E0001 and U+10FFFF are absent
   (`characterSet_alphanumerics_astral_sample`). The complete supplementary
   membership runs are recorded in `characterSet_alphanumerics_plane1` through
-  `characterSet_alphanumerics_plane16`, one probe for each plane.
+  `characterSet_alphanumerics_plane16`, one probe for each plane. In plane 1 the
+  simulator also excludes the Tangut ideographs U+17000 through U+187F7 and
+  U+18D00 through U+18D08 despite their category Lo. It includes U+18800 through
+  U+18CD5 and U+18CFF. These two exclusions apply here to `alphanumerics` only.
 
-Not probed (target declarations): `inverted` of a set other than `decimalDigits`; equality and hashing of
+Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
+in Y5 (Nashi uses the documented letter category there). For X16, check the same
+comparisons on slices after dropping one leading character from each string.
+Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.

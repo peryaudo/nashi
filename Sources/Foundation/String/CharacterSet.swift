@@ -25,7 +25,7 @@ public struct CharacterSet: Sendable {
             case .letters:
                 return isLetter(scalar)
             case .alphanumerics:
-                return isLetter(scalar) || isNumber(scalar)
+                return isAlphanumeric(scalar)
             case .newlines:
                 return isNewlineScalar(scalar)
             case .url(let component):
@@ -106,7 +106,12 @@ private func isLetter(_ scalar: UInt32) -> Bool {
     isLetterOrMark(scalar) && !isLetterLeftOutOnTarget(scalar)
 }
 
-private func isNumber(_ scalar: UInt32) -> Bool {
+/// String.md Y5: the supplementary membership runs omit the Tangut
+/// ideographs in both blocks, but include the Tangut components.
+private func isAlphanumeric(_ scalar: UInt32) -> Bool {
+    if isLetter(scalar) {
+        return !(0x17000...0x187F7).contains(scalar) && !(0x18D00...0x18D08).contains(scalar)
+    }
     switch assignedScalar(scalar)?.properties.generalCategory {
     case .decimalNumber, .letterNumber, .otherNumber: return true
     default: return false

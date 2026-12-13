@@ -647,6 +647,12 @@ for value in UInt32(0)...0x2FFFF {
     }
 }
 check(members, "the members of the sets")
+// String.md Y5: check every scalar between the surrounding alphanumeric runs.
+let alphanumerics = CharacterSet.alphanumerics
+check((0x16FF1...0x1AFF0).allSatisfy { value in
+    let member = value == 0x16FF1 || (0x18800...0x18CD5).contains(value) || value == 0x18CFF || value == 0x1AFF0
+    return alphanumerics.contains(Unicode.Scalar(value)!) == member
+}, "alphanumeric runs across the Tangut blocks")
 let spaced = ns(" \t a b\u{3000}\u{1F600} c \n")
 check(spaced.trimmingCharacters(in: .whitespaces) == "a b\u{3000}\u{1F600} c \n" && spaced.trimmingCharacters(in: .whitespacesAndNewlines) == "a b\u{3000}\u{1F600} c", "trimming")
 check(spaced.trimmingCharacters(in: CharacterSet()) == spaced as String && ns("  ").trimmingCharacters(in: .whitespaces) == "" && ns("").trimmingCharacters(in: .letters) == "", "trimming nothing and everything")
@@ -714,11 +720,16 @@ check("cote".compare("côté", locale: english) == .orderedAscending, "accent in
 check("fîle2".compare("file10", locale: english) == .orderedDescending, "difference after an accent")
 check("fîle2".compare("file10", options: .numeric, locale: english) == .orderedAscending, "numeric difference after an accent")
 
-// String.md X16: the second s of a folded sharp s still belongs to the same source scalar.
-check("zß".compare("zst", options: .caseInsensitive, locale: english) == .orderedAscending, "ASCII difference during a receiver fold")
-check("zst".compare("zß", options: .caseInsensitive, locale: english) == .orderedDescending, "ASCII difference during an argument fold")
-check("ß7é".compare("ss07è", options: [.caseInsensitive, .numeric], locale: english) == .orderedAscending, "collation after equal digit runs")
-check("ss07è".compare("ß7é", options: [.caseInsensitive, .numeric], locale: english) == .orderedDescending, "reverse collation after equal digit runs")
+// String.md X16: the text with the expansion sorts last at an ASCII
+// mismatch and after equal numeric runs. Check slices too.
+for (left, right, options) in [("zß", "zst", String.CompareOptions.caseInsensitive),
+                               ("ß7é", "ss07è", [.caseInsensitive, .numeric])] {
+    check(left.compare(right, options: options, locale: english) == .orderedDescending, "receiver fold in \(left) vs \(right)")
+    check(right.compare(left, options: options, locale: english) == .orderedAscending, "argument fold in \(right) vs \(left)")
+    let a = ("a" + left).dropFirst(), b = ("z" + right).dropFirst()
+    check(a.compare(b, options: options, locale: english) == .orderedDescending, "receiver fold in slice \(a)")
+    check(b.compare(a, options: options, locale: english) == .orderedAscending, "argument fold in slice \(b)")
+}
 
 // X5: a supplementary mark can occupy the first two units of the comparison range.
 let marked = "z\u{1D165}a"
