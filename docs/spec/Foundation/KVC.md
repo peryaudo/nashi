@@ -326,7 +326,10 @@ Probe names below are relative to `Foundation/KVC`.
   `size`, `storage` or `encoding`. They record whether the read gives nil, the hook calls
   of the read and of the write, and `rangeValue` after the write. The hooks show whether
   the key reaches them or some implementation storage; the range shows whether a write
-  changed the boxed value. These probes have no oracle answer yet.
+  changed the boxed value. All three goldens record a nil read and one call to each
+  undefined-key hook with the corresponding key. The recorded range stays
+  (100000, 200000) for `size`, (300000, 400000) for `storage`, and
+  (500000, 600000) for `encoding`.
 
 ### Setters, undefined keys and batch operations
 
@@ -738,6 +741,11 @@ After the string-subclass and read-only-length oracle run, the target judge
 reported 238 of 282 public probes passing with a worktree-local Clang module
 cache. All four new probes passed. The 28 geometry compile failures and 16
 `imp_implementationWithBlock` setup crashes remain.
+
+After the range-backed NSValue oracle run, the target judge reported 241 of 285
+public probes passing with a worktree-local Clang module cache. The 44 failures
+were the same 28 geometry compile failures and 16 setup crashes at
+`imp_implementationWithBlock`.
 
 ## Not probed
 
