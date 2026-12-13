@@ -1198,12 +1198,11 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   integers show that the decoder can preserve a specifier different from the
   predefined unit’s while still returning the archived symbol and converter.
 
-Unspecified: whether `NSMeasurement.isEqual` requires equal units for matching infinities; the
-equality goldens above use equal units. `nsmeasurement_isequal_infinity_units` asks it for each
-signed infinity in both receiver orders: meters against kilometers, meters against kilograms and
-two plain units of different symbols, with meters against meters as the control. `false` for the three
-mismatched pairs means equal units are required, `true` for all of them that units are ignored,
-and `true` for meters against kilometers alone that the dimension decides.
+- N11 For each signed infinity, distinct measurements with meters compare equal in both
+  receiver orders. Meters and kilometers, meters and kilograms, and plain units with
+  different symbols all compare unequal in both orders
+  (`nsmeasurement_isequal_infinity_units`). Together with N10, these observations support
+  applying the usual unit equality check when the amounts are matching infinities.
 
 ### Not probed (unit members)
 
