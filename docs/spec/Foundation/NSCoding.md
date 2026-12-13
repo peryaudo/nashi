@@ -44,10 +44,9 @@ and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
 
-Subsequent build and conformance retries reported `state=exited` and
-`exit=killed` before a verdict. A fresh conformance run at `af95b80ae`
-printed `tools/conform --filter Foundation/NSCoding` and again exited
-with `exit=killed` before reporting a probe count.
+Subsequent build and conformance retries ended before a verdict. The
+conformance rerun at `bdfcada22` reported `state=exited` and `exit=killed`
+without a probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
