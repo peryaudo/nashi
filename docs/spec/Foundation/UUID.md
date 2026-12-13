@@ -259,7 +259,10 @@ golden of that text; each is repaired under its id.
   inside `#available(iOS 26.4, *)`, using the iOS 26.4 SDK or later. The pinned oracle is
   Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0003), whose compiler refuses
   the call (K5). Use a new probe name when that SDK is available and point the entry's
-  `compileProbe` at it.
+  `compileProbe` at it. No such probe is added against the pinned oracle: a Darwin call that
+  its compiler sees does not build (K5), and a compile-time condition that leaves the call out
+  gives a golden that attests nothing about the signature, as `compile_random_using_guarded`
+  does now. The Apple signature therefore stays unconfirmed by the oracle.
 
 ## Declarations
 
