@@ -18,6 +18,10 @@
 import FoundationEssentials
 #endif
 
+#if NASHI_LEGACY_LOCALE
+internal import _NashiFormatterTypes
+#endif
+
 internal import _FoundationICU
 
 @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
