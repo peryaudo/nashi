@@ -473,13 +473,16 @@ Only what the cited goldens record (R70); everything else is open above.
 - `NSTimeZone` delegates date-based queries to its Swift value. Its opaque data comes
   from the target zoneinfo files, and its secure coding preserves the local-zone
   archive representation.
-- The nonfailable Swift reference initializer traps on an out-of-range offset. Swift
-  requires a valid object for this signature, while U37 observes a zero reference
-  bit pattern at the Objective-C boundary.
+- The target's reference initializer traps on an out-of-range offset. U37 observes that the
+  simulator hands back a zero reference bit pattern through the nonfailable declaration.
 - No probe change closes that gap. The goldens of `nstz_seconds_above_limit`,
-  `nstz_seconds_below_limit` and `nstz_seconds_int_max` already hold the nullable result, as the
-  boolean `missing`; what cannot carry it is the documented nonfailable declaration, which
-  `compile_NSTimeZone_init_forSecondsFromGMT` asks for. `api-docs` lists no other initializer or
+  `nstz_seconds_below_limit` and `nstz_seconds_int_max` already hold the observed result, as the
+  boolean `missing`, reached through the declaration that
+  `compile_NSTimeZone_init_forSecondsFromGMT` asks for. So the declaration does not stop the
+  simulator from answering this way; the difference is in the target's initializer. Whether
+  the target can return the same zero reference is a question for the implementation, which
+  this memo does not settle.
+  `api-docs` lists no other initializer or
   factory of the class that takes an offset in seconds. The failable
   `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
   `init_seconds_int_max`). The three probes stay: each has a golden, so none can be discarded
