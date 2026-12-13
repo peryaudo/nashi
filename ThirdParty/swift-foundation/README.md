@@ -904,6 +904,17 @@ Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift
 ### `file-manager-creation-date-saturation`
 
 Clamp finite and infinite creation dates to the inferred signed nanosecond
-range, matching the rounded readbacks in FileManager memo U36 and U38.
+range, matching FileManager memo U36 and U38. Store seconds relative to the
+Foundation epoch with a `ref:` prefix to preserve fractional readbacks at the
+bounds. Continue to read unprefixed values as seconds since 1970.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `url-resource-key-raw-representation`
+
+Make URL resource keys string-backed RawRepresentable values and carry typed
+unset resource keys in the FileManager Cocoa error. The Foundation overlay
+bridges them to NSString objects when forming the NSError payload (U37, U39).
+
+Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
+`Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

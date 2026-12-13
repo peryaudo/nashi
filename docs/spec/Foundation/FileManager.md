@@ -651,15 +651,29 @@ URL resource keys as strings
   `setAttributes_creation_date_positive_infinity` and `setAttributes_creation_date_negative_infinity`.
 - U37. `setAttributes_extension_hidden_unset_keys` records one unset key,
   `NSURLHasHiddenExtensionKey`. The payload casts to both `[String]` and
-  `[URLResourceKey]`. Both scalar casts return false. The Linux implementation
-  stores the names as strings. Its Swift `URLResourceKey` struct has no Objective-C
-  bridging, so the resource-key array cast differs. The area's `api-docs` entry
-  `URLResourceKey:_ObjectiveCBridgeable` covers the bridge the target has to add (U39).
+  `[URLResourceKey]`. Both scalar casts return false. The target carries the
+  keys as typed values in CocoaError and presents an NSArray of NSStrings
+  when bridging to NSError.
 - U38. The `setAttributes_creation_date_within_upper_limit` and
   `setAttributes_creation_date_within_lower_limit` writes succeed and read back as
   ±9,223,372,036 seconds after rounding. The corresponding `beyond` probes and
   `setAttributes_creation_date_far_future` and `setAttributes_creation_date_far_past`
   also succeed and read back as ±9,223,372,037 seconds after rounding.
+
+  The fractional probes `setAttributes_creation_date_fraction_within_upper_limit`
+  and `setAttributes_creation_date_fraction_within_lower_limit` record offsets
+  of ±750,000 microseconds from the respective whole-second bounds. The corresponding
+  `fraction_beyond` probes record +854,775 and −854,776 microseconds. The target
+  uses the inferred signed 64-bit nanosecond bounds and converts each bound from
+  whole seconds and fractional nanoseconds to preserve these readbacks.
+- U39. `compile_URLResourceKey_bridge` compiles explicit bridges to NSString and NSArray.
+  In ordinary NSError user info, `URLResourceKey_bridge_from_strings` and
+  `URLResourceKey_bridge_unknown_and_empty` record failed casts for nonempty
+  Swift string arrays and a successful cast for an empty array.
+  `URLResourceKey_bridge_mixed_elements` records failure for a mixed array.
+  `URLResourceKey_bridge_to_strings` records that the stored Swift key array
+  casts to its own type and fails the cast to a string array.
+  `URLResourceKey_bridge_scalar` records failure for both scalar casts.
 
 ## Not probed
 
@@ -758,3 +772,8 @@ The subsequent supplied flow run built successfully and reported
 `Foundation/FileManager: public 302/303 PASS (1 FAIL)`. The only failure was
 `setAttributes_extension_hidden_unset_keys`: the resource-key array cast
 returned nil, so the record also omitted `keyCount`.
+
+After the resource-key bridge and fractional date changes, the worker ran
+`make build` and `make conform FILTER=Foundation/FileManager` through
+`harness/long-run`. Both commands ended with `exit=killed` before printing a
+target verdict.

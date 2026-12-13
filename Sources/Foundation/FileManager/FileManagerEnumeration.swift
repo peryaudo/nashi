@@ -171,3 +171,25 @@ extension URL {
         "xpc",
     ]
 }
+
+extension URLResourceKey: _ObjectiveCBridgeable {
+    public typealias _ObjectiveCType = NSString
+
+    public func _bridgeToObjectiveC() -> NSString {
+        rawValue._bridgeToObjectiveC()
+    }
+
+    public static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout URLResourceKey?) {
+        result = _unconditionallyBridgeFromObjectiveC(source)
+    }
+
+    @discardableResult
+    public static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout URLResourceKey?) -> Bool {
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return true
+    }
+
+    public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> URLResourceKey {
+        URLResourceKey(rawValue: String._unconditionallyBridgeFromObjectiveC(source))
+    }
+}

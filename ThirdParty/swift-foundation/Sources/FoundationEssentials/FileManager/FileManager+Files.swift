@@ -244,12 +244,13 @@ private let creationDateAttribute = "user.nashi.creation-date"
 private let extensionHiddenAttribute = "user.nashi.extension-hidden"
 
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
-    let seconds = date.timeIntervalSince1970
-    // The oracle readbacks in U36 and U38 suggest a signed nanosecond range.
-    let minimum = Double(Int64.min) / 1_000_000_000
-    let maximum = Double(Int64.max) / 1_000_000_000
-    let storedSeconds = seconds.isNaN ? 0 : min(max(seconds, minimum), maximum)
-    let value = Data(String(storedSeconds).utf8)
+    // Split the signed nanosecond bounds before converting to Date (U38).
+    let minimum = Date(seconds: -9_223_372_037, nanoSeconds: 145_224_192)
+    let maximum = Date(seconds: 9_223_372_036, nanoSeconds: 854_775_807)
+    let normalized = date.timeIntervalSinceReferenceDate.isNaN
+        ? Date(timeIntervalSince1970: 0)
+        : min(max(date, minimum), maximum)
+    let value = Data("ref:\(normalized.timeIntervalSinceReferenceDate)".utf8)
     try creationDateAttribute.withCString { key in
         try value.withUnsafeBytes { bytes in
             if setxattr(representation, key, bytes.baseAddress, bytes.count, 0) == 0 {
@@ -743,9 +744,15 @@ extension _FileManagerImpl {
                     }
                 }
             }
-            if let storedDate,
-               let seconds = Double(String(decoding: storedDate, as: UTF8.self)), seconds.isFinite {
-                attributes[.creationDate] = Date(timeIntervalSince1970: seconds)
+            if let storedDate {
+                let text = String(decoding: storedDate, as: UTF8.self)
+                if text.hasPrefix("ref:") {
+                    if let seconds = Double(text.dropFirst(4)), seconds.isFinite {
+                        attributes[.creationDate] = Date(timeIntervalSinceReferenceDate: seconds)
+                    }
+                } else if let seconds = Double(text), seconds.isFinite {
+                    attributes[.creationDate] = Date(timeIntervalSince1970: seconds)
+                }
             }
             #endif
             try? Self._catInfo(for: URL(filePath: path, directoryHint: .isDirectory), statInfo: statAtPath, into: &attributes)
@@ -1075,7 +1082,7 @@ extension _FileManagerImpl {
                         let failure = errno
                         let error = CocoaError.errorWithFilePath(path, errno: failure, reading: false)
                         var info = error.userInfo
-                        info["NSURLKeysOfUnsetValuesKey"] = ["NSURLHasHiddenExtensionKey"]
+                        info["NSURLKeysOfUnsetValuesKey"] = [URLResourceKey(rawValue: "NSURLHasHiddenExtensionKey")]
                         throw CocoaError(error.code, userInfo: info)
                     }
                 }

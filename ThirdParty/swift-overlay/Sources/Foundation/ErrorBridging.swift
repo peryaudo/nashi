@@ -106,6 +106,9 @@ private func bridgedValue(_ error: any Error, _ key: String) -> Any? {
 public func _getErrorDefaultUserInfo<T: Error>(_ error: T) -> AnyObject? {
     let domain = error._domain
     var entries = (error as? any CustomNSError)?.errorUserInfo ?? (error as? CocoaError)?.userInfo ?? [:]
+    if error is CocoaError, let keys = entries["NSURLKeysOfUnsetValuesKey"] as? [URLResourceKey] {
+        entries["NSURLKeysOfUnsetValuesKey"] = keys.map { $0._bridgeToObjectiveC() } as NSArray
+    }
     if domain != NSCocoaErrorDomain {
         ErrorProviders.setUnlessPresent(bridgedValue, for: domain)
     } else {
