@@ -5,6 +5,15 @@ import Glibc
 internal import NashiRuntime
 import ObjectiveC
 
+private func isSymbolicLink(_ url: URL) -> Bool {
+    guard url.isFileURL else { return false }
+    return url.withUnsafeFileSystemRepresentation { path in
+        guard let path else { return false }
+        var metadata = stat()
+        return lstat(path, &metadata) == 0 && metadata.st_mode & S_IFMT == S_IFLNK
+    }
+}
+
 extension FileManager {
     // https://developer.apple.com/documentation/foundation/filemanager/directoryenumerator
     open class DirectoryEnumerator: NSEnumerator {
@@ -27,12 +36,20 @@ extension FileManager {
 
         open var directoryAttributes: [FileAttributeKey: Any]? {
             guard !returnsURLs, let root else { return nil }
-            return try? manager.attributesOfItem(atPath: root.path)
+            return attributes(at: root)
         }
 
         open var fileAttributes: [FileAttributeKey: Any]? {
             guard !returnsURLs, let root, let current else { return nil }
-            return try? manager.attributesOfItem(atPath: root.appending(path: current.path).path)
+            return attributes(at: root.appending(path: current.path))
+        }
+
+        private func attributes(at url: URL) -> [FileAttributeKey: Any]? {
+            guard var attributes = try? manager.attributesOfItem(atPath: url.path) else { return nil }
+            if let type = attributes[.type] as? String {
+                attributes[.type] = type._bridgeToObjectiveC()
+            }
+            return attributes
         }
 
         open var level: Int { current?.depth ?? 0 }
@@ -47,6 +64,12 @@ extension FileManager {
             guard let root else { return nil }
             if !started {
                 started = true
+                if returnsURLs && isSymbolicLink(root) {
+                    _ = handler?(root, CocoaError(.fileReadUnknown, userInfo: [
+                        NSFilePathErrorKey: root.path, NSURLErrorKey: root
+                    ]))
+                    return nil
+                }
                 if returnsURLs || (try? manager.attributesOfItem(atPath: root.path)[.type] as? String) == FileAttributeType.typeDirectory.rawValue {
                     appendChildren(of: "", at: 1, root: root)
                 }
@@ -133,7 +156,8 @@ extension FileManager {
         guard fileExists(atPath: path) else { return nil }
         let enumerator = DirectoryEnumerator()
         enumerator.manager = self
-        enumerator.root = URL(filePath: path, directoryHint: .isDirectory)
+        let root = URL(filePath: path, directoryHint: .isDirectory)
+        enumerator.root = isSymbolicLink(root) ? root.resolvingSymlinksInPath() : root
         return enumerator
     }
 

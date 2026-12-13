@@ -911,3 +911,11 @@ fallback entry. Keep an in-memory date when an eligible write returns
 with `EACCES` (FileManager U34, U35, U40, U41).
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-write-only`
+
+Update the inode fallback after a successful creation-date xattr write when
+Linux denies read access to the xattr on the owned item. Keep xattr precedence
+when read access is available (FileManager U35).
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

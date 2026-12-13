@@ -265,6 +265,12 @@ private struct CreationDateIdentity: Hashable, Sendable {
 
 private let creationDates = Mutex<[CreationDateIdentity: Date]>([:])
 
+private func creationDateAttributeReadDenied(at path: UnsafePointer<CChar>) -> Bool {
+    creationDateAttribute.withCString { key in
+        getxattr(path, key, nil, 0) == -1 && errno == EACCES
+    }
+}
+
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
     // Split the signed nanosecond bounds before converting to Date (U38).
     let minimum = Date(seconds: -9_223_372_037, nanoSeconds: 145_224_192)
@@ -295,7 +301,11 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
             }
             if failure == 0 {
                 if let identity {
-                    dates.removeValue(forKey: identity)
+                    if item.st_uid == geteuid(), creationDateAttributeReadDenied(at: pinnedPath) {
+                        dates[identity] = normalized
+                    } else {
+                        dates.removeValue(forKey: identity)
+                    }
                 }
                 return
             }
@@ -636,13 +646,8 @@ extension _FileManagerImpl {
             return creationDates.withLock { dates in
                 let date = storedCreationDate(at: pinnedPath, followSymlinks: true)
                 guard chmod(pinnedPath, mode) == 0 else { return errno }
-                if let identity, let date {
-                    let readDenied = creationDateAttribute.withCString { key in
-                        getxattr(pinnedPath, key, nil, 0) == -1 && errno == EACCES
-                    }
-                    if readDenied {
-                        dates[identity] = date
-                    }
+                if let identity, let date, creationDateAttributeReadDenied(at: pinnedPath) {
+                    dates[identity] = date
                 }
                 return 0
             }

@@ -737,11 +737,14 @@ Links as the root of an enumerator
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
+  `setAttributes_creation_date_write_only` records a successful date write after
+  changing the mode to `0o200`, then the same date readback and mode `0o200`.
   On Linux, read the persistent xattr first. A creation-date write denied with
   `EACCES` on an eligible owned file or directory falls back to a process-wide
-  table keyed by device, inode and birth timestamp. A successful xattr write
-  clears any previous fallback for that inode. The creation-date path leaves
-  the file mode alone.
+  table keyed by device, inode and birth timestamp. A successful xattr write on
+  an owned item also updates the fallback when Linux denies reading the xattr
+  with `EACCES`. Other successful xattr writes clear the previous fallback.
+  The creation-date path leaves the file mode alone.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -775,12 +778,17 @@ Links as the root of an enumerator
 - U40. `setAttributes_creation_date_then_mode_000` records successful file creation,
   creation-date write, change to mode `0o000`, and attribute read. The date reads
   back as 1,000,000,000 seconds since 1970 and the mode still reads as `0o000`.
+  `setAttributes_creation_date_then_write_only` records the same sequence and date
+  with a change to mode `0o200` and a readback of that mode.
   On Linux, when a FileManager permission change makes a previously readable
   creation-date xattr return `EACCES`, preserve its date in the inode fallback table.
 - U41. `setAttributes_creation_date_read_change_time_mode_000` records a successful
   attribute read at mode `0o000` and a creation date of 1,000,000,000 seconds since
   1970. The inode change time matches before and after the read, and the control
   records a change after a subsequent mode change.
+  `setAttributes_creation_date_read_change_time_write_only` records the same date,
+  unchanged inode change time across the read, and a detected change in the control
+  after first changing the file to mode `0o200`.
 
 - U42. `enumerator_url_post_order_skip_descendants` records a post-order
   visit at the same level for each directory whose descendants were skipped
@@ -789,6 +797,20 @@ Links as the root of an enumerator
   post-order visits after a skip on the innermost post-order visit.
   `enumerator_url_post_order_package_skip` records both visits to the package
   directory at the same level, with no visits to its contents.
+- U43. `enumerator_url_post_order_shallow` records both visits at level 1 for
+  the nested and empty directories and a single non-post-order visit at level 1
+  for the regular file.
+- U44. `enumerator_path_root_directory_link` records traversal of the target's
+  subtree with relative child paths, levels 1 and 2, and the target directory
+  type in `directoryAttributes`. Its recorded root and child types come
+  from successful casts to `FileAttributeType`. `enumerator_path_root_dangling_and_file_link`
+  records nil for a dangling link and an empty enumerator with regular-file
+  root attributes for a link to a file. `enumerator_url_root_directory_link`
+  and `enumerator_url_root_dangling_and_file_link` record an empty, non-nil
+  enumerator and one Cocoa error 256 passed to the handler with the link URL,
+  including both directory hints for the link to a directory. The path-form
+  traversal follows a directory link supplied as the root, which limits B15's
+  statement about following links to directories.
 
 ## Not probed
 
@@ -1327,3 +1349,10 @@ status 2. All 14 traps named `URLResourceValues.isPackage`. The judge
 finished without sharing its compile-failure record because the shared lock
 could not be opened. Both TypeIndex entries matched main in key order and
 values, and `Foundation/FileManager` appeared once in the target area list.
+
+After the write-only creation-date and symlink-root fixes, the target judge
+reported `Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited
+with status 2. The eight newly recorded probes passed. Every trap still named
+`URLResourceValues.isPackage`. The shared compile-failure record lock could
+not be opened. Both TypeIndex entries matched main in key order and values,
+and the target area was listed once.
