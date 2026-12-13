@@ -192,6 +192,12 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
         guard coder.allowsKeyedCoding else { nashiUnimplemented("NSIndexPath.encode(with:)") }
+        // U29: inherited encoding rejects secure keyed archives of subclasses.
+        if let archiver = coder as? NSKeyedArchiver, archiver.requiresSecureCoding,
+           type(of: self) != NSIndexPath.self {
+            archiver.rejectInvalidCodingValue()
+            return
+        }
         coder.encode(path.count, forKey: "NSIndexPathLength")
         switch path.count {
         case 0:
@@ -212,8 +218,7 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         }
     }
 
-    // The inherited coding implementation supports secure archives of the base class.
-    open class var supportsSecureCoding: Bool { self == NSIndexPath.self }
+    open class var supportsSecureCoding: Bool { true }
 }
 
 extension NSIndexPath: _HasCustomAnyHashableRepresentation {

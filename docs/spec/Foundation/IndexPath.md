@@ -247,15 +247,13 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   combine when their shifted fields overlap. Compare equal base and subclass instances.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
-  to determine where sharing stops. For `[1, 2]`, also compare two base-class constructions
-  through `withUnsafeBufferPointer` with constructions that pass a Swift array directly.
-  The current probe records only the array-to-pointer call form.
+  to determine where sharing stops.
 - C8. Construct a custom unkeyed coder that records the type encodings and values passed by
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
-- C10. Read the inherited secure-coding property on subclasses and try secure archiving
-  of a subclass that explicitly returns true. Use a custom keyed coder to determine
+- C10. Try secure archiving of a subclass that explicitly overrides
+  `supportsSecureCoding` to return true. Use a custom keyed coder to determine
   where inherited coding rejects the subclass.
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
@@ -314,7 +312,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   and nil compare unequal. The four recorded numeric hashes are 6, 14, 270, and 4194582
   for `[]`, `[0]`, `[1]`, and `[1, 2]`. Separate initializations of each tested equal
   pair share identity. Probes `ns_equality_same_indexes`, `ns_equality_different_and_foreign`,
-  `ns_hash_values_fixed`, and `ns_identity_of_equal_paths`.
+  `ns_hash_values_fixed`, and `ns_identity_of_equal_paths`. The explicit pointer probe
+  `ns_identity_of_equal_paths_buffer` also records shared identity for equal two-node paths
+  constructed from the same buffer and from separate buffers, and for the two one-node
+  paths constructed from the same buffer.
 - U21 hash follow-up. For lengths zero through six, all-zero hashes are
   `[6, 14, 22, 30, 38, 5, 6]`. At length four, moving one 1 across an otherwise zero
   path adds a contribution of 1 shifted left by 8, 21, 34, or 47 bits, respectively.
@@ -347,6 +348,9 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   initializer and delegates to the superclass. Secure archive creation rejects both the
   plain subclass and the subclass with an overridden decoder with error code 4866.
   The overridden decoder is never called. Probe `ns_subclass_archive_secure_coding`.
+  Direct reads of `supportsSecureCoding` return true on the base, both tested subclass
+  metatypes, and the dynamic type of the plain subclass instance. Probe
+  `ns_subclass_supports_secure_coding_direct`.
 - U30–U33. The paths preserve their lengths and indexes in both directions, including casts
   through `Any`, `AnyObject`, and `NSArray`. The reference path supplies the value path as
   its `AnyHashable` base, and a set containing both equivalent forms has one element.
@@ -370,11 +374,15 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   `super.init(indexes:length:)` (D12, U29). Swift designated initialization allocates a
   distinct reference. In `ns_identity_of_equal_paths`, the target records `two = false`
   for the two `[1, 2]` constructions where the simulator golden records `two = true`.
+  The explicit pointer probe confirms that the oracle shares the tested instances by
+  value across buffers. Matching that behavior requires returning an existing instance
+  from the allocating initializer while retaining the designated superclass initializer.
   A weak cache shares live plain paths for the empty and single-index initializers and the
   value bridge. The storage initializer is visible across modules and is compiled without
   optimization to preserve superclass initializer dispatch.
-- The inherited secure-coding capability is restricted to the base class to match the
-  archive rejection in U29. Reading the property on subclasses remains unmeasured (C10).
+- `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
+  The inherited encoder rejects subclass instances when an `NSKeyedArchiver` requires
+  secure coding (U29).
 - The required decoder initializer is designated and initializes its own storage.
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding bounds the count by the payload length and rejects

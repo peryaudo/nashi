@@ -211,14 +211,20 @@ open class NSKeyedArchiver: NSCoder {
         put(NSArray(array: references), at: key)
     }
 
+    internal func rejectInvalidCodingValue() {
+        guard throwsOnFailure else { fatalError("Object does not support the requested coding") }
+        if encodingFailure == nil {
+            encodingFailure = codingError(NSCoderInvalidValueError)
+        }
+    }
+
     private func reference(to object: AnyObject) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
         held.append(object)
         guard let coding = object as? NSCoding,
               !secure || (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true else {
-            guard throwsOnFailure else { fatalError("Object does not support the requested coding") }
-            encodingFailure = codingError(NSCoderInvalidValueError)
+            rejectInvalidCodingValue()
             return nil
         }
 
