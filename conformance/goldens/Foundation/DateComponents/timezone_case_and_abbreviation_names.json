@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/DateComponents/timezone_case_and_abbreviation_names",
+  "records": [
+    {
+      "key": "id[asia/tokyo]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[ASIA/TOKYO]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[utc]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[gmt]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[PST]",
+      "kind": "value",
+      "value": "PST"
+    },
+    {
+      "key": "id[JST]",
+      "kind": "value",
+      "value": "JST"
+    },
+    {
+      "key": "id[GMT+9]",
+      "kind": "value",
+      "value": "GMT+0900"
+    },
+    {
+      "key": "id[GMT+0900]",
+      "kind": "value",
+      "value": "GMT+0900"
+    },
+    {
+      "key": "abbrevPST",
+      "kind": "value",
+      "value": "America/Los_Angeles"
+    },
+    {
+      "key": "abbrevJST",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "abbrevBogus",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d08daf6001b356c3705197d15fad7e255b0f8b146b26aeac52323fd68a22a39b"
+}

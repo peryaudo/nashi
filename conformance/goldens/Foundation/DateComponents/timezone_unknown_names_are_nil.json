@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/DateComponents/timezone_unknown_names_are_nil",
+  "records": [
+    {
+      "key": "id[Nowhere/Land]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ns[Nowhere/Land]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ns[]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[Asia/Tokyoo]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ns[Asia/Tokyoo]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[GMT+25]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ns[GMT+25]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "id[UTC+9]",
+      "kind": "value",
+      "value": "GMT+0900"
+    },
+    {
+      "key": "ns[UTC+9]",
+      "kind": "value",
+      "value": "GMT+0900"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc82ed8461ac561617b5c9c9154e314dd8602b28032d84bf9412603d6190b90"
+}

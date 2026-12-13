@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/calendar_identifier_raw_swift_spellings",
+  "records": [
+    {
+      "key": "gregory",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "iso8601",
+      "kind": "value",
+      "value": "iso8601"
+    },
+    {
+      "key": "roc",
+      "kind": "value",
+      "value": "roc"
+    },
+    {
+      "key": "islamic-civil",
+      "kind": "value",
+      "value": "islamic-civil"
+    },
+    {
+      "key": "ethiopic-amete-alem",
+      "kind": "value",
+      "value": "ethiopic-amete-alem"
+    },
+    {
+      "key": "coptic",
+      "kind": "value",
+      "value": "coptic"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9c56a9162e8fdd64216f916df14032ca1e5fdcbe114dcbfaa7bd8a30c69295a"
+}

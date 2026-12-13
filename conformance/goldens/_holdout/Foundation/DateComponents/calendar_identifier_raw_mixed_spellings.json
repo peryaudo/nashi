@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/calendar_identifier_raw_mixed_spellings",
+  "records": [
+    {
+      "key": "gregorian",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "gregory",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "Buddhist",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "buddhist",
+      "kind": "value",
+      "value": "buddhist"
+    },
+    {
+      "key": "hebrew",
+      "kind": "value",
+      "value": "hebrew"
+    },
+    {
+      "key": "nope",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ee09a12d508eb398e36a80cc096563163d987cbfd917ee8c15da8545be085a8"
+}

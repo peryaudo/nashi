@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/DateComponents/calendar_identifier_raw_legacy_spellings",
+  "records": [
+    {
+      "key": "gregorian",
+      "kind": "value",
+      "value": "gregorian"
+    },
+    {
+      "key": "iso8601",
+      "kind": "value",
+      "value": "iso8601"
+    },
+    {
+      "key": "buddhist",
+      "kind": "value",
+      "value": "buddhist"
+    },
+    {
+      "key": "japanese",
+      "kind": "value",
+      "value": "japanese"
+    },
+    {
+      "key": "chinese",
+      "kind": "value",
+      "value": "chinese"
+    },
+    {
+      "key": "republicofchina",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b45aaaa17e65dd1d0d5b327e2fdcb90e7c523bcf495fa3687f7c68759a7f29b"
+}

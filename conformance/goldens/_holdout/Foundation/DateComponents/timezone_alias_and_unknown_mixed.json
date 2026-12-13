@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/timezone_alias_and_unknown_mixed",
+  "records": [
+    {
+      "key": "US/Eastern",
+      "kind": "value",
+      "value": ["US/Eastern", "-18000"]
+    },
+    {
+      "key": "America/New_York",
+      "kind": "value",
+      "value": ["America/New_York", "-18000"]
+    },
+    {
+      "key": "Nowhere",
+      "kind": "value",
+      "value": ["nil", "-1"]
+    },
+    {
+      "key": "Europe/London",
+      "kind": "value",
+      "value": ["Europe/London", "0"]
+    },
+    {
+      "key": "europe/london",
+      "kind": "value",
+      "value": ["nil", "-1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "556ad7a578fdc2d897bd95455922e0f815c454d1883bd05940f8460cd4369b04"
+}

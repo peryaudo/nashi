@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/calendar_identifier_raw_in_date_components",
+  "records": [
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilCalendar",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5859f670160612281c0a8f63a6d458ffe37d63919d177548583b39785812d09"
+}

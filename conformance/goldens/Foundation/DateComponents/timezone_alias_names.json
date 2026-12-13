@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/DateComponents/timezone_alias_names",
+  "records": [
+    {
+      "key": "US/Pacific",
+      "kind": "value",
+      "value": ["US/Pacific", "-28800"]
+    },
+    {
+      "key": "Japan",
+      "kind": "value",
+      "value": ["Japan", "32400"]
+    },
+    {
+      "key": "Asia/Calcutta",
+      "kind": "value",
+      "value": ["Asia/Calcutta", "19800"]
+    },
+    {
+      "key": "Asia/Kolkata",
+      "kind": "value",
+      "value": ["Asia/Kolkata", "19800"]
+    },
+    {
+      "key": "Etc/UTC",
+      "kind": "value",
+      "value": ["Etc/UTC", "0"]
+    },
+    {
+      "key": "UTC",
+      "kind": "value",
+      "value": ["GMT", "0"]
+    },
+    {
+      "key": "Zulu",
+      "kind": "value",
+      "value": ["Zulu", "0"]
+    },
+    {
+      "key": "GMT",
+      "kind": "value",
+      "value": ["GMT", "0"]
+    },
+    {
+      "key": "Etc/GMT+5",
+      "kind": "value",
+      "value": ["Etc/GMT+5", "-18000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb4a57f85e46a7c0a414c9e1ac293e0d64838082f3b66c52cf684103a7d5a54"
+}

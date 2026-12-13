@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/timezone_unknown_zone_in_components",
+  "records": [
+    {
+      "key": "zoneNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "alias",
+      "kind": "value",
+      "value": "US/Pacific"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "206032569084a1fa0d6fb2233531d27f9eb60afd15093adc4679b9411b4e0ca7"
+}

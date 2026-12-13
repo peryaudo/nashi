@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/calendar_identifier_raw_unknown_and_case",
+  "records": [
+    {
+      "key": "[bogus]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "[Gregorian]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "[GREGORIAN]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "[]",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "[gregorian ]",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beccea78550c4a5c309e382251041264229c15b27792e1b15241d038eda0ae5b"
+}
