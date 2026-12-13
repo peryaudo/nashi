@@ -1016,14 +1016,9 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-The two new R8 records differ only in the length of a contained range.
-Nashi's `decodeRanges` checks the sum before merging, so its guard rejects
-`r8_total_sum_over` even though the union fits. The simulator accepts both
-records. The figures below predate these two probes.
-
-With the first 50 coding probes, `make conform FILTER=Foundation/NSIndexSet`
-reported **329/333 PASS (4 FAIL)** on the Nashi target. [Known gaps](../../known-gaps.md)
-lists all four for `Foundation/NSIndexSetCoding`.
+With all 52 coding probes, `harness/limited make conform FILTER=Foundation/NSIndexSet`
+reported **330/335 PASS (5 FAIL)** on the Nashi target. [Known gaps](../../known-gaps.md)
+lists all five for `Foundation/NSIndexSetCoding`.
 
 - R5. The target returns nil for `r5_unkeyed_decode_zero_with_new_error`
   and `r5_unkeyed_decode_zero_length_with_new_error`. Its reader initializes
@@ -1035,12 +1030,17 @@ lists all four for `Foundation/NSIndexSetCoding`.
   because the end exceeds 64. The simulator returns an immutable set of
   count -1 and enumerates (66, -1). This result cannot be expressed as
   an ascending Swift `Range<Int>` with the same bounds.
+- R8. The target passes `r8_total_sum_at` but returns nil for
+  `r8_total_sum_over`. Increasing the contained range's length from 1 to 2
+  raises the sum from `Int.max` to `Int.max + 1`. Nashi's `decodeRanges`
+  checks that sum before merging. The simulator returns the same single
+  range (0, `Int.max - 1`) in both cases.
 - R10. Both sides report count 10 in `r10_negative_add_to_high`. On the
   target the existing index 70 puts the set outside the first 64 indexes.
   `add(in:)` inserts the signed range unchanged and `enumerateRanges`
   visits both ranges. The simulator makes no range callbacks.
 
-A separate R8 discrepancy has no golden and is outside the four failures.
+A separate R8 discrepancy has no golden and is outside the five failures.
 For integer fields (0, -1) the [oracle process ended](#ended-the-process).
 Nashi's `decodedSpan` rejects the negative end and the initializer calls
 `failWithError(_:)`. The IndexSets test with a keyed unarchiver expects
