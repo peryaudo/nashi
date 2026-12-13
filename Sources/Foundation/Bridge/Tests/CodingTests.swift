@@ -8,7 +8,7 @@ private let codingPrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class CodingTests: XCTestCase {
     func testPrimitivesSequentialCodingAndFailures() throws {
-        try expectChecks(61, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
+        try expectChecks(69, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
@@ -17,8 +17,9 @@ final class CodingTests: XCTestCase {
 
     func testKeyedValueMethodsRejectPointers() throws {
         let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
-        let pointerTypes = ["@", "r@\"NSString\"", "@?", "#", ":", "*", "^v", "{Box=[1^i]}", "(Choice=Q@)", "array"]
-        for argument in pointerTypes.flatMap({ ["encode-" + $0, "decode-" + $0] }) {
+        let pointerTypes = ["@", "r@\"NSString\"", "@?", "#", ":", "*", "^v", "{Box=[1^i]}", "(Choice=Q@)"]
+        let arguments = pointerTypes.flatMap { ["encode-" + $0, "decode-" + $0, "value-" + $0] }
+        for argument in arguments + ["encode-array", "decode-array"] {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)

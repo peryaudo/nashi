@@ -45,6 +45,8 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "array": writer.encodeArray(ofObjCType: "C", count: 0, at: bytes)
     case "fail": writer.failWithError(NSError(domain: "test", code: 7))
     case "conditional": Recording().encodeConditionalObject(nil, forKey: "key")
+    case let name where name.hasPrefix("value-"):
+        NSValue(bytes: &storage, objCType: String(name.dropFirst("value-".count))).encode(with: writer)
     case "encode-array": writer.encodeArray(ofObjCType: "@", count: 1, at: &storage)
     case "decode-array":
         writer.encodeBytes(&storage, length: 8)
@@ -173,6 +175,17 @@ let aggregateReader = try NSKeyedUnarchiver(forReadingFrom: aggregateWriter.enco
 var decodedPair: [Int32] = [0, 0]
 aggregateReader.decodeValue(ofObjCType: aggregateType, at: &decodedPair, size: 8)
 check(decodedPair == pairValues && aggregateReader.error == nil)
+
+// Y5. Supply matching bytes directly so the NSValue decoder must check the type itself.
+for type in ["Q", "^v", "*", "@", "#", ":", "{Box=[1^i]}", "(Choice=Q@)"] {
+    let fields = NSKeyedArchiver(requiringSecureCoding: true)
+    var word: UInt64 = 1
+    fields.encode(type, forKey: "NS.type")
+    fields.encode(NSData(bytes: &word, length: MemoryLayout<UInt64>.size), forKey: "NS.bytes")
+    let decoder = try NSKeyedUnarchiver(forReadingFrom: fields.encodedData)
+    let value = NSValue(coder: decoder)
+    check(type == "Q" ? value?.value(of: UInt64.self) == word : value == nil)
+}
 
 // U4-U6. Each conditional consumes a position, even when the reference stays nil.
 let stream = NSKeyedArchiver(requiringSecureCoding: false)

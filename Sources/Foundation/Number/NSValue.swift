@@ -24,20 +24,21 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
     private static let storageAlignment = 16
     private static let rangeEncoding = "{_NSRange=QQ}"
 
-    // docs/spec/Foundation/NSCoding.md K5.
+    // docs/spec/Foundation/NSCoding.md K5, R5, Y5.
     open class var supportsSecureCoding: Bool { true }
 
     public required convenience init?(coder: NSCoder) {
         guard let type = coder.decodeObject(of: NSString.self, forKey: "NS.type") as String?,
+              let layout = TypeEncoding.layout(of: type), !layout.containsPointer,
               let bytes = coder.decodeObject(of: NSData.self, forKey: "NS.bytes"),
-              let layout = TypeEncoding.layout(of: type), layout.size == bytes.length,
-              bytes.length > 0 else { return nil }
+              layout.size == bytes.length, bytes.length > 0 else { return nil }
         self.init(bytes: bytes.bytes, objCType: type)
     }
 
     open func encode(with coder: NSCoder) {
+        let length = TypeEncoding.codingSize(of: encoding)
         coder.encode(String(cString: encoding), forKey: "NS.type")
-        coder.encode(NSData(bytes: storage, length: size), forKey: "NS.bytes")
+        coder.encode(NSData(bytes: storage, length: length), forKey: "NS.bytes")
     }
 
     @objc(initWithBytes:objCType:)

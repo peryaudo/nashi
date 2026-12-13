@@ -1359,6 +1359,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   Also try `#`, `:`, `*`, `^v` and a structure containing an array of pointers on both write
   and read. Nashi rejects types containing pointers before copying bytes in either direction
   (D6, D14). The keyed object methods use references in the object table (D19).
+  For `NSValue`, try archiving `init(pointer:)`, `init(nonretainedObject:)` and a structure
+  holding an array of pointers, then decoding any resulting archives. Nashi stops before
+  writing a pointer-bearing value and returns `nil` from `init(coder:)` for such a type.
 - Y6. The deprecated `decodeValue(ofObjCType:at:)` without a size: it writes through a pointer of
   unknown capacity. It would be settled by a call with a buffer large enough for the type code
   `i`, compared with the sized form of U2.
