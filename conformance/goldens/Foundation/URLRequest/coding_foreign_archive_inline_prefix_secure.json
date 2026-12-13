@@ -1,0 +1,96 @@
+{
+  "probe": "Foundation/URLRequest/coding_foreign_archive_inline_prefix_secure",
+  "records": [
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?q=1"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "Accept": "text/plain,application/json",
+        "X-Test": "v"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 1, 254, 255]
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 12.5
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.com/doc"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": "part"
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92d0f2a0976ee4a75a55b36acd2d68fcf313cf3756bc89bc7df21d99de309d76"
+}

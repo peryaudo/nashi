@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_case_conflict_winner_struct",
+  "records": [
+    {
+      "key": "observedBothOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countsAlwaysOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retainedPairs",
+      "kind": "value",
+      "value": ["X-Trace-Id=beta", "x-trace-id=alpha"]
+    },
+    {
+      "key": "nameIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nameIsLastIterated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsLastIterated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eeb6f3407442193842510bdc91d92ab108d50156b5b7aed7d3cc6c572d13c0c"
+}

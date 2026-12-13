@@ -1,0 +1,95 @@
+{
+  "probe": "Foundation/URLRequest/coding_foreign_archive_inline_prefix_other",
+  "records": [
+    {
+      "key": "decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "class_isMutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.org/z"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "DELETE"
+    },
+    {
+      "key": "headers",
+      "kind": "value",
+      "value": {
+        "X-Other": "w"
+      }
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 3.25
+    },
+    {
+      "key": "cachePolicy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "mainDocumentURL",
+      "kind": "value",
+      "value": "https://example.org/"
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "expensive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookies",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "serviceType",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": "zone"
+    },
+    {
+      "key": "http3",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "691862f8c68d68d8a979adaf99158c418f331aba61885e7669a996863db726c9"
+}

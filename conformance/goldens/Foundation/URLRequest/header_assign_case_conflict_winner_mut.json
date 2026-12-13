@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_case_conflict_winner_mut",
+  "records": [
+    {
+      "key": "observedBothOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countsAlwaysOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retainedPairs",
+      "kind": "value",
+      "value": ["X-A=1", "x-a=2"]
+    },
+    {
+      "key": "nameIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nameIsLastIterated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsLastIterated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46da0a72763067b004c96947092c3870e571210eee24fb0e687c41915644f9d5"
+}

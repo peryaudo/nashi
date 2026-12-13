@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_case_conflict_winner_other_struct",
+  "records": [
+    {
+      "key": "observedBothOrders",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countsAlwaysOne",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "retainedPairs",
+      "kind": "value",
+      "value": ["ACCEPT-EXTRA=9", "Accept-Extra=10"]
+    },
+    {
+      "key": "nameIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nameIsLastIterated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "valueIsFirstIterated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "valueIsLastIterated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2dae53dbfab795d33505b646875b56219ac50b29d19b3a2d4ca094c1539f030"
+}
