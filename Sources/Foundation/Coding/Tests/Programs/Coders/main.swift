@@ -45,6 +45,13 @@ if let argument = CommandLine.arguments.dropFirst().first {
     case "array": writer.encodeArray(ofObjCType: "C", count: 0, at: bytes)
     case "fail": writer.failWithError(NSError(domain: "test", code: 7))
     case "conditional": Recording().encodeConditionalObject(nil, forKey: "key")
+    case "archive-pointer":
+        _ = try withUnsafePointer(to: &storage) { pointer in
+            try NSKeyedArchiver.archivedData(withRootObject: NSValue(pointer: pointer), requiringSecureCoding: true)
+        }
+    case "archive-nonretained":
+        let value = NSValue(nonretainedObject: writer)
+        _ = try NSKeyedArchiver.archivedData(withRootObject: value, requiringSecureCoding: false)
     case let name where name.hasPrefix("value-"):
         NSValue(bytes: &storage, objCType: String(name.dropFirst("value-".count))).encode(with: writer)
     case "encode-array": writer.encodeArray(ofObjCType: "@", count: 1, at: &storage)

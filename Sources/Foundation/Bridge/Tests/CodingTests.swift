@@ -19,7 +19,7 @@ final class CodingTests: XCTestCase {
         let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
         let pointerTypes = ["@", "r@\"NSString\"", "@?", "#", ":", "*", "^v", "{Box=[1^i]}", "(Choice=Q@)"]
         let arguments = pointerTypes.flatMap { ["encode-" + $0, "decode-" + $0, "value-" + $0] }
-        for argument in arguments + ["encode-array", "decode-array"] {
+        for argument in arguments + ["encode-array", "decode-array", "archive-pointer", "archive-nonretained"] {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
