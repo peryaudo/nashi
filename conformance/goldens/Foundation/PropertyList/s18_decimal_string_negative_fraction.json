@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/s18_decimal_string_negative_fraction",
+  "records": [
+    {
+      "key": "double",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "-0.125"
+    },
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9680146654510f130fc9f256e1df1ce76dd2241888eaf756baad7e6a3788de6e"
+}
