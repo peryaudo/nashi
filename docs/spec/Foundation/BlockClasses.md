@@ -12,7 +12,9 @@ captures. The N9 lookups show `__NSStackBlock__` and `__NSGlobalBlock__`
 as direct subclasses of `NSBlock`, which inherits from `NSObject`. N11
 records the heap class in the receiving method for both non-escaping block
 arguments and the same object after copying each one. N12 records that both
-local Swift block objects are malloc allocations before an explicit copy.
+local Swift block objects are malloc allocations before an explicit copy. N13
+records the global class and chain for both Dispatch destructor constants,
+and the same chain and object identity after copying the FREE constant.
 
 ## Sources
 
@@ -142,7 +144,7 @@ between a concrete block class and `NSBlock`.
 |---|---|---|---|
 | `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture`, `n5_chain_nonescaping`, `n8_chain_global_function`, `n8_filescope_literal` |
 | `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup` |
-| `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup` |
+| `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup`, `n13_chain_dispatch_destructor_free`, `n13_chain_dispatch_destructor_munmap`, `n13_copy_dispatch_destructor_free` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` | `n9_nsblock_class_lookup` |
 
 The copy identity recorded in N3 and N4 is consistent with either heap or
@@ -295,7 +297,7 @@ native runtime checks also compare each class address with its storage area. The
 verify that Linux does what the table says, not that the simulator does.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
-and reported `Foundation/BlockClasses: public 31/31 PASS` through N12.
+and reported `Foundation/BlockClasses: public 34/34 PASS` through N13.
 On Linux, N12 checks whether each address belongs to a loaded image.
 
 ### Objective-C literals and copies
