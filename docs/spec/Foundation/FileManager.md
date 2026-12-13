@@ -451,6 +451,9 @@ Errors
   files cannot supply. Recording `isPackageKey` requires URL resource values in the
   API inventory. The existing probes cover `Contents/Info.plist` and package roots.
   Classification still needs a general rule or a complete source for the suffix domain (R68).
+  Settled by: nothing a probe can make; a probe is a function run inside the oracle's fixed app build,
+  so it cannot add or remove a document-type declaration. The public goldens (`.zzqpkg` visited,
+  the listed suffixes skipped) are the observation of descent in the fixed build only.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
