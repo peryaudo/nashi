@@ -243,10 +243,12 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
-- C6. The `NSIndexPath.hash` rule across inputs remains open. To distinguish possible formulas,
-  record how hashes change with length, with each index position varied independently over powers
-  of two, and with negative indexes and both integer extremes. Also compare the hash of a plain
-  path with an equal subclass instance and repeat the observations across runs.
+- C6. The `NSIndexPath.hash` rule across inputs remains open. First measure all-zero paths of
+  increasing lengths to isolate length, including lengths beyond the two-node sample. At each
+  length, vary one position at a time over powers of two, then vary two positions together
+  to test how contributions combine. Include negative values and both integer extremes at
+  multiple positions. Compare each plain path with an equal subclass instance and repeat the
+  observations in separate processes to check whether the values depend on the process.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
   to determine where sharing stops.
@@ -257,8 +259,11 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - C10. Archive `[1, 2]` as a plain path, an empty top-level subclass, and an empty
   function-local subclass. Record whether each archive names the class of its input
   in the running executable. Decode each with its own class in the allowed list and
-  record the error domain and code on failure. U29's module-qualified name varies by
-  executable, and its nil result does not identify the cause of the decoding failure.
+  record the error domain and code on failure. Record the result of comparing the archive
+  name with the runtime name as a boolean, separately from the decode result. Run the same
+  subclass controls with secure coding required and optional to distinguish a class lookup
+  failure from a secure-coding restriction. U29's module-qualified name varies by executable,
+  and its nil result does not identify the cause of the decoding failure.
 
 ## Oracle answers
 
