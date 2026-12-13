@@ -643,6 +643,13 @@ Conformances
   `ofClass: NSMeasurement.self` alone without throwing and not nil (`r10_measurement_classes`,
   `r10_measurement_class_only`).
 
+- `unit_symbol_plain` records `pts`, and `unit_symbol_dimension` records `hand` and `km`
+  through references typed as `Unit`. `unit_symbol_unicode` records the original scalar sequences
+  for the empty string, a string with spaces, the micro sign, Greek mu and a decomposed accent.
+- Two units initialized with the same symbol are distinct objects that compare equal and have
+  matching hashes (`unit_init_symbol_distinct`). The inherited initializer preserves the
+  subclass and symbol (`unit_init_symbol_subclass`), and a 10,000-character symbol keeps its
+  full character count (`unit_init_symbol_long`).
 - `unit_coder_plain_round_trip` reads an equal, distinct object of class `Unit` with symbol
   `pts`. `unit_secure_in_array` reads the two unit symbols `pts` and `goal`.
 - `unit_coder_specifier_table` records the archive specifier for every predefined unit in
