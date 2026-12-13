@@ -4,7 +4,7 @@
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
-All ten entries match main at `070909bde` in keys, key order and values,
+All ten entries match main at `4ad6576f1` in keys, key order and values,
 including `area`, `compileProbe` and `membersTranscribed`. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
@@ -2191,19 +2191,16 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
-verbatim. All ten entries were rechecked against `api-docs/Foundation.json`
-at main `0968f2a6c`: each has the same keys, key order and values, and the same
-text. A request that writes the function as
-`NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)` entry: the listing has
-three parameters and no entry under the four-label name. The entries name
-`Foundation/TypeIndex` compile probes from main. Those probe and golden files
-are not in the branch's own tree: main added them (`7cac2a199`) after the
-branch's merge base, so they arrive with main when the branch is rebased to
-land. Two of the ten also have a
-compile probe and golden under NSCoding, retained as coverage that no API
-listing entry names: `compile_class_JSONSerialization` and
-`compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no
-NSCoding compile probe; their `compile_class_unit*` probes and goldens under
+verbatim. All ten entries were rechecked against `api-docs/Foundation.json` at
+main `4ad6576f1`: each has the same keys, key order and values. A request that
+writes the function as `NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)`
+entry: the listing has three parameters and no entry under the four-label name.
+The entries name `Foundation/TypeIndex` compile probes from main. Those probe
+and golden files, which main added (`7cac2a199`), are in the branch's tree. Two
+of the ten also have a compile probe and golden under NSCoding, retained as
+coverage that no API listing entry names: `compile_class_JSONSerialization` and
+`compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no NSCoding
+compile probe; their `compile_class_unit*` probes and goldens under
 Foundation/Measurement are kept the same way, and no listing entry names them.
 
 In the branch's own file the ten sit at other positions, and in another order
