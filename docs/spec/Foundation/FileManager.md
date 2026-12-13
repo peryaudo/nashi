@@ -959,6 +959,7 @@ At branch heads `61ed60bc5`, `5aa73c2fc`, and `6be9442aa`,
 invocation before `harness/long-run` reported `state=exited` and `exit=killed`.
 The judge printed no verdict for the current public suite.
 
-The `filemanager-codex` rerun of `make conform FILTER=Foundation/FileManager`
-printed only the `tools/conform` invocation, then `harness/long-run wait`
-reported `state=exited` and `exit=killed`. The judge printed no verdict.
+The `filemanager-codex` and `filemanager-conform` reruns of
+`make conform FILTER=Foundation/FileManager` printed only the `tools/conform`
+invocation. Both ended with `state=exited` and `exit=killed` from
+`harness/long-run wait` before the judge printed a verdict.
