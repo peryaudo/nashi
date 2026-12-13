@@ -625,11 +625,22 @@ The fresh `make conform FILTER=Foundation/KVC` run (`kvc-verify`) ended with
 `state=exited` and `exit=killed`. It printed no judge output. The two new geometry
 results are oracle records.
 
-## Not probed
+### Other struct boxes on a geometry setter
 
-- S8. Assign boxes for another two-double struct and for a single-double struct
-  to a CGPoint setter. Assign a CGPoint box to a CGSize setter. The implementation
-  retains the existing unsupported-conversion behavior for these encodings.
+S8. The sources do not say what these assignments do. Each has a public probe whose golden
+the oracle has yet to record.
+
+- `s8_pair_value_to_point` assigns a box of another struct of two doubles (encoding
+  `{Pair=dd}`, components 1.5 and −2) to a CGPoint property holding (7, 9). A byte copy
+  gives (1.5, −2), the answer of the NSRange box gives (0, 0), and no write gives (7, 9).
+- `s8_single_value_to_point` assigns a box of one double (`{Single=d}`, 1.5) to the same
+  property. It records x, which tells a partial copy (1.5), a zero (0) and no write (7)
+  apart, and whether y is still 9. It does not record y, since the box holds no bytes for it.
+- `s8_point_value_to_size` assigns a box with the CGPoint getter's encoding (1.5, −2) to a
+  CGSize property holding (11, 13). A conversion by size gives (1.5, −2), a refusal that
+  zeroes gives (0, 0), and no write gives (11, 13).
+
+## Not probed
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
