@@ -292,9 +292,13 @@ Probe names below are relative to Foundation/DateComponents.
   conversion of the integer sentinel to nil and rejection of a string at the year key.
   `json_encode_calendar_and_time_zone` records `current: 1` for the nested Gregorian
   calendar in GMT with the en_US_POSIX locale. [SFC] emits that marker when the calendar
-  equals `Calendar.current`. The target reports 0 for this fixture. [SFC] derives
-  the current calendar from the environment, so the literal fixture leaves the
-  comparison dependent on the settings of the machine running the probe.
+  equals `Calendar.current`. `json_encode_current_calendar_equality` records equality
+  for the fixture and inequality after changing its first weekday.
+  `json_encode_calendar_standalone_vs_nested` records the same marker in both
+  positions: 1 for the fixture and the current calendar, and 0 for the modified
+  fixture. The current calendar's locale encodes its own marker as 1, while the
+  explicitly constructed locale encodes 0. [SFC] derives the current calendar from
+  the environment, so the fixture comparison depends on the machine's settings.
   `json_encode_key_order_unsorted` records the sorted set of three keys and the year after
   parsing. This probe calls `JSONSerialization`, which is absent from the target API inventory
   and tracked as a separate Foundation area. Decoding the encoded bytes with
@@ -304,6 +308,13 @@ Probe names below are relative to Foundation/DateComponents.
   probes record preservation of the sampled fields, flags, calendar identifier and zone.
   `copy_is_distinct_and_independent` and `copy_keeps_calendar_and_flags` record distinct
   objects and preservation of the sampled values.
+  `archive_xml_nested_zone_only` and `archive_xml_nested_calendar_and_zone` record
+  `NS.timezone` for the component zone. The nested `NSTimeZone` carries a name
+  under `NS.name` and TZif bytes under `NS.data`. The nested `NSCalendar` contains
+  `NS.identifier`, `NS.firstwkdy`, `NS.mindays`, `NS.locale`, and its own
+  `NS.timezone`. The nested `NSLocale` carries `NS.identifier`. The target
+  currently archives the calendar and zone as property-list data. The recorded
+  object graph requires keyed coding support for the nested reference types.
 - U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
   bridges as nil and explicitly set false and true retain their values. The bridge array,
   type and AnyHashable probes record the object representation and value equivalence.
@@ -315,11 +326,9 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Not probed
 
-- Compare the fixture from `json_encode_calendar_and_time_zone` with `Calendar.current`
-  on the oracle. Record equality and the `current` marker for standalone and nested
-  encoding of that fixture. For settings-independent coverage, also encode
-  `Calendar.current` and a copy with a different first weekday, both standalone and
-  nested, and record their markers.
+- For settings-independent coverage, change the first weekday of a copy of
+  `Calendar.current` and record equality and the standalone and nested `current`
+  markers for both calendars.
 - Record the component description and mirror child for a nonzero fixed offset and a
   named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
@@ -327,9 +336,8 @@ Probe names below are relative to Foundation/DateComponents.
   and bridged flags. Also try unsupported raw units with one and several bits set.
 - Class equality and keyed coding for flags: compare an unset repeated-day flag to false,
   and inspect bridged flags before and after decoding an archive with absent and false flag
-  keys. Inspect full archives with each integer field, a calendar and a time zone, including
-  the class and field names of the nested objects. The current implementation uses securely
-  coded property-list data for calendar and zone pending their reference coding support.
+  keys. Inspect an archive with all fifteen numeric fields populated to settle the
+  keys for fields absent from the existing XML samples.
 - Check class description with empty and populated components and class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute and an explicitly false
   leap-month flag in an actual leap month.
