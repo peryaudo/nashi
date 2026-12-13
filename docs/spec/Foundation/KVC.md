@@ -332,29 +332,23 @@ Probe names below are relative to `Foundation/KVC`.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 
-  Patch 0024 is intended to emit `B` for native Swift Bool properties and
-  their Objective-C accessors. KVC selects `boolValue` from the selected
-  setter's `B` encoding. An Int8 setter uses `c` and `charValue`.
-  The toolchain test in `toolchain/tests/test_stdlib.py` checks the property
-  attributes and both accessor encodings for Bool and Int8 on the target.
-  A direct check with the kept compiler built through patch 0023 emitted
-  `c` for both types. With the goldens recorded in `4f10a7439`,
-  `make conform FILTER=Foundation/KVC` reported 168 of 175 passing,
-  five failures on NSNumber-to-Bool conversion and two traps when
-  assigning NSString to Bool setters. The focused `PropertyEncodings` test
-  stopped at setup because the kept compiler's patch series ends at 0023.
-  The review rerun also reported 168 of 175 passing, and the focused test
-  still stopped at setup with the compiler built through patch 0023. The item
-  flow needs to build the compiler with patch 0024, rebuild the target and
-  ProbeKit with it, and rerun the focused test and Foundation/KVC judge.
+  Toolchain patch 0024 distinguishes native Swift Bool accessors with the
+  `B` encoding. KVC uses `boolValue` for `B` and `charValue` for the `c`
+  encoding of Int8. The focused `PropertyEncodings` toolchain test checks
+  both accessor encodings and the property attributes. An earlier direct
+  check with the compiler built through patch 0023 emitted `c` for both
+  types. The two conversions require distinct metadata to preserve S3's
+  Boolean behavior and Int8 truncation.
 
-  The target judge before the S8 setter fixes reported 168 of 185 passing
-  (12 failures and five traps). The saved results show five Boolean value
-  mismatches and two Boolean string-assignment traps. Six geometry probes
-  fail to compile because Foundation does not expose `CGPoint`, `CGSize`
-  and `CGRect` on the target. The other S8 results are a range conversion
-  crash and three string-assignment traps. The geometry declarations need
-  their public API inventory and a target module available through Foundation.
+  After the S8 setter changes, the target judge reported 172 of 185 passing
+  (11 failures and two traps). Five NSNumber-to-Bool mismatches and the two
+  NSString-to-Bool traps remain. The flow needs to build the compiler with
+  patch 0024, rebuild the target and ProbeKit, and rerun the focused test and
+  KVC judge. The other six failures are compile errors in the Point, Size
+  and Rect variants of `s8_responder_to_*` and `s8_value_to_*`. Those probes
+  import Foundation and require `CGPoint`, `CGSize` and `CGRect` in scope.
+  The geometry types need public API inventory coverage and a target
+  module available through Foundation.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
