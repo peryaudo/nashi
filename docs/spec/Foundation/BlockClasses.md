@@ -189,3 +189,14 @@ change which class is observed.
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
+
+### Review answer: stack and global observations
+
+A review asked for simulator observations of a capturing Objective-C literal before
+copying and of a file-scope literal. No probe can supply them. A probe is one Swift
+file, and the oracle builds it with `swiftc` alone, so no Objective-C literal can be
+written. Every Swift route to a block object (`unsafeBitCast` of a
+`@convention(block)` value, a global function reference, a non-escaping parameter) already
+shows the heap class in N1–N8. Any further Swift probe would repeat those results, so
+none is added. The placeholders stay until the oracle build accepts Objective-C
+sources, and the item stays open in `docs/known-gaps.md`. No oracle request is needed.
