@@ -19,6 +19,7 @@ Foundation/NSNumber
 Foundation/NSError
 Foundation/NSString
 Foundation/Threading
+Foundation/IndexPath
 Foundation/IndexSet
 Foundation/Measurement
 Foundation/Calendar
