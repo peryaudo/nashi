@@ -443,11 +443,12 @@ All probe names in this section are under `Foundation/Locale`.
   `NSLocale.availableLocaleIdentifiers`. The full-list probes
   `available_identifiers_full` and `nslocale_available_identifiers_full` recorded
   returned order and were quarantined after three oracle runs disagreed.
-  Record both lists sorted, preserving duplicates. Sorting would distinguish
-  changes in membership or multiplicity from changes in order. Keep the separate
-  count and ordered array comparison in `nslocale_lists` as observations of those
-  API results. The target currently shares the ICU list between both APIs, yielding
-  1,034 entries and equal arrays in that probe.
+  Capture both arrays in the same oracle invocation. Record the two counts and
+  ordered equality, then sort each array while preserving duplicates. Compare
+  the sorted arrays across repeated oracle runs to establish stable membership
+  and multiplicity. On the target, both APIs currently share the ICU list, and
+  `nslocale_lists` reports 1,034 entries and equal arrays. The count difference
+  alone leaves the relationship between the lists' memberships undetermined.
 - Legacy alias conversion outside the observed regions and redundant scripts in
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
