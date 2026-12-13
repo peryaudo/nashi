@@ -517,7 +517,9 @@ On this continuation, the fresh `make conform FILTER=Foundation/KVC` run
 (`kvc-verify` through `harness/long-run`) stopped after invoking
 `tools/conform --filter Foundation/KVC`. The harness reported
 `state=exited` and `exit=killed` without a fresh judge result. The 172
-passes are from the saved results.
+passes are from the saved results. A further run (`kvc-current`) also
+reported `state=exited` and `exit=killed` after invoking the area judge.
+`toolchain/build --status` reported that the compiler build was still running.
 
 - Boolean setters account for five failures and two traps. The judge reports
   false for 256 in `s3_bool_computed_number_256`, for 0.5, 1e-300 and −0.5
