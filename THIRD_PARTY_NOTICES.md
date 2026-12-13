@@ -165,6 +165,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/Notification/ObjectIdentity.swift`: cites without adapting: `apple-oss-distributions/objc4` (`runtime/objc-internal.h`)
 - `Sources/Foundation/Error/SystemErrorDomains.swift`: cites without adapting: `apple-oss-distributions/xnu` (`osfmk/mach/error.h`), `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFError.c`)
 - `Sources/Foundation/Error/include/Foundation/NSError.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/runtime/DynamicCast.cpp`, `stdlib/public/runtime/ErrorObject.mm`)
+- `Sources/Foundation/IndexPaths/NSIndexPath.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/IndexPath.swift`)
 - `Sources/Foundation/Formatter/NumberFormat.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFNumberFormatter.c`)
 - `Sources/Foundation/Measurement/NSMeasurement.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/NSMeasurement.swift`)
 - `Sources/Foundation/Measurement/Units.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/Foundation/Unit.swift`)
