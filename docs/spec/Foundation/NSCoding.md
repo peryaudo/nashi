@@ -1911,16 +1911,22 @@ These cases lack direct observations. The inputs that would settle them are name
   error from an error on the first record.
   For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
   applies only to unkeyed writes. Neither observation establishes a limit
-  on an individual field in a keyed archive. Nashi still checks that field
-  against UInt32, so a larger duplicate total fails on reread as one field.
+  on an individual field in a keyed archive. The Nashi target's
+  `CodingMembers` test merges 2³¹ and 2³¹ + 1 for the same member and
+  checks that binary and XML each contain one field with 2³² + 1.
+  Rereading either archive on Nashi fails with 4864 because the
+  `NSKeyedUnarchiver` path still requires each multiplicity to fit UInt32.
+  The table in `NSSet.m` stores a native word per member. Neither storage
+  nor the two high rejections in Y19 justify the UInt32 check.
   To locate the boundary, try bounded single-member XML reads at 2³¹ − 1,
   2³¹, 2³² − 1, 2³² and just below the two high rejections. Record only the
   error and `count(for:)`, without enumerating. A largest successful count
   and an adjacent rejected count would distinguish a limit from an
   unsupported assumption about the field width.
   For duplicate references Nashi adds counts with native overflow checking.
-  Try 2 and 3, then two counts whose sum crosses 2³². Record the resulting
-  multiplicity or error and compare with the same sum in one field.
+  Try 2 and 3, then 2³¹ and 2³¹ + 1 if the reads can be bounded. Compare
+  the error or multiplicity with a single field holding the sum. On success,
+  archive the merged set again and read it back to check both directions.
   Replay invalid and duplicate records with a general recording coder too.
   For these coders Nashi retains the full positive native counter range
   and requires distinct members.

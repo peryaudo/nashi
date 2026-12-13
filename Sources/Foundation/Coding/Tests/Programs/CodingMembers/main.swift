@@ -216,6 +216,15 @@ record["NS.count0"] = half
 let wide = try readCounted(half)
 check(wide?.count == 1 && wide?.count(for: "member") == 2 * half)
 
+// Re-encoding the merged member writes one Int64 multiplicity in both formats.
+let merged = try readCounted(half + 1)!
+check(merged.count == 1 && merged.count(for: "member") == 2 * half + 1)
+for format: PropertyListSerialization.PropertyListFormat in [.binary, .xml] {
+    let encoded = fields(try table(archive(merged, format)))
+    check(encoded["NS.count"] as? Int == 1 && encoded["NS.count0"] as? Int == 2 * half + 1)
+    check(encoded["NS.object1"] == nil && encoded["NS.count1"] == nil)
+}
+
 // A large declared size still reads the first record. Stop at its invalid multiplicity.
 record["NS.count"] = Int(UInt32.max) + 1
 record["NS.count0"] = 0
