@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_state_fresh_mutable_copy",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52283168c763f95590940185df3b7027c8754d0525d130f57ecbe70b0a4591bb"
+}

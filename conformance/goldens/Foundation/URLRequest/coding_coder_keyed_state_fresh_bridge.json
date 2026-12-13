@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_state_fresh_bridge",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d1ff97e4de385806cc64bbe00dc625797da8b3cf24d0ba7fd245da0f880b0b7"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_state_mutable_copy",
+  "records": [
+    {
+      "key": "clearMarker_setBit_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "clearMarker_setBit_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "clearMarker_setBit_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clearMarker_setBit_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "clearMarker_clearBit_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "clearMarker_clearBit_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "clearMarker_clearBit_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clearMarker_clearBit_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "setMarker_clearBit_stored",
+      "kind": "value",
+      "value": ["number(c):1", "number(q):0"]
+    },
+    {
+      "key": "setMarker_clearBit_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "setMarker_clearBit_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setMarker_clearBit_reencoded",
+      "kind": "value",
+      "value": ["number(c):1", "number(q):4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8171cc550d30bc032e2ce880dc4d53e9ad97e4a6fe20c011f79d17f2edc8a044"
+}
