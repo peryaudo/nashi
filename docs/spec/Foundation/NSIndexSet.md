@@ -1047,3 +1047,28 @@ No golden yet records archive fields or the decoding of adjacent, overlapping, u
 unrepresentable records. R1–R11 name the probes' inputs and the answers they tell apart. Their
 goldens decide where they differ from the [CL] choices under "Coding" and "Not probed". The
 corrections belong to the item `Foundation/NSIndexSetCoding`.
+
+Probes written for R1–R11 (public under `conformance/probes/Foundation/NSIndexSet/`, each in its own
+file with its own recording coder named `IXK_<probe>_...`, so that an input that ends the process
+costs one probe only; the oracle records their goldens, none exists yet, so the answers are not
+stated here):
+
+- R1–R5, the calls of `encode(with:)`: `r1_keyed_{empty,single,two}_{immutable,mutable}` (keyed
+  coder) and `r5_unkeyed_{empty,single,two}_{immutable,mutable}` (unkeyed coder); single is
+  (128, 129), two is (2, 7) and (128, 129).
+- R6, the archive fields read with `PropertyListSerialization`:
+  `r6_archive_{empty,single,two}_{immutable,mutable}`.
+- R7, `init(coder:)` given the records of R1–R3: `r7_decode_{empty,single,two}_{immutable,mutable}`.
+- R8: `r8_adjacent`, `r8_overlap`, `r8_unordered`, `r8_negative_length_data`, `r8_past_max_data`,
+  `r8_total_overflow` (count 2, data form), `r8_negative_length_single`, `r8_past_max_single`
+  (count 1, integer keys).
+- R9: `r9_error_override` (the coder overrides `error`), `r9_error_failwith`
+  (`failWithError(_:)` called before decoding).
+- R10, R11: `r10_negative_build`, `r10_negative_roundtrip_add`, `r11_roundtrip_add`.
+
+The holdout set holds twins with other inputs for the same behaviors (listing the files is all
+the memo states of it; the files are under `conformance/holdout/`). The decoder supplies the keys
+`NSRangeCount`, `NSLocation`, `NSLength`, `NSRangeData` of [CL]; a key the implementation asks
+that is not among them is answered 0 or nil and appears in the log of requests. Each answer
+replaces the "[CL] choice" text above when its golden exists; until then "Not probed" and the
+"Coding" choices stand.
