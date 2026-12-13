@@ -431,6 +431,12 @@ and `NSLocale`, with every string written in ASCII escapes.
   locales; whether the `ms`, `measure` and `rg` keywords change it, and whether a bridged
   `Locale` answers the same; and, over every two-letter region code, which regions give a
   string other than "Metric".
+- U48. `canonical_length_cutoff`: the four shapes of U46 at every length from 257 to 1000
+  bytes, recorded as runs of equal answers: at which length each function stops giving the
+  canonical form, and whether the length depends on the shape or the function.
+- U49. `canonical_bytes_after_nul`: non-ASCII scalars after the first NUL, and a 1000-byte
+  suffix after it, with a non-ASCII scalar before the NUL and DEL after it as controls:
+  whether the bytes after the first NUL are ignored or make the result empty.
 
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
@@ -685,12 +691,6 @@ All probe names in this section are under `Foundation/Locale`.
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
-
-- The input length cutoff between the 256-byte and 1000-byte observations in U46.
-  Testing the same four shapes at each intervening byte length would establish
-  the cutoff and whether it depends on the shape. An ASCII prefix followed by
-  NUL and a non-ASCII suffix would settle whether U44's rejection applies past
-  the first NUL.
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
