@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_twice_requested_save_settled",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05aa5ac8c640e4170123ea9f39a9546c42c572b1ea5baff105570a6518566c0f"
+}

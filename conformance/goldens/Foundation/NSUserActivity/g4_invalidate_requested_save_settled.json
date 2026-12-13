@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_invalidate_requested_save_settled",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "673d06f42aaae5a68841bd02ebbabda2fa27737d66986bcf6754473ae50c28cf"
+}

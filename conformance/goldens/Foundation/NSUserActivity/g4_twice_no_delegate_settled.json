@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_twice_no_delegate_settled",
+  "records": [
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11938eb2d3926ffbe28cfd4b31de609fea970d91692d7710cd3c5561bc5f9ac1"
+}
