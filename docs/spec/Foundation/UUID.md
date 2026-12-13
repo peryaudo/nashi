@@ -281,14 +281,15 @@ golden of that text; each is repaired under its id.
   here, so it carries no `membersTranscribed: false`. The probe `Foundation/TypeIndex/compile_UUID`
   stays where it is.
 - All 47 entries with Apple documentation URLs and non-null iOS availability name compile
-  probes with public goldens in this area. `UUID.init()` names `compile_init`,
+  probes with public goldens in this area. Each link was checked against its Swift probe
+  source and JSON golden. `UUID.init()` names `compile_init`,
   `UUID.init(uuidString:)` names `compile_init_uuidString`, and `NSUUID.init(coder:)` names
   `compile_NSUUID_init_coder_label`. The other two Apple documentation entries are the
   unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
-  With the public goldens recorded in commit `6e51dd3a2`,
-  `make conform FILTER=Foundation/UUID` exited 0 and reported
+  With the public goldens recorded in commit `6e51dd3a2` and the memo at `99270da3f`,
+  a fresh run of `make conform FILTER=Foundation/UUID` exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target build.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
