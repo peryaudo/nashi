@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ComparisonResult_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSComparisonResult"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3fe8eb1843f3fc1702d7e140ec4c8a7dc81333ca48c48de9df8beb952a424ff"
+}
