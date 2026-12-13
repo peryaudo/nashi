@@ -1182,6 +1182,14 @@ Not probed (target declarations): `inverted` of a set other than `decimalDigits`
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
 
-Not probed (alphanumerics): Nashi uses the same rule for the remaining supplementary
-scalars. Recording `CharacterSet.alphanumerics.contains(_:)` for every scalar above
-U+FFFF outside the Y5 sample would check this.
+Alphanumerics above U+FFFF: `characterSet_alphanumerics_plane1` to `characterSet_alphanumerics_plane16`
+record the membership of every scalar of each plane as runs, so the whole supplementary domain is
+recorded; Nashi's rule for the remaining supplementary scalars awaits those goldens.
+
+Probes for X13, X14, X16, X17, X19, X20, X21 and X22 (goldens pending the oracle):
+`data_euc_mixed_sequence` (X13), `replacing_emoji_modifier_literal` (X14),
+`compare_locale_fold_resume_accents` and `compare_locale_fold_resume_expansion` (X16),
+`format_utf16_char_fields`, `format_utf16_string_precision`, `format_star_positional` and
+`format_locale_left_zero_flag` (X17), `format_char_field_bytes` and `format_c_string_mac_roman` (X19),
+`format_float_hex_locale` (X20), `data_slice_japanese_encodings` and `folding_locale_turkic_slice` (X21),
+`format_locale_narrow_unsigned` (X22). Until those goldens exist the items stay target readings.
