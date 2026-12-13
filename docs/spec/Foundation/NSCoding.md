@@ -1576,6 +1576,13 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
+Added, awaiting the oracle: `y19_e_single_*` read one member whose `NS.count0`
+is 2³¹ − 1, 2³¹, 2³² − 1, 2³² + 1 and 2⁴⁰ (one more in the holdout). They record the error and only
+`count(for:)`. `y19_f_dup_sum_*` name one member twice so the total is 2³² or
+2³² + 1 while each field is 2³¹ or 2³¹ + 1; compare with the single-field reads
+above 2³². The accepted maximum is not yet known; no threshold is claimed.
+The protected account of the holdout probes is under `conformance/goldens/_holdout/`.
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
