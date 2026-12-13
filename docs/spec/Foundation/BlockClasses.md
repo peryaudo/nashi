@@ -11,7 +11,8 @@ before and after copying local and file-scope Swift literals, with and without
 captures. The N9 lookups show `__NSStackBlock__` and `__NSGlobalBlock__`
 as direct subclasses of `NSBlock`, which inherits from `NSObject`. N11
 records the heap class in the receiving method for both non-escaping block
-arguments and the same object after copying each one.
+arguments and the same object after copying each one. N12 records that both
+local Swift block objects are malloc allocations before an explicit copy.
 
 ## Sources
 
@@ -128,7 +129,8 @@ between a concrete block class and `NSBlock`.
 
 The copy identity recorded in N3 and N4 is consistent with either heap or
 global storage under D6. The name and chain probes identify the inspected
-Swift objects as `__NSMallocBlock__`. In particular, N1 records the heap
+Swift objects as `__NSMallocBlock__`. N12 confirms malloc storage for the
+uncopied local capturing and noncapturing Swift blocks. In particular, N1 records the heap
 class before any explicit copy. D4 describes Clang literals and does not
 conflict with that observation of a Swift block. N9 establishes the ancestry of the
 stack and global classes by name lookup.
@@ -228,6 +230,13 @@ observes Swift-built blocks at the receiving method. Direct observation
 of Objective-C literals (D4) remains under
 [Not probed](#dynamic-classes-of-objective-c-literals).
 
+### N12. Allocation of local Swift block objects
+
+Both `n12_heap_storage_nocapture` and `n12_heap_storage_capture` record
+`name = __NSMallocBlock__` and `allocated = true` before any explicit
+copy. Both record `classObjectAllocated = false` for the `NSObject`
+class object. The capturing probe also records `n = 1`.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
@@ -256,8 +265,9 @@ which registered classes the original Objective-C literals and their copies use.
 native runtime checks also compare each class address with its storage area. They
 verify that Linux does what the table says, not that the simulator does.
 
-Before N12 was added, `make conform FILTER=Foundation/BlockClasses` judged the
-Nashi target and reported `Foundation/BlockClasses: public 29/29 PASS`.
+`make conform FILTER=Foundation/BlockClasses` judged the Nashi target
+and reported `Foundation/BlockClasses: public 31/31 PASS`, including N12.
+On Linux, N12 checks whether each address belongs to a loaded image.
 
 ### Objective-C literals and copies
 

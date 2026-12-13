@@ -269,7 +269,10 @@ capturing Swift blocks (N1–N3). The stack and global chains come from
 `n9_stack_class_lookup` and `n9_global_class_lookup`. See the
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed).
 N10 records the heap name before and after copying local and file-scope Swift
-block literals. The storage symbols retain their `_NSConcrete…Block` names.
+block literals. N12 records malloc storage for the local Swift blocks with and
+without captures before an explicit copy. The ELF mapping for the stack and
+global areas is inferred from the N9 class names. The storage symbols retain
+their `_NSConcrete…Block` names.
 The Linux BlockLiterals test checks the dynamic classes and chains of stack
 and global Objective-C literals and their copies. Direct simulator coverage
 of those Objective-C literals is tracked in the [spec memo](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
