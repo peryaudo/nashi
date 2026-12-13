@@ -2,12 +2,17 @@
   "probe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_codable",
   "records": [
     {
-      "key": "roundTrip",
+      "key": "encodable",
       "kind": "value",
-      "value": true
+      "value": false
+    },
+    {
+      "key": "decodable",
+      "kind": "value",
+      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d4619d8d053993f339680b55dc6df3cf7342c714cf25cfa848354bc5d9507d1f"
+  "source_sha256": "f2d75f335babf4504132d93c229bb4a92c1db2b98642b960bceb16822ea93bc4"
 }

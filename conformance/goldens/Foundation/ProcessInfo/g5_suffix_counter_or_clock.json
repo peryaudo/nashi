@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/ProcessInfo/g5_suffix_counter_or_clock",
+  "records": [
+    {
+      "key": "parsed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back_to_back_increases",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back_to_back_step_small",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_wait_increases",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after_wait_step_small",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_wait_step_exceeds_wait_unit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5477df40330ae421b44383b62b2e8b47e975a32e9892f6cdb1cab4f1cbc5af5a"
+}
