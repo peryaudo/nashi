@@ -461,14 +461,26 @@ split the text
   bound falls before, between the halves of, or after a supplementary scalar:
   `range_regex_icu_only_backwards_split_surrogate`. The patterns ask whether the split
   scalar, or one of its surrogates, can match, what `$` and a lookahead see at the bound,
-  and which of two candidates `backwards` returns. No result is recorded yet.
+  and which of two candidates `backwards` returns. Forward and backward searches
+  record the same offsets, even when the range includes both candidates. The
+  Deseret class matches 4..<6 as soon as the upper bound includes its leading
+  surrogate. The high-surrogate class always gives nil. The Basic Latin class
+  matches 3..<4 in every range. With `$` it matches only before the first pair,
+  and with the Deseret lookahead it matches in each of the later ranges.
+  Anchoring preserves the Basic Latin results and removes the Deseret matches.
 - Unanchored, case-insensitive search for a literal spelled canonically differently from the
   text, combined with `\b` or `\B`, with nil, `en_US` and `tr_TR` locales on a
   nonzero-origin slice, in ranges that start on the base letter or on the first or second
   mark of a decomposed grapheme:
   `range_regex_explicit_locale_inside_grapheme_word_boundary`. The literals are
   precomposed or decomposed é, and a grapheme's two marks in their stored and reversed
-  orders. No result is recorded yet.
+  orders. With nil locale, both spellings of é match 7..<10 with a word boundary
+  before or after the literal, for all three lower bounds. With either explicit
+  locale, precomposed é matches 11..<13 and decomposed é still matches 7..<10.
+  With nil locale, both marks orders followed by a word boundary match 4..<6
+  only when the range starts on the first mark. With either explicit locale,
+  only the stored order followed by a word boundary matches 4..<6, and only
+  when the range starts on the base letter. The remaining variants give nil.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
