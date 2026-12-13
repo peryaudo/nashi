@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_archive_component_sharing",
+  "records": [
+    {
+      "key": "v10",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v3000",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v100000",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v12582912",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v1000000007",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v3221225472",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v5368709120",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v1000000000000",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v105553116266496",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v3377699720527872",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v6755399441055744",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v13510798882111488",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v27021597764222976",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "v54043195528445952",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "v180143985094819840",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "v1729382256910270464",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23f114172e36548cdb4a0afde7976981ecd6972086de2a0f41b808cf50cae156"
+}

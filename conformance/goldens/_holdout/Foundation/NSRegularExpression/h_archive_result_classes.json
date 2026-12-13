@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_archive_result_classes",
+  "records": [
+    {
+      "key": "made 2",
+      "kind": "value",
+      "value": ["NSSimpleRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 10",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 20",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 48",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 100",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 200",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "made 500",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "match 2",
+      "kind": "value",
+      "value": ["NSSimpleRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "match 9",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "match 24",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b572f1f9ea87b87fe05f198683255584549f64425f499d8216be2ff72b4e557"
+}

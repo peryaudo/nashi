@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/r9_archive_class_by_count",
+  "records": [
+    {
+      "key": "classes",
+      "kind": "value",
+      "value": ["1 NSSimpleRegularExpressionCheckingResult", "2 NSSimpleRegularExpressionCheckingResult", "3 NSSimpleRegularExpressionCheckingResult", "4 NSExtendedRegularExpressionCheckingResult", "5 NSExtendedRegularExpressionCheckingResult", "6 NSExtendedRegularExpressionCheckingResult", "7 NSExtendedRegularExpressionCheckingResult", "8 NSComplexRegularExpressionCheckingResult", "9 NSComplexRegularExpressionCheckingResult", "10 NSComplexRegularExpressionCheckingResult", "11 NSComplexRegularExpressionCheckingResult", "12 NSComplexRegularExpressionCheckingResult", "13 NSComplexRegularExpressionCheckingResult", "14 NSComplexRegularExpressionCheckingResult", "15 NSComplexRegularExpressionCheckingResult", "16 NSComplexRegularExpressionCheckingResult", "17 NSComplexRegularExpressionCheckingResult", "18 NSComplexRegularExpressionCheckingResult", "19 NSComplexRegularExpressionCheckingResult", "20 NSComplexRegularExpressionCheckingResult", "21 NSComplexRegularExpressionCheckingResult", "22 NSComplexRegularExpressionCheckingResult", "23 NSComplexRegularExpressionCheckingResult", "24 NSComplexRegularExpressionCheckingResult", "25 NSComplexRegularExpressionCheckingResult", "26 NSComplexRegularExpressionCheckingResult", "27 NSComplexRegularExpressionCheckingResult", "28 NSComplexRegularExpressionCheckingResult", "29 NSComplexRegularExpressionCheckingResult", "30 NSComplexRegularExpressionCheckingResult", "31 NSComplexRegularExpressionCheckingResult", "32 NSComplexRegularExpressionCheckingResult", "33 NSComplexRegularExpressionCheckingResult", "34 NSComplexRegularExpressionCheckingResult", "35 NSComplexRegularExpressionCheckingResult", "36 NSComplexRegularExpressionCheckingResult", "37 NSComplexRegularExpressionCheckingResult", "38 NSComplexRegularExpressionCheckingResult", "39 NSComplexRegularExpressionCheckingResult", "40 NSComplexRegularExpressionCheckingResult", "63 NSComplexRegularExpressionCheckingResult", "64 NSComplexRegularExpressionCheckingResult", "65 NSComplexRegularExpressionCheckingResult", "127 NSComplexRegularExpressionCheckingResult", "128 NSComplexRegularExpressionCheckingResult", "129 NSComplexRegularExpressionCheckingResult", "255 NSComplexRegularExpressionCheckingResult", "256 NSComplexRegularExpressionCheckingResult", "257 NSComplexRegularExpressionCheckingResult", "1000 NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "chain NSComplexRegularExpressionCheckingResult",
+      "kind": "value",
+      "value": ["NSComplexRegularExpressionCheckingResult", "NSRegularExpressionCheckingResult", "NSTextCheckingResult", "NSObject"]
+    },
+    {
+      "key": "chain NSExtendedRegularExpressionCheckingResult",
+      "kind": "value",
+      "value": ["NSExtendedRegularExpressionCheckingResult", "NSRegularExpressionCheckingResult", "NSTextCheckingResult", "NSObject"]
+    },
+    {
+      "key": "chain NSSimpleRegularExpressionCheckingResult",
+      "kind": "value",
+      "value": ["NSSimpleRegularExpressionCheckingResult", "NSRegularExpressionCheckingResult", "NSTextCheckingResult", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecdf02af02c31a44c9344ceb72a5c82baee2d93c2a095244449449d8cde24896"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/NSRegularExpression/r9_archive_class_of_matches",
+  "records": [
+    {
+      "key": "g0",
+      "kind": "value",
+      "value": ["1", "NSSimpleRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g3",
+      "kind": "value",
+      "value": ["4", "NSExtendedRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g4",
+      "kind": "value",
+      "value": ["5", "NSExtendedRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g5",
+      "kind": "value",
+      "value": ["6", "NSExtendedRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g6",
+      "kind": "value",
+      "value": ["7", "NSExtendedRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g7",
+      "kind": "value",
+      "value": ["8", "NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g8",
+      "kind": "value",
+      "value": ["9", "NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g12",
+      "kind": "value",
+      "value": ["13", "NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g16",
+      "kind": "value",
+      "value": ["17", "NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g32",
+      "kind": "value",
+      "value": ["33", "NSComplexRegularExpressionCheckingResult"]
+    },
+    {
+      "key": "g64",
+      "kind": "value",
+      "value": ["65", "NSComplexRegularExpressionCheckingResult"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f814a3ce2d30d23a3a68312fa3cbaaebbbbf207c0eccfb22d2bf4755f39b34"
+}

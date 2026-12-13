@@ -1,0 +1,318 @@
+{
+  "probe": "Foundation/NSRegularExpression/r8_archive_component_sharing",
+  "records": [
+    {
+      "key": "p0",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p1",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p2",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p3",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p4",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p5",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p6",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p7",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p8",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p9",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p10",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p11",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p12",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p13",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p14",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p15",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p16",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p17",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p18",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p19",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p20",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p21",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p22",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p23",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p24",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p25",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p26",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p27",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p28",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p29",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p30",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p31",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p32",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p33",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p34",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p35",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p36",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p37",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p38",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p39",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p40",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p41",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p42",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p43",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p44",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p45",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p46",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p47",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p48",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p49",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p50",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p51",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p52",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p53",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p54",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "p55",
+      "kind": "value",
+      "value": [1, 4, 4]
+    },
+    {
+      "key": "p56",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "p57",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "p58",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "p59",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "p60",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "p61",
+      "kind": "value",
+      "value": [4, 4, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02518d198c3f7d94ccb76d74416fff96a7b17b7d62a9de6043211d5f5eb074e"
+}
