@@ -347,8 +347,16 @@ Probe names below are relative to `Foundation/KVC`.
   KVC judge. The other six failures are compile errors in the Point, Size
   and Rect variants of `s8_responder_to_*` and `s8_value_to_*`. Those probes
   import Foundation and require `CGPoint`, `CGSize` and `CGRect` in scope.
-  The geometry types need public API inventory coverage and a target
-  module available through Foundation.
+  They stay as written: the simulator answered
+  them, and no spelling asks a CGPoint, CGSize or CGRect question without the type.
+  Nashi declares none of the three, and this area's `api-docs` entries do not list them.
+  `docs/spec/Foundation/CGFloat.md` leaves them to areas of their own, and PROMPT.md §9.1
+  puts the geometry types in M5. The six therefore fail on the target until those types,
+  with their `api-docs` entries and declarations, are available through `import
+  Foundation`; listing this area in `conformance/TARGET_AREAS.txt` does not make them
+  pass. Until then, only NSRange checks a structure setter on the target, through
+  `s8_responder_to_range` and `g6_range_set_roundtrip`; the geometry branches of the
+  conversion are unchecked there.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
