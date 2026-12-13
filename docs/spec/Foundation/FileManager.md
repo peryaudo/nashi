@@ -659,3 +659,7 @@ supplied flow run of `make conform FILTER=Foundation/FileManager` exited 0 and r
 
 The supplied target run reported `Foundation/FileManager: public 269/271 PASS (2 FAIL)`.
 Both failures came from the shallow URL listing omitting the links and FIFOs recorded in U31.
+
+After the shallow URL listing was corrected to preserve those entries, the supplied flow run
+of `make conform FILTER=Foundation/FileManager` exited 0 and reported
+`Foundation/FileManager: public 271/271 PASS` against the Nashi target build.
