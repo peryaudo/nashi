@@ -776,112 +776,42 @@ Files changed: `Sources/FoundationInternationalization/String/SortDescriptor.swi
 
 ### `locale-target-behavior`
 
-Use the host's pinned current locale and preferred language, omit preferences when
-encoding the current-locale sentinels, and normalize case in legacy identifiers.
-Use the complete observed ISO language and numbering-system lists. Expose the
-existing calendar identifier parser through the Foundation implementation SPI.
+The observations below are recorded in `docs/spec/Foundation/Locale.md`.
+
+- `Calendar.swift` exposes the existing calendar identifier parser through the
+  Foundation implementation SPI.
+- `Locale+Language.swift` builds the ordered system language list directly from the
+  recorded language, script, and region subtags (U6). It also adds a helper to omit
+  an explicit default script when the ICU lookup is available.
+- `Locale.swift` routes the legacy locale and language canonicalizers through the
+  C shims to the adapted `CFLocaleIdentifier.c` documented in
+  [swift-corelibs-foundation](../swift-corelibs-foundation/README.md) (U3). It exposes
+  the locale canonicalizer through the Foundation implementation SPI and uses it
+  after default-script elision in the language-components initializer. It also
+  uses the imported open language direction enum and omits preferences when
+  encoding the current-locale sentinels (U24).
+- `Locale_Cache.swift` supplies the pinned current locale and preferred language
+  (U6).
+- `Locale+Components_ICU.swift` uses the observed ISO language code and numbering
+  system lists (U17, U18). It supplies the ICU-backed default-script lookup by
+  inferring a script with the explicit script removed, and imports the open
+  language direction enum where the formatter types module is available.
+- `Locale_ICU.swift` imports the Foundation implementation SPI and returns a
+  fresh shuffle of the complete available identifier list on each read (U17).
+- `NashiFormatterTypes.h` declares the open language direction enum so it can
+  represent unnamed raw values (`nslocale_language_direction_values`).
+- `_FoundationCShims.h` declares the legacy canonicalization function and its
+  output buffer capacity function for the Nashi target.
+- `Locale+AvailableIdentifiers.swift` stores the complete identifier membership
+  recorded by the simulator (U17).
 
 Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`,
-`Sources/FoundationEssentials/Locale/Locale.swift`, `Locale_Cache.swift`, and
-`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.
-See the Foundation/Locale memo, U1, U3, U6, U17 and U24.
-
-### `locale-canonical-identifier-bridge`
-
-Share the legacy locale identifier conversion with Nashi's NSLocale through the
-Foundation implementation SPI (Foundation/Locale memo, U3).
-
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
-`Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.
-
-### `locale-language-subtags-and-direction`
-
-Use the inferred script to remove a redundant script from legacy underscore
-identifiers and from the language-components initializer. Normalize the observed
-legacy language aliases and preserve unnamed language direction raw values.
-See the Foundation/Locale memo, U1–U3 and the language direction observation.
-
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
-`Sources/FoundationEssentials/Locale/Locale+Language.swift`.
-
-### `locale-default-script-lookup`
-
-Resolve redundant scripts in FoundationInternationalization, where the ICU-backed
-language parser and script inference are available. FoundationEssentials preserves
-explicit scripts when internationalization is unavailable. See the Foundation/Locale
-memo, U2 and U3.
-
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
-`Sources/FoundationEssentials/Locale/Locale+Language.swift`, and
-`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.
-
-### `locale-system-languages`
-
-Use the full ordered product-localization list recorded on the pinned oracle.
-Construct language components directly from the language, script and region
-subtags in the recorded maximal identifiers. FoundationEssentials builds without
-the ICU-backed identifier initializer (Foundation/Locale memo, U6).
-
-Files changed: `Sources/FoundationEssentials/Locale/Locale+Language.swift`.
-
-### `locale-available-identifiers`
-
-Use the full available-identifier membership recorded by the simulator for
-Foundation/Locale (memo U17). Keep the Swift API’s set iteration, while Nashi’s
-NSLocale presents the same membership in ascending order.
-
-Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
-and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
-
-### `locale-available-identifier-order`
-
-Shuffle the complete shared identifier list per read. The simulator returned
-different orders on consecutive reads of both APIs (Foundation/Locale memo, U17).
-Nashi's NSLocale delegates to the same Swift API.
-
-Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
-and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
-
-### `locale-legacy-icu-language-aliases`
-
-Resolve legacy language subtags with the ICU data in
-`FoundationInternationalization/Locale/Locale+Components_ICU.swift`. The legacy
-conversion also prefers Bokmål for the Norwegian macrolanguage, as recorded by
-`canonical_aliases_and_scripts`. See the Foundation/Locale memo for the observed
-identifier and script forms.
-
-### `locale-legacy-regional-language-aliases`
-
-Apply the legacy Serbian, Moldavian, and Mandarin language alias behavior
-observed by `canonical_script_adding_aliases` (Foundation/Locale memo, U30).
-
-File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
-
-### `locale-legacy-script-defaults`
-
-Apply language defaults to legacy underscore script elision, with regional
-defaults for Chinese locale identifiers. Preserve explicit scripts where the
-legacy alias keeps them, and normalize the Serbian and Mandarin regional forms
-described by the Foundation/Locale memo, U32–U36.
-
-File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
-
-### `legacy-alias-script-elision`
-
-Apply default-script elision to the Serbian regional alias, Indonesian,
-and the observed Tagalog and Moldavian forms in the legacy canonicalizers
-(Foundation/Locale memo, U37).
-
-File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
-
-### `locale-corefoundation-canonicalizers-and-open-direction`
-
-Use the adapted CoreFoundation legacy canonicalizers for both identifier conversions.
-Import the open language direction enum from the same system module as the formatter enums.
-The language-components initializer still uses the ICU default-script lookup.
-
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
 `Sources/FoundationEssentials/Locale/Locale+Language.swift`,
+`Sources/FoundationEssentials/Locale/Locale.swift`,
+`Sources/FoundationEssentials/Locale/Locale_Cache.swift`,
 `Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`,
+`Sources/FoundationInternationalization/Locale/Locale_ICU.swift`,
 `Sources/_FoundationCShims/include/NashiFormatterTypes.h`, and
 `Sources/_FoundationCShims/include/_FoundationCShims.h`.
+
+Files added: `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
