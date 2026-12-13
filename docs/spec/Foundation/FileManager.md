@@ -299,7 +299,9 @@ inputs, and no probe or golden of this area supplies either:
 The first input is a source to be found, not a probe to be written. The second starts with
 a `harness/` item that gives the oracle host's `Info.plist` the declaration; only then can
 this area add a public and a holdout probe that compare a declared with an undeclared
-extension.
+extension. No line of `BACKLOG.md` on `main` at `a2bb7a4e9` asks for that `harness/` item
+(checked 2026-12-13), so another pass over this area alone cannot close either finding: the
+item has to be planned first.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
