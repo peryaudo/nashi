@@ -42,17 +42,30 @@ private let zeroArchiveFields = [
     "useEnhancedPrivacyMode"
 ]
 
-private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool)] = [
-    ("allowsExpensiveNetworkAccess", \.allowsExpensiveNetworkAccess, true),
-    ("allowsConstrainedNetworkAccess", \.allowsConstrainedNetworkAccess, true),
-    ("allowsUCA", \.allowsUltraConstrainedNetworkAccess, false),
-    ("assumesHTTP3Capable", \.assumesHTTP3Capable, false),
-    ("requiresDNSSECValidation", \.requiresDNSSECValidation, false),
-    ("allowsPersistentDNS", \.allowsPersistentDNS, false)
+private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool, Int64)] = [
+    ("allowsExpensiveNetworkAccess", \.allowsExpensiveNetworkAccess, true, 2),
+    ("allowsConstrainedNetworkAccess", \.allowsConstrainedNetworkAccess, true, 2),
+    ("allowsUCA", \.allowsUltraConstrainedNetworkAccess, false, 1),
+    ("assumesHTTP3Capable", \.assumesHTTP3Capable, false, 1),
+    ("requiresDNSSECValidation", \.requiresDNSSECValidation, false, 1),
+    ("allowsPersistentDNS", \.allowsPersistentDNS, false, 1)
 ]
 
+private let archiveHeaderPayloadKey = "__hhaa__"
+private let archiveHeaderPayloadPrefix = "\r\n\r\n"
+
+private enum RequestArchiveFlag {
+    static let cookiesDisabled: Int64 = 1 << 1
+    static let base: Int64 = 1 << 2
+    static let cellularDisabled: Int64 = 1 << 3
+    static let pipelining: Int64 = 1 << 6
+    static let explicitCachePolicy: Int64 = 1 << 7
+    static let explicitTimeout: Int64 = 1 << 8
+}
+
 private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArchiver) {
-    let hasHTTPProperties = state.httpMethod != "GET" || state.allHTTPHeaderFields != nil || state.httpBody != nil
+    let hasHTTPProperties = state.explicitHTTPMethod != nil || state.allHTTPHeaderFields != nil ||
+        state.httpBody != nil || state.httpShouldUsePipelining
     var numbers: [Int64: NSNumber] = [:]
     func number(_ value: Int64) -> NSNumber {
         if let existing = numbers[value] { return existing }
@@ -63,15 +76,18 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     coder.encode(number(2))
     coder.encode(number(9))
     coder.encode(number(hasHTTPProperties ? 22 : 16))
-    var flags: Int64 = 4
-    if !state.allowsCellularAccess { flags |= 1 << 3 }
-    if state.cachePolicy != .useProtocolCachePolicy { flags |= 1 << 7 }
-    if state.timeoutInterval != RequestState(url: nil).timeoutInterval { flags |= 1 << 8 }
+    var flags = RequestArchiveFlag.base
+    if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
+    if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
+    if state.httpShouldUsePipelining { flags |= RequestArchiveFlag.pipelining }
+    if state.hasExplicitCachePolicy { flags |= RequestArchiveFlag.explicitCachePolicy }
+    if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
     var properties: [Any?] = [
         number(1), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
-        number(1), number(flags), nil, nil, number(state.allowsCellularAccess ? 1 : 0),
-        number(0), number(0), number(0), number(0), number(0), number(-1)
+        number(state.httpShouldHandleCookies ? 1 : 0), number(flags), nil, nil, number(state.allowsCellularAccess ? 1 : 0),
+        number(0), number(0), number(0), number(0),
+        number(Int64(bitPattern: UInt64(state.networkServiceType.rawValue))), number(-1)
     ]
     if hasHTTPProperties {
         let headers = NSMutableDictionary()
@@ -81,7 +97,8 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
             arrays.setObject(NSArray(array: [value]), forKey: name as NSString)
         }
         let payload = BinaryPropertyListWriter.data(of: arrays)!
-        headers.setObject("\r\n\r\n" + payload.base64EncodedString(), forKey: "__hhaa__" as NSString)
+        headers.setObject(archiveHeaderPayloadPrefix + payload.base64EncodedString(),
+                          forKey: archiveHeaderPayloadKey as NSString)
         properties += [nil, number(2), state.httpMethod, headers, state.httpBody, nil]
     }
     if coder.requiresSecureCoding {
@@ -99,14 +116,9 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     }
     coder.encode(state.cookiePartitionIdentifier, forKey: "cookiePartitionIdentifier")
     coder.encode(Int64(bitPattern: UInt64(state.attribution.rawValue)), forKey: "attribution")
-    for (key, property, initial) in archiveFlags {
-        coder.encode(Int64(state[keyPath: property] == initial ? 0 : 1), forKey: key)
+    for (key, property, initial, nondefault) in archiveFlags {
+        coder.encode(state[keyPath: property] == initial ? 0 : nondefault, forKey: key)
     }
-    // Keep the target representation for properties whose wire positions are unobserved.
-    if state.networkServiceType != .default {
-        coder.encode(Int64(bitPattern: UInt64(state.networkServiceType.rawValue)), forKey: "NS.networkServiceType")
-    }
-    if !state.httpShouldHandleCookies { coder.encode(false, forKey: "NS.httpShouldHandleCookies") }
 }
 
 private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage? {
@@ -122,25 +134,38 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
     func number(_ index: Int) -> NSNumber? { read(index, [NSNumber.self]) as? NSNumber }
     guard let count = coder.decodeObject(of: NSNumber.self, forKey: "$2")?.intValue,
           count == 16 || count == 22,
-          let timeout = number(2), let policy = number(3), let cellular = number(9) else {
+          let timeout = number(2), let policy = number(3), let cookies = number(5),
+          let flags = number(6), let cellular = number(9), let service = number(14) else {
         return nil
     }
-    var state = RequestState(url: read(1, [NSURL.self]) as? URL)
-    state.timeoutInterval = timeout.doubleValue
-    state.cachePolicy = NSURLRequest.CachePolicy(rawValue: UInt(truncatingIfNeeded: policy.int64Value))!
+    var state = RequestState(
+        url: read(1, [NSURL.self]) as? URL,
+        cachePolicy: NSURLRequest.CachePolicy(rawValue: UInt(truncatingIfNeeded: policy.int64Value))!,
+        timeoutInterval: timeout.doubleValue,
+        hasExplicitCachePolicy: flags.int64Value & RequestArchiveFlag.explicitCachePolicy != 0,
+        hasExplicitTimeout: flags.int64Value & RequestArchiveFlag.explicitTimeout != 0
+    )
+    // U28: pipelining reads back as false even when its archive flag is set.
+    state.httpShouldHandleCookies = cookies.boolValue
+    state.networkServiceType = NSURLRequest.NetworkServiceType(rawValue: UInt(truncatingIfNeeded: service.int64Value))!
     state.mainDocumentURL = read(4, [NSURL.self]) as? URL
     state.allowsCellularAccess = cellular.boolValue
     if count == 22 {
-        if let method = read(18, [NSString.self]) as? String { state.httpMethod = method }
+        if let method = read(18, [NSString.self]) as? String { state.explicitHTTPMethod = method }
         if var headers = read(19, [NSDictionary.self, NSString.self]) as? [String: String] {
-            headers.removeValue(forKey: "__hhaa__")
+            if let payload = headers.removeValue(forKey: archiveHeaderPayloadKey),
+               payload.hasPrefix(archiveHeaderPayloadPrefix),
+               let bytes = Data(base64Encoded: String(payload.dropFirst(archiveHeaderPayloadPrefix.count))),
+               let arrays = try? PropertyListSerialization.propertyList(from: bytes, format: nil) as? [String: [String]] {
+                headers[archiveHeaderPayloadKey] = arrays[archiveHeaderPayloadKey]?.joined(separator: ",")
+            }
             state.mergeHeaders(headers)
         }
         state.httpBody = read(20, [NSData.self]) as? Data
     }
     state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
     state.attribution = NSURLRequest.Attribution(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution")))!
-    for (key, property, initial) in archiveFlags {
+    for (key, property, initial, _) in archiveFlags {
         state[keyPath: property] = (coder.decodeInt64(forKey: key) == 0) == initial
     }
     if coder.containsValue(forKey: "NS.networkServiceType") {
@@ -200,7 +225,7 @@ internal func decodeRequestState(_ coder: NSCoder) -> AnyObject? {
         state.attribution = NSURLRequest.Attribution(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "NS.attribution")))!
     }
     if let method = coder.decodeObject(of: NSString.self, forKey: "NS.httpMethod") {
-        state.httpMethod = method as String
+        state.explicitHTTPMethod = method as String
     }
     state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "NS.cookiePartitionIdentifier") as String?
     let headerClasses: [AnyClass] = [NSDictionary.self, NSString.self]

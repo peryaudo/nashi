@@ -182,7 +182,7 @@ internal func requestMethod(_ request: NSURLRequest) -> NSString {
 
 @_cdecl("_NashiSetRequestMethod")
 internal func setRequestMethod(_ request: NSURLRequest, _ method: NSString?) {
-    request.requestStorage.value.httpMethod = (method as String?).map { $0.uppercased() } ?? "GET"
+    request.requestStorage.value.setHTTPMethod(method as String?)
 }
 
 @_cdecl("_NashiRequestsMatch")

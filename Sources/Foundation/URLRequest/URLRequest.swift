@@ -113,7 +113,7 @@ public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
 
     public var httpMethod: String? {
         get { state.httpMethod }
-        set { state.httpMethod = newValue?.uppercased() ?? "GET" }
+        set { state.setHTTPMethod(newValue) }
     }
 
     public func value(forHTTPHeaderField field: String) -> String? {

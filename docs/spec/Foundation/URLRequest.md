@@ -205,7 +205,9 @@ The overlay's storage and forwarding details are historical implementation detai
   overlay also included pipelining as a twelfth child. The target follows the iOS 26.2
   child list (`mirror_display_style`, `mirror_labels`, `mirror_child_values_default`).
 - U28–U30. The `coding_round_trip_*` probes preserve tested properties except
-  pipelining. The relative URL reads back absolute and empty data remains present.
+  pipelining, which reads back false after archiving true
+  (`coding_round_trip_httpShouldUsePipelining`). The relative URL reads back
+  absolute and empty data remains present.
   The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
   returns nil without throwing (`coding_root_is_string`).
 - U32. The archive probes for both mutable and immutable requests distinguish the two
@@ -230,18 +232,37 @@ The overlay's storage and forwarding details are historical implementation detai
   fields, while secure archives use `__nsurlrequest_proto_prop_obj_0` onward.
   Every sampled secure archive also has a null `__nsurlrequest_proto_props`
   field, including those with an HTTP section.
-  The URL, timeout, cache policy and cellular access occupy corresponding
-  positions. Changing the timeout, policy or cellular access also changes a
-  shared numeric field, consistent with flag bits 8, 7 and 3 respectively in
-  the sampled requests. Method, headers and body each cause an HTTP section
-  to appear. That section stores the method, a mutable header dictionary and
-  the optional body. The header dictionary has a `__hhaa__` string containing
-  CRLF twice followed by base64 binary property-list data. The sampled payloads
-  decode to an empty dictionary or a dictionary from the header name to an array
-  of values. `coding_archive_keys_nonsecure` records one top key, 19 table entries,
+  Using zero-based indices after the prefix, URL, timeout, cache policy, main
+  document URL, cookie handling, cellular access and network service type occupy
+  positions 1, 2, 3, 4, 5, 9 and 14 respectively. See the matching
+  `coding_archive_fields_*` probes, including `networkServiceType_background`
+  and `networkServiceType_voip` suffixes. The sampled values at position 6
+  have bits 1, 3 and 6 set when cookies are disabled, cellular access is
+  disabled and pipelining is enabled, respectively. Bits 7 and 8 distinguish
+  an explicitly assigned cache policy or timeout even when the assigned value
+  is the default (`coding_archive_fields_cachePolicy_explicit_default` and
+  `coding_archive_fields_timeout_explicit_default`).
+  Setting a method explicitly, including GET, or adding headers, setting a
+  body or enabling pipelining makes an HTTP section appear. See
+  `coding_archive_fields_method_explicit_get`, `coding_archive_fields_headers_empty_assign`,
+  `coding_archive_fields_body_empty` and `coding_archive_fields_pipelining`.
+  The section stores the method, a mutable header dictionary and the optional
+  body. The dictionary's `__hhaa__` key holds CRLF twice followed by a base64
+  binary property list. In the sampled payloads each header maps to a
+  single-element array containing its stored value, including an empty string
+  or an already comma-joined value. A header named `__hhaa__` appears in the
+  payload under that name (`coding_archive_fields_headers_hhaa_name`).
+  The target reads that header back from the payload.
+  The named access fields for expensive and constrained networks change
+  from 0 to 2 when disabled (`coding_archive_fields_expensive_off`,
+  `coding_archive_fields_constrained_off`). The sampled HTTP/3 and persistent
+  DNS fields change from 0 to 1 when enabled (`coding_archive_fields_http3`,
+  `coding_archive_fields_persistentDNS`). User attribution and the cookie
+  partition are stored in named fields (`coding_archive_fields_attribution_user`,
+  `coding_archive_fields_cookiePartition`).
+  `coding_archive_keys_nonsecure` records one top key, 19 table entries,
   and class records for NSMutableURLRequest, NSMutableDictionary and NSURL.
-  The target applies the sampled layouts and retains decoding for its earlier
-  named-key archives.
+  The target reads its earlier named-key archives as well.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
@@ -251,12 +272,12 @@ The overlay's storage and forwarding details are historical implementation detai
 - Assign a relative URL with a base to an existing mutable reference and record its
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- Archive probes `coding_archive_fields_<property>` now cover each access flag, attribution,
-  network service type, cookie handling, cookie partition, main document URL, pipelining,
-  explicit default timeout, policy and method, empty and repeated header values, a header
-  named `__hhaa__`, and an empty body. Their goldens come from the oracle; until then the
-  wire fields for those properties stay unresolved and the target uses its own fields.
+- Compare archive fields for omitted cache policy and timeout against explicitly
+  supplying their default values to each initializer. The target marks nondefault
+  initializer values as explicit and always marks property assignments as explicit.
+- Inspect archive fields with ultra-constrained access or DNSSEC validation
+  enabled. Inspect flags after assigning pipelining false and after resetting
+  the method to nil.
 - Cross-decode simulator and target archives for mutable and immutable requests
-  in both coding modes to verify wire compatibility. A probe cannot embed simulator archive
-  bytes without copying oracle output into source, so this waits for the golden fields.
+  in both coding modes to verify wire compatibility.
 - Body-stream behavior waits for `InputStream` support (Scope).

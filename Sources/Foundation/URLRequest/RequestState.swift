@@ -6,8 +6,14 @@ import FoundationEssentials
 // Defaults, header operations, and comparison follow the observations in URLRequest.md.
 internal struct RequestState: Sendable {
     var url: URL? = nil
-    var cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy
-    var timeoutInterval: TimeInterval = 60
+    private(set) var hasExplicitCachePolicy = false
+    private(set) var hasExplicitTimeout = false
+    var cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy {
+        didSet { hasExplicitCachePolicy = true }
+    }
+    var timeoutInterval: TimeInterval = 60 {
+        didSet { hasExplicitTimeout = true }
+    }
     var mainDocumentURL: URL? = nil
     var networkServiceType: NSURLRequest.NetworkServiceType = .default
     var allowsCellularAccess: Bool = true
@@ -23,7 +29,12 @@ internal struct RequestState: Sendable {
     var httpBody: Data? = nil
     var httpShouldHandleCookies: Bool = true
     var httpShouldUsePipelining: Bool = false
-    var httpMethod = "GET"
+    var explicitHTTPMethod: String?
+    var httpMethod: String { explicitHTTPMethod ?? "GET" }
+
+    mutating func setHTTPMethod(_ method: String?) {
+        explicitHTTPMethod = method?.uppercased()
+    }
 
     func value(for field: String) -> String? {
         guard let key = headerKey(for: field) else { return nil }
@@ -85,10 +96,13 @@ internal struct RequestState: Sendable {
         hasher.combine(cachePolicy)
     }
 
-    init(url: URL?, cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60) {
+    init(url: URL?, cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60,
+         hasExplicitCachePolicy: Bool? = nil, hasExplicitTimeout: Bool? = nil) {
         self.url = url?.absoluteURL
         self.cachePolicy = cachePolicy
         self.timeoutInterval = timeoutInterval
+        self.hasExplicitCachePolicy = hasExplicitCachePolicy ?? (cachePolicy != .useProtocolCachePolicy)
+        self.hasExplicitTimeout = hasExplicitTimeout ?? (timeoutInterval != 60)
     }
 }
 
