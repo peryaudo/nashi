@@ -10,12 +10,11 @@ No archiver and no key-value coding is named: `init(coder:)` and the two coding 
 entries with compile probes, and their behaviour is `Foundation/NSCoding`'s; the key-value coding
 and observing members the pages list are not entries of this area.
 
-Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
-is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. The oracle run of this area
-has happened and its answers are in "Oracle answers" below; the items above keep their open alternatives as written there, and the answers decide. Where it names what the oracle found for
-`Foundation/NSSet`, `Foundation/NSArray` or `Foundation/NSIndexSet`, it says so, and that is a
-fact about those classes only; here it is a reason to keep a case apart, not an answer.
+"Documented behavior" summarizes the cited sources and flags differences observed on the
+simulator. "Unspecified" gives the simulator results for questions left open by the sources.
+Each item cites public probes. "Oracle answers" lists their individual records by item prefix
+and identifies calls that ended the process or failed to compile. Observations about
+`Foundation/NSSet`, `Foundation/NSArray` and `Foundation/NSIndexSet` apply only to those classes.
 
 The area is listed in `conformance/TARGET_AREAS.txt`. The classes are implemented in
 `Sources/Foundation/Set/NSOrderedSet.swift`, with Objective-C enumeration and description
@@ -134,11 +133,10 @@ themselves are the probe author's stage.
   `underestimatedCount`. No member is marked deprecated.
 - The initializers of `NSOrderedSet` reached through `NSMutableOrderedSet`
   (`NSMutableOrderedSet(array:)`, `(object:)`, `(set:)`, `(orderedSet:)`, `(objects:)`, a literal
-  typed as the mutable class) add no entry; whether they build is K3 and what class they answer
-  is C10.
-- The two `init(objects:count:)` of `NSOrderedSet` differ only in the optionality of the pointer;
-  both are entries as the pages give them. Whether a call with a non-optional pointer builds or
-  is ambiguous is K2, and the compiler's answer corrects the entries.
+  typed as the mutable class) add no entry. K3 confirms that they compile and C10 records
+  the mutability checks.
+- The two `init(objects:count:)` declarations on `NSOrderedSet` differ in pointer optionality.
+  K2 confirms that both call sites compile without ambiguity.
 - Parameters of type `IndexSet` and `Set<AnyHashable>` are kept as the pages spell them. A probe
   passes an `NSIndexSet` or an `NSSet` there only through a cast, as K8 asks.
 - [MOS] lists `Sendable` and `SendableMetatype` for `NSMutableOrderedSet`, and [OS] lists
@@ -351,10 +349,12 @@ statement about Apple's behavior.
   reads them for indexes 0 up to `count - 1`, except where the item is about another way of
   reading them.
 - **Members.** Where order is recorded, members are short ASCII strings (`"a"`, `"b"`, ...) or
-  small integers, placed by the probe in a fixed order; a set made from a Swift `Set` is recorded
-  only sorted, since a Swift set's order follows its per-process hash seed.
-- **`NSNotFound`** is recorded as the `Bool` "is `NSNotFound`" next to the number.
-- **Hash values** are recorded as equalities between two hashes, never as numbers.
+  small integers, placed by the probe in a fixed order. For Swift sets the probes sort the
+  result or compare it to the same argument's iteration order within the run
+  (`c6_set_order_matches_for_in`, `w1_unionset_order`).
+- **`NSNotFound`** is often recorded as a Boolean alongside the index.
+- **Hash values** are compared for equality in V5. `v5_hash_by_size` also records the numeric
+  hash for three sizes.
 - **Identity** is observed with `===` on two `AnyObject`s that are both alive at that point; every
   object whose identity matters is kept in a constant to the end of the probe. Where an item asks
   which of two equal objects the set holds, the two are `NSMutableString`s of the same text, or
@@ -368,9 +368,9 @@ statement about Apple's behavior.
 - **Class and mutability** of a result are recorded only through `isKind(of:)` or `is` with
   `NSOrderedSet`, `NSMutableOrderedSet`, `NSArray`, `NSMutableArray`, `NSSet` or `NSMutableSet`,
   never through `type(of:)` or a class name, which can give private class names.
-- **Blocks.** Calls of a block are counted, and the indexes it gets are appended to a local array
-  in the order of the calls; with `.concurrent` the probe guards the array with an `NSLock` and
-  records only the count and the sorted contents, never the order or the thread.
+- **Blocks.** Sequential probes can record the order of calls. Concurrent probes check a
+  passing index (`s7_concurrent_index`), or count calls and collect indexes with synchronization
+  (`s7_concurrent_indexes`, `e2_enumerate_concurrent`). They do not depend on scheduling.
 - **Comparators** compare the members as the probe's strings or numbers; a comparator that makes
   distinct members compare equal (for stability and the binary-search options) compares by a
   derived key the probe states, such as an integer divided by 10.
@@ -384,164 +384,160 @@ statement about Apple's behavior.
   digits replaced by `0x?`; nothing else is rewritten.
 - **Locales** are passed explicitly (`Locale(identifier: "en_US_POSIX")`, `"de_DE"`, or `nil`);
   nothing depends on the user's locale.
-- **May end the process.** Items so marked can raise an Objective-C exception, which Swift cannot
-  catch, or trap. Each such call is alone in its probe, made after every other value of its case
-  has been recorded. If it ends the process, the memo records only that the process ended, the
-  precondition and the bounding probes, never the text of the failure. The calls that the pages
-  say raise are not made at all ("Not probed").
+- **Process termination.** Each potentially fatal call ran in isolation. "Ended the process"
+  records the inputs, the precondition and nearby valid cases. "Not probed" lists the
+  documented exceptions omitted from the run.
 - **Building on Linux.** A baseline probe is built on Linux against the toolchain's Foundation.
   Members that module may lack or spell differently are found by building, not from this memo.
 - An item is a group for reference, not one behavior. Each case an item lists (one input, one
   member on one kind of receiver) is a behavior with an answer of its own, and a probe of its own.
 
-## Unspecified: confirm with a probe
+## Unspecified behavior resolved by public probes
 
 ### K: what the compiler decides
 
-- K1. Whether `NSOrderedSet()` and `NSMutableOrderedSet()` build; each is a compile probe of its
-  own.
-- K2. Whether `NSOrderedSet(objects: p, count: 2)` builds with `p` an
-  `UnsafePointer<AnyObject>` (answers: builds, refused as ambiguous between the two entries), and
-  with `p` an `UnsafePointer<AnyObject>?`; each alone. The same for `NSMutableOrderedSet` with a
-  non-optional pointer.
-- K3. Whether `NSMutableOrderedSet(array: ["a"])`, `(object: "a")`, `(set: ["a"])`,
-  `(orderedSet: o)`, `(objects: "a", "b")` and `let m: NSMutableOrderedSet = ["a", "b"]` build;
-  each alone.
-- K4. Whether `NSMutableOrderedSet` and `NSOrderedSet` satisfy a requirement of `Sendable` (a
-  generic function constrained to it); each alone, and `SendableMetatype` for the metatype of
-  each alone.
-- K5. Whether `m[0] = "x"` builds for `m: NSMutableOrderedSet` (the setter of the mutable
-  subscript). The same assignment on an `NSOrderedSet` is not written: a refusal there would stop
-  the whole build.
-- K6. Whether the default options can be left out, and what the shortened spellings call:
-  `s.index(ofObjectPassingTest: b)` matches both `index(ofObjectPassingTest:)` and
-  `index(_:ofObjectPassingTest:)` with its options left out (answers: builds, refused as
-  ambiguous); the same for `s.indexes(ofObjectsPassingTest: b)` against
-  `indexes(options:ofObjectsPassingTest:)`; and whether `s.enumerateObjects(at: [0]) { _, _, _ in
-  }`, `s.sortedArray(usingComparator: c)`, `m.sort(usingComparator: c)`,
-  `m.sortRange(r, usingComparator: c)` and `s.index(of: x, inSortedRange: r, usingComparator: c)`
-  build. Each spelling alone.
-- K7. Whether `for x in s` gives elements of type `Any` (a probe that assigns the element to an
-  `Any` and casts it builds), and whether `s.map { $0 }` builds.
-- K8. Whether an `NSSet` passes where `Set<AnyHashable>` is the parameter (`s.isSubset(of: ns)`,
-  `m.unionSet(ns)`) only through `as! Set<AnyHashable>` or also through `as`; whether an
-  `NSIndexSet` passes where `IndexSet` is the parameter through `as IndexSet`; whether array and
-  set literals pass there. Each spelling alone; the uncast spellings are not written when a
-  sibling area's oracle refused them (`Foundation/NSSet` K10, `Foundation/NSIndexSet` K4).
-- K9. Whether `s == t` builds for two `NSOrderedSet`s and for an `NSOrderedSet` and an
-  `NSMutableOrderedSet`, and whether `Set<NSOrderedSet>` and `AnyHashable(s)` build.
+- K1. Both empty initializers compile (`k1_init_immutable`, `k1_init_mutable`).
+- K2. `init(objects:count:)` accepts a nonoptional `UnsafePointer<AnyObject>` on both classes
+  (`k2_objects_count_nonoptional_immutable`, `k2_objects_count_nonoptional_mutable`) and an
+  optional pointer on `NSOrderedSet` (`k2_objects_count_optional_immutable`).
+- K3. The mutable class accepts array, single object, variadic, ordered set and set initializers
+  (`k3_mutable_init_array`, `k3_mutable_init_object`, `k3_mutable_init_objects`,
+  `k3_mutable_init_orderedset`, `k3_mutable_init_set`) and a literal (`k3_mutable_literal`).
+- K4. Both classes satisfy `SendableMetatype` (`k4_sendablemetatype_immutable`,
+  `compile_NSMutableOrderedSet_conforms_sendablemetatype`). The compiler refused both
+  `Sendable` requirements (see "Refused by the oracle's build").
+- K5. Assignment through a mutable subscript compiles (`k5_mutable_subscript_setter`).
+- K6. The short predicate searches compile (`k6_index_ofobjectpassingtest_short`,
+  `k6_indexes_ofobjectspassingtest_short`). Options can be omitted for indexed enumeration,
+  binary search, sorted arrays and both mutable sorts (`k6_enumerate_at_default_options`,
+  `k6_index_of_default_options`, `k6_sortedarray_default_options`, `k6_sort_default_options`,
+  `k6_sortrange_default_options`).
+- K7. Assigning a loop element to `Any` and mapping the identity function compile
+  (`k7_for_in_element_any`, `k7_map_identity`).
+- K8. Forced casts of `NSSet` to `Set<AnyHashable>` work for subset and union
+  (`k8_nsset_forced_cast_issubset`, `k8_nsset_forced_cast_unionset`). The subset call using
+  `as` was refused (see below). `NSIndexSet as IndexSet` compiles (`k8_nsindexset_as_cast`),
+  as do literals for the three calls (`k8_array_literal_indexset`, `k8_array_literal_issubset`,
+  `k8_array_literal_unionset`).
+- K9. Equality compiles for two immutable sets and for mixed mutability
+  (`k9_equal_two_immutable`, `k9_equal_immutable_mutable`). So do `Set<NSOrderedSet>` and
+  `AnyHashable(s)` (`k9_swift_set_of_ordered_sets`, `k9_anyhashable`).
 - K10. With a subclass providing `count`, `object(at:)` and `index(of:)` for `p, q, r`,
   the endpoints are `p` and `r`, membership succeeds for `q` and fails for `z`, and the array
   contains all three in order (`k10_subclass_primitives`).
 
 ### C: creating
 
-- C1. `NSOrderedSet()` and `NSMutableOrderedSet()`: `count`, whether `firstObject` and
-  `lastObject` are `nil`, and `isKind(of: NSMutableOrderedSet.self)`.
-- C2. `init(array:)` with `["a", "b", "a", "c"]`: the members in order. Answers: `a, b, c` (the
-  first occurrence kept in its place) or `b, a, c` (the last). With two `NSMutableString`s of the
-  text `"x"` placed first and second: which one the set holds (first, second). With `[]`:
-  `count`.
-- C3. `init(array:copyItems:)` with two instances of the probe's copying class and `true`: the
-  number of `copy(with:)` calls on each, and whether each member `===` the original; with
-  `false`: the same counts (expected zero) and identities. With an array holding one instance
-  twice and `true`: the number of calls (one per element or one per distinct member).
-- C4. `init(array:range:copyItems:)` with `["a", "b", "c", "d"]` and the ranges (1, 2), (0, 4),
-  (2, 0), (4, 0): the members. With (3, 2), whose end is past the array, alone, "may end the
-  process": the process ends, or the members show what was taken.
-- C5. `init(orderedSet:)` of a mutable set holding `a, b`, after which the source gets
-  `add("c")`: the new set's count (2 or 3); whether the new set `===` its source when the source
-  is an immutable set. `init(orderedSet:copyItems:)` as C3. `init(orderedSet:range:copyItems:)`
-  with the ranges of C4 on `a, b, c, d`, the past-the-end range alone as there.
-- C6. `init(set:)` of the Swift set `["a", "b", "c"]`: `count` and the members sorted. Whether
-  the order of the result equals the order in which the same set's `for`-`in` gives its members
-  (one `Bool`). `init(set:copyItems:)` with a set of two instances of the probe's copying class
-  and `true`: the number of `copy(with:)` calls.
-- C7. `init(objects: "a", "b", "a")` and the literal `["a", "b", "a"] as NSOrderedSet`: the
-  members in order, against those of `init(array:)` with the same array ([Ov]: equal); the
-  literal `[]`: `count`.
-- C8. `init(objects:count:)` with a pointer to `"a", "b", "a"` and counts 3, 2, 0: the members;
-  with a `nil` pointer and count 0 (the optional overload, if K2 builds): `count`.
-- C9. `NSMutableOrderedSet(capacity:)` with 0, 10 and 100 000: `count`, and whether `add(_:)` of
-  three objects then gives three members. With -1, alone, "may end the process": the process
-  ends, or `count` is 0.
-- C10. The inherited initializers on the mutable class, if K3 builds: `isKind(of:
-  NSMutableOrderedSet.self)`, and whether `add("z")` then shows `z` as the last member.
-- C11. Members equal across types: `init(array:)` with `[1, 1.0, true]` as `NSNumber`s (passed as
-  `Any`): `count` (1, 2 or 3) and which of them is kept; with `["1", 1]`: `count`.
+- C1. Both empty initializers give count zero and nil endpoints. Only the mutable instance
+  passes the mutable class check (`c1_immutable_empty`, `c1_mutable_empty`).
+- C2. `a, b, a, c` gives `a, b, c` (`c2_array_duplicates`). Of two equal mutable strings the
+  first is retained (`c2_array_which_object_kept`). Empty input gives zero (`c2_array_empty`).
+- C3. With `copyItems: true` each of two instances is copied once and the two stored objects
+  differ from the originals. With `false` neither is copied and both identities are preserved
+  (`c3_array_copyitems_true`, `c3_array_copyitems_false`). One instance supplied twice is
+  copied twice and yields one member (`c3_array_copyitems_dup_instance`).
+- C4. Range (1, 2) selects `b, c` from `a, b, c, d` and only those positions receive copy calls
+  (`c4_array_range_1_2`, `c4_array_range_with_copy`). Both (2, 0) and (4, 0) are empty
+  (`c4_array_range_2_0`, `c4_array_range_4_0`). See "Ended the process" for (3, 2).
+- C5. `init(orderedSet:)` creates a distinct object from an immutable source and the result
+  still has two members after a mutable source gains a third (`c5_orderedset_immutable_identity`,
+  `c5_orderedset_source_changes_later`). Copy counts and identities follow C3 for two distinct
+  instances (`c5_orderedset_copyitems_true`, `c5_orderedset_copyitems_false`). The ranges
+  in C4 give the same members (`c5_orderedset_range_1_2`, `c5_orderedset_range_2_0`,
+  `c5_orderedset_range_4_0`). Range (3, 2) ended the process.
+- C6. The Swift set of `a, b, c` gives three members sorting to `a, b, c`
+  (`c6_set_count_and_sorted`). For five strings the order matches Swift set iteration
+  (`c6_set_order_matches_for_in`). Two instances receive one copy call each with the flag on
+  and zero with it off (`c6_set_copyitems_true`, `c6_set_copyitems_false`).
+- C7. The variadic initializer and literal both give `a, b` from `a, b, a`, matching array
+  initialization (`c7_objects_variadic`, `c7_literal`). The empty literal has count zero
+  (`c7_literal_empty`).
+- C8. For the buffer `a, b, a`, counts 2 and 3 both yield `a, b` (`c8_objects_count_2`,
+  `c8_objects_count_3`). Count zero works with the buffer or a nil pointer
+  (`c8_objects_count_0`, `c8_objects_count_nil_pointer`).
+- C9. Capacities 0, 10 and 100000 give count zero initially and three after three additions
+  (`c9_capacity_0`, `c9_capacity_10`, `c9_capacity_100000`). Negative capacity ended the process.
+- C10. The inherited initializers produce mutable instances with `z` last after adding it
+  (`c10_mutable_class_init_array`, `c10_mutable_class_init_object`, `c10_mutable_class_init_objects`,
+  `c10_mutable_class_init_orderedset`, `c10_mutable_class_init_set`).
+- C11. Of the `NSNumber` objects for 1, 1.0 and true, only the first remains
+  (`c11_numbers_equal_across_types`). The string `"1"` and number 1 give two members
+  (`c11_string_and_number`).
 
 ### Q: querying
 
-- Q1. On `a, b, c`: `count`; `contains(_:)` with `"b"`, with an `NSMutableString` of `"b"`, with
-  `"z"`, with the number 1; on the empty set with `"a"`.
-- Q2. `index(of:)` on `a, b, c` with `"c"`, with an `NSMutableString` of `"c"`, with `"z"`
-  (`NSNotFound` expected by D12); on the empty set.
-- Q3. `firstObject` and `lastObject` of `a, b, c` and of a one-member set (whether both `===` the
-  member); of the empty set (`nil` or not).
-- Q4. `object(at:)` and the subscript at 0 and at `count - 1` of `a, b, c`: the members, and
-  whether the two members `===` each other.
-- Q5. `objects(at:)` on `a, b, c, d` with `[2, 0]`, with `[]`, with `[0, 1, 2, 3]`: the arrays.
-- Q6. A member changed after it was added: an `NSMutableString` `"a"` in `NSOrderedSet(array:
-  [m, "b"])`, then `m.append("x")`: `contains("ax")`, `contains("a")`, `index(of: "ax")` (each
-  with "is `NSNotFound`"). The answers depend on how the set finds members, which no page says.
+- Q1. On `a, b, c` the count is 3 and an equal mutable string finds `b`. A number and a
+  missing string fail membership (`q1_count`, `q1_contains_equal_mutable_string`,
+  `q1_contains_number_in_strings`, `q1_contains_absent`).
+- Q2. Both `c` and an equal mutable string give index 2 (`q2_index_of_member`,
+  `q2_index_of_equal_mutable_string`). A miss gives `NSNotFound`, including on an empty set
+  (`q2_index_of_absent`, `q2_index_of_in_empty`).
+- Q3. The endpoints are `a` and `c` for three members, both the member itself for one, and
+  both nil for zero (`q3_first_last_three`, `q3_first_last_one_identity`, `q3_first_last_empty`).
+- Q4. `object(at:)` and subscripting both give `a` and `c` at the ends of `a, b, c`
+  (`q4_object_at_ends`, `q4_subscript_ends`). Both return the same object at index 1 of a
+  two-member set (`q4_object_at_identity`).
+- Q5. Indexes supplied as [2, 0] give `a, c` in ascending index order. Empty and full selections
+  give an empty array and `a, b, c, d` (`q5_objects_at_reversed_pair`, `q5_objects_at_empty`,
+  `q5_objects_at_all`).
+- Q6. After appending `x` to a mutable string member `a` in `a, b`, neither `a` nor `ax`
+  passes membership, and `index(of: "ax")` gives `NSNotFound` (`q6_mutated_member_contains_old_text`,
+  `q6_mutated_member_contains_new_text`, `q6_mutated_member_index_of_new_text`).
 
 ### B: binary search
 
-- B1. `index(of:inSortedRange:options:usingComparator:)` on the numbers 1, 3, 5, 7 over (0, 4)
-  with numeric order: the object 5 with no options; 4 with no options (`NSNotFound` expected by
-  D16); 4, 0 and 8 with `.insertionIndex` (2, 0 and 4 expected by D16).
-- B2. On the numbers 11, 12, 13, 21 with a comparator by the tens digit (11, 12 and 13 compare
-  equal): the object 12 with no options, with `.firstEqual`, with `.lastEqual`, with
-  `[.insertionIndex, .firstEqual]`, with `[.insertionIndex, .lastEqual]`, with `.insertionIndex`
-  alone. The open answers are which of 0, 1, 2 (or 3) each gives.
-- B3. Ranges inside the set: (1, 2) and (2, 0) on 1, 3, 5, 7 with the objects 3, 5 and 7, with
-  and without `.insertionIndex`; on the empty set with (0, 0).
-- B4. `[.firstEqual, .lastEqual]` together, alone, "may end the process": the process ends, or the
-  index shows which option won.
+- B1. Searching `1, 3, 5, 7` finds 5 at index 2 and returns `NSNotFound` for 4
+  (`b1_hit_5`, `b1_miss_4`). Insertion indexes for 0, 4 and 8 are 0, 2 and 4
+  (`b1_insertion_0`, `b1_insertion_4`, `b1_insertion_8`).
+- B2. Searching `11, 12, 13, 21` for 12 by tens gives 2 with no options or insertion alone
+  (`b2_tens_no_options`, `b2_tens_insertion_only`). First equal gives 0 either way
+  (`b2_tens_first_equal`, `b2_tens_insertion_first`). Last equal gives 2 for lookup and 3
+  for insertion (`b2_tens_last_equal`, `b2_tens_insertion_last`, D16).
+- B3. In range (1, 2) of B1, 3 and 5 retain indexes 1 and 2. Searching for 7 misses and
+  insertion gives 3 (`b3_range_1_2_find_3`, `b3_range_1_2_find_5`, `b3_range_1_2_find_7`,
+  `b3_range_1_2_insertion_7`). Empty ranges miss and give their start for insertion
+  (`b3_range_2_0_find_5`, `b3_range_2_0_insertion_5`, `b3_empty_set`, `b3_empty_set_insertion`).
+- B4. Combining both equality options ended the process. The individual options work in B2.
 
 ### S: block searches
 
-- S1. `index(ofObjectPassingTest:)` on `a, b, c, d` with a block that passes `"c"`: the index;
-  with one that passes nothing (`NSNotFound` expected by D19); on the empty set: the result and
-  whether the block was called.
-- S2. The indexes the block sees, in order, for `index(_:ofObjectPassingTest:)` with no options
-  and with `.reverse`, on `a, b, c, d` with a block that passes nothing; and the index it answers
-  with `.reverse` for a block that passes `"b"` and `"c"` (2, the first met in reverse, or 1).
-- S3. The stop flag, on `a, b, c, d`: a block that sets it at index 1 and answers `false` there
-  (the result, `NSNotFound` or otherwise, and the number of calls); one that sets it at index 1
-  and answers `true` there (the result).
-- S4. `index(ofObjectAt:options:passingTest:)` on `a, b, c, d` with the indexes `[1, 3]`: the
-  indexes the block gets (the positions in the ordered set, 1 and 3, or the positions in the index
-  set, 0 and 1), the result for a block that passes `"d"`, and the order with `.reverse`. With
-  `[]`: the result and the number of calls.
-- S5. `indexes(ofObjectsPassingTest:)` on `a, b, c, d` with a block that passes `"b"` and `"d"`:
-  the indexes; with one that passes nothing: the count of the result (an empty `IndexSet`, or
-  something that shows `NSNotFound`). `indexes(options:ofObjectsPassingTest:)` with `.reverse` and
-  the same two blocks: the indexes (both passing ones, or only the last as its page says).
-  `indexes(ofObjectsAt:options:passingTest:)` with `[0, 1, 3]` and the first block: the indexes.
-- S6. The stop flag in an `indexes` search: set at index 1 after passing it, on `a, b, c, d` with
-  a block that passes everything: the indexes (whether index 1 is in the result).
-- S7. `.concurrent` with `index(_:ofObjectPassingTest:)` and
-  `indexes(options:ofObjectsPassingTest:)` on 0..<100 as numbers with a block that passes the
-  multiples of 3: the number of calls, and for the `indexes` form the sorted result; only these
-  are recorded.
-- S8. The `at:` forms with an index set reaching past the set (`[1, 10]` on four members), each
-  alone, "may end the process": the process ends, or the calls show which indexes were visited.
+- S1. On `a, b, c, d`, finding `c` takes three calls and gives 2. A miss takes four calls.
+  Empty input takes none. Both misses give `NSNotFound` (`s1_found_c`, `s1_none_pass`,
+  `s1_empty_set`).
+- S2. The block visits indexes 0 through 3 forward and 3 through 0 in reverse
+  (`s2_seen_forward`, `s2_seen_reverse`). When `b` and `c` pass, the first match is 1 forward
+  and 2 in reverse (`s2_forward_two_pass`, `s2_reverse_two_pass`).
+- S3. Setting stop at index 1 ends the search after two calls. Returning true there gives 1,
+  returning false gives `NSNotFound` (`s3_stop_and_true`, `s3_stop_and_false`).
+- S4. Selecting [1, 3] visits those original indexes, or [3, 1] in reverse. Matching `d`
+  gives 3 (`s4_at_1_3_none`, `s4_at_1_3_reverse`, `s4_at_1_3_pass_d`). An empty selection
+  makes no calls and gives `NSNotFound` (`s4_at_empty`).
+- S5. Matching `b` and `d` gives [1, 3] in either direction and when selecting [0, 1, 3]
+  (`s5_indexes_b_and_d`, `s5_indexes_reverse_b_and_d`, `s5_indexes_at_0_1_3`). A miss gives
+  an empty index set in both directions (`s5_indexes_none`, `s5_indexes_reverse_none`, D20).
+- S6. Passing everything and setting stop at 1 includes that match, giving [0, 1]
+  (`s6_indexes_stop_after_pass`).
+- S7. With `.concurrent` over `0..<100`, the single result satisfies the predicate for a
+  positive multiple of three (`s7_concurrent_index`). Searching for all multiples including
+  zero makes 100 calls and returns 0, 3, …, 99 (`s7_concurrent_indexes`).
+- S8. All three indexed forms visit [1, 3] on four members (`s8_enumerate_at_last`,
+  `s8_index_at_last`, `s8_indexes_at_last`). Using [1, 10] ended each process.
 
 ### E: enumerating
 
-- E1. `enumerateObjects(_:)` on `a, b, c`: the members and indexes the block gets, in order; with
-  the stop flag set at index 1: the number of calls.
-- E2. `enumerateObjects(options:using:)` with `.reverse`: the indexes in order; with
-  `.concurrent`: the count and the sorted indexes only.
-- E3. `enumerateObjects(at:options:using:)` on `a, b, c, d` with `[0, 2]` and with `[0, 2]` and
-  `.reverse`: the indexes in order; with `[]`: the number of calls.
-- E4. `objectEnumerator()` and `reverseObjectEnumerator()` on `a, b, c`: the members of repeated
-  `nextObject()` until `nil`, and whether a further `nextObject()` is still `nil`; `allObjects`
-  of a fresh enumerator and of one after one `nextObject()` (the rest only, or all). On the empty
-  set: whether the first `nextObject()` is `nil`.
-- E5. `for x in s` and repeated `next()` of `makeIterator()` on `a, b, c`: the members in order.
-  `underestimatedCount` of sets of 0, 1 and 3 members (0 always, or the count).
+- E1. The block gets `a, b, c` at indexes 0, 1, 2. Stopping at 1 takes two calls. Empty
+  input makes none (`e1_enumerate_all`, `e1_enumerate_stop`, `e1_enumerate_empty`).
+- E2. Reverse visits [2, 1, 0] (`e2_enumerate_reverse`). Concurrent enumeration of 50 members
+  records each index once (`e2_enumerate_concurrent`).
+- E3. Selecting [0, 2] visits [0, 2] forward and [2, 0] in reverse. An empty selection
+  makes no calls (`e3_enumerate_at_0_2`, `e3_enumerate_at_0_2_reverse`, `e3_enumerate_at_empty`).
+- E4. Enumerators give `a, b, c` forward and `c, b, a` backward, then keep returning nil
+  (`e4_object_enumerator`, `e4_reverse_enumerator`). Empty enumerators start at nil
+  (`e4_empty_enumerator`, `e4_reverse_empty`). `allObjects` gives the full sequence on a
+  fresh enumerator and `b, c` after taking `a` (`e4_allobjects_fresh`, `e4_allobjects_after_next`).
+- E5. `for` and `makeIterator()` yield `a, b, c` (`e5_for_in`, `e5_make_iterator`).
+  `underestimatedCount` matches counts 0, 1 and 3 (`e5_underestimated_count_0`,
+  `e5_underestimated_count_1`, `e5_underestimated_count_3`).
 - E6. Changing the receiver in the first forward block affects later calls. Replacing
   `b` by `z` changes the next value (`e6_replace_inside_enumerate`), and removing the last
   member shortens the walk (`e6_remove_inside_enumerate`). Appending `z` to `a, b` gives
@@ -554,33 +550,36 @@ statement about Apple's behavior.
 
 ### R: reversed
 
-- R1. `reversed` of `a, b, c` and of the empty set: the members; `isKind(of:
-  NSMutableOrderedSet.self)` of the result for an immutable and for a mutable receiver.
-- R2. `reversed` of a mutable set `a, b`, after which the receiver gets `add("c")`: the count of
-  the earlier result (2, a copy, or 3, a live view).
-- R3. Whether `reversed.reversed` `isEqual(to:)` the receiver, and whether two reads of
-  `reversed` of one immutable set `===` each other.
+- R1. Reversing `a, b, c` gives `c, b, a` and reversing an empty set gives count zero
+  (`r1_reversed_three`, `r1_reversed_empty`). Neither receiver kind gives a mutable result
+  (`r1_reversed_kind_immutable`, `r1_reversed_kind_mutable`).
+- R2. After appending `c` to `a, b`, the previously reversed set still has count 2
+  (`r2_reversed_live_or_copy`).
+- R3. Reversing twice gives an equal set (`r3_reversed_twice_equal`). Two reads of
+  `reversed` on the same immutable set give distinct objects (`r3_reversed_twice_identity`).
 
 ### V: comparing
 
-- V1. `isEqual(to:)`: `a, b` with `a, b`; with `b, a` (`false` expected by D25); with `a, b, c`;
-  the empty set with the empty set; an `NSOrderedSet` and an `NSMutableOrderedSet` holding `a, b`,
-  both ways.
-- V2. `isEqual(_:)` and `==` between an `NSOrderedSet` `a, b` and an `NSMutableOrderedSet` `a, b`;
-  between `a, b` and `b, a`; between an `NSOrderedSet` and an `NSArray` holding `a, b`, and an
-  `NSSet` holding `a, b` (each a `Bool`).
-- V3. `intersects(_:)` of `a, b` with `b, c`, with `c, d`, with the empty set; of the empty set
-  with the empty set. `intersectsSet(_:)` with the Swift sets `["b", "z"]`, `["z"]` and `[]`.
-- V4. `isSubset(of:)` with an ordered set: `b, a` of `a, b, c` (`true` if order is ignored, as
-  D26 reads); `a, d` of `a, b, c`; the empty set of the empty set; `a, b` of `a, b`. With a Swift
-  set: `a, b` of `["a", "b", "c"]`, and of `[]`.
+- V1. Equal sequences compare equal across mutability in both directions and two empty sets
+  compare equal (`v1_equal_immutable_mutable`, `v1_equal_mutable_immutable`, `v1_equal_two_empty`).
+  Changing the order or length breaks equality (`v1_equal_other_order`, `v1_equal_longer`).
+- V2. `isEqual(_:)` and `==` agree for mixed mutability and for reordered members
+  (`v2_isequal_object_immutable_mutable`, `v2_isequal_object_other_order`). An array and a
+  set holding the same members both fail `isEqual(_:)` (`v2_isequal_array`, `v2_isequal_set`).
+- V3. For `a, b`, sharing `b` gives true with an ordered or Swift set (`v3_intersects_overlap`,
+  `v3_intersectsset_overlap`). Disjoint or empty arguments give false (`v3_intersects_disjoint`,
+  `v3_intersectsset_disjoint`, `v3_intersects_empty_argument`, `v3_intersectsset_empty`).
+- V4. `b, a` is a subset of `a, b, c` and `a, d` fails that test (`v4_subset_other_order`,
+  `v4_subset_not`). Two empty sets satisfy the test (`v4_subset_empty_of_empty`). For `a, b`
+  the Swift set of `a, b, c` passes and an empty Swift set fails (`v4_subset_of_swift_set`,
+  `v4_subset_of_empty_swift_set`).
 - V5. Hashes are 2, 3 and 5 for sets of those sizes (`v5_hash_by_size`). They agree across
   mutability and reordering (`v5_hash_immutable_mutable`, `v5_hash_other_order`), differ
   between zero and one member (`v5_hash_empty_and_one`) and change after an addition
   (`v5_hash_changes_after_add`). The Swift `hashValue` agrees with `hash`
   (`v5_hashvalue_equals_hash`).
-- V6. An `NSOrderedSet` and an equal `NSMutableOrderedSet` as members of a Swift
-  `Set<NSOrderedSet>`: the count (1 or 2).
+- V6. Equal immutable and mutable instances occupy one slot in a Swift `Set<NSOrderedSet>`
+  (`v6_swift_set_of_both`).
 
 ### A: the array and set views
 
@@ -598,66 +597,72 @@ statement about Apple's behavior.
 
 ### O: sorting
 
-- O1. `sortedArray(comparator:)` on `c, a, b` by string order: the array; the receiver's members
-  afterwards (unchanged expected).
-- O2. `sortedArray(options: .stable, usingComparator:)` on 21, 13, 11, 22 with the comparator by
-  the tens digit: the array (`13, 11, 21, 22` if stable); with `.concurrent`: the array sorted by
-  the full value only.
-- O3. `sort(comparator:)` on the mutable `c, a, b`: the members; on the empty set: `count`.
-  `sort(options: .stable, usingComparator:)` as O2.
-- O4. `sortRange(_:options:usingComparator:)` on `d, c, b, a` with the ranges (1, 2), (0, 4),
-  (2, 0): the members. With (3, 2), alone, "may end the process".
-- O5. A comparator that is not consistent (answers `.orderedAscending` always), on `c, a, b`,
-  with `sort(comparator:)`, alone, "may end the process": the count and whether every member is
-  still present.
+- O1. Sorting `c, a, b` returns `a, b, c` and leaves the receiver unchanged (`o1_sortedarray`).
+  Treating all keys as equal gives `c, a, b` (`o1_sortedarray_equal_keys`).
+- O2. Stable sorting `21, 13, 11, 22` by tens gives `13, 11, 21, 22` (`o2_sortedarray_stable`).
+  Concurrent sorting by value gives `2, 7, 9, 40` (`o2_sortedarray_concurrent`).
+- O3. Mutable sorting gives `a, b, c` from `c, a, b` and leaves empty input empty
+  (`o3_sort_strings`, `o3_sort_empty`). Stable sorting gives the same order as O2 (`o3_sort_stable`).
+- O4. Sorting range (1, 2) of `d, c, b, a` gives `d, b, c, a`. The full range gives
+  `a, b, c, d` and (2, 0) leaves the input unchanged (`o4_sortrange_1_2`, `o4_sortrange_0_4`,
+  `o4_sortrange_2_0`). Range (3, 2) ended the process.
+- O5. A comparator always returning `.orderedAscending` preserves all three members of
+  `c, a, b`. The probe sorts the result separately to check membership, so the resulting
+  order is unknown (`o5_inconsistent_comparator`).
 
 ### T: text
 
-- T1. `description` of the empty set, of `a`, of `a, b`, of the numbers 1, 2, of a set holding an
-  array `["x"]` and a string `"a b"`, each as `NSOrderedSet` and as `NSMutableOrderedSet`. The
-  text is open in every part: the brackets, whether it names a class or an address, the line
-  breaks and indentation, how strings with spaces are quoted.
-- T2. `description(withLocale:)` with `nil`, with `Locale(identifier: "en_US_POSIX")` and with
-  `Locale(identifier: "de_DE")` on a set holding the number 1.5: the text (whether the element
-  shows `1,5` with the German locale).
+- T1. Both classes use `{(` and `)}` on separate lines even for empty input. Members occupy
+  indented lines with commas between them (`t1_description_immutable_empty`,
+  `t1_description_mutable_empty`, `t1_description_immutable_two`, `t1_description_mutable_two`).
+  A nested array gets its own parentheses and `a b` is quoted (`t1_description_immutable_nested`,
+  `t1_description_mutable_nested`). The records below include the exact whitespace.
+- T2. The number 1.5 appears as `1.5` for nil and `en_US_POSIX` and as `1,5` for `de_DE`
+  (`t2_description_locale_nil`, `t2_description_locale_posix`, `t2_description_locale_german`).
 - T3. Indents 0, 1 and 2 add four spaces per level on each line
   (`t3_description_indent_0`, `t3_description_indent_1`, `t3_description_indent_2`).
   At 100, 101 and −1 the delimiters have 400 leading spaces and the sole member has 404
   (`t3_description_indent_100`, `t3_description_indent_101`, `t3_description_indent_neg1`).
-- T4. `debugDescription`, `String(describing:)` and `"\(s)"` of `a, b`: equal to `description` or
-  not (each a `Bool`), and the text where not.
-- T5. A string member outside ASCII (`"\u{E9}"`) and the empty string: the text as UTF-16 code
-  units.
+- T4. For `a, b`, debug description, `String(describing:)` and interpolation all match
+  `description` (`t4_debug_description_equal`, `t4_string_describing_equal`, `t4_interpolation_equal`).
+- T5. U+00E9 appears as `"\U00e9"` and the empty string as `""` (`t5_non_ascii_member`,
+  `t5_empty_string_member`, D31).
 
 ### M: changing a mutable set
 
-- M1. `add(_:)` on `a, b, c`: of `"d"` (appended, by D32); of `"b"` (the members unchanged); of an
-  `NSMutableString` `"b"` (which object the set then holds at index 1).
-- M2. `add(_:count:)` on `a, b` with a pointer to `"c", "a", "d"` and count 3: the members; with
-  count 0 and a `nil` pointer: the members.
-- M3. `addObjects(from:)` on `a, b, c` with `["b", "d", "b", "e"]`: the members; with `[]`.
-- M4. `insert(_:at:)` with one object, on `a, b, c`: `"x"` at 0, at 1, at 3 (the count); `"c"` at
-  0 (an existing member: the members unchanged, by D33).
+- M1. Adding `d` appends it to `a, b, c`, adding `b` leaves the sequence unchanged, and
+  adding a second equal mutable string preserves the original identity (`m1_add_new`,
+  `m1_add_existing`, `m1_add_equal_mutable_string`).
+- M2. Adding the buffer `c, a, d` to `a, b` gives `a, b, c, d`. A nil pointer with count
+  zero leaves `a, b` unchanged (`m2_add_count`, `m2_add_count_nil_zero`).
+- M3. Adding `b, d, b, e` to `a, b, c` appends only `d, e`. An empty array leaves the
+  receiver unchanged (`m3_add_objects_from`, `m3_add_objects_from_empty`).
+- M4. Inserting `x` at 0, 1 or 3 in `a, b, c` places it first, second or last respectively
+  (`m4_insert_x_at_0`, `m4_insert_x_at_1`, `m4_insert_x_at_3`). Inserting `c` at 0 leaves
+  the order unchanged (`m4_insert_existing_at_0`).
 - M5. Inserting `x, y` at indexes 1 and 3 in `a, b, c` gives `a, x, b, y, c`
   (`m5_insert_indexset`). Inserting `x, a` at 0 and 1 gives `x, a, b, c`
   (`m5_insert_indexset_existing`). Skipping an existing member leaves the count unchanged
   for the next insertion. An index beyond that count ended the process (see below).
-- M6. `remove(_:)` on `a, b, c`: of `"b"`; of `"z"`; of an `NSMutableString` `"c"`: the members.
-- M7. `removeObject(at:)` on `a, b, c` at 0 and at 2: the members. At 3, alone, "may end the
-  process".
-- M8. `removeObjects(at:)` on `a, b, c, d` with `[0, 2]` and with `[]`: the members. With `[1, 9]`,
-  alone, "may end the process".
-- M9. `removeObjects(in:)` with an array, on `a, b, c`: `["c", "z", "a"]`; `[]`. With a range, on
-  `a, b, c, d`: (1, 2), (0, 0), (4, 0). With (3, 2), alone, "may end the process".
+- M6. Removing `b` from `a, b, c` leaves `a, c`. Removing `z` changes nothing and removing
+  a mutable string equal to `c` leaves `a, b` (`m6_remove_member`, `m6_remove_absent`,
+  `m6_remove_equal_mutable_string`).
+- M7. Removing index 0 or 2 from `a, b, c` leaves `b, c` or `a, b` respectively
+  (`m7_remove_at_0`, `m7_remove_at_2`). Index 3 ended the process.
+- M8. Removing [0, 2] from `a, b, c, d` leaves `b, d`. An empty selection changes nothing
+  (`m8_remove_objects_at_0_2`, `m8_remove_objects_at_empty`). Using [1, 9] ended the process.
+- M9. Removing `c, z, a` from `a, b, c` leaves `b` (`m9_remove_objects_in_array`). Removing
+  range (1, 2) from `a, b, c, d` leaves `a, d`. Both (0, 0) and (4, 0) preserve all four
+  members (`m9_remove_objects_in_range_1_2`, `m9_remove_objects_in_range_0_0`,
+  `m9_remove_objects_in_range_4_0`). Range (3, 2) ended the process.
 - M10. Clearing `a, b` gives count 0, then adding `c` leaves only `c` (`m10_remove_all`).
   Clearing an empty set leaves count 0 (`m10_remove_all_empty`). Reading `m.array` separately
   before and after clearing gives counts 2 and 0, and `m.contains("a")` is then false
   (`m10_remove_all_array_view`). A2 checks Swift values saved before mutation.
-- M11. `replaceObject(at:with:)` on `a, b, c`: index 1 with `"x"`; index 1 with `"b"` (itself);
-  index 1 with an `NSMutableString` `"b"` (which object the set holds); index 0 with `"c"`, a
-  member at another index. The last is the open case: the answers are `c, b` (the other copy
-  removed), `a, b, c` unchanged, or `c, b, c` (a duplicate kept), told apart by the members and
-  `count`. At 3, alone, "may end the process".
+- M11. Replacing index 1 of `a, b, c` with `x` gives `a, x, c`. Replacing it with an equal
+  mutable string stores the new instance (`m11_replace_at_1_new`,
+  `m11_replace_with_equal_mutable_string`). Replacing index 0 with `c` leaves `a, b, c`
+  unchanged (`m11_replace_with_member_elsewhere`). Index 3 ended the process.
 - M12. Replacing indexes 0 and 2 of `a, b, c, d` with `x, y` gives `x, b, y, d`
   (`m12_replace_objects_at_0_2`). With `d, x` the result is `b, d, x`. The second insertion
   still uses index 2 after the duplicate is skipped (`m12_replace_objects_at_two_collisions`).
@@ -665,48 +670,52 @@ statement about Apple's behavior.
   `m13_replace_in_1_2_delete`, `m13_replace_in_4_0_append`). Replacing the first three of
   `a, b, c, d, e` with `d, e, x` leaves `x, d, e`. The two duplicates do not advance the
   insertion position (`m13_replace_in_two_collisions`).
-- M14. `setObject(_:at:)` on `a, b, c`: `"x"` at 3 (appended, by D35); `"x"` at 1 (replaced);
-  `"c"` at 0 (a member elsewhere, as M11). At 4, alone, "may end the process".
-- M15. The subscript setter, if K5 builds, on `a, b, c`: `m[1] = "x"`; `m[3] = "x"` (appended as
-  `setObject(_:at:)`, or the process ends: alone, "may end the process"); `m[0] = "c"` as M11.
-- M16. `moveObjects(at:to:)`: the page's example (`a, b, c, d, e`, `[1, 3]` to 2: `a, c, b, d,
-  e` by D36); `[1, 3]` to 0; `[0]` to 4 (the end of what remains); `[]` to 1. With `[0]` to 5,
-  past what remains, alone, "may end the process".
-- M17. `exchangeObject(at:withObjectAt:)` on `a, b, c`: 0 with 2; 1 with 1. With 0 and 3, alone,
-  "may end the process".
+- M14. On `a, b, c`, `setObject` appends `x` at 3 and replaces `b` with `x` at 1. Setting
+  `c` at 0 leaves all three members unchanged (`m14_set_object_append`, `m14_set_object_replace`,
+  `m14_set_object_member_elsewhere`). Index 4 ended the process.
+- M15. Subscript assignment gives the same append, replacement and unchanged sequence as
+  M14 (`m15_subscript_set_append`, `m15_subscript_set_replace`, `m15_subscript_set_member_elsewhere`).
+- M16. Moving [1, 3] of `a, b, c, d, e` to 2 gives `a, c, b, d, e` and moving them to 0
+  gives `b, d, a, c, e` (`m16_move_page_example`, `m16_move_to_0`). Moving [0] to 4 puts
+  `a` last (`m16_move_to_end_of_remaining`). Moving [0] to 5 ended the process. Moving
+  an empty selection to 1 in `a, b, c` leaves the sequence unchanged (`m16_move_empty`).
+- M17. Exchanging 0 and 2 in `a, b, c` gives `c, b, a`. Exchanging 1 with itself leaves the
+  order unchanged (`m17_exchange_0_2`, `m17_exchange_same_index`). Using 0 and 3 ended the process.
 
 ### W: the set operations of a mutable set
 
 - W1. Union of `a, b` with the ordered set `c, a, d` gives `a, b, c, d` (`w1_union`).
   With a Swift set of five new strings, the appended suffix follows the argument's
   iteration order (`w1_unionset_order`).
-- W2. `minus(_:)` on `a, b, c, d` with `d, b, z`; `minusSet(_:)` with `["a", "z"]`: the members in
-  order.
-- W3. `intersect(_:)` on `a, b, c, d` with `d, b, z`: the members in order (`b, d`, the receiver's
-  order, or `d, b`, the other's); `intersectSet(_:)` with `["c", "a"]`.
-- W4. Each operation with the empty set as argument, and with the receiver itself
-  (`m.union(m)`, `m.minus(m)`, `m.intersect(m)`): the members.
+- W2. Subtracting `d, b, z` from `a, b, c, d` leaves `a, c`. Subtracting the Swift set of
+  `a, z` leaves `b, c, d` (`w2_minus`, `w2_minusset`).
+- W3. Intersecting `a, b, c, d` with `d, b, z` leaves `b, d` in receiver order. The Swift
+  set of `c, a` leaves `a, c` (`w3_intersect`, `w3_intersectset`).
+- W4. For `a, b, c`, union and intersection with self preserve the sequence and subtraction
+  from self empties it (`w4_union_self`, `w4_intersect_self`, `w4_minus_self`). With an empty
+  ordered or Swift set, intersection empties the receiver and the other operations preserve
+  it (`w4_intersect_empty`, `w4_intersectset_empty`, `w4_union_empty`, `w4_unionset_empty`,
+  `w4_minus_empty`, `w4_minusset_empty`).
 
 ### P: copying
 
-- P1. `copy()` of an `NSOrderedSet`: whether it `===` the receiver; `isKind(of:
-  NSMutableOrderedSet.self)`. `copy()` of an `NSMutableOrderedSet`: whether it `===`, whether it
-  is mutable, and whether a later `add(_:)` to the receiver changes its count.
-- P2. `mutableCopy()` of each: whether `===` (expected not), whether mutable, and whether adding to
-  it leaves the receiver alone.
-- P3. The members of a copy and of a mutable copy: whether each `===` the receiver's member at the
-  same index.
+- P1. `copy()` returns the immutable receiver itself. For a mutable receiver it gives a
+  distinct immutable object that still has two members after the receiver gains a third
+  (`p1_copy_immutable`, `p1_copy_mutable`, `p1_copy_mutable_then_add`).
+- P2. `mutableCopy()` gives a distinct mutable object for either receiver. Adding to the
+  result leaves the receiver's count at two (`p2_mutablecopy_immutable`, `p2_mutablecopy_mutable`).
+- P3. Both copies preserve the identities of both members (`p3_copy_members_identity`,
+  `p3_mutablecopy_members_identity`).
 
 ### X: together
 
-- X1. On a set of 50 numbers added in a fixed scrambled order: whether `for`-`in`,
-  `enumerateObjects(_:)`, `objectEnumerator()`, `array` and `object(at:)` give the same order,
-  recorded as one `Bool` per pair and the order once; whether `reverseObjectEnumerator()`,
-  `reversed` and `enumerateObjects(options: .reverse)` give its reverse.
-- X2. `objects(at:)` with every index equals `array` (one `Bool`), and `index(of:)` of each member
-  equals its position (one `Bool`), on the set of X1.
-- X3. After `sort(comparator:)` of the set of X1, `contains(_:)` and `index(of:)` of each member
-  agree with its new position (one `Bool`).
+- X1. For 50 numbers inserted in scrambled order, iteration, block enumeration, the
+  enumerator and `array` agree with indexed access. The reverse enumerator, `reversed` and
+  reverse block enumeration agree on the opposite order (`x1_orders_agree`, `x1_reverse_orders_agree`).
+- X2. Each member's lookup gives its position and selecting all indexes gives `array`
+  (`x2_index_of_each_member`, `x2_objects_at_all_equals_array`).
+- X3. After numeric sorting the members run from 0 through 49, and membership and index
+  lookup agree with each new position (`x3_sorted_index_of_each_member`).
 
 ## Boundaries and interactions of each symbol
 
@@ -721,7 +730,7 @@ statement about Apple's behavior.
 - `init(coder:)`, `NSCoding`, `NSSecureCoding`: compile probes only; behaviour in
   `Foundation/NSCoding`.
 - `count`, `contains(_:)`, `index(of:)`, `firstObject`, `lastObject`, `object(at:)`, the
-  subscript getter, `objects(at:)`: Q1–Q6, X2, X3.
+  subscript getter, `objects(at:)`: Q1–Q6, K10, X2, X3.
 - `index(of:inSortedRange:options:usingComparator:)`: B1–B4, K6.
 - The six block searches: S1–S8, K6.
 - The three `enumerateObjects`: E1–E3, E6, X1.
@@ -751,6 +760,9 @@ statement about Apple's behavior.
 
 ## Not probed
 
+- V5 records numeric hashes for sizes 2, 3 and 5. The implementation uses the count for all
+  sizes. Record `hash` for the empty set, a singleton and two different four-member sets
+  to check this choice beyond those measurements.
 - E6 changes the receiver on the first forward call. To distinguish how later mutations
   affect traversal, append `x` when the block receives index 1 of `a, b, c` in each direction
   and record the index and value of every call. The implementation uses the current count
@@ -770,8 +782,8 @@ statement about Apple's behavior.
 - Key-value coding and observing of an ordered set, and the members taking `NSPredicate`,
   `NSSortDescriptor` or answering `NSOrderedCollectionDifference`: not entries ("Not in this
   area").
-- The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
-  only counts and sorted contents are recorded (S7, E2, O2).
+- The order of the calls under `.concurrent` and the thread they run on can vary. S7, E2
+  and O2 check predicate results, counts or sorted contents.
 - Speed and memory: the claims of [OS] about membership tests and of `init(capacity:)` about
   storage are not behaviour a probe can record.
 - `CVarArg` used with a format string: the text would be that of `%@`, which is T1's text through
@@ -786,12 +798,6 @@ The 110 `compile_` probes cover the entries under "The declarations". The 27 con
 probes record `conforms = true` and the 83 class and member probes record `compiled = true`.
 The remaining 355 probes appear below, one per line. The prefix of each name identifies
 the "Unspecified" item that the record settles.
-
-For example, `m[3] = "x"` on a three-member set appends (`m15_subscript_set_append`).
-For the three `NSNumber` objects representing 1, 1.0 and true, the set keeps only the first
-object by identity (`c11_numbers_equal_across_types`). After a member's text changes, neither
-the old nor the new text is found (`q6_*`). With `de_DE`, `description(withLocale:)` prints
-`1,5` (`t2_description_locale_german`).
 
 - `a1_array`: members = ["a", "b", "c"]
 - `a1_empty_array_and_set`: array_count = 0; set_count = 0
