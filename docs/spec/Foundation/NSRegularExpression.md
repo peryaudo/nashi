@@ -274,6 +274,15 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   `e6_native_value_nan`), `true` (`e6_native_value_boolean`), `Int.min`
   (`e6_native_value_integer_min`) and `Float(0.1)` (`e6_native_value_float`: `0.1` or the
   digits of the widened `Double`).
+- E7. Where the user-info spellings of E6 stop (the follow-up run showed them for `NSInvalidValue`
+  of Cocoa code 2048 only, and Nashi applies them there only): what `description` reads for a
+  Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
+  under another key at code 2048 (`e7_other_key_boolean`, `e7_other_key_infinity`,
+  `e7_other_key_float`), under `NSInvalidValue` at code 2049 (`e7_other_code_boolean`,
+  `e7_other_code_infinity`, `e7_other_code_float`) and under `NSInvalidValue` in a custom domain
+  (`e7_custom_domain_boolean`, `e7_custom_domain_infinity`, `e7_custom_domain_float`). `true`,
+  `+infinity` and `0.10000000149011612` would tell the spellings of E6 from others such as `1`,
+  `inf` and `0.1`.
 
 ### C: creating and reading back
 
@@ -630,10 +639,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
-- Scope of the E6 numeric spellings in user info. Nashi applies them to the
-  invalid value of a Cocoa formatting error. Compare descriptions with Boolean,
-  infinite Double, and fractional Float values under another key at code 2048,
-  and under `NSInvalidValue` at code 2049 or in a custom domain.
 - Matching input longer than `Int32.max` UTF-16 code units. A bounded oracle run with
   `Int32.max + 1` copies of `a`, pattern `a`, and a range covering the first code unit
   would show whether enumeration delivers a match and completion with `.reportCompletion`.
