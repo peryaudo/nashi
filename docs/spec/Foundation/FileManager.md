@@ -466,6 +466,10 @@ Errors
   an `.app` root and yields its nested `.app` entry without visiting its child.
   From a plain root it yields the `.app` entry and omits its subtree. Without
   package skipping both walks visit the descendants.
+  `resource_values_is_package_key` separately records the package resource value as
+  true for the directories `bare.app`, `UPPER.APP`, `x.bundle`, and `x.rtfd`.
+  It records false for the directories `plain`, `meta.txt`, `novel.zzqpkg`,
+  `x.framework`, and `x.xcodeproj`, and for the regular file `file.app`.
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
@@ -501,8 +505,11 @@ Errors
 - Package classification beyond the observed directories. The default classifier needs
   a general rule or a complete authoritative registry for the target, including its
   lookup and app declaration rules (R68). The public probes sample suffixes under one
-  oracle app configuration. The enumerator traps when descent requires this unresolved
-  classification.
+  oracle app configuration. A complete registry would also need a rule for unknown
+  suffixes and for combining the system registry with app declarations. Comparing a
+  directory named with a declared suffix, its regular-file counterpart, and an undeclared
+  suffix would distinguish those cases. The enumerator currently traps at directory
+  entries eligible for descent with package skipping enabled.
 - App-declared packages. A paired oracle app build could compare descent into a directory
   with the same novel suffix before and after declaring that suffix as a package in a
   public document-type declaration. The oracle build fixes the app's Info.plist, so a
@@ -545,10 +552,9 @@ run reported the same verdict. Each trap reported
 `unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"`.
 The latest supplied flow run exited 2 and reported
 `Foundation/FileManager: public 246/255 PASS (1 FAIL, 8 TRAP)`.
+The eight package-enumeration traps include `enumerator_url_package_metadata`.
 The new failure, `resource_values_is_package_key`, is a target build error. The
 probe calls `URL.resourceValues(forKeys:)`, `URLResourceKey.isPackageKey`, and
 `URLResourceValues.isPackage`, which the Foundation API inventory does not list.
-Its oracle golden records true for the directories `bare.app`, `UPPER.APP`,
-`x.bundle`, and `x.rtfd`. It records false for the directories `plain`,
-`meta.txt`, `novel.zzqpkg`, `x.framework`, and `x.xcodeproj`, and for the
-regular file `file.app`.
+The URL resource-value API inventory and target support are prerequisites for
+running that probe on Nashi.
