@@ -319,6 +319,15 @@ themselves are the probe author's stage.
   objects of a C array, in their order, in place of the members in the range; the count must not
   be negative or exceed the array [MOSm]. `setObject(_:at:)` appends the object when the index
   equals the count and otherwise replaces the member at the index [MOSm].
+  The simulator qualifies this rule when the replacement is already present. Replacing a with
+  c in a, b, c leaves all three in order with `replaceObject`, `setObject` and the subscript
+  setter (`m11_replace_with_member_elsewhere`, `m14_set_object_member_elsewhere`,
+  `m15_subscript_set_member_elsewhere`). When the replacement equals the member at the target
+  index, `replaceObject` stores the new string (`m11_replace_with_equal_mutable_string`).
+  Both bulk forms remove the selected member even when the replacement remains elsewhere.
+  Starting with a, b, c, d,
+  replacing b with d by index set leaves a, c, d (`m12_replace_objects_at_member_elsewhere`),
+  and replacing a with c by range leaves b, c, d (`m13_replace_in_0_1_member_elsewhere`).
 - D36. `moveObjects(at:to:)` first takes the members at the indexes out of the set, then inserts
   them at the target index counted in what remains [MOSm]. The page's example: the set a, b, c,
   d, e with the indexes 1 and 3 moved to 2 becomes a, c, b, d, e.
@@ -1144,7 +1153,7 @@ end the process are public probes of the same area.
 | `setObject(_:at:)` | index 4 on three members | index above the count | `m14_set_object_append` |
 | `moveObjects(at:to:)` | `[0]` to 5 on five members | target past the remaining count | `m16_move_to_end_of_remaining` |
 | `exchangeObject(at:withObjectAt:)` | 0 and 3 on three members | an index at or past the count | `m17_exchange_last`, `m17_exchange_adjacent` |
-| `sortRange(_:options:usingComparator:)` | (3, 2) on four members | range end past the count | `o4_sortrange_3_1`, `o4_sortrange_4_0`-style `o4_sortrange_2_0` |
+| `sortRange(_:options:usingComparator:)` | (3, 2) on four members | range end past the count | `o4_sortrange_3_1`, `o4_sortrange_2_0` |
 | `enumerateObjects(at:options:using:)`, `index(ofObjectAt:options:passingTest:)`, `indexes(ofObjectsAt:options:passingTest:)` | index set `[1, 10]` on four members | an index past the count | `s8_enumerate_at_last`, `s8_index_at_last`, `s8_indexes_at_last` |
 
 ### Refused by the oracle's build
