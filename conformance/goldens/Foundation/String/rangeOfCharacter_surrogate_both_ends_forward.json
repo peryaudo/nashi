@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_both_ends_forward",
+  "records": [
+    {
+      "key": "others",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e28cf06df9ca650663bf8328e7346e6a951f28ccabf15570170a37b0a9a775a6"
+}

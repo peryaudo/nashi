@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_invalid_other",
+  "records": [
+    {
+      "key": "unknownData",
+      "kind": "value",
+      "value": ["6d", "6e", "5c", "7a"]
+    },
+    {
+      "key": "unknownBytes",
+      "kind": "value",
+      "value": ["6d", "6e", "5c", "7a"]
+    },
+    {
+      "key": "shortOctalData",
+      "kind": "value",
+      "value": ["5c", "32", "37", "6b"]
+    },
+    {
+      "key": "shortOctalBytes",
+      "kind": "value",
+      "value": ["5c", "32", "37", "6b"]
+    },
+    {
+      "key": "shortUnicodeData",
+      "kind": "value",
+      "value": ["5c", "75", "34", "65", "30"]
+    },
+    {
+      "key": "shortUnicodeBytes",
+      "kind": "value",
+      "value": ["5c", "75", "34", "65", "30"]
+    },
+    {
+      "key": "loneHighData",
+      "kind": "value",
+      "value": ["71", "5c", "75", "64", "61", "61", "61"]
+    },
+    {
+      "key": "loneHighBytes",
+      "kind": "value",
+      "value": ["71", "5c", "75", "64", "61", "61", "61"]
+    },
+    {
+      "key": "loneLowData",
+      "kind": "value",
+      "value": ["5c", "75", "64", "66", "66", "66", "71"]
+    },
+    {
+      "key": "loneLowBytes",
+      "kind": "value",
+      "value": ["5c", "75", "64", "66", "66", "66", "71"]
+    },
+    {
+      "key": "rawData",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rawBytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db72414880dd15ee2c1fabe53c31ef4f778d686f265f064e9797616569252653"
+}

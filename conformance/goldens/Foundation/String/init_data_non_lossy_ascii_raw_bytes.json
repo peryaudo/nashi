@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_raw_bytes",
+  "records": [
+    {
+      "key": "controlsData",
+      "kind": "value",
+      "value": ["0", "1", "9", "a", "d", "1f", "7f"]
+    },
+    {
+      "key": "controlsBytes",
+      "kind": "value",
+      "value": ["0", "1", "9", "a", "d", "1f", "7f"]
+    },
+    {
+      "key": "highData",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "highBytes",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "edgesData",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "edgesBytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cbc5d8c35446e2a37684a193ee6f60a0c1707771841c45e82899cf6c44db095"
+}

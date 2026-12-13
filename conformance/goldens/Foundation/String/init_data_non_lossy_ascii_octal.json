@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_octal",
+  "records": [
+    {
+      "key": "letterData",
+      "kind": "value",
+      "value": ["61", "5c", "31", "30", "31", "7a"]
+    },
+    {
+      "key": "letterBytes",
+      "kind": "value",
+      "value": ["61", "5c", "31", "30", "31", "7a"]
+    },
+    {
+      "key": "latin1Data",
+      "kind": "value",
+      "value": ["5c", "33", "35", "31", "5c", "32", "30", "30", "5c", "32", "34", "30"]
+    },
+    {
+      "key": "latin1Bytes",
+      "kind": "value",
+      "value": ["5c", "33", "35", "31", "5c", "32", "30", "30", "5c", "32", "34", "30"]
+    },
+    {
+      "key": "zeroData",
+      "kind": "value",
+      "value": ["61", "5c", "30", "30", "30", "62"]
+    },
+    {
+      "key": "zeroBytes",
+      "kind": "value",
+      "value": ["61", "5c", "30", "30", "30", "62"]
+    },
+    {
+      "key": "highestData",
+      "kind": "value",
+      "value": ["5c", "33", "37", "37"]
+    },
+    {
+      "key": "highestBytes",
+      "kind": "value",
+      "value": ["5c", "33", "37", "37"]
+    },
+    {
+      "key": "followedByDigitData",
+      "kind": "value",
+      "value": ["5c", "31", "30", "31", "32"]
+    },
+    {
+      "key": "followedByDigitBytes",
+      "kind": "value",
+      "value": ["5c", "31", "30", "31", "32"]
+    },
+    {
+      "key": "backslashData",
+      "kind": "value",
+      "value": ["61", "5c", "5c", "31", "30", "31"]
+    },
+    {
+      "key": "backslashBytes",
+      "kind": "value",
+      "value": ["61", "5c", "5c", "31", "30", "31"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffb448afba278db5d28e5e3a56dda5a82b8d70cdb653dc7a744b91e9bfca8ee1"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_unicode",
+  "records": [
+    {
+      "key": "lowercaseHexData",
+      "kind": "value",
+      "value": ["61", "5c", "75", "30", "30", "65", "39", "7a"]
+    },
+    {
+      "key": "lowercaseHexBytes",
+      "kind": "value",
+      "value": ["61", "5c", "75", "30", "30", "65", "39", "7a"]
+    },
+    {
+      "key": "uppercaseHexData",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "45", "39"]
+    },
+    {
+      "key": "uppercaseHexBytes",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "45", "39"]
+    },
+    {
+      "key": "kanaData",
+      "kind": "value",
+      "value": ["5c", "75", "33", "30", "34", "32"]
+    },
+    {
+      "key": "kanaBytes",
+      "kind": "value",
+      "value": ["5c", "75", "33", "30", "34", "32"]
+    },
+    {
+      "key": "pairData",
+      "kind": "value",
+      "value": ["5c", "75", "64", "38", "33", "64", "5c", "75", "64", "65", "30", "30"]
+    },
+    {
+      "key": "pairBytes",
+      "kind": "value",
+      "value": ["5c", "75", "64", "38", "33", "64", "5c", "75", "64", "65", "30", "30"]
+    },
+    {
+      "key": "zeroData",
+      "kind": "value",
+      "value": ["61", "5c", "75", "30", "30", "30", "30", "62"]
+    },
+    {
+      "key": "zeroBytes",
+      "kind": "value",
+      "value": ["61", "5c", "75", "30", "30", "30", "30", "62"]
+    },
+    {
+      "key": "followedByHexData",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "34", "31", "31"]
+    },
+    {
+      "key": "followedByHexBytes",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "34", "31", "31"]
+    },
+    {
+      "key": "backslashData",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "35", "63", "31", "30", "31"]
+    },
+    {
+      "key": "backslashBytes",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "35", "63", "31", "30", "31"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afe128a56a47a8d51fe652172d892d4297d238bcf0eaaee3aa7b7992e00527df"
+}

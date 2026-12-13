@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_lone_surrogate",
+  "records": [
+    {
+      "key": "highData",
+      "kind": "value",
+      "value": ["61", "5c", "75", "64", "38", "30", "30", "62"]
+    },
+    {
+      "key": "highBytes",
+      "kind": "value",
+      "value": ["61", "5c", "75", "64", "38", "30", "30", "62"]
+    },
+    {
+      "key": "lowData",
+      "kind": "value",
+      "value": ["61", "5c", "75", "64", "63", "30", "30", "62"]
+    },
+    {
+      "key": "lowBytes",
+      "kind": "value",
+      "value": ["61", "5c", "75", "64", "63", "30", "30", "62"]
+    },
+    {
+      "key": "highAtEndData",
+      "kind": "value",
+      "value": ["5c", "75", "64", "62", "66", "66"]
+    },
+    {
+      "key": "highAtEndBytes",
+      "kind": "value",
+      "value": ["5c", "75", "64", "62", "66", "66"]
+    },
+    {
+      "key": "reversedData",
+      "kind": "value",
+      "value": ["5c", "75", "64", "63", "30", "30", "5c", "75", "64", "38", "30", "30"]
+    },
+    {
+      "key": "reversedBytes",
+      "kind": "value",
+      "value": ["5c", "75", "64", "63", "30", "30", "5c", "75", "64", "38", "30", "30"]
+    },
+    {
+      "key": "highThenPairData",
+      "kind": "value",
+      "value": ["5c", "75", "64", "38", "30", "30", "5c", "75", "64", "38", "33", "64", "5c", "75", "64", "65", "30", "30"]
+    },
+    {
+      "key": "highThenPairBytes",
+      "kind": "value",
+      "value": ["5c", "75", "64", "38", "30", "30", "5c", "75", "64", "38", "33", "64", "5c", "75", "64", "65", "30", "30"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4667b4b98e816d1c331f7dc13f931998391126545c86a127ef49b81846bcbf2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_escapes_other",
+  "records": [
+    {
+      "key": "mixedData",
+      "kind": "value",
+      "value": ["37", "5c", "31", "37", "36", "5c", "75", "30", "34", "31", "36", "5c", "5c", "5c", "75", "64", "38", "33", "34", "5c", "75", "64", "64", "31", "65", "5c", "30", "31", "32", "3f"]
+    },
+    {
+      "key": "mixedBytes",
+      "kind": "value",
+      "value": ["37", "5c", "31", "37", "36", "5c", "75", "30", "34", "31", "36", "5c", "5c", "5c", "75", "64", "38", "33", "34", "5c", "75", "64", "64", "31", "65", "5c", "30", "31", "32", "3f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2577f2225ce12e1fecab733d46ae4df52e68cbeaec647bf0e025841b8fce7f66"
+}

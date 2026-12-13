@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/String/init_data_non_lossy_ascii_malformed",
+  "records": [
+    {
+      "key": "trailingBackslashData",
+      "kind": "value",
+      "value": ["61", "62", "5c"]
+    },
+    {
+      "key": "trailingBackslashBytes",
+      "kind": "value",
+      "value": ["61", "62", "5c"]
+    },
+    {
+      "key": "unknownLetterData",
+      "kind": "value",
+      "value": ["61", "5c", "71", "62"]
+    },
+    {
+      "key": "unknownLetterBytes",
+      "kind": "value",
+      "value": ["61", "5c", "71", "62"]
+    },
+    {
+      "key": "oneOctalData",
+      "kind": "value",
+      "value": ["61", "5c", "31"]
+    },
+    {
+      "key": "oneOctalBytes",
+      "kind": "value",
+      "value": ["61", "5c", "31"]
+    },
+    {
+      "key": "twoOctalData",
+      "kind": "value",
+      "value": ["61", "5c", "31", "32", "7a"]
+    },
+    {
+      "key": "twoOctalBytes",
+      "kind": "value",
+      "value": ["61", "5c", "31", "32", "7a"]
+    },
+    {
+      "key": "nonOctalData",
+      "kind": "value",
+      "value": ["5c", "31", "38", "39"]
+    },
+    {
+      "key": "nonOctalBytes",
+      "kind": "value",
+      "value": ["5c", "31", "38", "39"]
+    },
+    {
+      "key": "octalOverflowData",
+      "kind": "value",
+      "value": ["5c", "34", "30", "30"]
+    },
+    {
+      "key": "octalOverflowBytes",
+      "kind": "value",
+      "value": ["5c", "34", "30", "30"]
+    },
+    {
+      "key": "shortUnicodeData",
+      "kind": "value",
+      "value": ["61", "5c", "75", "31", "32"]
+    },
+    {
+      "key": "shortUnicodeBytes",
+      "kind": "value",
+      "value": ["61", "5c", "75", "31", "32"]
+    },
+    {
+      "key": "badHexData",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "67", "31", "7a"]
+    },
+    {
+      "key": "badHexBytes",
+      "kind": "value",
+      "value": ["5c", "75", "30", "30", "67", "31", "7a"]
+    },
+    {
+      "key": "capitalUData",
+      "kind": "value",
+      "value": ["5c", "55", "30", "30", "34", "31"]
+    },
+    {
+      "key": "capitalUBytes",
+      "kind": "value",
+      "value": ["5c", "55", "30", "30", "34", "31"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2bd0812ddc21da41454d2b337ba89d58531a9dd5cc3a5cb3a03b91d4ffbf31a"
+}
