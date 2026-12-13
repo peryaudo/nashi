@@ -795,14 +795,16 @@ probes below on other input text.
 
 ## State on the target
 
-`Foundation/NSURL` is listed in `conformance/TARGET_AREAS.txt`. The separate
-`Foundation/URL` area still runs against the official toolchain. The 2026-12-08
+`conformance/TARGET_AREAS.txt` lists both `Foundation/URL` and `Foundation/NSURL`.
+The 2026-12-08
 target run of `make conform FILTER=Foundation/URL` passed 1432 of 1438 public
 probes after ADR-0090, including the 41 under "Observed" and the 72 under
 "Settled by the second run". Of the six failures, five `codable_plist_shape_*` probes needed
 `PropertyListSerialization`, since supplied by `Foundation/PropertyListSources`.
 The sixth, `compile_URL_reference_type`, needed the class and bridge described
-above. That run predates both changes.
+above. That run predates both changes. With the bridge in place, the target
+judge reported 1/1 PASS for `Foundation/URL/compile_URL_reference_type`. Its
+golden records `compiled: true` for the conformance and metatype checks.
 
 `URLTests.testTheChangedRulesHold` in `Sources/Foundation/Bridge/Tests/URLTests.swift`
 runs `Sources/Foundation/URL/Tests/Programs/URLs` on the target. Its checks cover
