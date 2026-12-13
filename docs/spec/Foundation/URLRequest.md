@@ -57,11 +57,12 @@ The iOS 26.2 observations below cite public goldens in
   renamed stubs. `api-docs` records them with null availability, as it does for the other `URL:`
   spellings, and the target does not declare them. The documentation has two pages for
   `init(URL:)` with the same Swift declaration (`-9mck0`, and `-9plp8`, a synthesized copy);
-  `api-docs` records the first only, since both are one Swift initializer. Unspecified: whether
-  `NSURLRequest(URL: u)` builds on the simulator and, if it does not, what the diagnostic names
-  as the replacement. `compile_NSURLRequest_legacy_URL_label` asks this. A golden means the
-  label builds. A refusal is the compiler's answer: record its diagnostic here, then repair the
-  probe in place.
+  `api-docs` records the first only, since both are one Swift initializer.
+  `NSURLRequest(URL: u)` does not build on the simulator. The iOS 26.2 compiler reports the error
+  "'init(URL:)' has been renamed to 'init(url:)'" and the note that `init(URL:)` was obsoleted in
+  Swift 3 (compile diagnostic of an earlier source of `compile_NSURLRequest_legacy_URL_label`,
+  oracle run 001797182860662-62662479). That probe now builds the request with the replacement
+  label and records its URL.
 - Sending a request (`URLSession`, `URLProtocol`) is outside this area. `Foundation/URLProtocol`
   depends on this one.
 - Probes of this area use `URL(string:)` and `Data` only to build inputs and to compare outputs.
