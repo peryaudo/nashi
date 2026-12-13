@@ -2206,7 +2206,9 @@ Foundation/Measurement are kept the same way, and no listing entry names them.
 In the branch's own file the ten sit at other positions, and in another order
 among themselves, than in main's. They are not moved: `tools/api-docs-merge`
 treats a commit that moves entries its parent holds as a conflict when the file
-it is replayed onto does not already hold them in that order.
+it is replayed onto does not already hold them in that order. Run at main
+`1c77c4d8f` on a copy of the branch's file with the ten alone moved to main's
+relative order, the driver reported that conflict.
 
 Rechecked at main `1c77c4d8f`, by rebasing the branch at `85d2d4ddc` in a
 scratch clone with main's merge drivers. Conflicts in files outside
