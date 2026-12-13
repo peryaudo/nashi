@@ -693,6 +693,17 @@ enum _FileOperations {
                 
                 guard fileManager._shouldMoveItemAtPath(String(cString: srcPath), to: String(cString: dstPath)) else { return }
                 
+                // POSIX rename succeeds for the same directory entry.
+                if src.path.utf8.elementsEqual(dst.path.utf8) {
+                    if rename(srcPath, dstPath) != 0 {
+                        let error = CocoaError.moveFileError(errno, src, dst)
+                        guard fileManager._shouldProceedAfter(error: error, movingItemAtPath: src.path, to: dst.path) else {
+                            throw error
+                        }
+                    }
+                    return
+                }
+
                 // If the destination path already exists, we're going to bail out completely & set the error.
                 var fileInfoBuffer = stat()
                 var delegateIgnoredOverwriteError = false
@@ -897,8 +908,17 @@ enum _FileOperations {
         }
         #endif
 
+        // Apply the source times after the last write, including the clone path.
+        var copyComplete = false
+        defer {
+            if copyComplete {
+                let times = [fileInfo.st_atim, fileInfo.st_mtim]
+                times.withUnsafeBufferPointer { _ = futimens(dstfd, $0.baseAddress) }
+            }
+        }
+
         if fileInfo.st_size == 0 {
-            // no copying required
+            copyComplete = true
             return
         }
 
@@ -908,6 +928,7 @@ enum _FileOperations {
         // an error and just fall back to chunked writes.
         #if (os(Linux) || (os(iOS) && canImport(Glibc))) && canImport(Glibc)
         if ioctl(dstfd, _filemanager_shims_FICLONE(), srcfd) != -1 {
+            copyComplete = true
             return
         }
         #elseif os(FreeBSD)
@@ -964,6 +985,7 @@ enum _FileOperations {
             #endif
         }
         #endif
+        copyComplete = true
     }
     #endif
     

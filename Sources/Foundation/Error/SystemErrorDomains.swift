@@ -40,6 +40,54 @@ internal enum SystemErrorDomains {
         }
     }
 
+    // Named file errors recorded by Foundation/FileManager (spec memo U9 and U26).
+    static func namedFileDescription(_ error: NSError) -> String? {
+        let info = error.userInfo
+        guard error.domain == NSCocoaErrorDomain,
+              let underlying = info[NSUnderlyingErrorKey] as? NSError,
+              underlying.domain == NSPOSIXErrorDomain,
+              let path = info[NSFilePathErrorKey] as? String,
+              !path.isEmpty else { return nil }
+        let url = URL(filePath: path)
+        let name = url.lastPathComponent
+        let variant = (info["NSUserStringVariant"] as? [String])?.first
+        if variant == "Remove" {
+            switch error.code {
+            case 4: return "“\(name)” couldn’t be removed."
+            case 513: return "“\(name)” couldn’t be removed because you don’t have permission to access it."
+            default: return nil
+            }
+        }
+        if let destination = info["NSDestinationFilePath"] as? String {
+            let folder = URL(filePath: destination).deletingLastPathComponent().lastPathComponent
+            let verb: String
+            switch variant {
+            case "Copy": verb = "copied"
+            case "Move": verb = "moved"
+            case "Link": verb = "linked"
+            default: return nil
+            }
+            switch error.code {
+            case 4 where variant == "Move":
+                return "“\(name)” couldn’t be moved to “\(folder)” because either the former doesn’t exist, or the folder containing the latter doesn’t exist."
+            case 516:
+                return "“\(name)” couldn’t be \(verb) to “\(folder)” because an item with the same name already exists."
+            default: return nil
+            }
+        }
+        switch error.code {
+        case 4: return "The file “\(name)” doesn’t exist."
+        case 256: return "The file “\(name)” couldn’t be opened."
+        case 260 where variant == "Folder": return "The folder “\(name)” doesn’t exist."
+        case 260: return "The file “\(name)” couldn’t be opened because there is no such file."
+        case 512, 516:
+            let folder = url.deletingLastPathComponent().lastPathComponent
+            let message = "The file “\(name)” couldn’t be saved in the folder “\(folder)”"
+            return message + (error.code == 516 ? " because a file with the same name already exists." : ".")
+        default: return nil
+        }
+    }
+
     // MARK: Cocoa
 
     private struct CocoaTexts {

@@ -239,6 +239,11 @@ extension FileAttributeKey {
     static var _extendedAttributes: Self { Self("NSFileExtendedAttributes") }
 }
 
+#if os(iOS) && canImport(Glibc)
+private let creationDateAttribute = "user.nashi.creation-date"
+private let extensionHiddenAttribute = "user.nashi.extension-hidden"
+#endif
+
 extension _FileManagerImpl {
     func createFile(
         atPath path: String,
@@ -656,10 +661,35 @@ extension _FileManagerImpl {
             }
             
             var attributes = statAtPath.fileAttributes
+            #if os(iOS) && canImport(Glibc)
+            attributes[.type] = mode_t(statAtPath.st_mode).fileType.rawValue
+            attributes[.ownerAccountName] = nil
+            let metadata = _filemanager_shims_metadata(fsRep)
+            attributes[.immutable] = _writeFileAttributePrimitive(metadata.immutable)
+            attributes[.appendOnly] = _writeFileAttributePrimitive(metadata.append_only)
+            if metadata.has_birth_time {
+                attributes[.creationDate] = Date(seconds: Double(metadata.birth_seconds), nanoSeconds: Double(metadata.birth_nanoseconds))
+            }
+            let hidden = try? extensionHiddenAttribute.withCString {
+                try _extendedAttribute($0, at: fsRep, followSymlinks: false)
+            }
+            attributes[.extensionHidden] = _writeFileAttributePrimitive(hidden?.first == 1)
+            let storedDate = try? creationDateAttribute.withCString {
+                try _extendedAttribute($0, at: fsRep, followSymlinks: false)
+            }
+            if let storedDate,
+               let seconds = Double(String(decoding: storedDate, as: UTF8.self)), seconds.isFinite {
+                attributes[.creationDate] = Date(timeIntervalSince1970: seconds)
+            }
+            #endif
             try? Self._catInfo(for: URL(filePath: path, directoryHint: .isDirectory), statInfo: statAtPath, into: &attributes)
             #if !os(WASI) && !os(OpenBSD)
-            if let extendedAttrs = try? _extendedAttributes(at: fsRep, followSymlinks: false) {
-                attributes[._extendedAttributes] = extendedAttrs
+            if var extendedAttrs = try? _extendedAttributes(at: fsRep, followSymlinks: false) {
+                #if os(iOS) && canImport(Glibc)
+                extendedAttrs.removeValue(forKey: creationDateAttribute)
+                extendedAttrs.removeValue(forKey: extensionHiddenAttribute)
+                #endif
+                if !extendedAttrs.isEmpty { attributes[._extendedAttributes] = extendedAttrs }
             }
             #endif
             
@@ -809,7 +839,7 @@ extension _FileManagerImpl {
         _ attributes: [FileAttributeKey : Any],
         ofItemAtPath path: String
     ) throws {
-        let mode = _readFileAttributePrimitive(attributes[.posixPermissions], as: UInt.self)
+        let mode = _readFileAttributePrimitive(attributes[.posixPermissions], as: UInt32.self)
         let immutable = _readFileAttributePrimitive(attributes[.immutable], as: Bool.self)
         let appendOnly = _readFileAttributePrimitive(attributes[.appendOnly], as: Bool.self)
 
@@ -875,6 +905,25 @@ extension _FileManagerImpl {
                 throw CocoaError.errorWithFilePath(.fileWriteUnknown, path)
             }
             
+            #if os(iOS) && canImport(Glibc)
+            var item = stat()
+            guard stat(fileSystemRepresentation, &item) == 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            if let date = attributes[.creationDate] as? Date, date.timeIntervalSince1970.isFinite {
+                let value = Data(String(date.timeIntervalSince1970).utf8)
+                _ = creationDateAttribute.withCString { key in
+                    value.withUnsafeBytes { setxattr(fileSystemRepresentation, key, $0.baseAddress, $0.count, 0) }
+                }
+            }
+            if let hidden = _readFileAttributePrimitive(attributes[.extensionHidden], as: Bool.self) {
+                var value: UInt8 = hidden ? 1 : 0
+                _ = extensionHiddenAttribute.withCString { key in
+                    setxattr(fileSystemRepresentation, key, &value, 1, 0)
+                }
+            }
+            #endif
+
             // Use Result instead of throwing var to avoid compiler hang (rdar://119035093)
             lazy var statAtPath: Result<stat, CocoaError> = {
                 var result = stat()
@@ -952,15 +1001,17 @@ extension _FileManagerImpl {
                 #else
                 // Bias toward userID & groupID - try to prevent round trips to getpwnam if possible.
                 var leaveUnchanged: UInt32 { UInt32(bitPattern: -1) }
-                let rawUserID = userID.flatMap(uid_t.init) ?? user.flatMap(Platform.uid(forName:)) ?? leaveUnchanged
-                let rawGroupID = groupID.flatMap(gid_t.init) ?? group.flatMap(Platform.gid(forName:)) ?? leaveUnchanged
+                let rawUserID = userID.flatMap { uid_t(exactly: $0) } ?? user.flatMap(Platform.uid(forName:)) ?? leaveUnchanged
+                let rawGroupID = groupID.flatMap { gid_t(exactly: $0) } ?? group.flatMap(Platform.gid(forName:)) ?? leaveUnchanged
                 if chown(fileSystemRepresentation, rawUserID, rawGroupID) != 0 {
                     throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
                 }
                 #endif
             }
             
+            #if !(os(iOS) && canImport(Glibc))
             try Self._setCatInfoAttributes(attributes, path: path)
+            #endif
             
             if let extendedAttrs = attributes[.init("NSFileExtendedAttributes")] as? [String : Data] {
                 #if os(WASI) || os(OpenBSD)
@@ -974,9 +1025,11 @@ extension _FileManagerImpl {
             }
             
             if let date = attributes[.modificationDate] as? Date {
-                let (isecs, fsecs) = modf(date.timeIntervalSince1970)
-                if let tv_sec = time_t(exactly: isecs),
-                   let tv_usec = suseconds_t(exactly: round(fsecs * 1000000.0)) {
+                let seconds = date.timeIntervalSince1970
+                let wholeSeconds = floor(seconds)
+                let microseconds = ((seconds - wholeSeconds) * 1_000_000).rounded(.down)
+                if let tv_sec = time_t(exactly: wholeSeconds),
+                   let tv_usec = suseconds_t(exactly: microseconds) {
                     var timevals = (timeval(), timeval())
                     timevals.0.tv_sec = tv_sec
                     timevals.0.tv_usec = tv_usec

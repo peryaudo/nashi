@@ -104,27 +104,17 @@ outside the condition that names Apple's framework build (which the target does 
    D-opt), and the protocol `FileManagerDelegate` with the sixteen methods.
 2. Not declared there, and declared by Nashi in
    `Sources/Foundation/FileManager/FileManagerEnumeration.swift` as an extension of the exported
-   class, every body `nashiUnimplemented("<name>")`:
+   class:
    `contentsOfDirectory(at:includingPropertiesForKeys:options:)`,
    `enumerator(at:includingPropertiesForKeys:options:errorHandler:)`, `enumerator(atPath:)`,
-   `subpaths(atPath:)`, `fileExists(atPath:isDirectory:)` with the pointer to `ObjCBool` that
-   D-member declares, and the class `FileManager.DirectoryEnumerator` (an `NSEnumerator` subclass,
+   `subpaths(atPath:)`, and the class `FileManager.DirectoryEnumerator` (an `NSEnumerator` subclass,
    `@unchecked Sendable` as D-enum lists `Sendable`) with its six members. `URLResourceKey` is an
    empty structure in [SF] on the target; the declarations take it as it is.
-3. Declared there in a different shape, which the implementer settles (ADR-0099 allows the
-   vendored type to be corrected):
-   - the class does not inherit from `NSObject` [SF-F], so the conformances D-type lists
-     (`NSObjectProtocol`, `CVarArg`, `Hashable` and the rest) are missing, and `FileManager()`
-     is the class's own `init()`;
-   - `fileExists(atPath:isDirectory:)` takes `inout Bool` [SF-F]; the pointer form of point 2 is
-     added beside it, so `var isDir: ObjCBool = false` with `&isDir` reaches the declared form.
-     The `inout Bool` overload is a public symbol D-member does not have;
-   - `delegate` is `weak` [SF-F] where D-member declares `unowned(unsafe)`;
-   - `FileManagerDelegate` refines `AnyObject` and `Sendable` and gives the methods default
-     bodies in an extension [SF-D], where D-del has it refine `NSObjectProtocol` with optional
-     methods. A probe's delegate is an `NSObject` subclass that implements only some methods;
-   - `FileAttributeKey` and `FileAttributeType` are Swift structures with raw values of the form
-     `NSFile…` [SF-F]; D-key and D-ftype do not state the raw values (U22).
+3. The vendored class inherits `NSObject` on the target. The delegate protocol refines
+   `NSObjectProtocol` and Swift default implementations forward URL callbacks to path
+   callbacks. The target keeps weak delegate storage. The public `fileExists` overload takes
+   the documented `ObjCBool` pointer. FoundationEssentials uses an internal `inout Bool` overload. `FileAttributeKey` and `FileAttributeType`
+   are Swift structures with raw values confirmed by U22.
 
 ## Availability and deprecation
 
@@ -345,6 +335,37 @@ Errors
 
 ## Observed
 
+- U1. The shared instance has stable identity and a separately initialized manager is distinct.
+  See `default_same_object` and `init_distinct_object`.
+- U2–U4. The delegate logs in `delegate_copy_both`, `delegate_link_both`,
+  `delegate_move_both` and `delegate_remove_both` show URL callbacks when both forms are
+  implemented. Copy, link and remove visit each recorded entry. Move visits only its root.
+  `delegate_remove_denied_child` shows Cocoa 513 on the parent left nonempty.
+  The denied-root probes for copy, move and remove record success with no operation.
+  `delegate_copy_error_proceed_true` and `delegate_copy_error_proceed_false` record error 516
+  and preserved destination bytes in both cases, with only the latter throwing.
+  `delegate_move_error_proceed_true` records error 516 followed by success and a tree with
+  only the destination name.
+- U5–U8. An existing directory succeeds with intermediates enabled and otherwise throws
+  Cocoa 516. An existing file at the leaf throws 516. A missing parent without intermediates
+  gives Cocoa 4 with POSIX 2. A regular-file ancestor gives Cocoa 512 with POSIX 20, naming
+  the ancestor itself when intermediates are enabled. See the `createDirectory_existing_*`,
+  `createDirectory_parent_is_file` and `createDirectory_intermediates_false_missing_parent`
+  probes. `createDirectory_default_permissions` and `createFile_attributes_permissions`
+  record 0755 and 0644 under the oracle process. B3 makes these dependent on the process umask.
+- U9–U10, U26. `errors_exists_destination_keys` records Cocoa 516 with POSIX 17.
+  Copy, move and hard link report both operation paths and use the source for the file path
+  and URL. Their messages name the source and the destination's containing folder. A symbolic
+  link collision has the save description with the link name and its parent.
+  `errors_not_found_path_and_url_keys` records Cocoa 260 with POSIX 2 for a missing copy
+  source, missing attributes and missing directory listing. The path listing has the folder
+  variant. `moveItem_missing_source` records Cocoa 4 with both paths, the move variant and
+  POSIX 2. `removeItem_missing` records Cocoa 4 with the remove variant and POSIX 2.
+  `destinationOfSymbolicLink_not_a_link` records Cocoa 256 with POSIX 22 for an existing
+  non-link, and Cocoa 260 with POSIX 2 for a missing item.
+  `moveItem_onto_itself` succeeds and `copyItem_onto_itself` throws Cocoa 516.
+- U11. `copyItem_preserves_permissions` and `copyItem_preserves_modification_date` record
+  equal modes and modification times. `copyItem_symlink_in_tree` records the copied link.
 - U14. The pointer form reports files and links to files as non-directories and directories
   and links to directories as directories. A dangling link or missing item returns false.
   The empty string and unexpanded tilde forms return false. A trailing slash succeeds for a
@@ -377,6 +398,15 @@ Errors
   `enumerator_url_produces_relative_paths`, `enumerator_url_skips_hidden`,
   `enumerator_url_skips_subdirectory_descendants` and `enumerator_url_missing_directory_handler`.
 
+- U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
+  `attributes_symlink_keys` record the same key set, including extension hidden and both file
+  flags. Owner account name is absent, and `attributes_value_kinds` records the file type as
+  a string. `FileAttributeKey_raw_values` records `NSFileReferenceCount` for reference count.
+  `setAttributes_creation_date` and `setAttributes_modification_date` read back the date
+  assigned. `setAttributes_follows_symlink` observes the mode change on the target. A missing
+  item with permission attributes throws Cocoa 4 with POSIX 2 in `setAttributes_missing_item`.
+  `setAttributes_unknown_key` succeeds and applies a known permission attribute in the same call.
+
 ## Not probed
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
@@ -386,8 +416,11 @@ Errors
   root needs a probe that first creates the root and records its entries. The existing
   `enumerator_path_symlink_not_followed` records a missing root.
 - `moveItem` across volumes (B7): the sandbox is on one volume.
-- The order of `contentsOfDirectory` and of an enumerator in a directory of more than one entry:
-  undefined by D-member, and would record a property of the host file system.
+- The order of `contentsOfDirectory` is undefined by D-member. The shallow URL enumerator
+  probe records sibling order, which differs on the target filesystem. Comparing the same
+  entries with their levels and flags in a normalized order would isolate the option.
+- To distinguish the creation mode from the process umask, run the two default-permission
+  cases with a deliberately set and then restored umask, recording the resulting modes.
 - `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
   without other frameworks; a directory named `x.app` with one entry would settle whether a
   name alone makes a package.
@@ -400,4 +433,5 @@ for U1–U26. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
-Listed in `conformance/TARGET_AREAS.txt`. The reported target run had 146 passes, 74 failures and 24 traps before the enumeration changes.
+Listed in `conformance/TARGET_AREAS.txt`. The target judge reported 168 passes and 76
+failures after the enumeration changes and before the vendored corrections described above.

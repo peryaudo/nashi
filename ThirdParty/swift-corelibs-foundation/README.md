@@ -160,3 +160,10 @@ cannot be written, the names of the types in them, and what the members of `NSAr
 that read and write a file share; in `Sources/Foundation/Dictionary/NSDictionary.m`, the two functions
 that put a key into a dictionary without copying it; and in
 `Sources/Foundation/Notification/ObjectIdentity.swift`, which equal objects are one object.
+
+### `file-manager-error-descriptions`
+
+Use the Cocoa domain's named-file descriptions for the FileManager operation
+errors recorded in `docs/spec/Foundation/FileManager.md`.
+
+Files changed: `Sources/Foundation/CFError.swift`.

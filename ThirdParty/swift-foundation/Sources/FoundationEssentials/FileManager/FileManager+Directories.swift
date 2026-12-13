@@ -389,8 +389,8 @@ extension _FileManagerImpl {
             func _create(path: String, leafFile: Bool = true) throws {
                 var isDir = false
                 guard !fileManager.fileExists(atPath: path, isDirectory: &isDir) else {
-                    if !isDir && leafFile {
-                        throw CocoaError.errorWithFilePath(path, errno: EEXIST, reading: false)
+                    if !isDir {
+                        throw CocoaError.errorWithFilePath(path, errno: leafFile ? EEXIST : ENOTDIR, reading: false)
                     }
                     return
                 }

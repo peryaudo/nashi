@@ -831,3 +831,18 @@ collation and language preferences. Fixed locales without preferences use their
 identifier. See U57 in `docs/spec/Foundation/Locale.md`.
 
 Files changed: `Sources/FoundationInternationalization/String/String+SortComparator.swift`.
+
+### `file-manager-compatibility`
+
+Use NSObject identity and the documented delegate protocol shape. Preserve source
+modification times on file copies, allow moves to the same path, and report a
+regular-file ancestor when creating intermediate directories. On the target,
+read Linux inode metadata and store settable creation dates and extension visibility
+as extended attributes. The FileManager memo records the public oracle cases.
+
+Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`,
+`Sources/FoundationEssentials/FileManager/SwiftFileManagerDelegate.swift`,
+`Sources/FoundationEssentials/FileManager/FileOperations.swift`,
+`Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`,
+`Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
+`Sources/_FoundationCShims/include/filemanager_shims.h`.

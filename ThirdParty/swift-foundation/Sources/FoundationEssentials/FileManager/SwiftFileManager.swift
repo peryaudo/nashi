@@ -12,7 +12,7 @@
 
 #if !FOUNDATION_FRAMEWORK
 
-internal import Synchronization
+import ObjectiveC
 
     /// Values representing a file's type attribute.
     ///
@@ -72,7 +72,7 @@ public struct FileAttributeKey: Hashable, RawRepresentable, Sendable {
     /// The key in a file attribute dictionary whose value indicates the file's last modified date.
     public static let modificationDate = Self(rawValue: "NSFileModificationDate")
     /// The key in a file attribute dictionary whose value indicates the file's reference count.
-    public static let referenceCount = Self(rawValue: "NSFileCount")
+    public static let referenceCount = Self(rawValue: "NSFileReferenceCount")
     /// The key in a file attribute dictionary whose value indicates the identifier for the device on which the file resides.
     public static let deviceIdentifier = Self(rawValue: "NSFileDeviceIdentifier")
     /// The key in a file attribute dictionary whose value indicates the name of the file's owner.
@@ -151,7 +151,7 @@ extension FileManager {
         public static let withoutUI = Self(rawValue: 1 << 1)
     }
     
-    public struct DirectoryEnumerationOptions : OptionSet, Sendable {
+    public struct DirectoryEnumerationOptions : OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         
         public init(rawValue: UInt) {
@@ -232,40 +232,20 @@ extension FileManager {
     }
 }
 
-open class FileManager : @unchecked Sendable {
+@objc(NSFileManager)
+open class FileManager : NSObject, @unchecked Sendable {
     // Sendable note: _impl may only be mutated in `init`
     private var _impl: _FileManagerImpl
-    private let _lock = Mutex(State(delegate: nil))
-    private let isDefault: Bool
-    
-    private static let _default = FileManager(default: true)
+    private static let _default = FileManager()
     open class var `default`: FileManager {
         _default
     }
-    
-    private struct State {
-        weak var delegate: (any FileManagerDelegate)?
-    }
 
-    open weak var delegate: (any FileManagerDelegate)? {
-        get {
-            _lock.withLock { $0.delegate }
-        }
-        set {
-            precondition(newValue == nil || !isDefault, "You cannot set a delegate on the default file manager. To use a delegate, create a non-global instance of a FileManager.")
-            _lock.withLock { $0.delegate = newValue }
-        }
-    }
-    
-    public init() {
-        isDefault = false
+    open weak var delegate: (any FileManagerDelegate)?
+
+    public override init() {
         _impl = _FileManagerImpl()
-        _impl._manager = self
-    }
-    
-    private init(default: Bool) {
-        isDefault = `default`
-        _impl = _FileManagerImpl()
+        super.init()
         _impl._manager = self
     }
 
@@ -361,8 +341,15 @@ open class FileManager : @unchecked Sendable {
         _impl.fileExists(atPath: path)
     }
 
-    open func fileExists(atPath path: String, isDirectory: inout Bool) -> Bool {
+    func fileExists(atPath path: String, isDirectory: inout Bool) -> Bool {
         _impl.fileExists(atPath: path, isDirectory: &isDirectory)
+    }
+
+    open func fileExists(atPath path: String, isDirectory: UnsafeMutablePointer<ObjCBool>?) -> Bool {
+        var directory = false
+        guard _impl.fileExists(atPath: path, isDirectory: &directory) else { return false }
+        isDirectory?.pointee = ObjCBool(directory)
+        return true
     }
 
     open func isReadableFile(atPath path: String) -> Bool {

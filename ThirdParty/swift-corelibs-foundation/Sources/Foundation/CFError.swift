@@ -37,6 +37,9 @@ extension NSError {
         if let provider = ErrorProviders.provider(for: domain), let answer = provider(self, key) {
             return answer
         }
+        if key == NSLocalizedDescriptionKey, let description = SystemErrorDomains.namedFileDescription(self) {
+            return description
+        }
         return SystemErrorDomains.value(for: key, domain: domain, code: code, userInfo: userInfo)
     }
 

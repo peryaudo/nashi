@@ -46,7 +46,7 @@ extension FileManager {
             guard let root else { return nil }
             if !started {
                 started = true
-                if returnsURLs || (try? manager.attributesOfItem(atPath: root.path)[.type] as? FileAttributeType) == .typeDirectory {
+                if returnsURLs || (try? manager.attributesOfItem(atPath: root.path)[.type] as? String) == FileAttributeType.typeDirectory.rawValue {
                     appendChildren(of: "", at: 1, root: root)
                 }
             } else if shouldDescend, let current {
@@ -134,12 +134,6 @@ extension FileManager {
         try? subpathsOfDirectory(atPath: path)
     }
 
-    public func fileExists(atPath path: String, isDirectory: UnsafeMutablePointer<ObjCBool>?) -> Bool {
-        var directory = false
-        guard fileExists(atPath: path, isDirectory: &directory) else { return false }
-        isDirectory?.pointee = ObjCBool(directory)
-        return true
-    }
 }
 
 extension FileManager.DirectoryEnumerator: @unchecked Sendable {}
