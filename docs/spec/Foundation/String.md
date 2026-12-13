@@ -1215,6 +1215,9 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   mask without `:` (58), which a lone `:` escapes (E4's colon rule; the golden does not say
   whether a `:` after a `/` is escaped). No set leaves a character above U+007F as it is
   (`percent_set_high_<set>`, which record an empty `allowed` for every set).
+  `CharacterSet.contains(_:)` over each set is recorded whole for U+0000 to U+007F in
+  `characterSet_contains_ascii_<set>` (so whether `urlPathAllowed` holds `:` is settled directly,
+  not hidden by the colon rule) and for a non-ASCII sample in `characterSet_contains_high_<set>`.
 
 - Y5. `CharacterSet.alphanumerics.contains(_:)` agrees with the target's `letters` plus
   the number categories Nd, Nl and No for every BMP scalar
