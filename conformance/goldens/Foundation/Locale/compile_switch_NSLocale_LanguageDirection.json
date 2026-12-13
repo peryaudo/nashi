@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Locale/compile_switch_NSLocale_LanguageDirection",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["unknown", "leftToRight", "rightToLeft", "topToBottom", "bottomToTop"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56ed42f940f49dd15397d280cffe08691f27cc2a8e6f44d707e18924e9e917f2"
+}
