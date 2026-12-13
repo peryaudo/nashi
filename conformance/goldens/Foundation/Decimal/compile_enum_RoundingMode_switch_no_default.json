@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_enum_RoundingMode_switch_no_default",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["plain", "down", "up", "bankers"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b37fb45108cb0f7e5dfdb9cf0314096eeb481baf3dce6d5b21316e6e801825fc"
+}

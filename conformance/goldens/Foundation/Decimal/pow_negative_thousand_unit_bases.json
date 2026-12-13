@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/pow_negative_thousand_unit_bases",
+  "records": [
+    {
+      "key": "one_odd",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "minus_one_odd",
+      "kind": "value",
+      "value": "-1"
+    },
+    {
+      "key": "minus_one_even",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85ce0f5c42a62eeab3776de7cbdf9a84b14fad21e9466b870440bcfab40f4ed3"
+}
