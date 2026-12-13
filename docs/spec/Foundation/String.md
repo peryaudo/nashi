@@ -551,7 +551,11 @@ Format initializers
   `18.446.744.073.414.584.320` for `%u` of `UInt32(4000000000)` in `de_DE`.
   `format_locale_unsigned_negative` records `18,446,744,073,709,551,615` for each of
   `%hhu`, `%hu` and `%u` of `Int32(-1)` in `en_US`. With a nil locale it records
-  `255`, `65535` and `4294967295`, respectively.
+  `255`, `65535` and `4294967295`, respectively. Against the toolchain's Foundation on
+  Linux, which judges this area while `conformance/TARGET_AREAS.txt` does not list it, both
+  probes FAIL (`tools/conform --filter Foundation/String/<name>`): `%u` there prints a signed
+  value (`-294.967.296`, `-1`). The goldens are the simulator's and the probes stand; the
+  difference is the toolchain's and says nothing about the Nashi target.
 - Whether a localized number longer than 768 UTF-16 code units keeps the locale's separator or
   takes the printf text. Apple's
   [CFNumberFormatter.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumberFormatter.c)
