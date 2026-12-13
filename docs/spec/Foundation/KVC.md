@@ -305,6 +305,11 @@ Probe names below are relative to `Foundation/KVC`.
   member accessors. The NSArray test is false.
 - G15. `g15_access_ivars` records true for NSObject and its plain subclass,
   false for the override.
+- G15, G4, T2 (strings). `g15_access_ivars_string` and `g15_access_ivars_mutable_string`
+  read the class property on the runtime class of bridged NSString and NSMutableString
+  instances (empty, short, long and non-ASCII) and on the two declared classes. They have no
+  golden yet. Nashi opts its two concrete string storage classes out to protect their backing
+  storage; that choice stands only if the goldens record false for those instances.
 
 ### Setters, undefined keys and batch operations
 
@@ -557,7 +562,7 @@ Probe names below are relative to `Foundation/KVC`.
 | `setNilValueForKey(_:)` | S4 (override) | — | S4 (default) |
 | `dictionaryWithValues(forKeys:)` | D3 | empty key list | U6 analog |
 | `setValuesForKeys(_:)` | D4 | D4 (NSNull for optional and scalar) | U5 |
-| `accessInstanceVariablesDirectly` | G15 | — | G11 |
+| `accessInstanceVariablesDirectly` | G15 | G15 (string classes) | G11 |
 | `validateValue` (both) | V1, V2, V3 | — | V2 (throwing) |
 | mutable proxies | M1–M3 (key), M5 (array path), M6 (ordered-set reads) | M4, M5 (empty array) | M4 (count or add without a getter) |
 | constants | C1–C3 | — | — |
@@ -698,8 +703,6 @@ It produced no target probe verdicts.
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
   signed string conversion to 32 bits.
-- G4, T2. Query direct ivar access on each concrete string class. Nashi opts its
-  two concrete string storage classes out to protect their backing storage.
 
 - S8. A box of another struct assigned to an NSRange or CGRect setter. For CGRect, Nashi
   requires an exact encoding match when the typed accessor is unavailable. For
