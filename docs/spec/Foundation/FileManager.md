@@ -1406,7 +1406,7 @@ At `764a74730`, the target judge reported `Foundation/FileManager: public
 `URLResourceValues.isPackage` during URL enumeration or direct resource
 lookup. The judge could not open the shared compile-failure record lock.
 
-The rerun at `e95fc7e05` exited with status 2 and reported
+The reruns at `e95fc7e05` and `0fbb8905c` exited with status 2 and reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. All traps were in
 package-skipping enumeration or direct lookup and named
 `URLResourceValues.isPackage`. The shared compile-failure record lock
