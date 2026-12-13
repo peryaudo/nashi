@@ -312,6 +312,9 @@ golden of that text; each is repaired under its id.
   public probes and goldens, and target area list matched `8b91788bf`.
   The reruns through `harness/long-run` at `87a820761`, `c3a33f5b0`, and `8913e9699`
   all ended with `state=exited` and `exit=killed` before the judge printed a verdict.
+  The `uuid-conform` run at `1790d67e8` also ended with `state=exited` and
+  `exit=killed` after printing the `tools/conform --filter Foundation/UUID` invocation.
+  That run produced no target verdict.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
