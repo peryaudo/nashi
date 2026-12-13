@@ -319,6 +319,9 @@ ordered list of calls seen.
   one: the calls after a spin (one `willSave` in all, or two) and the flag. After the first save,
   resign, `needsSave = true`, `becomeCurrent()`: two calls in all, or three. Before the first spin,
   `becomeCurrent()` twice, or with `resignCurrent()` between: one call, or two.
+  With a delegate, `needsSave` read immediately after the first `becomeCurrent()` of a new
+  activity, in the default state and after `needsSave = true`: `false`, or `true`
+  (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`).
 
 ### S: description
 
@@ -420,13 +423,6 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
 
 ## Not probed
 
-- Read `needsSave` immediately after a single first activation of an activity with a
-  delegate and the default save state. Nashi clears the initial flag as it queues the delegate save. The immediate read after
-  a single first activation in `e3_needs_save_after_become_current` has no delegate.
-
-- Set `needsSave = true` explicitly before first activation with a delegate and read it
-  immediately afterward. Nashi preserves the explicit request until save delivery, as
-  on reactivation in `g4_needs_save_resigned_then_current`.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
