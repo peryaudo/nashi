@@ -22,8 +22,9 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
 
     // Subclasses in other modules need this initializer to inherit the convenience initializers.
     @usableFromInline
-    internal init(storage path: IndexPath) {
-        self.path = path
+    @objc(_nashiInitWithIndexStorage:)
+    internal init(storage indexes: [Int]) {
+        path = IndexPath(indexes: indexes)
         super.init()
     }
 
@@ -44,13 +45,13 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
                 if paths.count == paths.capacity {
                     paths = paths.filter { $0.value.object != nil }
                 }
-                let object = NSIndexPath(storage: path)
+                let object = NSIndexPath(storage: Array(path))
                 paths[path] = WeakPath(object)
                 return object
             }
             self.init(shared: unsafeDowncast(shared, to: Self.self))
         } else {
-            self.init(storage: path)
+            self.init(storage: Array(path))
         }
     }
 
