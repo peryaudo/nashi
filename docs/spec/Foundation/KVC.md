@@ -310,8 +310,8 @@ Probe names below are relative to `Foundation/KVC`.
   `s1_underscore_only` logs `_setK` when that is the only setter. S2. `s2_unwrap_int`
   writes 3, 3, 1 for 3, 3.9 and true. `s2_unwrap_string` writes 12 for the string "12".
   `s2_unwrap_double` writes 4.0 and 2.25 for integer and floating-point inputs.
-  `s2_unwrap_int_negative` assigns −2.5 and −3.9 to an Int: truncation toward
-  zero would leave −2 and −3, flooring −3 and −4.
+  `s2_unwrap_int_negative` records −2 and −3 after assigning −2.5 and −3.9 to
+  an Int, respectively. Both assignments truncate toward zero.
 - S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
   writes 42 for "42". On a computed Swift Bool, `s3_bool_computed` records true
   and false for "YES" and "no", and `s3_bool_computed_number` records true and
