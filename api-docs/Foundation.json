@@ -66699,7 +66699,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_CVarArg"
     },
     {
       "name": "ProcessInfo:CustomDebugStringConvertible",
@@ -66716,7 +66717,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_CustomDebugStringConvertible"
     },
     {
       "name": "ProcessInfo:CustomStringConvertible",
@@ -66733,7 +66735,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_CustomStringConvertible"
     },
     {
       "name": "ProcessInfo:Equatable",
@@ -66750,7 +66753,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_Equatable"
     },
     {
       "name": "ProcessInfo:Hashable",
@@ -66767,7 +66771,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_Hashable"
     },
     {
       "name": "ProcessInfo:NSObjectProtocol",
@@ -66784,7 +66789,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_NSObjectProtocol"
     },
     {
       "name": "ProcessInfo:Sendable",
@@ -66801,7 +66807,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_sendable"
     },
     {
       "name": "ProcessInfo:SendableMetatype",
@@ -66818,7 +66825,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ProcessInfo_SendableMetatype"
     },
     {
       "name": "ProcessInfo.processInfo",
@@ -66835,7 +66843,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/processinfo",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_processInfo"
     },
     {
       "name": "ProcessInfo.arguments",
@@ -66852,7 +66861,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/arguments",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_arguments"
     },
     {
       "name": "ProcessInfo.environment",
@@ -66869,7 +66879,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/environment",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_environment"
     },
     {
       "name": "ProcessInfo.globallyUniqueString",
@@ -66886,7 +66897,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/globallyuniquestring",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_globallyUniqueString"
     },
     {
       "name": "ProcessInfo.isMacCatalystApp",
@@ -66903,7 +66915,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/ismaccatalystapp",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isMacCatalystApp"
     },
     {
       "name": "ProcessInfo.isiOSAppOnMac",
@@ -66920,7 +66933,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/isiosapponmac",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isiOSAppOnMac"
     },
     {
       "name": "ProcessInfo.isiOSAppOnVision",
@@ -66937,7 +66951,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/isiosapponvision",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isiOSAppOnVision"
     },
     {
       "name": "ProcessInfo.processIdentifier",
@@ -66954,7 +66969,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/processidentifier",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_processIdentifier"
     },
     {
       "name": "ProcessInfo.processName",
@@ -66971,7 +66987,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/processname",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_processName"
     },
     {
       "name": "ProcessInfo.userName",
@@ -67039,7 +67056,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/hostname",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_hostName"
     },
     {
       "name": "ProcessInfo.operatingSystemVersionString",
@@ -67056,7 +67074,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemversionstring",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_operatingSystemVersionString"
     },
     {
       "name": "ProcessInfo.operatingSystemVersion",
@@ -67073,7 +67092,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_operatingSystemVersion"
     },
     {
       "name": "ProcessInfo.processorCount",
@@ -67090,7 +67110,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/processorcount",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_processorCount"
     },
     {
       "name": "ProcessInfo.activeProcessorCount",
@@ -67107,7 +67128,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activeprocessorcount",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_activeProcessorCount"
     },
     {
       "name": "ProcessInfo.physicalMemory",
@@ -67124,7 +67146,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/physicalmemory",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_physicalMemory"
     },
     {
       "name": "ProcessInfo.systemUptime",
@@ -67141,7 +67164,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/systemuptime",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_systemUptime"
     },
     {
       "name": "ProcessInfo.thermalState",
@@ -67158,7 +67182,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.property",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_thermalState"
     },
     {
       "name": "ProcessInfo.isLowPowerModeEnabled",
@@ -67175,7 +67200,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/islowpowermodeenabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isLowPowerModeEnabled"
     },
     {
       "name": "ProcessInfo.thermalStateDidChangeNotification",
@@ -67192,7 +67218,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstatedidchangenotification",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_thermalStateDidChangeNotification"
     },
     {
       "name": "ProcessInfo.disableSuddenTermination()",
@@ -67277,7 +67304,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/isoperatingsystematleast(_:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_isOperatingSystemAtLeast"
     },
     {
       "name": "ProcessInfo.operatingSystem()",
@@ -67303,7 +67331,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystem()",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_operatingSystem"
     },
     {
       "name": "ProcessInfo.operatingSystemName()",
@@ -67329,7 +67358,8 @@
         "watchOS": "2.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/processinfo/operatingsystemname()",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_operatingSystemName"
     },
     {
       "name": "ProcessInfo.beginActivity(options:reason:)",
@@ -67346,7 +67376,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/beginactivity(options:reason:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_beginActivity"
     },
     {
       "name": "ProcessInfo.endActivity(_:)",
@@ -67363,7 +67394,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/endactivity(_:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_endActivity"
     },
     {
       "name": "ProcessInfo.performActivity(options:reason:using:)",
@@ -67380,7 +67412,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/performactivity(options:reason:using:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_performActivity"
     },
     {
       "name": "ProcessInfo.performExpiringActivity(withReason:using:)",
@@ -67397,7 +67430,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/performexpiringactivity(withreason:using:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_performExpiringActivity"
     },
     {
       "name": "NSNotification.Name.NSProcessInfoPowerStateDidChange",
@@ -67414,7 +67448,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsnotification/name-swift.struct/nsprocessinfopowerstatedidchange",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_NSProcessInfoPowerStateDidChange"
     },
     {
       "name": "OperatingSystemVersion",
@@ -67431,7 +67466,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_struct_OperatingSystemVersion"
     },
     {
       "name": "OperatingSystemVersion.init()",
@@ -67448,7 +67484,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/init()",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_init"
     },
     {
       "name": "OperatingSystemVersion.init(majorVersion:minorVersion:patchVersion:)",
@@ -67465,7 +67502,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/init(majorversion:minorversion:patchversion:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_init"
     },
     {
       "name": "OperatingSystemVersion.majorVersion",
@@ -67482,7 +67520,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/majorversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_majorVersion"
     },
     {
       "name": "OperatingSystemVersion.minorVersion",
@@ -67499,7 +67538,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/minorversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_minorVersion"
     },
     {
       "name": "OperatingSystemVersion.patchVersion",
@@ -67516,7 +67556,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/patchversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_patchVersion"
     },
     {
       "name": "OperatingSystemVersion:BitwiseCopyable",
@@ -67533,7 +67574,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_OperatingSystemVersion_BitwiseCopyable"
     },
     {
       "name": "OperatingSystemVersion:Sendable",
@@ -67550,7 +67592,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_OperatingSystemVersion_sendable"
     },
     {
       "name": "OperatingSystemVersion:SendableMetatype",
@@ -67567,7 +67610,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_OperatingSystemVersion_SendableMetatype"
     },
     {
       "name": "ProcessInfo.ActivityOptions",
@@ -67584,7 +67628,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_struct_ActivityOptions"
     },
     {
       "name": "ProcessInfo.ActivityOptions.init(rawValue:)",
@@ -67601,7 +67646,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/init(rawvalue:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_init"
     },
     {
       "name": "ProcessInfo.ActivityOptions.rawValue",
@@ -67619,7 +67665,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_init"
     },
     {
       "name": "ProcessInfo.ActivityOptions.idleDisplaySleepDisabled",
@@ -67636,7 +67683,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/idledisplaysleepdisabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.idleSystemSleepDisabled",
@@ -67653,7 +67701,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/idlesystemsleepdisabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.suddenTerminationDisabled",
@@ -67670,7 +67719,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/suddenterminationdisabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.automaticTerminationDisabled",
@@ -67687,7 +67737,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/automaticterminationdisabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.userInitiated",
@@ -67704,7 +67755,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinitiated",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.userInteractive",
@@ -67721,7 +67773,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinteractive",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.userInitiatedAllowingIdleSystemSleep",
@@ -67738,7 +67791,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/userinitiatedallowingidlesystemsleep",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.background",
@@ -67755,7 +67809,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/background",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.latencyCritical",
@@ -67772,7 +67827,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/latencycritical",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.animationTrackingEnabled",
@@ -67789,7 +67845,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/animationtrackingenabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions.trackingEnabled",
@@ -67806,7 +67863,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions/trackingenabled",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_constants"
     },
     {
       "name": "ProcessInfo.ActivityOptions:BitwiseCopyable",
@@ -67823,7 +67881,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_BitwiseCopyable"
     },
     {
       "name": "ProcessInfo.ActivityOptions:Equatable",
@@ -67840,7 +67899,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_Equatable"
     },
     {
       "name": "ProcessInfo.ActivityOptions:ExpressibleByArrayLiteral",
@@ -67857,7 +67917,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_ExpressibleByArrayLiteral"
     },
     {
       "name": "ProcessInfo.ActivityOptions:OptionSet",
@@ -67874,7 +67935,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ActivityOptions_optionset"
     },
     {
       "name": "ProcessInfo.ActivityOptions:RawRepresentable",
@@ -67891,7 +67953,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_RawRepresentable"
     },
     {
       "name": "ProcessInfo.ActivityOptions:Sendable",
@@ -67908,7 +67971,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_Sendable"
     },
     {
       "name": "ProcessInfo.ActivityOptions:SendableMetatype",
@@ -67925,7 +67989,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_SendableMetatype"
     },
     {
       "name": "ProcessInfo.ActivityOptions:SetAlgebra",
@@ -67942,7 +68007,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/activityoptions",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ActivityOptions_SetAlgebra"
     },
     {
       "name": "ProcessInfo.ThermalState",
@@ -67959,7 +68025,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_enum_ThermalState"
     },
     {
       "name": "ProcessInfo.ThermalState.nominal",
@@ -67976,7 +68043,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/nominal",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_enum_ThermalState"
     },
     {
       "name": "ProcessInfo.ThermalState.fair",
@@ -67993,7 +68061,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/fair",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_enum_ThermalState"
     },
     {
       "name": "ProcessInfo.ThermalState.serious",
@@ -68010,7 +68079,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/serious",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_enum_ThermalState"
     },
     {
       "name": "ProcessInfo.ThermalState.critical",
@@ -68027,7 +68097,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/critical",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_enum_ThermalState"
     },
     {
       "name": "ProcessInfo.ThermalState.init(rawValue:)",
@@ -68044,7 +68115,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum/init(rawvalue:)",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ThermalState_rawValue"
     },
     {
       "name": "ProcessInfo.ThermalState.rawValue",
@@ -68062,7 +68134,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_ThermalState_rawValue"
     },
     {
       "name": "ProcessInfo.ThermalState:BitwiseCopyable",
@@ -68079,7 +68152,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_BitwiseCopyable"
     },
     {
       "name": "ProcessInfo.ThermalState:Equatable",
@@ -68096,7 +68170,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_Equatable"
     },
     {
       "name": "ProcessInfo.ThermalState:Hashable",
@@ -68113,7 +68188,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_Hashable"
     },
     {
       "name": "ProcessInfo.ThermalState:RawRepresentable",
@@ -68130,7 +68206,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_RawRepresentable"
     },
     {
       "name": "ProcessInfo.ThermalState:Sendable",
@@ -68147,7 +68224,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_Sendable"
     },
     {
       "name": "ProcessInfo.ThermalState:SendableMetatype",
@@ -68164,7 +68242,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
-      "area": "Foundation/ProcessInfo"
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_SendableMetatype"
     }
   ]
 }
