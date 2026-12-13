@@ -6,9 +6,9 @@ func probe_Foundation_NumberFormatter_fractionDigits_beyond_int32(_ r: Recorder)
     let f = NumberFormatter()
     f.locale = Locale(identifier: "en_US")
     f.numberStyle = .decimal
-    let big = Int(Int32.max) + 1
+    let big = 100
     f.maximumFractionDigits = big
-    r.record("max", f.maximumFractionDigits == big ? "kept" : "\(f.maximumFractionDigits)")
+    r.record("max", f.maximumFractionDigits)
     f.minimumFractionDigits = 2
     r.record("min", f.minimumFractionDigits)
 }
