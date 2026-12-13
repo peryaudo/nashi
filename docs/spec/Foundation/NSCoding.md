@@ -1716,9 +1716,10 @@ These cases lack direct observations. The inputs that would settle them are name
   the superclass. `y3_getter_answers_nil` (class kept, nil ignored), `y3_getter_writes_nothing` and
   `y3_getter_writes_field_only` (`"g"` in `$top`) are bounded by the same goldens.
   `y3_getter_class_table_wins` maps both the probe class and the class its getter answers (superclass) to different
-  names in `setClassName`, and the reader maps both back; its archive's `$classname` tells which table entry the
-  archiver consulted (the substituted class's, the original's, or neither). Its earlier golden mapped only the probe
-  class, never consulted, and equalled the superclass probe's; it is stale and awaits a new oracle answer.
+  names in `setClassName`, and the reader maps both back. Its golden answers: the archive's only `$classname` is
+  `probe.y3.base_named`, the name of the class the getter answered, so the archiver consulted the table entry of the
+  substituted class (not the original's); `getter_calls` is 1, the decoded root is the superclass and not the probe
+  class, `value` is 5 and `error` is nil.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
