@@ -282,12 +282,13 @@ complete. Neither URL resource values nor package-skipping enumeration can
 therefore be completed for every directory from probes: where no sourced
 declaration decides an extension, the answer stays an unimplemented operation.
 
-The part that needs no declaration is probed on its own, apart from any directory with an
-extension: `resource_values_is_package_no_extension_or_directory` (regular files named like
-packages, and directories without an extension, one holding `Contents/Info.plist`) and
-`enumerator_url_package_skip_no_candidates` (package skipping over such a tree). Their goldens
-are pending. They check the two prerequisites and do not narrow the open classification of
-directories with an extension.
+`resource_values_is_package_no_extension_or_directory` records `false` for each
+extensionless directory, including the one with `Contents/Info.plist`, and for each
+regular file, including those with `.app`, `.bundle`, `.rtfd` and `.APP` extensions.
+`enumerator_url_package_skip_no_candidates` records the same six sorted relative paths
+with and without `.skipsPackageDescendants`, including the nested directories and their
+contents. These observations settle the directory and extension prerequisites for those
+items.
 
 ## Unspecified: confirm with a probe
 
@@ -846,3 +847,7 @@ Subsequent worker reruns of `make conform FILTER=Foundation/FileManager`,
 including the run tracked as `filemanager-conform`, reported `state=exited`
 and `exit=killed`. Their only output was `tools/conform --filter Foundation/FileManager`.
 The last supplied target verdict above remains the latest verdict in this memo.
+
+After the two package prerequisite goldens were recorded, the worker ran
+`make conform FILTER=Foundation/FileManager` through `harness/long-run`. The wait
+reported `state=exited` and `exit=killed` before the judge printed a verdict.
