@@ -296,6 +296,11 @@ inputs, and no probe or golden of this area supplies either:
   oracle needs an app build with its own declaration, which is a change of the oracle host
   (see "Not probed").
 
+The first input is a source to be found, not a probe to be written. The second starts with
+a `harness/` item that gives the oracle host's `Info.plist` the declaration; only then can
+this area add a public and a holdout probe that compare a declared with an undeclared
+extension.
+
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
 regular file, including those with `.app`, `.bundle`, `.rtfd` and `.APP` extensions.
