@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_flags_unset_and_false",
+  "records": [
+    {
+      "key": "unsetLeap",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "unsetRepeated",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "falseLeap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "falseRepeated",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "trueRepeated",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abcb30036c0dc47986c93b67cc07d9c5f348cb9ddfbc63476a44057c919f48ba"
+}

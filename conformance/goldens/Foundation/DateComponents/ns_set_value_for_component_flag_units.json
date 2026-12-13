@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/DateComponents/ns_set_value_for_component_flag_units",
+  "records": [
+    {
+      "key": "leapProp0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repProp0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapValue0",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "repValue0",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "leapBridged0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repBridged0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repProp1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapValue1",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "repValue1",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "leapBridged1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repBridged1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repProp2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapValue2",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "repValue2",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "leapBridged2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repBridged2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repProp3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapValue3",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "repValue3",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "leapBridged3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repBridged3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leapProp4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repProp4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "leapValue4",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "repValue4",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "leapBridged4",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "repBridged4",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b70dc01b3403ec6cee420c61560eebb0803cddc555961d24b2ef32c780b6b4be"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_set_value_for_component_time_zone_unit",
+  "records": [
+    {
+      "key": "zoneAfterSet",
+      "kind": "value",
+      "value": "Asia/Tokyo"
+    },
+    {
+      "key": "valueAfterSet",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "zoneOnFresh",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "yearUntouched",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec3252a2aedcc3d8fc41458e98817393f67221b35d866feb07d1001176a2608b"
+}
