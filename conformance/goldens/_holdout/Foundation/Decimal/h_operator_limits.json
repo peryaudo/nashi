@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_operator_limits",
+  "records": [
+    {
+      "key": "product",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "small_product",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "difference",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77b26cdc6fb901f3c55fade3f6a686f1c1da68533f3d5a196d130c26deed5380"
+}

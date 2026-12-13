@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_errors",
+  "records": [
+    {
+      "key": "overflow",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "overflow_result",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "underflow",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "underflow_result",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "by_zero",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "by_zero_result",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d6334b2ef4cc8ef4172711b3fcc81b8b9376b7bef8595645336b3634b28164f"
+}
