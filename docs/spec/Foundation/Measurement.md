@@ -660,8 +660,16 @@ Conformances
   classes return their predefined base unit instance from `baseUnit()`.
 - `converter_to_base_fused` records −2⁻⁵⁴ for a coefficient of 1/3, constant −1 and input 3,
   which identifies a fused multiply-add.
+- `converter_to_base_nonfinite` records +0.0 for a −0.0 input to the kilometers converter.
+  The kilometers and Celsius converters both preserve the signs of the tested infinities and
+  return NaN for a NaN input in this direction.
 - `converter_from_base_division` records the correctly rounded quotients for 7 divided by 10
   and 7 divided by 3, distinguishing division from multiplication by rounded reciprocals.
+- The meters converter returns +0.0 when converting −0.0 to the base unit and −0.0 when
+  converting it from the base unit. It preserves the least positive subnormal in both directions
+  and returns NaN and positive infinity for the corresponding inputs
+  (`dimension_converter_base_unit`). The signed-zero result qualifies the base unit identity
+  described in [D.base].
 - `nsmeasurement_unit_copying` shows that the measurement stores a copy of the unit at
   initialization and returns it on subsequent reads. `nsmeasurement_isequal` shows equal
   measurements and matching hashes for equal amounts paired with equal units, including
