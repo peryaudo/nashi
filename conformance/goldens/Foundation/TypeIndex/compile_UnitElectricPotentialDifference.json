@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitElectricPotentialDifference",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bd23302a342e50c4a1e1aa3a1dee27cc05ff3855869e47b3961305da3f9ca37"
+}

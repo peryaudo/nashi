@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSConditionLock",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63bb5f3748bfc550c9edfdb1d77fcbd358f22e7c0c06529a55e7dd52d713b05f"
+}

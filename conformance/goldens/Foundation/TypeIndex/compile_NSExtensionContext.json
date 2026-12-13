@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSExtensionContext",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf836cb2e32340a2d40fbe2c9a127027e9342a38741c08e57024bc78f20f4f0"
+}

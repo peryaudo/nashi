@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_CurrencyFormatStyleConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dbb16bf7bbdac49bb9048091111fd2a987e5c68c6693a538d04f53f155d9b18"
+}

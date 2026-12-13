@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PresentationIntent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2605371525e3545bd6b993ad7e0570d0ba7d41e710ef6d0d9aef9100bb950add"
+}

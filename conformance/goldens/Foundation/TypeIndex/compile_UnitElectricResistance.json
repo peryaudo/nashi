@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitElectricResistance",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ecd22bdbac06f265684bf06eb04c1f4c7a2fd01b58a9602934586d6873a3ec2"
+}

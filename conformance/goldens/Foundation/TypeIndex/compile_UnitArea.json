@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitArea",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564deed07762eac9f53818e650688401240f3f122e1d318a012e97200e91908b"
+}

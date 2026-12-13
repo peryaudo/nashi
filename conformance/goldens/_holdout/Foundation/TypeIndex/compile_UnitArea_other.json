@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitArea_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitArea"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7cbb4155ba435432121d8b1b73973596c829080a1311a43fb14df1efad6043d"
+}

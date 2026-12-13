@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_RelativeDateTimeFormatter_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSRelativeDateTimeFormatter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d78a73d8ffdce8c8d843a06ff61afda62c59f39ea3ca8ab36bffd30b6c05405"
+}

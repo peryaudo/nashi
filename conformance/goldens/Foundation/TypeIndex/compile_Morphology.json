@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Morphology",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e75c533e534a1ac4eaa6da1403ae0097c8fddb3c2f263e7dc5424b5c52eae4"
+}

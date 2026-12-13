@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSTextCheckingResult",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6edca418ac64c3145ab432d997abc2bd1a29d15129adb1853bd01b54f5979c7"
+}

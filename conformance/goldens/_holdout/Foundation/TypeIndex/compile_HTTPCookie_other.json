@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_HTTPCookie_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSHTTPCookie"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39fef0019896433404a0890cddce9bf7b41e8edc47b82fc009b6183282513015"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSHostByteOrder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5686ac15e81eab8fd229752c4f53c3e3d88c53d466db029268ac44625a187dfb"
+}

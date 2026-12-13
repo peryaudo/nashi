@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Decimal_ParseStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a720c9e7892a074a64cf99d93d571284015e31ce57e8d5b25a547024dfa87c53"
+}

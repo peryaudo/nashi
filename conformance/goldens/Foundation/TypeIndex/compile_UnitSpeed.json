@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitSpeed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3fa9641d60576d2e673966b3685bcce3ea551070c7775da024d6a13e6303a6e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSBundleResourceRequest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28eeaa8f9d58820d6a9bcb4b07aba33149962938ebf501ffd36324a981eec739"
+}

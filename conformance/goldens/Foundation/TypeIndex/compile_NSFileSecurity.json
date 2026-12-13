@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSFileSecurity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ed57eb2b39b399a95f66bad7c19445f4160444b7ff8aaeaead0d623c2553936"
+}

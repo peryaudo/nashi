@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ListFormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "328dbca5c7f27e92bf31062734767f573c41470af56b4e6b3649d9c7b06d8a0e"
+}

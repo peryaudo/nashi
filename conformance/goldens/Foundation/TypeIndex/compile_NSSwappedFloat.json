@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSSwappedFloat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f746d5b71c6590ed1e30fb97551ccb10c6dba797f3a16de57a7bcc6a0b27143"
+}

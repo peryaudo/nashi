@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_InflectionRule",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc93f9e9e9bbdbf9e5e6ff0f7b0f711c9aff58bdfc8f5c13f440b6f7d5c4e748"
+}

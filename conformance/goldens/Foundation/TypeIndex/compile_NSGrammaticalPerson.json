@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSGrammaticalPerson",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "600a0dcbd6404d1ba7b16dfd1e588d2eb9b81506cae8a8d3aff4e2dea380bf18"
+}

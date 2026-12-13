@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PersonNameComponentsFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45cb1898775125fd1a0fb794eb74b5743c97a67c55a05558bb0d5c5690dcf41e"
+}

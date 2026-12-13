@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileHandle_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSFileHandle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "432c52ad02522bee73bbe0b81485d1f3f96b6c66c735c98670dc457a32e5b242"
+}

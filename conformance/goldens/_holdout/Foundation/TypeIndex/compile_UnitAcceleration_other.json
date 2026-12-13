@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitAcceleration_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitAcceleration"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "553a6d020a5445da379456edabd0ea26ec976a35f140076622d71373c5ed5553"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSExtensionContext_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSExtensionContext"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcd80390dde1c0e28d86f719fb8a5dd7d1278e03a2bba9441dea37271d61c08e"
+}

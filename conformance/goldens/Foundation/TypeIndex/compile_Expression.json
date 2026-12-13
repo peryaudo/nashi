@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Expression",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ca06e593308df80c12ed2ab55a6f5276cc5d7b0cc9bf97b8bed557c7b070d2"
+}

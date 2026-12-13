@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FloatingPointFormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5aa7612b38b521d8fa8070281c36993f1b546e7556e8773a8332e25718a83b9"
+}

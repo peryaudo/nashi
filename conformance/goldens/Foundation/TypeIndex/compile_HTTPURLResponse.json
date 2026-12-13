@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_HTTPURLResponse",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47e3fc911b9a1fb99f88d28fe00002d5691c678fa2a2e36eae936b4f89eae73e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_KeyPathComparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e56a6498318644e080113d2ee3e83b4fcb8bc1a7721e0ce07c9f70e4913d8cb"
+}

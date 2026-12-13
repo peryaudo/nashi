@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DateInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92540e4a08815ea7179d38f285dd76c1d6efae478f19376921f15ff76aaddb5b"
+}

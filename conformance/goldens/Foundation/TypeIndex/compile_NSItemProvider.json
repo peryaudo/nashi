@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSItemProvider",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26a20743cbc108c9018af37d7256e87382843a24b198ef4e9c2be5b9dd4ddfc6"
+}

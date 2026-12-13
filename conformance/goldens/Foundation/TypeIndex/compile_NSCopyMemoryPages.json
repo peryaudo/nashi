@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSCopyMemoryPages",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed5f5b96e4291d1346c88abeee5b8117c880c5c2d0e83bfe8447a27465d58f1b"
+}

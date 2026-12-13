@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSPurgeableData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26146fc1fed6571cea6fc86ec9e801a7991662213c2b0211e4a8fffa4aaf472b"
+}

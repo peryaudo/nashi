@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLProtectionSpace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b37e6ee10a57ca11fae2b1773fc8e376f526ff97fa5098a4a2c7bbf2dddeebc"
+}

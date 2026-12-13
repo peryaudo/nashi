@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSSwapLittleFloatToHost",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b90ebd5d76c071900ca1df20ec81b996f7426d23a7cde8954368cee2faa1e7cf"
+}

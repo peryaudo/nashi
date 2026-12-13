@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PredicateError_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "PredicateError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b20e682ce20ceb3b2080ca9bfe8392f0fa6fedf3449fdbc76ace68aabb92323"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_MessagePort",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cdb60f51343398a137f21591d2038b83cb09e25bc09a5e11d95fa237e2ab7eb"
+}

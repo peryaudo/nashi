@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AsyncUnicodeScalarSequence",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27db99983f4f602da8491c7d5e9151bdbe6213ba2ca57f6da396c8fa91f2320f"
+}

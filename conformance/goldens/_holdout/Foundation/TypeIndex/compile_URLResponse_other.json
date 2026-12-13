@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLResponse_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSURLResponse"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f78884e4783e6a4b0a3c0fb0bac9158f8d6771a46876f2d2c2f0c597a078007f"
+}

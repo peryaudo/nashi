@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSMachPort",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3114d5973fd20987f046c1d4081284b642d70c41a2d116f13d9075f1e09594f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa24f1aa008d8db7ad86abe65ae54b7a1adb7c6e76b717387068de44aa8d144b"
+}

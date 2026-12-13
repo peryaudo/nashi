@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSKeyValueObservation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab2a43d8c59504126b073c0aed609f5d3031a050779fd9da35966c840ee3bb61"
+}

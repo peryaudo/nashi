@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PropertyListDecoder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabcf8268cb754453220d7b52d457c6b6218482e1bbe2d906b2e2efccd35b619"
+}

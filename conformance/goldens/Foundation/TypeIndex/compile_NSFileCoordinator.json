@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSFileCoordinator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98918b6bad91b9180611c68ee89adaec22988810b178920e042d3239be705e8c"
+}

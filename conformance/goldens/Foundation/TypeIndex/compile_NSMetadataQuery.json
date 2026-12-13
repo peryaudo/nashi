@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSMetadataQuery",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45010e32af4fef64b5b1b65256c3a45be03b0b01ddcccc9fb623f2283f1d2c6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_RelativeDateTimeFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3cd395d07c3378b6f638dfa1717f1899ce60736bd83a9fe83828f9a4f6edd9c"
+}

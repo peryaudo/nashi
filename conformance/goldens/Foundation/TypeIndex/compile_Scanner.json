@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Scanner",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d652949161941f527b7c56f63f6f270afa0b160f2fc63f7760bbb055bf9ccecb"
+}

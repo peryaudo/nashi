@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_MeasurementFormatUnitUsage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82ca036fff1327425c280b32eb465448d57b313c95e0ad1cdb215c4e7e8ec897"
+}

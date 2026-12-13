@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NumberFormatStyleConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f44ff158491a74aa60f9c59762fcf9d1d54d103eb6e9e0f8677c86abca11b067"
+}

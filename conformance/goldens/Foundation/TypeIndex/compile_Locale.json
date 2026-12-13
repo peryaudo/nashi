@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Locale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff5c3bb99aa37a9db133e0e8a0f627945880fc3fc59d229a99af95934ffd10d6"
+}

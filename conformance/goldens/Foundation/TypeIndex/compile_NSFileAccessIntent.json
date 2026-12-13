@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSFileAccessIntent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff7104527fba1bfdde279d3cee1e12825402e9aabbfe3a610ba09740c5423f6e"
+}

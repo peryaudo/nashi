@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLSessionTask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8d5e070e040e1f9ea0887dd4f3f72acf22034edbe5bc641beadcd3491172e8"
+}

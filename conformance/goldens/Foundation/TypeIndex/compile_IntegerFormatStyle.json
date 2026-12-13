@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_IntegerFormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5585525de0d23431cfc28b187d37f6ae86f4a2a7d0bd2b9284fcf6fd7f13a59d"
+}

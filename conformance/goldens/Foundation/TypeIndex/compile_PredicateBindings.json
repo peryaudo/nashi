@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PredicateBindings",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8cec92f7316b91d049584790e9d877119ce21985b5a53ee44224b8d1337d8e6"
+}

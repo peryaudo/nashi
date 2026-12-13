@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSXPCCoder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb11abb4c8b6e37ead03b9fa1534318f5c63ea771d0899e551a6bda59c46fc7d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_InputStream_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSInputStream"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b845f9763c9d2f784603ee139106670b2c0956268136371101cc96c555907c3"
+}

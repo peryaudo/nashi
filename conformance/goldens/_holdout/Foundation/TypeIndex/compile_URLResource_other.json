@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLResource_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "URLResource"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6619db50dd0e1011312da97cda5126d9a32c2411b14806250137e600cea3d105"
+}

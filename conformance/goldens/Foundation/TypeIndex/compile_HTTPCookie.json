@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_HTTPCookie",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2526a040b66c21b3e0589da3d8299b2c07620516a10e4d42df4f04091814c933"
+}

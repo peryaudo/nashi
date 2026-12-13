@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSSecureUnarchiveFromDataTransformer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbcb0eb0748e9b7b4440e6ffc2eb5450947ee300c73f69e04859f8ec87c416a2"
+}

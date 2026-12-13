@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSXPCListener",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "090a07500fc4a8aad38624640e642f87f7d77c2e268c933425c2a5780e5a7ac1"
+}

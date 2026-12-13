@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileHandle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "126d4c30f2e63cd9aa7a40574af149714bfce6fd20244dc672f3cbc53dc5ceaf"
+}

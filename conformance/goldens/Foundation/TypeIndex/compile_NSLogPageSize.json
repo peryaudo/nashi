@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSLogPageSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "967b10cab760fd3f9645cc1448ebc68e5fa949de593f63dce255a730b19c4b21"
+}

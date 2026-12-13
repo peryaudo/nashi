@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitFuelEfficiency",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f8f8e13083ee039cc036299caaeaf5b23c83eb9b4ec8f6b93de17ab04e1e9b6"
+}

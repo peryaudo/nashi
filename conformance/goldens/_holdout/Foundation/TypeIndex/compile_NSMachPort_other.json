@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSMachPort_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSMachPort"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bf9c44035178bb2f990d8abd30cc9bc2c174816f116b3446b73ebdd2390f02d"
+}

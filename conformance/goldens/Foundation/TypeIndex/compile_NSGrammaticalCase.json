@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSGrammaticalCase",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de54060761e117916af709ccaa6ac0cfd538b49e7a191e1ad11e8891e84467b0"
+}

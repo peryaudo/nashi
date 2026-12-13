@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_CFBridgingRetain",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74b771beb4c3f9f78be9e79507371296e8e48cfa8fbec456b1e0124973d6d99c"
+}

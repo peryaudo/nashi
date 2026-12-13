@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Bundle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83f70cb1816a91e237e29f94a9e64d0c7a6105242dfa01d12b4223583ec87fa3"
+}

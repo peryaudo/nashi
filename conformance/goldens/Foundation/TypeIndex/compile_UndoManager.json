@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UndoManager",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b464e9a655a3f254cb478fdeef0b44495688cf855bb5a62a055a00d021847574"
+}

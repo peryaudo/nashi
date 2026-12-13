@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DescriptiveNumberFormatConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de966c7e562c059fd208434683ee3e301869e64e77c5e799e77650f7db02554e"
+}

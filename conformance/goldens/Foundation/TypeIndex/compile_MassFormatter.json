@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_MassFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d39d78c31ac1cc2e6a77a3635596b7dbe00c52f2b042f360676bda3528a3a83a"
+}

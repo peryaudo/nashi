@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLCache",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edd4e568b3a570c20d1f79565881d8a36da0a92701faa48f8a2873225d9ecc1c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UserDefaults",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6adf0612520d4be04f1a967303216fb4c0aefa385bbe88d078e896a6e7238d1"
+}

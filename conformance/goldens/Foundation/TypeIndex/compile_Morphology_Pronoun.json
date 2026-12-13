@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Morphology_Pronoun",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7957fdc7b0af8444c61bca05fa4f6d7cbe42789020f9faae2ee9cedde71c1cf8"
+}

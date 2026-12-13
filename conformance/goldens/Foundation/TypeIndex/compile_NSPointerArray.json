@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSPointerArray",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0a6ccf54a80af7f360684a134c2b309b5ec7c23451000d442d58e1d32b1c03d"
+}

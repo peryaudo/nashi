@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AsyncLineSequence",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f841dbeb6157ea4f79be79b6d920bb09c5a34905e8607b899c2098b7fd76db"
+}

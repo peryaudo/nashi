@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSSwapHostLongLongToLittle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb8addd70796bbc82fe47c3a7c4868dbf86421e4ea43bf4798b67fd909ee68e"
+}

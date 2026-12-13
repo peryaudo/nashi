@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSLocalizedString_tableName_bundle_value_comment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb1b3e6c13d577852d436283758f76bc1202a0c078d3b159a6bce5891d9573b1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_InflectionConcept",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bf7470ebef75ea22db42b5cfaa4907bceeac477655ed8152cae8988392bd350"
+}

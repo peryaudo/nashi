@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSStringFromProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0346447cbb44fe976cd64dacda002274a4cc6a1a8dc6b5b19d422e3ed3049f75"
+}

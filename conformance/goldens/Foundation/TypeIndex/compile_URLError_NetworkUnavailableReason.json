@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLError_NetworkUnavailableReason",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22a158600eaea21893836f1d57c62f52e9e4f10aad8339be937d2df93fd282c3"
+}

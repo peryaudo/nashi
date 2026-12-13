@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSPageSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ea09ff06b5e18570d9e8d78429b204c6d7a3ceb3efaeeece53d1ae016e7a82d"
+}

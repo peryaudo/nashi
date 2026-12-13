@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSSwapBigIntToHost",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d2312e0e0fa5c3f8c240a6105d9b59dc3fd4ab9980d78a59b2a25780d6cfdd"
+}

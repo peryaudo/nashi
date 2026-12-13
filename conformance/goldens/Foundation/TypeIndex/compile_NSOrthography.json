@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSOrthography",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd70e21a88cf05c4267a36b48f0b65643084b28bd13387dc7edeea3d2bb2f391"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitElectricPotentialDifference_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitElectricPotentialDifference"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e332e04885ddaa0be019192c0f5911595295f2f6979fd5ab9a59a5cd749b4ec1"
+}

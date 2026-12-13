@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Pipe",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da3442bfa6a5e36291e17de475496310da9a56918baa14e0faa63a075dd671ee"
+}

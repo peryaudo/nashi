@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSProxy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e62d7859766af4aa0939065e9c5f6dcba7c819241e8a62304f8d09ae9a5892e"
+}

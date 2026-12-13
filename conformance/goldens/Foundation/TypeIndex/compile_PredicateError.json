@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PredicateError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87d5c2fab594da8aca7b45790d93c6d1d6f5d4f6362c5349d1584e1cfed93e9"
+}

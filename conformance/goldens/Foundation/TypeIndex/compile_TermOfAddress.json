@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_TermOfAddress",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abf9f40de7626588f1b29564ee210be59a22fc87a8de79e798d8e686bea3d2cf"
+}

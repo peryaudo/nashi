@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_JSONSerialization_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSJSONSerialization"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "111c0a42ff9bc688c59ac2922a8f2677692a5bd4d886fa5dd1589ed085942e9b"
+}

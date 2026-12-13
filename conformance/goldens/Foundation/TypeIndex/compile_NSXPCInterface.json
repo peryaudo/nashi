@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSXPCInterface",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb2501c535015ea075b4cb186f0e4a66b677349a74663d7ff67fe78ddf7e684e"
+}

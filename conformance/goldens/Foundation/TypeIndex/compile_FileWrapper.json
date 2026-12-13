@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileWrapper",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2083dc06e8f0362b6e0defd40f4918019cb76809bc522d2cfb4f78bc43cae64"
+}

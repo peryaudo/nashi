@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_StringStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c2a607698d1158e458cf82fec03d97b57c7deceb8abc9ab6907389e29299216"
+}

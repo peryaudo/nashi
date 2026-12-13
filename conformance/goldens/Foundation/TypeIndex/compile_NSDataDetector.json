@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSDataDetector",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cb2f5824b22c96a5a3df2a033f0e055cdd56011c5f32302ca81747ef12fe059"
+}

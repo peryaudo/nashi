@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSGrammaticalDetermination",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b62644bb009302058731c64c09b9a72bb91291bcfc924ac42d294c29ef74d1"
+}

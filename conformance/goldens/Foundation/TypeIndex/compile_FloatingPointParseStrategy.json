@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FloatingPointParseStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d0514dd81ce42415f244e0e10204ae730c80212af9319fe2465d2a27fff874c"
+}

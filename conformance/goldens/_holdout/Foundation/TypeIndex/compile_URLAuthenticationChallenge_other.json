@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLAuthenticationChallenge_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSURLAuthenticationChallenge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "183974644620e72f88ee0f4f546d50e93a616edbdef6fa861f89ac2e6d6d0aaf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Published",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0a41c329600f512433246be6e6d61c40b7f6de508fde01b72b14fde214fd60f"
+}

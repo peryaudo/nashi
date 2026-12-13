@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AttributedSubstring_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "AttributedSubstring"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef042da52c15e7eb904b76954bdaaf2361d21b09f25df8dd47954a35a1ef0bd7"
+}

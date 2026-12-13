@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NotificationQueue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e738e814d8d9fa8fbca63ef753bcf0e26bae28708eed0acb3d1eaa6d0b3aaa43"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_OutputStream",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d16700ef39fed3af5735506d17f2e7a4b4d8222975470ff2642e7ad7949ef5a"
+}

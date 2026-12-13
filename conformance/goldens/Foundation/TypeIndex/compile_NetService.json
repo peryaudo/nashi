@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NetService",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5547e682ec590900b19e9bb1a3bd1bfb5462f0e6557533a470288b632431eee"
+}

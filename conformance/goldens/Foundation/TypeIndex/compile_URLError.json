@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLError",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d04ba9662aebcf2c8cd8cc3e6ba61e19aed48247370e6b468bf650ffe1331095"
+}

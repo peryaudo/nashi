@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitElectricCharge",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "309e1f8f3ca7c4a20ec59e8cedbd2037c82ba5e9c392778d463b93cd40bba9b4"
+}

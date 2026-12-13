@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSConvertHostFloatToSwapped",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0bf2dc6477a3509f97776565544e8372a57eaa578290d15c5f8a3a2b3363200"
+}

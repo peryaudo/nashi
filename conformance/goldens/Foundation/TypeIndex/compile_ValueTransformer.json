@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ValueTransformer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51dc3531a4a84e13123ff9f48c9c43a27fab4aba54deeef71c896933d1eb834c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSURLRequest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a6d37e50f65fcaa24b98d3fe8ae2f295db340dc972c16e25ed17fdb5173240"
+}

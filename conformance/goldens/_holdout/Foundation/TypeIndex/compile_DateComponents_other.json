@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DateComponents_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "DateComponents"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a37ed6021cba2e4562decf7b52245ce512544ff037cd132feefbee0f194fbdd5"
+}

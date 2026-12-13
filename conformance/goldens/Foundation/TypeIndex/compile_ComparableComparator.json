@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ComparableComparator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32c6c57823831508effd620b9025c12ec4924d51cf9dad0e7426192831d63728"
+}

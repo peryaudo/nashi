@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSKeyValueChange_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSKeyValueChange"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa8c253b81b2902733d25534ad17779e50a240bc8adf26bee67ec68f37966ad3"
+}

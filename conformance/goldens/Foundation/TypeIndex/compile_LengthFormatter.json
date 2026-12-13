@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_LengthFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5656de4b22df5630b61038b17a2b18d760b36c0c43c677c40771c46a1d7e066"
+}

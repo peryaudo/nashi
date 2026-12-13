@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ListFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52441b4780db353e75c6162468470f7735ed201aabad0e9aba136222a537d9c6"
+}

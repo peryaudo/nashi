@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Decimal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67980e1fd678bc3c33fe8bd613191ef9c48b83c6b508bcec2efa543910a2b75d"
+}

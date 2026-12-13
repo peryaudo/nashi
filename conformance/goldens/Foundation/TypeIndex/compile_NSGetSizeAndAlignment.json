@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSGetSizeAndAlignment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3581789dc6868411c732dd583ba4328d459047b2be4d5e1ca861a4ba466f559c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URL_FormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0f29a1c49463d937ab175af49523f7d5450f4ea6b7bf62fc0835493f61731df"
+}

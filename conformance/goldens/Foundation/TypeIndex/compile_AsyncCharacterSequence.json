@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AsyncCharacterSequence",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c24b24fa194b8af709a858f2bff52980ac1ba88e1fecb4a51ba9c9ec0d097337"
+}

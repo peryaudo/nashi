@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_CachedURLResponse",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cba4c9cbe0cf590de829926cbc4c2704019d7b4e1d13257aeaf1e8218a749171"
+}

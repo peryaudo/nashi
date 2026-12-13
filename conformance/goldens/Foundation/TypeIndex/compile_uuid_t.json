@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_uuid_t",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07dcfffa536e0aa2f07f9382a24b87617ad4ca0a28158f4a5c4b47f27420072e"
+}

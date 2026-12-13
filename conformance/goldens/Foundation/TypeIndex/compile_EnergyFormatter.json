@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_EnergyFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f78397cebfdcd00ceaff3209ca0f652260d164963d04f00fb8fadec0bfaaad1"
+}

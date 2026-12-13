@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSLinguisticTagger",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b054ae50f3396e873ecb891ca862c275c32eef9c09dd14cb6a422e13fefec8"
+}

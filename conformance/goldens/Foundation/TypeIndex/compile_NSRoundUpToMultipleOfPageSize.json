@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSRoundUpToMultipleOfPageSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d38f92baba95ab837d3a7525c7334e0a651a649d69d92e4d56205bf89b422b2b"
+}

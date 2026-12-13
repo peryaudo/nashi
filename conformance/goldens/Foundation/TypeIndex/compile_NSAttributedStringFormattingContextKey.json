@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSAttributedStringFormattingContextKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04606ae6a8e479ee3c49e3568dee8d8575396f5d3bd276d19965baee3bae338b"
+}

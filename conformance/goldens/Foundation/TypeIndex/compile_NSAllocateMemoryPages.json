@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSAllocateMemoryPages",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3688c3ed7aea7a419ef458a8d3072b82ee52ccd4171dc7b6c9a0fd2748f01f0"
+}
