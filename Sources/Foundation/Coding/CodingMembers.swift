@@ -5,6 +5,7 @@
 import FoundationEssentials
 
 extension NSString {
+    // docs/spec/Foundation/NSCoding.md K5.
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
@@ -26,6 +27,7 @@ internal func decodeString(_ coder: NSCoder) -> NSString? {
 }
 
 extension NSError {
+    // docs/spec/Foundation/NSCoding.md K5.
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
@@ -45,6 +47,7 @@ internal func decodeError(_ coder: NSCoder) -> NSError? {
 }
 
 extension NSArray {
+    // docs/spec/Foundation/NSCoding.md K5.
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
@@ -65,6 +68,7 @@ internal func decodeArray(_ coder: NSCoder) -> NSArray? {
 }
 
 extension NSDictionary {
+    // docs/spec/Foundation/NSCoding.md K5.
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {

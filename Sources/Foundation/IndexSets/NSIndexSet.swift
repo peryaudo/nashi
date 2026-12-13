@@ -44,6 +44,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         super.init()
     }
 
+    // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
     @objc(initWithCoder:)

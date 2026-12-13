@@ -26,9 +26,13 @@ open class NSCoder: NSObject {
         for buffer in buffers { buffer.deallocate() }
     }
 
+    // docs/spec/Foundation/NSCoding.md D4, X1.
     open var allowsKeyedCoding: Bool { false }
+    // docs/spec/Foundation/NSCoding.md X7.
     open var requiresSecureCoding: Bool { false }
+    // docs/spec/Foundation/NSCoding.md X7.
     open var allowedClasses: Set<AnyHashable>? { nil }
+    // docs/spec/Foundation/NSCoding.md X7.
     open var systemVersion: UInt32 { 1000 }
     open var error: (any Error)? { recordedFailure }
 

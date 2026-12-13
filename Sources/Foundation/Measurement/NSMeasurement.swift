@@ -39,6 +39,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
         super.init()
     }
 
+    // docs/spec/Foundation/NSCoding.md K5.
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {

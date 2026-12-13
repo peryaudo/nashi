@@ -47,7 +47,9 @@ open class NSKeyedArchiver: NSCoder {
         destination = data
     }
 
+    // docs/spec/Foundation/NSCoding.md A1, A2.
     open override var systemVersion: UInt32 { 2000 }
+    // docs/spec/Foundation/NSCoding.md D4, A1.
     open override var allowsKeyedCoding: Bool { true }
     open override var requiresSecureCoding: Bool {
         get { secure }
@@ -246,7 +248,8 @@ open class NSKeyedArchiver: NSCoder {
             let encoded = try PropertyListEncoder().encode([value])
             put(encoded as NSData, at: escaped(key))
         } catch EncodingError.invalidValue(let input, let context) {
-            // swift-foundation PlistEncoder.swift wraps errors from encode(to:).
+            // swift-foundation wraps errors from encode(to:) in
+            // Sources/FoundationEssentials/PropertyList/PlistEncoder.swift.
             if let cause = context.underlyingError { throw cause }
             throw EncodingError.invalidValue(input, context)
         }

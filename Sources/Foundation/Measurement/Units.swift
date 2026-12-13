@@ -36,6 +36,7 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         super.init()
     }
 
+    // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
@@ -199,6 +200,7 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding, @unchecked Sendab
         super.init()
     }
 
+    // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {

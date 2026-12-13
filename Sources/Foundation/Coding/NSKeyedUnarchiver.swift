@@ -51,7 +51,9 @@ open class NSKeyedUnarchiver: NSCoder {
         returningErrors = false
     }
 
+    // docs/spec/Foundation/NSCoding.md Y11. Assume the writer's version.
     open override var systemVersion: UInt32 { 2000 }
+    // docs/spec/Foundation/NSCoding.md D4.
     open override var allowsKeyedCoding: Bool { true }
     open override var requiresSecureCoding: Bool {
         get { secure }

@@ -25,6 +25,7 @@ extension NSSet {
 }
 
 extension NSSet: NSSecureCoding {
+    // docs/spec/Foundation/NSSet.md K11.
     public class var supportsSecureCoding: Bool { true }
 
     @objc(encodeWithCoder:)
@@ -59,6 +60,7 @@ extension NSSet {
 }
 
 extension NSNull: NSSecureCoding, @unchecked Sendable {
+    // docs/spec/Foundation/NSSet.md K11.
     public class var supportsSecureCoding: Bool { true }
 
     @objc(encodeWithCoder:)

@@ -24,6 +24,7 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
     private static let storageAlignment = 16
     private static let rangeEncoding = "{_NSRange=QQ}"
 
+    // docs/spec/Foundation/NSCoding.md K5.
     open class var supportsSecureCoding: Bool { true }
 
     public required convenience init?(coder: NSCoder) {
