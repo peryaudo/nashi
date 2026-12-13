@@ -466,6 +466,9 @@ repaired in `c641e38d3` have no golden for the failing call.
   unknown key and appended an object with only the undefined-key setter overridden.
   The probe author reports a crash and added the getter in `c641e38d3`. The repaired
   golden cannot identify the point of failure in the original sequence.
+  To isolate the failing step, `m4_unknown_key_proxy_setter_only_create` (creation only),
+  `_count` (creation, then read the count) and `_add` (the original append) override only
+  the setter. The oracle's answer for each gives the point of failure.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
