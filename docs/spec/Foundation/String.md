@@ -1038,6 +1038,42 @@ Format initializers
   moves such a result to a larger buffer and formats it again, and each probe asks for one in
   `de_DE`: `format_locale_long_precision`, `format_locale_long_width`.
 
+Conversion with a supplementary combining mark between two marks
+- What strict and lossy conversion of decomposed é, U+1D185, U+0302 and `x` return in
+  ISO Latin 1, Windows-1252 and Mac Roman, for a `String` and a `Substring`:
+  `data_strict_composed_then_musical_mark_isoLatin1`,
+  `data_lossy_composed_then_musical_mark_isoLatin1`,
+  `data_strict_composed_then_musical_mark_windows1252`,
+  `data_lossy_composed_then_musical_mark_windows1252`,
+  `data_strict_composed_then_musical_mark_macRoman` and
+  `data_lossy_composed_then_musical_mark_macRoman`. The target's fallback substitutes per
+  unencodable UTF-16 unit and consumes the Latin combining run in the same step as its
+  preceding unit.
+
+`rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
+- What a search from the trailing surrogate of 😀 to an upper bound before or after the ZWJ
+  of a following 👩‍🔬 returns, with the two adjacent or separated by a letter, for sets
+  holding 😀, its inverse, 👩 and the ZWJ, unanchored and anchored:
+  `rangeOfCharacter_surrogate_start_zwj_end_forward` and, with `backwards`,
+  `rangeOfCharacter_surrogate_start_zwj_end_backwards`. The target applies the same
+  split-bound rule as Y8.
+
+Set intersections with a supplementary lookahead under an explicit locale
+- What an anchored, case-insensitive ICU set intersection sees through a lookahead for a
+  supplementary scalar when the upper bound is before, inside or after its surrogate pair:
+  `range_regex_set_intersection_split_lookahead_english` (`en_US`) and
+  `range_regex_set_intersection_split_lookahead_turkish` (`tr_TR`). Lookaheads for the
+  scalar, its other case and a lone surrogate, a negative lookahead and `$` tell an
+  extended ICU region from a cut one. The target extends the region to the scalar
+  boundary as it does with a nil locale.
+
+Swiss French separators with explicit Latin numbering or a region override
+- Which decimal and grouping separators `Locale` reports, and signed, unsigned, scientific
+  and fixed format fields use, under `fr-CH-u-nu-latn`
+  (`format_locale_grouping_swiss_latin_numbering`) and `fr-FR-u-rg-chzzzz`
+  (`format_locale_grouping_swiss_region_override`). The target applies the Swiss French
+  rule to the language component's region.
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
@@ -1891,23 +1927,6 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
-
-- Check decomposed é followed by U+1D185 and U+0302 in ISO Latin 1,
-  Windows-1252 and Mac Roman. Record strict and lossy bytes for concrete
-  and sliced receivers. The target's fallback substitutes per unencodable UTF-16 unit
-  and consumes the Latin combining run in the same step as its preceding unit.
-- For `rangeOfCharacter(from:options:range:)`, start at the trailing surrogate
-  of 😀 and end before the ZWJ in the following 👩‍🔬 grapheme. Check the set
-  containing 😀 and its inverse with forward and backward anchoring as well
-  as unanchored search. The target applies the same split-bound rule as Y8.
-- For `range(of:options:range:locale:)`, check a case-insensitive ICU set
-  intersection with a supplementary-scalar lookahead and an upper bound
-  between surrogates with explicit `en_US` and `tr_TR`. The target extends
-  the ICU region to the scalar boundary as it does with nil locale.
-- For explicit Latin numbering in Swiss French, compare the separator
-  properties and signed, unsigned and scientific format fields under
-  `fr-CH-u-nu-latn` and `fr-FR-u-rg-chzzzz`. The target applies the Swiss
-  French rule to the language component's region.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
