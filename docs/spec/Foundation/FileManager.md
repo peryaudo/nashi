@@ -9,10 +9,6 @@ directory, the errors the throwing members throw, and the delegate. Everything b
 in our own words; pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 (`oracle/ORACLE_ENV.json`).
 
-No golden of this area exists yet: every statement about the simulator below is either what a page
-says or an open question for a probe. Nothing is stated as an oracle answer (R70); the section
-"Observed" is to be written from the goldens once the oracle has run the probes.
-
 ## Sources
 
 | Tag | Source |
@@ -349,13 +345,46 @@ Errors
 
 ## Observed
 
-None yet: no golden of this area exists.
+- U14. The pointer form reports files and links to files as non-directories and directories
+  and links to directories as directories. A dangling link or missing item returns false.
+  The empty string and unexpanded tilde forms return false. A trailing slash succeeds for a
+  directory and fails for a file. See `fileExists_file_and_directory`, `fileExists_symlinks`,
+  `fileExists_empty_and_tilde` and `fileExists_trailing_slash`.
+- U16–U17. The path listing includes AppleDouble names, contrary to B13 as stated for both
+  forms. The URL listing excludes them, includes other dot names by default, and marks directory
+  URLs with a trailing slash. The shallow URL listing succeeds with the shallow-enumeration flag.
+  See `contentsOfDirectory_names`, `contentsOfDirectory_url_form`,
+  `contentsOfDirectory_url_skips_hidden` and `contentsOfDirectory_url_skips_subdirectory_descendants`.
+  In `contentsOfDirectory_url_missing`, missing and non-directory roots throw Cocoa errors
+  260 and 256 with POSIX errors 2 and 20, respectively.
+- U18. Both deep listings include the link entry, without visiting its target. Both return an
+  empty list for a symbolic link given as the root, contrary to B14 for `subpaths`.
+  A regular-file root also succeeds with an empty list. A missing root throws in the throwing
+  form and returns nil in the optional form. See `subpathsOfDirectory_depth3`,
+  `subpaths_depth3`, `subpathsOfDirectory_missing_and_file`, `subpaths_missing_and_file`
+  and `subpaths_symlink_argument`.
+- U19. The path enumerator returns nil for a missing root and an empty enumerator for a regular
+  file. It reports depths starting at 1 for children, exposes root and last-entry attributes,
+  and both spellings of skip suppress the descendants of the last directory.
+  See `enumerator_path_missing_and_file`, `enumerator_path_chain`,
+  `enumerator_path_attributes`, `enumerator_path_skip_descendants`
+  and `enumerator_path_skip_descendents`.
+- U20. Post-order adds a second visit to each directory after its descendants, with the
+  post-order flag set on that visit. Relative URLs use the root URL as their base. Skipping
+  hidden files suppresses dot files and their subtrees. The shallow option yields only root
+  children. A missing URL root produces an empty enumerator and invokes a supplied handler
+  with the root URL and Cocoa error 260. See `enumerator_url_post_order`,
+  `enumerator_url_produces_relative_paths`, `enumerator_url_skips_hidden`,
+  `enumerator_url_skips_subdirectory_descendants` and `enumerator_url_missing_directory_handler`.
 
 ## Not probed
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
+- The path enumerator's treatment of AppleDouble entries and symbolic links within an existing
+  root needs a probe that first creates the root and records its entries. The existing
+  `enumerator_path_symlink_not_followed` records a missing root.
 - `moveItem` across volumes (B7): the sandbox is on one volume.
 - The order of `contentsOfDirectory` and of an enumerator in a directory of more than one entry:
   undefined by D-member, and would record a property of the host file system.
@@ -371,4 +400,4 @@ for U1–U26. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
-Not yet listed in `conformance/TARGET_AREAS.txt`.
+Listed in `conformance/TARGET_AREAS.txt`. The reported target run had 146 passes, 74 failures and 24 traps before the enumeration changes.
