@@ -23,7 +23,7 @@ private func stringHasFrozenStorage(_ string: NSString) -> CInt
 // D14, Y15 and NSError.md D36. Swift's storage families descend from the
 // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
 private func storageCodingClass(_ object: AnyObject) -> AnyClass {
-    let cls: AnyClass = type(of: object)
+    let cls: AnyClass = object_getClass(object) ?? type(of: object)
     // Y15: inherited collection coding describes the cluster, even for an app subclass.
     if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
     if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }
@@ -56,7 +56,7 @@ private func storageCodingClass(_ object: AnyObject) -> AnyClass {
 // Measurement.md U8, U11 and U12. A cluster can archive a public class.
 private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
     let storageClass: AnyClass = storageCodingClass(object)
-    guard storageClass == type(of: object) else { return storageClass }
+    guard storageClass == (object_getClass(object) ?? type(of: object)) else { return storageClass }
     switch object {
     case is NSMutableString: return NSMutableString.self
     case is NSString: return NSString.self
@@ -78,7 +78,7 @@ private func defaultCodingClass(_ object: AnyObject) -> AnyClass {
 }
 
 extension NSObject {
-    // NSArray.md F8 and F10.
+    // NSArray.md F8 and F10, and Measurement.md U13.
     @objc open var classForCoder: AnyClass { defaultCodingClass(self) }
 
     @objc open var classForKeyedArchiver: AnyClass? { classForCoder }
@@ -272,8 +272,14 @@ open class NSKeyedArchiver: NSCoder {
         guard (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true,
               (cls == type(of: object) || (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true)
         else { return false }
-        if String(reflecting: cls).hasPrefix("Foundation.") { return true }
         let superclass: AnyClass? = class_getSuperclass(cls)
+        let qualifiedName = String(reflecting: cls)
+        // A runtime-created subclass can reflect as its Swift superclass.
+        if qualifiedName.hasPrefix("Foundation."),
+           let declaredType = _typeByName(qualifiedName),
+           ObjectIdentifier(declaredType) == ObjectIdentifier(cls) {
+            return true
+        }
         let initializer = sel_registerName("initWithCoder:")
         guard let method = class_getInstanceMethod(cls, initializer) else { return true }
         if let inherited = class_getInstanceMethod(superclass, initializer),
@@ -282,8 +288,11 @@ open class NSKeyedArchiver: NSCoder {
             return true
         }
         let selector = sel_registerName("supportsSecureCoding")
-        guard let inherited = class_getClassMethod(superclass, selector) else { return true }
-        return class_getClassMethod(cls, selector) != inherited
+        guard let superclass, superclass is NSSecureCoding.Type else { return true }
+        guard let method = class_getClassMethod(cls, selector),
+              let inherited = class_getClassMethod(superclass, selector) else { return false }
+        return unsafeBitCast(method_getImplementation(method), to: UInt.self) !=
+            unsafeBitCast(method_getImplementation(inherited), to: UInt.self)
     }
 
     private static func codingClass(_ object: AnyObject) -> AnyClass {
@@ -321,7 +330,13 @@ open class NSKeyedArchiver: NSCoder {
         let fields = scope.fields
         objects.append(fields)
         defer { scope = parent }
-        coding.encode(with: self)
+        let encode = sel_registerName("encodeWithCoder:")
+        if let method = class_getInstanceMethod(object_getClass(object), encode) {
+            typealias Encode = @convention(c) (AnyObject, Selector, NSCoder) -> Void
+            unsafeBitCast(method_getImplementation(method), to: Encode.self)(object, encode, self)
+        } else {
+            coding.encode(with: self)
+        }
         fields.setObject(classReference(codingClass), forKey: "$class" as NSString)
         return reference
     }

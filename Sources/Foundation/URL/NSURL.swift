@@ -240,7 +240,7 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open var customPlaygroundQuickLook: PlaygroundQuickLook { .url(absoluteString ?? relativeString) }
 
     // docs/spec/Foundation/NSCoding.md K5, R9.
-    open class var supportsSecureCoding: Bool { true }
+    @objc open class var supportsSecureCoding: Bool { true }
 
     // B12. Subclasses outside Foundation cannot inherit the internal value initializer.
     public required init?(coder: NSCoder) {

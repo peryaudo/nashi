@@ -40,7 +40,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     }
 
     // docs/spec/Foundation/NSCoding.md K5.
-    open class var supportsSecureCoding: Bool { true }
+    @objc open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
         coder.encode(doubleValue, forKey: "NS.value")

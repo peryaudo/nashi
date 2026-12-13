@@ -123,6 +123,12 @@ open class Dimension: Unit, @unchecked Sendable {
         guard let converter = coder.decodeObject(of: UnitConverterLinear.self, forKey: "NS.converter") else { return nil }
         storedConverter = converter
         archiveSpecifier = coder.decodeInteger(forKey: "NS.specifier")
+        // Measurement.md U10. An unreadable integer specifier is a missing value.
+        if let error = coder.error as? NSError,
+           error.domain == NSCocoaErrorDomain, error.code == NSCoderReadCorruptError {
+            coder.failWithError(codingError(NSCoderValueNotFoundError))
+            return nil
+        }
         super.init(coder: coder)
     }
 
