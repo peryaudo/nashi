@@ -261,7 +261,7 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
       <toolchain>/lib/swift/linux/libBlocksRuntime.so
 ```
 
-**Block class names.** The ELF port registers the stack, heap and global storage areas
+**Block class names (closed).** The ELF port registers the stack, heap and global storage areas
 as `__NSStackBlock__`, `__NSMallocBlock__` and `__NSGlobalBlock__`, respectively.
 Each inherits directly from `NSBlock`, which inherits from `NSObject`. The simulator
 records the heap chain on Swift block objects (N1–N5 and N8) and the stack, global
@@ -269,8 +269,8 @@ and base class chains by name lookup (N9 in the
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)).
 The storage symbols retain their `_NSConcrete…Block` names. The Linux BlockLiterals
 test checks the dynamic classes and chains of stack and global Objective-C literals
-and their copies. The remaining simulator observation is the dynamic class of
-each original Objective-C literal, described under [Not probed](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
+and their copies. Direct simulator inspection of those literals is a separate
+coverage gap described under [Not probed](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never

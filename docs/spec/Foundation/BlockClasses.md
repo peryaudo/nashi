@@ -112,12 +112,6 @@ global storage under D6. The name and chain probes identify the inspected
 Swift objects as `__NSMallocBlock__`. N9 establishes the ancestry of the
 stack and global classes by name lookup.
 
-Not covered: the dynamic class of an uncopied Objective-C stack or global block
-literal. Probes are Swift only (R41), run on Linux as well, and Swift closures
-never yield an uncopied stack block, so no probe can observe those literals.
-The stack and global classes stay established by name and ancestry only, and
-no claim here ties them to a literal's dynamic class.
-
 ## Observed
 
 ### N1–N6. Names, superclass chains and copy identity
@@ -239,7 +233,8 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ### Dynamic classes of Objective-C literals
 
-N9 measures class registrations and ancestry. To observe the object-to-class
+N9 measures class registrations and ancestry. The Swift observations in N1–N5,
+N7 and N8 identify heap objects. To observe the object-to-class
 mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). This observation requires an Objective-C helper compiled with
