@@ -9,7 +9,9 @@ Swift block literal have this chain before copying. The copy of the global
 function reference has the same chain. N10 records `__NSMallocBlock__`
 before and after copying local and file-scope Swift literals, with and without
 captures. The N9 lookups show `__NSStackBlock__` and `__NSGlobalBlock__`
-as direct subclasses of `NSBlock`, which inherits from `NSObject`.
+as direct subclasses of `NSBlock`, which inherits from `NSObject`. N11
+records the heap class in the receiving method for both non-escaping block
+arguments and the same object after copying each one.
 
 ## Sources
 
@@ -202,19 +204,20 @@ to a file-scope variable. These probes record names and identity.
 
 ### N11. Block received through a non-escaping block parameter
 
-The sources leave open which class the receiving method sees: the stack, global or heap
-class, for a capturing closure and for one without captures. The chain begins with that
-class name, so each answer gives a different golden.
+For both Swift closures, the receiving method observes the chain
+`__NSMallocBlock__` → `NSBlock` → `NSObject` before sending any copy
+message. Both copy probes record the same chain for the copy and
+`same = true`.
 
 | Swift closure passed | Chain as received | Chain of the copy and copy identity |
 |---|---|---|
 | `{ n += 1 }`, capturing a local variable | `n11_chain_noescape_arg_capture` | `n11_copy_noescape_arg_capture` |
 | `{ }`, without captures | `n11_chain_noescape_arg_nocapture` | `n11_copy_noescape_arg_nocapture` |
 
-The closure is never called, so the recorded counter shows its initial value. These are
-blocks built by Swift, so they do not show the classes of Objective-C literals (D4). The
-goldens hold what the simulator records, and the statements above about N1–N10 do not
-extend to these objects.
+The two capturing probes record the initial counter value of 1. N11
+observes Swift-built blocks at the receiving method. Direct observation
+of Objective-C literals (D4) remains under
+[Not probed](#dynamic-classes-of-objective-c-literals).
 
 ## On the target
 
@@ -238,8 +241,7 @@ native runtime checks also compare each class address with its storage area, ver
 the symbol-to-class pairing on Linux.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 25/25 PASS` for the N1–N10 probes,
-including both file-scope N10 probes.
+reported `Foundation/BlockClasses: public 29/29 PASS`.
 
 ### Objective-C literals and copies
 
