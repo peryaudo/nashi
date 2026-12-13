@@ -53,8 +53,10 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         guard let other = object as? Unit else {
             return false
         }
-        return self === other || (type(of: self) == type(of: other) && symbol == other.symbol)
+        return self === other || (equalityClass == other.equalityClass && symbol == other.symbol)
     }
+
+    fileprivate var equalityClass: Unit.Type { type(of: self) }
 
     /// Of the symbol alone, which every pair of equal units shares.
     open override var hash: Int {
@@ -94,6 +96,7 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 @objc(NSDimension)
 open class Dimension: Unit, @unchecked Sendable {
     private let storedConverter: UnitConverter
+    private let archiveSpecifier: Double
 
     @objc
     open var converter: UnitConverter {
@@ -103,6 +106,13 @@ open class Dimension: Unit, @unchecked Sendable {
     @objc
     public init(symbol: String, converter: UnitConverter) {
         storedConverter = converter
+        archiveSpecifier = -1
+        super.init(symbol: symbol)
+    }
+
+    fileprivate init(symbol: String, converter: UnitConverter, archiveSpecifier: Double) {
+        storedConverter = converter
+        self.archiveSpecifier = archiveSpecifier
         super.init(symbol: symbol)
     }
 
@@ -110,12 +120,15 @@ open class Dimension: Unit, @unchecked Sendable {
     public required init?(coder: NSCoder) {
         guard let converter = coder.decodeObject(of: UnitConverterLinear.self, forKey: "NS.converter") else { return nil }
         storedConverter = converter
+        archiveSpecifier = coder.containsValue(forKey: "NS.specifier")
+            ? coder.decodeDouble(forKey: "NS.specifier") : -1
         super.init(coder: coder)
     }
 
     open override func encode(with coder: NSCoder) {
         super.encode(with: coder)
         coder.encode(converter, forKey: "NS.converter")
+        coder.encode(archiveSpecifier, forKey: "NS.specifier")
     }
 
     /// The page of the method requires every subclass to override it.
@@ -209,7 +222,7 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding, @unchecked Sendab
     }
 
     open override func baseUnitValue(fromValue value: Double) -> Double {
-        value * coefficient + constant
+        constant.addingProduct(value, coefficient)
     }
 
     open override func value(fromBaseUnitValue baseUnitValue: Double) -> Double {
@@ -266,28 +279,28 @@ open class UnitLength: Dimension, @unchecked Sendable {
     @objc open class var parsecs: UnitLength { Predefined.parsecs }
 
     private enum Predefined {
-        static let megameters = UnitLength(symbol: "Mm", converter: UnitConverterLinear(coefficient: 1e6))
-        static let kilometers = UnitLength(symbol: "km", converter: UnitConverterLinear(coefficient: 1000))
-        static let hectometers = UnitLength(symbol: "hm", converter: UnitConverterLinear(coefficient: 100))
-        static let decameters = UnitLength(symbol: "dam", converter: UnitConverterLinear(coefficient: 10))
-        static let meters = UnitLength(symbol: "m", converter: UnitConverterLinear(coefficient: 1))
-        static let decimeters = UnitLength(symbol: "dm", converter: UnitConverterLinear(coefficient: 0.1))
-        static let centimeters = UnitLength(symbol: "cm", converter: UnitConverterLinear(coefficient: 0.01))
-        static let millimeters = UnitLength(symbol: "mm", converter: UnitConverterLinear(coefficient: 0.001))
-        static let micrometers = UnitLength(symbol: "µm", converter: UnitConverterLinear(coefficient: 1e-6))
-        static let nanometers = UnitLength(symbol: "nm", converter: UnitConverterLinear(coefficient: 1e-9))
-        static let picometers = UnitLength(symbol: "pm", converter: UnitConverterLinear(coefficient: 1e-12))
-        static let inches = UnitLength(symbol: "in", converter: UnitConverterLinear(coefficient: 0.0254))
-        static let feet = UnitLength(symbol: "ft", converter: UnitConverterLinear(coefficient: 0.3048))
-        static let yards = UnitLength(symbol: "yd", converter: UnitConverterLinear(coefficient: 0.9144))
-        static let miles = UnitLength(symbol: "mi", converter: UnitConverterLinear(coefficient: 1609.344))
-        static let scandinavianMiles = UnitLength(symbol: "smi", converter: UnitConverterLinear(coefficient: 10000))
-        static let lightyears = UnitLength(symbol: "ly", converter: UnitConverterLinear(coefficient: 9460730472580800))
-        static let nauticalMiles = UnitLength(symbol: "NM", converter: UnitConverterLinear(coefficient: 1852))
-        static let fathoms = UnitLength(symbol: "ftm", converter: UnitConverterLinear(coefficient: 1.8288))
-        static let furlongs = UnitLength(symbol: "fur", converter: UnitConverterLinear(coefficient: 201.168))
-        static let astronomicalUnits = UnitLength(symbol: "ua", converter: UnitConverterLinear(coefficient: 149597870700))
-        static let parsecs = UnitLength(symbol: "pc", converter: UnitConverterLinear(coefficient: 3.085677581491367e16))
+        static let megameters = UnitLength(symbol: "Mm", converter: UnitConverterLinear(coefficient: 1e6), archiveSpecifier: -1.0)
+        static let kilometers = UnitLength(symbol: "km", converter: UnitConverterLinear(coefficient: 1000), archiveSpecifier: 1282.0)
+        static let hectometers = UnitLength(symbol: "hm", converter: UnitConverterLinear(coefficient: 100), archiveSpecifier: -1.0)
+        static let decameters = UnitLength(symbol: "dam", converter: UnitConverterLinear(coefficient: 10), archiveSpecifier: -1.0)
+        static let meters = UnitLength(symbol: "m", converter: UnitConverterLinear(coefficient: 1), archiveSpecifier: 1280.0)
+        static let decimeters = UnitLength(symbol: "dm", converter: UnitConverterLinear(coefficient: 0.1), archiveSpecifier: 1290.0)
+        static let centimeters = UnitLength(symbol: "cm", converter: UnitConverterLinear(coefficient: 0.01), archiveSpecifier: 1281.0)
+        static let millimeters = UnitLength(symbol: "mm", converter: UnitConverterLinear(coefficient: 0.001), archiveSpecifier: 1283.0)
+        static let micrometers = UnitLength(symbol: "µm", converter: UnitConverterLinear(coefficient: 1e-6), archiveSpecifier: 1291.0)
+        static let nanometers = UnitLength(symbol: "nm", converter: UnitConverterLinear(coefficient: 1e-9), archiveSpecifier: 1292.0)
+        static let picometers = UnitLength(symbol: "pm", converter: UnitConverterLinear(coefficient: 1e-12), archiveSpecifier: 1284.0)
+        static let inches = UnitLength(symbol: "in", converter: UnitConverterLinear(coefficient: 0.0254), archiveSpecifier: 1286.0)
+        static let feet = UnitLength(symbol: "ft", converter: UnitConverterLinear(coefficient: 0.3048), archiveSpecifier: 1285.0)
+        static let yards = UnitLength(symbol: "yd", converter: UnitConverterLinear(coefficient: 0.9144), archiveSpecifier: 1288.0)
+        static let miles = UnitLength(symbol: "mi", converter: UnitConverterLinear(coefficient: 1609.344), archiveSpecifier: 1287.0)
+        static let scandinavianMiles = UnitLength(symbol: "smi", converter: UnitConverterLinear(coefficient: 10000), archiveSpecifier: 1298.0)
+        static let lightyears = UnitLength(symbol: "ly", converter: UnitConverterLinear(coefficient: 9460730472580800), archiveSpecifier: 1289.0)
+        static let nauticalMiles = UnitLength(symbol: "NM", converter: UnitConverterLinear(coefficient: 1852), archiveSpecifier: 1293.0)
+        static let fathoms = UnitLength(symbol: "ftm", converter: UnitConverterLinear(coefficient: 1.8288), archiveSpecifier: 1294.0)
+        static let furlongs = UnitLength(symbol: "fur", converter: UnitConverterLinear(coefficient: 201.168), archiveSpecifier: 1295.0)
+        static let astronomicalUnits = UnitLength(symbol: "ua", converter: UnitConverterLinear(coefficient: 149597870700), archiveSpecifier: 1296.0)
+        static let parsecs = UnitLength(symbol: "pc", converter: UnitConverterLinear(coefficient: 3.085677581491367e16), archiveSpecifier: 1297.0)
     }
 }
 
@@ -320,22 +333,22 @@ open class UnitMass: Dimension, @unchecked Sendable {
     @objc open class var slugs: UnitMass { Predefined.slugs }
 
     private enum Predefined {
-        static let kilograms = UnitMass(symbol: "kg", converter: UnitConverterLinear(coefficient: 1))
-        static let grams = UnitMass(symbol: "g", converter: UnitConverterLinear(coefficient: 0.001))
-        static let decigrams = UnitMass(symbol: "dg", converter: UnitConverterLinear(coefficient: 0.0001))
-        static let centigrams = UnitMass(symbol: "cg", converter: UnitConverterLinear(coefficient: 0.00001))
-        static let milligrams = UnitMass(symbol: "mg", converter: UnitConverterLinear(coefficient: 1e-6))
-        static let micrograms = UnitMass(symbol: "µg", converter: UnitConverterLinear(coefficient: 1e-9))
-        static let nanograms = UnitMass(symbol: "ng", converter: UnitConverterLinear(coefficient: 1e-12))
-        static let picograms = UnitMass(symbol: "pg", converter: UnitConverterLinear(coefficient: 1e-15))
-        static let ounces = UnitMass(symbol: "oz", converter: UnitConverterLinear(coefficient: 0.0283495))
-        static let pounds = UnitMass(symbol: "lb", converter: UnitConverterLinear(coefficient: 0.453592))
-        static let stones = UnitMass(symbol: "st", converter: UnitConverterLinear(coefficient: 6.35029))
-        static let metricTons = UnitMass(symbol: "t", converter: UnitConverterLinear(coefficient: 1000))
-        static let shortTons = UnitMass(symbol: "ton", converter: UnitConverterLinear(coefficient: 907.185))
-        static let carats = UnitMass(symbol: "ct", converter: UnitConverterLinear(coefficient: 0.0002))
-        static let ouncesTroy = UnitMass(symbol: "oz t", converter: UnitConverterLinear(coefficient: 0.03110348))
-        static let slugs = UnitMass(symbol: "slug", converter: UnitConverterLinear(coefficient: 14.5939))
+        static let kilograms = UnitMass(symbol: "kg", converter: UnitConverterLinear(coefficient: 1), archiveSpecifier: 1537.0)
+        static let grams = UnitMass(symbol: "g", converter: UnitConverterLinear(coefficient: 0.001), archiveSpecifier: 1536.0)
+        static let decigrams = UnitMass(symbol: "dg", converter: UnitConverterLinear(coefficient: 0.0001), archiveSpecifier: -1.0)
+        static let centigrams = UnitMass(symbol: "cg", converter: UnitConverterLinear(coefficient: 0.00001), archiveSpecifier: -1.0)
+        static let milligrams = UnitMass(symbol: "mg", converter: UnitConverterLinear(coefficient: 1e-6), archiveSpecifier: 1542.0)
+        static let micrograms = UnitMass(symbol: "µg", converter: UnitConverterLinear(coefficient: 1e-9), archiveSpecifier: 1541.0)
+        static let nanograms = UnitMass(symbol: "ng", converter: UnitConverterLinear(coefficient: 1e-12), archiveSpecifier: -1.0)
+        static let picograms = UnitMass(symbol: "pg", converter: UnitConverterLinear(coefficient: 1e-15), archiveSpecifier: -1.0)
+        static let ounces = UnitMass(symbol: "oz", converter: UnitConverterLinear(coefficient: 0.0283495), archiveSpecifier: 1538.0)
+        static let pounds = UnitMass(symbol: "lb", converter: UnitConverterLinear(coefficient: 0.453592), archiveSpecifier: 1539.0)
+        static let stones = UnitMass(symbol: "st", converter: UnitConverterLinear(coefficient: 6.35029), archiveSpecifier: 1540.0)
+        static let metricTons = UnitMass(symbol: "t", converter: UnitConverterLinear(coefficient: 1000), archiveSpecifier: 1543.0)
+        static let shortTons = UnitMass(symbol: "ton", converter: UnitConverterLinear(coefficient: 907.185), archiveSpecifier: 1544.0)
+        static let carats = UnitMass(symbol: "ct", converter: UnitConverterLinear(coefficient: 0.0002), archiveSpecifier: 1545.0)
+        static let ouncesTroy = UnitMass(symbol: "oz t", converter: UnitConverterLinear(coefficient: 0.03110348), archiveSpecifier: 1546.0)
+        static let slugs = UnitMass(symbol: "slug", converter: UnitConverterLinear(coefficient: 14.5939), archiveSpecifier: -1.0)
     }
 }
 
@@ -359,13 +372,13 @@ open class UnitDuration: Dimension, @unchecked Sendable {
     @objc open class var picoseconds: UnitDuration { Predefined.picoseconds }
 
     private enum Predefined {
-        static let hours = UnitDuration(symbol: "hr", converter: UnitConverterLinear(coefficient: 3600))
-        static let minutes = UnitDuration(symbol: "min", converter: UnitConverterLinear(coefficient: 60))
-        static let seconds = UnitDuration(symbol: "s", converter: UnitConverterLinear(coefficient: 1))
-        static let milliseconds = UnitDuration(symbol: "ms", converter: UnitConverterLinear(coefficient: 0.001))
-        static let microseconds = UnitDuration(symbol: "µs", converter: UnitConverterLinear(coefficient: 1e-6))
-        static let nanoseconds = UnitDuration(symbol: "ns", converter: UnitConverterLinear(coefficient: 1e-9))
-        static let picoseconds = UnitDuration(symbol: "ps", converter: UnitConverterLinear(coefficient: 1e-12))
+        static let hours = UnitDuration(symbol: "hr", converter: UnitConverterLinear(coefficient: 3600), archiveSpecifier: 1028.0)
+        static let minutes = UnitDuration(symbol: "min", converter: UnitConverterLinear(coefficient: 60), archiveSpecifier: 1029.0)
+        static let seconds = UnitDuration(symbol: "s", converter: UnitConverterLinear(coefficient: 1), archiveSpecifier: 1030.0)
+        static let milliseconds = UnitDuration(symbol: "ms", converter: UnitConverterLinear(coefficient: 0.001), archiveSpecifier: 1031.0)
+        static let microseconds = UnitDuration(symbol: "µs", converter: UnitConverterLinear(coefficient: 1e-6), archiveSpecifier: 1032.0)
+        static let nanoseconds = UnitDuration(symbol: "ns", converter: UnitConverterLinear(coefficient: 1e-9), archiveSpecifier: 1033.0)
+        static let picoseconds = UnitDuration(symbol: "ps", converter: UnitConverterLinear(coefficient: 1e-12), archiveSpecifier: -1.0)
     }
 }
 
@@ -385,9 +398,15 @@ open class UnitTemperature: Dimension, @unchecked Sendable {
     @objc open class var fahrenheit: UnitTemperature { Predefined.fahrenheit }
 
     private enum Predefined {
-        static let kelvin = UnitTemperature(symbol: "K", converter: UnitConverterLinear(coefficient: 1, constant: 0))
-        static let celsius = UnitTemperature(symbol: "°C", converter: UnitConverterLinear(coefficient: 1, constant: 273.15))
-        static let fahrenheit = UnitTemperature(
-            symbol: "°F", converter: UnitConverterLinear(coefficient: 0.55555555555556, constant: 255.37222222222427))
+        static let kelvin = UnitTemperature(symbol: "K", converter: UnitConverterLinear(coefficient: 1, constant: 0), archiveSpecifier: 2562.0)
+        static let celsius = UnitTemperature(symbol: "°C", converter: UnitConverterLinear(coefficient: 1, constant: 273.15), archiveSpecifier: 2560.0)
+        static let fahrenheit = PredefinedTemperature(
+            symbol: "°F", converter: UnitConverterLinear(coefficient: 0.55555555555556, constant: 255.37222222222427), archiveSpecifier: 2561.0)
     }
+}
+
+// The predefined Fahrenheit object archives under the public temperature class.
+private final class PredefinedTemperature: UnitTemperature, @unchecked Sendable {
+    fileprivate override var equalityClass: Unit.Type { UnitTemperature.self }
+    override var classForKeyedArchiver: AnyClass? { UnitTemperature.self }
 }

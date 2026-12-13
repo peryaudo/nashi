@@ -630,11 +630,21 @@ Conformances
   `ofClass: NSMeasurement.self` alone without throwing and not nil (`r10_measurement_classes`,
   `r10_measurement_class_only`).
 
-`NS.specifier` is no API; it is a number per predefined unit that no rule given anywhere
-generates (two points known). If Nashi's archives are to match the simulator's, the domain must
-be recorded whole: `unit_coder_specifier_table` records it for all 47 predefined units (and for
-a custom dimension and a plain unit, whether the key is present at all). Until that golden
-exists the implementation is to write no `NS.specifier`.
+- `unit_coder_specifier_table` records the archive specifier for every predefined unit in
+  this area. The custom length has a specifier of −1.0, and the plain unit has no specifier key.
+- `unit_coder_dimension_round_trip` reads both the custom length and Fahrenheit as equal
+  units with identical converter bits. The custom length retains its runtime class. Fahrenheit
+  comes back with a different runtime class.
+- `unit_secure_subclass_read` reports `NSCocoaErrorDomain` 4866 during secure archive creation
+  for the private Swift subclass. No read is reached. `unit_supports_secure_coding` separately
+  records that a user subclass inherits a true `supportsSecureCoding`.
+- `converter_to_base_fused` records −2⁻⁵⁴ for a coefficient of 1/3, constant −1 and input 3,
+  which identifies a fused multiply-add.
+- `nsmeasurement_unit_copying` shows that the measurement stores a copy of the unit at
+  initialization and returns it on subsequent reads. `nsmeasurement_isequal` shows equal
+  measurements and matching hashes for equal amounts paired with equal units, including
+  separate plain units of the same symbol. Measurements in different units compare unequal
+  even when the amounts represent the same converted quantity.
 
 ### Compile probes (unit members)
 
@@ -812,6 +822,15 @@ For each class three probes, with every unit of the class in one probe; doubles 
   `units_temperature_pairwise`).
 
 ### Not probed (unit members)
+
+- The runtime class before and after archiving each of the other predefined units. Compare
+  `type(of:)` on each original and its decoded counterpart, as for Fahrenheit.
+- Secure archives of unit subclasses with a stable Objective-C name or a class-name override.
+  Archive and read each with the subclass and then with only its superclass in the allowlist.
+- Equality and hashes for distinct `NSMeasurement` objects containing signed zeros, NaNs
+  and infinities. Compare each pair with the same unit and equal plain units.
+- A re-archive after reading a dimension whose specifier is missing or contains an unknown
+  number. Compare the resulting archive fields with those of the input.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`

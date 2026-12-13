@@ -27,7 +27,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     @objc
     public init(doubleValue: Double, unit: Unit) {
         storedValue = doubleValue
-        storedUnit = unit
+        storedUnit = unit.copy(with: nil) as! Unit
         super.init()
     }
 
@@ -43,8 +43,20 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
-        coder.encode(unit, forKey: "NS.unit")
         coder.encode(doubleValue, forKey: "NS.value")
+        coder.encode(unit, forKey: "NS.unit")
+    }
+
+    open override func isEqual(_ object: Any?) -> Bool {
+        guard let other = object as? NSMeasurement else { return false }
+        return self === other || (doubleValue == other.doubleValue && unit.isEqual(other.unit))
+    }
+
+    open override var hash: Int {
+        var hasher = Hasher()
+        hasher.combine(doubleValue)
+        hasher.combine(unit.hash)
+        return hasher.finalize()
     }
 
     @objc(copyWithZone:)

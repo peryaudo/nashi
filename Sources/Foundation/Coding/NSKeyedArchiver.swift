@@ -270,9 +270,17 @@ open class NSKeyedArchiver: NSCoder {
         scope = EncodingScope()
         objects.append(scope.fields)
         let recordedClass: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? cls
+        defer { scope = parent }
+        // Measurement.md U5. A private Swift class needs a stable archive name.
+        if secure, className(for: recordedClass) == nil, Self.className(for: recordedClass) == nil,
+           NSStringFromClass(recordedClass).hasPrefix("_Tt"),
+           String(reflecting: recordedClass).contains("(unknown context at ") {
+            guard throwsOnFailure else { fatalError("Private Swift class has no archive name") }
+            encodingFailure = codingError(NSCoderInvalidValueError)
+            return nil
+        }
         coding.encode(with: self)
         scope.fields.setObject(classReference(recordedClass), forKey: "$class" as NSString)
-        scope = parent
         return reference
     }
 
