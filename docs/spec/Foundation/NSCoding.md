@@ -45,7 +45,8 @@ ended before a verdict. On kept branch revision `d09702332`, both
 The conformance retry gave no probe count. A further retry from `a0c347b17`
 printed `tools/conform --filter Foundation/NSCoding` and again reported
 `state=exited` and `exit=killed`, with no probe count. The same target check
-from `b4b8a4378` produced the same output and no new verdict.
+from `b4b8a4378` produced the same output and no new verdict. The target check
+from `46ff7f698` also exited with `exit=killed` before printing any probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
