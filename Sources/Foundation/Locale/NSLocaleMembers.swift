@@ -173,19 +173,66 @@ extension NSLocale {
         }
     }
 
-    // Regional classification recorded by the legacy key (Locale memo, U47).
     private var legacyMeasurementSystem: Locale.MeasurementSystem {
-        let components = Locale.Components(identifier: localeIdentifier)
-        if let system = components.measurementSystem { return system }
-        if localeIdentifier.isEmpty { return .us }
+        let identifier = localeIdentifier
+        let parts = identifier.split(separator: "@", maxSplits: 1, omittingEmptySubsequences: false)
+        if parts.count == 2 {
+            for entry in parts[1].split(separator: ";") {
+                let pair = entry.split(separator: "=", maxSplits: 1)
+                guard pair.count == 2, pair[0].lowercased() == "measure" else { continue }
+                let value = pair[1].lowercased()
+                switch value {
+                case "ussystem": return .us
+                case "uksystem", "imperial": return .uk
+                default:
+                    if value.utf8.allSatisfy({ (97...122).contains($0) || (48...57).contains($0) || $0 == 45 || $0 == 95 }) {
+                        return .metric
+                    }
+                }
+            }
+        }
 
         switch locale.region?.identifier {
         case "GB", "MM", "UK": return .uk
         case "LR", "US": return .us
-        case nil: return locale.measurementSystem
-        default: return .metric
+        case .some: return .metric
+        case nil: break
         }
+
+        let base = String(parts.first ?? "")
+        guard !base.isEmpty else { return .us }
+        let language = Locale.Language.Components(identifier: base).languageCode?.identifier ?? base
+        if Self.legacyUKMeasurementLanguages.contains(language) { return .uk }
+        if Self.legacyUSMeasurementLanguages.contains(language) { return .us }
+        if (2...3).contains(language.utf8.count),
+           language.utf8.allSatisfy({ (97...122).contains($0) }) {
+            return .metric
+        }
+        return Locale(identifier: base).measurementSystem
     }
+
+    // The complete two- and three-letter classification is stored as the two
+    // nonmetric sets. All other codes in that domain are metric (Locale memo, U50).
+    private static let legacyUKMeasurementLanguages: Set<String> = Set("""
+        ahk ang anl blk bur bwe cbl cek cey cfm ckn clj clt cmr cnb cnh cnk cnw cnx cor csh csj
+        csv csy ctd cth cy cym czt dao dnu dnv eky enm gd ghc ghk gla hlt hpo int jkm jmn kac
+        kjp kkh ksw kvl kvq kvt kvy kw kxf kxk kyu lpn lsi lzn mhx mnw mwq mwt my mya nlq npg
+        nqq nqy nrn ntx nun obr oco omx owl pce pdu pld pll prk pwo pyx pyy pzn raw rbb rhg ril
+        rki rme rmw rtc sco sez shn tco tcp tjl tlq trl tvn ukk umn wel weu wlm xpi zkd zyp
+        """.split(whereSeparator: \.isWhitespace).map(String.init))
+
+    private static let legacyUSMeasurementLanguages: Set<String> = Set("""
+        aaq acv aht akz ale apj apk apl apm apw ari arp ase ats atw blh bsq bza cad cea chh chl
+        chn cho chr chy cic ciw cjh cku clm col com coq crd cro crz csm css cst csz ctc ctm cup
+        dak dee del ems en eng esi esk ess esu eya fla frc gbo gec ggb glr gol grb grj grv gry
+        gul haa haw hid hnj hoi hop hup hwc ik iml ing iow ipk kee kic kio kjq kju kla klu koy
+        kpe kqo krb krn krw ksk kss ktw kuu kyh kyl lir lkt lmw lom lou lui lut mev mez mhq mia
+        mik mjd mjy mnr mod mov mrc mus mww myh mzj nav ncz nez nmu nnt nok nsq nsz nv obi oma
+        ood osa oub pao par paw pdc peb peq pim pmw pom poo pot puy qua qui qun qwt qyp sac see
+        ser shh sht sis sjw ska skd slh sln sno spo taa tau tcb tew tfn til tix tja tli tol tow
+        tqn tqw tub tun tuu twa twf uma umu und unm ute vai veo waa wac wam was wic win wiy wnw
+        wyn xaw xch xnt xpe xpq yak yok yuc yuf yum yur zun
+        """.split(whereSeparator: \.isWhitespace).map(String.init))
 
     public func displayName(forKey key: NSLocale.Key, value: Any) -> String? {
         guard let value = value as? String else { return nil }

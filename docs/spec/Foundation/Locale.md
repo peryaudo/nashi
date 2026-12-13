@@ -707,13 +707,33 @@ All probe names in this section are under `Foundation/Locale`.
   non-ASCII scalars on either side of NUL and for the long ASCII suffix.
   With a DEL suffix the canonicalizers return the canonical prefix.
   The target validates the entire input before C string processing.
+- U50. `nslocale_measurement_system_two_letter_languages` records four U.K.
+  codes (`cy`, `gd`, `kw`, `my`), three U.S. codes (`en`, `ik`, `nv`), and
+  669 metric codes. `nslocale_measurement_system_three_letter_a_h`, `..._i_p`,
+  and `..._q_z` enumerate the U.K. and U.S. codes and give metric counts of
+  5,296, 5,296, and 6,671 respectively. Together these cover every lowercase
+  ASCII code of length two or three. `nslocale_measurement_system_language_only`
+  records matching direct and bridged results. The tested scripts, POSIX variant,
+  `currency` and `ms` preserve the language defaults, while the tested explicit
+  region, `rg` and `measure` can change the result.
+- U51. `nslocale_measurement_system_unknown_measure` records matching direct
+  and bridged results. The tested `measure=unknown`, `measure=xyz`, and
+  `measure=us` give `Metric`, including the unknown overrides with `rg` or
+  `ms` also present. `measure=uksystem` gives `U.K.` and `measure=METRIC`
+  gives `Metric`. For `en_US`, `measure=U.K.` and an empty `measure` give
+  the regional `U.S.` result. The tested unknown `ms` values leave the
+  regional result intact.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
 
-- The legacy measurement-system key for language-only identifiers of more than three letters,
-  and for `measure` values other than those of U47 and U51.
+- The legacy measurement-system key for language-only identifiers of more than three letters
+  (for example `abcd` and `qaaa`), for alternate scripts on nonmetric languages
+  (for example `en_Shaw`), and for other `measure` values (for example `imperial`
+  and `unknown-value` in `en_US`). The implementation uses the ICU default for
+  longer language codes, retains the observed language classification without a
+  region, and recognizes the vendored `imperial` alias for `uksystem`.
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
   the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
