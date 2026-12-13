@@ -394,6 +394,10 @@ The overlay's storage and forwarding details are historical implementation detai
   a set followed by an append with the same spelling allows the third write to supply
   the spelling in all three dictionaries. The third write joins the values for an
   append and leaves only the new value for a set.
+- U42. `coding_archive_header_case_add_five` appends five values, each under a different
+  casing, and records the spelling and joined value in the public dictionary, the outer
+  archive dictionary and the decoded header payload. Its golden is the record of which
+  spelling each of the three holds after the fifth write.
 
 ### Not probed
 
@@ -407,5 +411,4 @@ The overlay's storage and forwarding details are historical implementation detai
   content (U37), the binary layout (U38) and decoding reconstructed fixtures
   (U40). They do not establish that either system accepts the other's exact
   bytes.
-- Header sequences longer than four writes are not probed. A fifth append with a new
-  casing would check which spelling appears in the public and archived dictionaries.
+- Header sequences longer than five writes are not probed.
