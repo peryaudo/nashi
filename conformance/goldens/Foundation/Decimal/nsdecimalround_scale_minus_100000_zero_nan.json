@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalround_scale_minus_100000_zero_nan",
+  "records": [
+    {
+      "key": "zero_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero_plain_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "zero_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero_down_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "zero_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero_up_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "zero_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero_bankers_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "nan_plain",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan_plain_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "nan_down",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan_down_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "nan_up",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan_up_exponent",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "nan_bankers",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "nan_bankers_exponent",
+      "kind": "value",
+      "value": 127
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "158dd88c1573dcb6becef8fda63c3dfcc5a00879c5b595bf82b3d2d4fb3368bb"
+}
