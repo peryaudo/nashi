@@ -332,5 +332,14 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 
 ## Probes
 
-None yet; the probe author writes them under `conformance/probes/Foundation/ProcessInfo/` from
-the items above.
+Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
+or function types, the types, `Sendable`, the two notification names) record `compiled` or the
+conformance. The refusable items K1 to K7 have no probe yet: a probe the compiler refuses has no
+golden, so they wait for a way to record a diagnostic. The others are named by their memo item
+(`p1` to `p8`, `g1` to `g3`, `o1` to `o6`, `m1` to `m4`, `t1` to `t3`, `a1` to `a5`); each records
+one behavior and, for run-dependent facts, only a relation. `A3` (`endActivity` twice or of a
+foreign object) is not probed because it may end the process.
+
+Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
+identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
+raw values and the activity options, each with other inputs than the public ones.
