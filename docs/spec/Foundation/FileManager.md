@@ -372,11 +372,23 @@ Errors
   `moveItem_onto_itself` succeeds and `copyItem_onto_itself` throws Cocoa 516.
 - U11. `copyItem_preserves_permissions` and `copyItem_preserves_modification_date` record
   equal modes and modification times. `copyItem_symlink_in_tree` records the copied link.
+- U12. `linkItem_file_counts` records a reference count of two for both names and equal
+  file numbers. `linkItem_directory` records success and both directory trees, including
+  the nested file in each tree.
+- U13. `removeItem_symlink_to_directory` records success and an empty tree. The setup
+  attempts to write the target's child without creating its parent directory, so this
+  golden does not establish that removal preserves an existing target.
 - U14. The pointer form reports files and links to files as non-directories and directories
   and links to directories as directories. A dangling link or missing item returns false.
   The empty string and unexpanded tilde forms return false. A trailing slash succeeds for a
   directory and fails for a file. See `fileExists_file_and_directory`, `fileExists_symlinks`,
   `fileExists_empty_and_tilde` and `fileExists_trailing_slash`.
+- U15. In readable, writable, executable and deletable order, `access_mode_000` records
+  `(false, false, false, true)`, `access_mode_644` records `(true, true, false, true)`,
+  and `access_mode_755` records four true values. `access_directory_and_missing` records
+  four true values for the directory and `(false, false, false, true)` for both the
+  missing item and the dangling link. The missing item's deletability contradicts B12
+  for that case. `access_symlinks_follow` records four true values for both tested links.
 - U16–U17. The path listing includes AppleDouble names, contrary to B13 as stated for both
   forms. The URL listing excludes them, includes other dot names by default, and marks directory
   URLs with a trailing slash. The shallow URL listing succeeds with the shallow-enumeration flag.
@@ -453,6 +465,9 @@ Errors
 
 ## Not probed
 
+- Removal of a symbolic link to an existing directory (U13). Create the target directory
+  and its child, verify both exist before calling `removeItem` on the link, then record
+  the remaining tree.
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
