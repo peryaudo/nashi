@@ -826,10 +826,9 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
     `UnitTemperature.fahrenheit` read with `[UnitLength.self, UnitTemperature.self,
     UnitConverterLinear.self]`: symbol, coefficient and constant bits, `isEqual` to the
     original, the class (`unit_coder_dimension_round_trip`).
-  - `UnitMass.grams` alone as root: whether the read gives `===` `UnitMass.grams` or a new equal
-    object (r10 shows a new object inside a measurement; a root may differ); and
-    `UnitLength.kilometers` read with `ofClass: Unit.self` only: whether it throws (record
-    domain and code), gives nil, or reads (`unit_coder_predefined`).
+  - A secure archive with `UnitMass.grams` as its root decodes to an equal, distinct unit.
+    The kilometers archive decodes with just `ofClass: Unit.self`, and the returned unit's
+    symbol is `km` (`unit_coder_predefined`).
   - The archive's unit dictionary keys (sorted) for a plain unit, a custom `UnitLength` and
     `UnitLength.kilometers`, read back with `PropertyListSerialization`; and `NS.specifier`
     for every predefined unit, `null` where the key is absent (`unit_coder_specifier_table`;
