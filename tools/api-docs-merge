@@ -20,6 +20,8 @@ entry of the base, of ours, and of theirs (or none):
   anything else                                       a conflict: the entry was changed differently
                                                       on the two sides, changed on one and removed
                                                       on the other, or added differently by both.
+During a rebase, a conflicting identity takes ours' entry if the file at the branch's original
+tip (the rebase's orig-head) holds that same entry. Other conflicts are handled as above.
 The result holds ours' entries in ours' order, then those only theirs added, in theirs' order. Two
 entries are the same when their keys, the order of the keys, and the values are. Theirs moving
 entries the base holds, in a way ours did not, is a conflict too: the result follows ours' order
@@ -56,6 +58,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+from pathlib import Path
 
 DRIVER = "nashi-api-docs"
 IDENTITY = ("name", "kind", "declaration")
@@ -104,10 +107,11 @@ class Side:
     """One of the three documents: its top-level keys, its entries by identity in their order,
     and how it writes non-ASCII characters (None when it has none)."""
 
-    def __init__(self, role, path, shown, may_be_absent=False, must_be_written=True):
+    def __init__(self, role, path, shown, may_be_absent=False, must_be_written=True, raw=None):
         self.label = "%s (%s, %s)" % (shown, role, path) if shown else "%s (%s)" % (path, role)
         self.role = role
-        raw = self.read(path)
+        if raw is None:
+            raw = self.read(path)
         self.entries = {}
         self.top = {}
         self.ascii_only = None
@@ -183,7 +187,46 @@ def state(entry, base):
     return "unchanged" if same(entry) == same(base) else "changed"
 
 
-def merge(base, ours, theirs):
+def original_tip_entries(shown):
+    if not shown or os.path.dirname(shown) != "api-docs" or not shown.endswith(".json"):
+        return {}
+    directory = git("rev-parse", "--absolute-git-dir")
+    if directory.returncode == 128 and directory.stderr.startswith("fatal: not a git repository"):
+        return {}
+    if directory.returncode != 0:
+        raise Failed("cannot locate rebase state: %s" % directory.stderr.strip())
+    git_dir = Path(directory.stdout.removesuffix("\n"))
+    merge_state = git_dir / "rebase-merge"
+    apply_state = git_dir / "rebase-apply"
+    if merge_state.exists():
+        state = merge_state
+    elif (apply_state / "rebasing").exists():
+        state = apply_state
+    else:
+        return {}
+
+    orig_head = state / "orig-head"
+    if not stat.S_ISREG(orig_head.lstat().st_mode):
+        raise Failed("%s: not a regular file" % orig_head)
+    tip = orig_head.read_text(encoding="ascii").rstrip("\n")
+    if len(tip) not in (40, 64) or any(c not in "0123456789abcdef" for c in tip):
+        raise Failed("%s: expected a commit hash" % orig_head)
+    tree = git("--literal-pathspecs", "ls-tree", "--full-tree", "--format=%(objectmode) %(objectname)",
+               tip + "^{commit}", "--", shown)
+    if tree.returncode != 0:
+        raise Failed("cannot look up %s at rebase orig-head: %s" % (shown, tree.stderr.strip()))
+    if not tree.stdout:
+        return {}
+    mode, oid = tree.stdout.split()
+    if mode not in ("100644", "100755"):
+        raise Malformed("%s (rebase orig-head): not a regular file" % shown)
+    blob = git("cat-file", "blob", oid, text=False)
+    if blob.returncode != 0:
+        raise Failed("cannot read %s at rebase orig-head: %s" % (shown, os.fsdecode(blob.stderr).strip()))
+    return Side("rebase orig-head", tip + ":" + shown, shown, must_be_written=False, raw=blob.stdout).entries
+
+
+def merge(base, ours, theirs, shown):
     """Returns (the merged document, the conflicts). The document is None when there is a conflict."""
     conflicts = []
     if same(ours.top) != same(theirs.top):
@@ -193,6 +236,7 @@ def merge(base, ours, theirs):
         if not conflicts:
             conflicts.append("the top-level keys are in a different order in ours and theirs")
     resolved = {}
+    tip_entries = None
     for identity in list(ours.entries) + [i for i in theirs.entries if i not in ours.entries] + \
             [i for i in base.entries if i not in ours.entries and i not in theirs.entries]:
         b, o, t = base.entries.get(identity), ours.entries.get(identity), theirs.entries.get(identity)
@@ -203,6 +247,12 @@ def merge(base, ours, theirs):
         elif (t is None) == (b is None) and (t is None or same(t) == same(b)):
             resolved[identity] = o
         else:
+            if o is not None:
+                if tip_entries is None:
+                    tip_entries = original_tip_entries(shown)
+                if same(o) == same(tip_entries.get(identity)):
+                    resolved[identity] = o
+                    continue
             conflicts.append("the entry %s is %s in ours and %s in theirs%s" % (
                 describe(identity), state(o, b), state(t, b), "" if None in (o, t) else ", differently"))
     shared = set(base.entries) & set(ours.entries) & set(theirs.entries)
@@ -242,7 +292,7 @@ def drive(base_path, ours_path, theirs_path, shown):
     base = Side("base", base_path, shown, may_be_absent=True, must_be_written=False)
     ours = Side("ours", ours_path, shown)
     theirs = Side("theirs", theirs_path, shown)
-    document, conflicts = merge(base, ours, theirs)
+    document, conflicts = merge(base, ours, theirs, shown)
     name = shown or ours_path
     if conflicts:
         for conflict in conflicts:
@@ -257,9 +307,10 @@ def drive(base_path, ours_path, theirs_path, shown):
     return 0
 
 
-def git(*args):
+def git(*args, text=True):
     try:
-        proc = subprocess.run(["git"] + list(args), capture_output=True, text=True)
+        proc = subprocess.run(["git"] + list(args), capture_output=True, text=text,
+                              env=dict(os.environ, LC_ALL="C"))
     except OSError as error:
         raise Failed("git %s could not be run: %s" % (" ".join(args), error.strerror))
     return proc

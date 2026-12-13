@@ -569,6 +569,32 @@ class Fixture(unittest.TestCase):
         self.assertEqual(self.git(top, "status", "--porcelain", "--untracked-files=no"), "")
         self.assertEqual(self.git(top, "ls-files", "--unmerged"), "")
 
+class RebaseReplayTest(Fixture):
+    def prepare_replay(self, tip_entry):
+        main_entry = entry("shared", area="Foundation/Main")
+        branch_entry = entry("shared", area="Foundation/Branch")
+        self.commit("U/main", {DOC: text([A, B, main_entry])}, top=self.root)
+        first = self.append("U/a", branch_entry, C)
+        self.commit("U/a", {DOC: text([A, B, tip_entry, C, D])})
+        return first, main_entry
+
+    def test_rebase_uses_ours_when_the_original_tip_agrees(self):
+        _, main_entry = self.prepare_replay(entry("shared", area="Foundation/Main"))
+        self.rebase()
+        self.assertEqual(self.read(self.shard), text([A, B, main_entry, C, D]))
+        self.assertEqual(self.git(self.shard, "rev-list", "--count", "main..HEAD").strip(), "2")
+
+    def test_rebase_stops_when_the_original_tip_differs(self):
+        first, main_entry = self.prepare_replay(entry("shared", area="Foundation/Other"))
+        self.git(self.root, "config", "--local", KEY, registered(self.root))
+        proc = subprocess.run(["git", "-C", self.shard, "rebase", "main"], env=self.env,
+                              capture_output=True, text=True, timeout=60)
+        self.assertEqual(proc.returncode, 1, proc.stdout + proc.stderr)
+        self.assertEqual(self.git(self.shard, "rev-parse", "REBASE_HEAD").strip(), first)
+        self.assertEqual(self.git(self.shard, "diff", "--name-only", "--diff-filter=U"), DOC + "\n")
+        self.assertEqual(self.read(self.shard), text([A, B, main_entry]))
+
+
 class RegisterTest(Fixture):
     def register(self, cwd, tool=DRIVER):
         return subprocess.run([tool, "--register"], cwd=cwd, env=self.env, capture_output=True, text=True, timeout=60)
