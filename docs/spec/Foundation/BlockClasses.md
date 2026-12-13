@@ -272,13 +272,15 @@ N7, N8 and N10 identify heap objects. To observe the object-to-class
 mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). This observation requires an Objective-C helper compiled with
-`-fblocks -fno-objc-arc`, as in BlockLiterals. The public probe build accepts
-Swift-only sources (R41), so no probe can carry that helper. Until one can,
-the N9 name lookups are the simulator evidence for the stack and global
-classes, and the Linux BlockLiterals test checks the pairing on the target.
-In N8, both Swift inputs already have the heap class at first inspection. With the Objective-C helper, walk the class obtained in
-Objective-C and the Swift dynamic class in the callback, then repeat for the
-copy and record copy identity (D6).
+`-fblocks -fno-objc-arc`, as in BlockLiterals. A probe cannot carry that
+helper: `harness/oracle-request` takes only `<name>.swift` files as probes.
+A Swift literal does not stand in for the Objective-C one, since both inputs
+of N8 already have the heap class at first inspection. The N9 name lookups are
+therefore the simulator evidence for the stack and global classes, and the
+Linux BlockLiterals test checks the pairing on the target. Should the oracle
+come to build Objective-C helpers, walk the class obtained in Objective-C and
+the Swift dynamic class in the callback, then repeat for the copy and record
+copy identity (D6).
 
 ### Other areas
 
