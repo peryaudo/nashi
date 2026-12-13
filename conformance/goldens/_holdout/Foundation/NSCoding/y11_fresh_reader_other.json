@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y11_fresh_reader_other",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "other text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "805ee8192fd90dccde6428d9c5836a8bbd759a0afaccefe0ab7dcf1148936bdf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/a6_set_binary_other",
+  "records": [
+    {
+      "key": "read_back",
+      "kind": "value",
+      "value": "xml"
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6028ab81b22934ef7a22f52203ef0eef8cbfd0632cf1acc186488400ed086150"
+}

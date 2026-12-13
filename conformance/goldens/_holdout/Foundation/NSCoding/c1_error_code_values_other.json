@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/c1_error_code_values_other",
+  "records": [
+    {
+      "key": "span",
+      "kind": "value",
+      "value": 127
+    },
+    {
+      "key": "read_corrupt_above_min",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value_not_found_above_min",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "invalid_value_above_min",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b69d59e7e65ca1ea264d02d050c4de1ad8737501b1f7b4680db3170f4c6bb794"
+}

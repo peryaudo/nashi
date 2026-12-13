@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/f12_finish_top_keys_other",
+  "records": [
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914a22c47a519f9e7236d51724faeda44c822c25bb3f51ba50ff0c7cd3eaeb7c"
+}
