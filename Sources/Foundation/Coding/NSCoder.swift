@@ -23,7 +23,7 @@ extension NSCoder {
         returningErrors ? .setErrorAndReturn : .raiseException
     }
 
-    @objc open dynamic func failWithError(_ error: any Error) {
+    public func failWithError(_ error: any Error) {
         guard decodingFailurePolicy == .setErrorAndReturn else {
             fatalError("NSCoder decoding failure: \(error)")
         }

@@ -159,17 +159,6 @@ check(NSCountedSet(coder: counters) == nil)
 final class Sequential: NSCoder {
     var types: [String] = []
     var words: [Data] = []
-    var dataCalls: [String] = []
-    override func encode(_ data: Data) {
-        dataCalls.append("encode")
-        data.withUnsafeBytes { encodeBytes($0.baseAddress, length: $0.count) }
-    }
-    override func decodeData() -> Data? {
-        dataCalls.append("decode")
-        var length = 0
-        guard let bytes = decodeBytes(withReturnedLength: &length) else { return Data() }
-        return Data(bytes: bytes, count: length)
-    }
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
         let name = String(cString: type)
         types.append(name)
@@ -189,7 +178,7 @@ NSDate(timeIntervalSinceReferenceDate: -3.25).encode(with: sequential)
 check(sequential.types == ["I", "[3c]", "d"])
 check(NSMutableData(coder: sequential)?.isEqual(to: payload) == true)
 check(NSDate(coder: sequential)?.timeIntervalSinceReferenceDate == -3.25)
-check(sequential.words.isEmpty && sequential.dataCalls == ["encode", "decode"])
+check(sequential.words.isEmpty)
 
 // NSCoding D19. A back reference shares the instance under initialization.
 let cycle = NSMutableArray()

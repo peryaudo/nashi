@@ -140,36 +140,31 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        // ValueClasses.md R2. Copy keyed bytes while the coder owns the buffer.
+        // ValueClasses.md R2, NSCoding.md [CL]. Copy while the coder owns the buffer.
         super.init()
+        var length = 0
+        let buffer: UnsafeRawPointer?
         if coder.allowsKeyedCoding {
-            var length = 0
-            let key = coder is NSKeyedUnarchiver ? "NS.data" : "NS.bytes"
-            guard let bytes = coder.decodeBytes(forKey: key, returnedLength: &length),
-                  length >= 0, coder.error == nil else { return nil }
-            keepCopy(of: bytes, length)
+            guard let bytes = coder.decodeBytes(forKey: "NS.data", returnedLength: &length) else { return nil }
+            buffer = UnsafeRawPointer(bytes)
         } else {
-            guard let data = coder.decodeData(), coder.error == nil else { return nil }
-            keep(data)
+            buffer = UnsafeRawPointer(coder.decodeBytes(withReturnedLength: &length))
         }
+        guard length >= 0, buffer != nil || length == 0, coder.error == nil else { return nil }
+        keepCopy(of: buffer, length)
     }
 
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
-        let snapshot = self as Data
-        guard coder.allowsKeyedCoding else {
-            coder.encode(snapshot)
-            return
-        }
-        // ValueClasses.md R2 and NSIndexSet.md R6 distinguish the call from the archive field.
-        let key = coder is NSKeyedArchiver ? "NS.data" : "NS.bytes"
         // A nil pointer would encode a nil reference instead of empty data.
-        snapshot.withUnsafeBytes { buffer in
-            if let bytes = buffer.bindMemory(to: UInt8.self).baseAddress {
-                coder.encodeBytes(bytes, length: buffer.count, forKey: key)
+        var empty: UInt8 = 0
+        let size = length
+        withUnsafePointer(to: &empty) { start in
+            let buffer = size == 0 ? start : bytes.assumingMemoryBound(to: UInt8.self)
+            if coder.allowsKeyedCoding {
+                coder.encodeBytes(buffer, length: size, forKey: "NS.data")
             } else {
-                var empty: UInt8 = 0
-                coder.encodeBytes(&empty, length: 0, forKey: key)
+                coder.encodeBytes(buffer, length: size)
             }
         }
     }

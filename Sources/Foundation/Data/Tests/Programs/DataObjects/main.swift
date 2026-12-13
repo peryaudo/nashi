@@ -147,42 +147,6 @@ if CommandLine.arguments.count > 1 {
     exit(0)
 }
 
-final class DataCoder: NSCoder {
-    var value: Data?
-    override func encode(_ data: Data) { value = data }
-    override func decodeData() -> Data? { value }
-}
-
-final class KeyedDataEncoder: NSCoder {
-    override var allowsKeyedCoding: Bool { true }
-    var keys: [String] = []
-    var payload: [UInt8]?
-    override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
-        keys.append(key)
-        payload = Array(UnsafeBufferPointer(start: bytes, count: length))
-    }
-}
-
-// ValueClasses.md R2 and NSIndexSet.md R6: mutable data in a secure archive.
-for payload: [UInt8] in [[], [7, 0, 255]] {
-    let source = mutable(payload)
-    for object in [immutable(payload), source] {
-        let encoder = KeyedDataEncoder()
-        object.encode(with: encoder)
-        check(encoder.keys == ["NS.bytes"] && encoder.payload == payload, "keyed bytes")
-    }
-    let coder = DataCoder()
-    source.encode(with: coder)
-    let archive = try NSKeyedArchiver.archivedData(withRootObject: source, requiringSecureCoding: true)
-    source.length = 0
-    let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableData.self, from: archive)
-    check(restored.map(bytes) == payload, "archived bytes")
-    restored?.append(Data([1]))
-    check(restored.map(bytes) == payload + [1], "decoded data remains mutable")
-    check(source.length == 0, "decoded storage is independent")
-    check(NSData(coder: coder).map(bytes) == payload, "unkeyed data snapshot")
-}
-
 // The changing members against an array of bytes.
 do {
     var numbers = Numbers()

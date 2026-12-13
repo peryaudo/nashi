@@ -48,52 +48,35 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     // docs/spec/Foundation/NSCoding.md D2 (NSSecureCoding).
     open class var supportsSecureCoding: Bool { true }
 
-    // NSIndexSet.md R5, R7–R9.
+    // NSIndexSet.md [CL], NSCoding.md D7–D11. A single range has its own integer
+    // fields. Multiple ranges share one data object of packed locations and lengths.
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        let decoded: [Range<Int>]?
-        var missingField = false
-        if coder.allowsKeyedCoding {
-            decoded = NSIndexSet.decodeKeyedRanges(coder)
-        } else {
-            func read() -> Int? {
-                let previous = coder.error as NSError?
-                var field: UInt32 = 0
-                coder.decodeValue(ofObjCType: "I", at: &field, size: MemoryLayout<UInt32>.size)
-                // R5 supplies values even alongside a new error. A failed
-                // read leaves zero under setErrorAndReturn (NSCoding D11).
-                if field == 0, let error = coder.error as NSError?, error !== previous {
-                    missingField = true
-                    return nil
-                }
-                return Int(field)
+        let count = coder.decodeInteger(forKey: "NSRangeCount")
+        if count <= 0 {
+            ranges = []
+        } else if count == 1 {
+            let location = coder.decodeInteger(forKey: "NSLocation")
+            let length = coder.decodeInteger(forKey: "NSLength")
+            let (end, overflow) = location.addingReportingOverflow(length)
+            guard !overflow, length >= 0 else {
+                coder.failWithError(codingError())
+                return nil
             }
-            guard let count = read() else { return nil }
-            decoded = NSIndexSet.decodeRanges(count: count, read: read)
+            ranges = length == 0 ? [] : [location..<end]
+        } else {
+            guard let data = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
+                  let decoded = NSIndexSet.unpack(data as Data, count: count) else {
+                coder.failWithError(codingError())
+                return nil
+            }
+            ranges = decoded
         }
-        guard let decoded else {
-            if !missingField { coder.failWithError(codingError()) }
-            return nil
-        }
-        ranges = decoded
         super.init()
     }
 
-    // Secure decoders need the permitted class for the nested object.
-    // The base coder forwards the request to decodeObject(forKey:).
-    private static func decodeKeyedRanges(_ coder: NSCoder) -> [Range<Int>]? {
-        let count = coder.decodeInteger(forKey: "NSRangeCount")
-        if count <= 0 { return [] }
-        if count == 1 {
-            let location = coder.decodeInteger(forKey: "NSLocation")
-            let length = coder.decodeInteger(forKey: "NSLength")
-            guard let span = decodedSpan(location: location, length: length) else { return nil }
-            return span.isEmpty ? [] : [span]
-        }
-        guard coder.containsValue(forKey: "NSRangeData"),
-              let object = coder.decodeObject(of: NSData.self, forKey: "NSRangeData"),
-              count <= object.length / 2 else { return nil }
-        let data = object as Data
+    private static func unpack(_ data: Data, count: Int) -> [Range<Int>]? {
+        guard count <= data.count / 2 else { return nil }
         var bytes = data.makeIterator()
         func read() -> Int? {
             var bits: UInt = 0
@@ -107,33 +90,17 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
             return nil
         }
 
-        let decoded = decodeRanges(count: count, read: read)
-        return bytes.next() == nil ? decoded : nil
-    }
-
-    // R8 and IndexSet.md "Negative locations and lengths". A negative length
-    // ending within the first word uses the same masked run as range insertion.
-    private static func decodedSpan(location: Int, length: Int) -> Range<Int>? {
-        if length < 0 {
-            let (end, overflow) = location.addingReportingOverflow(length)
-            guard !overflow, (0...64).contains(end) else { return nil }
-            return .runInWord(location: location, length: length)
-        }
-        return span(of: NSRange(location: location, length: length), member: "NSIndexSet.init(coder:)")
-    }
-
-    private static func decodeRanges(count: Int, read: () -> Int?) -> [Range<Int>]? {
         var decoded: [Range<Int>] = []
         var total = 0
         for _ in 0..<count {
-            guard let location = read(), let length = read(),
-                  let span = decodedSpan(location: location, length: length),
-                  total <= Int.max - span.count else { return nil }
-            if !span.isEmpty {
-                decoded.append(span)
-                total += span.count
+            guard let location = read(), let length = read(), length >= 0,
+                  location <= Int.max - length, total <= Int.max - length else { return nil }
+            if length > 0 {
+                decoded.append(location..<(location + length))
+                total += length
             }
         }
+        guard bytes.next() == nil else { return nil }
         // D1, D3 and M2: even if the records are out of order or touch,
         // the set holds each index once in ascending order.
         if zip(decoded, decoded.dropFirst()).contains(where: { $0.upperBound >= $1.lowerBound }) {
@@ -149,22 +116,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     @objc(encodeWithCoder:)
     open func encode(with coder: NSCoder) {
         let snapshot = ranges
-        // R5: one unsigned int per field in an unkeyed archive.
-        if !coder.allowsKeyedCoding {
-            func write(_ value: Int) {
-                var field = UInt32(truncatingIfNeeded: value)
-                coder.encodeValue(ofObjCType: "I", at: &field)
-            }
-            write(snapshot.count)
-            for span in snapshot {
-                write(span.lowerBound)
-                write(span.count)
-            }
-            return
-        }
-        // R1–R4, R6: only multiple ranges have a packed data object.
         coder.encode(snapshot.count, forKey: "NSRangeCount")
-        if snapshot.isEmpty { return }
         if snapshot.count == 1 {
             coder.encode(snapshot[0].lowerBound, forKey: "NSLocation")
             coder.encode(snapshot[0].count, forKey: "NSLength")
@@ -182,7 +134,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
                 write(range.lowerBound)
                 write(range.count)
             }
-            coder.encode(NSMutableData(data: data), forKey: "NSRangeData")
+            coder.encode(NSData(data: data), forKey: "NSRangeData")
         }
     }
 
@@ -521,14 +473,7 @@ open class NSMutableIndexSet: NSIndexSet {
 
     @objc(addIndexesInRange:)
     open func add(in range: NSRange) {
-        let span = NSIndexSet.span(of: range, member: "NSMutableIndexSet.add(in:)")
-        // R10: like IndexSet.insert(integersIn:), a run ending in the first
-        // word is inserted there if the receiver still fits in that word.
-        if span.lowerBound < 0, !span.isEmpty, (0...64).contains(span.upperBound), ranges.lieInOneWord {
-            ranges.insertRange(.runInWord(location: range.location, length: range.length))
-        } else {
-            ranges.insertRange(span)
-        }
+        ranges.insertRange(NSIndexSet.span(of: range, member: "NSMutableIndexSet.add(in:)"))
     }
 
     /// NSNotFound is never stored, so there is nothing to remove there (M4).
