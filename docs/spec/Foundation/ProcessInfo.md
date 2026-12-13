@@ -67,6 +67,10 @@ the page lists (it inherits from `NSObject`, and conforms to `CVarArg`,
 `NSObjectProtocol`, `Sendable`, `SendableMetatype`), its members, `OperatingSystemVersion`, the
 nested `ActivityOptions` and `ThermalState`, and `NSNotification.Name.NSProcessInfoPowerStateDidChange`.
 
+The entry of the class itself is the one main holds (ADR-0137): its `area` is `Foundation/TypeIndex`
+and it names the compile probe `Foundation/TypeIndex/compile_ProcessInfo`; the other 86 entries
+carry the area `Foundation/ProcessInfo`.
+
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
 `userName`, `fullUserName`, `disableSuddenTermination()`, `enableSuddenTermination()`,
 `disableAutomaticTermination(_:)`, `enableAutomaticTermination(_:)`,
