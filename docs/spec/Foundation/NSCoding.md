@@ -2208,18 +2208,18 @@ among themselves, than in main's. They are not moved: `tools/api-docs-merge`
 treats a commit that moves entries its parent holds as a conflict when the file
 it is replayed onto does not already hold them in that order.
 
-Rechecked at main `a2bb7a4e9`, in scratch copies holding only this file:
+Rechecked at main `a2bb7a4e9`, in a scratch repository holding only this file,
+with main's `tools/api-docs-merge` as its merge driver:
 
 - The text of each of the ten entries is the same as main's.
-- A three-way merge of the whole file by `tools/api-docs-merge` (merge base,
-  main, branch) reports no conflict. Its result begins with every entry of main
-  unchanged and in main's order, so the ten are as in main.
-- Replaying the branch's commits of this file one by one onto main, as a rebase
-  does, stops at the first of them: it added some of these names with other
-  text than main's, and a later commit of the branch replaces that text. The
-  same happens onto main `eda61e1a1` and `13b4daa42`, so this memo's earlier
-  statement that such a rebase succeeds was wrong. The landing flow has to
-  resolve that conflict by keeping main's entries.
+- A `git rebase` onto main of the branch's commits of this file succeeds. The
+  result begins with every entry of main unchanged and in main's order, so the
+  ten are as in main. While it replays the earlier commits, which added some of
+  these names with other text, the driver takes main's entry because the
+  branch's original tip holds that same entry.
+- `git cherry-pick` of the same commits one by one stops at the first: the
+  driver applies that rule only during a rebase. An earlier statement here that
+  replaying them stops a rebase was wrong.
 
 Main later moved the `NSCalendar.Identifier` entry to
 `Foundation/DateComponents` (main `5eb3e398f`), so a trial merge listed that
