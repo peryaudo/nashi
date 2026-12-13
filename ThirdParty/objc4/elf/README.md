@@ -261,21 +261,21 @@ clang -target aarch64-nashi-linux-gnu -fuse-ld=lld a.o <dir>/lib/objcrt.o -L <di
       <toolchain>/lib/swift/linux/libBlocksRuntime.so
 ```
 
-**Block class names (2026-12-13).** The simulator gives the chain
-`__NSMallocBlock__` → `NSBlock` → `NSObject` for the Swift blocks with and without
-captures, their copies and the non-escaping case. A Swift global function converted
-to a block and its identical copy give the same chain (`n8_chain_global_function`,
-`docs/spec/Foundation/BlockClasses.md`, N1–N6 and N8). The port registers the class in
-`_NSConcreteMallocBlock` as `__NSMallocBlock__`. The storage symbol stays unchanged.
+**Block class names (2026-12-13).** The port registers `_NSConcreteMallocBlock`
+as `__NSMallocBlock__` directly under `NSBlock`. The storage symbol stays unchanged.
+The simulator gives `__NSMallocBlock__` → `NSBlock` → `NSObject` for the Swift blocks
+with and without captures, their copies and the non-escaping case (N1–N5 in the
+[spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed)). Both walks
+in N8 see that same chain after copying a block made from a Swift global function.
 
 Open:
 
-- **Stack and global blocks.** The port still uses the area names and assumes direct
-  inheritance from `NSBlock`. The native test `toolchain/tests/objc4/blocks.m` walks
-  both chains before copying and walks the copies on Linux. Matching them to the
-  simulator requires the same observations on an uncopied capturing Objective-C
-  literal and a file-scope literal (see “Not probed” in the memo). The Swift probes
-  reached only the heap class.
+- **Stack and global blocks.** The port uses `_NSConcreteStackBlock` and
+  `_NSConcreteGlobalBlock` as class names and assumes direct inheritance from
+  `NSBlock` for both. The native test `toolchain/tests/objc4/blocks.m` walks the
+  chains on Linux. The [missing simulator observations](../../../docs/spec/Foundation/BlockClasses.md#stack-and-global-classes)
+  are the names and chains of a capturing Objective-C literal and a file-scope
+  literal before either is copied.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
   turns on here; they stay empty.

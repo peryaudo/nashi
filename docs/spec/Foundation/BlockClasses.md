@@ -1,16 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/BlockClasses
 
-Spec memo for the classes of Objective-C blocks as a Swift program sees them: the class name
-that `NSStringFromClass(type(of:))` gives for a block object, and the superclass chain of that
-class up to the root class. It covers three blocks: one that captures nothing, one that captures
-a value, and a copy. The Swift probes reached only the heap class. The observations below
-settle its name and superclass in `ThirdParty/objc4/elf/objc-blocks-elf.mm` and the ELF README.
-
-Every statement under "Documented behavior" is my summary of the cited source. Nothing is
-quoted. "Unspecified" marks what the sources leave open. Each item names the inputs that make the
-open answers differ and the value a probe records to tell them apart (R59). When a source and the
-oracle disagree, the oracle decides (PROMPT.md §3).
+All seven superclass walks in the six public chain probes (N1–N5 and N8) give
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. This includes Swift blocks with and
+without captures and their copies. There is no intermediate class between the
+observed heap class and `NSBlock`. The [stack and global classes](#stack-and-global-classes)
+still need separate observations.
 
 ## Sources
 
@@ -79,9 +74,9 @@ in the Swift resource directory so clients load that version of the runtime.
 
 ## Means of observation
 
-The probes are Swift programs. For a block value `b` of type `@convention(block) () -> Void`,
-the probes use `let o = unsafeBitCast(b, to: AnyObject.self)` (D3). Separate probes record
-the following observations for each case.
+The Swift probes use `let o = unsafeBitCast(b, to: AnyObject.self)` on a
+`@convention(block)` value (D3). N1–N5 use separate probes for the name, the
+chain and, for N3 and N4, copy identity.
 
 - `NSStringFromClass(type(of: o))`.
 - For the chain, start with `c = type(of: o)` and append `NSStringFromClass(c)` before
@@ -131,6 +126,7 @@ of inspection. They do not establish where the original literal was stored (D4�
 
 `n6_names_compare` makes both copies before reading any names. It records equal
 names for the two originals, each original and its copy, and the two copies.
+It records only the comparisons and the counter, so it cannot identify a class.
 The separate N1 and N2 probes give the names and chains without calling `copy()`.
 `n6_copy_of_copy` finds the second copy of the capturing block identical to the
 first, consistent with D6. The captured counters remain 1.
@@ -138,7 +134,8 @@ first, consistent with D6. The captured counters remain 1.
 ### N7. Block with an argument
 
 `n7_arg_block_name` gives `__NSMallocBlock__` for a block of type
-`@convention(block) (Int) -> Int` and records 3 for the call with 2.
+`@convention(block) (Int) -> Int` and records 3 for the call with 2. It does
+not walk the superclass chain.
 
 ### N8. Global function reference
 
@@ -201,45 +198,28 @@ seen in N3 separately from the stack-to-heap copy above.
 
 ### Stack and global classes
 
-The oracle stages each probe as a Swift file and builds the app with `swiftc`
-(`oracle/OracleHost/run.py`, `staged` and `build_host`). The host and ProbeKit also
-use Swift sources only. There is no build step for an Objective-C helper to create
-the literals below. N1–N5 inspect Swift blocks converted to `AnyObject`.
-Even `n5_name_nonescaping` and `n5_chain_nonescaping` see the heap class inside
-`withoutActuallyEscaping`. This does not establish that every Swift conversion
-produces a heap block.
+The ELF port currently registers both classes under their storage symbols
+directly below `NSBlock`. The native tests check the chains on Linux. The two
+registrations in `ThirdParty/objc4/elf/objc-blocks-elf.mm` still need simulator
+observations of the names and chains for these inputs (D2, D4, D6).
 
-The native test identifies stack and global blocks by their storage symbols on Linux.
-It cannot establish their simulator names or chains. The ELF README therefore leaves
-`StackBlockClassName` and `GlobalBlockClassName` open. The port still uses their area
-names and makes both direct subclasses of `NSBlock`.
-
-Neither the non-escaping parameter (N5) nor the global function reference (N8)
-exposes a second class. To settle both cases, observe these Objective-C literals
-on the simulator (D2, D4, D6).
-
-| Literal | When to inspect | Copy identity check |
+| Registration | Objective-C input on the simulator | Why the closest Swift observation leaves it open |
 |---|---|---|
-| A block capturing a local variable | In its defining scope, before any copy, including an ARC copy | A stack block's copy must be a distinct object. |
-| A file-scope block without captures | Before conversion to a Swift closure | A global block's copy must be the same object. |
+| `StackBlockClassName` | A literal capturing a local variable, in its defining scope before any copy | N2 and N5 already see the heap class, even inside `withoutActuallyEscaping` in N5. N3 records a same-object copy, whereas copying a stack block creates a distinct heap object. |
+| `GlobalBlockClassName` | A file-scope literal without captures, before conversion to a Swift closure | N1 sees the heap class without calling `copy()`. N8 walks only after copying a Swift function converted to a block. A same-object copy is possible for both heap and global storage. |
 
-Record each original's name and superclass chain through the root **before**
-calling `copy`, then repeat the walk on the result and compare object identity.
-An Objective-C helper compiled without ARC could do both walks in the defining
-scope and return only the strings and identity results to Swift. Passing the
-blocks back to Swift for inspection would leave the original storage in doubt.
-The missing observations are tracked in `docs/known-gaps.md`.
+For each literal, record the name with `NSStringFromClass` and walk the superclass
+chain through the root **before** calling `copy`. Repeat on the copy and compare
+object identity. Keep both walks inside the defining scope so that returning a
+block to Swift cannot change the storage before inspection.
+
+The oracle stages Swift probes and builds with `swiftc` (`oracle/OracleHost/run.py`,
+`staged` and `build_host`). It has no step to compile an Objective-C helper without
+ARC. Such a helper could perform these walks and return just the strings and
+identity results to Swift. See also `docs/known-gaps.md`.
 
 ### Other areas
 
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
 empty because its Blocks runtime does not enable garbage collection
 (`ThirdParty/objc4/elf/README.md`, “Blocks”).
-
-### Review finding on stack and global observations
-
-The two requested literal probes need Objective-C support in the Swift-only
-oracle build described above. In particular, `n6_names_compare` records only
-equalities, and `n7_arg_block_name` records no superclass chain. Neither fills
-the gap left by N1–N5 and N8. The ELF README keeps both registrations open
-pending the two observations in [Stack and global classes](#stack-and-global-classes).
