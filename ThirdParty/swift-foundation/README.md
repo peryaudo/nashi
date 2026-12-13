@@ -803,3 +803,14 @@ See the Foundation/Locale memo, U1–U3 and the language direction observation.
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
 `Sources/FoundationEssentials/Locale/Locale+Language.swift`.
+
+### `locale-default-script-lookup`
+
+Resolve redundant scripts in FoundationInternationalization, where the ICU-backed
+language parser and script inference are available. FoundationEssentials preserves
+explicit scripts when internationalization is unavailable. See the Foundation/Locale
+memo, U2 and U3.
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
+`Sources/FoundationEssentials/Locale/Locale+Language.swift`, and
+`Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.

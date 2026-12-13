@@ -918,3 +918,13 @@ extension Locale.LanguageDirection {
         }
     }
 }
+
+#if !FOUNDATION_FRAMEWORK
+@_dynamicReplacement(for: _localeHasDefaultScript(_:))
+private func _localeHasDefaultScript_localized(_ identifier: String) -> Bool {
+    var components = Locale.Language.Components(identifier: identifier)
+    guard let script = components.script else { return false }
+    components.script = nil
+    return Locale.Language(components: components).script == script
+}
+#endif

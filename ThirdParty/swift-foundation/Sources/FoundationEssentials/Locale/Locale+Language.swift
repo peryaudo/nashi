@@ -62,10 +62,10 @@ extension Locale {
             
 #if !FOUNDATION_FRAMEWORK
             var omittingDefaultScript: Self {
-                guard let script else { return self }
+                guard script != nil, _localeHasDefaultScript(identifier) else { return self }
                 var withoutScript = self
                 withoutScript.script = nil
-                return Language(components: withoutScript).script == script ? withoutScript : self
+                return withoutScript
             }
 
             @_spi(SwiftCorelibsFoundation) public var _identifier: String { identifier }
@@ -118,3 +118,9 @@ extension Locale {
         }
     }
 }
+
+#if !FOUNDATION_FRAMEWORK
+dynamic package func _localeHasDefaultScript(_ identifier: String) -> Bool {
+    false
+}
+#endif

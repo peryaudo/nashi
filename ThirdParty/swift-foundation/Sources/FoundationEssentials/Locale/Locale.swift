@@ -906,7 +906,7 @@ public struct Locale : Hashable, Equatable, Sendable {
                 if !hasScript && isScript {
                     let script = Script(String(subtag))
                     if languageForm || separator != "_" || end == base.endIndex || base[end] != "_"
-                        || Language.Components(identifier: String(base)).omittingDefaultScript.script != nil {
+                        || !_localeHasDefaultScript(String(base)) {
                         result += "-" + script._normalizedIdentifier
                     }
                     hasScript = true
