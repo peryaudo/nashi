@@ -1033,15 +1033,16 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 
 #### P: the predefined units
 
-Every predefined property has three public behavior observations: its symbol and converter
-fields in the unit tables, its conversion to the base unit (P1), and its conversion from the
-base unit (P2). The table goldens are `units_table_length`, `units_table_mass`,
-`units_table_duration` and `units_table_temperature`, with subsecond duration entries in
-`units_duration_subsecond`. P3 covers selected unit pairs. P4 and P5 add conversions
-with centigrams and milliseconds as the source units.
+Each predefined property appears in the symbol and converter tables and in both directions
+of the base-unit conversion probes. The table goldens are `units_table_length`,
+`units_table_mass`, `units_table_duration` and `units_table_temperature`, with subsecond
+duration entries in `units_duration_subsecond`. For the four base-unit properties themselves,
+P1 and P2 are same-unit conversions. The separate `dimension_converter_base_unit` probe
+calls the meters converter directly and exposes its signed-zero behavior. P3 covers selected
+unit pairs. P4 and P5 add conversions from centigrams and milliseconds.
 The tables and conversion probes record doubles as bits.
-- P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
-  (whether it equals `3 * coefficient + constant` rounded once)
+- P1 converts an amount of 3 in each predefined unit to its class's base unit. The direct
+  converter's fused rounding is established by `converter_to_base_fused`. The P1 probes are
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
   `units_temperature_to_base`). The length golden records 3000 m from 3 km and 3 m from 3 m.
   The mass golden records 3 kg from 3 kg and bits `0x3f689374bc6a7efa` kg from 3 g.

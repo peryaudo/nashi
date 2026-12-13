@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/nsmeasurement: the class Measurement
-// bridges to (docs/spec/Foundation/Measurement.md, "Bridging"). Only the members the bridge
-// needs are declared; the conversion and arithmetic methods of the page are not yet. The object
-// is immutable, so it is its own copy, as swift-corelibs-foundation has it
-// (Sources/Foundation/NSMeasurement.swift).
+// https://developer.apple.com/documentation/foundation/nsmeasurement
+// See docs/spec/Foundation/Measurement.md for the bridge, keyed coding, and oracle results.
 
 import ObjectiveC
 import FoundationEssentials
@@ -66,6 +63,7 @@ open class NSMeasurement: NSObject, NSCopying, NSSecureCoding {
         return Int(truncatingIfNeeded: mixed)
     }
 
+    // The oracle records identity for copies (nsmeasurement_copy_identity).
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
         self
