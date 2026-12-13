@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/y18_set_keyed_other",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.object.0 String:p", "encode(_:forKey:) NS.object.1 String:q"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["containsValue NS.object.0 true", "decodeObject NS.object.0", "containsValue NS.object.1 true", "decodeObject NS.object.1", "containsValue NS.object.2 false"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "is_counted": false,
+        "is_mutable_set": false,
+        "is_set": true,
+        "members": ["p", "q"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5da0f8e2a5d14be09a74ddfa0710d7ab6a2df216060dcb7f86baa23f0dadcae4"
+}

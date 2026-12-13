@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y18_date_keyed_other",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encode(Double) NS.time -250.25"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeDouble NS.time"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "is_date": true,
+        "time": -250.25
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3367cb85ad48294ab0d99643582458ed096c049a8147468854d4529008dba01"
+}

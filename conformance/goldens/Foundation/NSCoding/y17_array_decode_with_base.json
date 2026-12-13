@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/NSCoding/y17_array_decode_with_base",
+  "records": [
+    {
+      "key": "result_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_subclass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "count": 2,
+        "elements": ["n1", "a"],
+        "is_array": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6f2c3aa9454a2a696d737a12b13b961268e3e97cc0c1550def267aafb29350f"
+}

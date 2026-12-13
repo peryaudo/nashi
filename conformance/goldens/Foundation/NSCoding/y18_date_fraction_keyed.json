@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y18_date_fraction_keyed",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encode(Double) NS.time 12345.5"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeDouble NS.time"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "is_date": true,
+        "time": 12345.5
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "208710d24898bfdcacaf605bfed609f8ca18755e16657f8f62560da357aaeed2"
+}

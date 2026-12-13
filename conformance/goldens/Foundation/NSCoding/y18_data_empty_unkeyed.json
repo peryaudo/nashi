@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/NSCoding/y18_data_empty_unkeyed",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encode(Data) []"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeData() []"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "bytes": [],
+        "is_data": true,
+        "is_mutable_data": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b01e6a63681479f2bf8820bbfa916548769178fb3f15edab3f6b1a396cf063f8"
+}

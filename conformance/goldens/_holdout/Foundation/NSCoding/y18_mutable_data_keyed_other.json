@@ -1,0 +1,37 @@
+{
+  "probe": "Foundation/NSCoding/y18_mutable_data_keyed_other",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encodeBytes(forKey:) NS.bytes 1 [5]"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["containsValue NS.data false", "decodeBytes(forKey:) NS.bytes", "decodeBool NS.zeroing"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "bytes": [5],
+        "is_data": true,
+        "is_mutable_data": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16be44711b0cf20b1fc7e96d46aa680899f4841da484f8c1c2a1255b8fdf32d5"
+}

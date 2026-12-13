@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y18_date_fraction_unkeyed",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encodeValue d 8 [0, 0, 0, 0, 192, 28, 200, 64]"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeValue d 8 from d [0, 0, 0, 0, 192, 28, 200, 64]"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "is_date": true,
+        "time": 12345.5
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b1a001b5bf93191874b280b81c9a98db42bf012ca7222150c27fc9d672c084b"
+}

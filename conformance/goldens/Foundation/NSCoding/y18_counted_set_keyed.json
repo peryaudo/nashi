@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSCoding/y18_counted_set_keyed",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encode(Int64) NS.count 1", "encode(_:forKey:) NS.object0 String:a", "encode(Int64) NS.count0 2"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeInt64 NS.count", "containsValue NS.object0 true", "containsValue NS.count0 true", "decodeObject NS.object0", "decodeInt64 NS.count0"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "counts": {
+          "a": 2
+        },
+        "is_counted": true,
+        "is_mutable_set": true,
+        "is_set": true,
+        "members": ["a"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c82c2f29947c7e7f9a5910004ed24c29ea82a82c98b31e964a5247747f24d6c"
+}

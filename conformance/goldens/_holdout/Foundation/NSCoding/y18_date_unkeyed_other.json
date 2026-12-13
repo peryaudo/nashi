@@ -1,0 +1,36 @@
+{
+  "probe": "Foundation/NSCoding/y18_date_unkeyed_other",
+  "records": [
+    {
+      "key": "encode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "encode_log",
+      "kind": "value",
+      "value": ["encodeValue d 8 [0, 0, 0, 0, 0, 0, 14, 64]"]
+    },
+    {
+      "key": "decode_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "decode_log",
+      "kind": "value",
+      "value": ["decodeValue d 8 from d [0, 0, 0, 0, 0, 0, 14, 64]"]
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "is_date": true,
+        "time": 3.75
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "408ea44a4b42a9ae2e20c7aa0fadc28fbd63cff43cb98ebf921008b060b89343"
+}
