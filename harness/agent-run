@@ -19,8 +19,8 @@ other place names a role's model. The session starts in the root checkout, as ev
 
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and a real Codex session can start and
-                                  wait for a detached long-run. An undetermined session check
-                                  prints a warning. Exit 1 for a definite failure.
+                                  wait for a detached long-run. A detected service limit or
+                                  external service error prints a warning. Exit 1 on failure.
 
   harness/agent-run --check-long-run   runs one Codex implementer session in a scratch Git
                                       directory under .harness/, using this checkout's hook,
@@ -137,6 +137,8 @@ def preflight():
         status, reason = long_run_verdict()
         if status == "fails":
             errors.append(f"Codex long-run check failed: {reason}")
+            errors.append("If user namespaces are restricted, allow those namespaces "
+                          "or set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env.")
         elif status == "undetermined":
             print(f"agent-run: warning: Codex long-run check undetermined: {reason}", file=sys.stderr)
     for error in errors:
@@ -892,8 +894,8 @@ def long_run_verdict():
             reason = reason.replace(directory, "<scratch>")
     except ContinuationFailed as error:
         status, reason = "fails", str(error)
-    except (OSError, subprocess.SubprocessError, SessionStopped, SystemExit) as error:
-        status, reason = "undetermined", f"could not complete the Codex session check: {error}"
+    except (RuntimeError, OSError, subprocess.SubprocessError, SessionStopped, SystemExit) as error:
+        status, reason = "fails", f"could not complete the Codex session check: {error}"
     return status, reason
 
 

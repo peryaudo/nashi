@@ -729,10 +729,25 @@ class CodexSessionCheckTest(unittest.TestCase):
                     self.assertIn("worker wrapper signal 9", done.stdout)
                     self.assertIn("transport directory: <transport> uid=", done.stdout)
                     self.assertIn("mode=0700", done.stdout)
+                    self.assertIn("allow those namespaces", done.stdout)
+                    self.assertIn("set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env", done.stdout)
                 else:
                     self.assertIn(detail, done.stderr)
                     self.assertIn("usage limit reached", done.stderr)
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
+
+    def test_preflight_refuses_check_machinery_failures(self):
+        git = self.repo / "bin" / "git"
+        git.write_text("#!/bin/sh\nexit 42\n")
+        git.chmod(0o755)
+        done = subprocess.run(["harness/agent-run", "--preflight"], cwd=self.repo,
+                              env=self.env, capture_output=True, text=True, timeout=15)
+        self.assertEqual(done.returncode, 1, done.stdout + done.stderr)
+        self.assertIn("could not complete the Codex session check", done.stdout)
+        self.assertIn("returned non-zero exit status 42.", done.stdout)
+        self.assertEqual(done.stderr, "")
+        code, answer = self.check("works")
+        self.assertEqual((code, answer["status"]), (1, "fails"), answer)
 
     def test_check_from_linked_checkout_uses_common_git_directory(self):
         linked = self.repo / "linked"
