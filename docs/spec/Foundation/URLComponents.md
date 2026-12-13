@@ -43,7 +43,8 @@ N9 and N10 describe the remaining subclass questions. For U31 the oracle recorde
 14 additional public goldens after the probe rename (A31 a–d, f). The next six cover
 five valid assignments bounding the failures in request 001797128026326-85f7b6ac
 and a call with the `url:` label (A31 b, e). Two more record port identity after
-assigning a Boolean and after parsing a URL (A31 f). N15 describes the remaining gaps.
+assigning a Boolean and after parsing a URL (A31 f). Four more cover setting and
+clearing host, fragment, user and password fields (A31 g). N15 describes the remaining gaps.
 
 The goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
@@ -344,11 +345,6 @@ holdout set.
   `init?(url:resolvingAgainstBaseURL:)` failing where the value's `init?(string:)` fails, the
   latter parsing the URL's `absoluteString` when `resolve` is true and its `relativeString`
   otherwise. A31 records the public observations, including the nil path and port setters.
-  Getter/setter round trips of `encodedHost`, `percentEncodedFragment`, `percentEncodedPassword`
-  and `user`/`password`, each with a `nil` step: `NSURLComponents_members_encoded_host`,
-  `NSURLComponents_members_percent_encoded_fragment`,
-  `NSURLComponents_members_percent_encoded_password`,
-  `NSURLComponents_members_user_password_setters`.
   N15 lists the remaining gaps. These were the questions for the oracle.
   - (a) whether each getter of an object equals the value's member for the same input string
     (inputs: `https://u:p@h.example:8080/a%20b?q=1&r#f`, `mailto:a@b`, `//h/p`, the empty string),
@@ -373,6 +369,9 @@ holdout set.
     compiler rejects it as unavailable (a compile probe's diagnostic tells them apart);
   - (f) whether `port` returns a new `NSNumber` each read or the one set (the page declares it
     `@NSCopying`): `===` of two reads after `c.port = n`, and `c.port === n`.
+  - (g) how the encoded and decoded fields and `string` change when setting and clearing
+    `encodedHost`, `percentEncodedFragment`, `percentEncodedPassword` and the decoded
+    `user` and `password` together.
 
 ## Answered by the oracle run
 
@@ -646,6 +645,21 @@ the string `https://user:pass@example.com:8443/a/b%20c?q=1&r=two%20words#frag%2F
     In `NSURLComponents_members_port_parsed_identity`, parsing `https://h:81/`
     gives the same object on two reads. Its `objCType` passes the probe's integer
     check. Both the original and the copy read 81 through `intValue`.
+  - (g) Each of these probes reads nil from the properties it clears.
+    - `NSURLComponents_members_encoded_host` initially reads `h.example`. Setting
+      `encodedHost` to `xn--r8jz45g.jp` preserves that spelling in the getter and
+      `https://xn--r8jz45g.jp/p`, while `host` reads `例え.jp`. Clearing it leaves `https:/p`.
+    - `NSURLComponents_members_percent_encoded_fragment` reads `a%20b` as fragment
+      `a b`. Setting the encoded fragment to `x%2Fy` preserves the escape in the
+      getter and `https://h/p#x%2Fy`. The fragment reads `x/y`. Clearing the encoded
+      fragment leaves `https://h/p`.
+    - `NSURLComponents_members_percent_encoded_password` reads `p%20w` as password
+      `p w`. Setting the encoded password to `q%3Ar` preserves the escape in the
+      getter and `https://u:q%3Ar@h/p`. The password reads `q:r`. Clearing the encoded
+      password leaves `https://u@h/p`.
+    - `NSURLComponents_members_user_password_setters` reads back the assigned user
+      `a b` and password `c:d`. Their encoded forms are `a%20b` and `c:d`, giving
+      `https://a%20b:c:d@h/p`. Clearing both leaves `https://h/p`.
 - A32 (U32). `description` and `debugDescription` of an `NSObject` subclass instance are the
   same text, `<` the name `NSStringFromClass(_:)` gives (A30) `: 0x` the address `>`, for each
   kind: `<<module>.URLComponentsDescTop: 0x<address>>` for a top-level class,
@@ -892,7 +906,7 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   probes, which need `NSURLComponents` and `NSURLQueryItem` to exist as types.
 - The behavior probe plan calls for at least three per symbol (a plain case, a boundary,
   an interaction with another member or with `URL`, `JSONEncoder`, `Set`), plus the probes
-  of U1–U21. For T4, A31 groups the 26 public `NSURLComponents_members_*` probes by
+  of U1–U21. For T4, A31 groups the 30 public `NSURLComponents_members_*` probes by
   the questions they answer. Several check multiple getters or ranges together.
 - About one probe in five is in the holdout tree, spread over every symbol group above; compile
   probes are all public.
