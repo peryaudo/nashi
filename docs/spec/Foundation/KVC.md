@@ -519,9 +519,11 @@ excerpt.
   Earlier target records also showed false for 256, fractions and negative
   infinity in computed setters, and traps for NSString assignments in
   `s3_bool` and `s3_bool_computed`. These results are consistent with dispatch
-  through the older `c` encoding. The earlier focused `PropertyEncodings` test
-  exited 5 during setup with zero tests run because the installed compiler's
-  recorded patch series ended at 0023. To verify the branch's patch 0024,
+  through the older `c` encoding. The focused check
+  `python3 toolchain/tests/test_stdlib.py PropertyEncodings` still exits 5
+  during setup with zero tests run. The installed compiler's recorded patch
+  series ends at 0023 and the worktree requires 0024. This setup failure
+  leaves the encodings emitted by the patched compiler unverified. To verify 0024,
   rebuild the target, ProbeKit and probes with a compiler that includes it,
   then judge the Boolean and Int8 probes together. Changing the conversion
   for the shared `c` encoding would also change Int8 assignment, whose
