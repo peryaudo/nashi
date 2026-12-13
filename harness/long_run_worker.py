@@ -33,22 +33,27 @@ def kill_children():
             continue
 
 
-def supervise(child, deadline):
-    limited = False
+def reap_children(child):
     while True:
+        kill_children()
         try:
             pid, status = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
-            return child.returncode, limited
-        if pid:
-            if pid == child.pid:
-                child.returncode = os.waitstatus_to_exitcode(status)
-            continue
-        remaining = deadline - time.monotonic()
-        if remaining <= 0:
-            limited = True
-            kill_children()
-        time.sleep(min(0.05, max(0.001, remaining)))
+            return
+        if pid == child.pid:
+            child.returncode = os.waitstatus_to_exitcode(status)
+        elif pid == 0:
+            time.sleep(0.01)
+
+
+def supervise(child, deadline):
+    try:
+        return child.wait(timeout=max(0, deadline - time.monotonic())), False
+    except subprocess.TimeoutExpired:
+        status = child.poll()
+        return (124, True) if status is None else (status, False)
+    finally:
+        reap_children(child)
 
 
 def main(directory, command):
@@ -78,7 +83,6 @@ def main(directory, command):
         status, limited = supervise(child, deadline)
         if limited:
             publish(directory, "limit", "one hour")
-            status = 124
     if status < 0:
         status = 128 - status
     publish(directory, "exit", status)

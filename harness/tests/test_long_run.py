@@ -177,6 +177,17 @@ class LongRunTest(unittest.TestCase):
         result = self.run_it("wait", "unbounded", "5")
         self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=6\nfinished\n"))
 
+    def test_worker_preserves_exit_status_and_reaps_leftover_child(self):
+        env = dict(os.environ, NASHI_AGENT_SESSION="1", NASHI_LONG_RUN_LIMIT_S="15")
+        started = self.run_it("start", "leftover", "bash", "-c",
+                              'sleep 30 & echo "$!"; exit 7', env=env)
+        self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
+        result = self.run_it("wait", "leftover", "5")
+        self.assertEqual(result.returncode, 0)
+        state, status, pid = result.stdout.splitlines()
+        self.assertEqual((state, status), ("state=exited", "exit=7"))
+        self.assertFalse(Path(f"/proc/{int(pid)}").exists(), "leftover child survived")
+
     def test_worker_rejects_invalid_limit_values(self):
         for value in ("NaN", "inf", "-1", "0", "3601"):
             with self.subTest(value=value):
