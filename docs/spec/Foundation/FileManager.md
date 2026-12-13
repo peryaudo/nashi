@@ -408,8 +408,8 @@ Errors
   A plain directory and its child are yielded in both modes.
   With package skipping enabled, `enumerator_url_package_suffixes` records the `.APP`,
   `.appex`, `.bundle`, `.plugin`, and `.rtfd` entries without their children, and the
-  `.framework` and `.xcodeproj` entries with their children. The `.txt` entry is present,
-  but its expected child path is absent and the listing instead contains `e.txinner`.
+  `.framework`, `.xcodeproj`, and `.txt` entries with their children. The refreshed golden
+  records `e.txt/inner` after the probe corrected its path-prefix stripping.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -429,8 +429,7 @@ Errors
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
 - Package classification beyond the suffixes observed in U20 needs directories with
-  additional suffixes and a child in each. A `.txt` directory with a confirmed child
-  at `e.txt/inner` would settle the result for that suffix.
+  additional suffixes and a child in each.
 
 ## Probes
 
