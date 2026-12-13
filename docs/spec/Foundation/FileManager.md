@@ -906,11 +906,14 @@ for U1–U44. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
-At `212dd7ffb`, the public target judge exited with status 2 and reported
+The public target rerun at `312c8fdc5` exited with status 2 and reproduced
+the verdict at `212dd7ffb`:
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
 probes and five direct resource lookup probes trapped at
 `URLResourceValues.isPackage`. The shared compile-failure record lock could
 not be opened. The area appears once in `conformance/TARGET_AREAS.txt`.
+The `FileManager` and `FileManagerDelegate` TypeIndex entries match `main`
+at `f92c5468a` in key order and values.
 Package classification still requires a permitted source of system type
 declarations, as described under "Package classification".
 
