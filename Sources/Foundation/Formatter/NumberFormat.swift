@@ -186,14 +186,14 @@ final class NumberFormat {
         guard !usesPattern || validRounding else { return nil }
         var value = number.doubleValue
         if usesPattern, value.isNaN { return symbol(UNUM_NAN_SYMBOL) }
+        if value.isInfinite {
+            return value.sign == .minus ? settings.negativeInfinitySymbol : settings.positiveInfinitySymbol
+        }
         if usesPattern, value == 0, let zero = settings.zeroSymbol { return zero }
         let factor = outputScale
-        if factor == 1, let decimal = number as? NSDecimalNumber {
-            switch settings.style {
-            case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural:
-                return formatDecimal(decimal.stringValue)
-            default: break
-            }
+        if let decimal = number as? NSDecimalNumber,
+           let product = scaledDecimal(decimal.decimalValue, by: factor) {
+            return formatDecimal(product.description)
         }
         switch number.contents {
         case .integer(let n):
@@ -201,17 +201,42 @@ final class NumberFormat {
             // truncation and saturation for products outside the signed range.
             let scaled = factor == 1 ? n : NSNumber(value: value * factor).int64Value
             return read { swift_unum_formatInt64(handle, scaled, $0, $1, nil, &$2) }
-        case .unsigned(let n) where factor == 1:
-            return formatDecimal(String(n))
+        case .unsigned(let n):
+            // NSNumber stores values above Int64.max in the wider signed domain.
+            if factor == 1 { return formatDecimal(String(n)) }
+            let product = value * factor
+            if product.isNaN { return formatDecimal("0") }
+            let integer = Int128(exactly: product.rounded(.towardZero))
+                ?? (product.sign == .minus ? .min : .max)
+            return formatDecimal(String(integer))
         case .float:
             value = Double(Float(value * factor))
         default:
             value *= factor
         }
-        if value.isInfinite {
-            return value.sign == .minus ? settings.negativeInfinitySymbol : settings.positiveInfinitySymbol
-        }
+        // ICU formats nonfinite products with the pattern. A NaN has no sign.
+        if value.isNaN { value = .nan }
         return read { swift_unum_formatDouble(handle, value, $0, $1, nil, &$2) }
+    }
+
+    private func scaledDecimal(_ value: Decimal, by factor: Double) -> Decimal? {
+        var product = value
+        if factor != 1 {
+            guard factor.isFinite, let scale = Decimal(string: String(factor)) else { return nil }
+            product *= scale
+        }
+        guard product.isFinite else { return nil }
+        switch settings.style {
+        case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural:
+            return product
+        case .decimal:
+            // Use fixed point when Decimal can resolve the requested places.
+            // See NumberFormatter.md, "Not probed on the target".
+            let places = swift_unum_getAttribute(handle, UNUM_MAX_FRACTION_DIGITS)
+            return product.ulp.exponent <= -Int(places) ? product : nil
+        default:
+            return nil
+        }
     }
 
     private func formatDecimal(_ digits: String) -> String? {

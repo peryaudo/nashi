@@ -166,10 +166,19 @@ do {
     f.maximumFractionDigits = 3
     f.multiplier = NSNumber(value: Double.infinity)
     check(f.number(from: "7")?.doubleValue == 0, "infinite multiplier")
-    check(f.string(from: NSNumber(value: UInt64.max)) == "+∞", "unsigned scaling")
+    check(f.string(from: NSNumber(value: UInt64.max)) == "170,141,183,460,469,231,731,687,303,715,884,105,727",
+          "unsigned scaling saturates at Int128.max")
+    check(f.string(from: NSNumber(value: Double.infinity)) == "+∞", "infinite input")
+    check(f.string(from: NSNumber(value: 0.25)) == "∞", "positive floating scaling")
     check(f.string(from: NSNumber(value: -0.25)) == "-∞", "floating scaling")
+    check(f.string(from: NSNumber(value: 0.0)) == "NaN", "zero times infinity")
+    f.multiplier = NSNumber(value: -Double.infinity)
+    check(f.string(from: NSNumber(value: UInt64.max)) == "-170,141,183,460,469,231,731,687,303,715,884,105,728",
+          "unsigned scaling saturates at Int128.min")
     f.multiplier = NSNumber(value: Double.nan)
     check(f.number(from: "7") == nil, "NaN multiplier")
+    check(f.string(from: NSNumber(value: UInt64.max)) == "0", "unsigned scaling by NaN")
+    check(f.string(from: NSNumber(value: -0.25)) == "NaN", "floating scaling by NaN")
     f.multiplier = nil
     // Empty ranges inside the string or at its end fail without terminating.
     for empty in [NSRange(location: 0, length: 0), NSRange(location: 4, length: 0)] {
@@ -185,6 +194,21 @@ do {
 }
 
 // NumberFormatter.md, Core Foundation scaling and decimal parsing.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    f.maximumFractionDigits = 4
+    let amount = NSDecimalNumber(string: "-9007199254740993.0125")
+    check(f.string(from: amount) == "-9,007,199,254,740,993.0125", "exact decimal digits")
+    f.numberStyle = .currencyAccounting
+    f.multiplier = 3
+    check(f.string(from: amount) == "($27,021,597,764,222,979.0375)", "scaled decimal digits")
+    f.numberStyle = .decimal
+    check(f.string(from: NSNumber(value: UInt64(1) << 63)) == "27,670,116,110,564,327,424",
+          "finite scaling beyond UInt64")
+}
+
 do {
     let f = NumberFormatter()
     f.locale = Locale(identifier: "en_US")

@@ -797,6 +797,12 @@ The names below use the abbreviations in the public probe index above.
   (`generatesDecimalNumbers_true_parses`, `generatesDecimalNumbers_precision`).
   `getObjectValue_decimal_numbers` also gives an NSDecimalNumber with
   text "0.1". `generatesDecimalNumbers_nonfinite` gets nil for "NaN".
+- In en_US decimal style, `generatesDecimalNumbers_integer_beyond_double_exact`
+  reads "9007199254740993" as an NSDecimalNumber with that exact text.
+  `generatesDecimalNumbers_integer_beyond_double_get_object_value` succeeds
+  and reports the same text. With decimal generation off,
+  `generatesDecimalNumbers_integer_beyond_double_off` gets the same digits
+  from a number that is not an NSDecimalNumber.
 - `allowsFloats_false_parses` rejects decimal points for full input.
   `allowsFloats_false_get_object_value` consumes just the integer prefix.
   `allowsFloats_false_exponent_and_grouping` accepts an integral exponent
@@ -858,6 +864,15 @@ The names below use the abbreviations in the public probe index above.
   signed integer conversion on scaled signed integers. With a multiplier
   of 1e-300, `multiplier_scaled_parse_overflow` rejects "1000000000"
   and reads "1" as 9.999999999999999e+299.
+- With positive infinity as multiplier in en_US decimal,
+  `multiplier_infinite_double` prints "∞", "-∞", "NaN" and "∞" for
+  2.5, -2.5, 0.0 and 1e300. The positive product lacks the plus sign
+  seen for an infinite input in `string_from_infinities`.
+  `multiplier_infinite_int64` writes grouped Int64.max for 7 and Int64.max,
+  grouped Int64.min for -7 and "0" for zero. For UInt64 inputs 1 and 0,
+  `multiplier_infinite_uint64_small` gives grouped Int64.max and "0".
+  For UInt64.max, `multiplier_infinite_uint64_max` gives grouped Int128.max
+  with positive infinity and grouped Int128.min with negative infinity.
 - `init_default_configuration` gives 41 # placeholders and a final 0
   for both patterns. `positiveFormat_changes_digit_properties`,
   `positiveFormat_grouping_pattern` and `positiveFormat_two_subpatterns`
@@ -1021,6 +1036,18 @@ The names below use the abbreviations in the public probe index above.
   symbols in percent style. In `combo_string_from_decimal_number_percent_de_DE`,
   a maximum of twelve fraction digits gives "12,345678901234 %" for
   the decimal input 0.123456789012345.
+- With six fraction digits allowed in en_US,
+  `decimalNumber_large_fraction_decimal_style` writes
+  "12,345,678,901,234,567.123456" for 12345678901234567.123456.
+  `decimalNumber_large_fraction_currency` and
+  `decimalNumber_large_fraction_currencyAccounting` prefix the same
+  digits with "$". For the negative amount the first uses "-$" and the
+  second encloses the dollar amount in parentheses.
+  `decimalNumber_large_fraction_currencyISOCode` uses "USD " and "-USD ".
+  `decimalNumber_large_fraction_currencyPlural` writes
+  "12,345,678,901,234,567.12 US dollars" and prefixes "-" for the negative.
+  In `decimalNumber_large_fraction_multiplier_currency` the ISO style
+  with a factor of two gives "USD 24,691,357,802,469,134.246912".
 - In `combo_string_from_integer_widths_currency` the de_DE currency
   strings for Int8.min and UInt16.max are "-128,00 €" and "65.535,00 €".
   The results for Int64.max and UInt64.max are "9.223.372.036.854.775.807,00 €"
@@ -1296,10 +1323,14 @@ formatted text and a parse of that text.
   parse, compare `number(from:)` and `getObjectValue` on "25% tail"
   with percent style, bounds, decimal generation and integer-only
   parsing enabled in turn.
-- Public probes `decimalNumber_large_fraction_*` now record the large fractional NSDecimalNumber across decimal,
-  currency, accounting, ISO and plural currency styles, with and without
-  a multiplier. The target passes the exact digits to ICU for unscaled
-  currencies and uses floating conversion for other styles and scaling.
+- What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
+  from the rounded result in `string_from_decimal_number`? Cross the two
+  amounts with both maxima (6 and 30) in decimal style. The target uses
+  decimal arithmetic for currencies and for decimal style when the product
+  can resolve the requested fraction places, using
+  [Decimal.ulp](https://github.com/swiftlang/swift-foundation/blob/5fa10afe2b806f979c8a888e8bdeef0b321bf33c/Sources/FoundationEssentials/Decimal/Decimal+Conformances.swift).
+  Otherwise it uses the floating conversion. Try an ISO currency multiplier
+  of 0.5 and a product outside Decimal's range, such as 1e100 times 1e100.
 - To test the scope of pattern precedence, set grouping size, significant
   digits and a minimum integer count before a positive pattern, then
   repeat in reverse order and after clearing the pattern. The target
@@ -1321,9 +1352,6 @@ formatted text and a parse of that text.
   back to decimal it uses the decimal pattern. For an unrecognized
   raw value such as UInt.max it keeps the full value and falls back to
   decimal formatting. Try each transition with 1234.5 in en_US.
-- For an integer beyond Double precision such as 9007199254740993 with
-  `generatesDecimalNumbers` on, the target keeps the integer when constructing
-  the decimal result. Compare its string value with the input.
 
 - To check reentrancy, replace or clear a text attribute whose last
   reference is held by the formatter. Have its deinitializer read the
@@ -1336,9 +1364,12 @@ formatted text and a parse of that text.
   accepts only finite results. See the original timeouts below.
 - A negative length alone, such as (1, -1) on "123", was never reached.
   The target applies the same range precondition as for a negative location.
-- To check scaling outside the signed integer path, format a Double
-  and UInt64.max with an infinite multiplier. The target uses floating
-  point multiplication for these inputs.
+- For UInt64.max with factors 0.5, 3, 1e100 and NaN, does the product
+  retain all digits? Following the signed path, the target multiplies
+  in Double, truncates into the wider signed type, saturates on overflow
+  and converts NaN to zero. For a Double input of 2.5, try infinity and
+  NaN as multipliers with a custom prefix, infinity and NaN symbols.
+  The target formats the product with ICU, clearing the sign of NaN.
 - The coding probes check local round trips only. To check interoperability,
   decode a simulator archive of a configured formatter on the target and
   decode a target archive on the simulator. The target uses local keys
