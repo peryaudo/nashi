@@ -435,3 +435,5 @@ for U1–U26. Every behavior probe works only below a directory it makes under
 
 Listed in `conformance/TARGET_AREAS.txt`. The target judge reported 168 passes and 76
 failures after the enumeration changes and before the vendored corrections described above.
+The later run after the directory enumeration option layout fix reached the worker time cap.
+It reported staging 41 previously omitted probes and ended before printing a verdict.
