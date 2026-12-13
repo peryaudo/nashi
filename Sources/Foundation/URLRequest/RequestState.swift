@@ -92,6 +92,7 @@ internal struct RequestState: Sendable {
         mainDocumentURL == other.mainDocumentURL &&
         httpMethod == other.httpMethod &&
         comparisonHeaders == other.comparisonHeaders &&
+        httpBodyStream === other.httpBodyStream &&
         allowsCellularAccess == other.allowsCellularAccess &&
         allowsExpensiveNetworkAccess == other.allowsExpensiveNetworkAccess &&
         allowsConstrainedNetworkAccess == other.allowsConstrainedNetworkAccess &&

@@ -193,8 +193,8 @@ The overlay's storage and forwarding details are historical implementation detai
   `CachePolicy_reloadIgnoringCacheData_alias` records the alias as 1.
 - U17–U20. The `eq_differs_only_*` probes show that comparison uses URL, policy,
   main document URL, method, headers, attribution, cookie handling, access flags,
-  HTTP/3 assumption and DNS flags. It ignores body, timeout, service type, cookie
-  partition and pipelining. Only URL and policy affect the hash in those probes.
+  HTTP/3 assumption, DNS flags and body stream identity (U35). It ignores body data,
+  timeout, service type, cookie partition and pipelining. Only URL and policy affect the hash in those probes.
   Header order and name case are ignored and header value case matters
   (`eq_header_order`, `eq_header_name_case`, `eq_header_value_case`).
   Nil and empty headers are equivalent (`eq_empty_headers_vs_none`). Mutable
@@ -302,21 +302,25 @@ The overlay's storage and forwarding details are historical implementation detai
   (`coding_stream_dropped_secure`). Secure decoding of the plain archive produces no
   request through `try?` (`coding_stream_dropped_plain`), consistent with U32.
 
-## Body-stream questions awaiting goldens
-
-- Whether assigning nil to one of `httpBody` and `httpBodyStream` clears the other:
-  `body_nil_assign_over_stream_struct`, `body_nil_assign_over_stream_mut`,
-  `body_stream_nil_assign_over_body_struct`, `body_stream_nil_assign_over_body_mut`.
-  The target applies mutual exclusion on every assignment.
-- Whether the assigned stream instance survives assignment, copying and bridging:
-  `body_stream_identity_ns_copy`, `body_stream_identity_bridge`. The target retains the reference.
-- Whether comparison and hashing ignore the stream, or see its presence or identity:
-  `eq_differs_only_httpBodyStream`, `eq_body_streams_two_instances`,
-  `eq_body_streams_same_instance`.
-- Whether a stream assignment alone adds an HTTP section to the archive:
-  `coding_archive_fields_body_stream`.
+- U35. Assigning nil to either body property clears the other on both mutable forms
+  (`body_nil_assign_over_stream_struct`, `body_nil_assign_over_stream_mut`,
+  `body_stream_nil_assign_over_body_struct`, `body_stream_nil_assign_over_body_mut`).
+  Assignment, copying and bridging keep the original stream instance
+  (`body_stream_identity_ns_copy`, `body_stream_identity_bridge`). Requests with
+  otherwise equal properties compare equal when they share a stream, and unequal
+  when only one has a stream or they have separate streams containing the same
+  bytes. The hash stays equal in all three cases (`eq_body_streams_same_instance`,
+  `eq_differs_only_httpBodyStream`, `eq_body_streams_two_instances`).
+- U36. In both archive modes, a stream alone adds an HTTP section with method GET,
+  a header dictionary containing the empty header payload, and a null body slot
+  (`coding_archive_fields_body_stream`). The stream itself is lost (U34).
 
 ## Not probed
+
+- Whether a nil stream assignment on a fresh request, or setting and then clearing
+  a stream, leaves an HTTP section in either coding mode. Compare both archives
+  with an untouched request. The target uses current stream presence to decide
+  whether a stream contributes an HTTP section.
 
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
