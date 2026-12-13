@@ -323,6 +323,11 @@ Probe names below are relative to `Foundation/KVC`.
   public passes and a trap in `s3_bool_computed` at `NSObject.setValue(_:forKey:)`.
   The compiler must expose the scalar distinction to KVC so it can apply
   NSString's `boolValue` for Bool and preserve the Int8 precondition below.
+  The passing computed Bool number probes exercise values whose signed-char
+  conversions are zero or nonzero in the same cases as their Boolean
+  conversions. They do not establish which conversion KVC used. The needed
+  type information must describe the selected setter's argument, including
+  when the accessor is inherited or a subclass overrides a setter.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
