@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_write_exact_room_then_one_more",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "status_after_first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "status_after_second",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "has_space",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41a972f9d506e9bd7e81ebd22be1e309a12a3a984b7acb304a63db152f22c81"
+}

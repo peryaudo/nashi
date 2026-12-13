@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/t_read_maxlength_zero",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "has",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buf",
+      "kind": "value",
+      "value": [170, 170, 170]
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3672e94dceeba6905f59100b9b7f1163768e095ce883df602a7af888fce2befa"
+}

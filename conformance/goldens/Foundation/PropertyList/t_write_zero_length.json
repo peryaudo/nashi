@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/t_write_zero_length",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "data_count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e90381ab745d7912e354add8af16087d192bc9d71345ab5025869570a57e3d8e"
+}

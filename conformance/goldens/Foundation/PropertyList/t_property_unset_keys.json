@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t_property_unset_keys",
+  "records": [
+    {
+      "key": "input_custom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer_memory_key_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "memory_unopened_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc6fef38c78c663e5dbcc6f484a7985e25600c819d15a1d95dfe44ece8ceb8e9"
+}

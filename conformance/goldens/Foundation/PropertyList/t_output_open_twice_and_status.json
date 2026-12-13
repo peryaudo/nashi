@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyList/t_output_open_twice_and_status",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "open1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "open2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "write",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "close1",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "close2",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59ba8d4a94fa39375149daa9ccc924dfff69d1bdca4fc3b92ba9a2140bad43ab"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/t_read_after_close",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "has",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c3ad3dd43f76cfa4ce7103cde4ce5600ab1ba3caf7362e0456e06538ab57b12"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/t_read_negative_length",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "774dfe0c05bf52ad8176d879ae7d2f23b6c75d8d3cd10de53a3a946193dd9549"
+}

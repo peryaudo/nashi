@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/PropertyList/t_write_partial_short_buffer",
+  "records": [
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [170, 170, 170, 170, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0f053e00048a82ffd48ccf2f6e1f569cf98690ada723c963cd31ef86bd3651a"
+}

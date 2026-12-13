@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/PropertyList/t_read_partly",
+  "records": [
+    {
+      "key": "count0",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes0",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "has0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "status0",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes1",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "has1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "status1",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count2",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bytes2",
+      "kind": "value",
+      "value": [5]
+    },
+    {
+      "key": "has2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status2",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count3",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes3",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "has3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status3",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e860406167af0dc589f61cf991d47c4afad08a5548b9af331d7dea1de84dfe17"
+}

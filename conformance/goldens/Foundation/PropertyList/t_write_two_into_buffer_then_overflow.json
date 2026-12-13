@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/t_write_two_into_buffer_then_overflow",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "third",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c83fbe9a552a04ca4f6fdb0f4ec2e66bf6c8b5737cd4baf02e2eda0e76f6269d"
+}

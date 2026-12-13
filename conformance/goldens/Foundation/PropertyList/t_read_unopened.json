@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/PropertyList/t_read_unopened",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "has",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32e4dc7913732f013b672b65ec7692db8719f9a40a0b0ef2e87873dd6b8b6629"
+}

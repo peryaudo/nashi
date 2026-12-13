@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/PropertyList/t_file_stream_missing_read",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "has",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f63375873c94345ce51da9be9d8380efb04c746bd57989ed77070b1622b6aa26"
+}

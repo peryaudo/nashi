@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_read_empty_stream",
+  "records": [
+    {
+      "key": "has_before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status_open",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "has_after",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "buf",
+      "kind": "value",
+      "value": [170, 170, 170, 170]
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e548db30b57ad054f0b2a3efdae6ffdcf5ade4f7e92ee50855a7aa11cb5d36"
+}
