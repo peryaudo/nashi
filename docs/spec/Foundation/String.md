@@ -328,6 +328,13 @@ split the text
   alone matches only with explicit locales. The marks followed by lowercase `i` match the
   marks and `I` in all three locales. Adding the folding flags and `backwards` leaves the
   recorded results unchanged, including the misses for patterns at the far end.
+- Anchored, case-insensitive ICU set intersections, one of them after a variable-length
+  lookbehind, with and without `backwards`, with a nil locale on a nonzero-origin slice, in
+  ranges that start on the first or second combining mark of a grapheme and end after two
+  following letters: `range_regex_icu_only_anchored_backwards_split_grapheme`. Patterns
+  for the marks, for the last letter, for the base before the lower bound and for the first
+  letter after the grapheme tell apart anchoring at either end, a rounded lower bound and
+  no match.
 - A case-insensitive lookbehind, positive and negative, whose preceding character is just
   outside the search range, inside or outside the slice, with and without `anchored`, with
   nil and `en_US` locales: `range_regex_lookbehind_outside_range`. In both locales the
