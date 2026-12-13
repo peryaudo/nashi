@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_stream_dropped_secure",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f70f70d4119b17f7b89cacd693152e28cbb5f8166a79c9c455b5fef9dff0806"
+}

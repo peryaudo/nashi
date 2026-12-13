@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_InputStream_init_data",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20665395529e75f330c43af3db9a7aff7ebb240e908dc929fb23f2c6eedffcbd"
+}
