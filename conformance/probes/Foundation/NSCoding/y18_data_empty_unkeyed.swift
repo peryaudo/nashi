@@ -93,10 +93,6 @@ final class NSCy18_data_empty_unkeyed_Coder: NSCoder {
         decodeLog.append("decodeObject " + key)
         return objects[key]
     }
-    override func decodeObject(of classes: [AnyClass]?, forKey key: String) -> Any? {
-        decodeLog.append("decodeObject(of:) " + key)
-        return objects[key]
-    }
     override func decodeBool(forKey key: String) -> Bool { decodeLog.append("decodeBool " + key); return (numbers[key] ?? 0) != 0 }
     override func decodeInteger(forKey key: String) -> Int { decodeLog.append("decodeInteger " + key); return Int(numbers[key] ?? 0) }
     override func decodeInt32(forKey key: String) -> Int32 { decodeLog.append("decodeInt32 " + key); return Int32(numbers[key] ?? 0) }

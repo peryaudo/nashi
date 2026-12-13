@@ -67,6 +67,16 @@ func probe_Foundation_NSCoding_y17_array_decode_with_base(_ r: Recorder) {
     r.record("error", NSCy17_array_decode_with_base_errorInfo(u.error))
     if let v = v {
         let a = v as? NSArray
-        r.record("fields", ["is_array": v is NSArray, "count": a?.count ?? -1, "elements": (a.map { $0 as [AnyObject] } ?? []).map { ($0 as? NSString).map { $0 as String } ?? (($0 as? NSNumber).map { "n\($0.intValue)" } ?? "<other>") }] as [String: Any])
+        var elements: [String] = []
+        for e in (a.map { $0 as [AnyObject] } ?? []) {
+            if let s = e as? NSString { elements.append(s as String) }
+            else if let n = e as? NSNumber { elements.append("n" + String(n.intValue)) }
+            else { elements.append("<other>") }
+        }
+        var fields: [String: Any] = [:]
+        fields["is_array"] = v is NSArray
+        fields["count"] = a?.count ?? -1
+        fields["elements"] = elements
+        r.record("fields", fields)
     }
 }
