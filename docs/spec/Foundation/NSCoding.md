@@ -1632,10 +1632,10 @@ reader combines unequal counts for the same reference.
 
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
-2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹ and 3 × 2⁵⁸ timed out and were discarded
-without goldens. These reads yielded no decode result within the one-second
-probe budget (R19). The exact maximum remains open: every read between 2²⁸ and 2⁶⁰ that was tried exceeded the probe budget, so it cannot be bisected further by a one-second probe. `y19_g_counted_2p60_minus_1` asks the one value just below the smallest rejection; if it too times out, the limit lies in (3 × 2⁵⁸, 2⁶⁰) and stays unobserved. The observed bounds are
-acceptance at 2²⁸ and rejection at 2⁶⁰ with the message above.
+2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹, 3 × 2⁵⁸ and 2⁶⁰ − 1 timed out and were
+discarded without goldens. None yielded a decode result within the one-second
+probe budget (R19). The observed bounds remain acceptance at 2²⁸ and rejection
+at 2⁶⁰ with the message above. The exact maximum remains open.
 See Y19 under “Not probed” for the target’s range check.
 
 ## Boundaries and interactions of each symbol
@@ -2014,6 +2014,9 @@ These cases lack direct observations. The inputs that would settle them are name
   multiplicity of 2³² + 1 in binary and XML.
   The attempt at 3 × 2⁵⁸ (864,691,128,455,135,232) also timed out
   on the oracle and was discarded without a golden in `686731f24`.
+  The attempt immediately below the first observed rejection, at 2⁶⁰ − 1
+  (`y19_g_counted_2p60_minus_1`), also timed out on the oracle and was
+  discarded without a golden in `55b5b2a39`.
   The observed bounds therefore remain 2²⁸ for acceptance and 2⁶⁰
   for rejection. Establishing the simulator limit would require a bounded
   observation that distinguishes acceptance at the largest count from
@@ -2085,8 +2088,8 @@ collection and value classes in secure binary and XML archives.
   decodes without error to one distinct member with multiplicity 2.
   `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
   The oracle rejected 2⁶⁰, 2⁶¹ and 2⁶² with code 4864. Reads at 2²⁹, 2³⁰,
-  2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹ and 3 × 2⁵⁸ timed out, leaving the largest
-  accepted value open (see "Not probed").
+  2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸, 2⁵⁹, 3 × 2⁵⁸ and 2⁶⁰ − 1 timed out, leaving
+  the largest accepted value open (see "Not probed").
 
 ### Target dependencies
 
