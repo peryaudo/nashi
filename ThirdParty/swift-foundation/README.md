@@ -582,3 +582,10 @@ Name the version structure `NSOperatingSystemVersion` and expose
 goldens record the Objective-C spelling in the default Swift description.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
+
+### `process-info-active-processor-platform-guard`
+
+Keep the target's online processor count in a dedicated branch and use the
+shared Linux condition for the cgroup lookup in the remaining platform branch.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.

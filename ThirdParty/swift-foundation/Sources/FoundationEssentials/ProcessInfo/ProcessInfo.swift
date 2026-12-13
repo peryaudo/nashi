@@ -474,8 +474,10 @@ extension _ProcessInfo {
             return 0
         }
         return Int(count)
+#elseif os(iOS) && canImport(Glibc)
+        return Int(sysconf(Int32(_SC_NPROCESSORS_ONLN)))
 #elseif (os(Linux) || (os(iOS) && canImport(Glibc))) || os(FreeBSD) || os(OpenBSD) || canImport(Android)
-        #if os(Linux)
+        #if (os(Linux) || (os(iOS) && canImport(Glibc)))
         if let fsCount = Self.fsCoreCount() {
             return fsCount
         }
