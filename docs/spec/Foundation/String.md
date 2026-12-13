@@ -390,6 +390,11 @@ split the text
   alternation returns 5..<6 only when the slice holds all of it. Each negative
   assertion returns 5..<6 exactly where its positive counterpart gives nil.
   The unbounded repetition gives nil in all six searches.
+- Case-insensitive variable-length lookbehinds and ICU set intersections after a lookbehind,
+  positive and negative, without `anchored`, forward and `backwards`, with nil and `en_US`
+  locales, on nonzero-origin slices. The range starts at a match candidate whose preceding
+  text is outside it and also holds a later candidate whose preceding letter is inside:
+  `range_regex_lookbehind_unanchored`. The results are not yet recorded.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -415,6 +420,11 @@ split the text
   records receiver start 2 in both cases. With adjacent pairs, the lower-pair
   and inverted sets match 2..<4 and the upper-pair set gives nil. With BMP
   letters between the pairs, only the inverted set matches, at 5..<6.
+- The same kind of receiver, searched forward and backwards without anchoring, in a range
+  that ends after the base of a decomposed grapheme or between its two marks, with a set
+  of the supplementary scalar and the base, its inverse, the base and the marks:
+  `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`. The results are not yet
+  recorded.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
