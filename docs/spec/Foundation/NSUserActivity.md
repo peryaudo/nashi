@@ -7,7 +7,7 @@ eligibility flags, the content and persistent identifiers, becoming and resignin
 invalidation, `needsSave`, the delegate), for the protocol `NSUserActivityDelegate`, the type
 alias `NSUserActivityPersistentIdentifier` and the constant `NSUserActivityTypeBrowsingWeb`
 (BACKLOG.md `## M4`, ADR-0142 Decision 2). Every statement under "Documented behavior" is an
-own-words summary of the cited page; nothing is quoted. "Unspecified: confirm with a probe" lists
+own-words summary of the cited page; nothing is quoted. "Questions posed to the oracle" lists
 what the pages leave open, each item with the inputs that tell the possible answers apart. The
 calls that ended the oracle process are under "Ended the process".
 
@@ -72,12 +72,13 @@ conformances [UA] lists that the class has through `NSObject` (`CVarArg`,
 
 ### What Nashi declares
 
-`Sources/Foundation/UserActivity/NSUserActivity.swift` declares every entry above that needs a
-declaration, each body `nashiUnimplemented("<Type.member>")`: the class as an `open` subclass of
-`NSObject` exported to Objective-C as `NSUserActivity`, the `@objc` protocol with its three
-`optional` requirements and their Objective-C selectors, the type alias, and the constant as a
-read-only global. `delegate` is declared as a computed property; the page declares it `weak`, and
-the implementation must keep it weak (U-D1 checks that). The conformances come from `NSObject`.
+The implementation is in `Sources/Foundation/UserActivity/NSUserActivity.swift`.
+The conformances come from `NSObject`. The delegate is weak and its three Objective-C
+requirements are optional. The deprecated zero-argument initializer remains a declaration
+until the target has main-bundle metadata lookup. The public oracle probe
+`c3_info_types_absent` records the oracle app's configuration. On the Nashi target it
+requires `Bundle.main.object(forInfoDictionaryKey:)`, which is outside this area's API
+inventory and is unavailable on the target.
 
 ### Not in this area
 
@@ -186,7 +187,7 @@ probe of its own, with a sibling that differs only in the input and returns norm
 delegate call spins the main run loop for a fixed, bounded time (at most 2 s) and records the
 ordered list of calls seen.
 
-## Unspecified: confirm with a probe
+## Questions posed to the oracle
 
 ### C: creation
 
@@ -311,11 +312,63 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
 
 ## Oracle answers
 
-U-C1 (empty string), U-C3, U-I5 (direct values) and the rejected schemes of U-W1 are answered
-under "Ended the process". No other golden is summarized here; an item stays open until a cited
-golden records its answer.
+- U-C1–C4: The tested nonempty strings are preserved (`c1_type_*`). An unlisted
+  type can become current (`c2_become_current_unlisted`). Equality is identity-based.
+  Self hashes stably and the tested same-type pair has distinct hashes (`c4_equality_*`).
+  See "Ended the process" for the empty type and deprecated initializer.
+- U-D0–D1: User info and keywords start empty, every other optional starts nil,
+  Handoff and needsSave start true, and the other flags start false (`d0_defaults_*`).
+  The delegate clears on release (`d1_delegate_weak`).
+- U-K1–K4: The Swift keywords default is an empty set, where the keyword page
+  describes nil. Assignment replaces the set (`d0_defaults_collections`, `k1_keywords_*`).
+  Empty titles and identifiers are preserved, nil clears them, and identifiers are independent
+  (`k2_title_*`, `k3_*`). The epoch, past and future dates tested are preserved
+  and nil clears the date (`k4_expiration_*`).
+- U-E1–E2: Public indexing can be set without a webpage or required keys.
+  The tested assignments to the eligibility and stream flags are independent
+  (`e1_public_indexing_*`, `e2_*`).
+- U-E3–E4: The immediate reads in `e3_needs_save_after_*` are all true, as is
+  the initial value. They do not show which properties dirty a clean activity.
+  Explicit writes read back immediately. A spin clears the flag when current with or
+  without a delegate, and leaves it true on a never-current activity (`e4_needs_save_*`).
+- U-W1–W4: HTTP and HTTPS work across the tested casing, including opaque HTTP.
+  The tested spellings, relative/base components and nil assignments are preserved
+  (`w1_webpage_*`, `w2_webpage_*`). All tested referrer schemes and the referrer with
+  no scheme are retained (`w3_referrer_*`). The constant is
+  `NSUserActivityTypeBrowsingWeb` and is usable as an activity type (`w4_browsing_web_*`).
+- U-I1–I3: The tested scalars and containers round-trip. Assignment replaces the
+  dictionary, nil reads as empty, and merging uses the incoming values for duplicate keys
+  (`i1_user_info_*`, `i2_user_info_*`, `i3_add_*`).
+- U-I4–I7: Integer lookup succeeds after either assignment method. The key is
+  classified as integer after direct assignment and as neither integer nor string after
+  merge (`i4_user_info_int_key`, `i4_add_int_key`). The tested nested object is
+  retained and null and URL values can be merged (`i5_user_info_nested_object`,
+  `i5_add_null_url_values`). Mutations to retained strings and arrays are visible
+  (`i6_mutable_*`). Required keys can be absent from user info, and nil differs from
+  an empty set (`i7_required_*`). See "Ended the process" for unsupported direct values.
+- U-L1–L4: The tested lifecycle sequences return. Invalidation preserves the
+  tested properties and permits further edits. Becoming current after invalidation produces
+  no callback in the tested sequence. Each tested change of current activity produces a
+  callback, including the first activity's return (`l1_*`, `l2_*`, `l3_*`, `l4_*`).
+- U-G1–G3: The tested activations deliver one will-save call, including without
+  an explicit dirty assignment, with Handoff disabled, after resignation and with streams
+  enabled. A never-current activity receives no call (`g1_*`). The observed callback
+  runs off the main thread (`g2_call_thread`). A delegate with no optional members
+  is accepted and the save clears the flag (`g3_silent_delegate`).
+- U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
+  activity type, title and user-info contents (`s1_*`). The instance reports the
+  expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
+
+- Clear needsSave before setting each property to determine which writes dirty a clean
+  activity. Save an activity before making it current again to test whether reactivation
+  alone queues another save.
+- Clear needsSave or invalidate after becoming current but before spinning the run loop
+  to determine whether the pending callback is cancelled.
+- Set an expiration date with NaN or infinite reference intervals to test readback.
+- Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
+  to check the explicit empty type when the key is present.
 
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
