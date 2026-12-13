@@ -632,6 +632,12 @@ golden.
 
 ## Linux results
 
+With the target line added locally on 2026-12-12, the first build of
+`make conform FILTER=Foundation/NSAttributedString` left out 4 of 321 probes
+because they did not compile. That diagnostic did not identify the four probes
+or give a final result. The target line was left out of the commit to preserve
+the baseline passes pending the range pointer declaration described above.
+
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
 ([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was
 re-taken with all 321 goldens present, the six bounding probes named under "Ended the process"
