@@ -1,0 +1,78 @@
+{
+  "probe": "Foundation/String/range_regex_equivalent_class_case_setting_inside_grapheme",
+  "records": [
+    {
+      "key": "controlSensitive unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "controlSensitive anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "first precomposedInsensitive unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "first precomposedInsensitive anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "first decomposedSensitive unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "first decomposedSensitive anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "first decomposedInsensitive unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "first decomposedInsensitive anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second precomposedSensitive unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "second precomposedSensitive anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second decomposedInsensitive unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "second decomposedInsensitive anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "second decomposedSensitive unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "second decomposedSensitive anchored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "505d96059a8615bfd268b1c5719517d1e593c3aa9449abe2acb0d551afa3ba51"
+}
