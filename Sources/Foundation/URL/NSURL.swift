@@ -214,7 +214,7 @@ extension NSURL: NSSecureCoding, @unchecked Sendable {
     }
 
     @available(*, deprecated)
-    open var customPlaygroundQuickLook: PlaygroundQuickLook { .url(absoluteString ?? relativeString) }
+    public var customPlaygroundQuickLook: PlaygroundQuickLook { .url(absoluteString ?? relativeString) }
 
     // docs/spec/Foundation/NSCoding.md K5, R9.
     @objc open class var supportsSecureCoding: Bool { true }

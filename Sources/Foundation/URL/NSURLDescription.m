@@ -13,7 +13,10 @@ extern NSUInteger _NashiURLHash(NSURL *url);
 @implementation NSURL
 
 - (instancetype)init {
-    return [self initWithString:@"" relativeToURL:nil];
+    NSString *empty = [[NSString alloc] init];
+    self = [self initWithString:empty relativeToURL:nil];
+    [empty release];
+    return self;
 }
 
 - (instancetype)initWithString:(NSString *)string relativeToURL:(NSURL *)base {
