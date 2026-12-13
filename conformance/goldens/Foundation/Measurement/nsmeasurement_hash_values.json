@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_values",
+  "records": [
+    {
+      "key": "zero.positive",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "zero.negative",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "one.positive",
+      "kind": "value",
+      "value": "2654435761"
+    },
+    {
+      "key": "one.negative",
+      "kind": "value",
+      "value": "2654435761"
+    },
+    {
+      "key": "half.positive",
+      "kind": "value",
+      "value": "-9223372034200340047"
+    },
+    {
+      "key": "half.negative",
+      "kind": "value",
+      "value": "-9223372034200340047"
+    },
+    {
+      "key": "oneAndHalf.positive",
+      "kind": "value",
+      "value": "-9223372031545904286"
+    },
+    {
+      "key": "oneAndHalf.negative",
+      "kind": "value",
+      "value": "-9223372031545904286"
+    },
+    {
+      "key": "two.positive",
+      "kind": "value",
+      "value": "5308871522"
+    },
+    {
+      "key": "two.negative",
+      "kind": "value",
+      "value": "5308871522"
+    },
+    {
+      "key": "quarter.positive",
+      "kind": "value",
+      "value": "4611686018427387904"
+    },
+    {
+      "key": "quarter.negative",
+      "kind": "value",
+      "value": "4611686018427387904"
+    },
+    {
+      "key": "twoAndQuarter.positive",
+      "kind": "value",
+      "value": "4611686023736259426"
+    },
+    {
+      "key": "twoAndQuarter.negative",
+      "kind": "value",
+      "value": "4611686023736259426"
+    },
+    {
+      "key": "tenth.positive",
+      "kind": "value",
+      "value": "1844674407370955264"
+    },
+    {
+      "key": "tenth.negative",
+      "kind": "value",
+      "value": "1844674407370955264"
+    },
+    {
+      "key": "million.positive",
+      "kind": "value",
+      "value": "2654435761000000"
+    },
+    {
+      "key": "million.negative",
+      "kind": "value",
+      "value": "2654435761000000"
+    },
+    {
+      "key": "millionAndHalf.positive",
+      "kind": "value",
+      "value": "-9220717598439340047"
+    },
+    {
+      "key": "millionAndHalf.negative",
+      "kind": "value",
+      "value": "-9220717598439340047"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56d1dc5007f18e819128e4a0a3bb15927e71663094720d71d11425bf1b9d7c55"
+}

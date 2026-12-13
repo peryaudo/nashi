@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_values_twin",
+  "records": [
+    {
+      "key": "three.positive",
+      "kind": "value",
+      "value": "7963307283"
+    },
+    {
+      "key": "three.negative",
+      "kind": "value",
+      "value": "7963307283"
+    },
+    {
+      "key": "eighth.positive",
+      "kind": "value",
+      "value": "2305843009213693952"
+    },
+    {
+      "key": "eighth.negative",
+      "kind": "value",
+      "value": "2305843009213693952"
+    },
+    {
+      "key": "sevenAndThreeQuarters.positive",
+      "kind": "value",
+      "value": "-4611685997191901816"
+    },
+    {
+      "key": "sevenAndThreeQuarters.negative",
+      "kind": "value",
+      "value": "-4611685997191901816"
+    },
+    {
+      "key": "third.positive",
+      "kind": "value",
+      "value": "6148914691236516864"
+    },
+    {
+      "key": "third.negative",
+      "kind": "value",
+      "value": "6148914691236516864"
+    },
+    {
+      "key": "large.positive",
+      "kind": "value",
+      "value": "327708115659831429"
+    },
+    {
+      "key": "large.negative",
+      "kind": "value",
+      "value": "327708115659831429"
+    },
+    {
+      "key": "largeAndQuarter.positive",
+      "kind": "value",
+      "value": "4611696890996264960"
+    },
+    {
+      "key": "largeAndQuarter.negative",
+      "kind": "value",
+      "value": "4611696890996264960"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66568ef8ad3583fd585f91b27d2332be25f8a54085c9d720f898de476931a17f"
+}
