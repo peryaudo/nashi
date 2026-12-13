@@ -182,6 +182,8 @@ themselves are the probe author's stage.
 - D1. An ordered set is an ordered collection of distinct objects. The contents of an
   `NSOrderedSet` are fixed when it is made; an `NSMutableOrderedSet` can gain and lose members at
   any time and grows its storage as needed [OS], [MOS].
+  The subclassing primitives are `count`, `object(at:)` and `index(of:)` for reading, plus
+  `insert(_:at:)`, `removeObject(at:)` and `replaceObject(at:with:)` for mutation [OS], [MOS].
 - D2. An ordered set is offered as an alternative to an array where the order matters and where
   testing membership must be quicker than an array's search [OS].
 - D3. The capacity given to a mutable ordered set is only a hint: the new set still has no
@@ -760,6 +762,11 @@ statement about Apple's behavior.
 
 ## Not probed
 
+- K10 covers reads on an immutable subclass. For a mutable subclass with separate storage
+  the implementation removes selected indexes in descending order and reinserts moved or
+  sorted objects in ascending destination order. To check the calls and their order, log
+  the six primitives while adding `c, a, b`, exchanging 0 and 2, sorting, then subtracting
+  `a, c` and clearing the set. Record the subclass storage after each operation.
 - V5 records numeric hashes for sizes 2, 3 and 5. The implementation uses the count for all
   sizes. Record `hash` for the empty set, a singleton and two different four-member sets
   to check this choice beyond those measurements.

@@ -28,10 +28,10 @@ private struct Member {
         object = value as AnyObject
         hash = object.hash
     }
+}
 
-    func matches(_ other: Member) -> Bool {
-        object === other.object || object.isEqual(other.object)
-    }
+private func equalObjects(_ lhs: AnyObject, _ rhs: AnyObject) -> Bool {
+    lhs === rhs || lhs.isEqual(rhs)
 }
 
 private struct OrderedMembers {
@@ -52,7 +52,7 @@ private struct OrderedMembers {
     }
 
     func index(of member: Member) -> Int? {
-        positions[member.hash]?.first { order[$0].matches(member) }
+        positions[member.hash]?.first { equalObjects(order[$0].object, member.object) }
     }
 
     mutating func insertUnique(_ member: Member, at index: Int) {
@@ -77,7 +77,11 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
 
     fileprivate convenience init(members: OrderedMembers) {
         self.init()
-        self.members = members
+        if let mutable = self as? NSMutableOrderedSet, type(of: self) != NSMutableOrderedSet.self {
+            for member in members.order { mutable.add(member.object) }
+        } else {
+            self.members = members
+        }
     }
 
     public init(objects: UnsafePointer<AnyObject>?, count cnt: Int) {
@@ -105,11 +109,11 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
 
     // C2 to C4. Copy every selected occurrence before checking for duplicates.
     public convenience init(array: [Any], range: NSRange, copyItems flag: Bool) {
-        self.init()
-        for value in array[span(range, within: array.count)] {
+        let objects: [AnyObject] = array[span(range, within: array.count)].map { value in
             let object = value as AnyObject
-            insertIfAbsent(flag ? (object as! NSCopying).copy(with: nil) : object, at: count)
+            return flag ? (object as! NSCopying).copy(with: nil) as AnyObject : object
         }
+        self.init(objects: objects, count: objects.count)
     }
 
     public convenience init(orderedSet set: NSOrderedSet) {
@@ -216,11 +220,15 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
 
     @objc(isEqualToOrderedSet:)
     open func isEqual(to other: NSOrderedSet) -> Bool {
-        memberSnapshot.order.elementsEqual(other.memberSnapshot.order) { $0.matches($1) }
+        let size = count
+        guard size == other.count else { return false }
+        return (0..<size).allSatisfy {
+            equalObjects(object(at: $0) as AnyObject, other.object(at: $0) as AnyObject)
+        }
     }
 
     open func intersects(_ other: NSOrderedSet) -> Bool {
-        memberSnapshot.order.contains { other.contains($0.object) }
+        (0..<count).contains { other.contains(object(at: $0)) }
     }
 
     open func intersectsSet(_ set: Set<AnyHashable>) -> Bool {
@@ -228,7 +236,7 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     }
 
     open func isSubset(of other: NSOrderedSet) -> Bool {
-        memberSnapshot.order.allSatisfy { other.contains($0.object) }
+        (0..<count).allSatisfy { other.contains(object(at: $0)) }
     }
 
     open func isSubset(of set: Set<AnyHashable>) -> Bool {
@@ -369,7 +377,7 @@ open class NSMutableOrderedSet: NSOrderedSet {
 
     @objc(addObject:)
     open func add(_ object: Any) {
-        insertIfAbsent(object, at: count)
+        insert(object, at: count)
     }
 
     open func add(_ objects: UnsafePointer<AnyObject>?, count: Int) {
@@ -400,32 +408,38 @@ open class NSMutableOrderedSet: NSOrderedSet {
 
     @objc(removeObjectAtIndex:)
     open func removeObject(at idx: Int) {
-        removeObjects(in: NSRange(location: idx, length: 1))
-    }
-
-    private func excluding(_ indexes: IndexSet) -> [Member] {
-        if let first = indexes.first, let last = indexes.last {
-            precondition(first >= 0 && last < count)
-        }
-        return members.order.enumerated().compactMap { indexes.contains($0.offset) ? nil : $0.element }
-    }
-
-    open func removeObjects(at indexes: IndexSet) {
-        members = OrderedMembers(unique: excluding(indexes))
-    }
-
-    open func removeObjects(in array: [Any]) {
-        minus(NSOrderedSet(array: array))
-    }
-
-    open func removeObjects(in range: NSRange) {
         var order = members.order
-        order.removeSubrange(span(range, within: order.count))
+        order.remove(at: idx)
         members = OrderedMembers(unique: order)
     }
 
+    // Batch edits can reuse insertion hashes only when we own the storage.
+    // Subclasses supply their own primitives (D1, K10).
+    private func removeSelected(_ indexes: IndexSet) {
+        guard let first = indexes.first, let last = indexes.last else { return }
+        precondition(first >= 0 && last < count)
+        if type(of: self) == NSMutableOrderedSet.self {
+            let kept = members.order.enumerated().compactMap { indexes.contains($0.offset) ? nil : $0.element }
+            members = OrderedMembers(unique: kept)
+        } else {
+            for index in indexes.reversed() { removeObject(at: index) }
+        }
+    }
+
+    open func removeObjects(at indexes: IndexSet) {
+        removeSelected(indexes)
+    }
+
+    open func removeObjects(in array: [Any]) {
+        removeSelected(IndexSet(array.map { index(of: $0) }.filter { $0 != NSNotFound }))
+    }
+
+    open func removeObjects(in range: NSRange) {
+        removeSelected(IndexSet(integersIn: span(range, within: count)))
+    }
+
     @objc open func removeAllObjects() {
-        members = OrderedMembers()
+        removeSelected(IndexSet(integersIn: 0..<count))
     }
 
     // MARK: - Replacing and reordering (D35 to D37)
@@ -472,18 +486,34 @@ open class NSMutableOrderedSet: NSOrderedSet {
         set { setObject(newValue, at: idx) }
     }
 
+    // Read the entire selection before removing it so uniqueness never blocks a swap.
+    private func reorder(_ indexes: IndexSet, from sources: [Int], to start: Int? = nil) {
+        if type(of: self) == NSMutableOrderedSet.self {
+            let moving = sources.map { members.order[$0] }
+            var order = members.order
+            if let start {
+                order = order.enumerated().compactMap { indexes.contains($0.offset) ? nil : $0.element }
+                order.insert(contentsOf: moving, at: start)
+            } else {
+                for (index, member) in zip(indexes, moving) { order[index] = member }
+            }
+            members = OrderedMembers(unique: order)
+        } else {
+            let moving = sources.map { object(at: $0) }
+            removeSelected(indexes)
+            let targets = start.map { IndexSet(integersIn: $0..<($0 + moving.count)) } ?? indexes
+            insert(moving, at: targets)
+        }
+    }
+
     open func moveObjects(at indexes: IndexSet, to idx: Int) {
-        var order = excluding(indexes)
-        precondition(idx >= 0 && idx <= order.count)
-        let moving = indexes.map { members.order[$0] }
-        order.insert(contentsOf: moving, at: idx)
-        members = OrderedMembers(unique: order)
+        precondition(idx >= 0 && idx <= count - indexes.count)
+        reorder(indexes, from: Array(indexes), to: idx)
     }
 
     open func exchangeObject(at idx1: Int, withObjectAt idx2: Int) {
-        var order = members.order
-        order.swapAt(idx1, idx2)
-        members = OrderedMembers(unique: order)
+        let indexes: IndexSet = [idx1, idx2]
+        reorder(indexes, from: indexes.reversed())
     }
 
     open func sort(comparator cmptr: Comparator) {
@@ -495,16 +525,18 @@ open class NSMutableOrderedSet: NSOrderedSet {
     }
 
     open func sortRange(_ range: NSRange, options opts: NSSortOptions = [], usingComparator cmptr: Comparator) {
-        var order = members.order
-        let bounds = span(range, within: order.count)
-        order[bounds].sort { cmptr($0.object, $1.object) == .orderedAscending }
-        members = OrderedMembers(unique: order)
+        let bounds = span(range, within: count)
+        let objects = bounds.map { object(at: $0) }
+        let sources = bounds.sorted {
+            cmptr(objects[$0 - bounds.lowerBound], objects[$1 - bounds.lowerBound]) == .orderedAscending
+        }
+        reorder(IndexSet(integersIn: bounds), from: sources)
     }
 
     // MARK: - Set operations (D38, W1 to W4)
 
     open func intersect(_ other: NSOrderedSet) {
-        members = OrderedMembers(unique: members.order.filter { other.contains($0.object) })
+        removeSelected(IndexSet((0..<count).filter { !other.contains(object(at: $0)) }))
     }
 
     open func intersectSet(_ other: Set<AnyHashable>) {
@@ -512,7 +544,7 @@ open class NSMutableOrderedSet: NSOrderedSet {
     }
 
     open func minus(_ other: NSOrderedSet) {
-        members = OrderedMembers(unique: members.order.filter { !other.contains($0.object) })
+        removeSelected(IndexSet((0..<count).filter { other.contains(object(at: $0)) }))
     }
 
     open func minusSet(_ other: Set<AnyHashable>) {
