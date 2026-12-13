@@ -1568,7 +1568,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         scope = Path(self.root, ".git/scope")
         self.assertTrue(scope.exists(), "start bypassed systemd-run")
         self.assertEqual(json.loads(scope.read_text()), [
-            pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "--",
+            pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "-p", "OOMPolicy=continue", "--",
                   shutil.which("python3"), os.path.join(self.root, "tools/dispatch"), "run"]])
         ended = self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
         self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))

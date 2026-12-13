@@ -524,7 +524,8 @@ def start_loop():
         return 1
     os.makedirs(DISPATCH, exist_ok=True)
     command = [sys.executable, os.path.abspath(__file__), "run"]
-    scope = ["systemd-run", "--user", "--scope", "-q", "--slice=" + SLICE, "--"]
+    scope = ["systemd-run", "--user", "--scope", "-q", "--slice=" + SLICE,
+             "-p", "OOMPolicy=continue", "--"]
     with open(path("daemon.log"), "a") as log:
         try:
             pid = launch_loop(scope + command, log)
