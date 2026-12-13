@@ -326,12 +326,17 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
-conformance. K1–K4 have successful compile goldens. K5–K7 remain open.
+conformance. K1–K4 have successful compile goldens. K5 and K7 remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g6`, `o1` to `o6`,
 `m1` to `m4`, `t1` to `t3`, `a1` to `a6`). `A3` (`endActivity` twice or of
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
+O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemName`; K6 by
+dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
+`compile_ActivityOptions_case_iterable`, `_comparable`. K5 and K7 ask for a refusal or a
+diagnostic text, which a probe that must build cannot record. The O5 and K6 probes are newer
+than the goldens and the judge result below.
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform
 FILTER=Foundation/ProcessInfo` exited with status 0 and reported
@@ -339,4 +344,5 @@ FILTER=Foundation/ProcessInfo` exited with status 0 and reported
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
-raw values and the activity options, each with other inputs than the public ones.
+raw values, the activity options and the deprecated operating system queries,
+each with other inputs than the public ones.
