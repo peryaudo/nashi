@@ -416,11 +416,15 @@ Errors
   root needs a probe that first creates the root and records its entries. The existing
   `enumerator_path_symlink_not_followed` records a missing root.
 - `moveItem` across volumes (B7): the sandbox is on one volume.
-- The order of `contentsOfDirectory` is undefined by D-member. The shallow URL enumerator
-  probe records sibling order, which differs on the target filesystem. Comparing the same
-  entries with their levels and flags in a normalized order would isolate the option.
-- To distinguish the creation mode from the process umask, run the two default-permission
-  cases with a deliberately set and then restored umask, recording the resulting modes.
+- The order of `contentsOfDirectory` is undefined by D-member. For the shallow URL
+  enumerator, `enumerator_url_skips_subdirectory_descendants` records `z` before `a` in
+  the golden and `a` before `z` on the target. Compare entries together with their levels
+  and post-order flags in a normalized order to isolate the effect of the shallow option.
+- The target judge observed default modes 0775 and 0664, consistent with the worker shell's
+  umask of 0002. The golden modes 0755 and 0644 are consistent with 0022. Run
+  `createDirectory_default_permissions` and `createFile_attributes_permissions` with the
+  same deliberately set and restored umask on both platforms to isolate FileManager's
+  creation behavior from the process environment.
 - `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
   without other frameworks; a directory named `x.app` with one entry would settle whether a
   name alone makes a package.
@@ -437,3 +441,6 @@ Listed in `conformance/TARGET_AREAS.txt`. The target judge reported 168 passes a
 failures after the enumeration changes and before the vendored corrections described above.
 The later run after the directory enumeration option layout fix reached the worker time cap.
 It reported staging 41 previously omitted probes and ended before printing a verdict.
+The subsequent target judge reported 241 of 244 public probes passing. The three
+failures were the two default-permission cases and the shallow URL enumerator sibling order
+described under “Not probed.”
