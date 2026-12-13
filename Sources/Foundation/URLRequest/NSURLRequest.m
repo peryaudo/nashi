@@ -1,45 +1,101 @@
 // SPDX-License-Identifier: Apache-2.0
-// The members NSURLRequest.h declares (docs/spec/Foundation/URLRequest.md, "Declarations").
 
 #import <Foundation/NSURLRequest.h>
-#import "../Root/NashiUnimplemented.h"
+
+extern id _NashiCreateRequestState(id url, NSUInteger policy, double timeout);
+extern id _NashiCopyRequestState(NSURLRequest *request);
+extern id _NashiDecodeRequestState(NSCoder *coder);
+extern NSString *_NashiRequestMethod(NSURLRequest *request);
+extern void _NashiSetRequestMethod(NSURLRequest *request, NSString *method);
+extern _Bool _NashiRequestsMatch(NSURLRequest *lhs, NSURLRequest *rhs);
+extern NSUInteger _NashiRequestHash(NSURLRequest *request);
+extern NSString *_NashiRequestDescription(NSURLRequest *request);
 
 @implementation NSURLRequest
 
-- (nullable instancetype)initWithCoder:(nonnull NSCoder *)coder {
-    NASHI_UNIMPLEMENTED("NSURLRequest.init(coder:)");
+- (instancetype)init {
+    return [self initWithRequestState:_NashiCreateRequestState(nil, NSURLRequestUseProtocolCachePolicy, 60)];
 }
 
-- (nullable NSString *)HTTPMethod {
-    NASHI_UNIMPLEMENTED("NSURLRequest.httpMethod");
+- (instancetype)initWithURL:(id)URL {
+    return [self initWithURL:URL cachePolicy:NSURLRequestUseProtocolCachePolicy timeoutInterval:60];
 }
 
-- (BOOL)isEqual:(nullable id)object {
-    NASHI_UNIMPLEMENTED("NSURLRequest.isEqual(_:)");
+- (instancetype)initWithURL:(id)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout {
+    self = [super init];
+    if (self) _requestState = [_NashiCreateRequestState(URL, policy, timeout) retain];
+    return self;
+}
+
+- (instancetype)initWithRequestState:(id)state {
+    self = [super init];
+    if (self) _requestState = [state retain];
+    return self;
+}
+
+- (instancetype)initWithCoder:(NSCoder *)coder {
+    self = [super init];
+    if (self) {
+        _requestState = [_NashiDecodeRequestState(coder) retain];
+        if (!_requestState) {
+            [self release];
+            return nil;
+        }
+    }
+    return self;
+}
+
+- (void)dealloc {
+    [_requestState release];
+    [super dealloc];
+}
+
+- (id)nashiRequestState {
+    return _requestState;
+}
+
+- (NSString *)HTTPMethod {
+    return _NashiRequestMethod(self);
+}
+
+- (BOOL)isEqual:(id)object {
+    return self == object || ([object isKindOfClass:[NSURLRequest class]] && _NashiRequestsMatch(self, object));
 }
 
 - (NSUInteger)hash {
-    NASHI_UNIMPLEMENTED("NSURLRequest.hash");
+    return _NashiRequestHash(self);
 }
 
-- (nonnull id)copyWithZone:(nullable NSZone *)zone {
-    NASHI_UNIMPLEMENTED("NSURLRequest.copy(with:)");
+- (id)copyWithZone:(NSZone *)zone {
+    return [self retain];
 }
 
-- (nonnull id)mutableCopyWithZone:(nullable NSZone *)zone {
-    NASHI_UNIMPLEMENTED("NSURLRequest.mutableCopy(with:)");
+- (id)mutableCopyWithZone:(NSZone *)zone {
+    return [[NSMutableURLRequest allocWithZone:zone] initWithRequestState:_NashiCopyRequestState(self)];
+}
+
+- (NSString *)description {
+    return _NashiRequestDescription(self);
+}
+
+- (NSString *)debugDescription {
+    return _NashiRequestDescription(self);
 }
 
 @end
 
 @implementation NSMutableURLRequest
 
-- (nonnull NSString *)HTTPMethod {
-    NASHI_UNIMPLEMENTED("NSMutableURLRequest.httpMethod");
+- (NSString *)HTTPMethod {
+    return [super HTTPMethod];
 }
 
-- (void)setHTTPMethod:(nonnull NSString *)method {
-    NASHI_UNIMPLEMENTED("NSMutableURLRequest.httpMethod");
+- (void)setHTTPMethod:(NSString *)method {
+    _NashiSetRequestMethod(self, method);
+}
+
+- (id)copyWithZone:(NSZone *)zone {
+    return [self mutableCopyWithZone:zone];
 }
 
 @end

@@ -1,0 +1,102 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import ObjectiveC
+import FoundationEssentials
+
+// Defaults, header operations, and comparison follow the observations in URLRequest.md.
+internal struct RequestState: Sendable {
+    var url: URL? = nil
+    var cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy
+    var timeoutInterval: TimeInterval = 60
+    var mainDocumentURL: URL? = nil
+    var networkServiceType: NSURLRequest.NetworkServiceType = .default
+    var allowsCellularAccess: Bool = true
+    var allowsExpensiveNetworkAccess: Bool = true
+    var allowsConstrainedNetworkAccess: Bool = true
+    var allowsUltraConstrainedNetworkAccess: Bool = false
+    var assumesHTTP3Capable: Bool = false
+    var requiresDNSSECValidation: Bool = false
+    var allowsPersistentDNS: Bool = false
+    var cookiePartitionIdentifier: String? = nil
+    var attribution: NSURLRequest.Attribution = .developer
+    var allHTTPHeaderFields: [String : String]? = nil
+    var httpBody: Data? = nil
+    var httpShouldHandleCookies: Bool = true
+    var httpShouldUsePipelining: Bool = false
+    var httpMethod = "GET"
+
+    func value(for field: String) -> String? {
+        guard let key = headerKey(for: field) else { return nil }
+        return allHTTPHeaderFields?[key]
+    }
+
+    private func headerKey(for field: String) -> String? {
+        let folded = field.lowercased()
+        return allHTTPHeaderFields?.keys.first { $0.lowercased() == folded }
+    }
+
+    mutating func setHeader(_ value: String?, for field: String) {
+        if let value, value.utf8.contains(where: { $0 == 10 || $0 == 13 }) { return }
+        let existing = headerKey(for: field)
+        if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
+        if let existing { allHTTPHeaderFields?.removeValue(forKey: existing) }
+        allHTTPHeaderFields?[field] = value
+    }
+
+    mutating func addHeader(_ value: String, for field: String) {
+        let combined = self.value(for: field).map { $0 + "," + value } ?? value
+        setHeader(combined, for: field)
+    }
+
+    mutating func mergeHeaders(_ fields: [String: String]?) {
+        guard let fields else { return }
+        if allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
+        for key in fields.keys.sorted() { setHeader(fields[key], for: key) }
+    }
+
+    mutating func setBody(_ data: Data?) {
+        httpBody = data
+        if data != nil && allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
+    }
+
+    private var comparisonHeaders: [String: String] {
+        Dictionary(uniqueKeysWithValues: (allHTTPHeaderFields ?? [:]).map { ($0.key.lowercased(), $0.value) })
+    }
+
+    func matches(_ other: Self) -> Bool {
+        url == other.url &&
+        cachePolicy == other.cachePolicy &&
+        mainDocumentURL == other.mainDocumentURL &&
+        httpMethod == other.httpMethod &&
+        comparisonHeaders == other.comparisonHeaders &&
+        allowsCellularAccess == other.allowsCellularAccess &&
+        allowsExpensiveNetworkAccess == other.allowsExpensiveNetworkAccess &&
+        allowsConstrainedNetworkAccess == other.allowsConstrainedNetworkAccess &&
+        allowsUltraConstrainedNetworkAccess == other.allowsUltraConstrainedNetworkAccess &&
+        assumesHTTP3Capable == other.assumesHTTP3Capable &&
+        requiresDNSSECValidation == other.requiresDNSSECValidation &&
+        allowsPersistentDNS == other.allowsPersistentDNS &&
+        httpShouldHandleCookies == other.httpShouldHandleCookies &&
+        attribution == other.attribution
+    }
+
+    func hash(into hasher: inout Hasher) {
+        hasher.combine(url)
+        hasher.combine(cachePolicy)
+    }
+
+    init(url: URL?, cachePolicy: NSURLRequest.CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60) {
+        self.url = url?.absoluteURL
+        self.cachePolicy = cachePolicy
+        self.timeoutInterval = timeoutInterval
+    }
+}
+
+internal final class RequestStorage: NSObject {
+    var value: RequestState
+
+    init(_ value: RequestState) {
+        self.value = value
+        super.init()
+    }
+}

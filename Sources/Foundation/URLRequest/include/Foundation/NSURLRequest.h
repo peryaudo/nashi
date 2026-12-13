@@ -15,10 +15,53 @@
 
 #if defined(__OBJC__)
 
-OBJC_VISIBLE
-@interface NSURLRequest : NSObject <NSCopying, NSMutableCopying>
+#define NASHI_REQUEST_ENUM(name, swiftName) \
+    typedef enum __attribute__((enum_extensibility(open), swift_name(swiftName))) name : NSUInteger name; \
+    enum name : NSUInteger
 
-- (nullable instancetype)initWithCoder:(nonnull NSCoder *)coder;
+NASHI_REQUEST_ENUM(NSURLRequestCachePolicy, "NSURLRequest.CachePolicy") {
+    NSURLRequestUseProtocolCachePolicy = 0,
+    NSURLRequestReloadIgnoringLocalCacheData = 1,
+    NSURLRequestReturnCacheDataElseLoad = 2,
+    NSURLRequestReturnCacheDataDontLoad = 3,
+    NSURLRequestReloadIgnoringLocalAndRemoteCacheData = 4,
+    NSURLRequestReloadRevalidatingCacheData = 5,
+};
+
+NASHI_REQUEST_ENUM(NSURLRequestNetworkServiceType, "NSURLRequest.NetworkServiceType") {
+    NSURLRequestNetworkServiceTypeDefault = 0,
+    NSURLRequestNetworkServiceTypeVoip = 1,
+    NSURLRequestNetworkServiceTypeVideo = 2,
+    NSURLRequestNetworkServiceTypeBackground = 3,
+    NSURLRequestNetworkServiceTypeVoice = 4,
+    NSURLRequestNetworkServiceTypeResponsiveData = 6,
+    NSURLRequestNetworkServiceTypeAvStreaming = 8,
+    NSURLRequestNetworkServiceTypeResponsiveAV = 9,
+    NSURLRequestNetworkServiceTypeCallSignaling = 11,
+};
+
+NASHI_REQUEST_ENUM(NSURLRequestAttribution, "NSURLRequest.Attribution") {
+    NSURLRequestAttributionDeveloper = 0,
+    NSURLRequestAttributionUser = 1,
+};
+
+#undef NASHI_REQUEST_ENUM
+
+OBJC_VISIBLE
+@interface NSURLRequest : NSObject <NSCopying, NSMutableCopying> {
+@private
+    id _requestState;
+}
+
+- (nonnull instancetype)initWithURL:(nonnull id)URL
+    __attribute__((swift_name("init(url:)")));
+- (nonnull instancetype)initWithURL:(nonnull id)URL cachePolicy:(NSURLRequestCachePolicy)policy timeoutInterval:(double)timeout
+    __attribute__((swift_name("init(url:cachePolicy:timeoutInterval:)"), objc_designated_initializer));
+- (nonnull instancetype)initWithRequestState:(nonnull id)state
+    __attribute__((swift_private, objc_designated_initializer));
+- (nonnull id)nashiRequestState __attribute__((swift_private));
+
+- (nullable instancetype)initWithCoder:(nonnull NSCoder *)coder __attribute__((objc_designated_initializer));
 
 @property (nullable, readonly, copy) NSString *HTTPMethod __attribute__((swift_name("httpMethod")));
 

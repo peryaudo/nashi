@@ -1,244 +1,178 @@
 // SPDX-License-Identifier: Apache-2.0
-// The URL request structure, declared from https://developer.apple.com/documentation/foundation/urlrequest
-// and its member pages (docs/spec/Foundation/URLRequest.md, "Declarations"). httpBodyStream is not
-// declared: the target has no InputStream.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
-public struct URLRequest: ReferenceConvertible, Equatable, Hashable, Sendable {
+public struct URLRequest: ReferenceConvertible, Hashable, Sendable {
     public typealias ReferenceType = NSURLRequest
     public typealias CachePolicy = NSURLRequest.CachePolicy
     public typealias NetworkServiceType = NSURLRequest.NetworkServiceType
     public typealias Attribution = NSURLRequest.Attribution
 
-    public init(url: URL, cachePolicy: URLRequest.CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60.0) {
-        nashiUnimplemented("URLRequest.init(url:cachePolicy:timeoutInterval:)")
+    private var state: RequestState
+
+    internal init(state: RequestState) {
+        self.state = state
+    }
+
+    public init(url: URL, cachePolicy: CachePolicy = .useProtocolCachePolicy, timeoutInterval: TimeInterval = 60) {
+        state = RequestState(url: url, cachePolicy: cachePolicy, timeoutInterval: timeoutInterval)
     }
 
     public var url: URL? {
-        get {
-            nashiUnimplemented("URLRequest.url")
-        }
-        set {
-            nashiUnimplemented("URLRequest.url")
-        }
+        get { state.url }
+        set { state.url = newValue }
     }
 
-    public var cachePolicy: URLRequest.CachePolicy {
-        get {
-            nashiUnimplemented("URLRequest.cachePolicy")
-        }
-        set {
-            nashiUnimplemented("URLRequest.cachePolicy")
-        }
+    public var cachePolicy: NSURLRequest.CachePolicy {
+        get { state.cachePolicy }
+        set { state.cachePolicy = newValue }
     }
 
     public var timeoutInterval: TimeInterval {
-        get {
-            nashiUnimplemented("URLRequest.timeoutInterval")
-        }
-        set {
-            nashiUnimplemented("URLRequest.timeoutInterval")
-        }
+        get { state.timeoutInterval }
+        set { state.timeoutInterval = newValue }
     }
 
     public var mainDocumentURL: URL? {
-        get {
-            nashiUnimplemented("URLRequest.mainDocumentURL")
-        }
-        set {
-            nashiUnimplemented("URLRequest.mainDocumentURL")
-        }
+        get { state.mainDocumentURL }
+        set { state.mainDocumentURL = newValue }
     }
 
-    public var networkServiceType: URLRequest.NetworkServiceType {
-        get {
-            nashiUnimplemented("URLRequest.networkServiceType")
-        }
-        set {
-            nashiUnimplemented("URLRequest.networkServiceType")
-        }
+    public var networkServiceType: NSURLRequest.NetworkServiceType {
+        get { state.networkServiceType }
+        set { state.networkServiceType = newValue }
     }
 
     public var allowsCellularAccess: Bool {
-        get {
-            nashiUnimplemented("URLRequest.allowsCellularAccess")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allowsCellularAccess")
-        }
+        get { state.allowsCellularAccess }
+        set { state.allowsCellularAccess = newValue }
     }
 
     public var allowsExpensiveNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("URLRequest.allowsExpensiveNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allowsExpensiveNetworkAccess")
-        }
+        get { state.allowsExpensiveNetworkAccess }
+        set { state.allowsExpensiveNetworkAccess = newValue }
     }
 
     public var allowsConstrainedNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("URLRequest.allowsConstrainedNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allowsConstrainedNetworkAccess")
-        }
+        get { state.allowsConstrainedNetworkAccess }
+        set { state.allowsConstrainedNetworkAccess = newValue }
     }
 
     @available(iOS 26.1, macOS 26.1, *)
     public var allowsUltraConstrainedNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("URLRequest.allowsUltraConstrainedNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allowsUltraConstrainedNetworkAccess")
-        }
+        get { state.allowsUltraConstrainedNetworkAccess }
+        set { state.allowsUltraConstrainedNetworkAccess = newValue }
     }
 
     public var assumesHTTP3Capable: Bool {
-        get {
-            nashiUnimplemented("URLRequest.assumesHTTP3Capable")
-        }
-        set {
-            nashiUnimplemented("URLRequest.assumesHTTP3Capable")
-        }
+        get { state.assumesHTTP3Capable }
+        set { state.assumesHTTP3Capable = newValue }
     }
 
     public var requiresDNSSECValidation: Bool {
-        get {
-            nashiUnimplemented("URLRequest.requiresDNSSECValidation")
-        }
-        set {
-            nashiUnimplemented("URLRequest.requiresDNSSECValidation")
-        }
+        get { state.requiresDNSSECValidation }
+        set { state.requiresDNSSECValidation = newValue }
     }
 
     public var allowsPersistentDNS: Bool {
-        get {
-            nashiUnimplemented("URLRequest.allowsPersistentDNS")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allowsPersistentDNS")
-        }
+        get { state.allowsPersistentDNS }
+        set { state.allowsPersistentDNS = newValue }
     }
 
     public var cookiePartitionIdentifier: String? {
-        get {
-            nashiUnimplemented("URLRequest.cookiePartitionIdentifier")
-        }
-        set {
-            nashiUnimplemented("URLRequest.cookiePartitionIdentifier")
-        }
+        get { state.cookiePartitionIdentifier }
+        set { state.cookiePartitionIdentifier = newValue }
     }
 
-    public var attribution: URLRequest.Attribution {
-        get {
-            nashiUnimplemented("URLRequest.attribution")
-        }
-        set {
-            nashiUnimplemented("URLRequest.attribution")
-        }
+    public var attribution: NSURLRequest.Attribution {
+        get { state.attribution }
+        set { state.attribution = newValue }
     }
 
     public var allHTTPHeaderFields: [String : String]? {
-        get {
-            nashiUnimplemented("URLRequest.allHTTPHeaderFields")
-        }
-        set {
-            nashiUnimplemented("URLRequest.allHTTPHeaderFields")
-        }
+        get { state.allHTTPHeaderFields }
+        set { state.mergeHeaders(newValue) }
     }
 
     public var httpBody: Data? {
-        get {
-            nashiUnimplemented("URLRequest.httpBody")
-        }
-        set {
-            nashiUnimplemented("URLRequest.httpBody")
-        }
+        get { state.httpBody }
+        set { state.setBody(newValue) }
     }
 
     public var httpShouldHandleCookies: Bool {
-        get {
-            nashiUnimplemented("URLRequest.httpShouldHandleCookies")
-        }
-        set {
-            nashiUnimplemented("URLRequest.httpShouldHandleCookies")
-        }
+        get { state.httpShouldHandleCookies }
+        set { state.httpShouldHandleCookies = newValue }
     }
 
     @available(*, deprecated, message: "HTTP/1.1 pipelining; HTTP/2 and later ignore it")
     public var httpShouldUsePipelining: Bool {
-        get {
-            nashiUnimplemented("URLRequest.httpShouldUsePipelining")
-        }
-        set {
-            nashiUnimplemented("URLRequest.httpShouldUsePipelining")
-        }
+        get { state.httpShouldUsePipelining }
+        set { state.httpShouldUsePipelining = newValue }
     }
 
     public var httpMethod: String? {
-        get {
-            nashiUnimplemented("URLRequest.httpMethod")
-        }
-        set {
-            nashiUnimplemented("URLRequest.httpMethod")
-        }
+        get { state.httpMethod }
+        set { state.httpMethod = newValue?.uppercased() ?? "GET" }
     }
 
     public func value(forHTTPHeaderField field: String) -> String? {
-        nashiUnimplemented("URLRequest.value(forHTTPHeaderField:)")
+        state.value(for: field)
     }
 
     public mutating func setValue(_ value: String?, forHTTPHeaderField field: String) {
-        nashiUnimplemented("URLRequest.setValue(_:forHTTPHeaderField:)")
+        state.setHeader(value, for: field)
     }
 
     public mutating func addValue(_ value: String, forHTTPHeaderField field: String) {
-        nashiUnimplemented("URLRequest.addValue(_:forHTTPHeaderField:)")
+        state.addHeader(value, for: field)
     }
 
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("URLRequest.hash(into:)")
+        state.hash(into: &hasher)
     }
 
-    public static func == (lhs: URLRequest, rhs: URLRequest) -> Bool {
-        nashiUnimplemented("URLRequest.==(_:_:)")
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.state.matches(rhs.state)
     }
 }
 
 extension URLRequest: CustomStringConvertible, CustomDebugStringConvertible, CustomReflectable {
-    public var description: String {
-        nashiUnimplemented("URLRequest.description")
-    }
-
-    public var debugDescription: String {
-        nashiUnimplemented("URLRequest.debugDescription")
-    }
+    public var description: String { url?.description ?? "url: nil" }
+    public var debugDescription: String { description }
 
     public var customMirror: Mirror {
-        nashiUnimplemented("URLRequest.customMirror")
+        Mirror(self, children: [
+            "url": url as Any,
+            "cachePolicy": cachePolicy.rawValue,
+            "timeoutInterval": timeoutInterval,
+            "mainDocumentURL": mainDocumentURL as Any,
+            "networkServiceType": networkServiceType,
+            "allowsCellularAccess": allowsCellularAccess,
+            "httpMethod": httpMethod as Any,
+            "allHTTPHeaderFields": allHTTPHeaderFields as Any,
+            "httpBody": httpBody as Any,
+            "httpBodyStream": Optional<AnyObject>.none as Any,
+            "httpShouldHandleCookies": httpShouldHandleCookies,
+        ], displayStyle: .struct)
     }
 }
 
 extension URLRequest: _ObjectiveCBridgeable {
     public func _bridgeToObjectiveC() -> NSURLRequest {
-        nashiUnimplemented("URLRequest._bridgeToObjectiveC()")
+        NSMutableURLRequest(__requestState: RequestStorage(state))
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSURLRequest, result: inout URLRequest?) {
-        nashiUnimplemented("URLRequest._forceBridgeFromObjectiveC(_:result:)")
+        result = URLRequest(state: source.requestState)
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSURLRequest, result: inout URLRequest?) -> Bool {
-        nashiUnimplemented("URLRequest._conditionallyBridgeFromObjectiveC(_:result:)")
+        _forceBridgeFromObjectiveC(source, result: &result)
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSURLRequest?) -> URLRequest {
-        nashiUnimplemented("URLRequest._unconditionallyBridgeFromObjectiveC(_:)")
+        URLRequest(state: source!.requestState)
     }
 }

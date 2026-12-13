@@ -24,10 +24,8 @@ oracle is iOS 26.2 (`oracle/ORACLE_ENV.json`).
 
 ### Oracle coverage
 
-No oracle observation exists yet for this area. No golden is cited, so this memo states no oracle
-answer (R70). Each "Unspecified: confirm with a probe" line names the inputs that settle it and the
-answers a probe must tell apart. Where a golden and a page disagree, the golden decides
-(PROMPT.md §3).
+The iOS 26.2 observations below cite public goldens in
+`conformance/goldens/Foundation/URLRequest/` by probe name.
 
 ## Scope
 
@@ -61,25 +59,9 @@ answers a probe must tell apart. Where a golden and a page disagree, the golden 
 
 ## Declarations (the target)
 
-- `Sources/Foundation/URLRequest/include/Foundation/NSURLRequest.h` declares the two class heads
-  in Objective-C. It also declares `httpMethod`, which the immutable class gives as `String?`
-  (D-member `nsurlrequest/httpmethod`) and the mutable class as `String` (D-member
-  `nsmutableurlrequest/httpmethod`). Swift accepts that narrowing only from an imported property.
-  The head also declares `initWithCoder:`, which supplies the `init?(coder:)` that `NSCoding`
-  requires, as `NSCoder.h` does for the collections.
-- `NSURLRequest.m` holds the Objective-C members: `httpMethod`, `init(coder:)`, `isEqual(_:)`,
-  `hash`, `copy(with:)` and `mutableCopy(with:)`. `NSURLRequestMembers.swift` holds the other
-  class members and the enumerations. `URLRequest.swift` holds the structure. Every body is
-  `nashiUnimplemented` / `NASHI_UNIMPLEMENTED`.
-- D-member calls `init(url:cachePolicy:timeoutInterval:)` the designated initializer of
-  `NSURLRequest`. The target declares it as a convenience initializer in an extension, because
-  its parameter is a Swift `URL`. Unspecified: confirm with a compile probe whether a program's
-  subclass of `NSURLRequest` can call `super.init(url:cachePolicy:timeoutInterval:)` from its own
-  designated initializer. The simulator is expected to accept this. If it does, the implementer
-  moves the initializer to where it can be designated.
-- Enumeration raw values: the declarations list the cases in the order of the D-enum pages, and
-  Swift numbers them implicitly from 0. **These numbers are not a claim.** The pages give no
-  values. Q1 to Q3 settle them, and the implementer replaces the numbers from the goldens.
+The Objective-C class heads provide the designated initializer and the two nullability
+variants of `httpMethod`. A Swift subclass can call the designated initializer
+(`subclass_super_init_designated`). The three types share a Swift state representation.
 
 ## Behavior the documentation states
 
@@ -162,124 +144,75 @@ Coding, copying and types
   holds a mutable copy of the object. A conditional bridge from `NSURLRequest` always succeeds.
 - O7. An `NSURLRequest` placed in an `AnyHashable` is represented as a `URLRequest`.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Each item names the inputs and the answers a golden must tell apart.
-
-Defaults of a fresh request (`URLRequest(url: URL(string: "https://example.com/a")!)`, and the
-same through `NSURLRequest(url:)` and `NSMutableURLRequest(url:)`)
-
-- U1. `httpMethod`: `"GET"` or `nil` on each of the three types (M1 says `"GET"`, but the
-  immutable class's property is optional).
-- U2. `allHTTPHeaderFields`: `nil` or `[:]`. Also record the result after a header is set and then
-  removed with `setValue(nil, …)` (U2b).
-- U3. `httpBody`: `nil` (expected). Also record the result after assigning `Data()`: `nil`, or
-  `Data` with count 0.
-- U4. Record each of the Boolean properties (`allowsExpensiveNetworkAccess`,
-  `allowsConstrainedNetworkAccess`, `allowsUltraConstrainedNetworkAccess`, and the four of P2,
-  P3, P4 and P7) as `true` or `false`. Record `cookiePartitionIdentifier` as `nil` or a string,
-  and `mainDocumentURL` as `nil` or the URL.
-- U5. `networkServiceType`: record its `rawValue` and whether it equals `.default` (P6).
-
-Header case rules
-
-- U6. After `setValue("a", forHTTPHeaderField: "content-type")` and then
-  `setValue("b", forHTTPHeaderField: "Content-Type")`, record the keys of `allHTTPHeaderFields`:
-  the first spelling, the last spelling, or both keys.
-- U7. Run the same pair with `addValue`, and record the value and the key spelling. The value is
-  `"a,b"`, `"a, b"`, or another text.
-- U8. Assign `allHTTPHeaderFields = ["X-A": "1", "x-a": "2"]` and record the resulting dictionary
-  and `value(forHTTPHeaderField: "X-A")`. Swift dictionary order is unstable, so use two
-  single-key assignments where order matters.
-- U9. Record `value(forHTTPHeaderField:)` with names that match only in case. Use ASCII and
-  non-ASCII names, such as `"ÄBC"` against `"äbc"`, to tell ASCII-only folding from Unicode
-  folding.
-- U10. Record whether these are stored and how they read back: an empty field name, an empty
-  value, a value with a leading or trailing space, a value that contains CR or LF, and a name
-  that contains `:` or a space.
-- U11. Record what `addValue` does after `setValue("", …)`: the value is `","`, `"x"` or `",x"`.
-- U12. Record whether reserved fields (H6) such as `Content-Length` and `Host` are stored and
-  read back unchanged on the request object.
-- U13. Record whether `setValue(nil, forHTTPHeaderField:)` on an absent field changes
-  `allHTTPHeaderFields` from `nil` to `[:]`.
-
-Method
-
-- U14. Record how `httpMethod` reads back after it is set to `"post"`, `""`, `"PATCH "` and a
-  non-ASCII token: preserved, upper-cased, or replaced by `"GET"`. Record `URLRequest.httpMethod
-  = nil` (O2) as `"GET"` or `nil`.
-
-URL and timeout
-
-- U15. Record whether `url` keeps a relative URL as given, with `baseURL` and `relativeString`
-  unchanged, or makes it absolute. Record whether assigning `nil` gives `nil`.
-- U16. Record what `timeoutInterval` reads back after it is set to `0`, `-1`, `.infinity`, `.nan`
-  and `1e-9`: stored as is, clamped, or replaced by 60.
-
-Enumerations (R68: these finite domains are recorded whole, one datum per case)
-
-- Q1. Record the `rawValue` of every `CachePolicy` case, and `init(rawValue:)` for 0…8 and
-  `UInt.max`. Q1b: record `CachePolicy.reloadIgnoringCacheData == .reloadIgnoringLocalCacheData`
-  and its `rawValue`.
-- Q2. Record the `rawValue` of every `NetworkServiceType` case, including `.voip`, and
-  `init(rawValue:)` for 0…12 and `UInt.max`.
-- Q3. Record the `rawValue` of both `Attribution` cases, and `init(rawValue:)` for 0…3.
-- Q4. Record whether assigning a policy created by `init(rawValue:)` round-trips through
-  `cachePolicy` on each type.
-
-Equality and hashing
-
-- U17. Record whether two requests built by the same steps are equal (`==` and `isEqual`) and
-  whether their hashes are equal. Use one probe for each property that differs alone, for every
-  property in scope, so the golden shows which properties equality reads.
-- U18. Record whether requests that differ only in the case of a header name are equal, and
-  whether requests that differ only in the order headers were added are equal.
-- U19. Record `NSURLRequest(url: u).isEqual(NSMutableURLRequest(url: u))` in both directions, and
-  `==` after bridging both to `URLRequest`.
-- U20. Record whether `hash` of the object stays the same after a property that equality reads is
-  changed on an `NSMutableURLRequest`. Record values only; do not print hash numbers (the seed is
-  random).
-
-Bridging and copying
-
-- U21. Record the class of `URLRequest(...) as NSURLRequest`. Use `is NSMutableURLRequest` and
-  `NSStringFromClass(type(of:))`, and mask names that are not public.
-- U22. Record whether changing the structure after bridging changes the bridged object, and the
-  reverse with an `NSMutableURLRequest` bridged to `URLRequest` (O1 and O6).
-- U23. Record whether `copy()` of an `NSMutableURLRequest` returns an object that is
-  `NSMutableURLRequest`. Record whether `copy()` of an `NSURLRequest` returns the same object
-  (`===`). Record the class of `mutableCopy()`.
-- U24. Record O7 as `AnyHashable(nsRequest).base is URLRequest`.
-
-Description and mirror
-
-- U25. Record `URLRequest.description` and `debugDescription` with a URL, and the structure with
-  no URL (after `url = nil`), to confirm O3.
-- U26. Record `NSURLRequest.description` with its address masked. The form is unspecified. One
-  probe must give the text around the URL.
-- U27. Record the labels and the order of `customMirror.children`, and `displayStyle`, to confirm
-  O4 on iOS 26.2.
-
-Coding
-
-- U28. Archive an `NSURLRequest` with `NSKeyedArchiver` (secure coding on) and unarchive it with
-  `unarchivedObject(ofClass:from:)`. Record the result as a whole: whether it `isEqual` the
-  original, and each property read back. Use one probe for each property set to a non-default
-  value: headers, body, method, timeout, cache policy, service type, Booleans and main document
-  URL.
-- U29. Record the class of the decoded object when an `NSMutableURLRequest` is archived.
-- U30. Record what `unarchivedObject(ofClass: NSURLRequest.self, from:)` gives for an archive
-  whose root is a string: `nil` with an error and its code, or a thrown error. If the process
-  ends, record only that it ended, under the bounding probes (R66).
-
-Subclassing
-
-- U31. Record whether a program's subclass of `NSMutableURLRequest` that adds no members keeps
-  its class after `copy()` and `mutableCopy()`. A compile probe of the subclass also settles the
-  designated-initializer question under "Declarations".
+- U1–U5. The `default_*_struct`, `default_*_ns`, and `default_*_mut` probes show GET,
+  nil headers, nil body, nil main document URL and cookie partition, and default service type
+  raw 0. Cellular, expensive and constrained access and cookie handling default to true.
+  Ultra-constrained access, both DNS flags, HTTP/3 assumption and pipelining default to false.
+  `body_empty_data_struct` preserves empty data, and `header_set_nil_removes_struct` leaves
+  an empty dictionary after removal.
+- U6–U13. Set and add store the latest key spelling. Lookup matches the tested Unicode
+  case variants. Append inserts a comma without a space, including for empty values.
+  See `header_set_twice_key_spelling_struct`, `header_add_twice_key_spelling_struct`,
+  `header_non_ascii_name_case_struct`, and `header_add_after_set_empty_struct`.
+  The `header_*_struct` probes for empty names, spaces, colons, reserved fields, CRLF
+  and LF show that all these names are stored, surrounding spaces are preserved,
+  and values containing CRLF or LF are rejected. Setting nil for an absent field
+  creates an empty dictionary (`header_set_nil_on_absent_struct`). Contrary to a
+  replacement reading of H5, assignment merges dictionaries, and assigning nil leaves
+  the fields in place (`header_assign_replaces_struct`, `header_assign_nil_struct`).
+- U14–U16. The `httpMethod_set_*_struct` probes show uppercasing of lowercase POST and
+  the tested accented letter, with empty strings and trailing spaces preserved.
+  `httpMethod_struct_nil` resets to GET. The `url_relative_kept_*` probes show that
+  initializers resolve against the base, whereas structure assignment retains the base.
+  `url_assign_nil_struct` clears the URL. The `timeout_set_*_struct` probes preserve
+  negative, zero, fractional, tiny, large, infinite and NaN timeouts.
+- Q1–Q4. The `*_raw_*` probes record policies protocol 0, ignore local 1, cache else
+  load 2, cache only 3, ignore local and remote 4, and revalidate 5. Service types
+  are default 0, VoIP 1, video 2, background 3, voice 4, responsive data 6,
+  AV streaming 8, responsive AV 9 and call signaling 11. Attribution is developer 0
+  or user 1. The `*_initRaw_*` and `roundtrip_*` probes preserve the sampled raw
+  values, including UInt.max where sampled by the initializer.
+  `CachePolicy_reloadIgnoringCacheData_alias` records the alias as 1.
+- U17–U20. The `eq_differs_only_*` probes show that comparison uses URL, policy,
+  main document URL, method, headers, attribution, cookie handling, access flags,
+  HTTP/3 assumption and DNS flags. It ignores body, timeout, service type, cookie
+  partition and pipelining. Only URL and policy affect the hash in those probes.
+  Header order and name case are ignored and header value case matters
+  (`eq_header_order`, `eq_header_name_case`, `eq_header_value_case`).
+  Nil and empty headers are equivalent (`eq_empty_headers_vs_none`). Mutable
+  and immutable references compare equal (`eq_ns_vs_mut_both_directions`).
+- U21–U24. Bridging creates independent values and the structure bridges to a mutable
+  reference (`bridge_struct_to_ns_class`, `bridge_struct_change_after_bridge`,
+  `bridge_ns_mut_change_after_bridge`). Copies of immutable references keep identity
+  and copies of mutable references are independent and mutable
+  (`copy_ns_identity`, `copy_mut_class`). Mutable copies are independent
+  (`mutableCopy_independent`). AnyHashable represents the reference as the structure
+  (`bridge_anyhashable_base`).
+- U25–U27. The structure uses its URL description or `url: nil`
+  (`description_struct`, `description_struct_nil_url`). Reference descriptions
+  contain the class, address and URL (`description_ns_masked`,
+  `description_ns_debug_masked`, `description_ns_mut_masked`). The mirror has struct
+  style and eleven children in O4 order through cookie handling, omitting pipelining
+  (`mirror_display_style`, `mirror_labels`, `mirror_child_values_default`).
+- U28–U30. The `coding_round_trip_*` probes preserve tested properties except
+  pipelining. The relative URL reads back absolute and empty data remains present.
+  The `coding_decoded_class_of_*` probes preserve mutability. The wrong-root string
+  returns nil without throwing (`coding_root_is_string`). The nonsecure probe
+  archives successfully and records nil for method and equality
+  (`coding_nonsecure_round_trip`).
+- U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
+  and mutable copies of either subclass produce base mutable references
+  (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
 
 ## Not probed
 
-No item has a golden yet. The probe author writes at least one probe for each U and Q item, plus
-the compile probes for every `api-docs` entry of the area, except `httpBodyStream`, the
-`URL:` spellings and `bind(to:)` (Scope).
+- U8. The case-conflict dictionary probes have no golden. Assign
+  `["X-A": "1", "x-a": "2"]` and record the dictionary and both lookups. The
+  implementation processes dictionary entries in sorted key order.
+- Assign a relative URL with a base to an existing mutable reference and record its
+  relative string and base URL. The reference probes supply this input at initialization.
+- Stream behavior and the old `URL:` initializer spellings remain open (Scope).
+- Archive exchange with the simulator and the reason for the nonsecure decode outcome
+  remain open. Record the archive keys and distinguish a nil decode from a thrown error.

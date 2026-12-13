@@ -64,3 +64,4 @@ Foundation/NSSortDescriptor
 Foundation/HTTPCookie
 Foundation/SortDescriptor
 Foundation/Bundle
+Foundation/URLRequest

@@ -1,318 +1,206 @@
 // SPDX-License-Identifier: Apache-2.0
-// The members of NSURLRequest and NSMutableURLRequest beside the heads in NSURLRequest.h, and the
-// three nested enumerations, declared from https://developer.apple.com/documentation/foundation/nsurlrequest,
-// https://developer.apple.com/documentation/foundation/nsmutableurlrequest and their member pages
-// (docs/spec/Foundation/URLRequest.md, "Declarations"). The raw values of the enumerations are
-// open (Q1 to Q3 of the memo). httpBodyStream is not declared: the target has no InputStream.
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 extension NSURLRequest {
-    public convenience init(url: URL) {
-        nashiUnimplemented("NSURLRequest.init(url:)")
-    }
+    internal var requestStorage: RequestStorage { __nashiRequestState() as! RequestStorage }
+    internal var requestState: RequestState { requestStorage.value }
 
-    public convenience init(url: URL, cachePolicy: NSURLRequest.CachePolicy, timeoutInterval: TimeInterval) {
-        nashiUnimplemented("NSURLRequest.init(url:cachePolicy:timeoutInterval:)")
-    }
+    @objc open var url: URL? { requestState.url }
 
-    @objc open var url: URL? {
-        nashiUnimplemented("NSURLRequest.url")
-    }
+    @objc open var cachePolicy: NSURLRequest.CachePolicy { requestState.cachePolicy }
 
-    @objc open var cachePolicy: NSURLRequest.CachePolicy {
-        nashiUnimplemented("NSURLRequest.cachePolicy")
-    }
+    @objc open var timeoutInterval: TimeInterval { requestState.timeoutInterval }
 
-    @objc open var timeoutInterval: TimeInterval {
-        nashiUnimplemented("NSURLRequest.timeoutInterval")
-    }
+    @objc open var mainDocumentURL: URL? { requestState.mainDocumentURL }
 
-    @objc open var mainDocumentURL: URL? {
-        nashiUnimplemented("NSURLRequest.mainDocumentURL")
-    }
+    @objc open var networkServiceType: NSURLRequest.NetworkServiceType { requestState.networkServiceType }
 
-    @objc open var networkServiceType: NSURLRequest.NetworkServiceType {
-        nashiUnimplemented("NSURLRequest.networkServiceType")
-    }
+    @objc open var allowsCellularAccess: Bool { requestState.allowsCellularAccess }
 
-    @objc open var allowsCellularAccess: Bool {
-        nashiUnimplemented("NSURLRequest.allowsCellularAccess")
-    }
+    @objc open var allowsExpensiveNetworkAccess: Bool { requestState.allowsExpensiveNetworkAccess }
 
-    @objc open var allowsExpensiveNetworkAccess: Bool {
-        nashiUnimplemented("NSURLRequest.allowsExpensiveNetworkAccess")
-    }
-
-    @objc open var allowsConstrainedNetworkAccess: Bool {
-        nashiUnimplemented("NSURLRequest.allowsConstrainedNetworkAccess")
-    }
+    @objc open var allowsConstrainedNetworkAccess: Bool { requestState.allowsConstrainedNetworkAccess }
 
     @available(iOS 26.1, macOS 26.1, *)
-    @objc open var allowsUltraConstrainedNetworkAccess: Bool {
-        nashiUnimplemented("NSURLRequest.allowsUltraConstrainedNetworkAccess")
-    }
+    @objc open var allowsUltraConstrainedNetworkAccess: Bool { requestState.allowsUltraConstrainedNetworkAccess }
 
-    @objc open var assumesHTTP3Capable: Bool {
-        nashiUnimplemented("NSURLRequest.assumesHTTP3Capable")
-    }
+    @objc open var assumesHTTP3Capable: Bool { requestState.assumesHTTP3Capable }
 
-    @objc open var requiresDNSSECValidation: Bool {
-        nashiUnimplemented("NSURLRequest.requiresDNSSECValidation")
-    }
+    @objc open var requiresDNSSECValidation: Bool { requestState.requiresDNSSECValidation }
 
-    @objc open var allowsPersistentDNS: Bool {
-        nashiUnimplemented("NSURLRequest.allowsPersistentDNS")
-    }
+    @objc open var allowsPersistentDNS: Bool { requestState.allowsPersistentDNS }
 
-    @objc open var cookiePartitionIdentifier: String? {
-        nashiUnimplemented("NSURLRequest.cookiePartitionIdentifier")
-    }
+    @objc open var cookiePartitionIdentifier: String? { requestState.cookiePartitionIdentifier }
 
-    @objc open var attribution: NSURLRequest.Attribution {
-        nashiUnimplemented("NSURLRequest.attribution")
-    }
+    @objc open var attribution: NSURLRequest.Attribution { requestState.attribution }
 
-    @objc open var allHTTPHeaderFields: [String : String]? {
-        nashiUnimplemented("NSURLRequest.allHTTPHeaderFields")
-    }
+    @objc open var allHTTPHeaderFields: [String : String]? { requestState.allHTTPHeaderFields }
 
-    @objc open var httpBody: Data? {
-        nashiUnimplemented("NSURLRequest.httpBody")
-    }
+    @objc open var httpBody: Data? { requestState.httpBody }
 
-    @objc open var httpShouldHandleCookies: Bool {
-        nashiUnimplemented("NSURLRequest.httpShouldHandleCookies")
-    }
+    @objc open var httpShouldHandleCookies: Bool { requestState.httpShouldHandleCookies }
 
     @available(*, deprecated, message: "HTTP/1.1 pipelining; HTTP/2 and later ignore it")
-    @objc open var httpShouldUsePipelining: Bool {
-        nashiUnimplemented("NSURLRequest.httpShouldUsePipelining")
-    }
+    @objc open var httpShouldUsePipelining: Bool { requestState.httpShouldUsePipelining }
 
     @objc open func value(forHTTPHeaderField field: String) -> String? {
-        nashiUnimplemented("NSURLRequest.value(forHTTPHeaderField:)")
-    }
-}
-
-extension NSURLRequest: NSSecureCoding {
-    @objc public class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSURLRequest.supportsSecureCoding")
-    }
-
-    @objc open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSURLRequest.encode(with:)")
+        requestState.value(for: field)
     }
 }
 
 extension NSMutableURLRequest: @unchecked Sendable {
     @objc open override var url: URL? {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.url")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.url")
-        }
+        get { super.url }
+        set { requestStorage.value.url = newValue }
     }
 
     @objc open override var cachePolicy: NSURLRequest.CachePolicy {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.cachePolicy")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.cachePolicy")
-        }
+        get { super.cachePolicy }
+        set { requestStorage.value.cachePolicy = newValue }
     }
 
     @objc open override var timeoutInterval: TimeInterval {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.timeoutInterval")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.timeoutInterval")
-        }
+        get { super.timeoutInterval }
+        set { requestStorage.value.timeoutInterval = newValue }
     }
 
     @objc open override var mainDocumentURL: URL? {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.mainDocumentURL")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.mainDocumentURL")
-        }
+        get { super.mainDocumentURL }
+        set { requestStorage.value.mainDocumentURL = newValue }
     }
 
     @objc open override var networkServiceType: NSURLRequest.NetworkServiceType {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.networkServiceType")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.networkServiceType")
-        }
+        get { super.networkServiceType }
+        set { requestStorage.value.networkServiceType = newValue }
     }
 
     @objc open override var allowsCellularAccess: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allowsCellularAccess")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allowsCellularAccess")
-        }
+        get { super.allowsCellularAccess }
+        set { requestStorage.value.allowsCellularAccess = newValue }
     }
 
     @objc open override var allowsExpensiveNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allowsExpensiveNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allowsExpensiveNetworkAccess")
-        }
+        get { super.allowsExpensiveNetworkAccess }
+        set { requestStorage.value.allowsExpensiveNetworkAccess = newValue }
     }
 
     @objc open override var allowsConstrainedNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allowsConstrainedNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allowsConstrainedNetworkAccess")
-        }
+        get { super.allowsConstrainedNetworkAccess }
+        set { requestStorage.value.allowsConstrainedNetworkAccess = newValue }
     }
 
     @available(iOS 26.1, macOS 26.1, *)
     @objc open override var allowsUltraConstrainedNetworkAccess: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allowsUltraConstrainedNetworkAccess")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allowsUltraConstrainedNetworkAccess")
-        }
+        get { super.allowsUltraConstrainedNetworkAccess }
+        set { requestStorage.value.allowsUltraConstrainedNetworkAccess = newValue }
     }
 
     @objc open override var assumesHTTP3Capable: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.assumesHTTP3Capable")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.assumesHTTP3Capable")
-        }
+        get { super.assumesHTTP3Capable }
+        set { requestStorage.value.assumesHTTP3Capable = newValue }
     }
 
     @objc open override var requiresDNSSECValidation: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.requiresDNSSECValidation")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.requiresDNSSECValidation")
-        }
+        get { super.requiresDNSSECValidation }
+        set { requestStorage.value.requiresDNSSECValidation = newValue }
     }
 
     @objc open override var allowsPersistentDNS: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allowsPersistentDNS")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allowsPersistentDNS")
-        }
+        get { super.allowsPersistentDNS }
+        set { requestStorage.value.allowsPersistentDNS = newValue }
     }
 
     @objc open override var cookiePartitionIdentifier: String? {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.cookiePartitionIdentifier")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.cookiePartitionIdentifier")
-        }
+        get { super.cookiePartitionIdentifier }
+        set { requestStorage.value.cookiePartitionIdentifier = newValue }
     }
 
     @objc open override var attribution: NSURLRequest.Attribution {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.attribution")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.attribution")
-        }
+        get { super.attribution }
+        set { requestStorage.value.attribution = newValue }
     }
 
     @objc open override var allHTTPHeaderFields: [String : String]? {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.allHTTPHeaderFields")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.allHTTPHeaderFields")
-        }
+        get { super.allHTTPHeaderFields }
+        set { requestStorage.value.mergeHeaders(newValue) }
     }
 
     @objc open override var httpBody: Data? {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.httpBody")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.httpBody")
-        }
+        get { super.httpBody }
+        set { requestStorage.value.setBody(newValue) }
     }
 
     @objc open override var httpShouldHandleCookies: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.httpShouldHandleCookies")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.httpShouldHandleCookies")
-        }
+        get { super.httpShouldHandleCookies }
+        set { requestStorage.value.httpShouldHandleCookies = newValue }
     }
 
     @available(*, deprecated, message: "HTTP/1.1 pipelining; HTTP/2 and later ignore it")
     @objc open override var httpShouldUsePipelining: Bool {
-        get {
-            nashiUnimplemented("NSMutableURLRequest.httpShouldUsePipelining")
-        }
-        set {
-            nashiUnimplemented("NSMutableURLRequest.httpShouldUsePipelining")
-        }
+        get { super.httpShouldUsePipelining }
+        set { requestStorage.value.httpShouldUsePipelining = newValue }
     }
 
     @objc open func setValue(_ value: String?, forHTTPHeaderField field: String) {
-        nashiUnimplemented("NSMutableURLRequest.setValue(_:forHTTPHeaderField:)")
+        requestStorage.value.setHeader(value, for: field)
     }
 
     @objc open func addValue(_ value: String, forHTTPHeaderField field: String) {
-        nashiUnimplemented("NSMutableURLRequest.addValue(_:forHTTPHeaderField:)")
+        requestStorage.value.addHeader(value, for: field)
     }
 }
 
 @available(*, deprecated, message: "use a URLRequest variable")
 public typealias MutableURLRequest = NSMutableURLRequest
 
-extension NSURLRequest {
-    @objc public enum CachePolicy: UInt, Sendable, BitwiseCopyable {
-        case useProtocolCachePolicy
-        case reloadIgnoringLocalCacheData
-        case reloadIgnoringLocalAndRemoteCacheData
-        case returnCacheDataElseLoad
-        case returnCacheDataDontLoad
-        case reloadRevalidatingCacheData
+extension NSURLRequest.CachePolicy {
+    public static var reloadIgnoringCacheData: Self { .reloadIgnoringLocalCacheData }
+}
 
-        public static var reloadIgnoringCacheData: NSURLRequest.CachePolicy {
-            nashiUnimplemented("NSURLRequest.CachePolicy.reloadIgnoringCacheData")
-        }
+extension NSURLRequest: _HasCustomAnyHashableRepresentation {
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(URLRequest(state: requestState))
     }
+}
 
-    @objc public enum NetworkServiceType: UInt, Sendable, BitwiseCopyable {
-        case `default`
-        @available(*, deprecated, message: "use voice")
-        case voip
-        case video
-        case background
-        case voice
-        case responsiveData
-        case avStreaming
-        case responsiveAV
-        case callSignaling
-    }
+@_cdecl("_NashiCreateRequestState")
+internal func createRequestState(_ url: AnyObject, _ policy: UInt, _ timeout: Double) -> AnyObject {
+    RequestStorage(RequestState(url: url as? URL, cachePolicy: NSURLRequest.CachePolicy(rawValue: policy)!, timeoutInterval: timeout))
+}
 
-    @objc public enum Attribution: UInt, Sendable, BitwiseCopyable {
-        case developer
-        case user
-    }
+@_cdecl("_NashiCopyRequestState")
+internal func copyRequestState(_ request: NSURLRequest) -> AnyObject {
+    RequestStorage(request.requestState)
+}
+
+@_cdecl("_NashiRequestMethod")
+internal func requestMethod(_ request: NSURLRequest) -> NSString {
+    request.requestState.httpMethod as NSString
+}
+
+@_cdecl("_NashiSetRequestMethod")
+internal func setRequestMethod(_ request: NSURLRequest, _ method: NSString?) {
+    request.requestStorage.value.httpMethod = (method as String?).map { $0.uppercased() } ?? "GET"
+}
+
+@_cdecl("_NashiRequestsMatch")
+internal func requestsMatch(_ lhs: NSURLRequest, _ rhs: NSURLRequest) -> Bool {
+    lhs.requestState.matches(rhs.requestState)
+}
+
+@_cdecl("_NashiRequestHash")
+internal func requestHash(_ request: NSURLRequest) -> UInt {
+    var hasher = Hasher()
+    request.requestState.hash(into: &hasher)
+    return UInt(bitPattern: hasher.finalize())
+}
+
+@_cdecl("_NashiRequestDescription")
+internal func requestDescription(_ request: NSURLRequest) -> NSString {
+    let name = NSStringFromClass(type(of: request))
+    let address = UInt(bitPattern: Unmanaged.passUnretained(request).toOpaque())
+    let url = request.url?.description ?? "(null)"
+    return "<\(name): 0x\(String(address, radix: 16))> { URL: \(url) }" as NSString
 }
