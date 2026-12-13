@@ -1990,6 +1990,8 @@ These cases lack direct observations. The inputs that would settle them are name
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
   multiplicity of 2³² + 1 in binary and XML.
+  No further probe is added: every read above 2²⁸ exceeded the one-second
+  budget (R19), so the limit cannot be bounded within a probe and stays open.
   Establishing the simulator limit needs a bounded read at the largest
   accepted count and the next integer. A single-field read at 2³² would
   distinguish the target choice from an unsigned 32-bit limit.
