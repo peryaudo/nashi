@@ -928,3 +928,12 @@ on those writes. Neither path changes the item's mode (FileManager U34–U35).
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
 `Sources/_FoundationCShims/include/filemanager_shims.h`.
+
+### `file-manager-persistent-creation-date`
+
+Supersedes the process-local override. Store the creation date in the inode's
+xattr and retry denied access for owned items with temporary owner permissions
+on the pinned inode (FileManager U34–U35). Restore the original mode after the retry.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
+`Sources/_FoundationCShims/include/filemanager_shims.h`.

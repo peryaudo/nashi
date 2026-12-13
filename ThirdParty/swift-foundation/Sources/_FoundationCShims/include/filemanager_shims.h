@@ -67,11 +67,11 @@ typedef struct {
     uint32_t birth_nanoseconds;
 } _FileManagerMetadata;
 
-static inline _FileManagerMetadata _filemanager_shims_metadata_with_flags(const char *path, int flags) {
+static inline _FileManagerMetadata _filemanager_shims_metadata(const char *path) {
     _FileManagerMetadata result = {0};
 #if defined(SYS_statx)
     struct statx info = {0};
-    if (syscall(SYS_statx, AT_FDCWD, path, flags, STATX_BTIME, &info) == 0) {
+    if (syscall(SYS_statx, AT_FDCWD, path, AT_SYMLINK_NOFOLLOW, STATX_BTIME, &info) == 0) {
         result.immutable = (info.stx_attributes & STATX_ATTR_IMMUTABLE) != 0;
         result.append_only = (info.stx_attributes & STATX_ATTR_APPEND) != 0;
         result.has_birth_time = (info.stx_mask & STATX_BTIME) != 0;
@@ -82,13 +82,6 @@ static inline _FileManagerMetadata _filemanager_shims_metadata_with_flags(const 
     return result;
 }
 
-static inline _FileManagerMetadata _filemanager_shims_metadata(const char *path) {
-    return _filemanager_shims_metadata_with_flags(path, AT_SYMLINK_NOFOLLOW);
-}
-
-static inline _FileManagerMetadata _filemanager_shims_followed_metadata(const char *path) {
-    return _filemanager_shims_metadata_with_flags(path, 0);
-}
 #endif
 
 #if TARGET_OS_BSD

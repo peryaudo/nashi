@@ -66,7 +66,7 @@ extension FileManager {
             shouldDescend = current.hint == .isDirectory && !current.postOrder
                 && !options.contains(.skipsSubdirectoryDescendants)
             if shouldDescend && options.contains(.skipsPackageDescendants) {
-                shouldDescend = !url.hasSystemPackageExtension
+                shouldDescend = !url.isPackageDirectory
             }
             guard returnsURLs else { return current.path }
             if options.contains(.producesRelativePathURLs) {
@@ -154,22 +154,13 @@ extension URL {
         guard isFileURL, keys.contains(.isPackageKey) else { return URLResourceValues() }
         let attributes = try FileManager.default.attributesOfItem(atPath: path)
         let isDirectory = attributes[.type] as? String == FileAttributeType.typeDirectory.rawValue
-        return URLResourceValues(isPackage: isDirectory && hasSystemPackageExtension)
+        return URLResourceValues(isPackage: isDirectory && isPackageDirectory)
     }
 
-    fileprivate var hasSystemPackageExtension: Bool {
-        Self.systemPackageExtensions.contains(pathExtension.lowercased())
+    fileprivate var isPackageDirectory: Bool {
+        guard !pathExtension.isEmpty else { return false }
+        nashiUnimplemented("URLResourceValues.isPackage")
     }
-
-    // Sampled iOS 26.2 package extensions. The system registry remains incomplete.
-    private static let systemPackageExtensions: Set<String> = [
-        "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs", "gbproj",
-        "imovielibrary", "kext", "key", "key-tef", "kth", "lpdf", "mdimporter", "menu",
-        "mlpackage", "mpkg", "nmbtemplate", "numbers", "numbers-tef", "pages", "pages-tef", "photoslibrary",
-        "pkg", "pkpass", "plugin", "ppp", "prefpane", "pvt", "qlgenerator", "rtfd", "saver",
-        "scptd", "service", "slidesaver", "systemextension", "template", "theater", "wdgt", "webplugin",
-        "xpc",
-    ]
 }
 
 extension URLResourceKey: _ObjectiveCBridgeable {

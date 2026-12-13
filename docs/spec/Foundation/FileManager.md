@@ -259,11 +259,11 @@ add declarations through its `Info.plist` in either form of B24.
 `enumerator_url_package_metadata` records that adding `Contents/Info.plist`
 does not make a directory with an unknown extension a package.
 
-System package classification is incomplete. The target currently retains
-the sampled classification from U20 and U27 for conformance with the
-existing public probes. Those observations do not establish an exhaustive
-registry. App declarations still lack target bundle metadata and oracle
-coverage.
+The target applies the directory and extension prerequisites. For a directory
+with an extension, both entry points report an unimplemented operation.
+Classification needs a system type registry and access to the running app's
+declarations. U20 and U27 sample the registry, and the target has no app
+bundle metadata.
 
 ## Unspecified: confirm with a probe
 
@@ -378,10 +378,8 @@ Errors
 Packages
 - U27. Does `isPackage` of a directory agree with the enumerator's skipping, extension by
   extension? See `resource_values_package_suffixes` and `resource_values_is_package_key`.
-  `resource_values_package_suffixes_further` asks `isPackage` for further candidate extensions;
-  each `true` it records belongs in the registry of "Package classification".
-  `resource_values_package_suffixes_other` and `resource_values_package_suffixes_rest` sample
-  more in the same way.
+  `resource_values_package_suffixes_further`, `resource_values_package_suffixes_other`
+  and `resource_values_package_suffixes_rest` sample additional candidate extensions.
 - U28. `resourceValues(forKeys:)` of a missing item: error (domain, code, underlying) or `nil`?
   With an empty key set: is `isPackage` `nil`? Of a symbolic link: does the name of the link or of
   the target decide? See `resource_values_missing_item`, `resource_values_empty_key_set` and
@@ -564,8 +562,8 @@ URL resource keys as strings
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
 
-- U27. `resource_values_package_suffixes` records true for 30 package extensions in the
-  registry, and false for `framework`, `xcodeproj`, `txt` and
+- U27. `resource_values_package_suffixes` records true for 30 tested package extensions
+  and false for `framework`, `xcodeproj`, `txt` and
   `app.bak`. These classifications agree with the enumeration goldens for the shared inputs.
   `resource_values_package_suffixes_further` records true for `key-tef`, `numbers-tef`, `pkpass`
   and `slidesaver`, and false for every other extension it tests.
@@ -634,10 +632,9 @@ URL resource keys as strings
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
-  The Linux target keeps permission-denied writes on owned items in a
-  process-local store keyed by filesystem identity and birth time. Reads
-  consult this store without changing permissions. Filesystems without birth
-  time cannot use this fallback.
+  The Linux target stores the date in a user xattr. On access denial for an
+  owned item, it pins the inode, temporarily grants the needed owner permission
+  for the retry, and restores the mode. A failed write or restoration throws.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -676,17 +673,19 @@ URL resource keys as strings
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Creation-date persistence after a permission-denied xattr write. The U34
-  and U35 probes read back in the writing process. Settled by: set a date
-  on a mode-`0o444` or mode-`0o000` file, then have a fresh process read
-  it in the same container. The target's fallback lasts for the writing
-  process only. No probe of this area can do that: `Process` exists on macOS and Mac
+- Creation-date persistence across processes. The U34 and U35 probes read
+  back in the writing process. Settled by: set a date on a mode-`0o444`
+  or mode-`0o000` file, then have a fresh process read it in the same
+  container. No probe of this area can do that: `Process` exists on macOS and Mac
   Catalyst but not on iOS (https://developer.apple.com/documentation/foundation/process),
   and a write in one probe read back in another would make the record depend on run order
   and on state the host left behind (R67). A birth-time read through `stat` does not stand in
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
   build of the same probe source does not have. It therefore needs an oracle host that
   relaunches between the write and the read. Until then, persistence on iOS is unverified.
+- Creation-date readback after removing read permissions. Settled by:
+  set a date on a writable file, change the mode to `0o000`, and record
+  the date and mode returned by `attributesOfItem(atPath:)`.
 - System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. The list of system-declared types
   (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
@@ -746,8 +745,8 @@ The next supplied flow run reported `Foundation/FileManager: public 246/255 PASS
 After the resource-value goldens were recorded, the supplied target run reported
 `Foundation/FileManager: public 247/264 PASS (9 FAIL, 8 TRAP)`.
 
-The target now has the package resource declarations and shares the system package
-registry between URL resource reads and package-skipping enumeration. The supplied
+That revision added the package resource declarations and shared a sampled
+extension table between URL resource reads and package-skipping enumeration. The supplied
 `make conform FILTER=Foundation/FileManager` run exited 0 and reported
 `Foundation/FileManager: public 264/264 PASS` against the Nashi target build.
 
@@ -790,3 +789,8 @@ target verdict.
 After the creation-date permission fallback changes, another
 `make conform FILTER=Foundation/FileManager` run through `harness/long-run`
 ended with `exit=killed` before the judge printed a verdict.
+
+The review removed the sampled extension table and restored persistent
+creation-date writes with permission-aware readback. The worker's `make build`
+run through `harness/long-run` ended with `exit=killed` before producing a build
+result or a target verdict.
