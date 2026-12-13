@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_ProgressManager",
   "records": [
     {
-      "key": "introducedVersionReached",
+      "key": "parentFraction",
       "kind": "value",
-      "value": false
+      "value": 0.4
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "535e75f1b8433851fecda1aca36883fe7fac24294bd4212e193acbd8ade88669"
+  "source_sha256": "dfe7d5fc788c8bb11e8fbaa4ad056e3a6ab98780c5f8ddbe9791a15a87787d99"
 }

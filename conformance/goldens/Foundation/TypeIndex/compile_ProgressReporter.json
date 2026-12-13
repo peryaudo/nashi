@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_ProgressReporter",
   "records": [
     {
-      "key": "introducedVersionReached",
+      "key": "fraction",
       "kind": "value",
-      "value": false
+      "value": 0.25
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "94ec9f49ff3e3aa45311913b790e5cce3dcf9ccb50dd56f373a9eed52d86f1d9"
+  "source_sha256": "e82d30f9465dff6e9acaf55b14db406918694efc112f505519a5a3e87da7a048"
 }

@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_ProgressReporter_previous",
   "records": [
     {
-      "key": "previousMajorReached",
+      "key": "fractionWhenDone",
       "kind": "value",
-      "value": true
+      "value": 1.0
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ea8772d4e54e81d08a49398d243ea72cc2cdbffb95cc7c52bc241810448bb797"
+  "source_sha256": "679a33b3ecf869115a825a513febc3cf942d5c4e1a7deb186444064f5a10a286"
 }

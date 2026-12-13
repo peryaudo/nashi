@@ -2,12 +2,12 @@
   "probe": "Foundation/TypeIndex/compile_Subprogress",
   "records": [
     {
-      "key": "introducedVersionReached",
+      "key": "isIndeterminate",
       "kind": "value",
-      "value": false
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7242ab13fd801940fedbe64f5b1af2c4fbccc3bd22d919c6e90db71d5b24e864"
+  "source_sha256": "c5c584915cb8d4e2fcf4c8ee75bf64f7d422bb5259e83de853964f3d7644badd"
 }
