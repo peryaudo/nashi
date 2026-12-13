@@ -50,16 +50,10 @@ and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies.
 
-At `e786da02e`, the harness reported `state=exited` and `exit=killed` for
-both `make conform FILTER=Foundation/NSCoding` and `make build`. The
-conformance attempt produced no probe count. A fresh conformance run at
-`dc4affda7` also exited with `exit=killed` after printing the `tools/conform`
-invocation, before reporting a probe count. A retry at `ac1d49043` also
-reported `state=exited` and `exit=killed` after printing only the
-`tools/conform` invocation. The retry at `79d88d0f8` had the same outcome.
-At `7d3714c74`, fresh runs of `make conform FILTER=Foundation/NSCoding` and
-`make build` each reported `state=exited` and `exit=killed` after printing
-their tool invocation. The conformance run produced no probe count.
+At `56c694375`, fresh runs of `make conform FILTER=Foundation/NSCoding` and
+`make build` through `harness/long-run` each reported `state=exited` and
+`exit=killed` after printing their tool invocation. The conformance run
+produced no probe count.
 The last reported public pass count remains 597/597 from the earlier target run.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
