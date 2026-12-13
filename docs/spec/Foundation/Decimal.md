@@ -368,15 +368,11 @@ Probe identifiers below are relative to `Foundation/Decimal`.
 
 ## Not probed
 
-- Round zero and NaN at scale −1 and −127 in each named mode and record the
-  exponent. The target preserves their original representation at these scales.
 - AnyHashable uses the stored Decimal for decimal number objects. Compare
   wrappers of NSDecimalNumber, NSNumber and Decimal for 1.25 and for two adjacent
   decimal values beyond binary64 precision to settle cross-type canonicalization.
 - The unconditional bridge with a nil source follows OSS and returns zero.
   Call `Decimal._unconditionallyBridgeFromObjectiveC(nil)` to verify the fields.
-- The extreme negative power `pow(Decimal(1), Int.min)` and the same power
-  with base −1 would settle the result at the minimum representable exponent argument.
 
 ## Construction and matching in the probes
 
@@ -389,7 +385,17 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   −32768 and −100000, for ±1, a large value and both finite extremes, into a nonzero
   destination (`nsdecimalround_scale_minus_127`, `…_minus_128`, `…_minus_165`, `…_minus_166`,
   `…_minus_200`, `…_minus_32768`, `…_minus_100000`; U5). Zero and NaN are asked at −100000
-  (`nsdecimalround_scale_minus_100000_zero_nan`; see E2, E3 and E4).
+  (`nsdecimalround_scale_minus_100000_zero_nan`; see E2, E3 and E4) and, with their exponents,
+  at −1, −127, −128, −166 and −200 (`nsdecimalround_scale_zero_nan_exponents`; the inputs are
+  zero, a zero parsed as `0.000` and NaN, so that keeping the input's exponent and replacing it
+  come out differently).
+- `pow` with the exponent `Int.min`, which has no positive counterpart, is asked for the bases
+  1 and −1, each in a probe of its own (`pow_int_min_base_one`, `pow_int_min_base_minus_one`;
+  U14).
+- How a user's `switch` over the two enumerations compiles is asked with every named case,
+  once with no default and once with `@unknown default`
+  (`compile_enum_RoundingMode_switch_no_default`, `…_switch_unknown_default`,
+  `compile_enum_CalculationError_switch_no_default`, `…_switch_unknown_default`; U12, U13).
 - The modes with raw values 4, 5 and `UInt.max` stand next to the four named ones on inputs
   that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
   `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
