@@ -566,8 +566,12 @@ Packages
   a directory and a missing target in both the URL enumerator and the shallow URL directory
   listing. The enumerator does not visit descendants through the directory link.
   `enumerator_url_appledouble_fifo` records `._`-prefixed FIFOs with and without a companion
-  in both APIs. Both omit the tested prefixed regular file. The shallow listing of links
-  and FIFOs contradicts the blanket prefix exclusion in B13.
+  in both APIs. Both omit the tested prefixed regular file.
+  `enumerator_url_appledouble_sockets` records prefixed Unix domain sockets with and
+  without a companion at the root and a prefixed socket with a companion in a subdirectory.
+  The URL enumerator includes all three, and shallow listings include each socket when
+  listing its containing directory. The shallow listings of links, FIFOs and sockets
+  contradict the blanket prefix exclusion in B13.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -667,3 +671,7 @@ Both failures came from the shallow URL listing omitting the links and FIFOs rec
 After the shallow URL listing was corrected to preserve those entries, the supplied flow run
 of `make conform FILTER=Foundation/FileManager` exited 0 and reported
 `Foundation/FileManager: public 271/271 PASS` against the Nashi target build.
+
+With `enumerator_url_appledouble_sockets` and its oracle golden added, the supplied flow
+run of `make conform FILTER=Foundation/FileManager` exited 0 and reported
+`Foundation/FileManager: public 272/272 PASS` against the Nashi target build.
