@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/units_mass_centigrams_convert",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": "4024000000000001"
+    },
+    {
+      "key": "symbol",
+      "kind": "value",
+      "value": "mg"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1edcd94bb61b12655a3b119f1b490a41044e4cbd93b75e70da1a8416fcb72b80"
+}
