@@ -1,0 +1,188 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_round_coarse",
+  "records": [
+    {
+      "key": "-140_7_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_7_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_7_up",
+      "kind": "value",
+      "value": "100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-140_7_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-3.5_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-3.5_down",
+      "kind": "value",
+      "value": "-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-140_-3.5_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-3.5_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-2e127_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-2e127_down",
+      "kind": "value",
+      "value": "-100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "key": "-140_-2e127_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-140_-2e127_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_7_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_7_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_7_up",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-172_7_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-3.5_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-3.5_down",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-172_-3.5_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-3.5_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-2e127_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-2e127_down",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-172_-2e127_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-172_-2e127_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_7_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_7_down",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_7_up",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-1000_7_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-3.5_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-3.5_down",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-1000_-3.5_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-3.5_bankers",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-2e127_plain",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-2e127_down",
+      "kind": "value",
+      "value": "-9"
+    },
+    {
+      "key": "-1000_-2e127_up",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "-1000_-2e127_bankers",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89133a6a4ce5009f8f862136d8aa16ca57fa0ac9916b233904805295386d4961"
+}
