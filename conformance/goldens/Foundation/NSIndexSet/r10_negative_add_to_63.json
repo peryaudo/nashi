@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/NSIndexSet/r10_negative_add_to_63",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [58, 6]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d50a4c5bbd353bfd9a6e406c20ed4e6aa072dc1cd584e24b1880236eb5afc97"
+}
