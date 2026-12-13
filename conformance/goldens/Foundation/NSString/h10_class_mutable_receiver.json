@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h10_class_mutable_receiver",
+  "records": [
+    {
+      "key": "isMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed0e5573b54bccd3d8cc28190857404cce723d86ec23799053fa73e829f77b81"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h3_closed_cluster_h",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 2, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a43fa2454aacf1d2db241813553d664fd18a351a949edf3a90ba1b71e4ed141"
+}

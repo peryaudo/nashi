@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h12_beyond_ascii",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [233, 55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e014e814476097c5312c48452bfc1f936bf8d45c4fd642ba272ba64fa53f6b93"
+}

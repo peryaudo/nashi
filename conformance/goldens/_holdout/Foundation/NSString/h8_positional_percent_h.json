@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h8_positional_percent_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "%m k l%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "773a37844411195190284d7bf899bf9422aae62e6668cf26408daae3d173ba02"
+}

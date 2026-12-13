@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h9_agrees_nsstring_argument",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [101, 769]
+    },
+    {
+      "key": "formatted",
+      "kind": "value",
+      "value": [101, 769]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bd529e8a9081e407ba87db7eb25c9f5057ab058d0de954f9324c8aaddfb6dad"
+}

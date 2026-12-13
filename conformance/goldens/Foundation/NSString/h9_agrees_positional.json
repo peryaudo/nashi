@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h9_agrees_positional",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "q-p 100%"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a75ab96f1156c8254acf71992ba7714358d8094bca858990045293d0afa4aeef"
+}

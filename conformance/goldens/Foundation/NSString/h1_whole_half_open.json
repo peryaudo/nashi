@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/h1_whole_half_open",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [false, 0, 0],
+        [false, 0, 3],
+        [false, 0, 3],
+        [false, 0, 4],
+        [false, 0, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ba0dfc8eaacd2390a3eb9cf19f67259fa3c75a0abc0416e84900d64ed26d3a"
+}

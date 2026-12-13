@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h2_half_open_emoji",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08a82be76d8840907a34d5ed132f5df6bead6994bdd811a93ffb4f31911a190"
+}

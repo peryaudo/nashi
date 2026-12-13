@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h6_round_trip",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7120498acddff39ad8a0b9082797a8f27d754134ed6084da193ad42f9fd37131"
+}

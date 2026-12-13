@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h5_upper_inside_pair",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7657f8ee46bd607472fb5bde94aaec5d245816ce35fc90a7bfd672b7a60a6d2d"
+}

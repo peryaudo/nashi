@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h3_upper_inside_cluster",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43c7ac804adf7dea618d20a3d3d7555df6cd3fbc69b0ae2f26f36f9ac802b481"
+}

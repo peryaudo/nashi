@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h11_extra_argument",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [97, 98, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b257c9c4898a540f482a3a84589b5bfda15a8aa8232069692fd04cb096b9e50a"
+}

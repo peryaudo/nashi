@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h11_empty_format",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33a8ce2ca06c5507d7046835d1584db0d022c7a78b7faf67bd5587013baf52d3"
+}

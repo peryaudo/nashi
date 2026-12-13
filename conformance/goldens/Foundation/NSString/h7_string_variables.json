@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h7_string_variables",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "tea with milk"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "969a89250964acbf41208eb35ec8d0732201955887b09f998e12e22101533f87"
+}

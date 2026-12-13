@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h2_partial_up_to",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7b124eba311ccedabb49d8de11e4befe155be75c95a3849c176dd63fc5300a5"
+}

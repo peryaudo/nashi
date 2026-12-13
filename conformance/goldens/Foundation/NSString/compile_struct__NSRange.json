@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_struct__NSRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "186eebf7c1307be5875b13677baa2b53facbd9d283f99d0f5db4b4329f7df55e"
+}

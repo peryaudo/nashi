@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_range_init_region_in",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3102734e98f4c6250faf76eeb290311b2a1d9e4e78ea5ae6281a0bce76f799da"
+}

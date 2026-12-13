@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_typealias_NSRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6b3be5d0ca900c9d726d0a0c58f29fd5c0201443bb000280ddccd6dd2fe96ff"
+}

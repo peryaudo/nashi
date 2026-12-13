@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h2_closed_emoji",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [false, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb58bb72410d0d4b42b13da59d57b7e8b8fcb96216806aeb3707893b48ca0f99"
+}

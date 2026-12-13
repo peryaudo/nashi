@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h6_substring_with",
+  "records": [
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [55357, 56832]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36fe6219d690df30264719994f06697e3befcbdd6dd523138f93451be78aa19b"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "Foundation/NSString/h1_whole_partial_from",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [false, 0, 0],
+        [false, 0, 3],
+        [false, 0, 3],
+        [false, 0, 4],
+        [false, 0, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d25e97ba3009f1705878402ba145e50532aed25861f1ef4199e19eb51054c88a"
+}

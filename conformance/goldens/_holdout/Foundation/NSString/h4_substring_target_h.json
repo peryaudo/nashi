@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h4_substring_target_h",
+  "records": [
+    {
+      "key": "inSubstring",
+      "kind": "value",
+      "value": [false, 0, 4]
+    },
+    {
+      "key": "inString",
+      "kind": "value",
+      "value": [false, 8, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da48a712eeb4703ffc35a205ed171d94e9efb81b2d6591376a953d8b414760a6"
+}

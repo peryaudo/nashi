@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/compile_localizedStringWithFormat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa47e92927c06973c6063914261af3606e08bc4e6934bead5d3c3ba78635d09d"
+}

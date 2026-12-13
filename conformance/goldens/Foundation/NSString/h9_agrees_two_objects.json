@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h9_agrees_two_objects",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "left and right"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea44e60e05634787441aedfeff2d2034d51c7e0522e893dc292c23ff3246a70f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h7_two_objects",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "a and b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e9287ecadc760cdcd8573b847f6de9a5bd42c260c235d80a176195976a4149"
+}

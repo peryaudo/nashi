@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h7_three_objects_h",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": "[one|two|]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f42eb73199361ea8372c188d26303eecd03bf93710f140d5fe59704668e14c"
+}
