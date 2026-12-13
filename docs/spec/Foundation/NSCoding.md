@@ -1469,7 +1469,7 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   `NSDate` results preserve the exact reference-date interval.
 - With `allowsKeyedCoding` false, `y18_set_unkeyed_short_precondition` records a
   one-member set conforming to `NSCoding` and an empty log before coding.
-  `y18_set_unkeyed_short_array` records `encodeValue i` then `encode(_:) NSTaggedPointerString`
+  `y18_set_unkeyed_short_array` records `encodeValue i` then `encode(_:) NSString a` (the logged object is an `NSString` with value `a`)
   for an array containing the same string. See Y18(d) under “Ended the process” for
   the unkeyed set runs that ended before returning a log.
 
@@ -1593,7 +1593,7 @@ inputs; the probes named take the place of the one that ended.
   `y18_set_unkeyed_short_precondition` records that flag, a one-member set conforming
   to `NSCoding` and an empty log before coding. With the flag also false,
   `y18_set_unkeyed_short_array` encodes an array containing the same string and logs
-  `encodeValue i` followed by `encode(_:) NSTaggedPointerString`. Neither shorter
+  `encodeValue i` followed by `encode(_:) NSString a` (the logged object is an `NSString` with value `a`). Neither shorter
   probe establishes a precondition on a particular set method.
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
