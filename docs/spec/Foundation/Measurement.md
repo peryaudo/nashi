@@ -633,8 +633,7 @@ Conformances
 - `unit_coder_specifier_table` records the archive specifier for every predefined unit in
   this area. The custom length has a specifier of −1.0, and the plain unit has no specifier key.
 - `unit_coder_dimension_round_trip` reads both the custom length and Fahrenheit as equal
-  units with identical converter bits. The custom length retains its runtime class. Fahrenheit
-  comes back with a different runtime class.
+  units with identical converter bits. The custom length retains its runtime class.
 - `unit_coder_predefined` reads a grams root as a distinct, equal unit and reads the kilometers
   root with only `Unit` allowed, yielding the symbol `km`. With only `NSMeasurement` allowed,
   `nsmeasurement_coder_classes` reads measurements containing a plain unit (`pts`) and a
@@ -724,10 +723,10 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
   `ofClasses: [Unit.self]`: throws, nil or reads, and the class read
   (`unit_secure_subclass_read`); a secure archive of `Unit` inside an `NSArray` read with
   `[NSArray.self, Unit.self]` (`unit_secure_in_array`).
-- U3 The runtime class of each predefined unit after a secure round trip: whether `type(of:)` of
-  the original and of the unit read is the declared unit class, and whether the two are the same
-  (`units_coder_class_length`, `units_coder_class_mass`, `units_coder_class_duration`,
-  `units_coder_class_temperature`).
+- U3 Every predefined length, mass, duration and temperature unit has a runtime class distinct
+  from its declared class. Secure archiving and unarchiving returns an instance whose runtime
+  class is the declared class, so the two runtime classes differ (`units_coder_class_length`,
+  `units_coder_class_mass`, `units_coder_class_duration`, `units_coder_class_temperature`).
 - U5 Secure archives of unit subclasses under an explicit archive name, given by
   `setClassName(_:for:)` on the archiver and `setClass(_:forClassName:)` on the unarchiver (an
   `@objc` name does not build on Linux). Errors of writing and reading, the symbol and the class
