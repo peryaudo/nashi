@@ -531,9 +531,11 @@ All probe names in this section are under `Foundation/Locale`.
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
   The target imports an open C enum for `Locale.LanguageDirection`, which
   `NSLocale.LanguageDirection` also exposes.
-- `compile_switch_NSLocale_LanguageDirection` asks whether a `switch` over the five
-  named cases with no `default` builds in the Swift 6 mode. It has no oracle answer
-  yet: a golden means it builds; otherwise the oracle's build diagnostic answers it.
+- A `switch` over the five named cases with no `default` does not build in the Swift 6
+  mode: the oracle's compiler reported that `NSLocale.LanguageDirection` may have
+  additional unknown values and asked for `@unknown default` (oracle compile diagnostic
+  for `compile_switch_NSLocale_LanguageDirection` without that case). The type is
+  therefore a non-frozen enum. The probe now switches with `@unknown default`.
 - U19. `component_identifier_storage` records the input spelling for all nine
   component types, including the empty string. `component_case_equality` records
   equality across case changes for each type and equal hashes for the four types
@@ -645,9 +647,9 @@ All probe names in this section are under `Foundation/Locale`.
   ASCII identifiers at 155 and 156 bytes would settle those boundaries.
 - The exhaustive switch diagnostic for the five direction cases in the Swift 5
   language mode: the oracle builds every probe in the Swift 6 mode only, and a golden
-  holds no warning. Building the source of
-  `compile_switch_NSLocale_LanguageDirection` in the Swift 5 mode on the oracle host
-  would settle it.
+  holds no warning. Building a `switch` over
+  the five named cases with no `default` in the Swift 5 mode on the oracle host would
+  settle it.
 - Interpolation of unnamed raw values outside 5 and 6.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
