@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_sheva_macRoman",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [142, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7791020d5049eed004efe29a8762b2505cef16c53c6526790479329df076820"
+}

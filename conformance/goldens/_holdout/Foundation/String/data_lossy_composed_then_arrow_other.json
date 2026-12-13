@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_arrow_other",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [107, 228, 63, 109]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e82ba18b3d321fd17a4299fc59fdf18a66351429eefc7e1e2ded85b4c24ffd4"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_overline_windows1252",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac84de89a9df815ed992e51ce1459ba53c7e41fd9a4ea288a604d551139fd2af"
+}

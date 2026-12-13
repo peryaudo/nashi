@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_overline_macRoman",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [142, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [142, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d34c5c901d72691124462480c87fef6695c442de6cbf472bccaba96611920f0a"
+}

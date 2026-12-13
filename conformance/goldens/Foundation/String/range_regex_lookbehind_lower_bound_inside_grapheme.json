@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_lower_bound_inside_grapheme",
+  "records": [
+    {
+      "key": "nil fromFirstMark afterBase",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil fromFirstMark notAfterBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromSecondMark afterFirstMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil fromSecondMark notAfterFirstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromFirstMark afterBase",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US fromFirstMark notAfterBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark afterFirstMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US fromSecondMark notAfterFirstMark",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14dff9ce5417bd139549e290d9bf893801553d145bae2935b04b899770db5ed2"
+}

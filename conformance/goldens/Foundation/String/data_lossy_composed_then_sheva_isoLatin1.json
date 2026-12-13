@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_sheva_isoLatin1",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "127601aca4db9ba7a1a973e5167fd5c8971027c9a3d47fcbee0ca392b3451f1c"
+}

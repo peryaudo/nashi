@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_sheva_windows1252",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd4c20840ac963df7a8efb87e3149cb672eb77b67fe92439eb2152d2d29d9e0"
+}

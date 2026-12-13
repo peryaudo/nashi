@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_lower_bound_inside_grapheme_other",
+  "records": [
+    {
+      "key": "nil first positive",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil first negative",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil second positive",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil second negative",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR first positive",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR first negative",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR second positive",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "tr_TR second negative",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c18024c6941f6f646bc16d005cdf1d770a9c212597dcfe7cc9ab667deadf0a2"
+}

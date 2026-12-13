@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_composed_then_overline_isoLatin1",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "substring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericString",
+      "kind": "value",
+      "value": [233, 63, 120]
+    },
+    {
+      "key": "genericSubstring",
+      "kind": "value",
+      "value": [233, 63, 120]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa20affcb8103fb33b0856d631b7d56941fbc1a3385fc0e1109c4eadce05d42f"
+}
