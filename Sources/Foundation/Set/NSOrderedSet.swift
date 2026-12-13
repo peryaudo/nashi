@@ -75,9 +75,9 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
         super.init()
     }
 
-    fileprivate init(members: OrderedMembers) {
+    fileprivate convenience init(members: OrderedMembers) {
+        self.init()
         self.members = members
-        super.init()
     }
 
     public init(objects: UnsafePointer<AnyObject>?, count cnt: Int) {
@@ -326,8 +326,23 @@ private func orderedDescription(_ members: NSArray, _ locale: AnyObject?, _ leve
 
 @objc(NSMutableOrderedSet)
 open class NSMutableOrderedSet: NSOrderedSet {
-    public convenience init(capacity numItems: Int) {
-        self.init(members: OrderedMembers(capacity: numItems))
+    // D4. Subclasses can delegate directly to either empty initializer.
+    public override init() {
+        super.init()
+    }
+
+    public init(capacity numItems: Int) {
+        super.init()
+        members = OrderedMembers(capacity: numItems)
+    }
+
+    public override convenience init(objects: UnsafePointer<AnyObject>?, count cnt: Int) {
+        self.init(capacity: cnt)
+        add(objects, count: cnt)
+    }
+
+    public required init?(coder: NSCoder) {
+        nashiUnimplemented("NSMutableOrderedSet.init(coder:)")
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {

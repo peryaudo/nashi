@@ -65,6 +65,18 @@ final class Copied: NSObject, NSCopying {
 final class Bare: NSSet {}
 final class BareMutable: NSMutableSet {}
 
+// NSOrderedSet.md D4. A designated initializer can call super.init(capacity:).
+final class OrderedLiteral: NSMutableOrderedSet {
+    required init(arrayLiteral elements: Any...) {
+        super.init(capacity: elements.count)
+        addObjects(from: elements)
+    }
+
+    required init?(coder: NSCoder) {
+        super.init(coder: coder)
+    }
+}
+
 struct Point: Hashable {
     let x: Int
 }
@@ -93,6 +105,11 @@ if CommandLine.arguments.count > 1 {
     }
     print("returned from", CommandLine.arguments[1])
     exit(0)
+}
+
+do {
+    let ordered: OrderedLiteral = ["b", "a", "b"]
+    check(strings(ordered.array) == ["b", "a"], "a subclass can initialize an ordered set with capacity")
 }
 
 // A2, A3: the order of the members is that of the buckets of the table.

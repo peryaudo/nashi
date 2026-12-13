@@ -292,7 +292,9 @@ themselves are the probe author's stage.
   options, or `nil` for no formatting; the indent level is a number of four-space steps [OSm].
 - D31. The elements are described in order, first to last. A string element is used as it is; an
   element that has `description(withLocale:indent:)` is described by it, otherwise one that has
-  `description(withLocale:)` by that, and otherwise by its `description` [OSm].
+  `description(withLocale:)` by that, and otherwise by its `description` [OSm]. The simulator
+  adds quotes around the string `a b` in `t1_description_immutable_nested` and around the empty
+  string in `t5_empty_string_member`. It renders U+00E9 as `"\U00e9"` in `t5_non_ascii_member`.
 
 ### Changing a mutable set
 
