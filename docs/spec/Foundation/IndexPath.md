@@ -247,6 +247,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   the inferred 13-bit boundary (8191, 8192, 8193) at each position. On a longer path or a path
   with a negative or large index, vary interior and endpoint indexes independently to check
   the inferred endpoint contributions. Compare equal base and subclass instances.
+  Probes added: `ns_hash_boundary_13_bit`, `ns_hash_interior_long_paths` (answers pending the
+  oracle); a holdout probe covers other positions. Still open: reference descriptions,
+  identity sharing beyond U22, unkeyed coding (C8), malformed archives (C11), two-node range
+  replacement (C9) and subclass delegation to the pointer initializer (C12).
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
   to determine where sharing stops.
@@ -256,7 +260,8 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   These cases extend the range replacement coverage of U8.
 - C10. Repeat the subclass archive cases with secure coding required. Test a subclass that
   overrides `init(coder:)` and a custom keyed coder to determine where the inherited decode
-  rejection applies.
+  rejection applies. Probe added: `ns_subclass_archive_secure_coding` (plain subclass and
+  one overriding `init(coder:)`, secure coding required; answers pending the oracle).
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
   for each. Archive a negative singleton to check the signed scalar representation.
