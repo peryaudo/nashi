@@ -83,15 +83,48 @@ for the page `https://developer.apple.com/documentation/<path>`).
   `compiled` = true). These goldens show that the names resolve; they record nothing about which
   type they resolve to.
 
+## Unspecified: confirm with a probe
+
+The pages [FPub] and [FOO] say only that each name is an alias of Combine's type. Each item names
+the inputs and the answers a probe tells apart; where a public golden answers it, the answer is
+under "Answers from the public goldens".
+
+- U1. Identity of the targets. With only `import Foundation`, record `String(describing:)` and
+  `String(reflecting:)` of `Published<Int>.self`, `Published<String>.Publisher.self` and
+  `(any ObservableObject).self`; the module shown is `Combine`, `Foundation`, or another
+  spelling. With both imports, record `Foundation.Published<Int>.self == Combine.Published<Int>.self`
+  and `ObjectIdentifier` equality of the two metatypes (true or false), and the same for
+  `ObservableObject` and for the nested `Publisher`.
+- U2. Behavior through the Foundation names, only `import Foundation`:
+  `final class Model: ObservableObject { @Published var value = 20 }`, a sink on `$value` that
+  appends each value, a sink on `objectWillChange` that appends `value` read in the closure; set
+  `value = 25`, then `value = 25` again; record both arrays after each set. The pages give
+  `[20, 25]` and `[20]` after the first set; after the second, `[20, 25, 25]` or `[20, 25]`, and
+  `[20, 25]` or `[20]` (does an equal value publish again).
+- U3. With only `import Foundation`, does `ObservableObjectPublisher` resolve (the comparison
+  `Model.ObjectWillChangePublisher.self == ObservableObjectPublisher.self` builds or is not in
+  scope); with both imports, is the comparison true or false.
+- U4. With only `import Foundation`, does each of `AnyCancellable`, `Just`, `PassthroughSubject`,
+  `Publisher`, `ObservableObjectPublisher`, `Set<AnyCancellable>` resolve (builds or not in
+  scope). The answer decides between re-exporting Combine from Foundation and declaring only the
+  two aliases.
+- U5. With only `import Foundation`, can `sink(receiveValue:)`, `assign(to:)` and `map` be called
+  on `$value`: builds or not.
+- U6. With both `Foundation` and `Combine` imported, do the unqualified `@Published` and
+  `ObservableObject` build, or are they rejected as ambiguous.
+- U7. Does `@Foundation.Published var v = 0` build with only `import Foundation`.
+
 ## Names that need import Combine
 
 The oracle's first run of this area (result `001797185761803-dc420f90`, probe sources of commit
 aeb8e16b5) did not build seven probes that imported only `Foundation`, each with a "cannot find
 ... in scope" error for the name: `AnyCancellable` (also inside `Set<AnyCancellable>`), `Just`,
 `PassthroughSubject`, `Publisher`, and `ObservableObjectPublisher` (also in the comparison of U3).
-This answers the Foundation-only half of U3 and U4: those names are not visible, so Foundation
-does not re-export Combine and Nashi declares only the two aliases. A build failure leaves no
-golden; the seven probes now import `Combine` too and record what each name denotes.
+This is an oracle run's result, not a golden: a build failure leaves no golden, so the
+Foundation-only half of U3 and U4 rests on that run (cited by its result id) and is listed again
+under "Not probed". Read so, those names are not visible, Foundation does not re-export Combine,
+and Nashi declares only the two aliases. The seven probes now import `Combine` too and record
+what each name denotes.
 
 For U5, the probes of an area are compiled as one module, so the `compile_member_*` goldens
 alone do not say what a lone file finds; "U5 in a file that imports only Foundation" answers that.
@@ -166,3 +199,10 @@ and `map` on the projected publisher of an `@Published` property.
 - Member lookup with the `MemberImportVisibility` feature enabled. The oracle compiles in Swift 6
   language mode without it (`oracle/OracleHost/run.py`, `swiftc`), and the answer to U5 above
   does not extend to it.
+- The Foundation-only half of U3 and U4 as a golden. Inputs: each of the seven names above in a
+  file that imports only `Foundation`; answers: builds or not in scope. No golden can record the
+  failure, so this stays with the result id `001797185761803-dc420f90` until the harness records
+  compile failures.
+- U5 in a lone file that imports only `Foundation` (no other file of the module importing `UIKit`
+  or `Combine`): `sink`, `assign(to:)` and `map` on `$value`, builds or not. The section above
+  derives "builds" from [SE0444]; no golden records it.
