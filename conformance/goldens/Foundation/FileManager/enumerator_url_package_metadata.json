@@ -2,27 +2,12 @@
   "probe": "Foundation/FileManager/enumerator_url_package_metadata",
   "records": [
     {
-      "key": "isPackage_plainmeta",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "descends_plainmeta",
       "kind": "value",
       "value": true
     },
     {
-      "key": "isPackage_plainempty",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "descends_plainempty",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "isPackage_bare.app",
       "kind": "value",
       "value": true
     },
@@ -32,17 +17,7 @@
       "value": false
     },
     {
-      "key": "isPackage_meta.app",
-      "kind": "value",
-      "value": true
-    },
-    {
       "key": "descends_meta.app",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "isPackage_meta.txt",
       "kind": "value",
       "value": false
     },
@@ -52,19 +27,9 @@
       "value": true
     },
     {
-      "key": "isPackage_novel.zzqpkg",
-      "kind": "value",
-      "value": false
-    },
-    {
       "key": "descends_novel.zzqpkg",
       "kind": "value",
       "value": true
-    },
-    {
-      "key": "isPackage_novelmeta.zzqpkg",
-      "kind": "value",
-      "value": false
     },
     {
       "key": "descends_novelmeta.zzqpkg",
@@ -74,5 +39,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "383cb6b8274cbe9e59ddcee6f16802a1af13ec9a0d6073de81e93c75055e0981"
+  "source_sha256": "41365d5aef58d8ce2eb59715e69dbb785426f3ceec15e82ea01a217b196d8ada"
 }
