@@ -103,7 +103,9 @@ the constants. See the oracle answers below for the cases exercised.
   `NSObject` extension because `NSMutableOrderedSet` is a Swift class here.
 - O11 uses the `NSDecimalNumber` class described in `NumberFormatter.md` [DN].
   The type check in `o11_sum` requires the public class. KVC passes the computed
-  Decimal to its internal designated initializer in `Number/NSDecimalNumber.swift`.
+  Decimal to the internal convenience initializer `NSDecimalNumber(decimal:)`,
+  which retains the decimal and initializes the underlying `NSNumber` with
+  its double conversion.
 - Nashi lacks `NSException`. The default hooks in U1 and T5 report the unimplemented
   member by name. An unsupported operator or missing required right path reports
   `NSObject.value(forKeyPath:)`. These are Nashi diagnostics.
