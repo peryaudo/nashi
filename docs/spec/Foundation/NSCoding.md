@@ -1851,6 +1851,10 @@ These cases lack direct observations. The inputs that would settle them are name
   probe may not use absolute paths (`nashi-probe-author.md` R20). They would be settled by a probe
   that writes to and reads from a file in a temporary directory, recording only the results, and by
   `unarchiveObject(withFile:)` of a path where no file is (`nil` by D27).
+  Nashi writes the archive atomically and returns `false` if encoding or writing fails.
+  The reader returns `nil` if the file cannot be read and delegates readable data to
+  `unarchiveObject(with:)`. To distinguish file errors from archive errors, also try
+  writing to a path with a missing parent and reading a file containing non-archive data.
 - Y2, D28. Read back the flag after the assignment in Y10b and decode an object
   without secure coding support. Repeat the assignment after explicitly setting
   the flag to true and separately after reading a field with the secure default.
