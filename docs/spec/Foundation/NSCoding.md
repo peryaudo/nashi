@@ -1050,7 +1050,9 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   (`s11_c_default_decode`): an object or `nil` and the error tells whether the assignment took
   effect. Set to `true` and read back (`s11_d_set_true`), then to `false`
   (`s11_e_true_then_false`). Read a keyed integer and read the flag (`s11_f_read_flag`), then set
-  it to `false` (`s11_g_read_then_false`). On a reader from `init(forReadingWith:)`, set `true`
+  it to `false` (see “Ended the process”) or assign `true` again (`s11_i_read_then_true`). On a
+  reader from `init(forReadingWith:)`, read a keyed integer and set it to `true`
+  (`s11_j_with_read_then_true`). On a reader from `init(forReadingWith:)`, set `true`
   and then `false` (`s11_h_with_true_then_false`; `s6_set_secure` is one step short). Each
   assignment or decode may raise (D28) and end the process.
 
@@ -1769,6 +1771,15 @@ inputs; the probes named take the place of the one that ended.
   No initializer log establishes which read was attempted. Nashi keeps the
   keyed reads of Y18 for set initializers, so a coder without those overrides
   reaches the abstract primitive (D4–D5).
+- S11. Setting `requiresSecureCoding` to `false` on an `NSKeyedUnarchiver` from
+  `init(forReadingFrom:)` after `decodeInteger(forKey:)` of an archived `Int`. Observed: the
+  host ended with `NSInvalidUnarchiveOperationException`, reason "-[NSKeyedUnarchiver
+  setRequiresSecureCoding:]: unarchiver has started; cannot change secure coding state" (the
+  discarded `s11_g_read_then_false`). Precondition: the receiver has not started decoding when
+  its secure coding state is changed. Bounded by `s11_f_read_flag` (one step short),
+  `s11_a_false_fresh_flag` and `s11_e_true_then_false` (the same assignment before any read),
+  `s11_i_read_then_true` (the unchanged value after a read) and `s11_j_with_read_then_true`
+  (the other initializer and direction).
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
@@ -1878,9 +1889,10 @@ These cases lack direct observations. The inputs that would settle them are name
 
 - Y19 limit: no new probe. A multiplicity between 2^28 and 2^60 exceeds the one-second budget
   (R19) on the oracle, so the largest accepted value stays open.
-- Y2, D28. The flag transitions are item S11. Until the oracle answers them, Nashi lets the
-  caller disable the initial default and applies D28 after an explicit requirement or the first
-  secure field lookup.
+- Y2, D28. The flag transitions are item S11. Before any decode the goldens let the caller
+  disable the initial default, also after assigning `true` (`s11_a_false_fresh_flag`,
+  `s11_b_false_fresh_decode`, `s11_e_true_then_false`, `s11_h_with_true_then_false`); after a
+  keyed read, disabling it ends the process (see “Ended the process”).
 - Y2. The documented exceptions (D15, D25, D27): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, a secure archiver asked
   to encode an object of a class that does not adopt `NSSecureCoding` with `encode(_:forKey:)`, a

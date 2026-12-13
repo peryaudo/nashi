@@ -9,3 +9,14 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 - `y19_d_counted_other` (multiplicity of one million): public `y19_d_counted_int32_max`, `y19_d_counted_uint32_max` and the other `y19_d_counted_*` probes.
 - `y18_f_set_unkeyed_init_only_other` (member "b"): public `y18_f_set_unkeyed_init_only`, `y18_f_mutable_set_unkeyed_init_only`, `y18_f_counted_set_unkeyed_init_only`.
 - every other `*_other` holdout probe: the public probe of the same name without the `_other` suffix.
+
+## Ended the process
+
+- `s11_g_read_then_false_other` (discarded): on an `NSKeyedUnarchiver` from
+  `init(forReadingFrom:)`, `decodeObject(of: NSString.self, forKey:)` of the archived string "s",
+  then `requiresSecureCoding = false`. The host ended with
+  `NSInvalidUnarchiveOperationException` (unarchiver has started; cannot change secure coding
+  state; result 001797180497428-69ba7a34). Precondition: the receiver has not started decoding
+  when its secure coding state is changed. No holdout probe observes the ending itself; one step
+  short and the nearest inputs are covered by `s11_i_read_then_true_other` (public
+  `s11_i_read_then_true`).
