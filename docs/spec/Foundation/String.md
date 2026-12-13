@@ -319,6 +319,14 @@ Each item is followed by the public probes that record it.
   for the invalid pattern `(`. `replacing_regex` replaces each digit run, and
   `replacing_regex_case_insensitive` replaces all three case variants.
   `replacing_regex_anchored` replaces the initial run only and preserves `-aaa` intact.
+- `replacing_regex_lookbehind` replaces only the first `b` in `ab cb` for `(?<=a)b`,
+  yielding `aX cb`. The supplied range anchors `^a` on the last two letters of `baa`
+  and `a$` on the first two of `aab` in `replacing_regex_range_caret` (`bXa`) and
+  `replacing_regex_range_dollar` (`aXb`).
+- With `(a)` matching `a`, `replacing_regex_template_two_digit_group` records `a0` for
+  `$10` and `replacing_regex_template_absent_group` records `[]` for `[$2]`.
+  `replacing_regex_template_backslash_dollar` records literal `$1` for `\$1`, and
+  `replacing_regex_template_backslash_letter` records `n\` for `\n\\`.
 - Whether `$0` and backslashes in the replacement are literal without `regularExpression`:
   `replacing_template_literal_without_regex`.
 - Canonical equivalence against `literal`, and a target equal to the base of a combining
@@ -508,14 +516,10 @@ A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may 
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
 
-- The target's `StringProtocol` replacement uses Swift Regex with Unicode scalar matching.
-  ICU-specific syntax such as `(?<=a)b` and template edge cases need comparison.
-  Try `(a)` with `$10`, `$2` and `\$1`. The target limits the capture number's width
-  to that of the largest group index, substitutes empty text for absent groups and
-  uses backslash to quote the next character. Public probes `replacing_regex_lookbehind`,
-  `replacing_regex_template_{two_digit_group,absent_group,backslash_dollar,backslash_letter}` and
-  `replacing_regex_range_{caret,dollar}` ask these on the oracle; the choices are unverified until their goldens exist. Try `^a` on the final two letters of
-  `baa` to check anchoring to the supplied range.
+- For `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`, `caseInsensitive`
+  and `anchored` together. Try `a+` on `aa á ａ a+` with `regularExpression` and each of
+  `backwards`, `literal`, `diacriticInsensitive`, `widthInsensitive`, `numeric` and
+  `forcedOrdering` separately. Nashi leaves these latter combinations unimplemented.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.

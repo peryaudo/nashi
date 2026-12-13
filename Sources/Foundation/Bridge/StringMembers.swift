@@ -23,7 +23,8 @@ extension StringProtocol {
     public func replacingOccurrences<Target, Replacement>(of target: Target, with replacement: Replacement, options: String.CompareOptions = [],
                                                           range searchRange: Range<Self.Index>? = nil) -> String where Target: StringProtocol, Replacement: StringProtocol {
         let range = searchRange ?? startIndex..<endIndex
-        if options.contains(.regularExpression) {
+        if options.contains(.regularExpression),
+           options.isSubset(of: [.regularExpression, .caseInsensitive, .anchored]) {
             let replaced = replacingMatches(in: String(self[range]), of: String(target),
                                             with: String(replacement), options: options)
             return String(self[..<range.lowerBound]) + replaced + self[range.upperBound...]
