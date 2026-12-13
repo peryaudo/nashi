@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/BlockClasses/n12_heap_storage_capture",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "allocated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classObjectAllocated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005e77cd1c7dff3cf0a2b079c4c4e7ba096cc010662a4c7b7538f5363824abab"
+}

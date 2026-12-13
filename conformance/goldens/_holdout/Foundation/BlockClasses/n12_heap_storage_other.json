@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/BlockClasses/n12_heap_storage_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "allocated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "classObjectAllocated",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 21
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "740f326600f4f39d2e9ae8cb2243388f36721d5fdb00870775bcc821974aca02"
+}
