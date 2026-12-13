@@ -2404,8 +2404,11 @@ fi
         self.assertEqual(git(self.root, "status", "--porcelain"), "")
 
     def test_plan_during_planner_inbox_rewrite_survives(self):
-        for request in ("first", "second", "pending"):
-            self.dispatcher.add_inbox({"request": request})
+        pending_arrival = 1000
+        new_arrival = 2000
+        with patch.object(self.dispatcher.time, "time", return_value=pending_arrival):
+            for request in ("first", "second", "pending"):
+                self.dispatcher.add_inbox({"request": request})
         planner = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
         write(planner / "exit", "0")
         write(planner / "out", "done")
@@ -2435,13 +2438,15 @@ fi
             self.assertTrue(snapshot_ready.wait(5), "planner did not read the inbox")
             try:
                 with patch.object(fcntl, "flock", plan_lock), patch.object(sys, "argv", ["dispatch", "plan", "new"]), \
-                        redirect_stdout(io.StringIO()):
+                        patch.object(self.dispatcher.time, "time", return_value=new_arrival), redirect_stdout(io.StringIO()):
                     self.assertEqual(self.dispatcher.main(), 0)
             finally:
                 resume.set()
             self.assertTrue(recording.result(timeout=5))
-        self.assertEqual([(line["n"], line["request"]) for line in self.loop.inbox()],
-                         [(3, "pending"), (4, "new")])
+        self.assertEqual(self.loop.inbox(), [
+            {"n": 3, "request": "pending", "arrived": pending_arrival},
+            {"n": 4, "request": "new", "arrived": new_arrival},
+        ])
 
     def test_landed_run_is_retired_on_the_tick_after_a_refusal(self):
         result = self.flow("fix", ARGS)
