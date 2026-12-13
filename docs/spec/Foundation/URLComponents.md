@@ -67,8 +67,8 @@ public golden records is under "Not probed".
   has them without a declaration, so `api-docs` carries no entry for them.
 - M4 also covers the reference types `NSURLComponents` and `NSURLQueryItem`, their initializers
   `init()` and `init(name:value:)` respectively, copying, the query item's `name` and `value`,
-  and conversions to and from the structures (T1). The other `NSURLComponents` members have
-  compile and behavior probes (U31, A31 and T4). Coding for
+  and conversions to and from the structures (T1). A31 records coverage of the additional
+  `NSURLComponents` members in T4. The `URL:` initializer spelling remains open (N15). Coding for
   `NSURLQueryItem` remains out of scope (`membersTranscribed: false`).
 - `URL` itself is the area `Foundation/URL`. Probes here use `URL(string:)`,
   `URL(string:relativeTo:)`, `absoluteString`, `relativeString`, `relativePath`, and `baseURL` only
@@ -871,8 +871,10 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   The conformances are checked by `compile_URLComponents_conformances`
   and `compile_URLQueryItem_conformances`, and `ReferenceType` by the two `…_reference_type`
   probes, which need `NSURLComponents` and `NSURLQueryItem` to exist as types.
-- Behavior probes: at least three per symbol (a plain case, a boundary, an interaction with
-  another member or with `URL`, `JSONEncoder`, `Set`), plus the probes of U1–U21.
+- The behavior probe plan calls for at least three per symbol (a plain case, a boundary,
+  an interaction with another member or with `URL`, `JSONEncoder`, `Set`), plus the probes
+  of U1–U21. For T4, A31 groups the 24 public `NSURLComponents_members_*` probes by
+  the questions they answer. Several check multiple getters or ranges together.
 - About one probe in five is in the holdout tree, spread over every symbol group above; compile
   probes are all public.
 - Every item of "Unspecified" is also covered from the holdout set with other inputs than the
@@ -912,8 +914,8 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   The three discarded probes under "Ended the process" are outside this count.
 - After the integer port identity change, `make conform FILTER=Foundation/URLComponents`
   reported `Foundation/URLComponents: public 391/391 PASS` on the Nashi target.
-  The 20 additional probes cover component getters and ranges, valid assignments,
-  port conversions and identity, and URL construction and resolution (A31).
+  The 20 additional probes comprise 19 behavior probes and one compile probe (A31).
+  The latter exercises a second use of `url:` (N15).
 
 ## On the target (M4)
 
@@ -1027,7 +1029,9 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
   `url_password_unescaped_colon` and `url_password_escaped_colon` of this area judge that change
   in public probes (A29). Listing `Foundation/URL` belongs to that area's own item.
 - T4. The initializers and properties of `NSURLComponents` ([D-ref-members]) are transcribed
-  into `api-docs` (32 entries, 31 compile probes). The extension in
+  into `api-docs`. The 32 entries reference 31 distinct compile probes. The additional
+  compile probe in A31 (e) brings the public total for these members to 32.
+  The extension in
   `Sources/Foundation/URLComponents/NSURLComponentsMembers.swift` implements them on the
   concrete class (U31, A31, N15). The concrete object protects its value with a mutex
   [OSS-objc]. Reads, copies and bridges take snapshots. Setters update one field under
