@@ -42,6 +42,10 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
       - `y19_b_dict_fewer_keys` and `y19_b_dict_more_keys` gave the generic 4864 description in place of the object and key counts.
       - `y19_c_counted_duplicate_member` returned `nil` where the simulator returned a set. `y19_c_counted_int_max` returned a value where the simulator threw error 4864.
       - `y19_c_counted_negative_distinct`, `y19_c_counted_zero` and `y19_c_counted_negative` gave 4865 (missing data) instead of 4864 with the counted-set diagnostics in the memo.
+  - 2026-12-13 `Foundation/NSCoding` is listed on the target. With the
+    optimized Foundation build and the public ProbeHost results,
+    `tools/conform --filter Foundation/NSCoding --results .build/coding-opt/results --no-write`
+    reported `public 553/553 PASS`, including Y16–Y19 and the new unit specifiers.
 - 2026-12-08 `Foundation/PropertyList` (baseline; 697 public and 177 holdout probe files, goldens of item commit e8c400a3c): 248 public probes are FAIL or TRAP on Linux against the toolchain's Foundation, by the first letter of the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23, x 1 (`compile` the stream writer, the two obsolete methods, `NSPropertyListErrorMinimum` and `NSPropertyListErrorMaximum`, the `BitwiseCopyable` conformances; 133 differ from the golden only in the error's `localizedDescription`). The target run in `Foundation/PropertyListListing` below resolves these baseline failures.
 - 2026-12-12 `Foundation/ValueClasses` (listed on the target).
   `harness/limited make conform FILTER=Foundation/ValueClasses` reported

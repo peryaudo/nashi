@@ -373,6 +373,27 @@ expectError(4864) { try NSKeyedUnarchiver.unarchivedArrayOfObjects(ofClass: NSNu
 let measurement = try roundTrip(NSMeasurement(doubleValue: 7.5, unit: UnitLength.meters))
 check(measurement.unit.symbol == "m" && measurement.unit !== UnitLength.meters && measurement.doubleValue == 7.5)
 
+// Y10. Re-encoding a decoded unit preserves its identifier independently of its symbol.
+func checkSpecifier(_ unit: Unit, _ expected: Int) throws {
+    let writer = NSKeyedArchiver(requiringSecureCoding: true)
+    unit.encode(with: writer)
+    let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+    check(reader.containsValue(forKey: "NS.specifier"))
+    check(reader.decodeInteger(forKey: "NS.specifier") == expected && reader.error == nil)
+}
+try checkSpecifier(measurement.unit, 1280)
+try checkSpecifier(roundTrip(UnitLength(symbol: "m", converter: UnitConverterLinear(coefficient: 1))), -1)
+let energy = try roundTrip(UnitEnergy.joules)
+check(energy == UnitEnergy.baseUnit() && energy.symbol == "J")
+try checkSpecifier(energy, 3074)
+let oldUnit = NSKeyedArchiver(requiringSecureCoding: true)
+oldUnit.encode("km", forKey: "NS.symbol")
+oldUnit.encode(UnitConverterLinear(coefficient: 1000), forKey: "NS.converter")
+let oldReader = try NSKeyedUnarchiver(forReadingFrom: oldUnit.encodedData)
+guard let decodedUnit = UnitLength(coder: oldReader) else { fatalError("missing unit") }
+check(decodedUnit == UnitLength.kilometers && oldReader.error == nil)
+try checkSpecifier(decodedUnit, -1)
+
 let direct = NSKeyedArchiver(requiringSecureCoding: true)
 NSNumber(value: UInt64.max).encode(with: direct)
 NSString(string: "sample").encode(with: direct)

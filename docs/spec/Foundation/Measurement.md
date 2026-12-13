@@ -61,6 +61,24 @@ superclass. The members are listed under "The units" below; their compile probes
 `api-docs` names under `compileProbe`, and their own behavior probes are specified under
 "Members of the unit classes" at the end of this memo.
 
+Eight more `Dimension` subclasses each supply one read-only class property
+for [NSCoding Y10](NSCoding.md). The class and property entries in
+`api-docs/Foundation.json` cite the Apple pages linked below. The
+`compile_class_unit<name>` and `compile_unit<name>_<member>` probes check
+the superclass and the property's type. The Y10 archives give the Objective-C
+names, symbols, linear converters and specifiers.
+
+| Class | Property |
+|---|---|
+| [UnitAngle](https://developer.apple.com/documentation/foundation/unitangle) | [degrees](https://developer.apple.com/documentation/foundation/unitangle/degrees) |
+| [UnitArea](https://developer.apple.com/documentation/foundation/unitarea) | [squareMeters](https://developer.apple.com/documentation/foundation/unitarea/squaremeters) |
+| [UnitEnergy](https://developer.apple.com/documentation/foundation/unitenergy) | [joules](https://developer.apple.com/documentation/foundation/unitenergy/joules) |
+| [UnitFrequency](https://developer.apple.com/documentation/foundation/unitfrequency) | [hertz](https://developer.apple.com/documentation/foundation/unitfrequency/hertz) |
+| [UnitPower](https://developer.apple.com/documentation/foundation/unitpower) | [watts](https://developer.apple.com/documentation/foundation/unitpower/watts) |
+| [UnitPressure](https://developer.apple.com/documentation/foundation/unitpressure) | [newtonsPerMetersSquared](https://developer.apple.com/documentation/foundation/unitpressure/newtonspermeterssquared) |
+| [UnitSpeed](https://developer.apple.com/documentation/foundation/unitspeed) | [metersPerSecond](https://developer.apple.com/documentation/foundation/unitspeed/meterspersecond) |
+| [UnitVolume](https://developer.apple.com/documentation/foundation/unitvolume) | [liters](https://developer.apple.com/documentation/foundation/unitvolume/liters) |
+
 Not in this area, and absent from `api-docs` until their own areas add them:
 
 - `formatted()`, `formatted(_:)`, `Measurement.FormatStyle`, `Measurement.AttributedStyle` [M]:
@@ -68,7 +86,7 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 - `Specification`, `UnwrappedType`, `ValueType`, `defaultResolverSpecification` and the
   conformances `IntentValueConvertible`, `IntentValueExpressing`, `ElectricityInsightMeasure`
   [M]: they belong to AppIntents and EnergyKit.
-- The other eighteen `Dimension` subclasses of [Dim] Table 1 (`UnitSpeed`, `UnitVolume`, ...),
+- The remaining `Dimension` subclasses of [Dim] Table 1 and other properties of the eight classes above,
   `Dimension.init(forLocale:)` and the `init(forLocale:usage:)` of the unit classes (locale
   dependent, with the formatting area), and the `NSMeasurement` members `canBeConverted(to:)`,
   `converting(to:)`, `adding(_:)` and `subtracting(_:)`: areas of their own.
@@ -448,6 +466,10 @@ implementation may do whatever the documentation permits (PROMPT.md §3):
 - `<` for a pair that "cannot be compared" [<], such as two different plain units or two
   dimensions.
 - Encoding a measurement whose unit has a converter that is not linear.
+- For each of the eight classes added for NSCoding, compare two reads of the
+  property above and a call to `baseUnit()` by identity and symbol. Each Y10
+  converter has coefficient 1 and constant 0. Nashi uses the corresponding
+  unit as the base and shares it as for the four original classes.
 
 Equality of plain units across classes, copy identity and `baseUnit()` of the other unit
 subclasses return a value and are recorded: `equal_plain_unit_class`,
@@ -461,6 +483,8 @@ Each catalog entry names a compile probe (PROMPT.md §7.5 item 2). The behavior
 probes below and in "Members of the unit classes" exercise the types through their public
 members and operators. The `Measurement` conformance to `ReferenceConvertible` is checked
 at compile time as described in "Scope".
+The additional dimensions listed above have compile probes for their classes and
+predefined properties. Their archive behavior is covered in [NSCoding Y10](NSCoding.md).
 
 The `Measurement` conformance to `Sendable` listed by [M] also has behavior probes.
 They capture a measurement in a closure typed `@Sendable` and run it synchronously on a
@@ -488,8 +512,10 @@ No probe depends on the locale, the time zone, the clock, or the file system.
 `ThirdParty/swift-overlay/Sources/Foundation/Measurement.swift` (the struct, its operators and
 conformances, and the `_ObjectiveCBridgeable` requirements) and, in
 `Sources/Foundation/Measurement/`, `Units.swift` (`Unit`,
-`Dimension`, the converters, the four unit classes) and `NSMeasurement.swift`, including
-the keyed decoders for `Unit`, `Dimension`, `UnitConverterLinear` and `NSMeasurement`. The classes carry the Objective-C names of the pages'
+`Dimension`, the converters, the twelve unit classes) and `NSMeasurement.swift`.
+The keyed decoders for `Unit`, `Dimension`, `UnitConverterLinear` and `NSMeasurement`
+and their encoders use the fields in [NSCoding Y10](NSCoding.md).
+The original classes carry the Objective-C names of the pages'
 Objective-C side (`NSUnit`, `NSDimension`, `NSUnitConverter`, `NSUnitConverterLinear`,
 `NSUnitLength`, `NSUnitMass`, `NSUnitDuration`, `NSUnitTemperature`, `NSMeasurement`). Beyond
 the page members they declare what the listed conformances require: `init?(coder:)` (also on

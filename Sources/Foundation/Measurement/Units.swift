@@ -139,6 +139,11 @@ open class Dimension: Unit, @unchecked Sendable {
         super.init(symbol: symbol)
     }
 
+    fileprivate convenience init(symbol: String, coefficient: Double, specifier: Int) {
+        self.init(symbol: symbol, converter: UnitConverterLinear(coefficient: coefficient), archiveSpecifier: specifier)
+        super.init(symbol: symbol)
+    }
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
         guard let converter = coder.decodeObject(of: UnitConverterLinear.self, forKey: "NS.converter") else { return nil }
@@ -472,4 +477,77 @@ private final class PredefinedTemperature: UnitTemperature, @unchecked Sendable 
     override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitTemperature.self }
     override var classForKeyedArchiver: AnyClass? { UnitTemperature.self }
+}
+
+// NSCoding.md Y10. Each of these dimensions has a linear base converter.
+@objc(NSUnitAngle)
+open class UnitAngle: Dimension, @unchecked Sendable {
+    private static let base = UnitAngle(symbol: "°", coefficient: 1, specifier: 256)
+    @objc open class var degrees: UnitAngle { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { degrees }
+}
+
+@objc(NSUnitArea)
+open class UnitArea: Dimension, @unchecked Sendable {
+    private static let base = UnitArea(symbol: "m²", coefficient: 1, specifier: 512)
+    @objc open class var squareMeters: UnitArea { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { squareMeters }
+}
+
+@objc(NSUnitEnergy)
+open class UnitEnergy: Dimension, @unchecked Sendable {
+    private static let base = UnitEnergy(symbol: "J", coefficient: 1, specifier: 3074)
+    @objc open class var joules: UnitEnergy { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { joules }
+}
+
+@objc(NSUnitFrequency)
+open class UnitFrequency: Dimension, @unchecked Sendable {
+    private static let base = UnitFrequency(symbol: "Hz", coefficient: 1, specifier: 4096)
+    @objc open class var hertz: UnitFrequency { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { hertz }
+}
+
+@objc(NSUnitPower)
+open class UnitPower: Dimension, @unchecked Sendable {
+    private static let base = UnitPower(symbol: "W", coefficient: 1, specifier: 1792)
+    @objc open class var watts: UnitPower { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { watts }
+}
+
+@objc(NSUnitPressure)
+open class UnitPressure: Dimension, @unchecked Sendable {
+    private static let base = UnitPressure(symbol: "N/m²", coefficient: 1, specifier: -1)
+    @objc open class var newtonsPerMetersSquared: UnitPressure { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { newtonsPerMetersSquared }
+}
+
+@objc(NSUnitSpeed)
+open class UnitSpeed: Dimension, @unchecked Sendable {
+    private static let base = UnitSpeed(symbol: "m/s", coefficient: 1, specifier: 2304)
+    @objc open class var metersPerSecond: UnitSpeed { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { metersPerSecond }
+}
+
+@objc(NSUnitVolume)
+open class UnitVolume: Dimension, @unchecked Sendable {
+    private static let base = UnitVolume(symbol: "L", coefficient: 1, specifier: 2816)
+    @objc open class var liters: UnitVolume { base }
+
+    open override class func baseUnit() -> Self { baseOfOwnClass() }
+    internal override class var baseDimension: Dimension { liters }
 }

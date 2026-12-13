@@ -1298,6 +1298,24 @@ and in Y18 also `init(coder:)` ([Cg]).
     | `square_meters` | m² | 512 | 1 | 0 |
     | `watts` | W | 1792 | 1 | 0 |
 
+  - The four `y10_specifiers_` probes complete the predefined properties of
+    the original four [Measurement](Measurement.md) unit classes. Each record
+    gives the specifier, coefficient and constant in that order. Here are the
+    specifiers by record key.
+
+    | Probe | Property and NS.specifier |
+    |---|---|
+    | `y10_specifiers_length` | megameters −1, hectometers −1, decameters −1, decimeters 1290, millimeters 1283, micrometers 1291, nanometers 1292, picometers 1284, inches 1286, feet 1285, yards 1288, scandinavianMiles 1298, lightyears 1289, nauticalMiles 1293, fathoms 1294, furlongs 1295, astronomicalUnits 1296, parsecs 1297 |
+    | `y10_specifiers_mass` | decigrams −1, centigrams −1, milligrams 1542, micrograms 1541, nanograms −1, picograms −1, ounces 1538, pounds 1539, stones 1540, metricTons 1543, shortTons 1544, carats 1545, ouncesTroy 1546, slugs −1 |
+    | `y10_specifiers_duration` | hours 1028, milliseconds 1031, microseconds 1032, nanoseconds 1033, picoseconds −1 |
+    | `y10_specifiers_temperature` | fahrenheit 2561 |
+
+    The recorded coefficients include zero for nanometers and nanoseconds.
+    For conversion and encoding Nashi retains the precision of Measurement's
+    `units_table_length`, `units_table_mass`, `units_table_duration`,
+    `units_duration_subsecond` and `units_table_temperature`. For example,
+    both of those nano units have coefficient 1e−9 there.
+
   - `y10_archive_custom_converters` records two object tables. Both units have
     symbol `q`, constant 0 and specifier −1. Their coefficients are 1 and 4
     respectively. Both class dictionaries name the subclass
@@ -1509,12 +1527,13 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   is `"a"`.
 - `y18_e_set_unkeyed_encode_only` and `y18_e_mutable_set_unkeyed_encode_only`
   each encode a set made from `["a"]` with no initializer call. Both log
-  `encodeValue I` then an `encode(_:)` entry. The probes now record only whether the
-  object is an `NSString` and its description, as `y18_set_unkeyed_short_array` does, so
-  the private runtime class no longer appears. The earlier goldens named the tagged-pointer
-  string class; the oracle rerun replaces them. `y18_e_counted_set_unkeyed_encode_only`
+  `encodeValue I` then `encode(_:) NSString a`. As in `y18_set_unkeyed_short_array`,
+  the latter records the `is NSString` check and the object's description.
+  `y18_e_counted_set_unkeyed_encode_only`
   uses `["a", "a"]` and logs those two calls followed by another `encodeValue I`.
-  None of the three logs the bytes of the values. See Y18(d) under “Ended the
+  None of the three logs the bytes of the values. The earlier
+  `y18_e_set_unkeyed_encode_only` golden at `42f429d24` recorded the dynamic
+  name `NSTaggedPointerString` for the member. See Y18(d) under “Ended the
   process” for the separate initializer runs.
 
 #### Y19. Reading edited XML archives
@@ -1867,31 +1886,22 @@ These cases lack direct observations. The inputs that would settle them are name
   the flag. Compare the dynamic classes of bridged strings through a recording
   coder at lengths 7–12 with different ASCII characters. Nashi uses the
   short-string repertoire of [NSString A22](NSString.md) for the Swift bridge
-  as well as direct construction. Y18 observes the dynamic name only for `"a"`.
+  as well as direct construction. The current Y18 logs omit the dynamic name.
 - Y19. Neither of the two highest native counts succeeds. The four attempts
   around the signed and unsigned 32-bit limits were discarded in `e37c05afc`
   after a crash or timeout. They give no accepted maximum. A bounded read
   that avoids enumerating the decoded collection could test those limits.
   For duplicate references with unequal counts, try 2 and 3 and record the
   resulting multiplicity.
-- Y10. Record `NS.specifier` for the remaining predefined units of
-  [Measurement](Measurement.md). The observations above leave these gaps.
-  - UnitLength — megameters, hectometers, decameters, decimeters, millimeters,
-    micrometers, nanometers, picometers, inches, feet, yards, scandinavianMiles,
-    lightyears, nauticalMiles, fathoms, furlongs, astronomicalUnits and parsecs.
-  - UnitMass — decigrams, centigrams, milligrams, micrograms, nanograms, picograms,
-    ounces, pounds, stones, metricTons, shortTons, carats, ouncesTroy and slugs.
-  - UnitDuration — hours, milliseconds, microseconds, nanoseconds and picoseconds.
-  - UnitTemperature — fahrenheit.
-
-  Also compare a manually constructed `UnitLength` with the same symbol and
-  coefficients as `meters` against the predefined unit and its decoded copy.
-  The two custom dimensions do not establish a default for predefined units.
-  Nashi still lacks the specifier field. The probes `y10_specifiers_length`,
-  `y10_specifiers_mass`, `y10_specifiers_duration` and `y10_specifiers_temperature`
-  ask the oracle for `[NS.specifier, NS.coefficient, NS.constant]` of exactly these
-  units, one record per unit; the answers are pending an oracle run, and until they
-  are committed no partial lookup table may be implemented (R68).
+- Y10. Compare a manually constructed `UnitLength` with the same symbol and
+  converter as `meters` against the predefined unit and its decoded copy.
+  Also remove `NS.specifier` from a unit archive and re-encode the result.
+  Nashi preserves the recorded identifier and uses −1 for custom dimensions
+  and records lacking the field. A recording coder passed directly to
+  `UnitLength.meters.encode(with:)` would settle the overload and call order.
+  Nashi writes an `Int` after the symbol and converter. Record the bit patterns
+  of the archived coefficients for nanometers and nanoseconds to distinguish
+  zero from a small positive value in the archive itself.
 - Y10a, Y10b. Replay the UTF-8 byte fields of empty and non-ASCII strings
   through a keyed recording reader. Nashi reads the same bytes it writes.
   Also record the object table for a Boolean, a floating-point scalar and
@@ -1962,11 +1972,9 @@ records, and `NSGetSizeAndAlignment` used by the Y18 recorders. The class declar
 of `NumberFormatter` supplies the type used in K5. Its formatting behavior
 remains with the NumberFormatter area.
 
-Eight Y10 probes need additional entries in `api-docs/Foundation.json`
-and corresponding declarations on the target. They use `UnitAngle.degrees`,
+Eight Y10 probes use [Measurement](Measurement.md) properties
+`UnitAngle.degrees`,
 `UnitArea.squareMeters`, `UnitEnergy.joules`, `UnitFrequency.hertz`,
 `UnitPower.watts`, `UnitPressure.newtonsPerMetersSquared`,
-`UnitSpeed.metersPerSecond` and `UnitVolume.liters`. The entries and compile
-probes (`compile_class_unit<name>`, `compile_unit<name>_<member>` under
-Foundation/Measurement) now exist. The custom converter probe no longer compares a
-module-qualified name literally, so the stage module name does not matter.
+`UnitSpeed.metersPerSecond` and `UnitVolume.liters`. Their declarations are in
+`api-docs/Foundation.json` with compile probes in Foundation/Measurement.
