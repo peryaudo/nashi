@@ -1,0 +1,428 @@
+{
+  "probe": "Foundation/String/range_regex_anchored_split_grapheme_backwards",
+  "records": [
+    {
+      "key": "nil anchoredCI fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil foldingBackwards fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark firstMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark firstMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US foldingBackwards fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark firstMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR anchoredCI fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark firstMark",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark marksAndSmallI",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromFirstMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark marksAndSmallI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark marksAndFullwidthI",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark lastBase",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR foldingBackwards fromSecondMark lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c56778cf6c89fe69e1727a409189d52a1c6f2146ad9de6937ccbd82ba5d1dd92"
+}

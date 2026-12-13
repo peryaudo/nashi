@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_outside_range",
+  "records": [
+    {
+      "key": "nil ci sliceHoldsX positive",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil ci sliceHoldsX negative",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "nil ci sliceStartsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceStartsAtA negative",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil anchoredCI sliceHoldsX positive",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil anchoredCI sliceHoldsX negative",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI sliceStartsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil anchoredCI sliceStartsAtA negative",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US ci sliceHoldsX positive",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US ci sliceHoldsX negative",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "en_US ci sliceStartsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceStartsAtA negative",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US anchoredCI sliceHoldsX positive",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US anchoredCI sliceHoldsX negative",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI sliceStartsAtA positive",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US anchoredCI sliceStartsAtA negative",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "965ee8ab5c151849b19b984a325826dbc07825d4b30c76c4f677db30c9feb97f"
+}

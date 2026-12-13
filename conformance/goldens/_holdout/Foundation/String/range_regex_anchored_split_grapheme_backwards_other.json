@@ -1,0 +1,83 @@
+{
+  "probe": "Foundation/String/range_regex_anchored_split_grapheme_backwards_other",
+  "records": [
+    {
+      "key": "nil dot",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "nil firstMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil marksAndSmallI",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "nil letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US firstMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US marksAndSmallI",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "en_US letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR dot",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR firstMark",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "tr_TR marksAndSmallI",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "tr_TR letterAfterMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR lastBaseAndMark",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8d6cb2a2a2f14f9bd19749d12363d6643c9ffc47741c1a00aef1bb2cb7d4073"
+}
