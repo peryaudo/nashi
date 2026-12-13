@@ -577,9 +577,17 @@ All probe names in this section are under `Foundation/Locale`.
   and successful decoding of the hour cycle string `h23`.
 - U26. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier` for an explicitly initialized reference.
-  [SF] selects `NSLocale` as the coding class for bridged locales, with
-  `NSAutoLocale` for the autoupdating locale. The target uses those class names
-  in keyed archives.
+  `nslocale_secure_coding_bridged_fixed` records the class list `NSLocale`,
+  `NSObject` and the identifier `en_GB@calendar=japanese`. The decoded value
+  equals the original fixed locale. `nslocale_secure_coding_bridged_current`
+  records the same class list and the pinned identifier `en_US_POSIX`. The
+  decoded value equals a fixed locale of that identifier and differs from
+  `Locale.current`. `nslocale_secure_coding_bridged_autoupdating` records the
+  class list `NSAutoLocale`, `NSLocale`, `NSObject` and the same pinned
+  identifier. Its decoded value equals `Locale.autoupdatingCurrent` and
+  differs from both the corresponding fixed locale and `Locale.current`.
+  All three archives store the identifier under `NS.identifier`, and every
+  decoded reference compares equal to the original reference.
 - U27, U28. `bridge_locale_to_nslocale` records a distinct reference class and preservation
   of the original value through the bridge, including autoupdating current.
   `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
@@ -669,12 +677,6 @@ All probe names in this section are under `Foundation/Locale`.
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
-
-- Keyed archives of `Locale(identifier: "fr_FR")`, `Locale.current` and
-  `Locale.autoupdatingCurrent` bridged to `NSLocale`. Record `$classname`,
-  `$classes` and the decoded value's identifier and equality with the original
-  and with `Locale.autoupdatingCurrent`. The target reads the archived identifier
-  through the existing `NSLocale` decoder.
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
