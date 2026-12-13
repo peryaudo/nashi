@@ -1060,17 +1060,6 @@ assumes least, and the probe that would settle it:
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
   `CFUniChar.c`), `alphanumerics` follows Y5, and `inverted` takes the complement, a
   lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
-- X13. Nashi applies E15 left to right to longer byte sequences, taking a single byte
-  whenever possible and otherwise a pair. An invalid or incomplete pair fails the conversion.
-  To check the EUC rows in mixed text, decode `41 A0 42 A4 22 8E 01 43` with and without
-  a trailing unpaired `8E`.
-
-- X14. Swift-foundation's `UnicodeScalar._isGraphemeExtend` uses
-  `BuiltInUnicodeScalarSet.graphemeExtends`, corresponding to the set in
-  swift-corelibs-foundation's `CFString.c`. Across assigned target scalars the pinned
-  bitmap holds Swift's Grapheme_Extend plus emoji modifiers. Nashi uses that union.
-  Check a search and replacement of U+1F44B in U+1F44B U+1F3FD with and without
-  `literal`, and compare the two with `diacriticInsensitive`.
 - X15. E3's `replacing_regex_template` records `value<-key` for reversed groups and
   `a[b]c` for a bracketed whole match. For other templates Nashi follows
   `NSRegularExpression.replacementString` in swift-corelibs-foundation's
@@ -1078,47 +1067,60 @@ assumes least, and the probe that would settle it:
   group number sets the digit count, an absent group contributes nothing and a trailing
   backslash disappears. Check `$02`, `$3` and a final backslash with two groups and
   `$10$01$11` with ten.
-- X16. For a difference during a fold, Nashi resumes localized comparison where both
-  fold buffers were last empty, as `CFStringCompareWithOptionsAndLocale` in
-  `CFString.c` does before X5's backward extension. Check `côté` against `cote` in
-  both directions and `fîle2` against `file10` with and without `numeric` in `en_US`.
-  The same rule applies to an ASCII difference during an expansion and to
-  the first difference after equal numeric runs. Check `zß` against `zst`
-  with `caseInsensitive`, and `ß7é` against `ss07è` adding `numeric`, in both
-  directions in `en_US`.
-- X17. Following the format parser and `__CFStringAppendFormatCore` in
-  swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` at
-  swift-6.4.3-RELEASE, Nashi assembles UTF-16 fields before decoding them.
-  Precision on `%S` limits the units read up to the first zero, and width counts
-  units. A star can name its argument by position. Left alignment cancels the
-  zero flag even with a locale. Check `%C%C` with D83D DE00, `[%4.2S]` with
-  D83D DE00 0061 0000, `%3$*1$.*2$f` with 7, 2 and 3.5, and `%-05d` with 7 in en_US.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
-- X19. For byte fields Nashi follows `__CFStringAppendFormatCore` in
-  swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` at
-  swift-6.4.3-RELEASE. Each `%c` result is a separate C string ending at the
-  first zero, with the bytes widened individually. For `%s` Nashi uses the
-  Mac Roman system encoding of that file's Apple branch, after applying the
-  byte precision and width. A null pointer gives `(null)`. The public
-  `format_characters` and `format_c_string` cover ASCII byte fields only.
-  Check `[%3c][%-3c][%C]` with zeroes, `%c%c` with C3 A9 and `[%4.2s]` with
-  41 8E 42 00 and with a null pointer.
-- X20. The same function replaces the decimal point after formatting a
-  floating-point field with the C library. Nashi uses the locale's separator
-  even for `%a` and `%A`, keeping the hexadecimal digits and exponent intact.
-  `format_float_hex` records `0x1p+0 0X1P-1` for 1 and 0.5 with nil locale.
-  Check `[%10.2a][%A]` with 1.25 and -1.5 in de_DE and ar_EG, and `%a` with
-  infinity and NaN.
-- X21. Nashi applies E15 and E18 within a slice, keeping the receiver's indices.
-  Check strict and lossy Japanese EUC and Shift JIS conversion of `éあ😀ア` sliced
-  from `前éあ😀ア後`. For `trv_TW` and `azb_IR`, check case-insensitive folding of
-  `II\u{307}` sliced from `😀II\u{307}!` and the range of `ıi` in that slice.
 
-- X22. Nashi applies E11 when narrowing a positive argument sets the sign bit.
-  Check `%hhu|%hu|%u` with the Int32 arguments 128, 32768 and Int32.min, then
-  127, 32767 and Int32.max, with `en_US` and nil locale.
+Oracle results for the target:
+
+- X13. In `data_euc_mixed_sequence`, Japanese EUC reads `41 A0 42 A4 22 8E 01 43`
+  as U+0041 U+00A9 U+3042 U+FEC1 U+0043. The first five bytes give just the first
+  three scalars. Appending an unpaired 8E to the full input gives nil. This agrees
+  with applying E15 from left to right, consuming both bytes of a pair even when
+  the trail alone is ASCII.
+- X14. In `replacing_emoji_modifier_literal`, searching for U+1F44B in U+1F44B
+  U+1F3FD finds nothing by default and replacement leaves both scalars intact.
+  With `literal` the match spans UTF-16 offsets 0..<2 and replacing it leaves
+  the modifier after the replacement. With `diacriticInsensitive` the match
+  spans 0..<4 and the texts compare equal. Nashi includes emoji modifiers in
+  Grapheme_Extend following swift-foundation's `BuiltInUnicodeScalarSet.graphemeExtends`.
+- X16. In en_US, `compare_locale_fold_resume_accents` records 1 for `côté` against
+  `cote` and 1 for `fîle2` against `file10`. The latter becomes -1 with `numeric`.
+  With `caseInsensitive`, `compare_locale_fold_resume_expansion` records 1 for
+  `zß` against `zst` and, adding `numeric`, 1 for `ß7é` against `ss07è`. Each
+  reverse comparison negates the result. Nashi resumes where both fold buffers
+  were last empty before X5's backward extension, following
+  `CFStringCompareWithOptionsAndLocale` in `CFString.c`.
+- X17. `format_utf16_char_fields` records U+1F600 for D83D DE00 in adjacent
+  `%C` fields. With those units followed by 0061 0000, `format_utf16_string_precision`
+  records `[  😀]` for `[%4.2S]` and `[😀a]` for `[%S]`. Width and precision count
+  UTF-16 units. `format_star_positional` records three spaces followed by `3.50`
+  for `%3$*1$.*2$f` with 7, 2 and 3.5. In `format_locale_left_zero_flag`,
+  `[%-05d]` with 7 gives `[7    ]` with en_US or nil locale, while `[%05d]`
+  with en_US gives `[00,007]`.
+- X19. In `format_char_field_bytes`, zero in `%3c` leaves two spaces, zero in
+  `%-3c` leaves nothing and zero in `%C` gives U+0000. Separate `%c` fields with
+  C3 A9 give U+00C3 U+00A9. In `format_c_string_mac_roman`, 41 8E 42 00 gives
+  `[  Aé]` for `[%4.2s]` and `[AéB]` for `[%s]`. A null pointer gives `[(null)]`
+  even for `[%4.2s]`. Nashi follows `__CFStringAppendFormatCore` in
+  swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` for byte fields,
+  using Mac Roman for C strings.
+- X20. `format_float_hex_locale` records `[ 0x1,40p+0][-0X1,8P+0]` in de_DE
+  for `[%10.2a][%A]` with 1.25 and -1.5. In ar_EG both commas become U+066B
+  with all other scalars unchanged. In de_DE `%a %a` with infinity and NaN
+  gives `inf nan`.
+- X21. In `data_slice_japanese_encodings`, the slice `éあ😀ア` of `前éあ😀ア後`
+  gives nil for both strict conversions. Lossy Japanese EUC gives
+  `3F A4 A2 3F 3F A5 A2` and Shift JIS gives `3F 82 A0 3F 3F 83 41`, in line
+  with E15. In `folding_locale_turkic_slice`, the slice `II\u{307}` of
+  `😀II\u{307}!` folds to `ıi` with `caseInsensitive` in trv_TW and azb_IR.
+  Searching for `ıi` with that option gives UTF-16 offsets 2..<5 in the original
+  string in both locales.
+- X22. `format_locale_narrow_unsigned` confirms E11 at the sign boundaries.
+  For `%hhu|%hu|%u` with 128, 32768 and Int32.min, en_US gives
+  `18,446,744,073,709,551,488|18,446,744,073,709,518,848|18,446,744,071,562,067,968`
+  and nil locale gives `128|32768|2147483648`. For 127, 32767 and Int32.max,
+  en_US gives `127|32,767|2,147,483,647` and nil gives `127|32767|2147483647`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 
@@ -1175,21 +1177,11 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   U+105C0 through U+105F3 despite their category Lo, as `letters` does
   (`docs/spec/Foundation/NSString.md`, A38, O-Y). U+10000, U+1D7CE and U+20000 are
   members. U+1F600, U+E0001 and U+10FFFF are absent
-  (`characterSet_alphanumerics_astral_sample`).
+  (`characterSet_alphanumerics_astral_sample`). The complete supplementary
+  membership runs are recorded in `characterSet_alphanumerics_plane1` through
+  `characterSet_alphanumerics_plane16`, one probe for each plane.
 
 Not probed (target declarations): `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
-
-Alphanumerics above U+FFFF: `characterSet_alphanumerics_plane1` to `characterSet_alphanumerics_plane16`
-record the membership of every scalar of each plane as runs, so the whole supplementary domain is
-recorded; Nashi's rule for the remaining supplementary scalars awaits those goldens.
-
-Probes for X13, X14, X16, X17, X19, X20, X21 and X22 (goldens pending the oracle):
-`data_euc_mixed_sequence` (X13), `replacing_emoji_modifier_literal` (X14),
-`compare_locale_fold_resume_accents` and `compare_locale_fold_resume_expansion` (X16),
-`format_utf16_char_fields`, `format_utf16_string_precision`, `format_star_positional` and
-`format_locale_left_zero_flag` (X17), `format_char_field_bytes` and `format_c_string_mac_roman` (X19),
-`format_float_hex_locale` (X20), `data_slice_japanese_encodings` and `folding_locale_turkic_slice` (X21),
-`format_locale_narrow_unsigned` (X22). Until those goldens exist the items stay target readings.
