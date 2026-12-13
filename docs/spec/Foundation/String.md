@@ -290,12 +290,11 @@ Format initializers [fmt], [fmtArgs], [fmtLoc], [fmtLocArgs], [fmtSpec]
 Each item is followed by the public probes that record it.
 
 Lossy `data(using:allowLossyConversion:)` after a successful composition
-- A decomposed é followed by a mark outside the Latin combining set of
-  `CFBuiltinConverters.c` (U+0305 or U+05B0) and then `x`, in ISO Latin 1, Windows-1252 and
-  Mac Roman, through concrete `String`, `Substring` and both generic receivers. The answer
-  may be nil, the composed byte with a substitution for the remaining mark, or bytes that
-  drop it. One probe per encoding and mark, so that a conversion ending the process does
-  not hide the others: `data_lossy_composed_then_overline_isoLatin1`,
+- The simulator writes the composed byte for decomposed é, one question mark
+  for the following overline U+0305 or Hebrew point sheva U+05B0, and then the
+  byte for `x`. The bytes are `E9 3F 78` in ISO Latin 1 and Windows-1252 and
+  `8E 3F 78` in Mac Roman for each of the four receiver forms in
+  `data_lossy_composed_then_overline_isoLatin1`,
   `data_lossy_composed_then_overline_windows1252`,
   `data_lossy_composed_then_overline_macRoman`,
   `data_lossy_composed_then_sheva_isoLatin1`,
@@ -367,10 +366,11 @@ split the text
   `en_US` locales on a nonzero-origin slice, where the range starts on the first or second
   combining mark of a grapheme, so the unit the lookbehind asks about precedes the lower
   bound inside the same grapheme:
-  `range_regex_lookbehind_lower_bound_inside_grapheme`. A search that slices to the range
-  before matching, as swift-foundation's `String+Comparison.swift` does, makes the
-  positive patterns miss and the negative ones match; context from the receiver makes them
-  come out the other way round.
+  `range_regex_lookbehind_lower_bound_inside_grapheme`. In both locales the
+  positive lookbehind matches at 4..<5 from the first mark and 5..<6 from the
+  second, in base-relative UTF-16 units. Both negative patterns give nil.
+  The positive matches show that the assertion can see the preceding unit
+  inside the receiver.
 - Anchored, case-insensitive dot and character classes (`[a-z]`, a negated class, a class of
   precomposed letters and `\w`) with nil, `en_US` and `tr_TR` locales on a nonzero-origin
   slice, with no lookaround, in ranges that start on a base letter and end inside its
