@@ -968,9 +968,13 @@ static NSCountedSet *countedCopy(const NashiTable *table) {
     return copy;
 }
 
-// NSSet.md R3. Archive entries must be distinct and have a positive counter.
+// NSCoding.md Y19. Install the checked total, keeping the first equal member.
 _Bool _NashiInsertCountedMember(NSCountedSet *set, id object, NSInteger count) {
-    if (!insertAbsent(&set->_table, object, count, NO)) return 0;
+    if (!insertAbsent(&set->_table, object, count, NO)) {
+        NSUInteger bucket = _NashiTableFind(&set->_table, object, NULL);
+        if (bucket == NSNotFound) return 0;
+        set->_table.values[bucket] = (void *)(uintptr_t)count;
+    }
     set->_mutations++;
     return 1;
 }

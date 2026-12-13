@@ -59,7 +59,7 @@ open class NSDate: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
             interval = coder.decodeDouble(forKey: "NS.time")
         } else {
             var seconds = 0.0
-            coder.decodeValue(ofObjCType: "d", at: &seconds)
+            coder.decodeValue(ofObjCType: "d", at: &seconds, size: MemoryLayout<Double>.size)
             interval = seconds
         }
         guard coder.error == nil else { return nil }

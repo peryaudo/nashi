@@ -111,6 +111,14 @@ class AppNumber: NSNumber, @unchecked Sendable {
     override init(value: UInt64) { super.init(value: value) }
 }
 class AppMutableString: NSMutableString {}
+final class OwnedText: NSMutableString {
+    var text = Array("café".utf16)
+    override var length: Int { text.count }
+    override func character(at index: Int) -> unichar { text[index] }
+    override func replaceCharacters(in range: NSRange, with string: String) {
+        text.replaceSubrange(range.location..<(range.location + range.length), with: string.utf16)
+    }
+}
 class EmptyString: NSString {
     override var length: Int { 0 }
 }
@@ -211,6 +219,12 @@ let restored = restoring.decodeObject(of: Substituted.self, forKey: "object")
 check(restored != nil && restoring.decodeObject(of: Substituted.self, forKey: "owner") === restored)
 restoring.finishDecoding()
 
+let owned = OwnedText()
+let textData = try archive(owned)
+owned.text.removeAll()
+let restoredText = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableString.self, from: textData)
+check(restoredText as String? == "café" && !(restoredText is OwnedText))
+
 // Y15. The archived collection class is the base. Mapping it back exercises the
 // inherited initializers of the application classes with the same contents.
 func inheritedCollection<T: NSObject & NSSecureCoding>(_ object: T, base: AnyClass) throws -> T {
@@ -263,6 +277,24 @@ for _ in 0..<2 {
     check(throwing.error == nil)
 }
 check(Partial.reads == 2)
+
+// Y12(d). A completed object stays cached after its initializer reports a failure.
+final class Reported: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
+    nonisolated(unsafe) static var reads = 0
+    override init() { super.init() }
+    init?(coder: NSCoder) {
+        Self.reads += 1
+        super.init()
+        coder.failWithError(NSError(domain: NSCocoaErrorDomain, code: NSCoderInvalidValueError))
+    }
+    func encode(with coder: NSCoder) { coder.encode(24, forKey: "tag") }
+}
+let retry = try NSKeyedUnarchiver(forReadingFrom: archive(Reported()))
+expectError(NSCoderInvalidValueError) { try retry.decodeTopLevelObject(of: Reported.self, forKey: "root") }
+let recovered = try retry.decodeTopLevelObject(of: Reported.self, forKey: "root")
+check(recovered != nil && retry.error == nil && Reported.reads == 1)
+check(try retry.decodeTopLevelObject(of: Reported.self, forKey: "root") === recovered)
 expectError(4866) { try archive(NSObject()) }
 let note = NSNotification(name: .init("event"), object: nil, userInfo: ["count": 3])
 expectError(4866) { try archive(note) }

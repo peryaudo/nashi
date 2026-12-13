@@ -28,16 +28,16 @@ extension NSSet: NSSecureCoding {
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
-        // NSSet.md R1-R5 and NSCoding.md [CL]. Snapshot before calling the coder.
+        // NSSet.md R1-R5 and NSCoding.md Y16, Y18. Snapshot before calling the coder.
         if let counted = self as? NSCountedSet {
             let entries = allObjects.map { ($0, counted.count(for: $0)) }
-            coder.encode(entries.count, forKey: "NS.count")
+            coder.encode(Int64(entries.count), forKey: "NS.count")
             for (index, entry) in entries.enumerated() {
                 coder.encode(entry.0, forKey: "NS.object\(index)")
-                coder.encode(entry.1, forKey: "NS.count\(index)")
+                coder.encode(Int64(entry.1), forKey: "NS.count\(index)")
             }
         } else {
-            NSArray(array: allObjects).encode(with: coder)
+            NSArray(array: allObjects).encodeMembers(with: coder)
         }
     }
 }
@@ -84,12 +84,34 @@ private func insertCountedMember(_ set: NSCountedSet, _ member: AnyObject, _ cou
 
 @_cdecl("_NashiDecodeCountedSet")
 internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
-    let size = coder.decodeInteger(forKey: "NS.count")
-    guard size >= 0, coder.error == nil else { return false }
+    // Y18, Y19. Validate the archive's counters without expanding the set.
+    let archive = coder as? NSKeyedUnarchiver
+    func invalid(_ message: String) -> Bool {
+        if let archive, archive.error == nil {
+            archive.failWithError(codingError(localized: "*** -[NSCountedSet initWithCoder:]: " + message))
+        }
+        return false
+    }
+
+    let size = coder.decodeInt64(forKey: "NS.count")
+    guard coder.error == nil else { return false }
+    guard size >= 0, archive == nil || UInt32(exactly: size) != nil else {
+        return invalid("cannot decode set with \(size) elements in this version")
+    }
     for index in 0..<size {
-        guard let object = decodeMember(coder, forKey: "NS.object\(index)") else { return false }
-        let count = coder.decodeInteger(forKey: "NS.count\(index)")
-        guard count > 0, coder.error == nil, insertCountedMember(set, object as AnyObject, count) else { return false }
+        let memberKey = "NS.object\(index)", countKey = "NS.count\(index)"
+        guard coder.containsValue(forKey: memberKey), coder.containsValue(forKey: countKey),
+              let object = decodeMember(coder, forKey: memberKey) else { return false }
+        let count = coder.decodeInt64(forKey: countKey)
+        guard coder.error == nil else { return false }
+        guard count != 0 else { return invalid("decode failure at index \(index) -- itemCount zero") }
+        let existing = set.count(for: object)
+        guard archive != nil || existing == 0 else { return false }
+        let (total, overflow) = existing.addingReportingOverflow(Int(count))
+        guard count > 0, !overflow, archive == nil || UInt32(exactly: total) != nil else {
+            return invalid("cannot store \(count) instances of item '\(object)' in this version")
+        }
+        guard insertCountedMember(set, object as AnyObject, total) else { return false }
     }
     return true
 }

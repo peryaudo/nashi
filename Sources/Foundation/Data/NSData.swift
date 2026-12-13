@@ -140,20 +140,20 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        // ValueClasses R2, NSCoding Y16 and Y18. Copy before the next coder call.
+        // NSCoding.md Y16, Y18. Copy the bytes before calling the coder again.
         super.init()
-        if coder.allowsKeyedCoding {
-            let inline = coder.containsValue(forKey: "NS.data")
-            var length = 0
-            guard let bytes = coder.decodeBytes(forKey: inline ? "NS.data" : "NS.bytes", returnedLength: &length),
-                  length >= 0 else { return nil }
-            keepCopy(of: bytes, length)
-            if !inline { _ = coder.decodeBool(forKey: "NS.zeroing") }
-        } else {
-            guard let data = coder.decodeData() else { return nil }
+        guard coder.allowsKeyedCoding else {
+            guard let data = coder.decodeData(), coder.error == nil else { return nil }
             keep(data)
+            return
         }
-        if coder.error != nil { return nil }
+        var length = 0
+        let inline = coder.containsValue(forKey: "NS.data")
+        let bytes = coder.decodeBytes(forKey: inline ? "NS.data" : "NS.bytes", returnedLength: &length)
+        guard length >= 0, bytes != nil || length == 0, coder.error == nil else { return nil }
+        keepCopy(of: bytes, length)
+        if !inline { _ = coder.decodeBool(forKey: "NS.zeroing") }
+        guard coder.error == nil else { return nil }
     }
 
     @objc(encodeWithCoder:)

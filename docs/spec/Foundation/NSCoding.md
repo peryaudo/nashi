@@ -1825,6 +1825,43 @@ These cases lack direct observations. The inputs that would settle them are name
   bounded reads. For duplicate references with unequal counts, try 2 and 3 and
   record the resulting multiplicity.
 
+- Y10. The only observed unit specifiers are for meters and grams. The two
+  archives do not establish whether a specifier belongs to the dimension,
+  the predefined unit or a particular converter. Record the archive of
+  each predefined unit in Measurement.md and separate archives of custom
+  dimensions with the same symbol and different converters. The target
+  still lacks the specifier field.
+- Y10a, Y10b. Replay the UTF-8 byte fields of empty and non-ASCII strings
+  through a keyed recording reader. Nashi reads the same bytes it writes.
+  Also record the object table for a Boolean, a floating-point scalar and
+  a struct passed to `encodeEncodable`. Nashi boxes numeric scalars and
+  uses property-list data for compound values. D-1 establishes only the
+  outcome of the object read for the struct.
+- F6 and Y12(d). Repeat the throwing read after an initializer reports an
+  error and then tries to read another field. Nashi remembers the failure
+  if the error blocked a field read, and shares the returned object if
+  initialization finished without a blocked read.
+- Y15. Try string subclasses that inherit `character(at:)` unchanged and
+  archive them both with and without a name mapping. Nashi keeps the
+  subclass when its inherited storage can be initialized directly.
+  Try an error subclass with no mapping, with a mapped name but no
+  replacement on the reader, and with a replacement and a recorded
+  superclass list. Nashi rejects a substituted error subclass in secure
+  mode when the archive gives only a name. Y15 did not isolate the cause
+  of that failure. Also compare an absent and an empty user-info dictionary.
+  Nashi writes a null reference for both.
+- Y18. Record the base `encode(_:)` of data and `decodeData()` with only
+  the sequential value methods overridden. Nashi uses the byte primitives
+  for that fallback. For the unkeyed array, record the bytes of the first
+  call for an empty and a two-member array. Nashi writes the count as an
+  Int32. The short probe establishes the type code alone.
+- Y19. Nashi uses unsigned 32-bit counts for the keyed archive and adds
+  multiplicities for equal members with overflow checking. The precise
+  bound and the unequal-count case need the observations above. Replay
+  the invalid and duplicate records with a general recording coder too.
+  For these coders Nashi retains the full positive native counter range
+  and requires distinct members.
+
 ## For the implementer
 
 The baseline is followed by the carrier `Foundation/NSCodingSources` (ADR-0055). The base
@@ -1848,3 +1885,22 @@ target listing as the line `Foundation/NSCodingListing`.
   set member. The reader throws with code 4864 for both dictionary length mismatches,
   `NS.count = -1` and `NS.count0` set to 0, -1 or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
+
+### Target dependencies
+
+The target compiler needs additional Foundation API coverage before this
+area can be listed without losing existing passes. The following declarations
+are absent from `api-docs/Foundation.json`.
+
+- K5 and R9 use secure coding on `NSCalendar` and `NSLocale`.
+  `r9_calendar` also needs `init(calendarIdentifier:)`, its identifier
+  type and Gregorian identifier, `calendarIdentifier` and `firstWeekday`.
+  `r9_locale` reads `localeIdentifier`.
+- The six Y16 recorders sort their output using `JSONSerialization`,
+  `isValidJSONObject(_:)`, `data(withJSONObject:options:)` and
+  `WritingOptions.sortedKeys`.
+- Thirteen Y18 recorders call `NSGetSizeAndAlignment` to determine the
+  byte count of an Objective-C value.
+
+The class declaration of `NumberFormatter` supplies the type used in K5.
+Its formatting behavior remains with the NumberFormatter area.

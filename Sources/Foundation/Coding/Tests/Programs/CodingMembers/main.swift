@@ -117,6 +117,8 @@ final class Fields: NSCoder {
     var keys: [String] = []
     var objects: [String: Any] = [:]
     var integers: [String: Int] = [:]
+    var written64: [String] = []
+    var read64: [String] = []
     override var allowsKeyedCoding: Bool { true }
     override func containsValue(forKey key: String) -> Bool { objects[key] != nil || integers[key] != nil }
     override func encode(_ object: Any?, forKey key: String) {
@@ -124,6 +126,14 @@ final class Fields: NSCoder {
         objects[key] = object
     }
     override func encode(_ value: Int, forKey key: String) { integers[key] = value }
+    override func encode(_ value: Int64, forKey key: String) {
+        written64.append(key)
+        integers[key] = Int(value)
+    }
+    override func decodeInt64(forKey key: String) -> Int64 {
+        read64.append(key)
+        return Int64(integers[key] ?? 0)
+    }
     override func decodeObject(forKey key: String) -> Any? { objects[key] }
     override func decodeInteger(forKey key: String) -> Int { integers[key] ?? 0 }
 }
@@ -142,6 +152,9 @@ check(NSDictionary(coder: pairs)?.isEqual(pair) == true)
 let counters = Fields()
 NSCountedSet(array: ["p", "p"]).encode(with: counters)
 check(counters.keys == ["NS.object0"] && counters.integers == ["NS.count": 1, "NS.count0": 2])
+check(counters.written64 == ["NS.count", "NS.count0"])
+check(NSCountedSet(coder: counters)?.count(for: "p") == 2)
+check(counters.read64 == ["NS.count", "NS.count0"])
 counters.integers["NS.count0"] = Int.max
 check(NSCountedSet(coder: counters)?.count(for: "p") == Int.max)
 for invalid in [0, -1] {
@@ -155,20 +168,53 @@ check(NSCountedSet(coder: counters) == nil)
 counters.objects["NS.object1"] = "p"
 check(NSCountedSet(coder: counters) == nil)
 
-// NSCoding Y18. Send Data through a coder that stores its count and bytes sequentially.
+// Y19. Duplicate references in an XML archive contribute to one counter.
+let countedArchive = archive(NSCountedSet(array: ["member", "member"]), .xml)
+let plist = try PropertyListSerialization.propertyList(from: countedArchive, options: [.mutableContainers], format: nil) as! NSMutableDictionary
+let tableEntries = plist["$objects"] as! NSMutableArray
+let record = tableEntries[1] as! NSMutableDictionary
+record["NS.count"] = 2
+record["NS.object1"] = record["NS.object0"]
+func readCounted(_ multiplicity: Int) throws -> NSCountedSet? {
+    record["NS.count1"] = multiplicity
+    let data = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
+    return try NSKeyedUnarchiver.unarchivedObject(ofClass: NSCountedSet.self, from: data)
+}
+let combined = try readCounted(3)
+check(combined?.count == 1 && combined?.count(for: "member") == 5)
+for count in [-2, 0, Int.max] {
+    do {
+        _ = try readCounted(count)
+        fatalError("accepted invalid archive counter")
+    } catch {
+        let reason = count == 0 ? "decode failure at index 1 -- itemCount zero"
+            : "cannot store \(count) instances of item 'member' in this version"
+        let failure = error as NSError
+        check(failure.domain == NSCocoaErrorDomain && failure.code == NSCoderReadCorruptError
+              && failure.localizedDescription == "*** -[NSCountedSet initWithCoder:]: " + reason)
+    }
+}
+
+// NSCoding D6. Keyless data and dates pair the sequential primitives.
 final class Sequential: NSCoder {
     var types: [String] = []
     var words: [Data] = []
-    var dataCalls: [String] = []
+    var calls: [String] = []
+
+    // Y18. Use the byte primitives for the data payload and record the outer calls too.
     override func encode(_ data: Data) {
-        dataCalls.append("encode")
+        calls.append("data")
         data.withUnsafeBytes { encodeBytes($0.baseAddress, length: $0.count) }
     }
     override func decodeData() -> Data? {
-        dataCalls.append("decode")
+        calls.append("read data")
         var length = 0
         guard let bytes = decodeBytes(withReturnedLength: &length) else { return nil }
         return Data(bytes: bytes, count: length)
+    }
+    override func decodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeMutableRawPointer, size: Int) {
+        calls.append("read \(String(cString: type)) \(size)")
+        decodeValue(ofObjCType: type, at: address)
     }
     override func encodeValue(ofObjCType type: UnsafePointer<CChar>, at address: UnsafeRawPointer) {
         let name = String(cString: type)
@@ -189,7 +235,8 @@ NSDate(timeIntervalSinceReferenceDate: -3.25).encode(with: sequential)
 check(sequential.types == ["I", "[3c]", "d"])
 check(NSMutableData(coder: sequential)?.isEqual(to: payload) == true)
 check(NSDate(coder: sequential)?.timeIntervalSinceReferenceDate == -3.25)
-check(sequential.words.isEmpty && sequential.dataCalls == ["encode", "decode"])
+check(sequential.words.isEmpty)
+check(sequential.calls == ["data", "read data", "read d 8"])
 
 // NSCoding D19. A back reference shares the instance under initialization.
 let cycle = NSMutableArray()

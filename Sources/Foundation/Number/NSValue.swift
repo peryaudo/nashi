@@ -44,7 +44,8 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
     }
 
     open func encode(with coder: NSCoder) {
-        if coder.allowsKeyedCoding && String(cString: encoding) == NSValue.rangeEncoding {
+        // NSRegularExpression.md R6 and NSCoding.md Y10, Y10a.
+        if coder.allowsKeyedCoding && strcmp(encoding, NSValue.rangeEncoding) == 0 {
             let range = rangeValue
             coder.encode(4, forKey: "NS.special")
             let length = UInt(bitPattern: range.length)
@@ -53,8 +54,8 @@ open class NSValue: NSObject, NSCopying, NSSecureCoding {
                 archive.encodeRangeComponent(length, forKey: "NS.rangeval.length")
                 archive.encodeRangeComponent(location, forKey: "NS.rangeval.location")
             } else {
-                coder.encode(NSNumber(value: length), forKey: "NS.rangeval.length")
-                coder.encode(NSNumber(value: location), forKey: "NS.rangeval.location")
+                coder.encode(NSNumber(value: range.length), forKey: "NS.rangeval.length")
+                coder.encode(NSNumber(value: range.location), forKey: "NS.rangeval.location")
             }
             return
         }

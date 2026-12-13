@@ -37,8 +37,7 @@ open class NSCoder: NSObject {
     open var error: (any Error)? { recordedFailure }
 
     open func version(forClassName className: String) -> Int {
-        guard let cls: AnyClass = objc_lookUpClass(className) else { return Int.max }
-        return Int(class_getVersion(cls))
+        abstract()
     }
 
     // D5. A concrete coder must supply its format's primitives.
@@ -65,8 +64,17 @@ open class NSCoder: NSObject {
         return reference?.takeUnretainedValue()
     }
 
-    open func encode(_ data: Data) { abstract() }
-    open func decodeData() -> Data? { abstract() }
+    open func encode(_ data: Data) {
+        data.withUnsafeBytes { encodeBytes($0.baseAddress, length: $0.count) }
+    }
+
+    open func decodeData() -> Data? {
+        var length = 0
+        let bytes = decodeBytes(withReturnedLength: &length)
+        guard error == nil, length >= 0, length == 0 || bytes != nil else { return nil }
+        return bytes.map { Data(bytes: $0, count: length) } ?? Data()
+    }
+
     open func encodeValue(ofObjCType type: UnsafePointer<CChar>, at addr: UnsafeRawPointer) { abstract() }
 
     @available(iOS, introduced: 2.0, deprecated: 27.3)

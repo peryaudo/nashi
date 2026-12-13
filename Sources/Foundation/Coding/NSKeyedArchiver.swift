@@ -42,6 +42,14 @@ private func storageCodingClass(_ object: AnyObject) -> AnyClass {
     case "__SwiftNativeNSError": return NSError.self
     default: break
     }
+    if object is NSString {
+        // Y15. Strings with their own character storage restore through the cluster base.
+        let base: AnyClass = object is NSMutableString ? NSMutableString.self : NSString.self
+        let character = sel_registerName("characterAtIndex:")
+        if class_getInstanceMethod(cls, character) != class_getInstanceMethod(base, character) {
+            return base
+        }
+    }
     var parent: AnyClass? = class_getSuperclass(cls)
     while let base = parent {
         switch String(cString: class_getName(base)) {
@@ -118,6 +126,11 @@ open class NSKeyedArchiver: NSCoder {
 
     // docs/spec/Foundation/NSCoding.md A1, A2.
     open override var systemVersion: UInt32 { 2000 }
+
+    open override func version(forClassName className: String) -> Int {
+        codingVersion(className)
+    }
+
     // docs/spec/Foundation/NSCoding.md D4, A1.
     open override var allowsKeyedCoding: Bool { true }
     open override var requiresSecureCoding: Bool {
@@ -202,15 +215,12 @@ open class NSKeyedArchiver: NSCoder {
             hierarchy.append(String(cString: class_getName(type)))
             current = class_getSuperclass(type)
         }
-        let name = className(for: cls) ?? Self.className(for: cls) ?? hierarchy[0]
-        hierarchy[0] = name
+        let mapped = className(for: cls) ?? Self.className(for: cls)
+        var info: [String: Any] = ["$classname": mapped ?? hierarchy[0]]
+        if mapped == nil && cls != NSLocalTimeZone.self { info["$classes"] = hierarchy }
         let reference = KeyedArchiverUID(UInt32(objects.count))
         classReferences[id] = reference
-        if cls == NSLocalTimeZone.self {
-            objects.append(["$classname": name] as NSDictionary)
-        } else {
-            objects.append(["$classname": name, "$classes": hierarchy] as NSDictionary)
-        }
+        objects.append(info as NSDictionary)
         return reference
     }
 
@@ -363,6 +373,10 @@ open class NSKeyedArchiver: NSCoder {
         return reference
     }
 
+    internal func encodeString(_ string: NSString) {
+        put(NSString(string: string), at: "NS.string")
+    }
+
     private func escaped(_ key: String) -> String {
         key.utf8.first == UInt8(ascii: "$") ? "$" + key : key
     }
@@ -401,7 +415,11 @@ open class NSKeyedArchiver: NSCoder {
     }
 
     @nonobjc public func encodeEncodable<T: Encodable>(_ value: T, forKey key: String) throws {
-        // An array lets the plist encoder represent a scalar too (D-3).
+        // Y10b. Scalar numbers take the overridable object path.
+        if let number = value as? NSNumber {
+            encode(number, forKey: key)
+            return
+        }
         do {
             let encoded = try PropertyListEncoder().encode([value])
             put(encoded as NSData, at: escaped(key))

@@ -8,6 +8,7 @@
 #import <Foundation/NSMutableString.h>
 #import "StringStorage.h"
 #import "../Root/NashiUnimplemented.h"
+#include <objc/runtime.h>
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
@@ -53,6 +54,11 @@
 }
 
 - (void)getCharacters:(unichar *)buffer range:(NSRange)range {
+    // NSCoding.md Y15, NSString.md D3-D4. Subclasses may own the characters.
+    if (object_getClass(self) != [NSMutableString class]) {
+        [super getCharacters:buffer range:range];
+        return;
+    }
     if (range.location > _length || range.length > _length - range.location) {
         NASHI_UNIMPLEMENTED("NSString.getCharacters(_:range:)");
     }
@@ -64,6 +70,9 @@
 - (id)copyWithZone:(NSZone *)zone {
     if (_frozen) {
         return [self retain];
+    }
+    if (object_getClass(self) != [NSMutableString class]) {
+        return [super copyWithZone:zone];
     }
     return _NashiStringCreate(_characters, _length);
 }

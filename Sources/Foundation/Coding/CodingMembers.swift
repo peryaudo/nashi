@@ -9,27 +9,25 @@ extension NSString {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        // Y10 and Y10a. Only the keyed archiver stores a string inline.
         if let archive = coder as? NSKeyedArchiver {
             archive.encodeInlineString(NSString(characters: units, length: units.count), forKey: "NS.string")
-            return
-        }
-        units.withUnsafeBytes { bytes in
-            coder.encodeBytes(bytes.bindMemory(to: UInt8.self).baseAddress, length: bytes.count, forKey: "NS.string")
+        } else {
+            let bytes = Array((self as String).utf8)
+            coder.encodeBytes(bytes, length: bytes.count, forKey: "NS.bytes")
         }
     }
 }
 
 @_cdecl("_NashiDecodeString")
 internal func decodeString(_ coder: NSCoder) -> NSString? {
-    guard coder.containsValue(forKey: "NS.string") else { return nil }
-    if let archive = coder as? NSKeyedUnarchiver,
-       let string = archive.decodeInlineString(forKey: "NS.string") { return string }
+    if let archive = coder as? NSKeyedUnarchiver {
+        return archive.decodeInlineString(forKey: "NS.string")
+    }
     var length = 0
-    let bytes = coder.decodeBytes(forKey: "NS.string", returnedLength: &length)
-    guard length.isMultiple(of: 2), coder.error == nil else { return nil }
-    let buffer = UnsafeRawBufferPointer(start: bytes, count: length)
-    let units = stride(from: 0, to: length, by: 2).map { buffer.loadUnaligned(fromByteOffset: $0, as: UInt16.self) }
-    return NSString(characters: units, length: units.count)
+    guard let bytes = coder.decodeBytes(forKey: "NS.bytes", returnedLength: &length),
+          length >= 0, coder.error == nil else { return nil }
+    return NSString(bytes: bytes, length: length, encoding: String.Encoding.utf8.rawValue)
 }
 
 extension NSError {
@@ -37,9 +35,10 @@ extension NSError {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
-        coder.encode(domain, forKey: "NSDomain")
         coder.encode(code, forKey: "NSCode")
-        coder.encode(userInfo, forKey: "NSUserInfo")
+        coder.encode(domain, forKey: "NSDomain")
+        let info = userInfo
+        coder.encode(info.isEmpty ? nil : info, forKey: "NSUserInfo")
     }
 }
 
@@ -67,6 +66,16 @@ extension NSArray {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        if !coder.allowsKeyedCoding {
+            var size = Int32(count)
+            coder.encodeValue(ofObjCType: "i", at: &size)
+            for index in 0..<Int(size) { coder.encode(object(at: index)) }
+            return
+        }
+        encodeMembers(with: coder)
+    }
+
+    internal func encodeMembers(with coder: NSCoder) {
         if let archive = coder as? NSKeyedArchiver {
             archive.encodeReferences((0..<count).map { object(at: $0) }, forKey: "NS.objects")
             return
@@ -98,13 +107,19 @@ extension NSDictionary {
     public class var supportsSecureCoding: Bool { true }
 
     public func encode(with coder: NSCoder) {
+        // Y15, Y17. Keep a subclass's enumerator alive while taking the snapshot.
+        let iterator = keyEnumerator()
+        var entries: [(key: Any, value: Any)] = []
+        while let key = iterator.nextObject() {
+            guard let value = object(forKey: key) else { fatalError("Missing dictionary entry") }
+            entries.append((key, value))
+        }
         if let archive = coder as? NSKeyedArchiver {
-            let entries = Array(self)
             archive.encodeReferences(entries.map { $0.key }, forKey: "NS.keys")
             archive.encodeReferences(entries.map { $0.value }, forKey: "NS.objects")
             return
         }
-        for (index, entry) in enumerated() {
+        for (index, entry) in entries.enumerated() {
             coder.encode(entry.key, forKey: "NS.key.\(index)")
             coder.encode(entry.value, forKey: "NS.object.\(index)")
         }
@@ -115,9 +130,13 @@ extension NSDictionary {
 internal func decodeDictionary(_ coder: NSCoder) -> NSDictionary? {
     if let archive = coder as? NSKeyedUnarchiver {
         guard let keys = archive.decodeReferences(forKey: "NS.keys") as? [any NSCopying],
-              let values = archive.decodeReferences(forKey: "NS.objects"),
-              keys.count == values.count else {
+              let values = archive.decodeReferences(forKey: "NS.objects") else {
             if coder.error == nil { coder.failWithError(codingError()) }
+            return nil
+        }
+        guard keys.count == values.count else {
+            let reason = "counts dont match between objects (\(values.count)) and keys (\(keys.count))"
+            coder.failWithError(codingError(localized: reason))
             return nil
         }
         return NSDictionary(objects: values, forKeys: keys)

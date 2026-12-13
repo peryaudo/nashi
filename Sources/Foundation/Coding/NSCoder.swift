@@ -12,8 +12,17 @@ extension NSExceptionName {
     public static let invalidUnarchiveOperationException = NSExceptionName(rawValue: "NSInvalidUnarchiveOperationException")
 }
 
-internal func codingError(_ code: Int = NSCoderReadCorruptError) -> NSError {
-    NSError(domain: NSCocoaErrorDomain, code: code, userInfo: [NSDebugDescriptionErrorKey: "Invalid keyed archive or value"])
+internal func codingError(_ code: Int = NSCoderReadCorruptError,
+                          debug: String = "Invalid keyed archive or value", localized: String? = nil) -> NSError {
+    var info = [NSDebugDescriptionErrorKey: debug]
+    info[NSLocalizedDescriptionKey] = localized
+    return NSError(domain: NSCocoaErrorDomain, code: code, userInfo: info)
+}
+
+// X8. The keyed coders consult the runtime even before reading a class record.
+internal func codingVersion(_ name: String) -> Int {
+    guard !name.utf8.contains(0), let cls: AnyClass = objc_lookUpClass(name) else { return NSNotFound }
+    return Int(class_getVersion(cls))
 }
 
 extension NSCoder {
@@ -91,7 +100,7 @@ extension NSCoder {
     }
 
     @nonobjc public func decodeArrayOfObjects(ofClasses classes: [AnyClass], forKey key: String) -> [Any]? {
-        guard let array = decodeObject(of: [NSArray.self] + classes, forKey: key) as? NSArray else { return nil }
+        guard let array = decodeObject(of: classes + [NSArray.self], forKey: key) as? NSArray else { return nil }
         var result: [Any] = []
         for element in array {
             if element is NSArray || element is NSDictionary {
@@ -112,6 +121,15 @@ extension NSCoder {
     @nonobjc public func decodeDictionary(
         withKeysOfClasses keyClasses: [AnyClass], objectsOfClasses classes: [AnyClass], forKey key: String
     ) -> [AnyHashable: Any]? {
-        decodeObject(of: [NSDictionary.self] + keyClasses + classes, forKey: key) as? [AnyHashable: Any]
+        let allowed = [NSDictionary.self] + keyClasses + classes
+        guard let result = decodeObject(of: allowed, forKey: key) as? NSDictionary else { return nil }
+        // R12. The collection helpers read a single layer of entries.
+        for (key, value) in result {
+            if key is NSArray || key is NSDictionary || value is NSArray || value is NSDictionary {
+                failWithError(codingError())
+                return nil
+            }
+        }
+        return result as? [AnyHashable: Any]
     }
 }

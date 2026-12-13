@@ -9,6 +9,7 @@ private struct DecodingScope {
     let fields: NSDictionary
     var position = 0
     var allowsNilObject = false
+    var interrupted = false
 
     mutating func next() -> String {
         defer { position += 1 }
@@ -35,8 +36,7 @@ open class NSKeyedUnarchiver: NSCoder {
         guard let archive = try? PropertyListSerialization.propertyList(from: data, format: nil) as? NSDictionary,
               let version = archive.object(forKey: "$version") as? NSNumber, version.int64Value == archiveVersion,
               let top = archive.object(forKey: "$top") as? NSDictionary,
-              let objects = archive.object(forKey: "$objects") as? NSArray, objects.count > 0,
-              objects.object(at: 0) as? String == "$null" else { throw codingError() }
+              let objects = archive.object(forKey: "$objects") as? NSArray, objects.count > 0 else { throw codingError() }
         self.objects = objects
         scope = DecodingScope(fields: top)
         super.init()
@@ -57,6 +57,11 @@ open class NSKeyedUnarchiver: NSCoder {
 
     // docs/spec/Foundation/NSCoding.md Y11. Assume the writer's version.
     open override var systemVersion: UInt32 { 2000 }
+
+    open override func version(forClassName className: String) -> Int {
+        codingVersion(className)
+    }
+
     // docs/spec/Foundation/NSCoding.md D4.
     open override var allowsKeyedCoding: Bool { true }
     open override var requiresSecureCoding: Bool {
@@ -102,7 +107,10 @@ open class NSKeyedUnarchiver: NSCoder {
     private func field(_ key: String) -> Any? {
         precondition(!finished)
         securitySetting = secure
-        guard error == nil else { return nil }
+        guard error == nil else {
+            scope.interrupted = true
+            return nil
+        }
         return scope.fields.object(forKey: key as NSString)
     }
 
@@ -250,15 +258,18 @@ open class NSKeyedUnarchiver: NSCoder {
               let info = objects.object(at: Int(uid.value)) as? NSDictionary,
               let name = info.object(forKey: "$classname") as? String,
               !name.utf8.contains(0) else { return nil }
-        if let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) {
-            return mapped
+        guard let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) else {
+            return objc_lookUpClass(name)
         }
-        return objc_lookUpClass(name)
+        // Y15. A name substitution alone does not authorize an NSError subclass.
+        if secure, mapped is NSError.Type, mapped != NSError.self,
+           info.object(forKey: "$classes") == nil { return nil }
+        return mapped
     }
 
     open override func decodeObject(forKey key: String) -> Any? {
         guard let value = field(key) else { return nil }
-        return resolve(value)
+        return resolve(value, key: key)
     }
 
     // Y10, S10. Resolve every reference under the enclosing allowed-class list.
@@ -267,8 +278,8 @@ open class NSKeyedUnarchiver: NSCoder {
         guard let list = field(key) as? NSArray else { return corrupt(nil) }
         var members: [Any] = []
         for item in list {
-            guard let object = resolve(item), error == nil else {
-                if error == nil { failWithError(codingError()) }
+            guard let object = resolve(item, key: key), error == nil else {
+                if error == nil { failWithError(codingError(NSCoderValueNotFoundError)) }
                 return nil
             }
             members.append(object)
@@ -276,8 +287,25 @@ open class NSKeyedUnarchiver: NSCoder {
         return members
     }
 
-    private func resolve(_ value: Any) -> Any? {
-        guard let uid = value as? KeyedArchiverUID else { return corrupt(nil) }
+    // S10. Include the enclosing field and each allowed class once.
+    private func unexpectedClass(_ cls: AnyClass, key: String) -> Any? {
+        func describe(_ type: AnyClass) -> String {
+            let address = UInt(bitPattern: ObjectIdentifier(type))
+            return "'\(NSStringFromClass(type))' (0x\(String(address, radix: 16)))"
+        }
+        var seen = Set<ObjectIdentifier>()
+        let names = (allowed ?? []).filter { seen.insert(ObjectIdentifier($0)).inserted }
+            .map { "    \"\(describe($0))\"" }.joined(separator: ",\n")
+        let reason = "value for key '\(key)' was of unexpected class \(describe(cls)).\nAllowed classes are:\n {(\n\(names)\n)}"
+        failWithError(codingError(debug: reason))
+        return nil
+    }
+
+    private func resolve(_ value: Any, key: String) -> Any? {
+        guard let uid = value as? KeyedArchiverUID else {
+            failWithError(codingError(value is NSNumber ? NSCoderValueNotFoundError : NSCoderReadCorruptError))
+            return nil
+        }
         let index = Int(uid.value)
         if index == 0 { return nil }
         guard index < objects.count else { return corrupt(nil) }
@@ -290,13 +318,15 @@ open class NSKeyedUnarchiver: NSCoder {
             case .success(let value):
                 guard let object = value else { return nil }
                 // D8, D19. Remapping a name cannot change the class of a cached instance.
-                if entry is NSDictionary && !accepts(type(of: object)) { return corrupt(nil) }
+                if entry is NSDictionary && !accepts(type(of: object)) {
+                    return unexpectedClass(type(of: object), key: key)
+                }
                 return object
             }
         }
         if let fields = entry as? NSDictionary {
-            guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type,
-                  accepts(cls) else { return corrupt(nil) }
+            guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type else { return corrupt(nil) }
+            guard accepts(cls) else { return unexpectedClass(cls, key: key) }
             return initialize(cls, index: index, fields: fields)
         }
         // S1-S2. Direct property-list leaves are read even on a class mismatch. The
@@ -344,15 +374,25 @@ open class NSKeyedUnarchiver: NSCoder {
             return nil
         }
         let object = Unmanaged<AnyObject>.fromOpaque(made).takeRetainedValue()
-        // F6 returns the object on this call. A throwing top-level read can clear
-        // the reader's error, so remember a failed initialization on its reference.
-        decoded[index] = error.map { .failure($0) } ?? .success(object)
+        // F6, Y12(d). Keep a completed object even if the initializer reported
+        // an error. A blocked field read left the object incomplete.
+        if scope.interrupted, let error {
+            decoded[index] = .failure(error)
+        } else {
+            decoded[index] = .success(object)
+        }
         return object
     }
 
     @nonobjc public func decodeTopLevelDecodable<T: Decodable>(_ type: T.Type, forKey key: String) throws -> T? {
         guard let value = field(key) else { return nil }
-        guard let data = value as? Data else {
+        let data: Data
+        if let uid = value as? KeyedArchiverUID, Int(uid.value) < objects.count,
+           let number = objects.object(at: Int(uid.value)) as? NSNumber {
+            data = try PropertyListSerialization.data(fromPropertyList: [number], format: .binary, options: 0)
+        } else if let bytes = value as? Data {
+            data = bytes
+        } else {
             throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Expected an encoded value"))
         }
         let values = try PropertyListDecoder().decode([T].self, from: data)

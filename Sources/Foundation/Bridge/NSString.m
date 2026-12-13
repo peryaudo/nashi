@@ -128,6 +128,11 @@ NSString *_NashiShortStringCreate(const unichar *characters, NSUInteger length) 
 
 @implementation NSString
 
+// NSCoding.md X8. Register the class version before the first archive lookup.
++ (void)load {
+    class_setVersion(self, 1);
+}
+
 + (instancetype)allocWithZone:(struct _NSZone *)zone {
     if (self == [NSString class]) {
         return [_NashiUTF16String allocWithZone:zone];
