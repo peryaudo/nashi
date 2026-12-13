@@ -11,26 +11,30 @@ import FoundationEssentials
 
 extension ProcessInfo {
     public var isMacCatalystApp: Bool {
+        // Nashi runs as an iOS app outside Mac Catalyst and macOS (docs/spec/Foundation/ProcessInfo.md, P8).
         false
     }
 
     public var isiOSAppOnMac: Bool {
+        // Nashi's iOS apps run outside macOS (docs/spec/Foundation/ProcessInfo.md, P8).
         false
     }
 
     @available(iOS 26.1, *)
     public var isiOSAppOnVision: Bool {
+        // Nashi's iOS apps run outside visionOS (docs/spec/Foundation/ProcessInfo.md, P8).
         false
     }
 
-    // Legacy Mach identity reported by the pinned iOS runtime (memo O5).
     @available(iOS, introduced: 2.0, deprecated: 8.0)
     public func operatingSystem() -> Int {
+        // Legacy Mach identifier of the pinned iOS runtime (docs/spec/Foundation/ProcessInfo.md, O5).
         5
     }
 
     @available(iOS, introduced: 2.0, deprecated: 8.0)
     public func operatingSystemName() -> String {
+        // Legacy Mach name of the pinned iOS runtime (docs/spec/Foundation/ProcessInfo.md, O5).
         "NSMACHOperatingSystem"
     }
 
@@ -39,6 +43,7 @@ extension ProcessInfo {
     }
 
     public var isLowPowerModeEnabled: Bool {
+        // The simulated device models Low Power Mode as off (docs/spec/Foundation/ProcessInfo.md, T1–T3).
         false
     }
 
