@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n6_copy_of_copy",
+  "records": [
+    {
+      "key": "same_as_first_copy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c11c4b60024152a8303de07543373e25b767903f7a9683d98b9e74cf7f9f5a"
+}

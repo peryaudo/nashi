@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n2_name_capture",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a9a62f6391421a067c5b781753e962b0f17fd5dd350722c619efcff1b8ab6a1"
+}

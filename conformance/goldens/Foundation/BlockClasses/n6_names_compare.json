@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/BlockClasses/n6_names_compare",
+  "records": [
+    {
+      "key": "nocap_eq_cap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cap_eq_copy",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nocap_eq_copynocap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_eq_copynocap",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "m",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afec3ca052dda2e260714a1239db128eeb5fc9d4cdccd5e57dd051ee67e0f4e2"
+}

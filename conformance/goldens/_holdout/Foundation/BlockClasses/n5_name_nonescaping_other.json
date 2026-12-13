@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n5_name_nonescaping_other",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "t",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "463a005d552edd747f996d5da16daaa34924af16cf473f526fa632c73ddd5355"
+}

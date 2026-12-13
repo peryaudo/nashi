@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/n4_chain_copy_nocapture",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87b6ca10bd2e81f8ed27caf300aa704b72368e3f79509d036dcb2f5b27721748"
+}

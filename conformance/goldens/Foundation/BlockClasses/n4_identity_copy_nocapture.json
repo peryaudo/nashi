@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/n4_identity_copy_nocapture",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a28449c1d31fd26a30fb3a4d9a74d252b481f53730144fa9300de6dfb64ee4d6"
+}

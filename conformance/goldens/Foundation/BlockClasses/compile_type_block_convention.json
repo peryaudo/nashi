@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/BlockClasses/compile_type_block_convention",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "034c64cdf1b4fd754600638ad0cea122ab7c9e25e68445ccdbededd62a634b69"
+}
