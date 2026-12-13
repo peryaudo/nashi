@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_punctuation_plane3",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20db430a2d4c6066957d227a81ea4fab94958eae85ac20627b43777e0be3aa49"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/characterSet_punctuation_adjacent_categories",
+  "records": [
+    {
+      "key": "math",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "currency",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "modifier",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "separators",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "p",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ab69b032922ac99f2d107409267ba791ac4d6b5040f95fc83450444dac6b6a2"
+}

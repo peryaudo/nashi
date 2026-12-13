@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/String/range_regex_substring_subrange_options",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "ci",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "anchoredHit",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "anchoredMiss",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredCI",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "anchoredCISpace",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "caret",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "dollar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "noRegexCI",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "noRegexAnchoredCI",
+      "kind": "value",
+      "value": [6, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1174f9889021fe88f647c4caf849552107f28f0e3b873d503acc3dae0663ce77"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/String/characterSet_punctuation_latin1",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [161, 161],
+        [167, 167],
+        [171, 171],
+        [182, 183],
+        [187, 187],
+        [191, 191]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b574051daa044847c7c03ec2eb5f89dd0a773f3c531e8de2eae287067d7e965d"
+}

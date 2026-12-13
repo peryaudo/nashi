@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/characterSet_punctuation_ascii",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [33, 35],
+        [37, 42],
+        [44, 47],
+        [58, 59],
+        [63, 64],
+        [91, 93],
+        [95, 95],
+        [123, 123],
+        [125, 125]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d4da833ae2b8f506231ff1db7b96da734408706d437ccf844ba77493056a329"
+}

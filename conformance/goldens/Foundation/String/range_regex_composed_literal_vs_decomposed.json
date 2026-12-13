@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/range_regex_composed_literal_vs_decomposed",
+  "records": [
+    {
+      "key": "composed",
+      "kind": "value",
+      "value": [3, 8]
+    },
+    {
+      "key": "decomposedPattern",
+      "kind": "value",
+      "value": [3, 7]
+    },
+    {
+      "key": "dot",
+      "kind": "value",
+      "value": [3, 8]
+    },
+    {
+      "key": "dotThenBang",
+      "kind": "value",
+      "value": [3, 9]
+    },
+    {
+      "key": "baseOnly",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd8841447923ae3f40ace6d09f942f5ca0b771bc4fff2c6432a6684c1a58307"
+}
