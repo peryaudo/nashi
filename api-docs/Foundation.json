@@ -68244,6 +68244,78 @@
       "url": "https://developer.apple.com/documentation/foundation/processinfo/thermalstate-swift.enum",
       "area": "Foundation/ProcessInfo",
       "compileProbe": "Foundation/ProcessInfo/compile_conforms_ThermalState_SendableMetatype"
+    },
+    {
+      "name": "NSOperatingSystemVersion",
+      "kind": "struct",
+      "declaration": "typedef struct { ... } NSOperatingSystemVersion;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_struct_OperatingSystemVersion"
+    },
+    {
+      "name": "NSOperatingSystemVersion.majorVersion",
+      "kind": "property",
+      "declaration": "NSInteger majorVersion;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/majorversion",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_majorVersion"
+    },
+    {
+      "name": "NSOperatingSystemVersion.minorVersion",
+      "kind": "property",
+      "declaration": "NSInteger minorVersion;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/minorversion",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_minorVersion"
+    },
+    {
+      "name": "NSOperatingSystemVersion.patchVersion",
+      "kind": "property",
+      "declaration": "NSInteger patchVersion;",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/patchversion",
+      "area": "Foundation/ProcessInfo",
+      "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_patchVersion"
     }
   ]
 }

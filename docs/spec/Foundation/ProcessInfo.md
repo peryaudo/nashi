@@ -63,14 +63,18 @@ iOS 26.2; availability below is what the pages state.
 
 ### The declarations
 
-`api-docs/Foundation.json` holds 87 entries of the area: the class with the eight conformances
+`api-docs/Foundation.json` holds 91 entries of the area: the class with the eight conformances
 the page lists (it inherits from `NSObject`, and conforms to `CVarArg`,
 `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`,
 `NSObjectProtocol`, `Sendable`, `SendableMetatype`), its members, `OperatingSystemVersion`, the
 nested `ActivityOptions` and `ThermalState`, and `NSNotification.Name.NSProcessInfoPowerStateDidChange`.
+Four of them are the Objective-C spelling of the version structure: `NSOperatingSystemVersion` and
+its `majorVersion`, `minorVersion` and `patchVersion`, as the Objective-C variant of the
+structure's pages declares them. Their compile probes are those of the Swift spelling, the same
+type.
 
 The entry of the class itself is the one main holds (ADR-0137): its `area` is `Foundation/TypeIndex`
-and it names the compile probe `Foundation/TypeIndex/compile_ProcessInfo`; the other 86 entries
+and it names the compile probe `Foundation/TypeIndex/compile_ProcessInfo`; the other 90 entries
 carry the area `Foundation/ProcessInfo`.
 
 Seven members are macOS only; their entries say iOS lacks them (`availability.iOS` null):
@@ -141,6 +145,9 @@ and `ProcessInfo.ThermalStateDidChangeMessage` (iOS 26.0, the typed messages of
 - `operatingSystemVersion` is the version of the running system as an `OperatingSystemVersion`.
 - `isOperatingSystemAtLeast(_:)` is true when the running system's version is the given one or
   later, comparing major, minor and patch.
+- The structure is one type with two documented spellings: `OperatingSystemVersion` in Swift and
+  `NSOperatingSystemVersion` in Objective-C (the Objective-C variant of
+  foundation/operatingsystemversion).
 - `OperatingSystemVersion()` has all three components zero; the memberwise initializer takes
   the three values. The components are the major, minor and update numbers (10, 9 and 3 of
   10.9.3).
@@ -257,17 +264,15 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
-  NSOperatingSystemVersion spelling (`o4_version_*`). The target's Swift struct
-  has the public OperatingSystemVersion name, so its default description uses
-  that spelling. K7 rules out supplying the oracle spelling through a
-  description protocol conformance.
+  `NSOperatingSystemVersion` spelling (`o4_version_*`). Required of Nashi: the structure's own
+  name, which the standard library's default description prints, is `NSOperatingSystemVersion`,
+  and `OperatingSystemVersion` names that same type (a type alias); `api-docs` lists both. The
+  structure gains no description-protocol conformance, so both K7 casts stay false.
 - O5. The pinned runtime returns the Mach constant 5 and the name `NSMACHOperatingSystem`
   (`o5_operating_system`, `o5_operating_system_name`). Both values survive renaming the
   process (`o5_operating_system_after_rename`). The target exposes the same Mach identity.
 - O6. The hostname was nonempty, contained no whitespace or newlines, and matched a
   second read (`o6_hostname_stable`). The target retains the vendored hostname lookup.
-  The whitespace check uses the Swift character-set search from the
-  [String](String.md) area.
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
   and page-aligned (`m2_memory`). It equals the sysconf physical page count multiplied by
   the sysconf page size (`m2_memory_sysconf`). Uptime is positive, nondecreasing, within 0.1 s of
@@ -322,10 +327,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - The deprecation warning of `operatingSystem()` and `operatingSystemName()`: a warning changes
   neither whether source builds nor what it does, and a golden holds no compiler diagnostic. The
   deprecation is taken from the pages and recorded in `api-docs`.
+- Whether Swift source on iOS can name the structure `NSOperatingSystemVersion`: the Swift
+  declaration of its page is `OperatingSystemVersion` only, and a probe that writes the other name
+  and does not build records nothing. An official compiler diagnostic for that name would settle it.
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ.
-- `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
-  the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
@@ -369,13 +375,10 @@ on the Nashi target, before `g5_suffix_tick_rate` and the two K7 probes were add
 The subsequent target run exited with status 2 and reported
 `Foundation/ProcessInfo: public 162/164 PASS (2 FAIL)`.
 
-- `o4_version_description` checks the reflected type name. Matching the oracle
-  spelling while preserving both K7 results requires API inventory coverage
-  for the underlying type name and its Swift spelling.
-- `o6_hostname_stable` failed only its whitespace check. That assertion uses
-  `StringProtocol.rangeOfCharacter(from:options:range:)` from Foundation/String.
-  It can be judged with that item present or with a probe that checks the
-  hostname's characters directly.
+- `o4_version_description` failed on the type name: the requirement under O1–O4 is not yet met.
+- `o6_hostname_stable` failed only its whitespace check, which then searched the string with an
+  API of Foundation/String. The probe now tests each scalar with the standard library, so it
+  judges `hostName` alone; it and `o4_version_description_reported` await their goldens.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
