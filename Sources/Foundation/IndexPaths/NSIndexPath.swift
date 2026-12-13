@@ -6,133 +6,110 @@ import FoundationEssentials
 internal import Synchronization
 internal import NashiRuntime
 
-@objc(NSIndexPath)
-open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceInitializable, @unchecked Sendable {
-    private let path: IndexPath
+private final class WeakIndexPath {
+    weak var object: NSIndexPath?
 
-    private final class WeakPath {
-        weak var object: NSIndexPath?
+    init(_ object: NSIndexPath) {
+        self.object = object
+    }
+}
 
-        init(_ object: NSIndexPath) {
-            self.object = object
+private let sharedIndexPaths = Mutex<[IndexPath: WeakIndexPath]>([:])
+
+@_cdecl("_NashiShareIndexPath")
+internal func shareIndexPath(_ object: NSIndexPath, _ indexes: UnsafePointer<Int>?, _ length: Int) -> NSIndexPath {
+    let path = IndexPath(indexes: UnsafeBufferPointer(start: indexes, count: length))
+    return sharedIndexPaths.withLock { paths in
+        if let existing = paths[path]?.object { return existing }
+        if paths.count == paths.capacity {
+            paths = paths.filter { $0.value.object != nil }
         }
+        paths[path] = WeakIndexPath(object)
+        return object
+    }
+}
+
+@_cdecl("_NashiDecodeIndexPath")
+internal func decodeIndexPath(
+    _ object: NSIndexPath,
+    _ coder: NSCoder,
+    _ store: @convention(c) (NSIndexPath, UnsafePointer<Int>?, Int) -> Void
+) -> Bool {
+    guard type(of: object) == NSIndexPath.self, coder.allowsKeyedCoding,
+          let decoded = decodePath(with: coder), coder.error == nil else {
+        if coder.error == nil { coder.failWithError(codingError()) }
+        return false
+    }
+    Array(decoded).withUnsafeBufferPointer { buffer in
+        store(object, buffer.baseAddress, buffer.count)
+    }
+    return true
+}
+
+private func decodePath(with coder: NSCoder) -> IndexPath? {
+    // Read archives written by Nashi before it adopted the oracle layout.
+    if !coder.containsValue(forKey: "NSIndexPathLength") {
+        guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.indexes"),
+              data.length.isMultiple(of: MemoryLayout<Int64>.size) else { return nil }
+        let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
+        let indexes = stride(from: 0, to: bytes.count, by: MemoryLayout<Int64>.size).lazy.map { offset in
+            Int(Int64(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int64.self)))
+        }
+        return IndexPath(indexes: indexes)
     }
 
-    private static let sharedPaths = Mutex<[IndexPath: WeakPath]>([:])
-
-    // Subclasses in other modules need this initializer to inherit the convenience initializers.
-    @usableFromInline
-    // Optimized super.init dispatch can reenter the convenience initializer on a subclass.
-    @_optimize(none)
-    internal init(storage path: IndexPath) {
-        self.path = path
-        super.init()
-    }
-
-    public override convenience init() {
-        self.init(path: IndexPath())
-    }
-
-    @objc(initWithIndexes:length:)
-    public init(indexes: UnsafePointer<Int>?, length: Int) {
-        precondition(length >= 0 && (length == 0 || indexes != nil), "Invalid index buffer")
-        path = IndexPath(indexes: UnsafeBufferPointer(start: indexes, count: length))
-        super.init()
-    }
-
-    fileprivate convenience init(path: IndexPath) {
-        if Self.self == NSIndexPath.self {
-            let shared = NSIndexPath.sharedPaths.withLock { paths in
-                if let existing = paths[path]?.object { return existing }
-                if paths.count == paths.capacity {
-                    paths = paths.filter { $0.value.object != nil }
+    let count = coder.decodeInteger(forKey: "NSIndexPathLength")
+    guard coder.error == nil, count >= 0 else { return nil }
+    switch count {
+    case 0:
+        return IndexPath()
+    case 1:
+        guard coder.containsValue(forKey: "NSIndexPathValue") else { return nil }
+        return IndexPath(index: coder.decodeInteger(forKey: "NSIndexPathValue"))
+    default:
+        guard let data = coder.decodeObject(of: NSData.self, forKey: "NSIndexPathData"),
+              count <= data.length else { return nil }
+        let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
+        var indexes = [Int]()
+        var offset = 0
+        for _ in 0..<count {
+            var value: UInt = 0
+            for shift in stride(from: 0, to: UInt.bitWidth, by: 7) {
+                guard offset < bytes.count else { return nil }
+                let byte = bytes[offset]
+                offset += 1
+                let payload = UInt(byte & 0x7f)
+                guard payload <= UInt.max >> shift else { return nil }
+                value |= payload << shift
+                if byte & 0x80 == 0 {
+                    indexes.append(Int(bitPattern: value))
+                    break
                 }
-                let object = NSIndexPath(storage: path)
-                paths[path] = WeakPath(object)
-                return object
+                guard shift + 7 < UInt.bitWidth else { return nil }
             }
-            self.init(shared: unsafeDowncast(shared, to: Self.self))
-        } else {
-            self.init(storage: path)
         }
+        guard offset == bytes.count else { return nil }
+        return IndexPath(indexes: indexes)
+    }
+}
+
+extension NSIndexPath: @unchecked Sendable {}
+
+extension NSIndexPath {
+    private var path: IndexPath {
+        IndexPath._unconditionallyBridgeFromObjectiveC(self)
     }
 
-    @objc(initWithIndex:)
-    public convenience init(index: Int) {
-        self.init(path: IndexPath(index: index))
-    }
-
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        guard Self.self == NSIndexPath.self, coder.allowsKeyedCoding,
-              let decoded = Self.decodePath(with: coder), coder.error == nil else {
-            if coder.error == nil { coder.failWithError(codingError()) }
-            return nil
-        }
-        path = decoded
-        super.init()
-    }
-
-    private static func decodePath(with coder: NSCoder) -> IndexPath? {
-        // Read archives written by Nashi before it adopted the oracle layout.
-        if !coder.containsValue(forKey: "NSIndexPathLength") {
-            guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.indexes"),
-                  data.length.isMultiple(of: MemoryLayout<Int64>.size) else { return nil }
-            let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
-            let indexes = stride(from: 0, to: bytes.count, by: MemoryLayout<Int64>.size).lazy.map { offset in
-                Int(Int64(littleEndian: bytes.loadUnaligned(fromByteOffset: offset, as: Int64.self)))
-            }
-            return IndexPath(indexes: indexes)
-        }
-
-        let count = coder.decodeInteger(forKey: "NSIndexPathLength")
-        guard coder.error == nil, count >= 0 else { return nil }
-        switch count {
-        case 0:
-            return IndexPath()
-        case 1:
-            guard coder.containsValue(forKey: "NSIndexPathValue") else { return nil }
-            return IndexPath(index: coder.decodeInteger(forKey: "NSIndexPathValue"))
-        default:
-            guard let data = coder.decodeObject(of: NSData.self, forKey: "NSIndexPathData"),
-                  count <= data.length else { return nil }
-            let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
-            var indexes = [Int]()
-            var offset = 0
-            for _ in 0..<count {
-                var value: UInt = 0
-                for shift in stride(from: 0, to: UInt.bitWidth, by: 7) {
-                    guard offset < bytes.count else { return nil }
-                    let byte = bytes[offset]
-                    offset += 1
-                    let payload = UInt(byte & 0x7f)
-                    guard payload <= UInt.max >> shift else { return nil }
-                    value |= payload << shift
-                    if byte & 0x80 == 0 {
-                        indexes.append(Int(bitPattern: value))
-                        break
-                    }
-                    guard shift + 7 < UInt.bitWidth else { return nil }
-                }
-            }
-            guard offset == bytes.count else { return nil }
-            return IndexPath(indexes: indexes)
-        }
-    }
-
-    @objc open var length: Int {
-        path.count
-    }
-
-    open func adding(_ index: Int) -> IndexPath {
+    @objc(indexPathByAddingIndex:) open func adding(_ index: Int) -> IndexPath {
         path.appending(index)
     }
 
-    open func removingLastIndex() -> IndexPath {
+    @objc(indexPathByRemovingLastIndex) open func removingLastIndex() -> IndexPath {
         path.dropLast()
     }
 
-    open func compare(_ otherObject: IndexPath) -> ComparisonResult {
+    public func compare(_ otherObject: IndexPath) -> ComparisonResult {
+        let path = self.path
         // U20 observes the unsigned ordering of the Objective-C indexes.
         for (left, right) in zip(path, otherObject) where left != right {
             return UInt(bitPattern: left) < UInt(bitPattern: right) ? .orderedAscending : .orderedDescending
@@ -140,85 +117,57 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         if path.count == otherObject.count { return .orderedSame }
         return path.count < otherObject.count ? .orderedAscending : .orderedDescending
     }
+}
 
-    @objc(indexAtPosition:)
-    open func index(atPosition position: Int) -> Int {
-        position >= 0 && position < path.count ? path[position] : NSNotFound
-    }
-
-    open func getIndexes(_ indexes: UnsafeMutablePointer<Int>, range positionRange: NSRange) {
-        let start = positionRange.location
-        let count = positionRange.length
-        precondition(start >= 0 && start <= path.count && count >= 0 && count <= path.count - start,
-                     "Index path range out of bounds")
-        for offset in 0..<count {
-            indexes[offset] = path[start + offset]
+@_cdecl("_NashiIndexPathHash")
+internal func indexPathHash(_ indexes: UnsafePointer<Int>?, _ length: Int) -> Int {
+    let path = UnsafeBufferPointer(start: indexes, count: length)
+    // The compact hash packs the length tag and consecutive 13-bit indexes.
+    let lengthBits = 8
+    let indexBits = 13
+    let indexLimit = 1 << indexBits
+    if path.count <= (Int.bitWidth - lengthBits) / indexBits,
+       path.allSatisfy({ (0..<indexLimit).contains($0) }) {
+        var result = (path.count << 3) | 6
+        for (position, index) in path.enumerated() {
+            result |= index << (lengthBits + position * indexBits)
         }
+        return result
     }
 
-    @available(iOS, introduced: 2.0, deprecated: 27.3)
-    @objc(getIndexes:)
-    open func getIndexes(_ indexes: UnsafeMutablePointer<Int>) {
-        getIndexes(indexes, range: NSRange(location: 0, length: length))
-    }
+    return path.count &+ ((path.first ?? 0) << 8) &+ ((path.last ?? 0) << 36)
+}
 
-    open override func isEqual(_ object: Any?) -> Bool {
-        guard let other = object as? NSIndexPath else { return false }
-        return path == other.path
-    }
+extension NSIndexPath: NSSecureCoding {}
 
-    open override var hash: Int {
-        // The compact hash packs the length tag and consecutive 13-bit indexes.
-        let lengthBits = 8
-        let indexBits = 13
-        let indexLimit = 1 << indexBits
-        if path.count <= (Int.bitWidth - lengthBits) / indexBits,
-           path.allSatisfy({ (0..<indexLimit).contains($0) }) {
-            var result = (path.count << 3) | 6
-            for (position, index) in path.enumerated() {
-                result |= index << (lengthBits + position * indexBits)
+@_cdecl("_NashiEncodeIndexPath")
+internal func encodeIndexPath(_ object: NSIndexPath, _ coder: NSCoder, _ indexes: UnsafePointer<Int>?, _ length: Int) {
+    guard coder.allowsKeyedCoding else { nashiUnimplemented("NSIndexPath.encode(with:)") }
+    // U29: inherited encoding rejects secure keyed archives of subclasses.
+    if let archiver = coder as? NSKeyedArchiver, archiver.requiresSecureCoding,
+       type(of: object) != NSIndexPath.self {
+        archiver.rejectInvalidCodingValue()
+        return
+    }
+    let path = UnsafeBufferPointer(start: indexes, count: length)
+    coder.encode(path.count, forKey: "NSIndexPathLength")
+    switch path.count {
+    case 0:
+        break
+    case 1:
+        coder.encode(path[0], forKey: "NSIndexPathValue")
+    default:
+        var bytes = Data()
+        for index in path {
+            var value = UInt(bitPattern: index)
+            while value >= 0x80 {
+                bytes.append(UInt8(truncatingIfNeeded: value) | 0x80)
+                value >>= 7
             }
-            return result
+            bytes.append(UInt8(value))
         }
-
-        return path.count &+ ((path.first ?? 0) << 8) &+ ((path.last ?? 0) << 36)
+        coder.encode(NSMutableData(data: bytes), forKey: "NSIndexPathData")
     }
-
-    @objc(copyWithZone:)
-    open func copy(with zone: NSZone? = nil) -> Any {
-        self
-    }
-
-    @objc(encodeWithCoder:)
-    open func encode(with coder: NSCoder) {
-        guard coder.allowsKeyedCoding else { nashiUnimplemented("NSIndexPath.encode(with:)") }
-        // U29: inherited encoding rejects secure keyed archives of subclasses.
-        if let archiver = coder as? NSKeyedArchiver, archiver.requiresSecureCoding,
-           type(of: self) != NSIndexPath.self {
-            archiver.rejectInvalidCodingValue()
-            return
-        }
-        coder.encode(path.count, forKey: "NSIndexPathLength")
-        switch path.count {
-        case 0:
-            break
-        case 1:
-            coder.encode(path[0], forKey: "NSIndexPathValue")
-        default:
-            var bytes = Data()
-            for index in path {
-                var value = UInt(bitPattern: index)
-                while value >= 0x80 {
-                    bytes.append(UInt8(truncatingIfNeeded: value) | 0x80)
-                    value >>= 7
-                }
-                bytes.append(UInt8(value))
-            }
-            coder.encode(NSMutableData(data: bytes), forKey: "NSIndexPathData")
-        }
-    }
-
-    open class var supportsSecureCoding: Bool { true }
 }
 
 extension NSIndexPath: _HasCustomAnyHashableRepresentation {
@@ -236,7 +185,9 @@ extension IndexPath: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSIndexPath
 
     public func _bridgeToObjectiveC() -> NSIndexPath {
-        NSIndexPath(path: self)
+        Array(self).withUnsafeBufferPointer { buffer in
+            NSIndexPath(indexes: buffer.baseAddress, length: buffer.count)
+        }
     }
 
     public static func _forceBridgeFromObjectiveC(_ x: NSIndexPath, result: inout IndexPath?) {

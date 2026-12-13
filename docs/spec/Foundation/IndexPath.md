@@ -246,8 +246,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - C6. Vary large first and last indexes together to distinguish how their contributions
   combine when their shifted fields overlap. Compare equal base and subclass instances.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
-  constructions of longer paths, signed extremes, and plain paths against subclass instances
-  to determine where sharing stops.
+  constructions of longer paths and signed extremes, a base instance and a subclass instance
+  with the same indexes, and a decoded `[1, 2]` against its live original. The implementation
+  shares live base-class paths by value, initializes subclasses separately, and decodes into a
+  fresh object.
 - C8. Construct a custom unkeyed coder that records the type encodings and values passed by
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
@@ -258,6 +260,8 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
   for each. Archive a negative singleton to check the signed scalar representation.
+- C12. Compile a subclass that overrides `compare(_:)` and call the method on a base-typed
+  reference to check Swift override availability and dispatch.
 
 ## Oracle answers
 
@@ -365,21 +369,18 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
   both sides of the selected range across all four storage forms (D5, U8, and C9).
-- `NSIndexPath` stores an immutable `IndexPath`. Its comparison uses the unsigned bit
+- `NSIndexPath` owns an immutable copy of its indexes. Its comparison uses the unsigned bit
   representation of each index to match U20. The reference hash models the observed contributions
   with a compact form using 13-bit index fields and an alternate form combining the length
   and shifted endpoints with wrapping addition. Both forms agree with the public boundary
   and interior samples (U21).
-- The pointer initializer is designated so subclasses can override it and call
-  `super.init(indexes:length:)` (D12, U29). Swift designated initialization allocates a
-  distinct reference. In `ns_identity_of_equal_paths`, the target records `two = false`
-  for the two `[1, 2]` constructions where the simulator golden records `two = true`.
-  The explicit pointer probe confirms that the oracle shares the tested instances by
-  value across buffers. Matching that behavior requires returning an existing instance
-  from the allocating initializer while retaining the designated superclass initializer.
-  A weak cache shares live plain paths for the empty and single-index initializers and the
-  value bridge. The storage initializer is visible across modules and is compiled without
-  optimization to preserve superclass initializer dispatch.
+- The Objective-C pointer initializer can return a shared base-class instance (U22) while
+  remaining designated for subclass calls to `super.init(indexes:length:)` (D12, U29).
+  It uses a locked weak cache keyed by the copied path. The empty initializer, singleton
+  initializer, and value bridge all use this entry point.
+- `compare(_:)` is a Swift extension member. Swift subclasses cannot override it through
+  that declaration. The public probes cover its return values (U20) and leave override
+  availability open (C12).
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
   The inherited encoder rejects subclass instances when an `NSKeyedArchiver` requires
   secure coding (U29).
