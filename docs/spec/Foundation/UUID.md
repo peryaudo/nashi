@@ -299,8 +299,8 @@ golden of that text; each is repaired under its id.
   and exited 0. The judge reported `Foundation/UUID: public 186/186 PASS` against the
   Nashi target build, including the Linux compile check for `random(using:)`.
   The latest rerun of `make conform FILTER=Foundation/UUID` under `harness/long-run`
-  (`uuid-implementer-verify`) returned `state=exited` and `exit=killed` after printing
-  the `tools/conform` invocation. The earlier 186/186 pass remains the latest judge verdict.
+  (`uuid-current-verification`) returned `state=exited` and `exit=killed` without
+  printing a judge verdict. The earlier 186/186 pass remains the latest judge verdict.
   A separate metadata check confirmed the struct's area and probe link, the target-area entry,
   and that all 47 current documentation entries link to public compile probes whose source
   hashes match their goldens.
