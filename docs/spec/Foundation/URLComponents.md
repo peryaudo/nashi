@@ -742,6 +742,12 @@ No public probe replaces the conversion probes; N10 stays open.
   `Foundation/URLComponents: public 329/329 PASS` against the Nashi target. This includes
   the reference type (T1), both user and password setters (T2), and the class and reference
   bits observed after conditionally casting a subclass copy from `Any` to `AnyObject` (A33).
+- After the bridge changes in N14, the judge again reported
+  `Foundation/URLComponents: public 329/329 PASS`. The separate target program
+  `URLComponents` printed only `checks: 40`. It checked equality and hashing for independent
+  objects and copies, as well as the components description. With `item-description` it
+  trapped at `NSURLQueryItem.description`.
+  These object checks are Linux results only. N14 lists the missing oracle observations.
 
 ## On the target (M4)
 
