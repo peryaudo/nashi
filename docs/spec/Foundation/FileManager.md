@@ -1439,3 +1439,11 @@ named `URLResourceValues.isPackage` in package-skipping enumeration or
 direct resource lookup. The shared compile-failure record lock could not
 be opened. Both TypeIndex entries matched main `394d81563` in field order
 and values, and the target list contained `Foundation/FileManager` once.
+
+The public judge at `cc1388f3e` exited with status 2 and reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)`. All 14 traps
+named `URLResourceValues.isPackage` across direct resource lookup and
+package-skipping enumeration. The judge could not open the shared
+compile-failure record lock. The two TypeIndex entries matched main
+`394d81563` in field order and values, and the target list contained
+`Foundation/FileManager` once.
