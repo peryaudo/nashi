@@ -1043,6 +1043,17 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   the module name and hexadecimal addresses with `<module>` and `0x?` and remove bracketed
   paths. For the outer throw the holder probes record only the domain and code.
 
+- S11. `requiresSecureCoding` transitions (D28, Y10b), on an unarchiver from
+  `init(forReadingFrom:)` unless said otherwise. Set to `false` when fresh and read back
+  (`s11_a_false_fresh_flag`); then decode a class that adopts only `NSCoding`
+  (`s11_b_false_fresh_decode`), with the same decode on an untouched reader as the control
+  (`s11_c_default_decode`): an object or `nil` and the error tells whether the assignment took
+  effect. Set to `true` and read back (`s11_d_set_true`), then to `false`
+  (`s11_e_true_then_false`). Read a keyed integer and read the flag (`s11_f_read_flag`), then set
+  it to `false` (`s11_g_read_then_false`). On a reader from `init(forReadingWith:)`, set `true`
+  and then `false` (`s11_h_with_true_then_false`; `s6_set_secure` is one step short). Each
+  assignment or decode may raise (D28) and end the process.
+
 ### F: failures, the policy, and the error
 
 - F1. `init(forReadingFrom:)` with each malformed input of "Malformed archives" (empty, ASCII
@@ -1668,7 +1679,7 @@ Where the three kinds of case of §7.6 step 4 lie for each symbol; the item name
 | `allowsKeyedCoding` | A1 | X1 | A2 |
 | `containsValue(forKey:)` | P5 | P11, B2 | O6 |
 | `decodingFailurePolicy` (both), the enumeration, its cases, `init(rawValue:)`, `rawValue` | F8 | C3 | P7, A1 |
-| `requiresSecureCoding` (all three) | S6 | A2 | A9, S4 |
+| `requiresSecureCoding` (all three) | S6 | A2 | A9, S4, S11 |
 | `allowedClasses` | S3 | A1 | S2 |
 | keyed `encode(_:forKey:)` (seven), the keyed integer and floating decoders | P1 | P2, P3, P4, P8 | P6, P7, P9 |
 | `encodeCInt(_:forKey:)`, `decodeCInt(forKey:)` | P12 | P12 (absent key) | P12 (as `decodeInt64`, from `Int64`) |
@@ -1865,14 +1876,11 @@ The holdout of this area covers the same behaviors as the public probes above; i
 These cases lack direct observations. The inputs that would settle them are named
 (`nashi-implementer.md` R62).
 
-- Y19, Y2/D28 limit and flag transitions: no new probe. A multiplicity between 2^28 and 2^60
-  exceeds the one-second budget (R19) on the oracle, so the largest accepted value stays open;
-  the flag-transition cases stay under this list.
-- Y2, D28. Read back the flag after the assignment in Y10b and decode an object
-  without secure coding support. Repeat the assignment after explicitly setting
-  the flag to true and separately after reading a field with the secure default.
-  Nashi lets the caller disable the initial default and applies D28 after
-  an explicit requirement or the first secure field lookup.
+- Y19 limit: no new probe. A multiplicity between 2^28 and 2^60 exceeds the one-second budget
+  (R19) on the oracle, so the largest accepted value stays open.
+- Y2, D28. The flag transitions are item S11. Until the oracle answers them, Nashi lets the
+  caller disable the initial default and applies D28 after an explicit requirement or the first
+  secure field lookup.
 - Y2. The documented exceptions (D15, D25, D27): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, a secure archiver asked
   to encode an object of a class that does not adopt `NSSecureCoding` with `encode(_:forKey:)`, a
