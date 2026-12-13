@@ -482,6 +482,12 @@ Only what the cited goldens record (R70); everything else is open above.
   (`archive_local_zone`, `archive_bridged_autoupdating_zone`, `unarchive_unknown_name`).
   The bridge preserves the autoupdating identity and gives the same AnyHashable
   representation as the Swift value (`bridge_autoupdating_round_trip`, `bridge_any_hashable`).
+  Copying the pinned local zone gives a `GMT` zone that still compares equal to
+  `autoupdatingCurrent` (`nstz_copy_of_local`). The pinned system zone archives as
+  `NSTimeZone` with `NS.name` and `NS.data` and decodes as `GMT`, equal to the original
+  snapshot and unequal to `autoupdatingCurrent` (`archive_system_zone`). Decoding an
+  empty JSON object reports `keyNotFound` for `identifier` at the root. A numeric
+  identifier reports `typeMismatch` at the `identifier` key (`json_decode_wrong_shape`).
 
 - U37. The reference initializer preserves the exact offset for 64799, 64800 and -64800
   (`nstz_seconds_limits`). For 64801, -64801 and `Int.max`, the probes observed a zero
