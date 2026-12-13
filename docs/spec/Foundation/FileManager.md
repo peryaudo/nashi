@@ -500,5 +500,10 @@ judge reported `Foundation/FileManager: public 247/247 PASS`. The flow reran
 It exited 0 and again reported `Foundation/FileManager: public 247/247 PASS`.
 After the sampled suffix classifier was removed and the package metadata golden refreshed,
 the target judge reported `Foundation/FileManager: public 246/251 PASS (5 TRAP)`.
-All five package enumeration probes trap when the target attempts to classify a directory
-with `skipsPackageDescendants` enabled.
+The flow's `make conform FILTER=Foundation/FileManager` exited 2. It reported
+`unimplemented: "FileManager.DirectoryEnumerationOptions.skipsPackageDescendants"` in
+`enumerator_url_package_metadata`, `enumerator_url_package_root_and_nested`,
+`enumerator_url_package_suffixes`, `enumerator_url_package_suffixes_more`, and
+`enumerator_url_skips_package_descendants`. These probes observe descent for particular
+directories in the oracle app. Implementing classification for arbitrary directories requires
+a general rule or a complete authoritative source for the suffix domain (R68).
