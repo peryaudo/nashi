@@ -437,8 +437,11 @@ Errors
   In `enumerator_url_package_suffixes_wide`, all 48 directories are yielded.
   The enumerator omits children under `.pages-tef`, `.rtfd`, `.dSYM`,
   `.imovielibrary`, and `.band`, and visits children under the other 43 suffixes.
-  `enumerator_url_package_suffixes_sweep` adds 48 further suffixes as another public sample of
-  the descent domain; the oracle result records which of them omit children.
+  In `enumerator_url_package_suffixes_sweep`, all 48 directories are yielded. Children are
+  omitted under `.bundle`, `.app`, `.prefpane`, `.menu`, `.scptd`, `.appex`,
+  `.systemextension`, `.kext`, `.ppp`, `.mdimporter`, `.saver`, `.theater`,
+  `.rtfd`, `.pages`, `.numbers`, `.key`, and `.template`. All 31 other sampled
+  directories are visited with their children.
   In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
   with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
   directory with that file, and both `.zzqpkg` directories are visited. The probe records
@@ -542,3 +545,7 @@ reported `Foundation/FileManager: public 246/253 PASS (7 TRAP)`. The wide suffix
 probe reaches the same unimplemented package classification as the preceding six.
 The suffix goldens provide observations for individual extensions in the oracle app.
 R68 requires a complete authoritative suffix domain or a general classification rule.
+
+The flow's latest `make conform FILTER=Foundation/FileManager` exited 2 and reported
+`Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The sweep probe and the seven
+preceding package probes all reached the unimplemented package-classification check.
