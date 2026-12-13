@@ -628,10 +628,13 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 656 probes (495 when the area was first written; the later ones record
+The public set has 657 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, locale-dependent casing,
-the input classes the holdout covered alone, and the localized format conversions listed
-above). Every one of the 41 entries has one compile
+comparison, search, number formatting, the input classes the holdout covered alone, and the
+localized format conversions listed above). On the item branch,
+`make conform FILTER=Foundation/String` reported **637/637 PASS** on the Nashi target on
+2026-12-12, before the localized format probes from `main` joined the set; the full set has
+not been judged together since. Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
