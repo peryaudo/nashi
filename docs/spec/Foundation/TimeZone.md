@@ -479,8 +479,10 @@ Only what the cited goldens record (R70); everything else is open above.
   factory of the class that takes an offset in seconds. The failable
   `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
   `init_seconds_int_max`). The three probes stay: each has a golden, so none can be discarded
-  (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less. While the
-  initializer traps they are `TRAP` on the target and stay out of `PASSING.txt`.
+  (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less.
+  `make conform FILTER=Foundation/TimeZone` reported 202/205 public probes passing.
+  Those three probes were the only failures: the target host ended with signal 4 in each case.
+  They have no entries in `PASSING.txt`.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use
