@@ -978,9 +978,10 @@ For each class three probes, with every unit of the class in one probe; doubles 
   magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
   subnormal amounts, and the largest finite values would test whether those rules extend
   across the finite range.
-- Whether replacing an archived specifier with the same binary plist scalar type preserves
-  decoding. Compare replacements written as an explicit real and as an integer while holding
-  the numeric value and the rest of the archive fixed.
+- Whether the binary plist scalar type of `NS.specifier` explains the failure in U9. The
+  public probe `unit_coder_reread_specifier_type` reads the type and width of the field from
+  the archive bytes, then reads the archive rewritten with 1280 as an integer and as a real,
+  and with 0, 1536 and 9999 as integers. It has no golden yet, so the question is open.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
