@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-# Repair sources, version 1
+# Repair sources, version 2
 
 After `tools/conform --goldens` exits 1, `harness/flows/fix.js` runs
 `../../harness/repair-sources` without arguments in the item worktree.
@@ -10,13 +10,25 @@ one line per missing probe, then exits 0.
 <key> <label>
 ```
 
-The key is the lowercase hexadecimal SHA-256 of the probe id, one NUL byte
-and the full lowercase hexadecimal Git blob id of the source in HEAD.
+The key is the lowercase hexadecimal SHA-256 of the following three ASCII
+fields in order, joined by single NUL bytes.
+
+1. The full probe id (`Module/Area/name`).
+2. The Git tree id of `HEAD:conformance/probes/Module/Area`.
+3. The Git tree id of `HEAD:conformance/holdout/Module/Area`.
+
+Use the full lowercase hexadecimal tree id or an empty field for an absent
+directory. Each tree covers every committed file under that directory.
+Staged and working tree edits do not affect these ids.
+
 The label after the single space is the public probe id (`Module/Area/name`)
 or just `Module/Area` for a holdout probe. No holdout name leaves the command.
-The flow compares keys only across a single repair (ADR-0115).
+The flow stops if any key repeats across a single repair. Otherwise each
+new report goes to a fresh probe author with the latest oracle results.
+There is no limit on repair rounds (ADR-0115, ADR-0118).
 
 An invalid invocation, an unreadable tree, no missing probes or a missing
-committed source gives a diagnostic on stderr, no stdout and a nonzero exit.
-The flow also rejects empty or malformed output and repeated keys.
+regular source file in HEAD gives a diagnostic on stderr, no stdout and a
+nonzero exit. The flow also rejects empty or malformed output, repeated
+keys and repeated public ids.
 `harness/tests/test_oracle_goldens.py` exercises both sides.

@@ -75,11 +75,18 @@ function repairSources() {
     if ((set === 'holdout') !== !!scenario.held) continue
     for (const [name, source] of Object.entries(probes)) fs.writeFileSync(path.join(dir, name + '.swift'), source)
   }
+  if (scenario.companion) {
+    const { area, sources } = scenario.companion
+    const dir = path.join('conformance', scenario.held ? 'probes' : 'holdout', area)
+    fs.mkdirSync(dir, { recursive: true })
+    fs.writeFileSync(path.join(dir, 'companion.swift'), sources[checks - 1])
+  }
   git('add', '--', 'conformance')
   git('commit', '-q', '--allow-empty', '-m', 'check ' + checks)
   if (scenario.dirty && checks > 1) fs.appendFileSync(scenario.dirty, 'uncommitted')
   const output = execFileSync(path.join(harness, 'repair-sources'), { encoding: 'utf8' }).trimEnd()
   if (scenario.held && Object.keys(probes).some(name => output.includes(name))) throw new Error('holdout name disclosed')
+  if (!scenario.held && output.includes('companion')) throw new Error('holdout name disclosed')
   return { exit: 0, output, tail: output }
 }
 async function agent(prompt, opts) {
@@ -116,7 +123,8 @@ async function agent(prompt, opts) {
     if (command === 'tools/conform --goldens') {
       const missing = (authors || scenario.parked) && (scenario.missing || [])[checks++]
       if (checks > 10) throw new Error('unbounded repair loop')
-      const names = scenario.held || missing === true ? '' : Object.keys(missing || {}).map(n => 'Foundation/NSSet/' + n + '\n').join('')
+      const names = scenario.held && scenario.companion ? scenario.companion.area + '/companion\n'
+        : scenario.held || missing === true ? '' : Object.keys(missing || {}).map(n => 'Foundation/NSSet/' + n + '\n').join('')
       const tail = missing ? names + 'missing golden in Foundation/NSSet\ncheck ' + checks : 'complete'
       return { exit: missing ? scenario.checkExit || 1 : 0, tail, output: 'first line of report\n' + tail }
     }
@@ -414,17 +422,45 @@ class MissingGoldensTest(unittest.TestCase):
 
     def assert_unchanged(self, result, label):
         self.assertEqual(result["status"], "stuck")
-        self.assertEqual(result["reason"], "golden still missing after repair, committed source unchanged for " + label)
+        self.assertEqual(result["reason"], "golden still missing after repair, committed area trees unchanged for " + label)
         self.assertNotIn("oracle/results/", result["reason"])
         self.assertNotIn("first line of report", result["reason"])
 
-    def test_one_unchanged_probe_stops_after_its_own_repair(self):
+    def test_changed_and_added_probes_let_an_unchanged_probe_get_another_repair(self):
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
-                missing = [{"changed": "a", "same": "b"}, {"changed": "c", "same": "b", "added": "d"}]
+                missing = [{"changed": "a", "same": "b"}, {"changed": "c", "same": "b", "added": "d"}, False]
                 result, steps, prompts = self.run_item(kind, missing, dirty="conformance/probes/Foundation/NSSet/same.swift")
-                self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 2)
+                batch = [self.author] + self.request
+                self.assertEqual(steps, batch + ([SOURCES] + batch) * 2 + self.finish)
                 self.assert_repair(prompts[1], 1, 1, ["changed", "same"])
+                self.assert_repair(prompts[2], 2, 2, ["changed", "same", "added"])
+                self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
+
+    def test_only_another_probe_of_the_area_changes_each_repair(self):
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    companion = dict(area=self.area, sources=["a", "b", "c", "a"])
+                    result, steps, prompts = self.run_item(kind, [{"same": "s"}] * 4 + [False],
+                                                           held=held, companion=companion)
+                    batch = [self.author] + self.request
+                    self.assertEqual(steps, batch + ([SOURCES] + batch) * 4 + self.finish)
+                    for i in range(1, 5):
+                        self.assert_repair(prompts[i], i, i, ["companion" if held else "same"])
+                    self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
+
+    def test_only_a_probe_of_another_area_changes_and_the_run_stops(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                # After one productive repair only the other area's probe changes.
+                companion = dict(area="Foundation/NSSetOther", sources=["a", "b", "c"])
+                missing = [{"same": "s"}] + [{"same": "s", "sibling": "new"}] * 2
+                result, steps, prompts = self.run_item(kind, missing, companion=companion,
+                                                       dirty="conformance/probes/Foundation/NSSet/same.swift")
+                self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 3)
+                self.assert_repair(prompts[1], 1, 1, ["same"])
+                self.assert_repair(prompts[2], 2, 2, ["same", "sibling"])
                 self.assert_unchanged(result, self.area + "/same")
 
     def test_distinct_holdout_probes_in_one_area_each_get_their_own_repair(self):
@@ -572,7 +608,7 @@ class RequestCaseTest(unittest.TestCase):
 
 
 class RepairSourcesTest(unittest.TestCase):
-    """harness/repair-sources.md, version 1."""
+    """harness/repair-sources.md, version 2."""
 
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
@@ -600,10 +636,28 @@ class RepairSourcesTest(unittest.TestCase):
         self.git("add", "--", "conformance")
         (self.held / ".hidden.swift").touch()
         probe = ARGS["id"] + "/sample"
-        blob = self.git("rev-parse", "HEAD:conformance/probes/" + probe + ".swift")
-        key = hashlib.sha256((probe + "\0" + blob).encode()).hexdigest()
+        tree = self.git("rev-parse", "HEAD:conformance/probes/" + ARGS["id"])
+        key = hashlib.sha256((probe + "\0" + tree + "\0").encode()).hexdigest()
         ran = self.sources()
         self.assertEqual((ran.returncode, ran.stderr, ran.stdout), (0, "", key + " " + probe + "\n"))
+
+    def test_both_area_trees_cover_every_committed_file_and_keep_distinct_probe_keys(self):
+        for name in ("scratch_one", "scratch_two"):
+            (self.held / (name + ".swift")).write_text("same")
+        for contents in ("first", "second"):
+            (self.held / "support.txt").write_text(contents)
+            self.git("add", "--", "conformance")
+            self.git("commit", "-q", "-m", "area files")
+            area = ARGS["id"]
+            public = self.git("rev-parse", "HEAD:conformance/probes/" + area)
+            held = self.git("rev-parse", "HEAD:conformance/holdout/" + area)
+            expected = []
+            for name in ("sample", "scratch_one", "scratch_two"):
+                probe = area + "/" + name
+                key = hashlib.sha256("\0".join((probe, public, held)).encode()).hexdigest()
+                expected.append(key + " " + (probe if name == "sample" else area))
+            ran = self.sources()
+            self.assertEqual((ran.returncode, ran.stderr, ran.stdout), (0, "", "\n".join(expected) + "\n"))
 
     def test_no_partial_answer_or_name_on_invalid_or_uncommitted_holdout_source(self):
         path = self.held / "scratch_unusable.swift"

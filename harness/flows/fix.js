@@ -62,8 +62,8 @@ function oraclePath(ran) {
 let lastOraclePaths = args.initial ? [oraclePath(args.initial.oracle)] : []
 const checkGoldens = phase => run(wt, 'tools/conform --goldens', phase, true)
 
-// harness/repair-sources.md, version 1. A key identifies both the probe and
-// its committed source. A holdout probe's label names only its area.
+// harness/repair-sources.md, version 2. A key identifies the probe and both
+// committed trees of its area. A holdout probe's label names only its area.
 async function repairSources(phase) {
   const ran = await run(wt, '../../harness/repair-sources', phase, true)
   if (!ran || ran.exit !== 0 || typeof ran.output !== 'string') return null
@@ -87,7 +87,7 @@ async function requireGoldens(phase, check) {
     const missing = await repairSources(phase)
     if (!missing) return result('stuck', 'harness/repair-sources gave no valid answer')
     for (const [key, label] of missing) {
-      if (previous.has(key)) return result('stuck', `golden still missing after repair, committed source unchanged for ${label}`)
+      if (previous.has(key)) return result('stuck', `golden still missing after repair, committed area trees unchanged for ${label}`)
     }
     previous = missing
 
