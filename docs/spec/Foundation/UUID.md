@@ -221,19 +221,16 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   continues). So a missing byte entry under keyed coding gives no object, while a non-keyed coder
   ends the process; a Nashi `NSUUID.init?(coder:)` that returns nil for a non-keyed coder differs
   from the oracle.
+- `ns_init_coder_non_keyed_bytes` asks the remaining question: a non-keyed coder whose
+  `decodeBytes(forKey:returnedLength:)` yields 16 bytes. It may end the process; alone in its
+  probe. Open answers: "process ends", "nil", "object with those bytes". Until the oracle answers,
+  Nashi returns `nil` there. The non-keyed `decodeBytes(withReturnedLength:)` is not probed.
 
 ## Not probed
 
 - K3, K5. Call `NSUUID(UUIDBytes:)` or `NSUUID(UUIDString:)`, and compile `random(using:)`
   with and without a guard. `compile_random_using` only exercises `UUID()`. (K4, assigning to
   `uuid`, is answered above; no probe asks it again.)
-- `NSUUID(coder:)` with a non-keyed coder that does yield 16 bytes from
-  `decodeBytes(forKey:returnedLength:)`, or from the non-keyed `decodeBytes(withReturnedLength:)`:
-  whether that also ends the process or gives an object. Unspecified: confirm with a probe — but
-  only by a run that may end the process, alone in its probe; the answers to tell apart are
-  "process ends", "nil", "object with those bytes". Nashi retains the keyed coding requirement
-  for constructing an object and returns `nil` if the non-keyed coder supplies bytes for the key.
-
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
   `UInt64`), recording the bytes. D-random and OSS describe the API pending that observation.
