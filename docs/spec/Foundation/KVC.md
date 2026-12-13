@@ -299,10 +299,14 @@ Probe names below are relative to `Foundation/KVC`.
 
 ### Setters, undefined keys and batch operations
 
-- S1. `s1_setter_order` logs only `setK` with both setters available. S2. `s2_unwrap_int`
+- S1. `s1_setter_order` logs only `setK` with both setters available.
+  `s1_underscore_only` logs `_setK` when that is the only setter. S2. `s2_unwrap_int`
   writes 3, 3, 1 for 3, 3.9 and true. `s2_unwrap_string` writes 12 for the string "12".
   `s2_unwrap_double` writes 4.0 and 2.25 for integer and floating-point inputs.
-- S3. `s3_bool` gives true, false, true for "YES", "no", 2. S4. `s4_nil_override` delivers
+- S3. `s3_bool` gives true, false, true for "YES", "no", 2. `s3_int32_string`
+  writes 42 for "42". `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
+  100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
+- S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
   `s7_set_string` reads back "hello".
@@ -317,7 +321,8 @@ Probe names below are relative to `Foundation/KVC`.
   `d4_set_values_null_int` delivers `i` once to the nil override, leaving −1.
 - D5. The two-key batch in `d4_set_values` records the resulting values. The single-key batches
   `d4_set_values_null_int` and `u5_set_values_undefined` also record the hook calls.
-  None records the order of two writes.
+  `d5_set_values_log` records no calls for an empty dictionary and one call each
+  for "a" and "b" after sorting the log. These probes leave the order of two writes open.
 
 ### Key paths and collection operators
 
@@ -332,6 +337,9 @@ Probe names below are relative to `Foundation/KVC`.
   7 and encoding `d` for 1, 2, 4. `o11_avg` records 2.333333. Replacing 2 by nil gives 5
   and 1.666667 (`o11_sum_nil`, `o11_avg_nil`), consistent with including the nil in the
   divisor. Empty input gives zero sum and nil average (`o11_sum_empty`, `o11_avg_empty`).
+  `o11_avg_type` records encoding `d` for both the fractional and whole results,
+  with values of 2.333333 and 3. `o11_sum_large` preserves 9007199254740993 in
+  the decimal value and description, while its Double value rounds to 2^53.
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
 - O13. `o13_union_objects` returns an NSArray with strings "b", "a", "b", "c" in that
@@ -348,7 +356,9 @@ Probe names below are relative to `Foundation/KVC`.
   In `o15_union_sets_array` and `o15_union_sets_orderedset` the receiver is an **NSArray**
   of two sets in both cases. For `@unionOfSets.name` both record an NSArray, a negative
   NSSet test and sorted strings "a", "b", "b", "c". The duplicate across sets survives.
-  Neither golden establishes enumeration order.
+  Neither golden establishes enumeration order. With projected duplicates and an
+  empty inner set, `o15_union_sets_multiplicity` records sorted values
+  ["a", "a", "b"] for the ordinary union and ["a", "b"] for the distinct union.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   For `@distinctUnionOfObjects.name` on an NSSet with names "a", "a", "b",
@@ -385,6 +395,9 @@ Probe names below are relative to `Foundation/KVC`.
   `m4_unknown_key_ordered_set_proxy_setter_only_create` each record successful
   creation and an empty setter log. See "Ended the process" for subsequent uses.
   With only indexed getters, `m4_indexed_getters_only` reads count 3, first 0 and last 20.
+  With both undefined-key hooks, `m4_unknown_key_set_proxy` and
+  `m4_unknown_key_ordered_set_proxy` both record ["x"] in the backing store.
+  The set logs one get and one set. The ordered set logs two gets and one set.
 - M5. In `m5_key_path_proxy`, appending "x" through the array proxy for `inner.items`
   leaves the initially empty inner array holding ["x"].
 
@@ -431,17 +444,13 @@ Earlier areas’ goldens send keys to the root class's getter:
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
-## Probed for the open answers
-
-Public probes now ask these; the oracle goldens settle them:
-
-- G11, U7: `g11_swift_stored_ivars` (Swift-only stored `hidden`, `_under`, `plain`, direct access on and off).
-- D5: `d5_set_values_log` (one setter call per pair, none for an empty dictionary; the log is sorted because dictionary order is not specified).
-- S1: `s1_underscore_only` (only `_setK:` present).
-- S3: `s3_int8_string`, `s3_int8_number` (Int8 and Bool setters with strings and out-of-range numbers).
-- O11: `o11_avg_type`, `o11_sum_large`, `o11_sum_nonfinite` (class and encoding of the average, 2^53 + 1, NaN for nonfinite and extreme inputs).
-- O15: `o15_union_sets_multiplicity` (repeated values within a set, an empty inner set, and the distinct form).
-- M4: `m4_unknown_key_set_proxy`, `m4_unknown_key_ordered_set_proxy` (read-edit-write with both hooks). Earlier set-proxy add calls ended the process, so a crash here is discarded under ADR-0108.
+- M0. Call `removeLastObject()` on an empty mutable array proxy backed by a
+  setter, an ivar, and indexed mutation methods in separate runs. Nashi diagnoses
+  empty removal through the proxy pending an oracle result.
+- M0. Start with a readable nil array, set or ordered-set relationship and call
+  add or insert through each applicable proxy. Check the setter log and final
+  relationship value, and repeat with a direct ivar. Nashi diagnoses mutations
+  that require a collection to copy or edit in place when the value is nil.
 
 ## Ended the process
 
@@ -461,9 +470,10 @@ repaired in `c641e38d3` have no golden for the failing call.
   `o15_union_sets_orderedset` in `c641e38d3`); `NSSet` with `@unionOfObjects` or
   `@unionOfArrays`; `NSArray` with `@distinctUnionOfSets` over an array-valued key).
 - S3. An Int8 setter given an NSString ended the process (`-[NSTaggedPointerString charValue]`
-  unrecognized selector); a precondition is that the property's scalar type has a conversion
-  selector NSString lacks (`charValue`, `shortValue`). Probe `s3_int8_string` was discarded and
-  has no golden; `s3_int32_string` is one step short (`intValue` exists on NSString).
+  unrecognized selector). Nashi reports an unimplemented conversion for NSString
+  assigned to signed or unsigned char or short encodings, whose conversion selectors
+  NSString lacks. The diagnostic directly observed here is for `charValue`.
+  Probe `s3_int8_string` was discarded and has no golden; `s3_int32_string` is one step short (`intValue` exists on NSString).
 - O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
   greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
   from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`

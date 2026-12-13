@@ -112,8 +112,9 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         return;
     }
     if ([value isKindOfClass:[NSString class]]) {
-        // T4, S3. NSString must use boolValue even where BOOL is a signed char.
-        value = _NashiKeyNumber(value, *type == @encode(BOOL)[0] ? 'B' : *type);
+        // S3. NSString handles boolValue, but has no char or short conversion.
+        if (strchr("cCsS", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
+        value = _NashiKeyNumber(value, *type);
     }
 #define WRITE(T, v) do { \
     if (ivar) *(T *)address(object, ivar) = (v); \

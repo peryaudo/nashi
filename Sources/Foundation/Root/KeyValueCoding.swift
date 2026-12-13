@@ -161,7 +161,7 @@ public var NSKeyValueValidationError: Int { 1024 }
 // M0. Use the same indexed mutation search as mutableArrayValue(forKey:).
 @_silgen_name("_NashiEditRelationship")
 private func editRelationship(_ owner: NSObject, _ key: NSString, _ index: Int,
-                              _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool)
+                              _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool, _ api: UnsafePointer<CChar>)
 
 private final class OrderedRelationship: NSMutableOrderedSet {
     let owner: NSObject
@@ -187,19 +187,23 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     override func index(of object: Any) -> Int { current.index(of: object) }
 
     override func add(_ object: Any) {
-        editRelationship(owner, key as NSString, 0, object as AnyObject, false, true)
+        editRelationship(owner, key as NSString, 0, object as AnyObject, false, true,
+                         "NSObject.mutableOrderedSetValue(forKey:)")
     }
 
     override func insert(_ object: Any, at idx: Int) {
-        editRelationship(owner, key as NSString, idx, object as AnyObject, false, false)
+        editRelationship(owner, key as NSString, idx, object as AnyObject, false, false,
+                         "NSObject.mutableOrderedSetValue(forKey:)")
     }
 
     override func removeObject(at idx: Int) {
-        editRelationship(owner, key as NSString, idx, nil, false, false)
+        editRelationship(owner, key as NSString, idx, nil, false, false,
+                         "NSObject.mutableOrderedSetValue(forKey:)")
     }
 
     override func replaceObject(at idx: Int, with object: Any) {
-        editRelationship(owner, key as NSString, idx, object as AnyObject, true, false)
+        editRelationship(owner, key as NSString, idx, object as AnyObject, true, false,
+                         "NSObject.mutableOrderedSetValue(forKey:)")
     }
 }
 
