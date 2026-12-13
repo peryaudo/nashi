@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s3_uint_number",
+  "records": [
+    {
+      "key": "from_max",
+      "kind": "value",
+      "value": "18446744073709551615"
+    },
+    {
+      "key": "from_minus1",
+      "kind": "value",
+      "value": "18446744073709551615"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64d439e51d702d700f124c6993d2f51f57940215a3a13db5c3bbcd36749c341d"
+}

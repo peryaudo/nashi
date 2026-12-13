@@ -1,0 +1,73 @@
+{
+  "probe": "Foundation/KVC/s3_string_unwrap_selectors",
+  "records": [
+    {
+      "key": "boolValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "charValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsignedCharValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shortValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsignedShortValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unsignedIntValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "longValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unsignedLongValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "longLongValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unsignedLongLongValue",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "floatValue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "doubleValue",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d0686b7caa654347ff805ec469ceb57f1030de5adbe1cece5cfc19e705a949"
+}

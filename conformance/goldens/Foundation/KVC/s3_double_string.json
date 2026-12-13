@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_double_string",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": -0.125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041917ac7a6086bfed2231959236ce27e94856a2017471037535f09255ab9efa"
+}

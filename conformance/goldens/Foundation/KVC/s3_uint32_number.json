@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_uint32_number",
+  "records": [
+    {
+      "key": "from_3000000000",
+      "kind": "value",
+      "value": "3000000000"
+    },
+    {
+      "key": "from_minus1",
+      "kind": "value",
+      "value": "4294967295"
+    },
+    {
+      "key": "from_4294967297",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d262bf0a506add7f3d5afa845dc9ea5d1ebe757de1b8720099218e5217613f7"
+}

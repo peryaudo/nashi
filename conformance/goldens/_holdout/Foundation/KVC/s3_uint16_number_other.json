@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_uint16_number_other",
+  "records": [
+    {
+      "key": "from_65535",
+      "kind": "value",
+      "value": 65535
+    },
+    {
+      "key": "from_minus2",
+      "kind": "value",
+      "value": 65534
+    },
+    {
+      "key": "from_70000",
+      "kind": "value",
+      "value": 4464
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a378222019e710a31b1227f11dd36ad10cedfd54db58082e07e06529441283f0"
+}

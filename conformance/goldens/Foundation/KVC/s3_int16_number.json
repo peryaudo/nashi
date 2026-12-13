@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_int16_number",
+  "records": [
+    {
+      "key": "from_minus300",
+      "kind": "value",
+      "value": -300
+    },
+    {
+      "key": "from_40000",
+      "kind": "value",
+      "value": -25536
+    },
+    {
+      "key": "from_65537",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e5ea692b27b1772f22dd043a8b7630e0b71a706f475defb17297239c4828b12"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_float_string",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 2.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb7641eec86405147b487814553915d393fe865aed73d29f7a2eb37512bfeb64"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_uint8_number",
+  "records": [
+    {
+      "key": "from_200",
+      "kind": "value",
+      "value": 200
+    },
+    {
+      "key": "from_minus1",
+      "kind": "value",
+      "value": 255
+    },
+    {
+      "key": "from_257",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "000b416b3ccf74f0b9cefb4c3fa1ea6764c24db4ff9a60efd23a10a736adfb16"
+}

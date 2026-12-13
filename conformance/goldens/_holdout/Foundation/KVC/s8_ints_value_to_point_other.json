@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_ints_value_to_point_other",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67b0eaeb76b578e3276a57e3f978f81564212d30d42f9e71662050598595183e"
+}
