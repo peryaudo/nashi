@@ -1026,10 +1026,16 @@ The tables and conversion probes record doubles as bits.
   (whether it equals `3 * coefficient + constant` rounded once)
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
   `units_temperature_to_base`). The length golden records 3000 m from 3 km and 3 m from 3 m.
+  The duration golden records 10800 s from 3 hr and bits `0x3f689374bc6a7efa`
+  from 3 ms. The temperature golden records Kelvin results with bits
+  `0x4071426666666666` from 3 °C and `0x4070109f49f49f6e` from 3 °F.
 - P2 From the base unit: `Measurement(value: 1000, unit: base).converted(to: u).value` for each
   `u` (`(1000 - constant) / coefficient` by true division, or another rounding)
   (`units_length_from_base`, `units_mass_from_base`, `units_duration_from_base`,
   `units_temperature_from_base`). The length golden records 1 km and 1000 m from 1000 m.
+  The duration golden records 1000000 ms and bits `0x426d1a94a1ffffff` for
+  nanoseconds. The temperature golden records bits `0x4086b6cccccccccd` for
+  Celsius and `0x4094f151eb851e78` for Fahrenheit from 1000 K.
 - P3 Selected source and destination pairs: length 1 mi in ft, 1 in in cm, 1 NM in km,
   1 pc in ly, 1 au in km, 1 smi in mi, 1 fur in yd, 1 ftm in ft, 1 µm in nm, 1 Mm in hm, 1 dam
   in dm, 1 mm in pm, 1 m in cm; mass 1 lb in oz, 1 st in lb, 1 ton in t, 1 oz t in g, 1 ct in mg, 1 slug in
