@@ -213,6 +213,11 @@ runs only in framework tests. Using it for probes requires both probe builds
 to compile the helper with `-fblocks -fno-objc-arc` and import its declaration
 into Swift.
 
+The 17/17 public result covers the Swift observations above. To settle both
+remaining registrations, record oracle goldens for the two Objective-C inputs
+in the table. The name and immediate superclass in each original's chain
+determine its registration and whether the runtime needs an intermediate class.
+
 For each input, record the complete chain twice in each callback. Start one
 walk at the class obtained by Objective-C before the callback and the other at
 Swift's `type(of: object)`. If bridging changes the class, the first walk
