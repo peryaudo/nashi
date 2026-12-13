@@ -792,7 +792,9 @@ were removed. Each entry names the observations that bound the failure.
   (end past `Int.max`, including (`Int.max - 1`, 5)) and `r8_total_overflow`
   ((0, `Int.max - 2`), (`Int.max - 1`, 4)). These probes were removed without
   goldens. The last input also has an out-of-bounds end, so it cannot isolate
-  a check on the sum. The precondition for `NSIndexSet(coder:)` is that each
+  a check on the sum. Public probes `r8_total_sum_over` ((0, `Int.max - 1`), (1, 2)) and
+  `r8_total_sum_at` ((0, `Int.max - 1`), (1, 1)) keep every end in range and settle the sum alone.
+  The precondition for `NSIndexSet(coder:)` is that each
   decoded range ends at or below `NSNotFound`. The packed record in
   `r8_at_limit_data` reaches that limit exactly and decodes successfully.
 - R8. The later run also ended for `r8_negative_length_end_below_zero_single`
