@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_nan",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb4d5c44bb513e910ee9b1954ae354b43b632e63ee43ff8d33bf4e30b4063c01"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_negative_infinity",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": -9223372037
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffc6b37e4ee7eb58d2779bd81c3cd27b395ee3773223d21c6ccef6dc97248d6a"
+}

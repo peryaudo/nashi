@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_extension_hidden_unset_keys",
+  "records": [
+    {
+      "key": "unsetKeys",
+      "kind": "value",
+      "value": {
+        "names": ["NSURLHasHiddenExtensionKey"],
+        "present": true,
+        "threw": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28655e44b24e1c87713f5f4f57e05136e603c936f52ba6a3c770f5376463e48e"
+}
