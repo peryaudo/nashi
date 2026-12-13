@@ -707,11 +707,11 @@ Post-order combined with skipping
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
-  On Linux, a process-wide inode metadata table serves readbacks of successful
-  writes independently of file mode. Writes denied by the mode on an owned
-  regular file or directory use the table when the filesystem supplies a birth
-  timestamp. Successful xattr writes also persist on disk. The creation-date
-  path leaves the file mode alone.
+  On Linux, read the persistent xattr first. A creation-date write denied with
+  `EACCES` on an eligible owned file or directory falls back to a process-wide
+  table keyed by device, inode and birth timestamp. A successful xattr write
+  clears any previous fallback for that inode. The creation-date path leaves
+  the file mode alone.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -745,12 +745,26 @@ Post-order combined with skipping
 - U40. `setAttributes_creation_date_then_mode_000` records successful file creation,
   creation-date write, change to mode `0o000`, and attribute read. The date reads
   back as 1,000,000,000 seconds since 1970 and the mode still reads as `0o000`.
+  On Linux, when a FileManager permission change makes a previously readable
+  creation-date xattr return `EACCES`, preserve its date in the inode fallback table.
 - U41. `setAttributes_creation_date_read_change_time_mode_000` records a successful
   attribute read at mode `0o000` and a creation date of 1,000,000,000 seconds since
   1970. The inode change time matches before and after the read, and the control
   records a change after a subsequent mode change.
 
+- U42. `enumerator_url_post_order_skip_descendants` records a post-order
+  visit at the same level for each directory whose descendants were skipped
+  on the first visit, at both tested depths.
+  `enumerator_url_post_order_skip_on_post_visit` records the remaining ancestor
+  post-order visits after a skip on the innermost post-order visit.
+  `enumerator_url_post_order_package_skip` records both visits to the package
+  directory at the same level, with no visits to its contents.
+
 ## Not probed
+
+- Combining `.includesDirectoriesPostOrder` and `.skipsSubdirectoryDescendants`.
+  Enumerate a root with a nested directory and record the names, levels and
+  post-order flags for the visits to the top-level directory.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
@@ -1239,3 +1253,13 @@ At `4b89faad3`, `harness/long-run wait filemanager-conform` reported
 `state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
 The only command output was the conform invocation. The judge returned no
 verdict for the current suite.
+
+During the xattr precedence review, `make conform FILTER=Foundation/FileManager`
+reported that the target `ProbeHost` was missing. The host exited with status
+127 before it began the plan, so the judge returned no probe verdict.
+
+After `make build` succeeded, the target judge reported
+`Foundation/FileManager: public 310/324 PASS (14 TRAP)`. All 14 traps name
+`URLResourceValues.isPackage`, including the U42 package post-order probe.
+The creation-date probes and the two U42 probes that call the skip methods
+completed without a reported failure.

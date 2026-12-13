@@ -901,3 +901,13 @@ U41). Accessible user xattrs still provide persistent storage.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
 `Sources/_FoundationCShims/include/filemanager_shims.h`.
+
+### `file-manager-creation-date-xattr-precedence`
+
+Read the persistent creation-date xattr before the process-local fallback so
+writes by other processes are visible. Successful xattr writes clear an older
+fallback entry. Keep an in-memory date when an eligible write returns
+`EACCES` or when a FileManager permission change makes the xattr unreadable
+with `EACCES` (FileManager U34, U35, U40, U41).
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

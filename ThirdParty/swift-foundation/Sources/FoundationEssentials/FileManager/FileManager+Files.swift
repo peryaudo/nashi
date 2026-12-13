@@ -293,15 +293,17 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
                     setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) == 0 ? 0 : errno
                 }
             }
-            if failure != 0 {
-                guard failure == EACCES, identity != nil, item.st_uid == geteuid(),
-                      item.isRegular || item.isDirectory, !metadata.immutable, !metadata.append_only else {
-                    throw CocoaError.errorWithFilePath(path, errno: failure, reading: false)
+            if failure == 0 {
+                if let identity {
+                    dates.removeValue(forKey: identity)
                 }
+                return
             }
-            if let identity {
-                dates[identity] = normalized
+            guard failure == EACCES, let identity, item.st_uid == geteuid(),
+                  item.isRegular || item.isDirectory, !metadata.immutable, !metadata.append_only else {
+                throw CocoaError.errorWithFilePath(path, errno: failure, reading: false)
             }
+            dates[identity] = normalized
         }
     }
 }
@@ -604,9 +606,9 @@ extension _FileManagerImpl {
     }
     
     #if os(iOS) && canImport(Glibc)
-    private func storedCreationDate(at representation: UnsafePointer<CChar>) -> Date? {
+    private func storedCreationDate(at representation: UnsafePointer<CChar>, followSymlinks: Bool = false) -> Date? {
         let storedDate = try? creationDateAttribute.withCString {
-            try _extendedAttribute($0, at: representation, followSymlinks: false)
+            try _extendedAttribute($0, at: representation, followSymlinks: followSymlinks)
         }
         guard let storedDate else { return nil }
         let text = String(decoding: storedDate, as: UTF8.self)
@@ -616,6 +618,35 @@ extension _FileManagerImpl {
         }
         guard let seconds = Double(text), seconds.isFinite else { return nil }
         return Date(timeIntervalSince1970: seconds)
+    }
+
+    private func chmodPreservingCreationDate(at representation: UnsafePointer<CChar>, mode: mode_t) -> Int32 {
+        guard mode & S_IRUSR == 0 else { return chmod(representation, mode) == 0 ? 0 : errno }
+        let fd = open(representation, O_PATH | Glibc.O_CLOEXEC)
+        guard fd >= 0 else { return chmod(representation, mode) == 0 ? 0 : errno }
+        defer { close(fd) }
+
+        var item = stat()
+        guard fstat(fd, &item) == 0, item.st_uid == geteuid(), item.isRegular || item.isDirectory else {
+            return chmod(representation, mode) == 0 ? 0 : errno
+        }
+
+        return "/proc/self/fd/\(fd)".withCString { pinnedPath in
+            let identity = CreationDateIdentity(item, _filemanager_shims_metadata(pinnedPath, true))
+            return creationDates.withLock { dates in
+                let date = storedCreationDate(at: pinnedPath, followSymlinks: true)
+                guard chmod(pinnedPath, mode) == 0 else { return errno }
+                if let identity, let date {
+                    let readDenied = creationDateAttribute.withCString { key in
+                        getxattr(pinnedPath, key, nil, 0) == -1 && errno == EACCES
+                    }
+                    if readDenied {
+                        dates[identity] = date
+                    }
+                }
+                return 0
+            }
+        }
     }
     #endif
 
@@ -761,8 +792,8 @@ extension _FileManagerImpl {
             attributes[.extensionHidden] = _writeFileAttributePrimitive(hidden?.first == 1)
             if statAtPath.isRegular || statAtPath.isDirectory,
                let date = creationDates.withLock({ dates in
-                   CreationDateIdentity(statAtPath, metadata).flatMap { dates[$0] }
-                       ?? storedCreationDate(at: fsRep)
+                   storedCreationDate(at: fsRep)
+                       ?? CreationDateIdentity(statAtPath, metadata).flatMap { dates[$0] }
                }) {
                 attributes[.creationDate] = date
             }
@@ -1050,9 +1081,13 @@ extension _FileManagerImpl {
                 throw CocoaError.errorWithFilePath(.featureUnsupported, path)
                 #else
                 setMode = {
-                    let result = chmod(fileSystemRepresentation, mode_t(mode))
-                    if result != 0 {
-                        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+                    #if os(iOS) && canImport(Glibc)
+                    let failure = chmodPreservingCreationDate(at: fileSystemRepresentation, mode: mode_t(mode))
+                    #else
+                    let failure = chmod(fileSystemRepresentation, mode_t(mode)) == 0 ? 0 : errno
+                    #endif
+                    if failure != 0 {
+                        throw CocoaError.errorWithFilePath(path, errno: failure, reading: false)
                     }
                 }
                 

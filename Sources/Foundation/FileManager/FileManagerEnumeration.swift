@@ -50,14 +50,16 @@ extension FileManager {
                 if returnsURLs || (try? manager.attributesOfItem(atPath: root.path)[.type] as? String) == FileAttributeType.typeDirectory.rawValue {
                     appendChildren(of: "", at: 1, root: root)
                 }
-            } else if shouldDescend, let current {
-                shouldDescend = false
-                if options.contains(.includesDirectoriesPostOrder) {
+            } else if let current {
+                if current.hint == .isDirectory && !current.postOrder && options.contains(.includesDirectoriesPostOrder) {
                     var post = current
                     post.postOrder = true
                     pending.append(post)
                 }
-                appendChildren(of: current.path, at: current.depth + 1, root: root)
+                if shouldDescend {
+                    shouldDescend = false
+                    appendChildren(of: current.path, at: current.depth + 1, root: root)
+                }
             }
 
             current = pending.popLast()
