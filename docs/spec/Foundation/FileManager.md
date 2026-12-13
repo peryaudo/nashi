@@ -414,10 +414,19 @@ Errors
   tested, children are omitted under `.app`, `.App`, `.BUNDLE`, `.rtfd`, `.pages`,
   `.numbers`, `.key`, `.xpc`, `.kext`, `.prefPane`, `.saver`, `.dSYM`,
   `.photoslibrary`, `.APPEX`, `.mdimporter`, `.qlgenerator`, and `.wdgt`. Children are
-  visited under the other tested names, including `.app.bak`. These observations cover
-  the directories made by the probes. The target traps when it would descend into a
-  directory with `skipsPackageDescendants` enabled. The public judge reports traps in
-  all three package enumeration probes.
+  visited under the other tested names, including `.app.bak`.
+  In `enumerator_url_package_metadata`, both `.app` directories report
+  `isPackage == true` and their children are skipped, with or without
+  `Contents/Info.plist`. Both suffixless directories, the `.txt` directory with
+  that file, and both `.zzqpkg` directories report `isPackage == false` and their
+  children are visited.
+  In `enumerator_url_package_root_and_nested`, package skipping starts inside
+  an `.app` root and yields its nested `.app` entry without visiting its child.
+  From a plain root it yields the `.app` entry and omits its subtree. Without
+  package skipping both walks visit the descendants.
+  The target judge reports four traps for package skipping and a build error for
+  the metadata probe's call to `URL.resourceValues(forKeys:)`. The public resource
+  values declarations this probe needs are absent from the Foundation API inventory.
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
@@ -439,17 +448,12 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- The basis for package classification and the classification of other directory names.
-  Compare otherwise identical directory trees with and without package metadata. Probe
-  the same novel suffix in app builds with and without a public declaration of that
-  suffix as a package. Record `isPackageKey` and whether the enumerator visits the child
-  with package skipping enabled. A general rule or a complete source for the suffix
-  domain is still needed.
-  Added: `enumerator_url_package_metadata` (same names with and without `Contents/Info.plist`,
-  novel suffix included, recording `isPackageKey` and descent) and
-  `enumerator_url_package_root_and_nested` (package as enumeration root, nested packages and
-  plain directories inside a package). A probe cannot declare an app-level package suffix, so
-  that comparison remains open (needs a probe app with a document-type declaration).
+- Package classification beyond the observed directories. Compare the same novel
+  suffix in probe app builds with and without a public document-type declaration
+  marking it as a package. Record `isPackageKey` and whether the enumerator visits
+  its child with package skipping enabled. The existing probes cover
+  `Contents/Info.plist` and package roots. Classification still needs a general
+  rule or a complete source for the suffix domain (R68).
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
