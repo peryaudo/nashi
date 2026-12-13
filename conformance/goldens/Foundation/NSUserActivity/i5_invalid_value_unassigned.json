@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/i5_invalid_value_unassigned",
+  "records": [
+    {
+      "key": "invalidCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:k"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "757b2b5ec3593c6503ed48d7e734dd84f7eb1747987b116c48f48533807d3488"
+}

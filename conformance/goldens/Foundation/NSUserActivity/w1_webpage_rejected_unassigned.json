@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/w1_webpage_rejected_unassigned",
+  "records": [
+    {
+      "key": "schemes",
+      "kind": "value",
+      "value": ["myapp", "file", "ftp", "mailto", "none"]
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e73d0684d7789d6d1d489fc11d7e9a788c27daee8a2b84eaacbd8356a12a4aed"
+}

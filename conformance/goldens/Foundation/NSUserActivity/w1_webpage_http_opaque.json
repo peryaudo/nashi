@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/w1_webpage_http_opaque",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "http:x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6a786d8db9504546498af77133f192fbdb947434d007e7434e1a16bf0b0e672"
+}

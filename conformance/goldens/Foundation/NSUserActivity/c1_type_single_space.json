@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_single_space",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": " "
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aca4991b9cba3c596a02b6819b7dd1117d3ca646929567fb5a7929ce0e705cd"
+}

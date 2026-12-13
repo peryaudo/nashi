@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/c3_info_types_absent",
+  "records": [
+    {
+      "key": "absent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fe19272a8bf5d1c4c35498c5ff9cfab8c253d38404b9fd17d7c3225710d3445"
+}

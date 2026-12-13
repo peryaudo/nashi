@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/i5_add_null_url_values",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["string:n", "string:u"]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "083767cfa20fd56f17d237c9eb410dc4487181ce840a9c003374991ef9594c21"
+}

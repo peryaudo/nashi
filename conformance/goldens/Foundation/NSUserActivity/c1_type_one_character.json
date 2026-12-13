@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/c1_type_one_character",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0044aa02bb42314832bae972a0b24af952a9244386950a6c3330b7463a2d115b"
+}
