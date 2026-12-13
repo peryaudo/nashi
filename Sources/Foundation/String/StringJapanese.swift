@@ -79,10 +79,9 @@ struct JapaneseTable {
         var bytes: [UInt8] = []
         var remaining = units[...]
         while let unit = remaining.popFirst() {
-            if lossy, foldsVoicingMarks, (0xFF66...0xFF9D).contains(unit),
+            if lossy, foldsVoicingMarks, !isHighSurrogate(UInt32(unit)), !isLowSurrogate(UInt32(unit)),
                let next = remaining.first, (0x3099...0x309A).contains(next) {
-                // String.md: a half-width katakana with a run of combining
-                // voicing marks uses one replacement byte.
+                // String.md: a BMP base and its combining voicing marks use one replacement byte.
                 remaining = remaining.drop(while: { (0x3099...0x309A).contains($0) })
                 bytes.append(0x3F)
             } else if let unitBytes = written[unit] {

@@ -263,9 +263,7 @@ extension String {
             if let locale, let point = bytes.firstIndex(of: UInt8(ascii: ".")) {
                 if let separator = locale.decimalSeparator {
                     bytes.replaceSubrange(point...point, with: separator.utf8)
-                } else if "fFeEgG".utf8.contains(conversion),
-                          Locale.Components(identifier: locale.identifier).numberingSystem == .latn,
-                          locale.groupingSeparator == nil {
+                } else if locale.groupingSeparator == nil {
                     bytes.remove(at: point)
                 }
             }

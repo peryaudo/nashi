@@ -1004,3 +1004,12 @@ Latin is the locale's ICU native numbering system, following the sampled cases. 
 “Format symbols of each locale identifier.”
 
 Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`, `Sources/FoundationInternationalization/Locale/Locale_NumberSeparators.swift`.
+
+### `explicit-native-number-separators`
+
+Use the native numbering system and root separator symbols to identify
+explicit numbering with absent separators. Preserve ICU separators for
+Latin numbering with a region override. See String.md, “Locale spelling,
+explicit numbering and grouping widths.”
+
+Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.

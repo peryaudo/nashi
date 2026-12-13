@@ -133,10 +133,12 @@ extension StringProtocol {
                 // alone for membership, but a match still starts at the scalar boundary.
                 let base = Substring(self).base
                 let pairEnd = units.index(after: start)
-                if pairEnd.samePosition(in: base) != nil,
+                if let next = pairEnd.samePosition(in: base), next < base.endIndex,
+                   end > next, end < base.index(after: next),
                    end.samePosition(in: base.unicodeScalars) != nil,
-                   end.samePosition(in: base) == nil,
-                   isMark(base.unicodeScalars[end].value) {
+                   isMark(base.unicodeScalars[end].value),
+                   String(base[next]).precomposedStringWithCanonicalMapping.unicodeScalars.first
+                       != base.unicodeScalars[next] {
                     splitStart = range.location
                 } else {
                     range.location -= 1

@@ -936,18 +936,6 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
         let components = Locale.Components(identifier: identifier)
         let numbering = components.numberingSystem
         let defaultIdentifier = LocaleNumberSeparators.defaultIdentifier(identifier, components: components)
-        if numbering == .latn {
-            var native = Locale.Components(identifier: defaultIdentifier)
-            native.numberingSystem = Locale.NumberingSystem("native")
-            var status = U_ZERO_ERROR
-            if let system = unumsys_open(native.icuIdentifier, &status) {
-                defer { unumsys_close(system) }
-                if status.isSuccess, let name = unumsys_getName(system), String(cString: name) == "latn" {
-                    return nil
-                }
-            }
-        }
-
         func readSymbol(_ formatter: UnsafePointer<UNumberFormat?>) -> String? {
             _withFixedUCharBuffer(size: 32) { buffer, size, status in
                 unum_getSymbol(formatter, symbol, buffer, size, &status)
@@ -963,6 +951,21 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
             }
             defer { unum_close(formatter) }
             return readSymbol(UnsafePointer(formatter))
+        }
+
+        if let numbering, (numbering != .latn || components.region == nil),
+           let root = symbolInRoot(numbering: nil), symbolInRoot(numbering: numbering) == root {
+            var native = Locale.Components(identifier: identifier)
+            native.region = nil
+            native.numberingSystem = Locale.NumberingSystem("native")
+            var status = U_ZERO_ERROR
+            if let system = unumsys_open(native.icuIdentifier, &status) {
+                defer { unumsys_close(system) }
+                if status.isSuccess, let name = unumsys_getName(system),
+                   String(cString: name) == numbering.identifier {
+                    return nil
+                }
+            }
         }
 
         return lock.withLock { state in

@@ -1155,31 +1155,51 @@ Format symbols of each locale identifier
   list. ICU still supplies symbols and patterns outside the recorded
   domain and attributes the samples leave undecided.
 
-Open combinations asked after the split-surrogate, numbering and Shift JIS answers
-- Do BCP 47 and ICU spellings of one script-bearing identifier give the same separators
-  and grouping when a numbering override and a region override are combined?
-  `format_locale_script_spellings_overrides` pairs both spellings of three scripts.
-- What applies when an explicit numbering system equals a non-Latin default, with and
-  without a region override (`format_locale_default_non_latin_override`), and which
-  minimum and repeating grouping widths show on shorter and longer integers
-  (`format_locale_grouping_run_lengths`)?
-- With explicit Latin numbering and nil separators, what do narrow unsigned and signed
-  conversions give (`format_locale_explicit_latin_narrow`), width and zero padding
-  including `%+08.2f` (`format_locale_explicit_latin_padding`), and the radix of `%a`
-  and `%A` (`format_locale_explicit_latin_hex_float`)? Each compares with implicit
-  numbering.
-- For a slice starting at a trailing surrogate, which range does
-  `rangeOfCharacter(from:options:range:)` return when the upper bound is inside an Indic
-  conjunct (`rangeOfCharacter_surrogate_start_conjunct_end`), an emoji modifier sequence
-  (`rangeOfCharacter_surrogate_start_modifier_end`) or before a combining mark of a
-  supplementary base (`rangeOfCharacter_surrogate_start_supplementary_mark_end`)? Each
-  uses explicit and inverted sets in both directions, with and without anchoring.
-- Does lossy Shift JIS write one byte for a run of combining voicing marks after
-  half-width kana with no voiced full-width form
-  (`data_shift_jis_lossy_unvoiceable_halfwidth_mark_receivers`)? The controls are strict
-  conversion (`data_shift_jis_strict_unvoiceable_halfwidth_mark_receivers`) and
-  standalone marks and full-width kana
-  (`data_shift_jis_lossy_standalone_fullwidth_mark_receivers`).
+Locale spelling, explicit numbering and grouping widths
+- Both spellings in `format_locale_script_spellings_overrides` give identical
+  recorded separators and fields. With the Swiss override, sr-Latn uses U+2019
+  and a period for Latin numbering, and U+066C and U+066B for Arabic numbering.
+  With the German override, zh-Hant with extended Arabic numbering uses U+066C
+  and U+066B. With the Indian override, pa-Arab with Latin numbering uses a
+  comma and period and groups the sampled integer in 3-then-2 widths.
+- In `format_locale_default_non_latin_override`, explicit extended Arabic
+  numbering preserves the recorded Persian fields and separators, with and
+  without the Swiss region override. Explicit Myanmar numbering produces nil
+  separators, Latin digits, no radix and lowercase e, with and without the
+  German region override. Implicit Myanmar numbering uses Myanmar digits.
+- In `format_locale_grouping_run_lengths`, four digits are grouped in en_US,
+  hi_IN and kok_Deva_IN. In es_ES, pl_PL and pt_PT grouping starts at five
+  digits in the recorded samples. The two Indian locales repeat secondary
+  two-digit groups, and the other four repeat three-digit groups.
+- With explicit Latin numbering and nil separators, the narrow unsigned fields
+  print their truncated unsigned values and the signed fields keep their signs
+  (`format_locale_explicit_latin_narrow`). The fixed fields honor the sampled
+  zero and space padding before dropping the radix
+  (`format_locale_explicit_latin_padding`). The radix also disappears for
+  `%a` and `%A` with the sampled width, precision and sign flags
+  (`format_locale_explicit_latin_hex_float`).
+
+Trailing-surrogate lower bounds ending inside another grapheme
+- In `rangeOfCharacter_surrogate_start_conjunct_end`,
+  `rangeOfCharacter_surrogate_start_modifier_end` and
+  `rangeOfCharacter_surrogate_start_supplementary_mark_end`, an explicit set
+  containing the first scalar returns the whole pair in both unanchored
+  directions and with forward anchoring. Its inverse gives nil under forward
+  anchoring. Backwards anchoring checks the last complete scalar in the range,
+  excluding the split upper pair in the modifier sample. Y8 covers the
+  decomposed-letter cases where composition changes the following starter.
+
+Shift JIS voicing marks
+- `data_shift_jis_lossy_unvoiceable_halfwidth_mark_receivers` records one
+  0x3F for the sampled half-width kana followed by one or more combining
+  voicing marks, including bases with no corresponding voiced kana. The strict
+  control returns nil for all receiver forms
+  (`data_shift_jis_strict_unvoiceable_halfwidth_mark_receivers`).
+- In `data_shift_jis_lossy_standalone_fullwidth_mark_receivers`, the sampled
+  ASCII and full-width kana bases with a voicing mark run use one replacement
+  byte and preserve the unmarked suffix. The mark-only String produces one
+  replacement byte, and the slice from dropping its neighboring Characters
+  emits no bytes.
 
 ## Ended the process
 
@@ -1215,6 +1235,25 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
+
+- For a trailing-surrogate lower bound, try a BMP starter with noncomposing
+  marks at the upper bound. Search explicit and inverted sets in both
+  directions with and without anchoring. Repeat with an intervening grapheme.
+- For lossy Shift JIS to bytes, try a supplementary base with a voicing mark
+  and a mark run starting a nonempty slice. Compare strict Shift JIS and lossy
+  Japanese EUC on the same input.
+- Try explicit native numbering in a script-bearing locale without a region
+  override and in a Latin locale with one. Record both separator properties and
+  compare padded fixed, scientific and hexadecimal fields.
+- Compare no-locale regex search and replacement on a bounded slice with an
+  anchored, case-insensitive lookbehind whose context precedes the lower bound.
+  The swift-foundation search in `String+Comparison.swift` runs its regex on
+  the slice. Nashi's ICU fallback can see receiver context.
+- Try localized comparison with `numeric`, `forcedOrdering` and
+  `diacriticInsensitive` together on nonzero-origin slices containing both an
+  expanding case fold and a later numeric difference. See the distinction
+  between the swift-foundation comparison and CF collation paths in X16.
+
 
 ## Probes
 
@@ -1298,6 +1337,10 @@ With the locale-symbol data, split-surrogate search and lossy Shift JIS
 changes above, `make conform FILTER=Foundation/String` exited 0 and reported
 **1028/1028 PASS** on the Nashi target. That includes the 26 String probes
 listed under the toolchain Foundation baseline in `docs/known-gaps.md`.
+
+With the explicit numbering, Shift JIS voicing and character range changes
+above, `make conform FILTER=Foundation/String` exited 0 and reported
+**1040/1040 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -1957,8 +2000,8 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   and the set containing the pair's scalar. Nashi includes the preceding
   high surrogate for such a lower bound before searching through `NSString`.
   If the pair ends at a grapheme boundary and the upper bound lands inside
-  a later grapheme just before a combining mark, Nashi tests the split initial
-  unit separately. The regional-indicator and ZWJ samples test membership
+  the following grapheme just before a combining mark, Nashi tests the split
+  initial unit separately when canonical composition changes the first scalar. The regional-indicator and ZWJ samples test membership
   of the whole lower pair instead.
   A match there maps to the whole scalar's range
   (`rangeOfCharacter_surrogate_start_base_end` and

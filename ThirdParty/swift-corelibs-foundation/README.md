@@ -34,6 +34,8 @@ Of the row CFString, the string functions behind `NSString` and `StringProtocol`
   `CFStringUtilities.c` for localized comparison and
   `CFBuiltinConverters.c` for Windows Latin 1 and the Latin combining set, with
   `CFStringEncodingConverter.c` for composition and lossy conversion of those marks.
+  String formatting uses printf when the locale reports neither separator,
+  as recorded in String.md under “Locale spelling, explicit numbering and grouping widths.”
 - `StringICU.swift` uses `CFStringTransform.c`, `CFStringUtilities.c` and `CFString.c` for
   transliteration, collation, normalization and localized number formatting.
 
