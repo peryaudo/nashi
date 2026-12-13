@@ -1216,3 +1216,10 @@ At `e19028897`, `harness/long-run wait filemanager-public` reported
 `state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
 The judge printed only `tools/conform --filter Foundation/FileManager` and
 returned no target verdict.
+
+At `4729261ee`, `harness/long-run wait filemanager-verify` reported
+`state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
+The command printed only the conform invocation. The current public suite
+still lacks a target verdict. The `FileManager` and `FileManagerDelegate`
+TypeIndex entries matched main in key order and values, and the area was
+listed once in `conformance/TARGET_AREAS.txt`.
