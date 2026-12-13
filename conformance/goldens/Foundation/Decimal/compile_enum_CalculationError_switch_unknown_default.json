@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_enum_CalculationError_switch_unknown_default",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["noError", "lossOfPrecision", "overflow", "underflow", "divideByZero"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26b5598fded76e7a5647f278c58dff0add2802dd488b8386a9d4e1a5a968c37c"
+}
