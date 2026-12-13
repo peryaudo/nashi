@@ -518,3 +518,9 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - Decision: `.claude/agents/nashi-implementer.md` says `model: gpt-6.2-sol`; harness (`codex`) and effort (`high`) are unchanged. `tools/lint-integrity` pins the new model in `REQUIRED_MODELS`, as strictly as before. PROMPT.md §5 names it. A session started after this commit uses it, including later steps of runs already going, since `harness/agent-run` reads the definition at each step.
 - Verified: `codex exec -m gpt-6.2-sol` answers on this host; `tools/lint-integrity` passes. Not verified: whether Sol's repairs need more rounds than Astra's; the profiler's cost per landed item over the next day is the measure to compare.
 - Rejected: keeping Astra on a cost rumour either way (the human decided on the measured cost).
+
+## ADR-0133 — Every role runs at its model's default effort
+
+- 2026-12-13 (supervisor; the human's instruction). Situation: `nashi-implementer` alone carried `effort: high` (ADR-0102, chosen by the session that wrote it; the human had asked only for the model and the harness), which `harness/agent-run` passes to Codex as `model_reasoning_effort`. No other role names an effort.
+- Decision: no role definition under `.claude/agents/` names an effort, so each session runs at its model's default; the `effort:` line of the implementer is removed. `harness/agent-run` keeps reading the field, since a role may be given one again on the human's word, with an ADR. Sessions started after this commit run at the default, including later steps of runs already going.
+- Rejected: keeping `high` for the implementer (the human: default effort for every model).
