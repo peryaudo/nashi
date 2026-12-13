@@ -1857,6 +1857,31 @@ assumes least, and the probe that would settle it:
   rejects extra voicing marks after a successful composition, and emits one
   replacement for a run after an unencodable base in addition to the
   replacements for its UTF-16 units.
+  Probe `data_japanese_hiragana_voicing_runs` compares hiragana bases that compose with
+  one mark, with both, into a kana outside JIS X 0208, or with neither, and two
+  supplementary bases, over repeated and mixed runs, in slices from the base and from
+  the first mark.
+- Japanese EUC slices. [initData] does not say how a `Data` slice that cuts a two-byte
+  sequence reads, nor how pairs with a trail byte outside A1 to FE (E15) read next to
+  half-width kana. `euc_jp_decode_slices_alternate_trails` decodes every nonempty slice
+  of such a sequence, so that reading pairs from the slice's start and reading them as in
+  the whole buffer give different records. Nashi reads left to right from the slice's
+  start by the E15 tables, not by the ICU converter that upstream uses.
+- Mixed sets and supplementary graphemes. [rangeChar] does not say what
+  `rangeOfCharacter` finds when the lower bound splits a surrogate pair and the upper
+  bound is inside a grapheme that starts with a supplementary scalar, for sets that mix
+  that starter, the lower scalar and BMP scalars. Probe:
+  `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets` (combining marks,
+  a ZWJ sequence and a flag; listed and inverted sets; both directions, anchored or not).
+- Split supplementary marks. [range] and [replOcc] do not say whether search and
+  replacement agree on `\b` and `\B` when a bound splits the pair of an adjacent
+  supplementary combining mark. Probe:
+  `range_regex_replacing_word_boundary_split_supplementary_mark` (two marks and an emoji
+  control, nil and en_US locales, anchored or not).
+- Digit scripts before folds. [cmp] does not say how Arabic-Indic, ASCII and
+  full-width digit runs of equal value order when dotted I or a folding expansion and a
+  second run follow. Probe: `compare_locale_numeric_digit_scripts_fold_slices` (nil,
+  tr_TR and ar_EG, with and without `forcedOrdering`).
 - E6 and E19 follow-up. The ISO Latin 1 run under “Ended the process”
   did not establish which combining sequences convert successfully. Check
   `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and
