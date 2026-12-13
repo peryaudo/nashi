@@ -106,7 +106,7 @@ private func IXK_r8_unordered_other_rec(_ count: Int, _ ranges: [(Int, Int)]) ->
     return IXK_r8_unordered_other_Dec(ints: ["NSRangeCount": count], datas: ["NSRangeData": IXK_r8_unordered_other_pack(ranges)])
 }
 func probe_Foundation_NSIndexSet_r8_unordered_other(_ r: Recorder) {
-    let coder = IXK_r8_unordered_other_Dec(ints: ["NSRangeCount": 2], datas: ["NSRangeData": IXK_r8_unordered_other_pack([(50, 1), (2, 3), (30, 1)])])
+    let coder = IXK_r8_unordered_other_Dec(ints: ["NSRangeCount": 3], datas: ["NSRangeData": IXK_r8_unordered_other_pack([(50, 1), (2, 3), (30, 1)])])
     let s = NSIndexSet(coder: coder)
     IXK_r8_unordered_other_decodeLog(r, s, coder)
 }

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// R1: keyed, mutable empty.
+// R1: keyed, mutable set emptied after an add.
 import Foundation
 import ProbeKit
 
@@ -77,7 +77,7 @@ final class IXK_r1_keyed_empty_other_Enc: NSCoder {
     }
 }
 func probe_Foundation_NSIndexSet_r1_keyed_empty_other(_ r: Recorder) {
-    let set: NSMutableIndexSet = IXK_r1_keyed_empty_other_build([])
+    let set: NSMutableIndexSet = IXK_r1_keyed_empty_other_build([(4, 3)]); set.removeAllIndexes()
     let coder = IXK_r1_keyed_empty_other_Enc(keyed: true)
     set.encode(with: coder)
     r.record("allows_keyed", coder.allowsKeyedCoding)

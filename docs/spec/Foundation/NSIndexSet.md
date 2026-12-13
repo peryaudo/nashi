@@ -711,12 +711,8 @@ raise, so each recording-coder case is alone in its probe and "may end the proce
   the `IndexSet` parameter types in [ISm] and [MISm].
 - `Foundation/NSCoding/r9_indexset` observes a secure round trip of a bridged value only. The
   archive fields, the coder calls, the decoding of malformed records, a coder with a prior error
-  and a mutable set with a negative location are R1–R11 (under "Unspecified"). Until their goldens
-  exist, the implementation takes these choices from [CL]: noncanonical order or overlap is
-  accepted and stored as the sorted union (D1, D3, E5, M2). A negative length, a tenth group above
-  1, a range ending past `Int.max` and two lengths totaling more than `Int.max` are treated as
-  corrupt (NSCoding D10–D11). Signed locations are packed by their bit patterns, and the
-  mutable class is kept.
+  and a mutable set with a negative location are R1–R11 (under "Unspecified"); their goldens
+  state the answers under "Archive fields and malformed records (observed)".
 - Key-value coding and observing of an index set: not declared for these classes.
 - Subclasses of either class: forbidden [IS], [MIS].
 - The order of the calls under `.concurrent`, and the thread they run on: no answer is stable;
@@ -791,17 +787,17 @@ inputs and the call one step short are public probes with goldens.
 - R8. `NSIndexSet(coder:)` on a keyed coder whose range record (single form `NSLocation`/`NSLength`,
   or the packed `NSRangeData` form) holds a range that ends past the index limit, for example
   (`Int.max - 1`, 5) or the data records (0, `Int.max - 2`), (`Int.max - 1`, 4) (probes
-  `r8_past_max_single`, `r8_past_max_data`, `r8_total_overflow`, removed). The decode adds the range
-  with `addIndexesInRange:`, which raised `NSRangeException` (range exceeds the maximum index value of
-  `NSNotFound - 1`) and ended the process. Precondition: every decoded range ends at or below
+  `r8_past_max_single`, `r8_past_max_data`, `r8_total_overflow`, removed). The oracle's process ended on these
+  inputs; no diagnostic was kept, so the cause is not stated (it may be an exception of the add). Precondition: every decoded range ends at or below
   `NSNotFound`. Bounded by the R8 probes with goldens (`r8_adjacent`, `r8_overlap`, `r8_unordered`,
-  `r8_negative_length_single`, `r8_negative_length_data`). The holdout twin of this case is removed
+  `r8_negative_length_single`, `r8_negative_length_data`, and `r8_at_limit_data`, which ends at
+  `NSNotFound` exactly). The holdout twin of this case is removed
   too; its account is under `conformance/holdout/`.
 
 ## Not stable
 
 S6. The result of `indexes(options: .concurrent, passingTest:)` on 0..<100 with `$0 % 3 == 0`
-(probe `s6_concurrent_indexes`, quarantined: three oracle runs did not agree) is itself an
+(probe `s6_concurrent_indexes`, quarantined and discarded with its line: three oracle runs did not agree) is itself an
 oracle observation: the result of a concurrent search is not a stable value. The public probe
 `s6_concurrent_indexes_subset` records only properties (every member passes; at most 34
 members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
@@ -825,8 +821,9 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-The source digests of all 283 public goldens match the current probes. Only
-`s6_concurrent_indexes` lacks a golden ("Not stable").
+The source digests of the public goldens match the probes except `r8_negative_length_data`
+(repaired, count now matches its data) and `r8_at_limit_data` (new), which the oracle records
+again; `s6_concurrent_indexes` is discarded ("Not stable").
 
 ## What the goldens answered
 
@@ -1050,17 +1047,37 @@ and 1 QUARANTINED.
 - `Foundation/IndexSet` declares `ReferenceConvertible` and `ReferenceType`
   (`docs/spec/Foundation/IndexSet.md`, "Declarations").
 
-### Archive fields and malformed records (open)
+### Archive fields and malformed records (observed)
 
-No golden yet records archive fields or the decoding of adjacent, overlapping, unordered or
-unrepresentable records. R1–R11 name the probes' inputs and the answers they tell apart. Their
-goldens decide where they differ from the [CL] choices under "Coding" and "Not probed". The
-corrections belong to the item `Foundation/NSIndexSetCoding`.
+Answers of the goldens of R1–R11 (the oracle's observation; they replace the [CL] choices):
+
+- R1/R4: a keyed coder is asked `encode(_:forKey:)` for `NSRangeCount` as `Int` and, when
+  the count is above 0, for `NSRangeData` as an object (`Data`) holding the packed ranges.
+  Empty: only `Int NSRangeCount 0`. One range (128, 129): `Int NSRangeCount 1`, then keys
+  `NSLocation`/`NSLength`; two ranges (2, 7), (128, 129): count 2, data `020780018101`
+  (location then length, base-128 groups). Immutable and mutable behave alike.
+- R5: an unkeyed coder gets `encodeValue(ofObjCType:)` of type `I` for the count then each
+  location and length (two ranges: 2, 2, 7, 128, 129).
+- R6: the archive holds `$class`, `NSRangeCount` (int) and, for two ranges, `NSRangeData`
+  (an `NSMutableData` whose `NS.data` is the packed bytes); class names `NSIndexSet` or
+  `NSMutableIndexSet` per class.
+- R7: the decode asks `Int NSRangeCount`, then `contains`/`object` for `NSRangeData`; it
+  returns the set of the class asked, never nil, with the ranges of the record.
+- R8: adjacent (0, 4), (4, 2) and overlapping (0, 4), (3, 3) decode to the union (0, 6);
+  unordered (4, 2), (0, 2) to the sorted (0, 2), (4, 2). A negative length is read as its
+  unsigned groups and not rejected; the first-run records declared count 2 with one range, so
+  they are repaired (count matches the data) and their answer is recorded again by the oracle.
+  No decoded failure sets `error`.
+- R9: a prior `error` of the coder is left as it was and the set is decoded; nothing is
+  replaced.
+- R10: the mutable set built by `add(in:)` of (-3, 5) and (`NSNotFound - 1`, 1) holds count 4 with
+  ranges (61, 3) and (`Int.max - 1`, 1) (the negative range is not kept as given) and survives
+  the secure round trip as an `NSMutableIndexSet`; `add(2)` then adds.
+- R11: the round trip keeps the class and the ranges.
 
 Probes written for R1–R11 (public under `conformance/probes/Foundation/NSIndexSet/`, each in its own
 file with its own recording coder named `IXK_<probe>_...`, so that an input that ends the process
-costs one probe only; the oracle records their goldens, none exists yet, so the answers are not
-stated here):
+costs one probe only; their goldens hold the answers above):
 
 - R1–R5, the calls of `encode(with:)`: `r1_keyed_{empty,single,two}_{immutable,mutable}` (keyed
   coder) and `r5_unkeyed_{empty,single,two}_{immutable,mutable}` (unkeyed coder); single is
@@ -1068,9 +1085,10 @@ stated here):
 - R6, the archive fields read with `PropertyListSerialization`:
   `r6_archive_{empty,single,two}_{immutable,mutable}`.
 - R7, `init(coder:)` given the records of R1–R3: `r7_decode_{empty,single,two}_{immutable,mutable}`.
-- R8: `r8_adjacent`, `r8_overlap`, `r8_unordered`, `r8_negative_length_data`, `r8_past_max_data`,
-  `r8_total_overflow` (count 2, data form), `r8_negative_length_single`, `r8_past_max_single`
-  (count 1, integer keys).
+- R8: `r8_adjacent`, `r8_overlap`, `r8_unordered`, `r8_negative_length_data`,
+  `r8_at_limit_data` (a range ending exactly at `NSNotFound`, the call one step short of
+  "Ended the process" R8) (count 2, data form), `r8_negative_length_single` (count 1, integer
+  keys).
 - R9: `r9_error_override` (the coder overrides `error`), `r9_error_failwith`
   (`failWithError(_:)` called before decoding).
 - R10, R11: `r10_negative_build`, `r10_negative_roundtrip_add`, `r11_roundtrip_add`.

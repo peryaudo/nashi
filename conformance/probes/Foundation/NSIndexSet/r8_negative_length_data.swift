@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// R8: data record (5, -1), negative length packed as ten groups.
+// R8: data record (5, -1), (40, 3), count 2; negative length only.
 import Foundation
 import ProbeKit
 
@@ -106,7 +106,7 @@ private func IXK_r8_negative_length_data_rec(_ count: Int, _ ranges: [(Int, Int)
     return IXK_r8_negative_length_data_Dec(ints: ["NSRangeCount": count], datas: ["NSRangeData": IXK_r8_negative_length_data_pack(ranges)])
 }
 func probe_Foundation_NSIndexSet_r8_negative_length_data(_ r: Recorder) {
-    let coder = IXK_r8_negative_length_data_Dec(ints: ["NSRangeCount": 2], datas: ["NSRangeData": IXK_r8_negative_length_data_pack([(5, -1)])])
+    let coder = IXK_r8_negative_length_data_Dec(ints: ["NSRangeCount": 2], datas: ["NSRangeData": IXK_r8_negative_length_data_pack([(5, -1), (40, 3)])])
     let s = NSIndexSet(coder: coder)
     IXK_r8_negative_length_data_decodeLog(r, s, coder)
 }
