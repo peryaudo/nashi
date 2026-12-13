@@ -307,6 +307,8 @@ Probe names below are relative to Foundation/DateComponents.
   for the fixed offsets and the identifier for the named zones in all three representations.
   The Codable goldens record the named keys, omission of nil, retention of false flags,
   conversion of the integer sentinel to nil and rejection of a string at the year key.
+  `json_decode_null_day_hour` records nil for explicit null day and second values
+  and preserves the integer hour of 7.
   `json_encode_current_calendar_equality` records equality for a calendar configured
   from the current calendar's settings and inequality after changing its first weekday,
   including when stored in DateComponents. [SFC] sets the current marker based on
@@ -393,8 +395,9 @@ from [SFC]. The calendar initializer resolves the identifier to a supported
 `Calendar.Identifier`, and the locale and time-zone accessors use their stored
 value types.
 
-The subsequent run with the five added probes reported `243/246 PASS` before
-the generic flag access and autoupdating-zone archive changes.
+After the generic flag access and autoupdating-zone archive changes,
+`make conform FILTER=Foundation/DateComponents` reported `247/247 PASS`,
+including the explicit-null JSON decoding probe.
 
 ## Not probed
 
@@ -406,6 +409,10 @@ the generic flag access and autoupdating-zone archive changes.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 - Try `ethioaa` as a raw calendar identifier.
+- Compile references to the remaining named `NSCalendar.Identifier` constants and
+  record their raw values and initializer round trips. The existing raw-string probes
+  exercise sampled CF spellings directly. The API inventory currently records the
+  `gregorian` and `buddhist` constants.
 
 ## Domains recorded whole
 
