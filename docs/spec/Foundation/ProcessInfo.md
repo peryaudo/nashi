@@ -232,7 +232,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
   returned true. It returns true for any PID of at least five digits, so this
-  result leaves the observed PID width unspecified.
+  result leaves formatting for shorter PIDs unspecified.
   Minimum-width-five padding versus plain decimal is settled only by a run whose PID is
   below 10000; a probe cannot choose its PID and recording the PID width would make the
   golden run-dependent, so the question stays open and no probe is added.
@@ -274,7 +274,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   activity recorded one `false` argument (`a5_expiring_sequence`) and ran off the main
   thread (`a5_expiring_thread`). In the gate probe, the callback finished and observed
   the gate opened after the call returned (`a5_expiring_not_synchronous`). The target
-  submits this work asynchronously to a concurrent queue.
+  submits this work asynchronously to a concurrent queue, where callback entry can
+  race with the caller's return.
 
 ## Ended the process
 
