@@ -535,6 +535,9 @@ request with the same toolchain has no new question to put, and an `api-docs` en
 compile probe that cannot have a golden. The finding was raised again after that answer, with no
 new compiler result or probe input, so the answer stands: 69 symbols have compile coverage and the
 70th is a disagreement between [UCL] and the oracle compiler, not a missing probe.
+A later review finding states the same result (the compiler's refusal, the absence recorded by the
+public overload golden, 69 supported symbols with positive compile coverage). It agrees with this
+section and asks for no behavior that lacks an observation, so no probe changed.
 
 The three detached-task probes exercise conversion and property access through unchecked
 holders. Those outcomes are behavior coverage for the converter APIs. The overload probe
