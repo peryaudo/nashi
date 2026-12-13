@@ -164,6 +164,7 @@ extension NSObjectProtocol where Self: NSObject {
     }
 
     private func text(answeredTo name: String) -> String {
-        String(_cocoaString: perform(Selector(name)).takeUnretainedValue())
+        guard let answer = perform(Selector(name)) else { return "" }
+        return String(_cocoaString: answer.takeUnretainedValue())
     }
 }

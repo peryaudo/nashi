@@ -546,3 +546,6 @@ Each case is left out on purpose. The inputs that would settle it are named.
   rejected or preserved name from the UTF-8 C string prefix used by the runtime calls here.
 - N10. For the description-only subclass in S4, recording `String(reflecting: d)`
   directly would distinguish `D` (consistent with S3) from any other nondefault text.
+- N11. Nashi preserves the empty string in its Swift printing conformances when an
+  Objective-C override returns nil. To check this, pass a subclass returning nil from
+  both `-description` and `-debugDescription` to `String(describing:)` and `String(reflecting:)`.
