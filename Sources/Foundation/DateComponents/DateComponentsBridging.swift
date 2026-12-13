@@ -8,24 +8,26 @@
 
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 extension DateComponents: ReferenceConvertible {
     public typealias ReferenceType = NSDateComponents
 
     public func _bridgeToObjectiveC() -> NSDateComponents {
-        nashiUnimplemented("DateComponents._bridgeToObjectiveC()")
+        let object = NSDateComponents()
+        object.components = self
+        return object
     }
 
     public static func _forceBridgeFromObjectiveC(_ dateComponents: NSDateComponents, result: inout DateComponents?) {
-        nashiUnimplemented("DateComponents._forceBridgeFromObjectiveC(_:result:)")
+        result = dateComponents.components
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ ns: NSDateComponents, result: inout DateComponents?) -> Bool {
-        nashiUnimplemented("DateComponents._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = ns.components
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSDateComponents?) -> DateComponents {
-        nashiUnimplemented("DateComponents._unconditionallyBridgeFromObjectiveC(_:)")
+        source?.components ?? DateComponents()
     }
 }

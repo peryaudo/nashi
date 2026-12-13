@@ -6,8 +6,8 @@ constant `NSDateComponentUndefined`, and the option set `NSCalendar.Unit` that t
 accessors take (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page
 or source; nothing is quoted. "Unspecified: confirm with a probe" marks what the pages leave open;
 each such item is numbered (U1, U2, ...) and states the inputs and the answers a probe must tell
-apart. No golden of this area exists yet, so this memo states no oracle answer (R70); the section
-"Not probed" lists what the first oracle run must settle.
+apart. The Oracle results section records answers from the public goldens. "Not probed" lists
+remaining questions.
 
 ## Sources
 
@@ -164,7 +164,7 @@ Conforms to `OptionSet`, `SetAlgebra`, `RawRepresentable`, `ExpressibleByArrayLi
 `Equatable`, `Sendable`, `BitwiseCopyable`. The pages give no raw values; [SFO] names the raw
 value `1 << 8` for the deprecated week unit.
 
-## Unspecified: confirm with a probe
+## Probe questions
 
 Each item names the inputs; every probe records its answers as plain values (integers, `nil`,
 `true`/`false`, strings) in the Gregorian calendar with time zone `GMT` and locale `en_US_POSIX`
@@ -246,13 +246,74 @@ unless the item says otherwise.
 
 ## Process end
 
-None recorded. Where a probe of U4, U9 or U12 ends the process on the simulator, the memo will
-record only that it ended, the precondition and the bounding probes (R66).
+No process end is recorded in the public goldens.
+
+## Oracle results
+
+Probe names below are relative to Foundation/DateComponents.
+
+- U1 and U2. `int_max_by_initializer`, `int_max_by_property`, and `int_max_by_set_value`
+  read back nil. `int_min_by_property` retains the minimum integer. `undefined_constant_values`
+  records both constants as Int.max. `ns_fresh_object_fields` records that sentinel for every
+  numeric field, false for both flags and nil for calendar, time zone and date.
+  `ns_int_max_fields_bridge` records that the sentinel bridges as nil while Int.max - 1 and
+  Int.min survive.
+- U3. `coupling_calendar_then_time_zone`, `coupling_time_zone_then_calendar` and
+  `ns_coupling_calendar_and_time_zone` record that a non-nil component time zone updates the
+  stored calendar's zone in either assignment order. Clearing the component zone leaves the
+  calendar's zone in place.
+- U4 and U5. `value_for_non_numeric_components` and `set_value_for_non_numeric_components`
+  record nil and no change respectively. The single-unit class probes record access to the
+  named integer field. The calendar, time zone and union getter probes return the undefined
+  sentinel, and the calendar and union setter probes record no change. The leap-month getter
+  records 1 for true. `unit_raw_values` records all nineteen values, and
+  `unit_week_raw_value_after_set_week` returns the undefined sentinel for bit 8 even after
+  assigning a week through the deprecated method.
+- U6 and U7. `equality_leap_month_false_vs_nil` and `ns_is_equal_pairs` record equality
+  for an unset and an explicitly false leap-month flag. `hash_leap_month_false_vs_nil`
+  records distinct value hashes and a set count of two for that pair. The repeated-day
+  value probe distinguishes false from nil. `ns_is_equal_non_object` records equality to
+  the corresponding Swift value and inequality to nil and a string.
+- U8. `date_without_calendar_is_nil` and `ns_date_without_calendar_and_weekday_only`
+  record nil without a calendar. `date_month_13_normalises` and `date_day_0_and_hour_25`
+  record normalized dates. `date_time_zone_overrides_calendar_zone` and
+  `ns_date_with_calendar` record date conversion in the component time zone.
+- U9. `valid_nanosecond_boundary` accepts -1, 0 and 999,999,999 and rejects 1,000,000,000.
+  `valid_leap_month_in_gregorian` and `valid_chinese_calendar_leap_month` reject true in
+  the recorded cases and accept false. The weekday, quarter, day-of-year and time boundary
+  probes reject their mismatches. `valid_skipped_hour_in_new_york` rejects the skipped
+  hour with the calendar zone and accepts it with a GMT override. `ns_valid_without_calendar`
+  records false, clarifying the impossible nil mentioned by [Nvalid].
+- U10 and U11. The description and mirror goldens record S7 for the sampled values.
+  The Codable goldens record the named keys, omission of nil, retention of false flags,
+  conversion of the integer sentinel to nil and rejection of a string at the year key.
+- U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
+  NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean. The secure round-trip
+  probes record preservation of the sampled fields, flags, calendar identifier and zone.
+  `copy_is_distinct_and_independent` and `copy_keeps_calendar_and_flags` record distinct
+  objects and preservation of the sampled values.
+- U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
+  bridges as nil and explicitly set false and true retain their values. The bridge array,
+  type and AnyHashable probes record the object representation and value equivalence.
+  `bridge_week_is_dropped` actually records the week in weekOfYear.
+  `week_default_and_set` and `unit_week_raw_value_after_set_week` record the undefined
+  initial week and the setter's aliasing to weekOfYear. The flag and day-of-year probes
+  record round trips through their properties, and both copy-on-write probes record
+  independence after mutation.
 
 ## Not probed
 
-No probe of this area has run on the oracle. Every item U1 to U16 is open and is settled by the
-inputs it names; the behaviors S1 to S9 of [SF] are expectations for the probes, not answers.
+- Class generic access to the flags: get an unset flag and an explicitly false flag, then set
+  -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
+  and bridged flags. Also try unsupported raw units with one and several bits set.
+- Class equality and keyed coding for flags: compare an unset repeated-day flag to false,
+  and inspect bridged flags before and after decoding an archive with absent and false flag
+  keys. Inspect full archives with each integer field, a calendar and a time zone, including
+  the class and field names of the nested objects. The current implementation uses securely
+  coded property-list data for calendar and zone pending their reference coding support.
+- Check class description with empty and populated components and class hashes across processes.
+- Check validity with a negative nanosecond at the start of a minute and an explicitly false
+  leap-month flag in an actual leap month.
 
 ## Domains recorded whole
 
@@ -269,7 +330,7 @@ build the conformance to `ReferenceConvertible`, the four `_ObjectiveCBridgeable
 for `NSCalendar.Unit`. Corrections of the vendored type to the goldens go into
 `ThirdParty/swift-foundation/` as named changes of its README (ADR-0099).
 
-Declarations of this unit (every body is `nashiUnimplemented("<Type.member>")`):
+Declarations of this unit:
 
 - `Sources/Foundation/DateComponents/DateComponentsBridging.swift`: `extension DateComponents:
   ReferenceConvertible` with `ReferenceType = NSDateComponents` and the four bridging
@@ -284,8 +345,6 @@ Declarations of this unit (every body is `nashiUnimplemented("<Type.member>")`):
 - `Sources/Foundation/DateComponents/CalendarUnit.swift`: `NSCalendar.Unit`, an `OptionSet` and
   `Sendable` structure with `rawValue`, `init(rawValue:)` and its nineteen current members.
 
-Not declared: the `AnyHashable` representation of `NSDateComponents` (not public API; U13 probes
-its effect, and the implementation adds it), the `description` override of `NSDateComponents`
-(U10 decides whether one is needed), the deprecated `NS...CalendarUnit` members, and the format
-styles. Every entry of `api-docs/Foundation.json` with area `Foundation/DateComponents` has
-`compileProbe: null` until the probe author names one.
+The bridge also supplies the custom AnyHashable representation exercised by U13. The
+class description, deprecated NS...CalendarUnit members and format styles are outside the
+implemented surface.

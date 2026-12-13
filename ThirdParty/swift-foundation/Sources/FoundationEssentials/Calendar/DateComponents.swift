@@ -408,26 +408,27 @@ public struct DateComponents : Hashable, Equatable, Sendable {
             return false
         }
 
-        var date: Date?
-
-        if let ns = _nanosecond, ns >= 0 {
-            // If we have nanoseconds set, clear it temporarily
-            var components = self
-            components.nanosecond = 0
-            date = calendar.date(from: components)
-        } else {
-            date = calendar.date(from: self)
+        var calendar = calendar
+        if let timeZone = _timeZone {
+            calendar.timeZone = timeZone
         }
 
-        guard let date else {
+        var components = self
+        if _nanosecond != nil {
+            components.nanosecond = 0
+        }
+        guard let date = calendar.date(from: components) else {
             return false
         }
 
-        // This is similar to the list of units and keys\. in Calendar_Enumerate.swift, but this one does not include nanosecond or leap month
-        let units : [Calendar.Component] = [.era, .year, .quarter, .month, .day, .hour, .minute, .second, .weekday, .weekdayOrdinal, .weekOfMonth, .weekOfYear, .yearForWeekOfYear, .dayOfYear]
+        let units: Set<Calendar.Component> = [.era, .year, .quarter, .month, .day, .hour, .minute,
+            .second, .weekday, .weekdayOrdinal, .weekOfMonth, .weekOfYear, .yearForWeekOfYear,
+            .dayOfYear, .isLeapMonth]
+        let newComponents = calendar.dateComponents(units, from: date)
 
-        let newComponents = calendar.dateComponents(Set(units), from: date)
-
+        if let isLeapMonth = _isLeapMonth, isLeapMonth != (newComponents.isLeapMonth ?? false) {
+            return false
+        }
         if let era = _era, era != newComponents.era { return false }
         if let year = _year, year != newComponents.year { return false }
         if let quarter = _quarter, quarter != newComponents.quarter { return false }

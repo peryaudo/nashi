@@ -509,3 +509,9 @@ It preserves C-string termination (Foundation/UUID, P1–P20). UUID declares
 
 Files changed: `Sources/_FoundationCShims/uuid.c`,
 `Sources/FoundationEssentials/UUID.swift`.
+
+### `date-components-validity`
+
+`DateComponents.isValidDate(in:)` uses the effective time zone for both conversion and
+comparison, discards fractional seconds after the upper-bound check, and compares an
+explicit leap-month flag. See the oracle results in `docs/spec/Foundation/DateComponents.md`.

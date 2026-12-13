@@ -1,179 +1,270 @@
 // SPDX-License-Identifier: Apache-2.0
-// https://developer.apple.com/documentation/foundation/nsdatecomponents and the pages of its
-// members (docs/spec/Foundation/DateComponents.md, "Declarations"). Every body is a trap.
-
 import ObjectiveC
 import FoundationEssentials
-internal import NashiRuntime
 
 @objc(NSDateComponents)
 open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
+    internal var components = DateComponents()
+
+    // The NSCoding field names and flag representations are recorded in the spec memo.
+    private static let codedFields: [(String, Calendar.Component)] = [
+        ("NS.era", .era),
+        ("NS.year", .year),
+        ("NS.month", .month),
+        ("NS.day", .day),
+        ("NS.hour", .hour),
+        ("NS.minute", .minute),
+        ("NS.second", .second),
+        ("NS.nanosecond", .nanosecond),
+        ("NS.weekday", .weekday),
+        ("NS.weekdayOrdinal", .weekdayOrdinal),
+        ("NS.quarter", .quarter),
+        ("NS.weekOfMonth", .weekOfMonth),
+        ("NS.weekOfYear", .weekOfYear),
+        ("NS.yearForWeekOfYear", .yearForWeekOfYear),
+        ("NS.dayOfYear", .dayOfYear),
+    ]
+
     public override init() {
-        nashiUnimplemented("NSDateComponents.init()")
+        super.init()
     }
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        nashiUnimplemented("NSDateComponents.init(coder:)")
+        super.init()
+        for (key, field) in Self.codedFields where coder.containsValue(forKey: key) {
+            components.setValue(coder.decodeInteger(forKey: key), for: field)
+        }
+        if coder.containsValue(forKey: "NS.leapMonth") {
+            components.isLeapMonth = coder.decodeInteger(forKey: "NS.leapMonth") != 0
+        }
+        if coder.containsValue(forKey: "NS.repeatedDay") {
+            components.isRepeatedDay = coder.decodeBool(forKey: "NS.repeatedDay")
+        }
+        do {
+            if coder.containsValue(forKey: "NS.calendar") {
+                guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.calendar") else { return nil }
+                components.calendar = try PropertyListDecoder().decode(Calendar.self, from: data as Data)
+            }
+            if coder.containsValue(forKey: "NS.timeZone") {
+                guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.timeZone") else { return nil }
+                components.timeZone = try PropertyListDecoder().decode(TimeZone.self, from: data as Data)
+            }
+        } catch {
+            coder.failWithError(error)
+            return nil
+        }
     }
 
     open func encode(with coder: NSCoder) {
-        nashiUnimplemented("NSDateComponents.encode(with:)")
+        for (key, field) in Self.codedFields {
+            if let value = components.value(for: field) {
+                coder.encode(value, forKey: key)
+            }
+        }
+        coder.encode(isLeapMonth ? 1 : 0, forKey: "NS.leapMonth")
+        coder.encode(isRepeatedDay, forKey: "NS.repeatedDay")
+        do {
+            if let calendar {
+                let data = try PropertyListEncoder().encode(calendar)
+                coder.encode(data as NSData, forKey: "NS.calendar")
+            }
+            if let timeZone {
+                let data = try PropertyListEncoder().encode(timeZone)
+                coder.encode(data as NSData, forKey: "NS.timeZone")
+            }
+        } catch {
+            coder.failWithError(error)
+        }
     }
 
-    open class var supportsSecureCoding: Bool {
-        nashiUnimplemented("NSDateComponents.supportsSecureCoding")
-    }
+    open class var supportsSecureCoding: Bool { true }
 
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSDateComponents.copy(with:)")
+        components._bridgeToObjectiveC()
     }
 
     open override func isEqual(_ object: Any?) -> Bool {
-        nashiUnimplemented("NSDateComponents.isEqual(_:)")
+        guard let other = object as? NSDateComponents else { return false }
+        return comparisonComponents == other.comparisonComponents
     }
 
-    open override var hash: Int {
-        nashiUnimplemented("NSDateComponents.hash")
+    open override var hash: Int { comparisonComponents.hashValue }
+
+    private var comparisonComponents: DateComponents {
+        var result = components
+        result.isLeapMonth = isLeapMonth
+        result.isRepeatedDay = isRepeatedDay
+        return result
     }
 
     open var calendar: Calendar? {
-        get { nashiUnimplemented("NSDateComponents.calendar") }
-        set { nashiUnimplemented("NSDateComponents.calendar") }
+        get { components.calendar }
+        set { components.calendar = newValue }
     }
 
     open var timeZone: TimeZone? {
-        get { nashiUnimplemented("NSDateComponents.timeZone") }
-        set { nashiUnimplemented("NSDateComponents.timeZone") }
+        get { components.timeZone }
+        set { components.timeZone = newValue }
     }
 
     open var era: Int {
-        get { nashiUnimplemented("NSDateComponents.era") }
-        set { nashiUnimplemented("NSDateComponents.era") }
+        get { components.era ?? NSDateComponentUndefined }
+        set { components.era = newValue }
     }
 
     open var year: Int {
-        get { nashiUnimplemented("NSDateComponents.year") }
-        set { nashiUnimplemented("NSDateComponents.year") }
+        get { components.year ?? NSDateComponentUndefined }
+        set { components.year = newValue }
     }
 
     open var month: Int {
-        get { nashiUnimplemented("NSDateComponents.month") }
-        set { nashiUnimplemented("NSDateComponents.month") }
+        get { components.month ?? NSDateComponentUndefined }
+        set { components.month = newValue }
     }
 
     open var day: Int {
-        get { nashiUnimplemented("NSDateComponents.day") }
-        set { nashiUnimplemented("NSDateComponents.day") }
+        get { components.day ?? NSDateComponentUndefined }
+        set { components.day = newValue }
     }
 
     open var hour: Int {
-        get { nashiUnimplemented("NSDateComponents.hour") }
-        set { nashiUnimplemented("NSDateComponents.hour") }
+        get { components.hour ?? NSDateComponentUndefined }
+        set { components.hour = newValue }
     }
 
     open var minute: Int {
-        get { nashiUnimplemented("NSDateComponents.minute") }
-        set { nashiUnimplemented("NSDateComponents.minute") }
+        get { components.minute ?? NSDateComponentUndefined }
+        set { components.minute = newValue }
     }
 
     open var second: Int {
-        get { nashiUnimplemented("NSDateComponents.second") }
-        set { nashiUnimplemented("NSDateComponents.second") }
+        get { components.second ?? NSDateComponentUndefined }
+        set { components.second = newValue }
     }
 
     open var nanosecond: Int {
-        get { nashiUnimplemented("NSDateComponents.nanosecond") }
-        set { nashiUnimplemented("NSDateComponents.nanosecond") }
+        get { components.nanosecond ?? NSDateComponentUndefined }
+        set { components.nanosecond = newValue }
     }
 
     open var weekday: Int {
-        get { nashiUnimplemented("NSDateComponents.weekday") }
-        set { nashiUnimplemented("NSDateComponents.weekday") }
+        get { components.weekday ?? NSDateComponentUndefined }
+        set { components.weekday = newValue }
     }
 
     open var weekdayOrdinal: Int {
-        get { nashiUnimplemented("NSDateComponents.weekdayOrdinal") }
-        set { nashiUnimplemented("NSDateComponents.weekdayOrdinal") }
+        get { components.weekdayOrdinal ?? NSDateComponentUndefined }
+        set { components.weekdayOrdinal = newValue }
     }
 
     open var quarter: Int {
-        get { nashiUnimplemented("NSDateComponents.quarter") }
-        set { nashiUnimplemented("NSDateComponents.quarter") }
+        get { components.quarter ?? NSDateComponentUndefined }
+        set { components.quarter = newValue }
     }
 
     open var weekOfMonth: Int {
-        get { nashiUnimplemented("NSDateComponents.weekOfMonth") }
-        set { nashiUnimplemented("NSDateComponents.weekOfMonth") }
+        get { components.weekOfMonth ?? NSDateComponentUndefined }
+        set { components.weekOfMonth = newValue }
     }
 
     open var weekOfYear: Int {
-        get { nashiUnimplemented("NSDateComponents.weekOfYear") }
-        set { nashiUnimplemented("NSDateComponents.weekOfYear") }
+        get { components.weekOfYear ?? NSDateComponentUndefined }
+        set { components.weekOfYear = newValue }
     }
 
     open var yearForWeekOfYear: Int {
-        get { nashiUnimplemented("NSDateComponents.yearForWeekOfYear") }
-        set { nashiUnimplemented("NSDateComponents.yearForWeekOfYear") }
+        get { components.yearForWeekOfYear ?? NSDateComponentUndefined }
+        set { components.yearForWeekOfYear = newValue }
     }
 
-    @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, *)
     open var dayOfYear: Int {
-        get { nashiUnimplemented("NSDateComponents.dayOfYear") }
-        set { nashiUnimplemented("NSDateComponents.dayOfYear") }
+        get { components.dayOfYear ?? NSDateComponentUndefined }
+        set { components.dayOfYear = newValue }
     }
 
     open var isLeapMonth: Bool {
-        get { nashiUnimplemented("NSDateComponents.isLeapMonth") }
-        set { nashiUnimplemented("NSDateComponents.isLeapMonth") }
+        get { components.isLeapMonth ?? false }
+        set { components.isLeapMonth = newValue }
     }
 
-    @available(iOS 26.0, macOS 26.0, tvOS 26.0, watchOS 26.0, visionOS 26.0, *)
     open var isRepeatedDay: Bool {
-        get { nashiUnimplemented("NSDateComponents.isRepeatedDay") }
-        set { nashiUnimplemented("NSDateComponents.isRepeatedDay") }
+        get { components.isRepeatedDay ?? false }
+        set { components.isRepeatedDay = newValue }
     }
 
-    open var date: Date? {
-        nashiUnimplemented("NSDateComponents.date")
-    }
+    open var date: Date? { components.date }
 
-    open var isValidDate: Bool {
-        nashiUnimplemented("NSDateComponents.isValidDate")
-    }
+    open var isValidDate: Bool { components.isValidDate }
 
     open func isValidDate(in calendar: Calendar) -> Bool {
-        nashiUnimplemented("NSDateComponents.isValidDate(in:)")
+        components.isValidDate(in: calendar)
     }
 
     open func value(forComponent unit: NSCalendar.Unit) -> Int {
-        nashiUnimplemented("NSDateComponents.value(forComponent:)")
+        switch unit {
+        case .era: return era
+        case .year: return year
+        case .month: return month
+        case .day: return day
+        case .hour: return hour
+        case .minute: return minute
+        case .second: return second
+        case .nanosecond: return nanosecond
+        case .weekday: return weekday
+        case .weekdayOrdinal: return weekdayOrdinal
+        case .quarter: return quarter
+        case .weekOfMonth: return weekOfMonth
+        case .weekOfYear: return weekOfYear
+        case .yearForWeekOfYear: return yearForWeekOfYear
+        case .dayOfYear: return dayOfYear
+        case .isLeapMonth: return isLeapMonth ? 1 : 0
+        case .isRepeatedDay: return isRepeatedDay ? 1 : 0
+        default: return NSDateComponentUndefined
+        }
     }
 
     open func setValue(_ value: Int, forComponent unit: NSCalendar.Unit) {
-        nashiUnimplemented("NSDateComponents.setValue(_:forComponent:)")
+        switch unit {
+        case .era: era = value
+        case .year: year = value
+        case .month: month = value
+        case .day: day = value
+        case .hour: hour = value
+        case .minute: minute = value
+        case .second: second = value
+        case .nanosecond: nanosecond = value
+        case .weekday: weekday = value
+        case .weekdayOrdinal: weekdayOrdinal = value
+        case .quarter: quarter = value
+        case .weekOfMonth: weekOfMonth = value
+        case .weekOfYear: weekOfYear = value
+        case .yearForWeekOfYear: yearForWeekOfYear = value
+        case .dayOfYear: dayOfYear = value
+        case .isLeapMonth: isLeapMonth = value != 0
+        case .isRepeatedDay: isRepeatedDay = value != 0
+        default: break
+        }
     }
 
     @available(iOS, introduced: 2.0, deprecated: 7.0)
-    open func week() -> Int {
-        nashiUnimplemented("NSDateComponents.week()")
-    }
+    open func week() -> Int { weekOfYear }
 
     @available(iOS, introduced: 2.0, deprecated: 7.0)
     open func setWeek(_ v: Int) {
-        nashiUnimplemented("NSDateComponents.setWeek(_:)")
+        weekOfYear = v
     }
 }
 
-// https://developer.apple.com/documentation/foundation/nsdatecomponentundefined
-public var NSDateComponentUndefined: Int {
-    nashiUnimplemented("NSDateComponentUndefined")
+extension NSDateComponents: _HasCustomAnyHashableRepresentation {
+    public func _toCustomAnyHashable() -> AnyHashable? {
+        AnyHashable(components)
+    }
 }
 
-// https://developer.apple.com/documentation/foundation/nsundefineddatecomponent
+public let NSDateComponentUndefined = Int.max
+
 @available(iOS, introduced: 2.0, deprecated: 8.0)
 @available(macOS, introduced: 10.4, deprecated: 10.10)
-public var NSUndefinedDateComponent: Int {
-    nashiUnimplemented("NSUndefinedDateComponent")
-}
+public let NSUndefinedDateComponent = NSDateComponentUndefined
