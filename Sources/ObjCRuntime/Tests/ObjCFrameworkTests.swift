@@ -716,6 +716,21 @@ final class FoundationRootTests: FrameworkTestCase {
         try expectChecks(51, of: try frameworks().program("Root", in: rootPrograms))
     }
 
+    func testKeyValueCodingMutationFallbacks() throws {
+        try expectChecks(4, of: try frameworks().program("KeyValueCoding", in: rootPrograms))
+    }
+
+    func testKeyValueCodingExceptionPathsNameTheirMembers() throws {
+        let program = try frameworks().program("KeyValueCoding", in: rootPrograms)
+        for (argument, api) in [("read", "NSObject.value(forUndefinedKey:)"),
+                                ("write", "NSObject.setValue(_:forUndefinedKey:)"),
+                                ("nil", "NSObject.setNilValueForKey(_:)"),
+                                ("union", "NSObject.value(forKeyPath:)"),
+                                ("unknown", "NSObject.value(forKeyPath:)")] {
+            try expectUnimplemented(api, of: program, reaching: argument)
+        }
+    }
+
     func testMembersThatNeedMoreOfFoundationAreUnimplemented() throws {
         let program = try frameworks().program("Root", in: rootPrograms)
         for (argument, api) in [("methodSignature", "NSObject.methodSignatureForSelector:"), ("instanceMethodSignature", "NSObject.instanceMethodSignatureForSelector:"),
