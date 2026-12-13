@@ -19,7 +19,7 @@ compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream pr
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
 fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
-stream probes were answered in fb8b23719, N16–N18 in e1303f6e7 and N22 in cd637fadd.
+stream probes were answered in fb8b23719, N16–N18 in e1303f6e7 N22 in cd637fadd and N24 in f3dc2859d.
 All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
@@ -1038,6 +1038,21 @@ the raw values recorded by the simulator.
   Windows-1251, U+00AA for AA on Windows-1253 and U+F8C1 for DB on TIS-620.
   The toolchain ICU converter with its stop callback gives the same six scalars.
 
+- N24 (N22). The public DOS probes with prefix `n22_` record these additional
+  outcomes for XML declarations.
+
+  | Probe prefix | Input suffix → scalar | Failure suffix |
+  |---|---|---|
+  | `n22_cp437_` | 1a → 001A, 1c → 001C, 7f → 007F, e6 → 00B5 | — |
+  | `n22_cp851_` | 1a → 001A, b7 → 039C, b8 → 039D | — |
+  | `n22_cp852_` | 7f → 007F, aa → 00AC | — |
+  | `n22_cp864_` | 25 → 0025, d7 → FEC3, f1 → FE7C | — |
+  | `n22_cp869_` | 88 → 0387 | 80 (`NSCocoaErrorDomain`, 3840) |
+
+  The pinned ICU CP437 converter maps E6 to U+03BC and its CP852 converter
+  rejects AA. Nashi applies the two oracle mappings when decoding those pages
+  and preserves the ASCII control bytes 1A, 1C and 7F across the DOS pages.
+
 ## Boundaries and interactions of each symbol
 
 The cases the probe stage covers for each entry beyond its compile probe (PROMPT.md §7.6 step
@@ -1119,14 +1134,9 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   DB (`n22_tis620_db`), and U+00AA on Windows Greek (`n22_windows1253_aa`).
   Try 88 on 1250, 83 on 1257 and 81 on 1255 to check the C1 policy. Try 61 EC
   on 1258 to distinguish separate marks from composition.
-- N24. Sweep bytes on the DOS pages listed in `CFStringEncodingNames.swift`,
-  in particular CP437 E6, CP851 B7/B8/F7, CP852 AA, CP864 25/9F/D7/D8/F1,
-  CP869 80/88/EF and controls 1A/1C/7F on each page. The full mapping comes
-  from the toolchain's IBM converters with the three ASCII control values
-  preserved. The public DOS probes in N22 settle only the bytes listed there.
-  Probes `n22_<page>_<byte>` (N24 header) now cover CP437 E6/1A/1C/7F, CP851 B7/B8/1A,
-  CP852 AA/7F, CP864 25/D7/F1 and CP869 80/88; the holdout files cover the rest of
-  the list. Their goldens decide between ICU and the previous decoder.
+- N24. Sweep the remaining bytes on the DOS pages listed in `CFStringEncodingNames.swift`.
+  Include CP851 F7, CP864 9F and D8, CP869 EF, and 1A, 1C and 7F on each page
+  where the public results above do not cover them.
 
 ## Ended the process
 
@@ -1165,7 +1175,7 @@ The first 15 direct stream probes brought the public total to 783. Four more com
 probes and three direct stream probes brought it to 790. The S18 negative fraction
 probe brought the public total to 791. The S6 binary failure and five more direct
 stream probes brought it to 797. The 35 probes of N16–N18 brought it to 832.
-N22 adds 79 public probes for a total of 911.
+N22 adds 79 public probes for a total of 911. N24 adds 14 for a total of 925.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
@@ -1184,7 +1194,7 @@ The holdout column retains the earlier counts.
 | `s*` | 46 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
-| `n*` | 114 | 6 | N16 to N18, N22 |
+| `n*` | 128 | 6 | N16 to N18, N22, N24 |
 
 - Every holdout probe repeats the behavior of a public probe of the same item with other inputs
   (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the

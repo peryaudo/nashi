@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// PropertyList.md R8, R10, S16, N16, N22. Decode a declared legacy encoding across the whole
+// PropertyList.md R8, R10, S16, N16, N22, N24. Decode a declared legacy encoding across the whole
 // document, rejecting invalid sequences instead of inserting replacement characters.
 
 internal import _FoundationICU
@@ -9,17 +9,30 @@ internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, codePage p
     case 874, 1250...1258:
         return decodeWindowsPropertyListText(bytes, codePage: page)
     default:
-        guard var units = decodePropertyListText(bytes, "ibm-\(page)"),
-              units.count == bytes.count else { return nil }
-        // Preserve ASCII control bytes that the IBM converters remap.
-        for (index, byte) in bytes.enumerated() {
-            switch byte {
-            case 0x1A, 0x1C, 0x7F: units[index] = UInt16(byte)
-            default: break
-            }
-        }
-        return units
+        return decodeDOSPropertyListText(bytes, codePage: page)
     }
+}
+
+private func decodeDOSPropertyListText(_ bytes: UnsafeRawBufferPointer, codePage page: Int) -> [UInt16]? {
+    let name = "ibm-\(page)"
+    let decoded: [UInt16]?
+    if page == 852 && bytes.contains(0xAA) {
+        // ICU rejects AA on CP852. Keep its position for the mapping below.
+        let input = bytes.map { $0 == 0xAA ? UInt8(0x20) : $0 }
+        decoded = input.withUnsafeBytes { decodePropertyListText($0, name) }
+    } else {
+        decoded = decodePropertyListText(bytes, name)
+    }
+    guard var units = decoded, units.count == bytes.count else { return nil }
+    for (index, byte) in bytes.enumerated() {
+        switch byte {
+        case 0x1A, 0x1C, 0x7F: units[index] = UInt16(byte)
+        case 0xE6 where page == 437: units[index] = 0x00B5
+        case 0xAA where page == 852: units[index] = 0x00AC
+        default: break
+        }
+    }
+    return units
 }
 
 private func decodeWindowsPropertyListText(_ bytes: UnsafeRawBufferPointer, codePage page: Int) -> [UInt16]? {
