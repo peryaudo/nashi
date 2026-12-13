@@ -73,16 +73,15 @@ letters and digits becomes `_`, with none at the ends. Examples:
 
 - U1. Whether each name with an iOS version resolves in an iOS app that imports Foundation and
   no other module. Possible answers: the probe builds and prints its line; the compiler reports
-  the name as not in scope; the name resolves only with another import. U1 matters most for the
-  type aliases `Published` and `ObservableObject` (declared on Foundation's pages as aliases of
-  Combine's types) and for `CFBridgingRetain(_:)`. Only a build and the golden's output line
-  are observed (the oracle records no compiler diagnostic): a probe that builds shows the name
-  resolves; for a name whose probe does not build, the three answers stay unsettled.
+  the name as not in scope; the name resolves only with another import. The public goldens for
+  `compile_Published`, `compile_ObservableObject` and `compile_CFBridgingRetain` each record
+  `compiled` = true, confirming those uses resolve with just the Foundation import. The oracle
+  records no compiler diagnostic, so the cause of an unsuccessful build stays unsettled.
 - U2. For the seven names that are deprecated on iOS (among them `NSArchiver`, `NSUnarchiver`,
   `NSRealMemoryAvailable()` and `NSLinguisticTagger`), whether writing the name is a warning or
-  an error in the oracle's Swift language mode. If the probe builds, it is a warning. For a name
-  whose probe does not build, the oracle records no diagnostic, so warning versus error versus
-  not-in-scope stays unsettled.
+  an error in the oracle's Swift language mode. A successful build shows the name is accepted
+  in that use. The oracle records no compiler diagnostic, so whether the compiler emitted a
+  warning remains unsettled.
 - U3. Whether the declaration that a page shows is the one the compiler accepts for the probe's
   use. Examples: the generic parameters of `Decimal.ParseStrategy`, and the tuple arity of
   `uuid_t` and `uuid_string_t`. The probe's build answers this for the use that it writes and
@@ -107,7 +106,7 @@ letters and digits becomes `_`, with none at the ends. Examples:
   `introducedVersionReached`) record false: the oracle's runtime is below 27.0. They observe the
   runtime version, not Foundation behavior of these names, and change when the oracle's runtime
   moves. `compile_ProgressReporter_previous` (key `previousMajorReached`, `#available(iOS 26.0,
-  macOS 26.0, *)`) asks the same one major lower.
+  macOS 26.0, *)`) records true.
 
 ## Printed type names
 
@@ -117,10 +116,9 @@ observation): a class bridged to an Objective-C class prints its Objective-C nam
 imported C structure `NSDecimal` renamed in Swift, prints its C name (`NSDecimal`), while
 `Locale`, `IndexPath`, `DateInterval` and `AttributedString` print their Swift names; a nested
 type prints without its parent (`Decimal.FormatStyle`); a Swift-only type prints its Swift name.
-Enumerations: Swift-only ones and imported ones whose name is unchanged print that name; the
-rule for an imported enumeration renamed in Swift is whatever the golden of the public
-`compile_ComparisonResult_name` records (C name `NSComparisonResult`), and the memo claims no
-rule beyond it.
+Swift-only enumerations and imported enumerations with unchanged names print those names. The
+public `compile_ComparisonResult_name` golden records `NSComparisonResult` for the imported
+enumeration `ComparisonResult`. Other renamed imported enumerations are outside that observation.
 Public probes (`compile_<Name>_name`, key `name`), by category: bridged classes `Bundle`,
 `FileManager`, `Progress`, `ByteCountFormatter`, `DateComponentsFormatter`; classes whose Swift
 name has the NS prefix `NSExpression`, `NSOrderedSet`; bridged structures `Locale`, `IndexPath`,
