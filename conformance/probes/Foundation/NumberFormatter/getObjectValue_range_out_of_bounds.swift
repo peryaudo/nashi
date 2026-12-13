@@ -6,7 +6,7 @@ func probe_Foundation_NumberFormatter_getObjectValue_range_out_of_bounds(_ r: Re
     let f = NumberFormatter()
     f.locale = Locale(identifier: "en_US")
     f.numberStyle = .decimal
-    for (i, loc, len) in [(0, 2, 5), (1, 5, 0), (2, 0, 9)] {
+    for (i, loc, len) in [(0, 1, 2), (1, 3, 0), (2, 0, 3)] {
         var object: AnyObject?
         var range = NSRange(location: loc, length: len)
         var outcome = "returned"
