@@ -277,7 +277,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   submits this work asynchronously to a concurrent queue, where callback entry can
   race with the caller's return. In `a5_expiring_entry_gate`, the caller observed entry
   within the wait, the callback observed the gate open and finished, and the recorded
-  entry count was one.
+  entry count was one. In `a5_expiring_entry_order`, the callback entered within the
+  wait and the return marker preceded the entry marker.
 
 ## Ended the process
 
@@ -302,10 +303,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
-- The entry-gate probe waits for the callback's entry signal after the call returns.
-  It establishes entry before the gate opens. To determine whether callback entry can
-  precede the caller's return, a probe would need to record the relative order of those
-  two events.
+- Whether callback entry can precede the caller's return remains open. The entry-order
+  probe appends its return marker after the call returns and acquires the event lock.
+  An entry marker recorded first could mean that the callback entered before return or
+  during the gap between return and appending the marker.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
@@ -330,7 +331,7 @@ a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform
 FILTER=Foundation/ProcessInfo` exited with status 0 and reported
-`Foundation/ProcessInfo: public 108/108 PASS` against the refreshed goldens on the Nashi target.
+`Foundation/ProcessInfo: public 109/109 PASS` against the refreshed goldens on the Nashi target.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
