@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u10_two_objects_positional",
+  "records": [
+    {
+      "key": "history",
+      "kind": "value",
+      "value": ["b", "a", "b", "a"]
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": ["b3", "a4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36c94d4b111b4a2ebcae2cc895f0a774fb0e7ef44a3b752051a867671fccffbd"
+}
