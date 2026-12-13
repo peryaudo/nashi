@@ -651,3 +651,11 @@ Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
 `Sources/FoundationInternationalization/TimeZone/TimeZone_ICU.swift`.
 
 Files added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
+
+### `calendar-zero-offset-zone-description`
+
+Format a zero-offset GMT zone as `GMT` in the calendar description. The
+`Foundation/DateComponents/description_calendar_and_time_zone` golden records
+the nested calendar's GMT text alongside the standalone zone's `GMT (0)` text.
+
+Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`.

@@ -333,7 +333,11 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
-- C5. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
+- C5. Whether Calendar prints `GMT` for a zone created with
+  `TimeZone(secondsFromGMT: 0)`. The target formats zero-offset GMT text the
+  same way regardless of that zone's constructor. A calendar description with
+  its time zone assigned this value would settle the case.
+- C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
   The target validates the type of a present field. The decoded name and offset,
   or the error domain and code, would settle this case.
 
@@ -426,7 +430,9 @@ Only what the cited goldens record (R70); everything else is open above.
   equal (`equality_alias_zones`, `equality_zero_and_offset_zones`). In addition to A1,
   the value initialized with `GMT` and the static `gmt` describe themselves as
   `GMT (0)`, while the pinned current zone describes itself as `GMT`
-  (`text_zero_zones`, `text_current_zones`). The recorded mirrors have the five
+  (`text_zero_zones`, `text_current_zones`). A Calendar assigned the zone created
+  with `GMT` prints `time zone: GMT`, while the DateComponents zone field prints
+  `timeZone: GMT (0)` (`Foundation/DateComponents/description_calendar_and_time_zone`). The recorded mirrors have the five
   fields of O8 (`mirror_named_zone`, `mirror_offset_zone`, `mirror_autoupdating_zone`).
   The reference descriptions of the fixed and named standard zones include the
   identifier, parenthesized abbreviation and offset (`nstz_description_zones`).
