@@ -43,6 +43,8 @@ LINE = "- [ ] fix %s -- make the demo true" % ITEM
 
 AGENT_RUN = r'''#!/usr/bin/env python3
 import json, os, re, subprocess, sys
+if sys.argv[1:] == ["--preflight"]:
+    sys.exit(0)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 role, task = sys.argv[1], sys.stdin.read()
 with open(os.path.join(root, "scenario.json")) as f:
