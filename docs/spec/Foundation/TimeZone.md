@@ -338,6 +338,21 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
 
+## Ended the process
+
+Source: the oracle run `001797200144790-1988b3ed` of this area. One public probe ended the oracle
+host's process and has no golden; it is discarded (R64 of `.claude/agents/nashi-probe-author.md`).
+
+- Call: the initializer `TimeZone(secondsFromGMT:)`.
+- Receiver: none (an initializer of the value type); no state was set up before the call.
+- Input: `Int.min`.
+- Precondition: the argument is the one `Int` whose magnitude is not representable as an `Int`.
+  That this is the cause is an inference from the neighbouring answers, not an observation: nil
+  comes back for `-64801` (golden `Foundation/TimeZone/init_seconds_limits`) and for `Int.max`
+  (golden `Foundation/TimeZone/init_seconds_int_max`).
+- Bounding probes: `init_seconds_int_min_neighbor` (`Int.min + 1`, one step short),
+  `init_seconds_limits` and `init_seconds_int_max`.
+
 ## Oracle answers
 
 Only what the cited goldens record (R70); everything else is open above.
