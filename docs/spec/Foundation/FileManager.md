@@ -299,9 +299,9 @@ inputs, and no probe or golden of this area supplies either:
 The first input is a source to be found, not a probe to be written. The second starts with
 a `harness/` item that gives the oracle host's `Info.plist` the declaration; only then can
 this area add a public and a holdout probe that compare a declared with an undeclared
-extension. No line of `BACKLOG.md` on `main` at `1c77c4d8f` asks for that `harness/` item
-(checked again 2026-12-13, at the same commit on the latest review of both findings), so another
-pass over this area alone cannot close either finding: the item has to be planned first.
+extension. No line of `BACKLOG.md` on `main` at `0968f2a6c` asks for that `harness/` item
+(checked again 2026-12-13 on the latest review of both findings), so another pass over this area
+alone cannot close either finding: the item has to be planned first.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
@@ -764,7 +764,8 @@ Change time across a creation-date read
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
   build of the same probe source does not have. It therefore needs an oracle host that
   relaunches between the write and the read, which is a change of the harness (`oracle/`) and
-  not of this area's probes. Until then, persistence on iOS is unverified.
+  not of this area's probes. No line of `BACKLOG.md` on `main` at `0968f2a6c` asks for that
+  change (checked 2026-12-13). Until then, persistence on iOS is unverified.
 - System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. The list of system-declared types
   (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
@@ -815,7 +816,7 @@ Change time across a creation-date read
   read 2026-12-13). Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make. As of 2026-12-13 the host's app bundle
-  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `1c77c4d8f`) writes a fixed
+  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `0968f2a6c`) writes a fixed
   `Info.plist` with neither `CFBundleDocumentTypes` nor an exported or imported type
   declaration. That change and the search for a type-declaration source above are the two
   open inputs for package classification.
