@@ -6,6 +6,10 @@ import ProbeKit
 private final class SetterOnly: NSObject {
     var log: [String] = []
     var received: [String] = []
+    override func value(forUndefinedKey key: String) -> Any? {
+        log.append("get:" + key)
+        return NSArray()
+    }
     override func setValue(_ value: Any?, forUndefinedKey key: String) {
         log.append("set:" + key)
         received = (value as? NSArray)?.compactMap { $0 as? String } ?? []
