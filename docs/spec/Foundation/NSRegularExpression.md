@@ -498,6 +498,26 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   moves no present range's location below 0. That an absent range (`NSNotFound`) is exempt is
   observed by `r5_adjust_to_zero` and `r5_adjust_minus`. One step short: `r5_adjust_to_zero`.
 
+## Added after the oracle run
+
+The answers to these are what their goldens record once the oracle has run them. A call here that
+ends the process goes to "Ended the process" (R64); `k1_no_argument_regex` and
+`k1_no_argument_result` are one step short of every call on a bare object.
+
+- C4, R6, the archives' fields and value types (interoperability with iOS archives): the whole
+  archive as an XML property list, for an expression (`c4_archive_xml`), a result with an absent
+  capture (`r6_result_archive_xml_absent`) and a result with no capture group
+  (`r6_result_archive_xml_present`).
+- K1, an expression made with no argument: its options, a match count and a first match on
+  `"abc"`, each in its own probe (`k1_no_argument_regex_options`, `k1_no_argument_regex_count`,
+  `k1_no_argument_regex_first`).
+- K1, a result made with no argument: its type, range and number of ranges, each in its own probe
+  (`k1_no_argument_result_type`, `k1_no_argument_result_range`,
+  `k1_no_argument_result_count`).
+- M4, F1, `anchored` with `reportProgress` and `reportCompletion`: every block call for `a` on
+  `"ba"` (`m4_anchored_reporting_gap`), `a*` on `"ba"` (`m4_anchored_reporting_empty_gap`) and
+  `a*` on `"aaba"` (`m4_anchored_reporting_empty_after`).
+
 ## Not probed
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
@@ -507,11 +527,3 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Unicode data: which characters `\w`, `\d`, `\p{...}` accept depends on the Unicode version of
   iOS's ICU and of the pinned ICU of the target; probes use characters of long standing only.
   A probe of a recently encoded character would settle the version.
-- Keyed result archives: the round trip records the decoded behavior. Recording the
-  keys and field types for a result with an absent capture would settle interoperability
-  with archives produced by iOS.
-- Initialization without a pattern: the probes only read the empty expression's
-  pattern and group count and create a bare result. Attempting a match with that
-  expression and reading the bare result's type or range would settle those behaviors.
-- Anchored zero-length matches and progress at a gap: record `a*` and `a` with anchored
-  progress and completion on “ba” to settle the callback sequence and final flags.
