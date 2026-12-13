@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_end_string",
+  "records": [
+    {
+      "key": "forwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "forwardScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forwardGenericInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "forwardGenericScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "backwardScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwardGenericInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "backwardGenericScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredGenericInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredGenericScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredBackwardScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwardGenericInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredBackwardGenericScalar",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe12b4b610a6aa0dc3f4fc24b868282591f8cbb99f0bbaa3692aef860e581da"
+}

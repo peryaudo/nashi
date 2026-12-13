@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_fraction_other",
+  "records": [
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": "؜-٩٬٨٧٦٬٥٤٣٫١٢٥"
+    },
+    {
+      "key": "scientific",
+      "kind": "value",
+      "value": "٩٫٨٧٦٦اس‏+٠٤"
+    },
+    {
+      "key": "latinScientific",
+      "kind": "value",
+      "value": "9.8766E+04"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa69532406dd4aaab9cb0d101b3b9f308667c192e216b2d6d7bab8e1844dc94c"
+}

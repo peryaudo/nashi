@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_end_substring",
+  "records": [
+    {
+      "key": "forwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "forwardScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "backwardScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredScalar",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwardInverted",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "anchoredBackwardScalar",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ab24f45eb96059ed5ff17f99a01e70c70bee98eb3ec443f74b790271f523cd"
+}

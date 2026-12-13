@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_arabic_fraction",
+  "records": [
+    {
+      "key": "fixed",
+      "kind": "value",
+      "value": "١٬٢٣٤٬٥٦٧٫٢٥|؜-٠٫٥٠٠٠٠٠"
+    },
+    {
+      "key": "padded",
+      "kind": "value",
+      "value": "[   ١٢٬٣٤٥٫٥٠]"
+    },
+    {
+      "key": "scientific",
+      "kind": "value",
+      "value": "١٫٢٣٤٥٠٠اس‏+٠٣"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f778097ee7ecb8c1c2bcc33dd951e61069f34b58fca8ce543c20c706a53049f8"
+}

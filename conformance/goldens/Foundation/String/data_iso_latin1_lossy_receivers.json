@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/data_iso_latin1_lossy_receivers",
+  "records": [
+    {
+      "key": "decomposedLossyString",
+      "kind": "value",
+      "value": [97, 233, 122]
+    },
+    {
+      "key": "decomposedLossySubstring",
+      "kind": "value",
+      "value": [97, 233, 122]
+    },
+    {
+      "key": "decomposedLossyGenericString",
+      "kind": "value",
+      "value": [97, 233, 122]
+    },
+    {
+      "key": "decomposedLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 233, 122]
+    },
+    {
+      "key": "supplementaryLossyString",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossySubstring",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericString",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a9b3344fefb2aef0528074be19f436d3ff5ec83c77b0d62f0e52a87a9d8c350"
+}

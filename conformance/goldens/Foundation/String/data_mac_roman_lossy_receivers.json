@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/data_mac_roman_lossy_receivers",
+  "records": [
+    {
+      "key": "decomposedLossyString",
+      "kind": "value",
+      "value": [97, 142, 122]
+    },
+    {
+      "key": "decomposedLossySubstring",
+      "kind": "value",
+      "value": [97, 142, 122]
+    },
+    {
+      "key": "decomposedLossyGenericString",
+      "kind": "value",
+      "value": [97, 142, 122]
+    },
+    {
+      "key": "decomposedLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 142, 122]
+    },
+    {
+      "key": "supplementaryLossyString",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossySubstring",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericString",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 63, 63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e06a08e40267c129d118c553914d58f87264b8b17e5b9cb37461b735715c06ca"
+}

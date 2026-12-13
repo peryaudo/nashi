@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_iso_latin1_lossy_receivers_other",
+  "records": [
+    {
+      "key": "mixedLossyString",
+      "kind": "value",
+      "value": [55, 241, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossySubstring",
+      "kind": "value",
+      "value": [55, 241, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossyGenericString",
+      "kind": "value",
+      "value": [55, 241, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossyGenericSubstring",
+      "kind": "value",
+      "value": [55, 241, 63, 63, 33]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c953222c1918b4f7834872183e3970b999d60cd5fcb2d2f6f16b42ea85fcafe"
+}

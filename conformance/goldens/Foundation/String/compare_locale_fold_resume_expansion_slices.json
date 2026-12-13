@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_fold_resume_expansion_slices",
+  "records": [
+    {
+      "key": "zssAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zssBA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "numAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "numBA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec291f52e9326d30a757f146e051e223d79bec330630205203ab372868ce7253"
+}

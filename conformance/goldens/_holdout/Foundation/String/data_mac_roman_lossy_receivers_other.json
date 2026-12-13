@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_mac_roman_lossy_receivers_other",
+  "records": [
+    {
+      "key": "mixedLossyString",
+      "kind": "value",
+      "value": [154, 53, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossySubstring",
+      "kind": "value",
+      "value": [154, 53, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossyGenericString",
+      "kind": "value",
+      "value": [154, 53, 63, 63, 33]
+    },
+    {
+      "key": "mixedLossyGenericSubstring",
+      "kind": "value",
+      "value": [154, 53, 63, 63, 33]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e336c19b8a02b3d8aee35a25f0813e714942eda4c7dcc84ab3f1ba5b4d77fc47"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_ascii_lossy_receivers_combining",
+  "records": [
+    {
+      "key": "unrelatedLossyString",
+      "kind": "value",
+      "value": [113, 255, 120, 255, 122]
+    },
+    {
+      "key": "unrelatedLossySubstring",
+      "kind": "value",
+      "value": [113, 63, 120, 63, 122]
+    },
+    {
+      "key": "unrelatedLossyGenericString",
+      "kind": "value",
+      "value": [113, 63, 120, 63, 122]
+    },
+    {
+      "key": "unrelatedLossyGenericSubstring",
+      "kind": "value",
+      "value": [113, 63, 120, 63, 122]
+    },
+    {
+      "key": "stackedLossyString",
+      "kind": "value",
+      "value": [101, 255, 255, 122]
+    },
+    {
+      "key": "stackedLossySubstring",
+      "kind": "value",
+      "value": [101, 63, 63, 122]
+    },
+    {
+      "key": "stackedLossyGenericString",
+      "kind": "value",
+      "value": [101, 63, 63, 122]
+    },
+    {
+      "key": "stackedLossyGenericSubstring",
+      "kind": "value",
+      "value": [101, 63, 63, 122]
+    },
+    {
+      "key": "musicalLossyString",
+      "kind": "value",
+      "value": [97, 255, 122]
+    },
+    {
+      "key": "musicalLossySubstring",
+      "kind": "value",
+      "value": [97, 63, 122]
+    },
+    {
+      "key": "musicalLossyGenericString",
+      "kind": "value",
+      "value": [97, 63, 122]
+    },
+    {
+      "key": "musicalLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 63, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00bd12f75f828a4a123a726883d646130bf4080294e1fd6d20087bc0ca759237"
+}

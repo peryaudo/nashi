@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/compare_locale_fold_resume_slices_other",
+  "records": [
+    {
+      "key": "pecheAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pecheBA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "massAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "massBA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c33b246de8fdfe6e07ec1db09cd38a79574b7f0d08fca884ad53187b77851e4"
+}

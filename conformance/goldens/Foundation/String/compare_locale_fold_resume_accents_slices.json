@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/compare_locale_fold_resume_accents_slices",
+  "records": [
+    {
+      "key": "coteAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coteBA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "fileAB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "fileBA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "fileNumAB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "fileNumBA",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "337b0f4111a20220c38a6a3810a2f076604618987a33e35095280619f30adf1c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_swiss_scientific",
+  "records": [
+    {
+      "key": "e",
+      "kind": "value",
+      "value": "1.234500E+03"
+    },
+    {
+      "key": "eUpper",
+      "kind": "value",
+      "value": "-1.235E-04"
+    },
+    {
+      "key": "gLarge",
+      "kind": "value",
+      "value": "1.23457E+07"
+    },
+    {
+      "key": "gSmall",
+      "kind": "value",
+      "value": "1.25E-05"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "031423bb2d705ca5b6871e0157c28e8675ef4ff89599474f1b6a0fefd5349f1b"
+}

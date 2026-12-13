@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/data_ascii_strict_receivers",
+  "records": [
+    {
+      "key": "decomposedStrictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decomposedStrictSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decomposedStrictGenericString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decomposedStrictGenericSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementaryStrictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementaryStrictSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementaryStrictGenericString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementaryStrictGenericSubstring",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "plainStrictString",
+      "kind": "value",
+      "value": [97, 122]
+    },
+    {
+      "key": "plainStrictSubstring",
+      "kind": "value",
+      "value": [97, 122]
+    },
+    {
+      "key": "plainStrictGenericString",
+      "kind": "value",
+      "value": [97, 122]
+    },
+    {
+      "key": "plainStrictGenericSubstring",
+      "kind": "value",
+      "value": [97, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e56efaeccb045b2c671b079e37083a3fcea85dc64a1925f3ed332f2975618f6"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/data_non_lossy_ascii_receivers_other",
+  "records": [
+    {
+      "key": "mixedStrictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mixedStrictSubstring",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    },
+    {
+      "key": "mixedStrictGenericString",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    },
+    {
+      "key": "mixedStrictGenericSubstring",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    },
+    {
+      "key": "mixedLossyString",
+      "kind": "value",
+      "value": [55, 110, 63, 63, 63]
+    },
+    {
+      "key": "mixedLossySubstring",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    },
+    {
+      "key": "mixedLossyGenericString",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    },
+    {
+      "key": "mixedLossyGenericSubstring",
+      "kind": "value",
+      "value": [55, 110, 92, 117, 48, 51, 48, 51, 92, 117, 100, 56, 48, 48, 92, 117, 100, 102, 52, 56, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d90a02af20d36cdcd9534a0fdc5732bdb9f5b01087293c3b2db0b8d6f6959088"
+}

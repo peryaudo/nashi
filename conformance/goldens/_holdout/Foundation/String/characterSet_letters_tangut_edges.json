@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_letters_tangut_edges",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [false, false, false, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3dfab1aeade60ae04c25b30d018bcbb95114642043cf23dbdc4152773e46a26"
+}

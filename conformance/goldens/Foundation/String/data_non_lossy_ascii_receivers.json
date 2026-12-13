@@ -1,0 +1,88 @@
+{
+  "probe": "Foundation/String/data_non_lossy_ascii_receivers",
+  "records": [
+    {
+      "key": "decomposedStrictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "decomposedStrictSubstring",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "decomposedStrictGenericString",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "decomposedStrictGenericSubstring",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "decomposedLossyString",
+      "kind": "value",
+      "value": [97, 101, 63, 122]
+    },
+    {
+      "key": "decomposedLossySubstring",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "decomposedLossyGenericString",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "decomposedLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 101, 92, 117, 48, 51, 48, 49, 122]
+    },
+    {
+      "key": "supplementaryStrictString",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "supplementaryStrictSubstring",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    },
+    {
+      "key": "supplementaryStrictGenericString",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    },
+    {
+      "key": "supplementaryStrictGenericSubstring",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    },
+    {
+      "key": "supplementaryLossyString",
+      "kind": "value",
+      "value": [97, 63, 122]
+    },
+    {
+      "key": "supplementaryLossySubstring",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericString",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    },
+    {
+      "key": "supplementaryLossyGenericSubstring",
+      "kind": "value",
+      "value": [97, 92, 117, 100, 56, 51, 100, 92, 117, 100, 101, 48, 48, 122]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19aac99206a337b573f9b684d6e99de28c6fd866c9209a8cb10f8f9024ebac42"
+}
