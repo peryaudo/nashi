@@ -408,7 +408,13 @@ split the text
   following letter at the upper bound, on a slice that holds both letters and on one
   equal to the range: `range_regex_lookaround_both_bounds_unanchored`. The patterns use
   a variable-length lookbehind or an ICU set intersection, to reach patterns that Swift
-  Regex rejects.
+  Regex rejects. Both pattern forms and both directions give the same results.
+  With context in the slice, positive lookbehind matches 4..<5 with positive
+  lookahead and 10..<11 with negative lookahead. Negative lookbehind gives nil
+  with either lookahead. When the slice equals the range, the positive-lookahead
+  matches are 7..<8 with positive lookbehind and 4..<5 with negative
+  lookbehind. With negative lookahead, positive lookbehind matches 10..<11
+  and negative lookbehind gives nil. Offsets are base-relative UTF-16.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -447,7 +453,11 @@ split the text
 - Unanchored search, forward and `backwards`, on a slice that holds a whole surrogate
   pair, with the lower bound at the leading and at the trailing surrogate, the upper bound
   just after the pair or two letters further, and a set of the supplementary scalar and its
-  inverse: `rangeOfCharacter_surrogate_lower_bound_unanchored`.
+  inverse: `rangeOfCharacter_surrogate_lower_bound_unanchored`. The scalar
+  set matches 2..<4 for both lower bounds, both upper bounds and both
+  directions. The inverse gives nil with upper bound 4. With upper bound 6
+  it matches 4..<5 forwards and 5..<6 backwards, regardless of the lower
+  bound. Offsets are base-relative UTF-16.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
