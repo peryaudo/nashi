@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_half_boundary_twin",
+  "records": [
+    {
+      "key": "twoAndHalf.below",
+      "kind": "value",
+      "value": "-9223372031545912478"
+    },
+    {
+      "key": "twoAndHalf.exact",
+      "kind": "value",
+      "value": "-9223372028891468525"
+    },
+    {
+      "key": "twoAndHalf.above",
+      "kind": "value",
+      "value": "-9223372028891460333"
+    },
+    {
+      "key": "negativeThreeAndHalf.below",
+      "kind": "value",
+      "value": "-9223372026237024572"
+    },
+    {
+      "key": "negativeThreeAndHalf.exact",
+      "kind": "value",
+      "value": "-9223372026237032764"
+    },
+    {
+      "key": "negativeThreeAndHalf.above",
+      "kind": "value",
+      "value": "-9223372028891476717"
+    },
+    {
+      "key": "large.below",
+      "kind": "value",
+      "value": "-9223361164302675968"
+    },
+    {
+      "key": "large.exact",
+      "kind": "value",
+      "value": "-9223361161631462991"
+    },
+    {
+      "key": "large.above",
+      "kind": "value",
+      "value": "-9223361161614685775"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "febb7b9780658078efcdcd3a5db56fab66d8d72acf54804f45453f3879d31690"
+}
