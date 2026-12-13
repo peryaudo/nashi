@@ -1,0 +1,158 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_lossy_single_mark_composing_other",
+  "records": [
+    {
+      "key": "ko voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 130, 178]
+    },
+    {
+      "key": "ko voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 164, 180]
+    },
+    {
+      "key": "ko voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 178, 55]
+    },
+    {
+      "key": "ko voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 180, 55]
+    },
+    {
+      "key": "ko voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "ko voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "hu voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 130, 212]
+    },
+    {
+      "key": "hu voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 164, 214]
+    },
+    {
+      "key": "hu voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 212, 55]
+    },
+    {
+      "key": "hu voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 214, 55]
+    },
+    {
+      "key": "hu voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "hu voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "hu semivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 130, 213]
+    },
+    {
+      "key": "hu semivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 164, 215]
+    },
+    {
+      "key": "hu semivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 213, 55]
+    },
+    {
+      "key": "hu semivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 215, 55]
+    },
+    {
+      "key": "hu semivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "hu semivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "snail voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "snail voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "snail semivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail semivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [109, 63, 63, 63]
+    },
+    {
+      "key": "snail semivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail semivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 55]
+    },
+    {
+      "key": "snail semivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 55]
+    },
+    {
+      "key": "snail semivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 55]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5779b7cb4d18a01b038e7096d4f361e909aefd188aa950193c487c6347ecfccd"
+}
