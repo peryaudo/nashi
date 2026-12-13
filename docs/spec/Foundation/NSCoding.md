@@ -1993,6 +1993,12 @@ These cases lack direct observations. The inputs that would settle them are name
   The observed acceptance at 2²⁸ and rejection at 2⁶⁰ bracket the
   unresolved limit. The attempted reads inside that interval exceeded the
   one-second budget (R19) and did not establish acceptance or rejection.
+  A rejection at 2⁶⁰ returns at once, so a timeout at a smaller count
+  suggests the oracle did not reject there but was still working through
+  the count. This is inference, not observation. No probe in the interval
+  can finish within one second (R19), so the limit stays open by design
+  and no further probe is added there. Reads at 2²⁹ through 2⁵⁸ are not
+  to be queued again.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the byte size of a run of that many object references
   to fit in a signed native integer. This target choice is consistent with the
