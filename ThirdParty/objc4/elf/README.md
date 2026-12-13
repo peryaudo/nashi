@@ -272,8 +272,10 @@ Open:
 
 - **Stack and global blocks.** The port uses `_NSConcreteStackBlock` and
   `_NSConcreteGlobalBlock` as class names and assumes direct inheritance from
-  `NSBlock` for both. The native test `toolchain/tests/objc4/blocks.m` walks the
-  chains on Linux. The [missing simulator observations](../../../docs/spec/Foundation/BlockClasses.md#stack-and-global-classes)
+  `NSBlock` for both. On Linux, `toolchain/tests/objc4/blocks.m` checks the storage
+  areas and [BlockLiterals](../../../docs/spec/Foundation/BlockClasses.md#objective-c-literals-and-copies)
+  walks the classes from Swift before and after copying each Objective-C literal.
+  The [missing simulator observations](../../../docs/spec/Foundation/BlockClasses.md#stack-and-global-classes)
   are the names and chains of a capturing Objective-C literal and a file-scope
   literal before either is copied.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,

@@ -156,6 +156,22 @@ ran 12 native tests and reported `OK`.
 
 ### Objective-C literals and copies
 
+The Foundation test program [BlockLiterals](../../../Sources/Foundation/Root/Tests/Programs/BlockLiterals/)
+exercises both literals through Swift's `NSStringFromClass` and `superclass()`.
+Its `FRInspectBlock` helper in `manual.m` runs without ARC. It passes
+`[literal class]` to Swift, waits for the walk to finish, sends `copy`, then
+passes the copy's class to Swift. It compares the objects before releasing the
+copy and returns the identity result. Neither block under test crosses the
+language boundary.
+
+The target run of BlockLiterals printed `checks: 13` with no failures. The names of the
+global literal, capturing literal and copied capturing literal were distinct.
+Each name resolved back to its class through `NSClassFromString`. All four walks
+had `NSBlock` and `NSObject` as their only ancestors. Only the global literal
+was its own copy. The copied capturing literal had the same class name as the
+Swift block constructed as in N1. These checks leave the two original names
+unconstrained by the port's placeholder spellings.
+
 The N3 probes inspect a copy of a Swift block. On the target, the native test
 `toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
 It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
@@ -210,17 +226,13 @@ observations of the names and chains for these inputs (D2, D4, D6).
 | `GlobalBlockClassName` | A file-scope literal without captures, before conversion to a Swift closure | N1 sees the heap class without calling `copy()`. N8 walks only after copying a Swift function converted to a block. A same-object copy is possible for both heap and global storage. |
 
 The oracle stages Swift probes and builds with `swiftc` (`oracle/OracleHost/run.py`,
-`staged` and `build_host`). Observing these literals requires support for compiling
-an Objective-C helper without ARC in both the simulator and target probe builds.
-
-For each literal, the helper can pass `[literal class]` to a Swift callback
-**before** sending `copy`. The callback takes an `AnyClass` and performs the
-same `NSStringFromClass` and `superclass()` walk as N1. Repeat with the copy's
-class and report pointer equality as a Boolean from the helper. Only classes
-and the Boolean cross into Swift, so a conversion of the block cannot affect
-the observation. A distinct copy of the capturing literal checks that the
-first walk caught it on the stack (D6). For the file-scope case the literal's
-declaration establishes global storage (D4).
+`staged` and `build_host`). The [BlockLiterals helper](#objective-c-literals-and-copies)
+runs only in framework tests. To use this method on the simulator, both probe
+builds need to compile a helper with `-fblocks -fno-objc-arc` and import its
+declaration into Swift. Record both full chains for each literal and the
+identity result. A distinct copy of the capturing literal checks that the
+first walk caught it on the stack (D6). The file-scope declaration establishes
+global storage (D4).
 
 ### Other areas
 

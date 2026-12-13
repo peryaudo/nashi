@@ -702,6 +702,10 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
 // MARK: - Foundation: the root class
 
 final class FoundationRootTests: FrameworkTestCase {
+    func testBlockClassesBeforeAndAfterCopy() throws {
+        try expectChecks(13, of: try frameworks().program("BlockLiterals", in: rootPrograms))
+    }
+
     /// Foundation supplies descriptions of both classes and instances. ObjectiveCModuleTests
     /// checks that all four methods trap without Foundation.
     func testCopyingForwardingAndPrinting() throws {

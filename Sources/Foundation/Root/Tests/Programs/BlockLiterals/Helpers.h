@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+
+#import <Foundation/Foundation.h>
+
+BOOL FRInspectBlock(BOOL capturing, void (^ _Nonnull inspect)(Class _Nonnull));
