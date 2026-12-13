@@ -94,9 +94,6 @@ the constants. See the oracle answers below for the cases exercised.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
-- G8's `g6_rect` uses an `NSRange` property (`NSRange(location:length:)`), a struct the API
-  inventory declares, so the probe needs no geometry type. The KVC getter handles the struct
-  encoding and boxes it in an NSValue; the oracle re-records the golden for this source.
 
 ### Not in this area
 
@@ -263,9 +260,12 @@ Probe names below are relative to `Foundation/KVC`.
 
 - G8. `g1_int`, `g2_double`, `g3_bool` and `g7_objc_types` show NSNumber with encodings
   `q`, `d`, `c` for Int, Double and Bool respectively. The integer 7 also casts to Double,
-  and true gives integer 1. `g4_string` answers both String and NSString. The unset optional
-  answers nil and reads back the subsequent assignment (`g5_nil_optional`). The CGRect in
-  `g6_rect` gives an NSValue for which the NSNumber test is false.
+  and true gives integer 1. `g4_string` reads "x" as String and passes the NSString test.
+  In `g5_nil_optional` the unset optional returns nil, fails the NSNull test and reads
+  "set" after assignment.
+- G8 (structure). In `g6_rect`, reading the property `r` initialized to
+  `NSRange(location: 1, length: 3)` returns a non-nil value that passes the NSValue
+  test and fails the NSNumber test.
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
   `getK`, `k`, `isK`, `_k`, confirming G1. G10. `g10_get_prefix` finds `getK` for `k` and
   `g10_uppercase_key` reads the property spelled `URL` for `URL`.
@@ -331,7 +331,7 @@ Probe names below are relative to `Foundation/KVC`.
 
 | Symbol | Happy path | Edge (empty / nil) | Error |
 |---|---|---|---|
-| `value(forKey:)` | G8, G9, G12 | G13, S5 (nil property) | U6 |
+| `value(forKey:)` | G8, G9, G12 | G8 (nil property) | G13, U6 |
 | `setValue(_:forKey:)` | S1, S2, S6 | S4, S5 | U5 |
 | `value(forKeyPath:)` | P1, P2, P3, O10–O16 | P1 (nil middle), O10/O11 empty | P4, O17, O18 |
 | `setValue(_:forKeyPath:)` | P5 | — | P4 |
@@ -361,12 +361,11 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
-- G5, G8, T4. `g6_rect` checks the class of the box only. Record its `objCType` and
-  the coordinates and dimensions after assigning the box to a second rectangle property.
-  For a structure independent of geometry, read an `@objc` NSRange property, check both
-  fields through `rangeValue`, then set it from `NSValue(range:)` with different fields.
-  The implementation copies the structure bytes in both directions (see also
-  [NSNumber P8–P10](NSNumber.md) for NSValue's range operations).
+- G5, G8, T4. `g6_rect` leaves the box's encoding and contents open. Record `objCType`
+  and both fields of `rangeValue` for the same range. Then use `setValue(_:forKey:)`
+  to assign `NSValue(range: NSRange(location: 4, length: 10))` and read both fields
+  directly from the property. The implementation copies the structure bytes in both
+  directions (see [NSNumber P8–P10](NSNumber.md) for NSValue's range operations).
 - G11, U7. Ask for `hidden`, `_hidden` and `plain` on Swift-only stored Int properties
   `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
   uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
