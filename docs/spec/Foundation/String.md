@@ -664,9 +664,16 @@ split the text
   upper bound inside a following regional-indicator grapheme (inside either indicator's
   surrogate pair or between the two), with and without a letter before the grapheme.
   An explicit scalar set and its inverse are searched anchored, forwards and backwards:
-  `rangeOfCharacter_surrogate_start_regional_indicator`. The answer is open until the
-  golden records it. The vendored swift-foundation slices before matching scalars
-  (`StringProtocol+Essentials.swift`); Nashi adjusts the UTF-16 bounds before searching.
+  `rangeOfCharacter_surrogate_start_regional_indicator` records the first whole pair
+  at 2..<4 for every forward search with the explicit set and nil with its inverse.
+  Backwards anchoring with the explicit set returns 2..<4 only when the upper
+  bound splits the immediately adjacent indicator's pair. In that case its
+  inverse gives nil. When a letter intervenes and the upper bound splits the
+  first indicator's pair, the inverse returns the letter at 4..<5. At the
+  two later upper bounds the inverse returns the first indicator, at 4..<6
+  without the intervening letter and 5..<7 with it. These are base-relative
+  UTF-16 offsets. The vendored swift-foundation slices before matching scalars
+  (`StringProtocol+Essentials.swift`).
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
@@ -1060,8 +1067,11 @@ Shift JIS `data(using:allowLossyConversion:)` of half-width katakana with a comb
 - `data_shift_jis_strict_halfwidth_mark_receivers` and
   `data_shift_jis_lossy_halfwidth_mark_receivers` convert U+FF76 U+3099, alone and before
   U+1F600, and U+FF8A U+309A before U+20BB7, on `String`, `Substring` and both generic
-  `StringProtocol` calls. The bytes are open until the goldens record them. The vendored
-  swift-foundation passes the protocol overload for this encoding to `NSString`
+  `StringProtocol` calls. Strict conversion gives nil for every recorded call.
+  Lossy conversion gives [63] for the marked katakana alone and [63, 63, 63]
+  for each sample with a trailing supplementary scalar, across all four
+  receiver forms. The vendored swift-foundation framework path passes the
+  protocol overload for this encoding to `NSString`
   (`StringProtocol+Essentials.swift`).
 
 `rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
