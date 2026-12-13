@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_EncodingConfigurationProviding(_ r: Recorder) {
-    func check<T: EncodingConfigurationProviding>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any EncodingConfigurationProviding).self
+    _ = type
     r.record("compiled", true)
 }

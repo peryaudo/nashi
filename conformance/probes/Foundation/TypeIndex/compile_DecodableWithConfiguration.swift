@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_DecodableWithConfiguration(_ r: Recorder) {
-    func check<T: DecodableWithConfiguration>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any DecodableWithConfiguration).self
+    _ = type
     r.record("compiled", true)
 }

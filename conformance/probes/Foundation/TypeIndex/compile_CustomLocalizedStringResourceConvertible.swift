@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_CustomLocalizedStringResourceConvertible(_ r: Recorder) {
-    func check<T: CustomLocalizedStringResourceConvertible>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any CustomLocalizedStringResourceConvertible).self
+    _ = type
     r.record("compiled", true)
 }

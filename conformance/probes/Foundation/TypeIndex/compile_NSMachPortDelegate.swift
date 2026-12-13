@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSMachPortDelegate(_ r: Recorder) {
-    func check<T: NSMachPortDelegate>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any NSMachPortDelegate).self
+    _ = type
     r.record("compiled", true)
 }

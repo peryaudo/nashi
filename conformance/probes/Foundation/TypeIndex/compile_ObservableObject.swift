@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ObservableObject(_ r: Recorder) {
-    func check<T: ObservableObject>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any ObservableObject).self
+    _ = type
     r.record("compiled", true)
 }

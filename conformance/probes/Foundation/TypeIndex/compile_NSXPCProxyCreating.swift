@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSXPCProxyCreating(_ r: Recorder) {
-    func check<T: NSXPCProxyCreating>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any NSXPCProxyCreating).self
+    _ = type
     r.record("compiled", true)
 }

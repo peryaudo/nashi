@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSExtensionRequestHandling(_ r: Recorder) {
-    func check<T: NSExtensionRequestHandling>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any NSExtensionRequestHandling).self
+    _ = type
     r.record("compiled", true)
 }

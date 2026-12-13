@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of Subprogress: the declaration api-docs records.
+// Probe of Subprogress: not in the SDK the oracle builds with; records whether the runtime has the type by name.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_Subprogress(_ r: Recorder) {
-    let type: Any.Type = Subprogress.self
-    _ = type
-    r.record("compiled", true)
+    r.record("present", NSClassFromString("Foundation.Subprogress") != nil)
 }

@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSFilePresenter(_ r: Recorder) {
-    func check<T: NSFilePresenter>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any NSFilePresenter).self
+    _ = type
     r.record("compiled", true)
 }

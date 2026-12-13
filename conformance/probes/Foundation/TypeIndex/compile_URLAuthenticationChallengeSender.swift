@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_URLAuthenticationChallengeSender(_ r: Recorder) {
-    func check<T: URLAuthenticationChallengeSender>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any URLAuthenticationChallengeSender).self
+    _ = type
     r.record("compiled", true)
 }

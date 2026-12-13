@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSXPCListenerDelegate(_ r: Recorder) {
-    func check<T: NSXPCListenerDelegate>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any NSXPCListenerDelegate).self
+    _ = type
     r.record("compiled", true)
 }

@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_DataProtocol(_ r: Recorder) {
-    func check<T: DataProtocol>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any DataProtocol).self
+    _ = type
     r.record("compiled", true)
 }

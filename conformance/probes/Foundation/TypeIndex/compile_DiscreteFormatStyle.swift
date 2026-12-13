@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_DiscreteFormatStyle(_ r: Recorder) {
-    func check<T: DiscreteFormatStyle>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any DiscreteFormatStyle).self
+    _ = type
     r.record("compiled", true)
 }

@@ -3,8 +3,20 @@
 import Foundation
 import ProbeKit
 
+private struct ProbeConfig: DecodingConfigurationProviding, EncodingConfigurationProviding {
+    static let decodingConfiguration: Int = 0
+    static let encodingConfiguration: Int = 0
+}
+
+private struct ProbeValue: CodableWithConfiguration {
+    typealias DecodingConfiguration = Int
+    typealias EncodingConfiguration = Int
+    init(from decoder: any Decoder, configuration: Int) throws {}
+    func encode(to encoder: any Encoder, configuration: Int) throws {}
+}
+
 func probe_Foundation_TypeIndex_compile_CodableConfiguration(_ r: Recorder) {
-    func check<T, C>(_ type: CodableConfiguration<T, C>.Type) where T: DecodableWithConfiguration, T: EncodableWithConfiguration, C: DecodingConfigurationProviding, C: EncodingConfigurationProviding, T.DecodingConfiguration == C.DecodingConfiguration, T.EncodingConfiguration == C.EncodingConfiguration {}
-    _ = check
+    let type: Any.Type = CodableConfiguration<ProbeValue, ProbeConfig>.self
+    _ = type
     r.record("compiled", true)
 }

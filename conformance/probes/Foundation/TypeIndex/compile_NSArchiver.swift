@@ -1,10 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of NSArchiver: the declaration api-docs records.
+// Probe of NSArchiver: the class is unavailable to iOS code; records whether the runtime has it.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_NSArchiver(_ r: Recorder) {
-    let type: AnyObject.Type = NSArchiver.self
-    _ = type
-    r.record("compiled", true)
+    r.record("present", NSClassFromString("NSArchiver") != nil)
 }

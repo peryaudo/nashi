@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ProgressReporting(_ r: Recorder) {
-    func check<T: ProgressReporting>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any ProgressReporting).self
+    _ = type
     r.record("compiled", true)
 }

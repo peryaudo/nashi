@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ContiguousBytes(_ r: Recorder) {
-    func check<T: ContiguousBytes>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any ContiguousBytes).self
+    _ = type
     r.record("compiled", true)
 }

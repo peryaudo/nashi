@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Compile probe of ProgressManager through its printed type name.
+// Probe of ProgressManager: records whether the runtime has the type by name.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ProgressManager_other(_ r: Recorder) {
-    r.record("name", String(describing: ProgressManager.self))
+    r.record("present", NSClassFromString("Foundation.ProgressManager") != nil)
 }

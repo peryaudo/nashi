@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_ParseableFormatStyle(_ r: Recorder) {
-    func check<T: ParseableFormatStyle>(_ type: T.Type) {}
-    _ = check
+    let type: Any.Type = (any ParseableFormatStyle).self
+    _ = type
     r.record("compiled", true)
 }
