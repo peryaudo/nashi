@@ -841,7 +841,11 @@ The three findings (system package types, app-declared package types, creation-d
 persistence) were rechecked at `main` `070909bde` on 2026-12-13: `oracle/`, `harness/`,
 `tools/` and `BACKLOG.md` name none of the four package declaration keys and no relaunch.
 The answers here and in "Package classification" stand, with no new probe or golden and no
-oracle request.
+oracle request. A later review of the same findings found `main` still at that commit. Each
+finding needs a different input: the system types need a §2.1.4 source, which is not known;
+the app-declared types need a `harness/` item that adds a declaration to the `Info.plist`
+written by `bundle` in `oracle/OracleHost/run.py`; persistence needs a `harness/` item that
+relaunches the host between a write and a read.
 
 ## Probes
 
