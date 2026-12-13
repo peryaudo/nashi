@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/m0_nil_set_add_ivar",
+  "records": [
+    {
+      "key": "ivar",
+      "kind": "value",
+      "value": ["x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79e4d98d36c8ee13809b577e4d932e6fca01f6a39daa95d4cb0d9a23b42540d1"
+}

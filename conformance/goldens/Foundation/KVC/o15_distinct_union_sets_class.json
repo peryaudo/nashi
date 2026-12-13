@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o15_distinct_union_sets_class",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f02e1ef0a88e038e15e05e294df631ca7e5243c7c8744cf72f7f14eb6be9b691"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m0_remove_last_setter_nonempty",
+  "records": [
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a"]
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["set"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d3683e1c8b03235335e5a6008b8e6810ac1917c854c16af9b971c9eec385784"
+}

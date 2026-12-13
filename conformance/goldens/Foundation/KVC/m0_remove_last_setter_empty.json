@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/m0_remove_last_setter_empty",
+  "records": [
+    {
+      "key": "count_before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "store_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "setter_called",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9678a0592411e72ff5e48a304dc7a5813f82721617ad6695a7a74ab38395d1e"
+}

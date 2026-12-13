@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m0_nonnil_set_add_setter",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["set"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": ["a", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14e1ced54de601bc04b4c0d2553de22e89a537320ae772a808b27c397186d7af"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o15_union_sets_empty_first",
+  "records": [
+    {
+      "key": "empty_first",
+      "kind": "value",
+      "value": ["a", "b"]
+    },
+    {
+      "key": "empty_last",
+      "kind": "value",
+      "value": ["a", "b"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6947618d018a4775cb71fb9f83bc74520adfcfa94fe69992f1350603f53619e4"
+}
