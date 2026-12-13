@@ -36,13 +36,12 @@ open class NSUserActivity: NSObject {
     private static let saveQueue = DispatchQueue(label: "org.nashi.NSUserActivity.save")
     private var invalidated = false
     private enum SaveState {
-        case initial
-        case firstActivationPending
+        case pending
         case clean
         case requested
     }
 
-    private var saveState = SaveState.initial
+    private var saveState = SaveState.requested
     private weak var storedDelegate: (any NSUserActivityDelegate)?
 
     @objc(initWithActivityType:)
@@ -124,12 +123,15 @@ open class NSUserActivity: NSObject {
         Self.lifecycleLock.withLock {
             guard !invalidated else { return }
             if Self.currentActivity === self {
-                clearInitialSaveFlag()
+                clearPendingSaveFlag()
                 return
             }
+            Self.currentActivity?.clearPendingSaveFlag()
             Self.currentActivity = self
-            if saveState == .initial {
-                saveState = .firstActivationPending
+            switch saveState {
+            case .requested: saveState = .pending
+            case .pending: saveState = .clean
+            case .clean: break
             }
             scheduleSave()
         }
@@ -139,12 +141,11 @@ open class NSUserActivity: NSObject {
         Self.lifecycleLock.withLock {
             guard Self.currentActivity === self else { return }
             Self.currentActivity = nil
-            clearInitialSaveFlag()
         }
     }
 
-    private func clearInitialSaveFlag() {
-        if saveState == .firstActivationPending {
+    private func clearPendingSaveFlag() {
+        if saveState == .pending {
             saveState = .clean
         }
     }
@@ -152,6 +153,7 @@ open class NSUserActivity: NSObject {
     @objc open func invalidate() {
         Self.lifecycleLock.withLock {
             invalidated = true
+            clearPendingSaveFlag()
             if Self.currentActivity === self { Self.currentActivity = nil }
         }
     }

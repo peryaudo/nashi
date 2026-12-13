@@ -78,9 +78,10 @@ requirements are optional. The deprecated zero-argument initializer remains an u
 declaration until the target has main-bundle metadata lookup.
 
 The target judge (`make conform FILTER=Foundation/NSUserActivity`) reported
-`public 213/214 PASS (1 FAIL)`. The oracle golden for `c3_info_types_absent`
-records `absent: true`. The target judge reports `build_error`
-with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
+`public 218/222 PASS (1 FAIL, 3 QUARANTINED)`. The three quarantined probes are listed
+under "Not probed". The oracle golden for `c3_info_types_absent` records `absent: true`.
+The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
+`Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
 The golden establishes the absence of the key in that bundle. It records no call to
 the initializer itself.
@@ -327,8 +328,7 @@ ordered list of calls seen.
   `needsSave = true` before it: `false`, or `true` (`g4_pending_resign_*_read`,
   `g4_pending_invalidate_*_read`, `g4_pending_replace_*_read`). The same read after two
   `becomeCurrent()` calls, with an explicit request or without a delegate: `false`, or `true`
-  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`). No golden
-  holds these eight reads yet.
+  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`).
 
 ### S: description
 
@@ -426,12 +426,28 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   read the flag as false before the spin. On first activation with a delegate, the
   immediate read is true in both the default state and after an explicit true assignment.
   Both deliver one callback and read false after the spin
-  (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`).
+  (`g4_first_activation_default_read`, `g4_first_activation_dirty_read`). Resigning before
+  the spin leaves `needsSave` true with the default flag or an explicit true assignment
+  (`g4_pending_resign_default_read`, `g4_pending_resign_dirty_read`). Replacement clears
+  it in both cases (`g4_pending_replace_default_read`, `g4_pending_replace_dirty_read`).
+  Invalidation clears it in the default case (`g4_pending_invalidate_default_read`). All
+  five probes record one callback and a false flag after the spin.
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
+
+- Three public sequences still need goldens for the immediate flag read: invalidate after
+  first activation with an explicit pre-activation `needsSave = true`
+  (`g4_pending_invalidate_dirty_read`), and call `becomeCurrent()` twice before the first
+  save with either an explicit pre-activation true assignment or no delegate
+  (`g4_pending_current_twice_dirty_read`, `g4_pending_current_twice_no_delegate`).
+  The implementation handles the pending flag the same way regardless of whether it
+  was initially true by default or set explicitly, and regardless of delegate presence.
+- Set `needsSave = true` after activation but before the first save, then replace or
+  invalidate the activity and read the flag immediately to distinguish a fresh
+  assignment from the pending flag associated with the activation.
 
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
