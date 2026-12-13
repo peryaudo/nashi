@@ -1,0 +1,26 @@
+// SPDX-License-Identifier: Apache-2.0
+// S8: a CGPoint setter given an object that is no NSValue but answers pointValue.
+import Foundation
+import ProbeKit
+
+private final class Source: NSObject {
+    var reads = 0
+
+    @objc var pointValue: CGPoint {
+        reads += 1
+        return CGPoint(x: 3, y: 4)
+    }
+}
+
+private final class Holder: NSObject {
+    @objc var v: CGPoint = CGPoint(x: 7, y: 9)
+}
+
+func probe_Foundation_KVC_s8_responder_to_point(_ r: Recorder) {
+    let source = Source()
+    let o = Holder()
+    o.setValue(source, forKey: "v")
+    r.record("asked", source.reads > 0)
+    r.record("x", Double(o.v.x))
+    r.record("y", Double(o.v.y))
+}

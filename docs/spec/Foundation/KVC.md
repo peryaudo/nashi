@@ -354,14 +354,17 @@ Probe names below are relative to `Foundation/KVC`.
 - T4 (structure). In `g6_range_set_roundtrip`, after `setValue(_:forKey:)` assigns
   an `NSValue(range:)` with location 7 and length 0, both the property and the
   `rangeValue` read back through `value(forKey:)` give location 7 and length 0.
-- S8 (open). The sources do not say what an NSString does to a setter for a pointer, a
-  selector, a C string, NSRange, CGPoint, CGSize or CGRect. The setter may parse the
-  string, store zero or another pointer, leave the property unchanged or end the process.
-  `s8_string_to_pointer`, `s8_string_to_selector`, `s8_string_to_cstring`,
-  `s8_string_to_range`, `s8_string_to_point`, `s8_string_to_size` and `s8_string_to_rect`
-  start from nonzero values to tell these apart; they have no golden yet. The pointer and
-  C string probes only compare pointers. `s8_value_to_point`, `s8_value_to_size` and
-  `s8_value_to_rect` assign an NSValue instead, one step from the string cases
+- S8 (partly open). An NSString assigned to an NSRange, CGPoint, CGSize or CGRect setter
+  ended the process with an unrecognized `rangeValue`, `pointValue`, `sizeValue` or
+  `rectValue` on the string (see "Ended the process"). With pointer, selector and C string
+  properties and no override, the same assignment raised `NSUnknownKeyException` from
+  `setValue:forUndefinedKey:` (oracle observation). `s8_string_to_pointer`,
+  `s8_string_to_selector` and `s8_string_to_cstring` now override that method, start from
+  nonzero values and record the keys it gets and whether the property changed (pointers
+  only compared). `s8_responder_to_range`, `s8_responder_to_point`, `s8_responder_to_size`
+  and `s8_responder_to_rect` assign an object that is no NSValue but answers the selector,
+  recording whether it was asked. These seven have no golden yet. `s8_value_to_point`,
+  `s8_value_to_size` and `s8_value_to_rect` assign an NSValue
   (`g6_range_set_roundtrip` does so for NSRange). Nashi reports the string conversions as
   unimplemented before attempting to store a value.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
@@ -588,3 +591,16 @@ Precondition (general): the key or operator is not handled by the receiver and n
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
 of `valueForUndefinedKey:`, `setValue:forUndefinedKey:` and `setNilValueForKey:` (`s4_nil_override`,
 the U and M probes), and operators on collections that support them.
+
+- S8. `setValue(_:forKey:)` with an NSString on an NSObject subclass whose `@objc` property
+  at the key is an NSRange, CGPoint, CGSize or CGRect ended the process: unrecognized
+  selector `rangeValue`, `pointValue`, `sizeValue` or `rectValue` sent to the string.
+  Precondition (general): the value given to a struct setter does not answer the selector
+  that unwraps that struct. Probes `s8_string_to_range`, `s8_string_to_point`,
+  `s8_string_to_size` and `s8_string_to_rect` were discarded and have no golden. One step
+  short: the `s8_responder_to_*` probes; nearest inputs: the `s8_value_to_*` probes and
+  `g6_range_set_roundtrip`.
+- S8. The same call on a pointer, selector or C string property without a
+  `setValue:forUndefinedKey:` override ended the process with `NSUnknownKeyException`.
+  Precondition: the general one above (the key is not handled for writing). One step short:
+  the three repaired `s8_string_to_*` probes, which override that method.

@@ -5,6 +5,11 @@ import ProbeKit
 
 private final class CStringHolder: NSObject {
     @objc var c: UnsafeMutablePointer<CChar>? = nil
+    var undefined: [String] = []
+
+    override func setValue(_ value: Any?, forUndefinedKey key: String) {
+        undefined.append(key)
+    }
 }
 
 func probe_Foundation_KVC_s8_string_to_cstring(_ r: Recorder) {
@@ -14,6 +19,7 @@ func probe_Foundation_KVC_s8_string_to_cstring(_ r: Recorder) {
     o.c = memory
     let text: NSString = "a string that is too long to be tagged"
     o.setValue(text, forKey: "c")
+    r.record("undefined_keys", o.undefined)
     r.record("unchanged", o.c == memory)
     r.record("is_nil", o.c == nil)
     withExtendedLifetime(text) {}
