@@ -275,9 +275,12 @@ The overlay's storage and forwarding details are historical implementation detai
 - Compare archive fields for omitted cache policy and timeout against explicitly
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
-- Inspect archive fields with ultra-constrained access or DNSSEC validation
-  enabled. Inspect flags after assigning pipelining false and after resetting
-  the method to nil.
+  Property assignments of the defaults are probed (U33).
+- Archive fields with ultra-constrained access or DNSSEC validation enabled, with
+  pipelining assigned false, and with the method reset to GET are probed in
+  `coding_archive_fields_ultraConstrained_on`, `_dnssec_on`, `_pipelining_off` and
+  `_method_reset_get`; their goldens are pending. `NSMutableURLRequest.httpMethod` is
+  non-optional, so a nil reset cannot be written.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - Body-stream behavior waits for `InputStream` support (Scope).
