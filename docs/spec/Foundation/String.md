@@ -1190,26 +1190,6 @@ assumes least, and the probe that would settle it:
   the slice `StSSst` in `😀StSSst!` with `ß`, compare `sTx` to `ßy`, and search
   for `foo` in `ﬃ` with `caseInsensitive`, with and without `literal`.
 
-- X4 follow-up. Nashi applies the Swiss French grouping symbol to the locale's
-  numeric fields. Check `fr-CH` with `%u`, `%012.2f`, and `%.7g` at 12345,
-  and `fr-CH-u-nu-arab` with `%ld` at 12345 to distinguish the grouping
-  convention from numbering-system-specific behavior.
-
-- Does `rangeOfCharacter(from:options:range:)` find anything when an explicit
-  UTF-16 range cuts a surrogate pair? Use a `Substring` of `x🧭by`, a range
-  covering only the trailing surrogate and `b`, and the inverted set of `b`.
-  Check forward anchoring and then backwards anchoring, recording base-relative
-  UTF-16 offsets or nil. Nashi searches the sliced code units through `NSString`.
-  The framework branch of swift-foundation's `StringProtocol+Essentials.swift`
-  slices first and searches the Unicode scalar view in `String+Comparison.swift`.
-- Does lossy `data(using: .ascii)` produce the same bytes on a concrete `String`,
-  a `Substring`, and a value passed through a generic `StringProtocol` function?
-  Compare all three on a slice containing ASCII, precomposed and decomposed
-  letters, and a supplementary scalar. In `StringProtocol+Essentials.swift`,
-  swift-foundation's framework branch sends the protocol call through `NSString`,
-  while its concrete `String` path substitutes per scalar. The non-framework
-  protocol path used by Nashi forwards to the concrete `String` implementation.
-
 Oracle results for the target:
 
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
@@ -1379,6 +1359,32 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   the runs in those subdomains. In `characterSet_punctuation_adjacent_categories`,
   all sampled punctuation scalars are members and all sampled symbols and separators
   are absent.
+
+- Y7. Whether the Swiss French grouping symbol of X4 also reaches other numeric
+  fields, and a locale that names the Arabic numbering system. Nashi applies it to
+  the locale's numeric fields. Probes, all in `fr_CH`:
+  `format_locale_grouping_swiss_unsigned` (`%u`, `%lu`, `%llu`),
+  `format_locale_grouping_swiss_zero_fixed` (`%012.2f`, `%014.1f`),
+  `format_locale_grouping_swiss_general` (`%.7g`, `%.10g`, `%g`) and
+  `format_locale_grouping_swiss_arabic_numbering` (`%ld` with
+  `fr-CH-u-nu-arab`). Each records the whole string, so U+2019, U+202F, another
+  symbol and no grouping differ.
+- Y8. What `rangeOfCharacter(from:options:range:)` returns on a `Substring` when the
+  explicit range starts at the trailing surrogate of a pair. Nashi searches the
+  sliced code units through `NSString`. The framework branch of swift-foundation's
+  `StringProtocol+Essentials.swift` slices first and searches the Unicode scalar view
+  in `String+Comparison.swift`. `rangeOfCharacter_surrogate_start_anchored` and
+  `rangeOfCharacter_surrogate_start_anchored_backwards` search `qx\u{1F9ED}by` less
+  its first character, over UTF-16 offsets 3..<5 and 3..<4 of the base. Each asks
+  with the inverted set of `b` and with the set of U+1F9ED, and records base-relative
+  offsets or nil, which separates a match of the lone unit, of the whole pair and none.
+- Y9. Whether lossy `data(using: .ascii)` gives the same bytes on a `String`, a
+  `Substring` and through a generic `StringProtocol` function. In
+  `StringProtocol+Essentials.swift`, swift-foundation's framework branch sends the
+  protocol call through `NSString`, while its concrete `String` path substitutes per
+  scalar. Nashi's protocol path forwards to the concrete `String` implementation.
+  `data_ascii_lossy_receivers` records the bytes of all of these for ASCII,
+  precomposed and decomposed é and U+1F600.
 
 Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
 in Y5 (Nashi uses the documented letter category there). For X16, check the same
