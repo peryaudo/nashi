@@ -6,7 +6,8 @@ record `__NSMallocBlock__` from `NSStringFromClass(type(of:))` and walk
 `__NSMallocBlock__` → `NSBlock` → `NSObject`. N4–N5 record the same name
 and chain. N8 records the same chain for both references after copying a
 Swift global function reference, and for a Swift file-scope block literal
-before copying.
+before copying. N10 records `__NSMallocBlock__` before and after copying
+capturing, noncapturing and file-scope Swift blocks.
 The N9 class lookups record
 `__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
 confirm the base chain `NSBlock` → `NSObject`.
@@ -115,14 +116,6 @@ Swift objects as `__NSMallocBlock__`. In particular, N1 records the heap
 class before any explicit copy. D4 describes Clang literals and does not
 conflict with that observation of a Swift block. N9 establishes the ancestry of the
 stack and global classes by name lookup.
-
-Not probed: the direct class chain of an Objective-C stack literal or an
-Objective-C global literal before any copy. Probes are Swift sources, and Swift
-does not let a probe write an Objective-C block literal or hold a block in the
-stack state; a Swift `@convention(block)` value is observed only as the object
-the runtime hands over (N1–N5, N8). No public Swift construct produces such a
-block, so no probe can be added. The classes are covered only by N9 name lookup
-and ancestry.
 
 ## Observed
 
