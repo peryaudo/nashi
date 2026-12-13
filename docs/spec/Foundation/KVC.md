@@ -514,6 +514,9 @@ with 172 of 185 public probes passing, 11 failures and two traps. Judging the
 saved public target results with `tools/conform --filter Foundation/KVC --results
 .build/conform/results --no-write` reproduced those counts and exited 1. This
 comparison used the existing build results.
+Of the 11 failures, five report wrong Boolean values and six report build
+errors before reaching a geometry setter. The two traps occur on NSString
+assignments to Boolean properties.
 
 - Boolean setters. The judge reports false for NaN in
   `s3_bool_computed_number_nan`, for 0.5 in `s3_bool_inherited_setter`, and
@@ -536,10 +539,13 @@ comparison used the existing build results.
   and `CGRect` are out of scope, so these cases have yet to exercise KVC on
   the target. Those declarations are outside the KVC API inventory. The M5
   geometry work (PROMPT.md §9.1 and [the Foundation module boundary](CGFloat.md))
-  must make the types available through `import Foundation`. The responder
-  probes check the typed conversion message and the value probes check the
-  boxed bytes. `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an
-  NSRange setter on the target.
+  must make the types available through `import Foundation` and usable in
+  `@objc` accessors. The responder probes check the typed conversion message.
+  The value probes round-trip through the getter's `NSValue.objCType` and check
+  the assigned components, so verification also depends on the target emitting
+  usable Objective-C struct encodings for the geometry accessors.
+  `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an NSRange
+  setter on the target.
 
 The target area is already listed in `conformance/TARGET_AREAS.txt`. The two
 entries shared with main under ADR-0137, `NSKeyValueOperator` and
