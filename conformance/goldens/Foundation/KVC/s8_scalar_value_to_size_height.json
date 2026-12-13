@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s8_scalar_value_to_size_height",
+  "records": [
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c77d433de32af783eefbd5e43578a497a017ff533ca2a613576512abc1772ba"
+}
