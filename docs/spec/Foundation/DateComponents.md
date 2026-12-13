@@ -292,9 +292,13 @@ Probe names below are relative to Foundation/DateComponents.
   conversion of the integer sentinel to nil and rejection of a string at the year key.
   `json_encode_calendar_and_time_zone` records `current: 1` for the nested Gregorian
   calendar in GMT with the en_US_POSIX locale. [SFC] emits that marker when the calendar
-  equals `Calendar.current`. The target reports 0 for this fixture.
+  equals `Calendar.current`. The target reports 0 for this fixture. [SFC] derives
+  the current calendar from the environment, so the literal fixture leaves the
+  comparison dependent on the settings of the machine running the probe.
   `json_encode_key_order_unsorted` records the sorted set of three keys and the year after
-  parsing. This probe calls `JSONSerialization`, which is absent from the target API inventory.
+  parsing. This probe calls `JSONSerialization`, which is absent from the target API inventory
+  and tracked as a separate Foundation area. Decoding the encoded bytes with
+  `JSONDecoder` into `[String: Int]` would exercise the same key and value assertions.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
   NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean. The secure round-trip
   probes record preservation of the sampled fields, flags, calendar identifier and zone.
@@ -313,7 +317,9 @@ Probe names below are relative to Foundation/DateComponents.
 
 - Compare the fixture from `json_encode_calendar_and_time_zone` with `Calendar.current`
   on the oracle. Record equality and the `current` marker for standalone and nested
-  encoding of that fixture and of a calendar that differs from the current calendar.
+  encoding of that fixture. For settings-independent coverage, also encode
+  `Calendar.current` and a copy with a different first weekday, both standalone and
+  nested, and record their markers.
 - Record the component description and mirror child for a nonzero fixed offset and a
   named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
