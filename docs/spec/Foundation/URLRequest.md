@@ -222,10 +222,13 @@ Coding, copying and types
   request representation and accepts older target archives that omit this field.
 - `coding_archive_keys_nonsecure` records a single top key, `root`, and three
   class names in the archive object table: `NSMutableURLRequest`,
-  `NSMutableDictionary` and `NSURL`. The probe records a union of 62 keys across
-  the object table. It does not associate any of those keys with an object or value.
-  All seven `coding_archive_fields_*` probes record `parsed = false` in both modes,
-  leaving the request's fields and values unresolved.
+  `NSMutableDictionary` and `NSURL`. The request has URL `https://example.com/a`,
+  method `PUT` and no explicitly set headers. The union of 62 keys includes
+  `$0` through `$25` and the dictionary coding keys `NS.keys` and `NS.objects`.
+  The probe does not identify which object owns a key, what its value is, or
+  what the mutable dictionary represents. All seven `coding_archive_fields_*`
+  probes record `parsed = false` in both modes. The target judge reports two
+  class names and 22 keys for this probe.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
@@ -236,9 +239,13 @@ Coding, copying and types
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
 - The request archive layout and the reason for the decoding difference remain open.
-  For each secure-coding setting, record the request object's own keys, value types and
-  referenced payloads for a default request and for requests varying one public property
-  at a time. The XML probes need a way to read archive references. Record the NSError
-  domain and code thrown when a secure reader reads a nonsecure request archive.
+  Resolve `$top.root` and the object-table references in the archive field probes.
+  For each secure-coding setting, record each object's class, keys, value types and
+  referenced payloads. Start with a default request and the failing `PUT` request,
+  then vary one archived public property at a time. Compare requests with absent,
+  empty and populated headers to identify the mutable dictionary's contents and
+  when it is emitted. Repeat for immutable requests to identify any class-specific
+  fields. Record the NSError domain and code thrown when a secure reader reads a
+  nonsecure request archive.
   Cross-decode simulator and target archives to settle wire compatibility once the
   request layout has been identified.
