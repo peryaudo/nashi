@@ -93,6 +93,10 @@ Not in this area:
   to Objective-C for that lookup. The Formatters unit program calls both
   scalar accessors through `method(for:)`. This checks the style change
   independently of KVC's search and conversion of the boxed value.
+  The public control `style_direct_unnamed_99_after_percent` uses Swift
+  assignment with the same locale, initial style and input. Both oracle
+  runs record raw value 99 and "1,234.5" on the first conversion. Only
+  `style_unnamed_after_percent` exercises the inherited setter.
 - `IntegerFormatStyle`, `FloatingPointFormatStyle`, and `FormatStyle`, which [NF] recommends in
   Swift: other areas.
 
@@ -922,6 +926,10 @@ The names below use the abbreviations in the public probe index above.
   `combo_roundingIncrement_significant_digits` sets an increment of five
   after a maximum of three significant digits. The strings for 12, 13
   and 1234 are "10", "15" and "1,240".
+  In de_DE currency, `combo_usesSignificantDigits_currency_min_max`
+  enables significant digits, then sets a minimum of two and a maximum
+  of four. The outputs for 5, 1234.5678 and 0.00123 are "5,0 €",
+  "1.235 €" and "0,00123 €".
 - In `combo_positiveFormat_digits_then_set`, setting a minimum of four
   fraction digits before the pattern `0.#` leaves the minimum getter at
   four and the maximum at one. The text for 2.55 in fr_FR is "2,6".
@@ -937,6 +945,12 @@ The names below use the abbreviations in the public probe index above.
   In `combo_positiveFormat_percent_currency_style` the style is currency
   throughout. Applying `#,##0.0 ¤¤` in ja_JP gives "1,234.6 JPY" for
   1234.56 and the currency code reads "JPY".
+- In de_DE decimal style, `combo_plusSign_set_negative_format` sets the
+  positive pattern `+#,##0.0` before changing the plus sign to "plus ".
+  It writes "plus 12,2" for 12.25 and reads "plus 12,3" as 12.3.
+  In de_DE currency, `combo_negativeFormat_brackets_currency_de_DE`
+  sets only the negative pattern `(#,##0.00 ¤)`. It writes "(1.234,50 €)"
+  for -1234.5 and reads that text back as -1234.5.
 - `combo_string_from_decimal_number_currency` writes
   "$12,345,678,901,234,567,890.13" for the decimal input
   12345678901234567890.126, "-$0.00" for -0.005 and "$0.99" for 0.994.
@@ -986,6 +1000,9 @@ The names below use the abbreviations in the public probe index above.
   `combo_formatWidth_width_before_character` writes "~~~~~~12,5" in fr_FR.
 - `combo_currencyCode_bhd_fr_FR_digits` reads three for both fraction
   limits in ISO currency style with code BHD and writes "3,500 BHD".
+  In de_DE ISO currency, `combo_internationalCurrencySymbol_set_de_DE`
+  sets the international symbol to NOK. The formatter writes
+  "-1.234,50 NOK" for -1234.5 and still reports EUR as its currency code.
   `combo_currencySymbol_set_parse_en_US` replaces the currency symbol
   with "Rs". It writes "-Rs 12.50" for -12.5 and reads "Rs12.50" as
   12.5 while rejecting "$12.50".
