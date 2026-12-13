@@ -13,14 +13,15 @@ open class NSMutableAttributedString: NSAttributedString {
     open func replaceCharacters(in range: NSRange, with str: String) {
         let span = checked(range)
         let replacement = AttributeRuns(length: str.utf16.count, values: runs.inherited(at: span))
-        runs.replace(span, with: replacement)
+        let updated = runs.replacing(span, with: replacement)
         units.replaceSubrange(span, with: str.utf16)
+        runs = updated
     }
 
     open func setAttributes(_ attrs: [Key: Any]?, range: NSRange) {
         let span = checked(range)
         if span.isEmpty { return }
-        runs.replace(span, with: AttributeRuns(length: span.count, values: Attributes(keys: attrs ?? [:])))
+        runs = runs.replacing(span, with: AttributeRuns(length: span.count, values: Attributes(keys: attrs ?? [:])))
     }
 
     open func addAttribute(_ name: Key, value: Any, range: NSRange) {
@@ -33,7 +34,7 @@ open class NSMutableAttributedString: NSAttributedString {
         if span.isEmpty || attrs.isEmpty { return }
         let new = Attributes(keys: attrs)
         let merged = runs.slice(span) { $0.merging(new) { _, value in value } }
-        runs.replace(span, with: merged)
+        runs = runs.replacing(span, with: merged)
     }
 
     open func removeAttribute(_ name: Key, range: NSRange) {
@@ -45,7 +46,7 @@ open class NSMutableAttributedString: NSAttributedString {
             kept.removeValue(forKey: key)
             return kept
         }
-        runs.replace(span, with: removed)
+        runs = runs.replacing(span, with: removed)
     }
 
     open func deleteCharacters(in range: NSRange) {

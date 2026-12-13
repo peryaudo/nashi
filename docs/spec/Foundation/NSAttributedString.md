@@ -532,6 +532,11 @@ A trailing star denotes every public probe with that prefix.
 
 ## Not probed
 
+- Give adjacent runs distinct objects whose equality method reads the receiver's
+  effective range during an edit. The target lets the read see the pre-edit runs.
+  Try deleting each range during reverse enumeration through a second live
+  `mutableString` view. The target continues through the unvisited prefix.
+  The target test program `AttributedStrings` checks these choices.
 - Repeat U6 with an immutable receiver to check preservation of mutability.
   Read the actual unit of the split substring to check preservation of an unpaired surrogate.
 - Try an effective range pointer at index zero of empty text. The target uses (0, 0).
@@ -632,19 +637,21 @@ golden.
 
 ## Linux results
 
-With the target line added locally on 2026-12-12, the first build of
-`make conform FILTER=Foundation/NSAttributedString` left out 4 of 321 probes
-because they did not compile. That diagnostic did not identify the four probes
-or give a final result. Type-checking all 72 public compile probes together with
-the target compiler then reported `cannot find type 'NSRangePointer' in scope`
-on the four function references for A1, A4, L1 and L2. All four probes are in
-`PASSING.txt`. The area stays on the baseline pending the range pointer
-declaration described above.
+On 2026-12-12 the first target build with the area listed locally left out
+four probes. Type-checking all 72 public compile probes against the rebuilt
+target reported `cannot find type 'NSRangePointer' in scope` for A1, A4, L1
+and L2. The alias needs its own entry in `api-docs/Foundation.json` (§7.5)
+before the target can expose it. The same gap affects `Foundation/NSIndexSet`.
 
-Compiling the public behavior probes as a target client also triggered Swift's
-trivial-lowering assertion for `EnumerationOptions`. Its single `UInt` now has
-a frozen layout across the Foundation module boundary, as in
-`ISO8601DateFormatter.Options`. The target build still needs verification.
+The target client initially triggered Swift's trivial-lowering assertion for
+`EnumerationOptions`. Freezing its single `UInt` across the module boundary
+as in `ISO8601DateFormatter.Options` let the client build. A separate target
+client ran the 249 public behavior probes and the 68 buildable compile probes
+using ProbeKit against the rebuilt Foundation. On its results,
+`tools/conform --filter Foundation/NSAttributedString --results … --no-write`
+printed `public 317/321 PASS (4 FAIL)`. Only the four missing results above
+failed, all listed in `PASSING.txt`. This was a diagnostic run. The area
+remains on the baseline to preserve those passes.
 
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
 ([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was

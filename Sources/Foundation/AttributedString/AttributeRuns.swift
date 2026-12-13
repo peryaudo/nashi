@@ -121,7 +121,8 @@ internal struct AttributeRuns {
 
     // Split only the two boundary runs. Include both neighbours so that removing
     // the last difference between runs joins them even across a deletion.
-    mutating func replace(_ span: Range<Int>, with replacement: AttributeRuns) {
+    // Value equality can read the owner, so compute the edit without exclusive access.
+    func replacing(_ span: Range<Int>, with replacement: AttributeRuns) -> AttributeRuns {
         let first = span.lowerBound == 0 ? 0 : index(at: span.lowerBound - 1)
         let last = index(at: span.upperBound)
         let base = start(first)
@@ -138,9 +139,13 @@ internal struct AttributeRuns {
         }
         let after = min(last + 1, runs.count)
         let delta = replacement.length - span.count
+        var result = self
         if delta != 0 {
-            for i in after..<runs.count { runs[i].end += delta }
+            for i in after..<runs.count { result.runs[i].end += delta }
         }
-        runs.replaceSubrange(first..<after, with: part.runs.map { Run(end: base + $0.end, values: $0.values) })
+        result.runs.replaceSubrange(first..<after, with: part.runs.map {
+            Run(end: base + $0.end, values: $0.values)
+        })
+        return result
     }
 }
