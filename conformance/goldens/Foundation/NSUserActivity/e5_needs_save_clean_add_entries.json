@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_add_entries",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f149426a0d088e5364cd5e7be1c667631ee51d0aab6b02dea345c175a62715"
+}

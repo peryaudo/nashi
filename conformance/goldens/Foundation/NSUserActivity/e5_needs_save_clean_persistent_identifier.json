@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_persistent_identifier",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79acf4b25137c65cc95cfcf13f5223802423eed72feba011821a891c3df69aec"
+}

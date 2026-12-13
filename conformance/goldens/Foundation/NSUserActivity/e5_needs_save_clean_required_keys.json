@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_required_keys",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fce8cf37fb3061ed5c60d442ab1eddf85c23beb9ebf8474c03f15be90113d77"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e6_pending_save_resign",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72862b2585f791f809108a7d905fcd13879c275987bb316637b6fb06b7872158"
+}

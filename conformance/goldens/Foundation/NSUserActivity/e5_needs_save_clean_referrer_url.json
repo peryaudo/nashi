@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_referrer_url",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bb4b0e9ce58d3df118a76522016b3f1f77d1940886c340f4bd071118bbc90c5"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_current_again_after_resign",
+  "records": [
+    {
+      "key": "first_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "first_needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave", "willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdaee3a3c1e2da425fb96733857d405ded89b88a349c066349bdc02013d96bb4"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_after_save_user_info",
+  "records": [
+    {
+      "key": "first_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "first_needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f4163f827fba32fb96a7f2adaef80ec1a7ba71f801559c595badf45a94af7cc"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_flags",
+  "records": [
+    {
+      "key": "handoff",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "search",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "public_indexing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "prediction",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "streams",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cf37260b5df4b694bdc485e2a47e3bbcd7d731bc3c33ec1b1e433de8f1e5af0"
+}

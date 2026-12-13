@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e6_pending_save_needs_save_false",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01ddc4ebfd2df34327c14c706eb05bb70d3182d94241075ec2570dc106ea0640"
+}

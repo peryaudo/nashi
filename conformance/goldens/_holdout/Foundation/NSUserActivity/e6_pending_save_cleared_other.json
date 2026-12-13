@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e6_pending_save_cleared_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f0d8048d8645f71c36288bbbbf6e5e612e59ef333bb562fcc5e199fa2b73f8d"
+}

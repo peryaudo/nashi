@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_current_again_without_resign",
+  "records": [
+    {
+      "key": "first_calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "first_needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e03dfbb0c86da4ace6ce123d69866f8b07b752d39bfe8fc19fa90840250ad267"
+}

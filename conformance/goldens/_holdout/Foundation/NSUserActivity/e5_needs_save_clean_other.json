@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/e5_needs_save_clean_other",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca569ad84adc5664f680a18afe9c98418d7e76de90bf317ee07d418baa59207a"
+}

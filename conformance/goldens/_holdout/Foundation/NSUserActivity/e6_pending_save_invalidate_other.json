@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/e6_pending_save_invalidate_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5101f2096234b3dba15c0cfbdc5b71e50b23cbd6fcdf819fe98278daa83dbef4"
+}
