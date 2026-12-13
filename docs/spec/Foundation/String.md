@@ -1201,6 +1201,28 @@ Shift JIS voicing marks
   replacement byte, and the slice from dropping its neighboring Characters
   emits no bytes.
 
+Open combinations of split bounds, Japanese marks, native numbering, lookbehind and folding
+- For a slice starting at a trailing surrogate with the upper bound inside a grapheme whose
+  BMP starter does not compose with its marks, which ranges do explicit and inverted sets
+  return in both directions, with and without anchoring, and does a grapheme in between
+  change them (`rangeOfCharacter_surrogate_start_noncomposing_end`)?
+- What bytes do lossy and strict Shift JIS and lossy Japanese EUC give for a supplementary
+  base followed by a combining voicing mark, and for a nonempty slice that starts with a run
+  of voicing marks (`data_japanese_lossy_mark_boundaries`)?
+- With `-u-nu-native`, which separators and which padded fixed, scientific and hexadecimal
+  fields does a script-bearing identifier give without a region override, and a Latin-script
+  one with a region override (`format_locale_native_numbering_fields`)?
+- With no locale, do `range(of:)` and `replacingOccurrences` agree on a bounded slice for an
+  anchored, case-insensitive lookbehind whose context precedes the lower bound, inside the
+  slice or only in its base (`replacing_regex_lookbehind_before_lower_bound`)? Each case has
+  an unanchored control. The swift-foundation search in `String+Comparison.swift` runs its
+  regex on the slice, while Nashi's ICU fallback can see receiver context.
+- How does `compare` with a locale and `numeric`, `forcedOrdering`, `diacriticInsensitive`
+  and `caseInsensitive` together order nonzero-origin slices in which an expanding case fold
+  is followed by differing digits (`compare_locale_numeric_forced_fold_slices`)? The control
+  omits `forcedOrdering`. X16 distinguishes the swift-foundation comparison from the CF
+  collation path.
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
@@ -1235,25 +1257,6 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
-
-- For a trailing-surrogate lower bound, try a BMP starter with noncomposing
-  marks at the upper bound. Search explicit and inverted sets in both
-  directions with and without anchoring. Repeat with an intervening grapheme.
-- For lossy Shift JIS to bytes, try a supplementary base with a voicing mark
-  and a mark run starting a nonempty slice. Compare strict Shift JIS and lossy
-  Japanese EUC on the same input.
-- Try explicit native numbering in a script-bearing locale without a region
-  override and in a Latin locale with one. Record both separator properties and
-  compare padded fixed, scientific and hexadecimal fields.
-- Compare no-locale regex search and replacement on a bounded slice with an
-  anchored, case-insensitive lookbehind whose context precedes the lower bound.
-  The swift-foundation search in `String+Comparison.swift` runs its regex on
-  the slice. Nashi's ICU fallback can see receiver context.
-- Try localized comparison with `numeric`, `forcedOrdering` and
-  `diacriticInsensitive` together on nonzero-origin slices containing both an
-  expanding case fold and a later numeric difference. See the distinction
-  between the swift-foundation comparison and CF collation paths in X16.
-
 
 ## Probes
 
