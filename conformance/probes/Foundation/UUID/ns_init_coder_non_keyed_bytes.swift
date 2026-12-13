@@ -7,7 +7,7 @@ private final class PlainBytesCoder: NSCoder {
     override var allowsKeyedCoding: Bool { false }
     override func decodeBytes(forKey key: String, returnedLength lengthp: UnsafeMutablePointer<Int>?) -> UnsafePointer<UInt8>? {
         lengthp?.pointee = 16
-        return PlainBytesCoder.storage
+        return UnsafePointer(PlainBytesCoder.storage)
     }
     nonisolated(unsafe) static let storage: UnsafeMutablePointer<UInt8> = {
         let p = UnsafeMutablePointer<UInt8>.allocate(capacity: 16)
