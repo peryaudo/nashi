@@ -177,8 +177,8 @@ with the coefficient given and a constant of 0 unless one is given):
   pages).
 - `UnitTemperature`, base `kelvin`: kelvin K (1, 0), celsius °C (1, 273.15), fahrenheit °F
   (0.55555555555556, 255.37222222222427).
-- The pages write the coefficients as decimal text; whether the stored `Double` is the nearest
-  double of that text is open (see "Unspecified about the units").
+- The pages give decimal coefficients. The stored `Double` values are recorded bit for bit
+  by the unit table probes cited below.
 
 Oracle answers about the units (goldens under `conformance/goldens/Foundation/Measurement/`)
 - `kilometers` has the symbol `km`, coefficient 1000 and constant 0: `description_basic`,
@@ -858,13 +858,10 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 #### C: `UnitConverter` and `UnitConverterLinear`
 
 - C1 `baseUnitValue(fromValue:)`: 1.5 km and 32 °F to the base unit, bits
-  (`converter_to_base_linear`); `.infinity`, `-.infinity`, `.nan`, `-0.0` through
-  `kilometers` and `celsius` (whether `-0.0 * 1000 + 0` stays `-0.0`: an implementation that
-  adds the constant gives `+0.0`, one that skips a zero constant gives `-0.0`)
-  (`converter_to_base_nonfinite`); with coefficient `1.0 / 3.0`, constant `-1`, value 3:
-  `+0.0` (product rounded first: the exact product lies halfway below 1 and rounds to 1.0) or
-  `-0x1p-54` (fused multiply-add)
-  (`converter_to_base_fused`).
+  (`converter_to_base_linear`); `.infinity`, `-.infinity`, `.nan`, and `-0.0` through
+  `kilometers` and `celsius` (`converter_to_base_nonfinite`); coefficient `1.0 / 3.0`,
+  constant `-1`, and value 3 (`converter_to_base_fused`). The oracle results above record
+  positive zero from the kilometers converter and −2⁻⁵⁴ from the last probe.
 - C2 `value(fromBaseUnitValue:)`: 1500 m to km and 273.15 K to °F, bits
   (`converter_from_base_linear`); the non-finite and `-0.0` inputs of C1
   (`converter_from_base_nonfinite`); coefficient 10, constant 0, base value 7:
