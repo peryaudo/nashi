@@ -226,4 +226,17 @@ check(String(cString: literal.fileSystemRepresentation) == "/folder/%00", "liter
 var sentinel: CChar = 99
 check(!literal.getFileSystemRepresentation(&sentinel, maxLength: -1) && sentinel == 99, "negative capacity writes nothing")
 
+// NSURL.md Q4 and swift-foundation URLComponents_ObjC.swift.
+let text = "https://host.example/entry?tag=one%20two"
+var parts = URLComponents(string: text)!
+let reference: URLComponents.ReferenceType = parts as NSURLComponents
+let address = NSURL(string: text)!
+check(!address.isEqual(reference), "a URL is unequal to its components")
+check(!reference.isEqual(address), "components are unequal to the URL")
+let copied = reference.copy() as! NSURLComponents
+check(copied !== reference && copied.isEqual(reference) && copied.hash == reference.hash,
+      "components copy has independent identity and equal contents")
+parts.path = "/other"
+check((reference as URLComponents).string == text, "components bridge keeps a snapshot")
+
 print("checks: \(checks)")

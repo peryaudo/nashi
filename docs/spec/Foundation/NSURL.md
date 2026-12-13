@@ -61,7 +61,7 @@ reference pages were read as the page data the documentation site renders
 | [WFT] | https://developer.apple.com/documentation/swift/working-with-foundation-types (the table of bridged value types, casting with `as`) |
 | [RC] | https://developer.apple.com/documentation/foundation/referenceconvertible |
 | [RFC] | RFC 3986, which [NU] names as the grammar since iOS 17: https://www.rfc-editor.org/rfc/rfc3986 |
-| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift` |
+| [SF] | Apple's open source swift-foundation, release `swift-6.4.3-RELEASE`, commit `5fa10afe2b806f979c8a888e8bdeef0b321bf33c` (Apache-2.0 with the Swift exception; the copy vendored under `ThirdParty/swift-foundation/`): https://github.com/swiftlang/swift-foundation, files `Sources/FoundationEssentials/URL/URL.swift`, `URL_Swift.swift`, `URL_Bridge.swift`, `URLComponents.swift`, `URLComponents_ObjC.swift` |
 | [CF] | Apple's open source swift-corelibs-foundation, release `swift-6.4.3-RELEASE`, commit `8ddfb630bbb581f71fba5960a821dbbd9215a70e` (Apache-2.0 with the Swift exception): https://github.com/swiftlang/swift-corelibs-foundation, file `Sources/Foundation/NSURL.swift` |
 | [U] | `docs/spec/Foundation/URL.md`, the memo of the value type; its items are named `URL.md` U1 to U27 |
 
@@ -874,6 +874,8 @@ the receiver for all three kinds (`q1_*` through `q7_*`).
 - Q4. A `URL` of the same text passed as `Any` compares equal (`q4_url_as_any`).
   An `NSURLComponents` or an `NSString` made from that text compares unequal
   (`q4_components`, `q4_nsstring`), as do nil and a plain object (`q4_nil`, `q4_nsobject`).
+  The force unwrap in `q4_components` also establishes that
+  `NSURLComponents(string: "http://example.com/a")` succeeds on the oracle.
 - Q5. `hash`: equal for every pair of Q1; for each pair of Q2 and Q3 whether the two hashes are
   equal (S3 predicts equal hashes for the pairs of Q3 that share the relative string, equal or
   not); stable across two readings; `Set<NSURL>` of the pairs (its count); `NSURL` as a
@@ -1168,3 +1170,11 @@ behavior. The counts are the probe author's to add.
 `Sources/Foundation/ValueTypes/Essentials/NSURLSupport.swift` shares the
 vendored parser, file representation routines, resolver and value storage
 (ThirdParty/swift-foundation/README.md, `url-reference-storage`).
+
+Q4 depends on `Foundation/URLComponents`. Its `compile_URLComponents_reference_type`
+confirms that `URLComponents.ReferenceType` is `NSURLComponents`. As in [SF],
+the reference holds a parsed `URLComponents` value, compares and hashes by that
+value, and copies into a distinct object. The public probe `q4_components`
+also needs `NSURLComponents.init(string:)`. The catalog lists only the class
+and the value type's initializer, so the reference initializer remains internal
+pending its own API entry and compile probe.
