@@ -1,0 +1,808 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end",
+  "records": [
+    {
+      "key": "marks to5 single listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 single listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 single listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 single listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 single inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 single inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 single inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 single inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSamePlane listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoSamePlane listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoSamePlane listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoSamePlane listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSamePlane inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSamePlane inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSamePlane inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSamePlane inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoPlanes listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoPlanes listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoPlanes listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 twoPlanes listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoPlanes inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoPlanes inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoPlanes inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoPlanes inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 laterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 laterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 laterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 laterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 laterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 laterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 laterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 laterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to6 single listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 single listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 single listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 single listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 single inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to6 single inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 single inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 single inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 twoSamePlane listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoSamePlane listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoSamePlane listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoSamePlane listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 twoSamePlane inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to6 twoSamePlane inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 twoSamePlane inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 twoSamePlane inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 twoPlanes listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoPlanes listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoPlanes listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 twoPlanes listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 twoPlanes inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to6 twoPlanes inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 twoPlanes inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 twoPlanes inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 absentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 laterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 laterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 laterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 laterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 laterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 laterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 laterBMP inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "marks to6 laterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to5 single listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 single listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 single listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 single listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 single inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 single inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 single inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 single inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoSamePlane inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 twoPlanes inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 twoPlanes inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 twoPlanes inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 absentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 laterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 laterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 laterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 laterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to5 laterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 laterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to5 laterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to5 laterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 single listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 single listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 single listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 single listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 single inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 single inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 single inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 single inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 twoSamePlane inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 twoPlanes inverse forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 twoPlanes inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 twoPlanes inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 absentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 laterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 laterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 laterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 laterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwjMark to6 laterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 laterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwjMark to6 laterBMP inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "zwjMark to6 laterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e403d6b6bc0297244b02b2509b9cbb74982e2cb16feb63dd5abfb3a646efc298"
+}

@@ -1,0 +1,1288 @@
+{
+  "probe": "Foundation/String/range_regex_replacing_word_boundary_combining_adjacent",
+  "records": [
+    {
+      "key": "acute beforeLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute beforeLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute beforeLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute beforeLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute beforeLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute beforeLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute beforeLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute insideLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "301", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "acute insideLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "301", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "acute insideLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "acute insideLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "acute insideLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "301", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "acute insideLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "301", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "acute insideLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute afterUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "301", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "301", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "301", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "301", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acute insideUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "301", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner beforeLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner beforeLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner beforeLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner beforeLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner beforeLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner insideLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "200d", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "joiner insideLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "200d", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "joiner insideLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "200d", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "joiner insideLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "3c", "200d", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner afterUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "200d", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "200d", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "200d", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "200d", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "200d", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "joiner insideUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "200d", "63", "64", "2d", "7a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57281aa850a1708a669258a51741086701a94cc5ecea7612b0dc5bbd67b918dd"
+}

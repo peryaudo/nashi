@@ -1,0 +1,808 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_width_dotted_fold_slices",
+  "records": [
+    {
+      "key": "tr_TR dottedForm unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedForm unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedForm forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedForm forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedForm diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedForm diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedForm diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedForm diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedThenTail unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedThenTail unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedThenTail forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedThenTail forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedThenTail diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedThenTail diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedThenTail diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedThenTail diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthDigitDotted diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedPlain unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedPlain forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedPlain diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedPlain diacriticForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedPlain diacriticForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthDotless unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDotless unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDotless forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR fullwidthDotless forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthDotless diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDotless diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthDotless diacriticForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR fullwidthDotless diacriticForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSThenTail unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSThenTail unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSThenTail forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSThenTail forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSThenTail diacritic AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSThenTail diacritic BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSThenTail diacriticForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSThenTail diacriticForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthSharpS unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthSharpS unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthSharpS forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthSharpS forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR fullwidthSharpS diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthSharpS diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR fullwidthSharpS diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR fullwidthSharpS diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR ligature unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR ligature unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR ligature forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR ligature forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR ligature diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR ligature diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR ligature diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR ligature diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRun unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRun unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRun forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRun forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRun diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR secondRun diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR secondRun diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRun diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLarger unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLarger unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLarger forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLarger forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLarger diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLarger diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR secondRunLarger diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR secondRunLarger diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedForm unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedForm unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedForm forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedForm forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedForm diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedForm diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedForm diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedForm diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedThenTail unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedThenTail unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedThenTail forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedThenTail forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedThenTail diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedThenTail diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedThenTail diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedThenTail diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthDigitDotted unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthDigitDotted unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthDigitDotted forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDigitDotted forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthDigitDotted diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthDigitDotted diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthDigitDotted diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDigitDotted diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedPlain unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedPlain unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedPlain forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedPlain forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US dottedPlain diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedPlain diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US dottedPlain diacriticForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US dottedPlain diacriticForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDotless unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDotless unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthDotless forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDotless forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthDotless diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDotless diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthDotless diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthDotless diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US sharpSThenTail unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US sharpSThenTail unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US sharpSThenTail forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US sharpSThenTail forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US sharpSThenTail diacritic AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US sharpSThenTail diacritic BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US sharpSThenTail diacriticForced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US sharpSThenTail diacriticForced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthSharpS unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthSharpS unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthSharpS forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthSharpS forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US fullwidthSharpS diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthSharpS diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US fullwidthSharpS diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US fullwidthSharpS diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US ligature unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US ligature unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US ligature forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US ligature forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US ligature diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US ligature diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US ligature diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US ligature diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRun unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US secondRun unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US secondRun forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRun forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRun diacritic AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US secondRun diacritic BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "en_US secondRun diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRun diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLarger unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLarger unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLarger forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLarger forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLarger diacritic AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLarger diacritic BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "en_US secondRunLarger diacriticForced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "en_US secondRunLarger diacriticForced BA",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d6925c799436ed2bb3d6baf1d3e65b59ba9a02b86495f607c829b5d0a0186b"
+}

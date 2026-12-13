@@ -1,0 +1,648 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end_other",
+  "records": [
+    {
+      "key": "marks to4 twoSupplementary listed forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 twoSupplementary listed anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 twoSupplementary listed backwards",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 twoSupplementary listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementary inverse forward",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 twoSupplementary inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementary inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 twoSupplementary inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 twoSupplementaryAndBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 absentBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 earlierBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 earlierBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 earlierBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 earlierBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to4 earlierBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 earlierBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to4 earlierBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to4 earlierBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to5 twoSupplementary listed forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 twoSupplementary listed anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 twoSupplementary listed backwards",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 twoSupplementary listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementary inverse forward",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "marks to5 twoSupplementary inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementary inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSupplementary inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 twoSupplementaryAndBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 absentBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 earlierBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 earlierBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 earlierBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 earlierBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 earlierBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 earlierBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "marks to5 earlierBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "marks to5 earlierBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "modifier to4 twoSupplementary listed forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 twoSupplementary listed anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 twoSupplementary listed backwards",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 twoSupplementary listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementary inverse forward",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 twoSupplementary inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementary inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 twoSupplementary inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 twoSupplementaryAndBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 absentBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 earlierBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 earlierBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 earlierBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 earlierBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to4 earlierBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 earlierBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to4 earlierBMP inverse backwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to4 earlierBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to6 twoSupplementary listed forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 twoSupplementary listed anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 twoSupplementary listed backwards",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 twoSupplementary listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementary inverse forward",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "modifier to6 twoSupplementary inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementary inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 twoSupplementary inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 twoSupplementaryAndBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 absentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 absentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 absentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 absentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 absentBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 absentBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 absentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 absentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 earlierBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 earlierBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 earlierBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 earlierBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "modifier to6 earlierBMP inverse forward",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 earlierBMP inverse anchored",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "modifier to6 earlierBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "modifier to6 earlierBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98357fe43adcd7a0d2f8bc4fc3586a24891277f49f281b333216f6014049da5b"
+}

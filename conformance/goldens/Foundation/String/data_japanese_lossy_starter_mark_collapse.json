@@ -1,0 +1,1448 @@
+{
+  "probe": "Foundation/String/data_japanese_lossy_starter_mark_collapse",
+  "records": [
+    {
+      "key": "encodableControl none string shiftJIS lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none string shiftJIS strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none string japaneseEUC strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "encodableControl one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "encodableControl four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "encodableControl four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "thai none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "thai four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "thai four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "snowman none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "snowman four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "snowman four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter none string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": [107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 107, 122]
+    },
+    {
+      "key": "afterEmojiLetter none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiLetter four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiLetter four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana none string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 131, 74, 122]
+    },
+    {
+      "key": "afterEmojiKana none string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 165, 171, 122]
+    },
+    {
+      "key": "afterEmojiKana none string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [131, 74, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": [131, 74, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [165, 171, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": [165, 171, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 131, 74, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 165, 171, 122]
+    },
+    {
+      "key": "afterEmojiKana none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 131, 75, 122]
+    },
+    {
+      "key": "afterEmojiKana one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 165, 172, 122]
+    },
+    {
+      "key": "afterEmojiKana one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [131, 75, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": [131, 75, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [165, 172, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": [165, 172, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 131, 75, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 165, 172, 122]
+    },
+    {
+      "key": "afterEmojiKana one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiKana four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiKana four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiKana four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterEmojiKana four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiKana four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEmojiKana four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterEmojiKana four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai none string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai none string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterIdeographThai none fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "afterIdeographThai none fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai none fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai none fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai none fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai one fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai one fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai two fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai two fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four fromStarter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four fromStarter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four fromStarter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four fromStarter japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four fromBefore shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four fromBefore shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterIdeographThai four fromBefore japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 63, 122]
+    },
+    {
+      "key": "afterIdeographThai four fromBefore japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6d976e13f67e7e37c407967bd20684ea92a8ead55f6df14f9a610a0206fc05"
+}
