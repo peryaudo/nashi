@@ -68315,6 +68315,1447 @@
       "url": "https://developer.apple.com/documentation/foundation/operatingsystemversion/patchversion",
       "area": "Foundation/ProcessInfo",
       "compileProbe": "Foundation/ProcessInfo/compile_OperatingSystemVersion_patchVersion"
+    },
+    {
+      "name": "IndexPath.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/init()",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.init(index:)",
+      "kind": "init",
+      "declaration": "init(index: IndexPath.Element)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/init(index:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.init(arrayLiteral:)",
+      "kind": "init",
+      "declaration": "init(arrayLiteral indexes: IndexPath.Element...)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/init(arrayliteral:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.init(indexes:)",
+      "kind": "init",
+      "declaration": "init(indexes: Array<IndexPath.Element>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/init(indexes:)-7auqk",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.init(indexes:)",
+      "kind": "init",
+      "declaration": "init<ElementSequence>(indexes: ElementSequence) where ElementSequence : Sequence, ElementSequence.Element == Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/init(indexes:)-55we8",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.Element",
+      "kind": "typealias",
+      "declaration": "typealias Element = Int",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/element",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.Index",
+      "kind": "typealias",
+      "declaration": "typealias Index = Array<Int>.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/index",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.Indices",
+      "kind": "typealias",
+      "declaration": "typealias Indices = DefaultIndices<IndexPath>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/indices",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.startIndex",
+      "kind": "property",
+      "declaration": "var startIndex: IndexPath.Index { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/startindex",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.endIndex",
+      "kind": "property",
+      "declaration": "var endIndex: IndexPath.Index { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/endindex",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(index: IndexPath.Index) -> IndexPath.Element { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/subscript(_:)-6p6ul",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.subscript(_:)",
+      "kind": "subscript",
+      "declaration": "subscript(range: Range<IndexPath.Index>) -> IndexPath { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/subscript(_:)-4pgu1",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.+(_:_:)",
+      "kind": "operator",
+      "declaration": "static func + (lhs: IndexPath, rhs: IndexPath) -> IndexPath",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/+(_:_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.+=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func += (lhs: inout IndexPath, rhs: IndexPath)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/+=(_:_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ other: IndexPath)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-6dxrh",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ other: Array<IndexPath.Element>)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-6vsd5",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.append(_:)",
+      "kind": "method",
+      "declaration": "mutating func append(_ other: IndexPath.Element)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/append(_:)-7qv6f",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.appending(_:)",
+      "kind": "method",
+      "declaration": "func appending(_ other: IndexPath.Element) -> IndexPath",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-93eco",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.appending(_:)",
+      "kind": "method",
+      "declaration": "func appending(_ other: IndexPath) -> IndexPath",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-53tcl",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.appending(_:)",
+      "kind": "method",
+      "declaration": "func appending(_ other: Array<IndexPath.Element>) -> IndexPath",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/appending(_:)-174v0",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.compare(_:)",
+      "kind": "method",
+      "declaration": "func compare(_ other: IndexPath) -> ComparisonResult",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/compare(_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.dropLast()",
+      "kind": "method",
+      "declaration": "func dropLast() -> IndexPath",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/droplast()",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.index(after:)",
+      "kind": "method",
+      "declaration": "func index(after i: IndexPath.Index) -> IndexPath.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/index(after:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.index(before:)",
+      "kind": "method",
+      "declaration": "func index(before i: IndexPath.Index) -> IndexPath.Index",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/index(before:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.makeIterator()",
+      "kind": "method",
+      "declaration": "func makeIterator() -> IndexingIterator<IndexPath>",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath/makeiterator()",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:BidirectionalCollection",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : BidirectionalCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Collection",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Collection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Comparable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Decodable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Encodable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Hashable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:MutableCollection",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : MutableCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:RandomAccessCollection",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : RandomAccessCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Sendable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Sendable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:Sequence",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : Sequence",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/indexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.count",
+      "kind": "property",
+      "declaration": "var count: Int { get }",
+      "requirementOf": "Collection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/collection/count",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: IndexPath, rhs: IndexPath) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: IndexPath, rhs: IndexPath) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-9jp4d",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.<=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func <= (lhs: IndexPath, rhs: IndexPath) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_=(_:_:)-buc5",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.>(_:_:)",
+      "kind": "operator",
+      "declaration": "static func > (lhs: IndexPath, rhs: IndexPath) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_(_:_:)-8j02g",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.>=(_:_:)",
+      "kind": "operator",
+      "declaration": "static func >= (lhs: IndexPath, rhs: IndexPath) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/_=(_:_:)-4hu01",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.ArrayLiteralElement",
+      "kind": "typealias",
+      "declaration": "typealias ArrayLiteralElement = Int",
+      "requirementOf": "ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/expressiblebyarrayliteral/arrayliteralelement",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSIndexPath",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "8.0",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath:_ObjectiveCBridgeable",
+      "kind": "conformance",
+      "declaration": "extension IndexPath : _ObjectiveCBridgeable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath._ObjectiveCType",
+      "kind": "typealias",
+      "declaration": "typealias _ObjectiveCType = NSIndexPath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSIndexPath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ x: NSIndexPath, result: inout IndexPath?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ x: NSIndexPath, result: inout IndexPath?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "IndexPath._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSIndexPath?) -> IndexPath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/IndexPath.swift",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath",
+      "kind": "class",
+      "declaration": "class NSIndexPath",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.init(index:)",
+      "kind": "init",
+      "declaration": "convenience init(index: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(index:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.init(indexes:length:)",
+      "kind": "init",
+      "declaration": "init(indexes: UnsafePointer<Int>?, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(indexes:length:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/init(coder:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.length",
+      "kind": "property",
+      "declaration": "var length: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/length",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.adding(_:)",
+      "kind": "method",
+      "declaration": "func adding(_ index: Int) -> IndexPath",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/adding(_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.removingLastIndex()",
+      "kind": "method",
+      "declaration": "func removingLastIndex() -> IndexPath",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/removinglastindex()",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.compare(_:)",
+      "kind": "method",
+      "declaration": "func compare(_ otherObject: IndexPath) -> ComparisonResult",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/compare(_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.index(atPosition:)",
+      "kind": "method",
+      "declaration": "func index(atPosition position: Int) -> Int",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/index(atposition:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.getIndexes(_:range:)",
+      "kind": "method",
+      "declaration": "func getIndexes(_ indexes: UnsafeMutablePointer<Int>, range positionRange: NSRange)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/getindexes(_:range:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.getIndexes(_:)",
+      "kind": "method",
+      "declaration": "func getIndexes(_ indexes: UnsafeMutablePointer<Int>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath/getindexes(_:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSIndexPath : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsindexpath",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/IndexPath"
+    },
+    {
+      "name": "NSIndexPath.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "static var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/IndexPath"
     }
   ]
 }
