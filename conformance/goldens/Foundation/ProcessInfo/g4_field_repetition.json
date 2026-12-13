@@ -7,17 +7,17 @@
       "value": [7, 7]
     },
     {
-      "key": "field_same",
+      "key": "pid_field_decimal",
       "kind": "value",
-      "value": [false, false, false, false, false, true, false]
+      "value": [true, true]
     },
     {
-      "key": "pid_field_length",
+      "key": "whole_strings_differ",
       "kind": "value",
-      "value": 5
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dae422c8bf901085479dec7498a5e1e4be3572695b383d900aca8de00790dc8f"
+  "source_sha256": "0781dc748404056d988c8d1a47f90c1eb3309b345c9972c808f2d7e925f23641"
 }
