@@ -368,6 +368,14 @@ split the text
   lookahead and 3..<4 for the negative lookahead on both slices. The following `y`
   is invisible to the assertion in these searches even when it is inside the slice.
 
+- Anchored, case-insensitive ICU set intersection combined with lookbehind, lookahead or
+  both, with a nil locale on a nonzero-origin slice, in ranges that start on a base letter
+  after an `x` and end before its combining mark, after it, or one unit further:
+  `range_regex_set_intersection_lookaround_slice`. Whether each assertion sees the character
+  outside the search range is left to the oracle's record. Nashi uses ICU with the receiver
+  as context when Swift Regex rejects the whole pattern. The vendored swift-foundation
+  `String+Comparison.swift` path propagates the parse error.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
   set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
@@ -377,6 +385,13 @@ split the text
   at 4 yields 2..<4 for the scalar and inverted sets. At 5, inside the grapheme,
   the marks and inverted sets match 4..<5. The marks set at 4 and the scalar
   set at 5 give nil (`rangeOfCharacter_surrogate_start_grapheme_end`).
+
+- With a search range that starts at a trailing surrogate and ends inside the following
+  decomposed grapheme, after its base or between its two marks, a set holding the
+  supplementary scalar and the base, and its inverse, each searched forward, anchored,
+  backwards and both: `rangeOfCharacter_surrogate_start_base_end`. Nashi repairs the split
+  surrogate bound before scanning the UTF-16 range. The vendored swift-foundation
+  `StringProtocol+Essentials.swift` path slices first and searches the resulting scalar view.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
@@ -789,19 +804,6 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
-- For `range(of:options:range:locale:)`, try an anchored, case-insensitive ICU
-  set intersection followed by lookbehind or lookahead on a nonzero-origin slice
-  with a split grapheme at the upper bound. The intersection and lookaround
-  probes above exercise those constructs separately. Nashi uses ICU with the
-  receiver as context when Swift Regex rejects the whole pattern. The vendored
-  swift-foundation `String+Comparison.swift` path propagates the parse error.
-- For `rangeOfCharacter(from:options:range:)`, try a nonzero-origin slice whose
-  range contains only the base of a decomposed grapheme after starting at the
-  trailing surrogate of a supplementary scalar. Compare anchored and backwards
-  searches with a set containing the base and the supplementary scalar, and
-  with its inverse. Nashi repairs the split surrogate bound before scanning
-  the UTF-16 range. The vendored swift-foundation `StringProtocol+Essentials.swift`
-  path slices first and searches the resulting scalar view.
 
 ## Probes
 
