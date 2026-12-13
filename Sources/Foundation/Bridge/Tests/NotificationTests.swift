@@ -17,7 +17,7 @@ final class NotificationTests: XCTestCase {
     /// a subclass, the descriptions, removal by name and object, a block released by its
     /// removal, two threads, and the weak references the center loads only outside its lock.
     func testSendersEqualityConversionsRemovalAndThreads() throws {
-        try expectChecks(68, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
+        try expectChecks(74, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
     }
 
     /// A queued block can post to the same serial queue and is gone after removal.

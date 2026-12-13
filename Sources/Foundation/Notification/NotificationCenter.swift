@@ -70,6 +70,8 @@ internal final class NotificationRegistration {
     weak var sender: AnyObject?
     /// The sender as a value, when it is one that iOS holds in the pointer.
     let senderValue: PointerHeldValue?
+    /// P17: a Swift string can outlive the temporary wrapper made for registration.
+    private let stringStorage: String?
     var isRegistered = true
 
     init(name: NSNotification.Name?, sender: Any?, receiver: Receiver, observer: AnyObject?) {
@@ -80,6 +82,13 @@ internal final class NotificationRegistration {
         hasSender = object != nil
         self.sender = object
         senderValue = object.flatMap { PointerHeldValue($0) }
+        // When the string storage itself is the bridged object, keep only the weak reference.
+        if senderValue == nil, let sender, type(of: sender) == String.self,
+           object !== (sender as AnyObject) {
+            stringStorage = sender as? String
+        } else {
+            stringStorage = nil
+        }
     }
 
     /// Whether the registration was made with this sender.
@@ -89,6 +98,9 @@ internal final class NotificationRegistration {
         }
         if let senderValue {
             return senderValue == PointerHeldValue(object)
+        }
+        if let stringStorage {
+            return sharesStringStorage(stringStorage, object)
         }
         guard let sender else { return false }
         return sender === object || sharesStringStorage(sender, object)

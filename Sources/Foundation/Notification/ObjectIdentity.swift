@@ -52,9 +52,15 @@ internal enum PointerHeldValue: Hashable {
 /// P7, P16: repeated bridges of a long literal can wrap the same UTF-8 storage
 /// in distinct objects on this target. Compare the live buffers, never their text.
 internal func sharesStringStorage(_ left: AnyObject, _ right: AnyObject) -> Bool {
-    guard left is NSString, right is NSString,
-          PointerHeldValue.isImmutableString(left), PointerHeldValue.isImmutableString(right),
-          var a = left as? String, var b = right as? String else { return false }
+    guard left is NSString, PointerHeldValue.isImmutableString(left),
+          let string = left as? String else { return false }
+    return sharesStringStorage(string, right)
+}
+
+internal func sharesStringStorage(_ string: String, _ right: AnyObject) -> Bool {
+    guard right is NSString, PointerHeldValue.isImmutableString(right),
+          var b = right as? String else { return false }
+    var a = string
     return a.withUTF8 { first in
         b.withUTF8 { second in
             first.count == second.count && first.baseAddress == second.baseAddress

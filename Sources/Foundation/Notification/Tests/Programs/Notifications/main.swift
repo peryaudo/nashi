@@ -104,6 +104,40 @@ let original = Notification(name: Notification.Name("a"), object: heldLiteral)
 check(original == Notification(name: original.name, object: literal), "the same literal storage in two notifications")
 check(original != Notification(name: original.name, object: rebuilt), "separate storage in two notifications")
 
+// No caller holds the literal's temporary bridge (A-P17). The same filter applies to removal.
+do {
+    let center = NotificationCenter()
+    let receiver = Receiver()
+    let name = Notification.Name("test.stringStorage")
+    let text = "a string registered directly"
+    let separate = built(text)
+    center.addObserver(receiver, selector: #selector(Receiver.take(_:)), name: name, object: text)
+    autoreleasepool {}
+    center.removeObserver(receiver, name: name, object: separate)
+    center.post(name: name, object: text)
+    check(receiver.received.count == 1, "separate storage did not remove the registration")
+    center.post(name: name, object: separate)
+    check(receiver.received.count == 1, "separate storage does not match the registration")
+    center.post(name: name, object: text)
+    check(receiver.received.count == 2, "the shared storage matches twice after registration")
+    center.removeObserver(receiver, name: name, object: text)
+    center.post(name: name, object: text)
+    check(receiver.received.count == 2, "the original string removes the selector registration")
+}
+do {
+    let center = NotificationCenter()
+    weak var storage: AnyObject?
+    let token = autoreleasepool {
+        let text = built("a string with allocated storage")
+        let object = text as AnyObject
+        storage = object
+        check(storage === (text as AnyObject), "the native string bridges to its own storage")
+        return center.addObserver(forName: nil, object: text, queue: nil) { _ in }
+    }
+    check(storage == nil, "a registration does not retain native string storage")
+    center.removeObserver(token)
+}
+
 // The same rule in the equality of two values and of two objects.
 let plain = Notification.Name("test.plain")
 check(Notification(name: plain, object: 1000) == Notification(name: plain, object: Int("1000")!), "== with equal integers")

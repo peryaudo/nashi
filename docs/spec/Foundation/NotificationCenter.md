@@ -1178,8 +1178,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the probe: no public coder other than the keyed ones exists on iOS; group C covers those.
 - X15. A-P17 does not test draining the pool that surrounded registration. Register with
   the long literal inside an autorelease pool and post after leaving it, then compare
-  counts with A-P17. Nashi keeps only a weak reference for allocated senders and compares
-  live UTF-8 buffers for repeated string bridges (A-P16, A-V13).
+  counts with A-P17. Nashi assumes that matching lasts while the literal shares its
+  UTF-8 storage, including after the pool drains. When bridging a Swift string produces
+  distinct wrappers, the registration keeps the string value and compares live buffers
+  (A-P16, A-P17, A-V13). Object senders and Swift strings that bridge to their own
+  storage remain weak. To test the latter, register with a dynamically built long string,
+  keep a weak reference to its bridge, release the string and check the reference after
+  the pool drains. A-L2 observes release only for an `NSObject`.
   For tagged values, the bounds used for D13 come
   from the Swift LLVM sources cited in
   `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
