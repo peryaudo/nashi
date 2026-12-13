@@ -469,12 +469,16 @@ The overlay's storage and forwarding details are historical implementation detai
   position 0 and flags 398, retaining bit 2 from the encoded state
   (`coding_coder_keyed_encode_configured_immutable`).
 
-### Not probed
+- U51. Five public probes encode a request into a secure keyed coder, change
+  one of the archive marker at position 0 and flag bit 2 in the stored fields,
+  decode the result and encode it again, recording both fields at each step:
+  `coding_coder_keyed_replay_marker_cleared`,
+  `coding_coder_keyed_replay_marker_cleared_mutable`,
+  `coding_coder_keyed_replay_flag_cleared`,
+  `coding_coder_keyed_replay_marker_set` and
+  `coding_coder_keyed_replay_flag_set`. Their goldens hold the observed values.
 
-- The archive marker at position 0 and flag bit 2 were observed together.
-  A custom coder replay that changes one of them independently, followed by
-  re-encoding, would establish whether the simulator preserves each field
-  independently. The target preserves the two decoded values separately.
+### Not probed
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
