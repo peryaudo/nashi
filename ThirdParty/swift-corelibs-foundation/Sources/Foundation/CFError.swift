@@ -37,7 +37,7 @@ extension NSError {
         if let provider = ErrorProviders.provider(for: domain), let answer = provider(self, key) {
             return answer
         }
-        return SystemErrorDomains.value(for: key, domain: domain, code: code)
+        return SystemErrorDomains.value(for: key, domain: domain, code: code, userInfo: userInfo)
     }
 
     internal func makeLocalizedDescription() -> String {

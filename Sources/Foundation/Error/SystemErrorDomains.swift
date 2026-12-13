@@ -25,9 +25,9 @@ internal enum SystemErrorDomains {
     }
 
     /// What the domain knows for a key of an error with this code, or nil.
-    static func value(for key: String, domain: String, code: Int) -> Any? {
+    static func value(for key: String, domain: String, code: Int, userInfo: [String: Any]) -> Any? {
         switch domain {
-        case NSCocoaErrorDomain: return cocoaValue(for: key, code: code)
+        case NSCocoaErrorDomain: return cocoaValue(for: key, code: code, userInfo: userInfo)
         case NSPOSIXErrorDomain: return posixValue(for: key, code: code)
         case NSMachErrorDomain: return key == errorDescriptionKey ? machText(code) : nil
         default: return nil
@@ -166,9 +166,15 @@ internal enum SystemErrorDomains {
             failureReason: "The data isn\u{2019}t in the correct format."),
     ]
 
-    private static func cocoaValue(for key: String, code: Int) -> Any? {
-        guard let texts = cocoaTexts[code] else {
+    private static func cocoaValue(for key: String, code: Int, userInfo: [String: Any]) -> Any? {
+        guard var texts = cocoaTexts[code] else {
             return nil
+        }
+        // NSRegularExpression.md, E1.
+        if code == 2048, let invalid = userInfo["NSInvalidValue"] as? String {
+            let text = "The value “\(invalid)” is invalid."
+            texts.description = text
+            texts.failureReason = text
         }
         switch key {
         case NSLocalizedDescriptionKey: return texts.description

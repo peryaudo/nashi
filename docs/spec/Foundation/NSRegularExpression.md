@@ -547,6 +547,11 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Invalid pattern error text beyond `localizedDescription`: catch the error thrown for `(`,
+  cast it to `NSError`, and record `description` and `localizedFailureReason`. The implementation
+  uses the same domain text for all three accessors. A Cocoa error 2048 constructed with a numeric
+  `NSInvalidValue` would settle how non-string values are handled. The implementation uses the
+  generic text for those values.
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
   a pattern ICU stops with a stack or time limit (for example `(a|a)*b` on a few thousand `a`)
