@@ -156,6 +156,9 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 
 ## On the target
 
+The item flow ran `make conform FILTER=Foundation/BlockClasses` against the
+Nashi target and reported `Foundation/BlockClasses: public 20/20 PASS`.
+
 ### Objective-C literals and copies
 
 The Foundation test program [BlockLiterals](../../../Sources/Foundation/Root/Tests/Programs/BlockLiterals/)
@@ -181,7 +184,8 @@ class unchanged in each callback.
 The three distinct names resolved back to their classes through
 `NSClassFromString`. Each class had only `NSBlock` and `NSObject` as ancestors.
 The copied capturing literal had the same class name as the Swift block in
-the N1 construction. The two originals still need simulator names and chains.
+the N1 construction. Direct simulator inspection of the two original literals
+is listed under [Not probed](#dynamic-classes-of-objective-c-literals).
 
 ### Native runtime checks
 
