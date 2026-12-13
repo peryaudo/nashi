@@ -841,3 +841,7 @@ The worker repeated `make conform FILTER=Foundation/FileManager` after the
 memo update on per-tag lookup. `harness/long-run wait filemanager` reported
 `state=exited` and `exit=killed` after printing only
 `tools/conform --filter Foundation/FileManager`. The run produced no verdict.
+
+The next worker run of `make conform FILTER=Foundation/FileManager` reported
+`state=exited` and `exit=killed` after printing only
+`tools/conform --filter Foundation/FileManager`. It produced no target verdict.
