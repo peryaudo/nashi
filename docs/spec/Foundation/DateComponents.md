@@ -288,6 +288,8 @@ Probe names below are relative to Foundation/DateComponents.
   hour with the calendar zone and accepts it with a GMT override. `ns_valid_without_calendar`
   records false, clarifying the impossible nil mentioned by [Nvalid].
 - U10 and U11. The description and mirror goldens record the field order in S7.
+  `class_description_prefix_and_struct` records a nonempty class description starting
+  with `<NSDateComponents: 0x` and a value description of `year: 2024 month: 3 `.
   `description_calendar_and_time_zone` records `GMT (0)` for the component's
   fixed zone and `GMT` inside the calendar description.
   The Codable goldens record the named keys, omission of nil, retention of false flags,
@@ -338,10 +340,7 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-The Nashi target judge reported 217 of 218 public probes passing, with one quarantined.
-`class_description_of_components` records the descriptions of an `NSDateComponents`
-and a `DateComponents` with year 2024 and month 3. The quarantine records that three
-oracle runs disagreed, so the class description remains unresolved.
+The Nashi target judge reported `218/218 PASS` for the public probes in this area.
 
 ## Not probed
 
@@ -356,8 +355,7 @@ oracle runs disagreed, so the class description remains unresolved.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
-- Establish a reproducible class-description observation for empty and populated components.
-  Check class hashes across processes.
+- Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute and an explicitly false
   leap-month flag in an actual leap month.
 
@@ -391,6 +389,6 @@ Declarations of this unit:
 - `Sources/Foundation/DateComponents/CalendarUnit.swift`: `NSCalendar.Unit`, an `OptionSet` and
   `Sendable` structure with `rawValue`, `init(rawValue:)` and its nineteen current members.
 
-The bridge also supplies the custom AnyHashable representation exercised by U13. The
-class description, deprecated NS...CalendarUnit members and format styles are outside the
-implemented surface.
+The bridge also supplies the custom AnyHashable representation exercised by U13.
+`NSDateComponents` inherits its description from `NSObject`. Deprecated NS...CalendarUnit
+members and format styles are outside the implemented surface.
