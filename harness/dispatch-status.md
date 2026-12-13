@@ -20,13 +20,28 @@ without consulting the queue, processes or load itself.
   strings in dispatcher local time (`HH:MM`) or `until released`. An item
   can appear in both.
 - `stuck` is an array of backlog lines truncated to 240 characters each.
-  `planner_inbox` is the integer count of pending entries.
+  `planner_inbox` is the integer count of pending entries. `planner_results`
+  counts the results in that inbox. `planner_batch_due` is the Unix timestamp
+  at which the oldest result reaches the batch age, or null with no results.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
   line stays `[ ]` and the missing-result count stays unchanged. The
   [item result](item-result.md) sends the blocking failure units to
   the planner's inbox with holdout names redacted.
+
+Each inbox entry records its arrival time. On the next eligible tick a human
+request takes priority and the planner receives only requests. A successful
+request run removes only the requests it received. When idle, the dispatcher
+starts the planner if results are waiting or the committed backlog changed since
+the last backlog pass. An idle run gets all waiting results and stuck lines.
+While busy, the dispatcher hands over all results and stuck lines together once
+the oldest result has waited three hours. Set `NASHI_DISPATCH_PLANNER_BATCH_S`
+to override that age in seconds. Results queued before arrival times were
+recorded are due immediately. Stuck items stay parked with their `[!]` lines
+until the planner decides on them. The failed planner hold applies to every
+cause. The `planner-started` event records `cause` as `request`, `idle` or
+`batch`. Text status shows the waiting result count and the batch due time.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.

@@ -1319,7 +1319,8 @@ if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
         self.assertEqual(git(self.root, "rev-parse", "main").strip(), self.tip)
         self.assertEqual(d.Loop().memory["hold"], {ITEM: now + 3600})
         self.assertEqual(self.events()[-1]["status"], "blocked")
-        self.assertEqual(d.Loop().inbox()[-1], {"from": ITEM, "forPlanner": expected, "n": len(d.Loop().inbox())})
+        self.assertEqual(d.Loop().inbox()[-1],
+                         {"from": ITEM, "forPlanner": expected, "n": len(d.Loop().inbox()), "arrived": now})
 
     def test_three_runs_blocked_by_main_park_and_report_without_counting_or_repair(self):
         d = self.dispatcher
@@ -2439,7 +2440,8 @@ fi
             finally:
                 resume.set()
             self.assertTrue(recording.result(timeout=5))
-        self.assertEqual(self.loop.inbox(), [{"n": 3, "request": "pending"}, {"n": 4, "request": "new"}])
+        self.assertEqual([(line["n"], line["request"]) for line in self.loop.inbox()],
+                         [(3, "pending"), (4, "new")])
 
     def test_landed_run_is_retired_on_the_tick_after_a_refusal(self):
         result = self.flow("fix", ARGS)
@@ -2530,7 +2532,7 @@ class CommittedBacklogTest(Scratch):
             "runs": [{"item": "A/Ended", "flow": "fix", "alive": False, "minutes": 0,
                       "phase": "Review", "last": "t done", "ended_unrecorded": True}],
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
-            "planner_inbox": 0, "events": [],
+            "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None, "events": [],
         })
 
     def test_text_status_prints_committed_stuck_count_inbox_and_last_events(self):
@@ -2547,7 +2549,7 @@ class CommittedBacklogTest(Scratch):
                 status = self.dispatch("status")
                 self.assertEqual(status.returncode, 0, status.stderr)
                 self.assertEqual(status.stderr, "")
-                tail = [f"stuck: {stuck}   planner inbox: {inbox}", "last events:"]
+                tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none", "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
 
@@ -2658,6 +2660,174 @@ class PlannerHoldTest(Scratch):
         self.assert_tick([ITEM.replace("/", "_")], held)
 
 
+class PlannerBatchTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.loop = self.dispatcher.Loop()
+        self.stuck = "- [!] fix Foundation/Stuck -- first -- stuck: blocked"
+        Path(self.root, "BACKLOG.md").write_text(LINE + "\n" + self.stuck + "\n")
+        self.commit_backlog()
+        self.work = self.dispatcher.next_work()
+        self.loop.memory["planned_at"] = self.work["backlog_hash"]
+        self.batch_age = self.dispatcher.PLANNER_BATCH_S
+        self.now = 20000
+
+    def queue(self, entry, age=0):
+        with patch.object(self.dispatcher.time, "time", return_value=self.now - age):
+            self.dispatcher.add_inbox(entry)
+        return self.loop.inbox()[-1]
+
+    def plan(self, idle=False):
+        d = self.dispatcher
+        work = dict(self.work, runnable=[]) if idle else self.work
+        live = set() if idle else {"worker"}
+        with patch.object(d.time, "time", return_value=self.now), patch.object(d, "start", return_value=123) as start:
+            self.loop.plan(live, work)
+        return start
+
+    def assert_plan(self, start, cause, requests=(), results=()):
+        start.assert_called_once()
+        self.assertEqual(start.call_args.args[0], self.dispatcher.PLANNER)
+        meta = start.call_args.args[1]
+        self.assertEqual(meta["cause"], cause)
+        task = start.call_args.kwargs["stdin"].splitlines()
+        self.assertEqual([line for line in task if line.startswith("- ") and not line.startswith("- [!]")],
+                         ["- " + entry["request"] for entry in requests])
+        self.assertEqual([json.loads(line) for line in task if line.startswith("{")], list(results))
+        self.assertEqual([line for line in task if line.startswith("- [!]")],
+                         [] if cause == "request" else [self.stuck])
+        event = self.events()[-1]
+        self.assertEqual((event["event"], event["cause"], event["requests"], event["results"]),
+                         ("planner-started", cause, len(requests), len(results)))
+        return meta
+
+    def finish(self, meta, code):
+        planner = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
+        write(planner / "exit", str(code))
+        write(planner / "out", "done")
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.assertTrue(self.loop.record(self.dispatcher.PLANNER, {"dir": planner, "meta": meta, "result": None}))
+
+    def test_request_alone_leaves_results_and_stuck_line_waiting(self):
+        before = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
+        request = self.queue({"request": "queue the demo"})
+        meta = self.assert_plan(self.plan(), "request", requests=[request])
+        during = self.queue({"request": "another request"})
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [before, during])
+        self.assertIn(self.stuck, self.backlog().splitlines())
+
+    def test_young_results_wait_while_busy(self):
+        result = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}}, self.batch_age - 1)
+        self.plan().assert_not_called()
+        self.assertEqual(self.loop.inbox(), [result])
+
+    def test_oldest_result_at_bound_starts_one_run_with_all_results(self):
+        first = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}}, self.batch_age)
+        second = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        meta = self.assert_plan(self.plan(), "batch", results=[first, second])
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [])
+        self.plan().assert_not_called()
+
+    def test_idle_starts_with_all_results_even_if_the_backlog_hash_matches(self):
+        first = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
+        second = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        self.assert_plan(self.plan(idle=True), "idle", results=[first, second])
+
+    def test_request_has_priority_over_due_results(self):
+        result = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}}, self.batch_age)
+        request = self.queue({"request": "queue the demo"})
+        meta = self.assert_plan(self.plan(), "request", requests=[request])
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [result])
+        self.assert_plan(self.plan(), "batch", results=[result])
+
+    def test_failed_planner_preserves_inbox_and_hold_until_it_expires(self):
+        result = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}}, self.batch_age)
+        meta = self.assert_plan(self.plan(), "batch", results=[result])
+        self.finish(meta, 1)
+        request = self.queue({"request": "queue the demo"})
+        self.assertEqual(self.loop.inbox(), [result, request])
+        until = self.now + self.dispatcher.PLANNER_HOLD_S
+        self.assertEqual(self.loop.memory["hold"], {self.dispatcher.PLANNER: until})
+        self.now = until - 1
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        self.plan().assert_not_called()
+        self.now = until
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        self.assert_plan(self.plan(), "request", requests=[request])
+
+    def test_status_shows_the_oldest_result_deadline_with_an_environment_override(self):
+        self.queue({"from": "nightly", "forPlanner": {"status": "failed"}}, 1)
+        self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}})
+        self.queue({"request": "queue the demo"})
+        command = ["tools/dispatch", "status"]
+        env = dict(scratch_env(), NASHI_DISPATCH_PLANNER_BATCH_S="25", TZ="UTC")
+        status = subprocess.run(command + ["--json"], cwd=self.root, env=env, capture_output=True, text=True, check=True)
+        snapshot = json.loads(status.stdout)
+        self.assertEqual((snapshot["planner_inbox"], snapshot["planner_results"], snapshot["planner_batch_due"]),
+                         (3, 2, self.now - 1 + 25))
+        # Shift the artificial timestamps into the future for the human-readable snapshot.
+        now = time.time()
+        self.now = now + 60
+        self.loop.write_inbox([])
+        self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        status = subprocess.run(command, cwd=self.root, env=env, capture_output=True, text=True, check=True)
+        due = time.strftime("%Y-%m-%d %H:%M:%S", time.gmtime(self.now + 25))
+        self.assertIn("planner results: 1   batch due: " + due + " UTC", status.stdout.splitlines())
+
+    def test_invalid_batch_age_fails_with_a_diagnostic(self):
+        for value in ("nan", "inf", "-inf", "-1", "typo"):
+            with self.subTest(value=value):
+                env = dict(scratch_env(), NASHI_DISPATCH_PLANNER_BATCH_S=value)
+                status = subprocess.run(["tools/dispatch", "status"], cwd=self.root, env=env,
+                                        capture_output=True, text=True)
+                self.assertEqual(status.returncode, 1)
+                self.assertEqual(status.stderr, "dispatch: NASHI_DISPATCH_PLANNER_BATCH_S must be a finite, nonnegative number\n")
+
+    def test_legacy_result_with_no_arrival_time_is_due(self):
+        result = {"n": 1, "from": "nightly", "forPlanner": {"status": "failed"}}
+        write(Path(self.dispatcher.path("inbox.jsonl")), json.dumps(result) + "\n")
+        self.assert_plan(self.plan(), "batch", results=[result])
+
+    def test_status_rejects_malformed_and_duplicate_entries(self):
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        entry = '{"n": 1, "request": "first"}\n'
+        for data, location in (("{\n", 1), (entry + entry, 2), ('{"n": 1, "request": "first", "arrived": NaN}\n', 1)):
+            with self.subTest(data=data):
+                write(inbox, data)
+                status = self.dispatch("status", "--json")
+                self.assertEqual((status.returncode, status.stdout), (1, ""))
+                self.assertTrue(status.stderr.startswith(f"dispatch: inbox.jsonl:{location}: "), status.stderr)
+
+    def test_status_accepts_only_a_regular_file_at_the_inbox_path(self):
+        inbox = Path(self.dispatcher.path("inbox.jsonl"))
+        write(inbox.with_name(".inbox.jsonl"), "{\n")
+        write(inbox.with_name("Inbox.jsonl"), "{\n")
+        status = self.dispatch("status", "--json")
+        self.assertEqual(status.returncode, 0, status.stderr)
+        self.assertEqual(json.loads(status.stdout)["planner_inbox"], 0)
+
+        inbox.symlink_to(".inbox.jsonl")
+        status = self.dispatch("status", "--json")
+        self.assertEqual((status.returncode, status.stdout), (1, ""))
+        self.assertIn("inbox.jsonl", status.stderr)
+        inbox.unlink()
+        os.mkfifo(inbox)
+        status = self.dispatch("status", "--json")
+        self.assertEqual((status.returncode, status.stdout), (1, ""))
+        self.assertIn("inbox.jsonl is not a regular file", status.stderr)
+        inbox.unlink()
+        inbox.mkdir()
+        status = self.dispatch("status", "--json")
+        self.assertEqual((status.returncode, status.stdout), (1, ""))
+        self.assertIn("inbox.jsonl", status.stderr)
+
+
 class NightlyHoldTest(Scratch):
     def setUp(self):
         super().setUp()
@@ -2700,13 +2870,13 @@ class NightlyHoldTest(Scratch):
         self.tick(["_planner"], 3599)
         entry, = self.dispatcher.Loop().inbox()
         self.assertEqual(entry["forPlanner"]["reason"], "the run ended without a result")
-        self.tick(["nightly", "_planner"], 1)
+        self.tick(["nightly"], 1)
 
     def three_failures(self):
         for day in (12, 13, 14):
             self.ended("failed", f"failure {day}", f"2026-12-{day}")
             self.tick(["_planner"])
-            self.tick(["_planner"] if day == 14 else ["nightly", "_planner"], 3600)
+            self.tick(["_planner"] if day == 14 else ["nightly"], 3600)
         self.tick(["_planner"], 86400)
         self.assertEqual([line["forPlanner"]["reason"] for line in self.dispatcher.Loop().inbox()],
                          ["failure 12", "failure 13", "failure 14"])
@@ -2728,9 +2898,9 @@ class NightlyHoldTest(Scratch):
         for reason in ("first", "second"):
             self.ended("failed", reason)
             self.tick(["_planner"])
-            self.tick(["nightly", "_planner"], 3600)
+            self.tick(["nightly"], 3600)
         self.ended(verdict)
-        self.tick(["nightly", "_planner"])
+        self.tick(["nightly"])
         self.ended("failed", "again")
         self.tick(["_planner"])
         self.tick(["nightly", "_planner"], 3600)

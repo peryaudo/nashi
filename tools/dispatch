@@ -32,9 +32,12 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
  3. Start the nightly when tools/nightly --due says so and none runs or is held. Report failures
     to the planner and wait an hour before retrying. After three consecutive failures also wait
     for main to advance. `release nightly` clears both holds and the count.
- 4. Run the planner (harness/agent-run planner) when its inbox holds something, or when nothing is
-    runnable or running and BACKLOG.md changed since it last found nothing to add. A runnable
-    item waiting to retry still counts as work, a cancelled item does not.
+ 4. Run the planner (harness/agent-run planner) on the next tick for human requests alone.
+    When idle, give it all waiting results and stuck lines if results are waiting or BACKLOG.md
+    changed since its last backlog pass. Otherwise batch results with the stuck lines when the
+    oldest result has waited three hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
+    to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
+    The planner-started event records the cause, and status shows the result count and batch due time.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -43,6 +46,7 @@ recorded.
 import fcntl
 import hashlib
 import json
+import math
 import os
 import re
 import shutil
@@ -62,6 +66,12 @@ TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
 FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
 ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
 RETRY_HOLD_S = float(os.environ.get("NASHI_DISPATCH_RETRY_HOLD_S", "300"))
+try:
+    PLANNER_BATCH_S = float(os.environ.get("NASHI_DISPATCH_PLANNER_BATCH_S", "10800"))
+    if not math.isfinite(PLANNER_BATCH_S) or PLANNER_BATCH_S < 0:
+        raise ValueError
+except ValueError:
+    sys.exit("dispatch: NASHI_DISPATCH_PLANNER_BATCH_S must be a finite, nonnegative number")
 HISTORY_KEPT = 100
 PLANNER = "_planner"
 NIGHTLY = "nightly"
@@ -231,9 +241,13 @@ class Loop:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
             if ok:
                 with control_lock():
-                    kept = [line for line in self.inbox() if line.get("n", 0) > meta.get("inbox_upto", 0)]
+                    upto = meta.get("inbox_upto", 0)
+                    requests_only = meta.get("cause") == "request"
+                    kept = [line for line in self.inbox()
+                            if line["n"] > upto or (requests_only and "request" not in line)]
                     self.write_inbox(kept)
-                self.memory["planned_at"] = backlog_hash(committed_backlog())
+                if not requests_only:
+                    self.memory["planned_at"] = backlog_hash(committed_backlog())
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
             with open(os.path.join(run["dir"], "out"), errors="replace") as f:
@@ -282,18 +296,41 @@ class Loop:
                 status = "stuck"
             elif retry:
                 status = "requeued"
-        if isinstance(result, dict) and result.get("forPlanner"):
-            self.add_inbox({"from": item, "forPlanner": result["forPlanner"]})
+        for_planner = result.get("forPlanner") if isinstance(result, dict) else None
+        if status == "stuck" and not for_planner:
+            for_planner = {"status": status, "reason": reason}
+        if for_planner:
+            self.add_inbox({"from": item, "forPlanner": for_planner})
         self.said.discard("record:" + item)
         event("item-ended", item=item, status=status, reason=reason[:400])
         return True
 
     # -- the planner's inbox
-    def inbox(self):
+    @staticmethod
+    def inbox():
         try:
-            with open(path("inbox.jsonl")) as f:
-                return [json.loads(line) for line in f if line.strip()]
-        except (OSError, ValueError):
+            with open(path("inbox.jsonl"), opener=lambda name, flags: os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)) as f:
+                if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+                    raise ValueError("inbox.jsonl is not a regular file")
+                entries = []
+                seen = set()
+                for number, line in enumerate(f, 1):
+                    try:
+                        entry = json.loads(line)
+                        n = entry["n"]
+                        arrived = entry.get("arrived", 0)
+                        request = "request" in entry
+                        result = "forPlanner" in entry
+                        if (type(n) is not int or n <= 0 or n in seen
+                                or type(arrived) not in (int, float) or not 0 <= arrived <= sys.float_info.max
+                                or request == result or (request and not isinstance(entry["request"], str))):
+                            raise ValueError("invalid or duplicate entry")
+                    except (KeyError, TypeError, ValueError) as error:
+                        raise ValueError(f"inbox.jsonl:{number}: {error}") from error
+                    seen.add(n)
+                    entries.append(entry)
+                return entries
+        except FileNotFoundError:
             return []
 
     def write_inbox(self, lines):
@@ -326,27 +363,38 @@ class Loop:
         holds = self.memory["hold"]
         if PLANNER in live or PLANNER in holds:
             return
-        inbox = self.inbox()
+        with control_lock():
+            inbox = self.inbox()
         idle = not live and all(holds.get(item["id"], 0) >= FOREVER for item in work["runnable"])
-        if not inbox and not (idle and self.memory.get("planned_at") != work["backlog_hash"]):
-            return
-        parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
-        requests = [line["request"] for line in inbox if "request" in line]
+        requests = [line for line in inbox if "request" in line]
         results = [line for line in inbox if "forPlanner" in line]
+        due = planner_batch_due(results)
         if requests:
-            parts.append("The human asks:\n" + "\n".join("- " + text for text in requests))
-        if results:
-            parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
-        stuck = work["stuck"]
-        if stuck:
-            parts.append("Stuck items:\n" + "\n".join(stuck))
-        if idle:
-            parts.append("The backlog has no runnable item.")
+            cause = "request"
+            results = []
+        elif idle and (results or self.memory.get("planned_at") != work["backlog_hash"]):
+            cause = "idle"
+        elif due is not None and time.time() >= due:
+            cause = "batch"
+        else:
+            return
+
+        parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
+        if requests:
+            parts.append("The human asks:\n" + "\n".join("- " + line["request"] for line in requests))
+        else:
+            if results:
+                parts.append("Results of runs that are yours to turn into work:\n" + "\n".join(json.dumps(line) for line in results))
+            if work["stuck"]:
+                parts.append("Stuck items:\n" + "\n".join(work["stuck"]))
+            if idle:
+                parts.append("The backlog has no runnable item.")
         task = "\n\n".join(parts) + "\nITEM: backlog\n"
         command = 'harness/agent-run planner; echo $? > "$NASHI_RUN_DIR/exit"'
-        pid = start(PLANNER, {"flow": PLANNER, "id": "backlog", "exit_file": True, "inbox_upto": max([line.get("n", 0) for line in inbox], default=0)},
-                    ["bash", "-c", command], stdin=task)
-        event("planner-started", pid=pid, requests=len(requests), results=len(results), idle=idle)
+        meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause,
+                "inbox_upto": max((line["n"] for line in requests + results), default=0)}
+        pid = start(PLANNER, meta, ["bash", "-c", command], stdin=task)
+        event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), idle=idle)
 
     def tick(self):
         os.makedirs(RUNS, exist_ok=True)
@@ -487,18 +535,21 @@ def update_control(change):
         write_json(path("control.json"), control)
 
 
+def planner_batch_due(results):
+    if results:
+        # Results already queued when batching was introduced are due immediately.
+        return min(line["arrived"] + PLANNER_BATCH_S if "arrived" in line else 0 for line in results)
+    return None
+
+
 def add_inbox(entry):
     with control_lock():
-        try:
-            with open(path("inbox.jsonl")) as f:
-                last = max([json.loads(line).get("n", 0) for line in f if line.strip()], default=0)
-        except (OSError, ValueError):
-            last = 0
+        last = max((line["n"] for line in Loop.inbox()), default=0)
         counter = read_json(path("inbox.n"), 0)
         n = max(last, counter) + 1
         write_json(path("inbox.n"), n)
         with open(path("inbox.jsonl"), "a") as f:
-            f.write(json.dumps(dict(entry, n=n)) + "\n")
+            f.write(json.dumps(dict(entry, n=n, arrived=time.time())) + "\n")
 
 
 def launch_loop(argv, log):
@@ -728,6 +779,13 @@ def status(as_json):
     d = {"pid": daemon_pid(), "paused": bool(control.get("paused"))}
     if d["pid"]:
         d["cgroup"] = loop_cgroup(d["pid"])
+    try:
+        with control_lock():
+            inbox = Loop.inbox()
+    except (OSError, ValueError) as error:
+        sys.exit("dispatch: %s" % error)
+    results = [line for line in inbox if "forPlanner" in line]
+    due = planner_batch_due(results)
     answer = {
         "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),
@@ -736,7 +794,9 @@ def status(as_json):
         "held": {item: ("until released" if until >= FOREVER else time.strftime("%H:%M", time.localtime(until)))
                  for item, until in memory.get("hold", {}).items() if until > now},
         "stuck": [line[:240] for line in work["stuck"]],
-        "planner_inbox": len(Loop().inbox()),
+        "planner_inbox": len(inbox),
+        "planner_results": len(results),
+        "planner_batch_due": due,
         "events": events,
     }
     if as_json:
@@ -753,6 +813,16 @@ def status(as_json):
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
     print("stuck: %d   planner inbox: %d" % (len(answer["stuck"]), answer["planner_inbox"]))
+    due_text = "none"
+    if due is not None:
+        if due <= now:
+            due_text = "now"
+        else:
+            try:
+                due_text = time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(due))
+            except (OverflowError, OSError, ValueError):
+                due_text = f"Unix time {due}"
+    print("planner results: %d   batch due: %s" % (len(results), due_text))
     print("last events:")
     for line in answer["events"]:
         print("  " + json.dumps(line))
