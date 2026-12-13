@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// O13: @distinctUnionOfObjects.name drops duplicates; its order is recorded as given and sorted.
+// O13: @distinctUnionOfObjects.name drops duplicates; only the sorted contents and count are recorded (order is unspecified).
 import Foundation
 import ProbeKit
 
@@ -18,5 +18,4 @@ func probe_Foundation_KVC_o13_distinct_union_objects(_ r: Recorder) {
     r.record("is_array", v is NSArray)
     r.record("count", names?.count)
     r.record("sorted", names?.sorted())
-    r.record("as_given", names)
 }

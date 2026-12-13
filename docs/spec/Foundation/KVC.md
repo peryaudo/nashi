@@ -312,14 +312,21 @@ Probe names below are relative to `Foundation/KVC`.
   divisor. Empty input gives zero sum and nil average (`o11_sum_empty`, `o11_avg_empty`).
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
-- O13. `o13_union_objects` preserves "b", "a", "b", "c". `o13_distinct_union_objects` gives
-  an array in the order "b", "c", "a" on this run. O14. Despite O7, `o14_union_nil` returns
+- O13. `o13_union_objects` preserves "b", "a", "b", "c". `o13_distinct_union_objects` records
+  only count and sorted contents (order is unspecified). O14. Despite O7, `o14_union_nil` returns
   an array of count 2 for "a", nil, "c". Its contents were not recorded.
 - O15. `o15_union_arrays` flattens to "a", "b", "b", "c". `o15_distinct_union_arrays` gives
   an array and `o15_distinct_union_sets` a set, both with sorted strings "a", "b", "c".
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
   `o19_set_distinct_union` gives an NSSet with sorted strings "a", "b".
+- O20–O23, M4 (added). `o20_ordered_set_*` run distinct union, union, count, sum and max on an
+  NSOrderedSet; `o21_array_union_of_sets` runs `@distinctUnionOfSets` on an NSArray;
+  `o22_set_union_objects` and `o22_set_union_arrays` run those operators on an NSSet;
+  `o23_distinct_union_nil` and `o23_nested_union_nil` record nil leaves and empty lists in
+  distinct and nested unions. `m4_unknown_key_proxy` mutates a proxy for an unknown key with
+  both undefined-key overrides; `m4_indexed_getters_only` reads a proxy with only indexed getters.
+  Direct-ivar mutation without a setter is not probed (Swift cannot declare such an ivar).
 
 ### Validation and mutable proxies
 
