@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/Measurement/secure_replaced_class_own_decoder",
+  "records": [
+    {
+      "key": "archiverClassIsReplacement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacementSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "133c9772ff931a2af0a9bc69e10feff58c3ff46ab64f9b1161ef832e67bb4e2f"
+}

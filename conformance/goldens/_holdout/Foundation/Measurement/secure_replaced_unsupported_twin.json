@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/Measurement/secure_replaced_unsupported_twin",
+  "records": [
+    {
+      "key": "archiverClassIsReplacement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacementSupports",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "016f32582c085f7800c840e38674a9965f325cab4748036c748225f5b961937c"
+}

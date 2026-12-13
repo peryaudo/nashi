@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_app_string_subclass",
+  "records": [
+    {
+      "key": "string.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "string.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableString.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableString.archiverClass",
+      "kind": "value",
+      "value": "base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87ca9af1489f689f8a2776d9940fe7446bf7dc5934d61eaaf5cff108ca2fec0d"
+}

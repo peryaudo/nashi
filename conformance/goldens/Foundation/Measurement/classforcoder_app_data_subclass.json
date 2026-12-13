@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_app_data_subclass",
+  "records": [
+    {
+      "key": "data.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "data.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableData.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableData.archiverClass",
+      "kind": "value",
+      "value": "base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c58e2890455aa3ec82e56255fa632b714d0d89580a5c9639b3331a358ed0b1b1"
+}

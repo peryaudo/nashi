@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/Measurement/secure_replaced_class_unsupported",
+  "records": [
+    {
+      "key": "archiverClassIsReplacement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclassSupports",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacementSupports",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4866,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48c0a5c547e4d6665dbbb7561fd2649a23f3918ba3368aaa7b8a64ced902382a"
+}

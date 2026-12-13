@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_app_number_subclass",
+  "records": [
+    {
+      "key": "number.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "number.archiverClass",
+      "kind": "value",
+      "value": "base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5e6c8547ef57d5f5fbc3e9abf098f700f2f94db7c7c45993cc5a679a4ee37d6"
+}

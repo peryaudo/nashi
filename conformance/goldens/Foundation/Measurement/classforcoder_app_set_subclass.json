@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_app_set_subclass",
+  "records": [
+    {
+      "key": "set.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "set.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableSet.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableSet.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "countedSet.coderClass",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "countedSet.archiverClass",
+      "kind": "value",
+      "value": "own"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7976e099202d711d47d970abf135f8b46a41a5c71a2399bfb21b18c7276d2261"
+}

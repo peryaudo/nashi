@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_app_subclass_twin",
+  "records": [
+    {
+      "key": "countedSet.coderClass",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "countedSet.archiverClass",
+      "kind": "value",
+      "value": "own"
+    },
+    {
+      "key": "number.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "number.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableData.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableData.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableString.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "mutableString.archiverClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "set.coderClass",
+      "kind": "value",
+      "value": "base"
+    },
+    {
+      "key": "set.archiverClass",
+      "kind": "value",
+      "value": "base"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3dad35213e99a1a41faa5975879664bb6ef23d390bcc808f807f5607a15323d"
+}
