@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_nil_struct",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e4a856633766cef278db622d452c0863f6ce2067273239bdaadde97a3e77ca8"
+}

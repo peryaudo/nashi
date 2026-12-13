@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_init_explicit_defaults",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": ["$0=number:2", "$1=number:9", "$2=number:16", "__nsurlrequest_proto_prop_obj_0=number:1", "__nsurlrequest_proto_prop_obj_1=object:NSURL:NS.base,NS.relative", "__nsurlrequest_proto_prop_obj_10=number:0", "__nsurlrequest_proto_prop_obj_11=number:0", "__nsurlrequest_proto_prop_obj_12=number:0", "__nsurlrequest_proto_prop_obj_13=number:0", "__nsurlrequest_proto_prop_obj_14=number:0", "__nsurlrequest_proto_prop_obj_15=number:-1", "__nsurlrequest_proto_prop_obj_2=number:60", "__nsurlrequest_proto_prop_obj_3=number:0", "__nsurlrequest_proto_prop_obj_4=string:$null", "__nsurlrequest_proto_prop_obj_5=number:1", "__nsurlrequest_proto_prop_obj_6=number:4", "__nsurlrequest_proto_prop_obj_7=string:$null", "__nsurlrequest_proto_prop_obj_8=string:$null", "__nsurlrequest_proto_prop_obj_9=number:1", "__nsurlrequest_proto_props=string:$null", "allowOnlyPartitionedCookies=number:0", "allowPrivateAccessTokensForThirdParty=number:0", "allowedProtocolTypes=number:0", "allowsConstrainedNetworkAccess=number:0", "allowsExpensiveNetworkAccess=number:0", "allowsPersistentDNS=number:0", "allowsUCA=number:0", "assumesHTTP3Capable=number:0", "attribution=number:0", "blockTrackers=number:0", "boundInterfaceIdentifier=string:$null", "contentDispositionEncodingFallbackArray=string:$null", "cookiePartitionIdentifier=string:$null", "failInsecureLoadWithHTTPSDNSRecord=number:0", "ignoreHSTS=number:0", "isWebSearchContent=number:0", "knownTracker=number:0", "payloadTransmissionTimeout=number:0", "preventHSTSStorage=number:0", "privacyProxyFailClosed=number:0", "privacyProxyFailClosedForUnreachableHosts=number:0", "privacyProxyFailClosedForUnreachableNonMainHosts=number:0", "privacyProxyStrictFailClosed=number:0", "prohibitPrivacyProxy=number:0", "requiresDNSSECValidation=number:0", "requiresShortConnectionTimeout=number:0", "schemeWasUpgradedDueToDynamicHSTS=number:0", "startTimeoutTime=number:0", "trackerContext=string:$null", "unsafeAllowedInEarlyData=number:0", "useEnhancedPrivacyMode=number:0"]
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": ["$0=number:2", "$1=number:9", "$2=number:16", "__nsurlrequest_proto_prop_obj_0=number:1", "__nsurlrequest_proto_prop_obj_1=object:NSURL:NS.base,NS.relative", "__nsurlrequest_proto_prop_obj_10=number:0", "__nsurlrequest_proto_prop_obj_11=number:0", "__nsurlrequest_proto_prop_obj_12=number:0", "__nsurlrequest_proto_prop_obj_13=number:0", "__nsurlrequest_proto_prop_obj_14=number:0", "__nsurlrequest_proto_prop_obj_15=number:-1", "__nsurlrequest_proto_prop_obj_2=number:60", "__nsurlrequest_proto_prop_obj_3=number:0", "__nsurlrequest_proto_prop_obj_4=string:$null", "__nsurlrequest_proto_prop_obj_5=number:1", "__nsurlrequest_proto_prop_obj_6=number:4", "__nsurlrequest_proto_prop_obj_7=string:$null", "__nsurlrequest_proto_prop_obj_8=string:$null", "__nsurlrequest_proto_prop_obj_9=number:1", "__nsurlrequest_proto_props=string:$null", "allowOnlyPartitionedCookies=number:0", "allowPrivateAccessTokensForThirdParty=number:0", "allowedProtocolTypes=number:0", "allowsConstrainedNetworkAccess=number:0", "allowsExpensiveNetworkAccess=number:0", "allowsPersistentDNS=number:0", "allowsUCA=number:0", "assumesHTTP3Capable=number:0", "attribution=number:0", "blockTrackers=number:0", "boundInterfaceIdentifier=string:$null", "contentDispositionEncodingFallbackArray=string:$null", "cookiePartitionIdentifier=string:$null", "failInsecureLoadWithHTTPSDNSRecord=number:0", "ignoreHSTS=number:0", "isWebSearchContent=number:0", "knownTracker=number:0", "payloadTransmissionTimeout=number:0", "preventHSTSStorage=number:0", "privacyProxyFailClosed=number:0", "privacyProxyFailClosedForUnreachableHosts=number:0", "privacyProxyFailClosedForUnreachableNonMainHosts=number:0", "privacyProxyStrictFailClosed=number:0", "prohibitPrivacyProxy=number:0", "requiresDNSSECValidation=number:0", "requiresShortConnectionTimeout=number:0", "schemeWasUpgradedDueToDynamicHSTS=number:0", "startTimeoutTime=number:0", "trackerContext=string:$null", "unsafeAllowedInEarlyData=number:0", "useEnhancedPrivacyMode=number:0"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9f82567e91d8c2cf8ab0c3291a73d98fb309ee2c65af41553ca64b197e4b718"
+}

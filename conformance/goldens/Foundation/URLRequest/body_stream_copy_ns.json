@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_copy_ns",
+  "records": [
+    {
+      "key": "copyHasStream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyBody",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "bridgedHasStream",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "127dc2ccfd8f4d02898585e38dca5e2a9759b50d735cb43991e278d63cc14209"
+}

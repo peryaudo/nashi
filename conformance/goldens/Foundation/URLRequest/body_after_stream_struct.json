@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_after_stream_struct",
+  "records": [
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3562ef4cd00ef71668495066e8e8bb650cfabb23e7c019987759290671ea22"
+}
