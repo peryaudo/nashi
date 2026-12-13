@@ -159,15 +159,23 @@ It passes the literal as an `NSObject *` alongside `[literal class]` to a
 synchronous Swift callback. Once the walk finishes, the helper sends `copy`,
 repeats the callback for the result and checks identity before releasing it.
 
-The target run of BlockLiterals printed `checks: 17` with no failures. In all
-four callbacks Swift's `type(of:)` agreed with the class obtained in Objective-C
-before crossing the language boundary. The names of the
-global literal, capturing literal and copied capturing literal were distinct.
-Each name resolved back to its class through `NSClassFromString`. All four walks
-had `NSBlock` and `NSObject` as their only ancestors. Only the global literal
-was its own copy. The copied capturing literal had the same class name as the
-Swift block constructed as in N1. These checks leave the two original names
-unconstrained by the port's placeholder spellings.
+After walking each input as `AnyObject`, the callback also calls `object.copy()`
+in Swift and walks the result. The target run printed `checks: 27` with no
+failures. Swift and Objective-C agreed on the original classes and on the
+complete chains of their respective copies. The Swift copy left the source
+class unchanged in each callback.
+
+| Objective-C input to the callback | Swift copy identical to input | Class of the Swift copy on the target |
+|---|---|---|
+| File-scope literal | Yes | Global |
+| Objective-C copy of the file-scope literal | Yes | Global |
+| Capturing literal | No | Heap |
+| Objective-C copy of the capturing literal | Yes | Heap |
+
+The three distinct names resolved back to their classes through
+`NSClassFromString`. Each class had only `NSBlock` and `NSObject` as ancestors.
+The copied capturing literal had the same class name as the Swift block in
+the N1 construction. The two originals still need simulator names and chains.
 
 ### Native runtime checks
 

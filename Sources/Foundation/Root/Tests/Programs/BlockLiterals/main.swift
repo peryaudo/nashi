@@ -8,25 +8,39 @@ func check(_ holds: Bool, _ what: String) {
     if !holds { print("FAILED", what) }
 }
 
+func chain(_ object: AnyObject) -> [String] {
+    var current: AnyClass? = type(of: object)
+    var names: [String] = []
+    while let cls = current {
+        names.append(NSStringFromClass(cls))
+        current = (cls as! NSObject.Type).superclass()
+    }
+    return names
+}
+
 // Borrow each block as an object so Swift can inspect its dynamic type
 // without converting it to a closure.
 func inspect(_ capturing: Bool) -> [String] {
-    var names: [String] = []
+    var chains: [[String]] = []
+    var swiftCopies: [[String]] = []
     let same = FRInspectBlock(capturing) { cls, object in
         check(type(of: object) == cls, "Swift sees the original Objective-C class")
-        let name = NSStringFromClass(type(of: object))
-        check(NSClassFromString(name) == cls, "block class lookup by name")
-        names.append(name)
-        var ancestors: [String] = []
-        var current = type(of: object)
-        while let parent = current.superclass() {
-            ancestors.append(NSStringFromClass(parent))
-            current = parent as! NSObject.Type
-        }
-        check(ancestors == ["NSBlock", "NSObject"], "block superclass chain")
+        let names = chain(object)
+        check(NSClassFromString(names[0]) == cls, "block class lookup by name")
+        check(names.dropFirst() == ["NSBlock", "NSObject"], "block superclass chain")
+
+        // Only the original capturing literal must move to the heap (D6).
+        let onStack = capturing && chains.isEmpty
+        let copy = object.copy() as AnyObject
+        check((copy === object) == !onStack, "Swift copy identity")
+        check(type(of: object) == cls, "copy preserves the source class")
+        chains.append(names)
+        swiftCopies.append(chain(copy))
     }
     check(same == !capturing, "only the global literal is its own copy")
-    return names
+    check(chains.count == 2 && swiftCopies == [chains[1], chains[1]],
+          "Swift copy and copy of copy match the Objective-C copy chain")
+    return chains.map { $0[0] }
 }
 
 let global = inspect(false)

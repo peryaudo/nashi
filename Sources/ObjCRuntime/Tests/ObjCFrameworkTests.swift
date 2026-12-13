@@ -703,7 +703,7 @@ final class ObjectiveCModuleTests: FrameworkTestCase {
 
 final class FoundationRootTests: FrameworkTestCase {
     func testBlockClassesBeforeAndAfterCopy() throws {
-        try expectChecks(17, of: try frameworks().program("BlockLiterals", in: rootPrograms))
+        try expectChecks(27, of: try frameworks().program("BlockLiterals", in: rootPrograms))
     }
 
     /// Foundation supplies descriptions of both classes and instances. ObjectiveCModuleTests
