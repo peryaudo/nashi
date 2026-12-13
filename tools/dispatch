@@ -48,6 +48,7 @@ import signal
 import subprocess
 import sys
 import time
+from contextlib import contextmanager
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
@@ -222,8 +223,9 @@ class Loop:
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
             if ok:
-                kept = [line for line in self.inbox() if line.get("n", 0) > meta.get("inbox_upto", 0)]
-                self.write_inbox(kept)
+                with control_lock():
+                    kept = [line for line in self.inbox() if line.get("n", 0) > meta.get("inbox_upto", 0)]
+                    self.write_inbox(kept)
                 self.memory["planned_at"] = backlog_hash(committed_backlog())
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
@@ -462,19 +464,23 @@ def next_work():
     return work
 
 
-def update_control(change):
+@contextmanager
+def control_lock():
     os.makedirs(DISPATCH, exist_ok=True)
     with open(path("control.lock"), "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def update_control(change):
+    with control_lock():
         control = read_json(path("control.json"), {})
         change(control)
         write_json(path("control.json"), control)
 
 
 def add_inbox(entry):
-    os.makedirs(DISPATCH, exist_ok=True)
-    with open(path("control.lock"), "w") as lock:
-        fcntl.flock(lock, fcntl.LOCK_EX)
+    with control_lock():
         try:
             with open(path("inbox.jsonl")) as f:
                 last = max([json.loads(line).get("n", 0) for line in f if line.strip()], default=0)

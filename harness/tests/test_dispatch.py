@@ -10,6 +10,7 @@ scenario.json, the implementer committing a file in the item worktree), harness/
 tools/load and tools/nightly. An item then really runs from the backlog line to the commit on main.
 """
 import ctypes
+import fcntl
 import importlib.util
 import io
 import json
@@ -21,9 +22,11 @@ import sys
 import tempfile
 import time
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import contextmanager, redirect_stdout
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
+from threading import Event
 from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -959,6 +962,45 @@ fi
                          [(ITEM, "landed", result["reason"])])
         self.assertEqual(git(self.root, "show", "main:BACKLOG.md"), "# Backlog\n\n")
         self.assertEqual(git(self.root, "status", "--porcelain"), "")
+
+    def test_plan_during_planner_inbox_rewrite_survives(self):
+        for request in ("first", "second", "pending"):
+            self.dispatcher.add_inbox({"request": request})
+        planner = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
+        write(planner / "exit", "0")
+        write(planner / "out", "done")
+        meta = {"flow": self.dispatcher.PLANNER, "exit_file": True, "inbox_upto": 2}
+        run = {"dir": planner, "meta": meta, "result": None}
+        snapshot_ready = Event()
+        resume = Event()
+        read = self.loop.inbox
+        flock = fcntl.flock
+
+        def pause_after_read():
+            snapshot = read()
+            snapshot_ready.set()
+            self.assertTrue(resume.wait(5), "plan neither finished nor reached the lock")
+            return snapshot
+
+        def plan_lock(file, operation):
+            # An unlocked append must finish before the rewrite. A blocked one needs the rewrite to proceed.
+            try:
+                flock(file, operation | fcntl.LOCK_NB)
+            except BlockingIOError:
+                resume.set()
+                flock(file, operation)
+
+        with ThreadPoolExecutor(max_workers=1) as pool, patch.object(self.loop, "inbox", pause_after_read):
+            recording = pool.submit(self.loop.record, self.dispatcher.PLANNER, run)
+            self.assertTrue(snapshot_ready.wait(5), "planner did not read the inbox")
+            try:
+                with patch.object(fcntl, "flock", plan_lock), patch.object(sys, "argv", ["dispatch", "plan", "new"]), \
+                        redirect_stdout(io.StringIO()):
+                    self.assertEqual(self.dispatcher.main(), 0)
+            finally:
+                resume.set()
+            self.assertTrue(recording.result(timeout=5))
+        self.assertEqual(self.loop.inbox(), [{"n": 3, "request": "pending"}, {"n": 4, "request": "new"}])
 
     def test_landed_run_is_retired_on_the_tick_after_a_refusal(self):
         result = self.flow("fix", ARGS)
