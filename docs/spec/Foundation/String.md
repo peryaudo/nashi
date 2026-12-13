@@ -660,6 +660,13 @@ split the text
   directions. The inverse gives nil with upper bound 4. With upper bound 6
   it matches 4..<5 forwards and 5..<6 backwards, regardless of the lower
   bound. Offsets are base-relative UTF-16.
+- A slice whose lower bound is the trailing surrogate of a supplementary scalar, with the
+  upper bound inside a following regional-indicator grapheme (inside either indicator's
+  surrogate pair or between the two), with and without a letter before the grapheme.
+  An explicit scalar set and its inverse are searched anchored, forwards and backwards:
+  `rangeOfCharacter_surrogate_start_regional_indicator`. The answer is open until the
+  golden records it. The vendored swift-foundation slices before matching scalars
+  (`StringProtocol+Essentials.swift`); Nashi adjusts the UTF-16 bounds before searching.
 
 `lengthOfBytes(using: .nonLossyASCII)`
 - All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
@@ -1048,6 +1055,14 @@ Conversion with a supplementary combining mark between two marks
   `String` and `Substring` (`data_lossy_composed_then_musical_mark_isoLatin1`,
   `data_lossy_composed_then_musical_mark_windows1252` and
   `data_lossy_composed_then_musical_mark_macRoman`).
+
+Shift JIS `data(using:allowLossyConversion:)` of half-width katakana with a combining mark
+- `data_shift_jis_strict_halfwidth_mark_receivers` and
+  `data_shift_jis_lossy_halfwidth_mark_receivers` convert U+FF76 U+3099, alone and before
+  U+1F600, and U+FF8A U+309A before U+20BB7, on `String`, `Substring` and both generic
+  `StringProtocol` calls. The bytes are open until the goldens record them. The vendored
+  swift-foundation passes the protocol overload for this encoding to `NSString`
+  (`StringProtocol+Essentials.swift`).
 
 `rangeOfCharacter(from:options:range:)` from a trailing surrogate into a ZWJ grapheme
 - From the trailing surrogate of the first grapheme to either side of the
