@@ -311,6 +311,15 @@ Probe names below are relative to `Foundation/KVC`.
   record true for all five cases. Nashi inherits the default class property and excludes the
   ivars of its two string storage classes from direct KVC lookup. Subclass ivars remain
   eligible under G4 and T2.
+- G15, G4, T2 (string subclasses). `g15_subclass_ivar_string` and
+  `g15_subclass_ivar_mutable_string` build a subclass of NSString and NSMutableString with an
+  integer ivar and no accessor (`_n`, `m`). Each records the class property, the value
+  `value(forKey:)` reads, the ivar after `setValue(_:forKey:)` and any key that reaches the
+  undefined-key hooks.
+- T2, T3 (read-only `length`). `t3_read_only_length_string` and
+  `t3_read_only_length_mutable_string` assign a number to `length` on one built-in string
+  instance whose class has a recoverable `setValue(_:forUndefinedKey:)` hook. Each records
+  the keys the hook receives and the length before and after.
 
 ### Setters, undefined keys and batch operations
 
@@ -719,11 +728,6 @@ geometry types were out of scope and 16 crashed in setup at
 `imp_implementationWithBlock`.
 
 ## Not probed
-
-- G15, G4, T2. Check direct KVC on an accessorless ivar added by an NSString or
-  NSMutableString subclass while the class property is true. Check an attempted
-  assignment to the read-only `length` on the built-in string classes with a
-  recoverable undefined-key hook. The G15 goldens read only the class property.
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing

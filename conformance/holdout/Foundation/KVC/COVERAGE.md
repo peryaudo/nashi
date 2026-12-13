@@ -18,3 +18,5 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 ## String classes
 
 - `g15_access_ivars_string_other`: `g15_access_ivars_string` and `g15_access_ivars_mutable_string`, which record the same class property on the runtime classes of strings made from other inputs.
+- `g15_subclass_ivar_mutable_string_other`: `g15_subclass_ivar_mutable_string` and `g15_subclass_ivar_string`, with a floating-point ivar under another name.
+- `t3_read_only_length_mutable_string_other`: `t3_read_only_length_mutable_string` and `t3_read_only_length_string`, with a string made another way and another number.
