@@ -515,7 +515,7 @@ symbol. It is not one: the oracle compiler refuses the conformance (see "Conform
 simulator is right over the documentation. It has no `api-docs` entry and no compile probe, since
 a probe that requires it does not build and so can have no golden. What the simulator does
 instead has a probe of its own, `unitconverterlinear_sendable_overload`.
-So of the 70 symbols the backlog entry counts, 69 have a compile probe and behavior probes, and
+So of the 70 symbols the backlog entry counts, 69 have a compile probe, and
 one, the refused conformance, can have no compile probe. What is observed of it has goldens:
 `unitconverterlinear_sendable_overload`, `unitconverterlinear_sendable_convert`,
 `unitconverterlinear_sendable_task` and `unitconverterlinear_sendable_two_tasks`.
