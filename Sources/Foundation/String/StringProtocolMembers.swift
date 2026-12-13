@@ -125,6 +125,7 @@ extension StringProtocol {
             range.length -= 1
         }
         var splitStart: Int?
+        var splitStarter: Int?
         if range.location > 0 {
             let start = nashiIndex(range.location)
             if isLowSurrogate(UInt32(units[start])),
@@ -133,20 +134,22 @@ extension StringProtocol {
                 // alone for membership, but a match still starts at the scalar boundary.
                 let base = Substring(self).base
                 let pairEnd = units.index(after: start)
+                let scalarEnd = end.samePosition(in: base.unicodeScalars) ?? base.utf16.index(after: end)
                 if !aSet.usesSupplementaryScalarSearch,
                    pairEnd.samePosition(in: base) != nil, end > pairEnd,
-                   let endScalar = end.samePosition(in: base.unicodeScalars), endScalar < base.endIndex,
-                   endScalar.samePosition(in: base) == nil {
-                    var starter = base.unicodeScalars.index(before: endScalar)
+                   scalarEnd.samePosition(in: base.unicodeScalars) != nil {
+                    var starter = base.unicodeScalars.index(before: scalarEnd)
                     while starter > pairEnd, starter.samePosition(in: base) == nil {
                         base.unicodeScalars.formIndex(before: &starter)
                     }
                     let graphemeEnd = base.index(after: starter)
-                    if base.unicodeScalars[starter].value <= 0xFFFF,
-                       base.unicodeScalars[base.unicodeScalars.index(after: starter)..<graphemeEnd]
+                    let afterStarter = base.unicodeScalars.index(after: starter)
+                    if afterStarter < graphemeEnd, end < graphemeEnd,
+                       base.unicodeScalars[afterStarter..<graphemeEnd]
                            .allSatisfy({ isMark($0.value) || $0.value == 0x200D
                                || $0.properties.isEmojiModifier || $0.properties.isEmoji }) {
                         splitStart = range.location
+                        splitStarter = nashiOffset(starter)
                     }
                 }
                 if splitStart == nil {
@@ -155,7 +158,7 @@ extension StringProtocol {
                 }
             }
         }
-        let found = nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range)
+        let found = nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range, splitStarter: splitStarter)
         if let splitStart, found.location == splitStart {
             return nashiIndexes((splitStart - 1)..<(splitStart + found.length))
         }
@@ -344,7 +347,12 @@ extension StringProtocol {
         var found: [(range: Range<Int>, text: [UInt16])] = []
         if options.contains(.regularExpression) {
             // Regex replacement uses only anchoring and case insensitivity (String memo X24).
-            for match in expressionMatches(wanted, in: units, range: range, options, first: false) {
+            var end = range.upperBound
+            if !range.isEmpty, end < units.count, isHighSurrogate(UInt32(units[end - 1])),
+               isLowSurrogate(UInt32(units[end])) {
+                end += 1
+            }
+            for match in expressionMatches(wanted, in: units, range: range.lowerBound..<end, options, first: false) {
                 found.append((match[0]!, expandTemplate(inserted, match: match, in: units)))
             }
         } else {

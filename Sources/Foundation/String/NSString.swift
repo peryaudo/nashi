@@ -276,6 +276,11 @@ extension NSString {
 
     @discardableResult
     public func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions = [], range rangeOfReceiverToSearch: NSRange) -> NSRange {
+        rangeOfCharacter(from: searchSet, options: mask, range: rangeOfReceiverToSearch, splitStarter: nil)
+    }
+
+    func rangeOfCharacter(from searchSet: CharacterSet, options mask: NSString.CompareOptions,
+                          range rangeOfReceiverToSearch: NSRange, splitStarter: Int?) -> NSRange {
         let all = units
         let range = checkedRange(rangeOfReceiverToSearch, in: all.count, "NSString.rangeOfCharacter(from:options:range:)")
         let units = Array(all[range])
@@ -284,8 +289,10 @@ extension NSString {
         while backwards ? index > 0 : index < units.count {
             let current = backwards ? scalar(in: units, before: index) : scalar(in: units, at: index)
             let start = backwards ? index - current.count : index
-            if searchSet.holds(current.value) {
-                return NSRange(location: range.lowerBound + start, length: current.count)
+            let location = range.lowerBound + start
+            let member = location == splitStarter && current.count == 2 ? UInt32(units[start + 1]) : current.value
+            if searchSet.holds(member) {
+                return NSRange(location: location, length: current.count)
             }
             if anchored {
                 break

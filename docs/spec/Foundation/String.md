@@ -1439,6 +1439,10 @@ With the Japanese starter and voicing conversion change and all four new
 combination goldens, `make conform FILTER=Foundation/String` exited 0 and
 reported **1053/1053 PASS** on the Nashi target.
 
+With the mixed character-set and regex replacement bounds changes,
+`make conform FILTER=Foundation/String` exited 0 and reported
+**1058/1058 PASS** on the Nashi target.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
@@ -1849,39 +1853,6 @@ assumes least, and the probe that would settle it:
   in [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
   The jamo rule starts with a leading consonant. The separate rule that joins a
   composable character of class zero requires a non-base character.
-- Japanese voicing follow-up. For Shift JIS and Japanese EUC, check an
-  encodable hiragana base with a composable voiced mark and a second
-  identical or semivoiced mark. Also check several voicing marks immediately
-  after a supplementary scalar, including a slice that begins at the first
-  mark. Nashi attempts canonical composition of the base and first mark,
-  rejects extra voicing marks after a successful composition, and emits one
-  replacement for a run after an unencodable base in addition to the
-  replacements for its UTF-16 units.
-  Probe `data_japanese_hiragana_voicing_runs` compares hiragana bases that compose with
-  one mark, with both, into a kana outside JIS X 0208, or with neither, and two
-  supplementary bases, over repeated and mixed runs, in slices from the base and from
-  the first mark.
-- Japanese EUC slices. [initData] does not say how a `Data` slice that cuts a two-byte
-  sequence reads, nor how pairs with a trail byte outside A1 to FE (E15) read next to
-  half-width kana. `euc_jp_decode_slices_alternate_trails` decodes every nonempty slice
-  of such a sequence, so that reading pairs from the slice's start and reading them as in
-  the whole buffer give different records. Nashi reads left to right from the slice's
-  start by the E15 tables, not by the ICU converter that upstream uses.
-- Mixed sets and supplementary graphemes. [rangeChar] does not say what
-  `rangeOfCharacter` finds when the lower bound splits a surrogate pair and the upper
-  bound is inside a grapheme that starts with a supplementary scalar, for sets that mix
-  that starter, the lower scalar and BMP scalars. Probe:
-  `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets` (combining marks,
-  a ZWJ sequence and a flag; listed and inverted sets; both directions, anchored or not).
-- Split supplementary marks. [range] and [replOcc] do not say whether search and
-  replacement agree on `\b` and `\B` when a bound splits the pair of an adjacent
-  supplementary combining mark. Probe:
-  `range_regex_replacing_word_boundary_split_supplementary_mark` (two marks and an emoji
-  control, nil and en_US locales, anchored or not).
-- Digit scripts before folds. [cmp] does not say how Arabic-Indic, ASCII and
-  full-width digit runs of equal value order when dotted I or a folding expansion and a
-  second run follow. Probe: `compare_locale_numeric_digit_scripts_fold_slices` (nil,
-  tr_TR and ar_EG, with and without `forcedOrdering`).
 - E6 and E19 follow-up. The ISO Latin 1 run under “Ended the process”
   did not establish which combining sequences convert successfully. Check
   `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and
@@ -1914,6 +1885,46 @@ assumes least, and the probe that would settle it:
   for `foo` in `ﬃ` with `caseInsensitive`, with and without `literal`.
 
 Oracle results for the target:
+
+- Japanese voicing runs. In `data_japanese_hiragana_voicing_runs`, a single
+  voiced mark on hiragana ka or ha writes the composed kana in Shift JIS and
+  Japanese EUC. When a first mark composes to an encodable kana, the tested
+  additional marks give nil even with lossy conversion. The tested Shift JIS
+  runs on hiragana a write one question mark in lossy mode. The two
+  supplementary starters write three question marks for the starter and mark
+  run together, before the ASCII suffix.
+- Japanese EUC slices. `euc_jp_decode_slices_alternate_trails` records each
+  nonempty slice of a byte sequence containing alternate trails and half-width
+  kana. The first four bytes decode to U+FF71 and U+3042. Its first three bytes
+  give nil. Nashi reads pairs from the slice's start using the E15 tables.
+- Mixed sets and supplementary graphemes.
+  `rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets` splits
+  the lower pair and ends within a supplementary-starting grapheme. Across
+  the sampled mark, ZWJ and flag graphemes, an explicit supplementary-only
+  set can match the whole lower pair. The sampled sets that mix BMP and
+  supplementary members do not match the lower pair, while their inverses
+  can return the pair's whole range. For the mixed set that includes the
+  supplementary starter but omits the lower pair, the starter does not
+  match either. The inverse can match the starter across both UTF-16 units.
+  An included BMP combining mark or joiner can still match.
+- Split supplementary marks.
+  `range_regex_replacing_word_boundary_split_supplementary_mark` records
+  replacement through the entire scalar for an upper bound inside its pair.
+  Before either tested combining mark, the recorded replacement matches
+  `AB\B` and `AB.\b`. Before the emoji it matches `AB\b` and `AB.\B`.
+  With the upper bound before the scalar, only `AB\b` replaces for all
+  three inputs. With a lower bound splitting the pair, a replacement starting
+  at the trailing surrogate can leave U+FFFD on each side of the opening bracket.
+  For the split-upper tremolo with no locale, the four search patterns
+  return nil. With en_US, the two patterns that produce replacements
+  also return search ranges.
+- Digit scripts before folds. In
+  `compare_locale_numeric_digit_scripts_fold_slices`, the sampled equal-valued
+  digit runs without a following fold compare equal without forced ordering in
+  all three locales. Without a locale the sampled dotted-I and sharp-S pairs
+  with equal numeric runs also compare equal, while a greater second run
+  orders after its counterpart. The sampled sharp-S pairs with equal runs
+  order after their counterparts in both tr_TR and ar_EG.
 
 - X2. Nashi counts non-lossy ASCII bytes using the UTF-16 escape widths in
   `__CFStringEncodeByteStream` in swift-corelibs-foundation's
@@ -2216,6 +2227,21 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
+
+- Does `rangeOfCharacter(from:options:range:)` agree with the scalar-view
+  search in swift-foundation's `String+Comparison.swift` when a nonzero-origin
+  slice starts the search inside a pair and ends inside a following
+  supplementary ideograph with a variation selector? Use `.letters`, its
+  inverse, and a mixed explicit set, with backwards anchoring.
+- Does lossy Japanese EUC encoding of a slice starting with spacing
+  U+309B followed by combining U+3099 and an ASCII suffix match the ICU
+  path in swift-foundation's `StringProtocol+Essentials.swift`? Compare
+  concrete and protocol calls in strict and lossy modes.
+- For a slice containing equal-valued supplementary decimal digits followed
+  by a dotted-I expansion and a second digit run, how does comparison order
+  change with `caseInsensitive`, `numeric`, and `forcedOrdering` in tr_TR?
+  Nashi's locale path uses a collator alongside the folds, while the
+  unlocalized path uses swift-foundation's element comparison.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
