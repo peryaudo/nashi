@@ -43,6 +43,7 @@ final class NumberFormat {
             set(UNUM_MAX_INTEGER_DIGITS, 42)
         }
         if usesPattern {
+            configureDigits(settings.beforePattern)
             if let positive = settings.positive { apply(positive) }
             if let negative = settings.negative, let positivePattern { apply(positivePattern + ";" + negative) }
             // CFNumberFormatterCreate and CFNumberFormatterSetFormat move
@@ -91,7 +92,12 @@ final class NumberFormat {
         } else {
             set(UNUM_FORMAT_WIDTH, 0)
         }
-        if settings[UNUM_GROUPING_USED] == 1 && swift_unum_getAttribute(handle, UNUM_GROUPING_SIZE) == 0 {
+        configureDigits(settings.attributes)
+    }
+
+    private func configureDigits(_ attributes: [Int: Int]) {
+        guard !attributes.isEmpty else { return }
+        if attributes[Int(UNUM_GROUPING_USED.rawValue)] == 1 && swift_unum_getAttribute(handle, UNUM_GROUPING_SIZE) == 0 {
             set(UNUM_GROUPING_SIZE, 3)
         }
         for key in [UNUM_GROUPING_USED, UNUM_GROUPING_SIZE, UNUM_SECONDARY_GROUPING_SIZE,
@@ -99,7 +105,7 @@ final class NumberFormat {
                     UNUM_MIN_INTEGER_DIGITS, UNUM_MAX_INTEGER_DIGITS, UNUM_MIN_FRACTION_DIGITS,
                     UNUM_MAX_FRACTION_DIGITS, UNUM_MIN_SIGNIFICANT_DIGITS, UNUM_MAX_SIGNIFICANT_DIGITS,
                     UNUM_SIGNIFICANT_DIGITS_USED] {
-            if let value = settings[key], value >= 0 { set(key, value) }
+            if let value = attributes[Int(key.rawValue)], value >= 0 { set(key, value) }
         }
     }
 
@@ -181,8 +187,16 @@ final class NumberFormat {
     func string(_ number: NSNumber) -> String? {
         guard !usesPattern || validRounding else { return nil }
         var value = number.doubleValue
+        if usesPattern, value.isNaN { return symbol(UNUM_NAN_SYMBOL) }
         if usesPattern, value == 0, let zero = settings.zeroSymbol { return zero }
         let factor = outputScale
+        if factor == 1, let decimal = number as? NSDecimalNumber {
+            switch settings.style {
+            case .currency, .currencyISOCode, .currencyAccounting, .currencyPlural:
+                return formatDecimal(decimal.stringValue)
+            default: break
+            }
+        }
         switch number.contents {
         case .integer(let n):
             // Integer inputs stay integral after scaling, including NSNumber's
@@ -190,8 +204,7 @@ final class NumberFormat {
             let scaled = factor == 1 ? n : NSNumber(value: value * factor).int64Value
             return read { swift_unum_formatInt64(handle, scaled, $0, $1, nil, &$2) }
         case .unsigned(let n) where factor == 1:
-            let digits = String(n)
-            return read { swift_unum_formatDecimal(handle, digits, Int32(digits.utf8.count), $0, $1, nil, &$2) }
+            return formatDecimal(String(n))
         case .float:
             value = Double(Float(value * factor))
         default:
@@ -201,6 +214,10 @@ final class NumberFormat {
             return value.sign == .minus ? settings.negativeInfinitySymbol : settings.positiveInfinitySymbol
         }
         return read { swift_unum_formatDouble(handle, value, $0, $1, nil, &$2) }
+    }
+
+    private func formatDecimal(_ digits: String) -> String? {
+        read { swift_unum_formatDecimal(handle, digits, Int32(digits.utf8.count), $0, $1, nil, &$2) }
     }
 
     func parse(_ input: [UInt16], entire: Bool) -> (NSNumber, Int)? {

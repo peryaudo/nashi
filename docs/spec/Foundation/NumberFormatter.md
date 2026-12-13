@@ -871,6 +871,24 @@ The names below use the abbreviations in the public probe index above.
   secure-coding setting before decoding, contrary to the general restriction
   in NSCoding.md D28. `coding_secure_coding_required` throws.
 
+## Combined settings
+
+- In `combo_positiveFormat_digits_then_set`, setting a minimum of four
+  fraction digits before the pattern `0.#` leaves the minimum getter at
+  four and the maximum at one. The text for 2.55 in fr_FR is "2,6".
+  In `combo_positiveFormat_set_then_digits_changed`, changing the maximum
+  to four and disabling grouping after assigning `#,##0.00` leaves that
+  pattern visible but writes "1234.5679". In
+  `combo_negativeFormat_set_then_digits_changed` a later minimum of
+  three produces "<4.500>" without changing the negative pattern getter.
+- `combo_string_from_decimal_number_currency` writes
+  "$12,345,678,901,234,567,890.13" for the decimal input
+  12345678901234567890.126, "-$0.00" for -0.005 and "$0.99" for 0.994.
+  `combo_string_for_decimal_percent_currency` accepts Swift Decimal
+  values for percent and currency, returning "12%" and "$1,234.50".
+  `combo_notANumberSymbol_currency_percent` returns the custom NaN
+  text alone in both styles.
+
 ## Core Foundation scaling and decimal parsing
 
 The target uses Apple's open-source
@@ -911,6 +929,16 @@ for details beyond the observations above.
   and the digit defaults recorded for those three styles.
 
 ## Not probed on the target
+
+- Compare the same large fractional NSDecimalNumber across decimal,
+  currency, accounting, ISO and plural currency styles, with and without
+  a multiplier. The target passes the exact digits to ICU for unscaled
+  currencies and uses floating conversion for other styles and scaling.
+- To test the scope of pattern precedence, set grouping size, significant
+  digits and a minimum integer count before a positive pattern, then
+  repeat in reverse order and after clearing the pattern. The target
+  applies digit and grouping overrides in order relative to that pattern.
+  Repeat after copying and after an archive round trip.
 
 - No public probe records a direct Swift assignment of an unnamed style
   after percent. `style_init_raw_value_unknown` checks construction of 7

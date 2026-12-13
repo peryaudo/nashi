@@ -41,7 +41,18 @@ struct NumberSettings {
     var padding = NumberFormatter.PadPosition.beforePrefix.rawValue
     var style: NumberFormatter.Style { NumberFormatter.Style(rawValue: styleValue)! }
     var context: Formatter.Context { Formatter.Context(rawValue: contextValue)! }
-    var positive, negative, zeroSymbol: String?
+    var positive: String? {
+        didSet {
+            if positive == nil {
+                attributes.merge(beforePattern) { current, _ in current }
+                beforePattern.removeAll()
+            } else {
+                beforePattern.merge(attributes) { _, current in current }
+                attributes.removeAll()
+            }
+        }
+    }
+    var negative, zeroSymbol: String?
     var positiveInfinitySymbol = "+∞"
     var negativeInfinitySymbol = "-∞"
     var nilSymbol = ""
@@ -53,10 +64,15 @@ struct NumberSettings {
     var symbols: [Int: String] = [:]
     var texts: [Int: String] = [:]
     fileprivate(set) var attributes: [Int: Int] = [:]
+    // An earlier limit still reads back even when the pattern replaces it for output.
+    fileprivate(set) var beforePattern: [Int: Int] = [:]
 
     subscript(_ key: UNumberFormatAttribute) -> Int? {
-        get { attributes[Int(key.rawValue)] }
-        set { attributes[Int(key.rawValue)] = newValue }
+        get { attributes[Int(key.rawValue)] ?? beforePattern[Int(key.rawValue)] }
+        set {
+            beforePattern[Int(key.rawValue)] = nil
+            attributes[Int(key.rawValue)] = newValue
+        }
     }
 
     mutating func set(_ key: UNumberFormatAttribute, _ value: Int) {
@@ -101,6 +117,7 @@ extension NumberFormatState {
         coder.encode(settings.symbols, forKey: "symbols")
         coder.encode(settings.texts, forKey: "texts")
         coder.encode(settings.attributes, forKey: "attributes")
+        coder.encode(settings.beforePattern, forKey: "beforePattern")
         coder.encode(attributes, forKey: "textAttributes")
     }
 
@@ -140,6 +157,10 @@ extension NumberFormatState {
         settings.symbols = symbols
         settings.texts = texts
         settings.attributes = limits
+        if coder.containsValue(forKey: "beforePattern") {
+            guard let earlier = coder.decodeObject(forKey: "beforePattern") as? [Int: Int] else { return nil }
+            settings.beforePattern = earlier
+        }
         attributes = textAttributes
         guard coder.error == nil else { return nil }
     }

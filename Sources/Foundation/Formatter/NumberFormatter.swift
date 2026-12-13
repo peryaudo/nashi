@@ -83,8 +83,9 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
 
     open override func string(for obj: Any?) -> String? {
         guard let obj else { return nilSymbol }
-        guard let number = obj as? NSNumber else { return nil }
-        return string(from: number)
+        if let number = obj as? NSNumber { return string(from: number) }
+        if let decimal = obj as? Decimal { return string(from: NSDecimalNumber(string: decimal.description)) }
+        return nil
     }
 
     open func string(from number: NSNumber) -> String? {
