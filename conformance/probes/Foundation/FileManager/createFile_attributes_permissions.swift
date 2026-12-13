@@ -74,6 +74,7 @@ private func exact(_ date: Date?) -> Int? { date.map { Int($0.timeIntervalSince1
 func probe_Foundation_FileManager_createFile_attributes_permissions(_ r: Recorder) {
     let s = Sandbox("createFile_attributes_permissions")
     defer { s.cleanup() }
+    let old = umask(0o022); defer { _ = umask(old) }
     _ = fm.createFile(atPath: s.p("a"), contents: nil, attributes: [.posixPermissions: 0o600])
     _ = fm.createFile(atPath: s.p("b"), contents: nil, attributes: nil)
     r.record("given600", perms(s, "a"))

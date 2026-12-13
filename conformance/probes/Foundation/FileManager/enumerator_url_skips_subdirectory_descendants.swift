@@ -84,7 +84,8 @@ func probe_Foundation_FileManager_enumerator_url_skips_subdirectory_descendants(
         post.append(en?.isEnumeratingDirectoryPostOrder ?? false)
         levels.append(en?.level ?? -1)
     }
-    r.record("sequence", seq)
-    r.record("postOrder", post)
-    r.record("levels", levels)
+    let order = seq.indices.sorted { seq[$0] < seq[$1] }
+    r.record("sequence", order.map { seq[$0] })
+    r.record("postOrder", order.map { post[$0] })
+    r.record("levels", order.map { levels[$0] })
 }

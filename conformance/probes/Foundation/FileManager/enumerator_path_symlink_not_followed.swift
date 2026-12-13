@@ -74,7 +74,7 @@ private func exact(_ date: Date?) -> Int? { date.map { Int($0.timeIntervalSince1
 func probe_Foundation_FileManager_enumerator_path_symlink_not_followed(_ r: Recorder) {
     let s = Sandbox("enumerator_path_symlink_not_followed")
     defer { s.cleanup() }
-    s.write("t/d/a", "x"); s.link("t/l", "d")
+    s.mkdir("t/d"); s.write("t/d/a", "x"); s.link("t/l", "d")
     guard let en = fm.enumerator(atPath: s.p("t")) else { r.record("nil", true); return }
     var seq: [String] = []
     while let item = en.nextObject() as? String { seq.append(item) }

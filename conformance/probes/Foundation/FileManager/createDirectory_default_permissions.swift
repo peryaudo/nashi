@@ -74,6 +74,7 @@ private func exact(_ date: Date?) -> Int? { date.map { Int($0.timeIntervalSince1
 func probe_Foundation_FileManager_createDirectory_default_permissions(_ r: Recorder) {
     let s = Sandbox("createDirectory_default_permissions")
     defer { s.cleanup() }
+    let old = umask(0o022); defer { _ = umask(old) }
     try? fm.createDirectory(atPath: s.p("d"), withIntermediateDirectories: false, attributes: nil)
     r.record("dir", perms(s, "d"))
 }
