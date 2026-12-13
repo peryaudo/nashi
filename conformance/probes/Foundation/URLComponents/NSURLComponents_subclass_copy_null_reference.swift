@@ -5,7 +5,7 @@ import ProbeKit
 func probe_Foundation_URLComponents_NSURLComponents_subclass_copy_null_reference(_ r: Recorder) {
     final class Sub: NSURLComponents {}
     let s = Sub()
-    let copied = s.copy(with: nil) as AnyObject
-    r.record("copyIsNullReference", unsafeBitCast(copied, to: UInt.self) == 0)
+    let copied: Any = s.copy(with: nil)
+    r.record("copyCastsToComponents", (copied as? NSURLComponents) != nil)
     withExtendedLifetime((s, copied)) {}
 }
