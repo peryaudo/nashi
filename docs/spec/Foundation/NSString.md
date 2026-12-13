@@ -348,10 +348,13 @@ ask for are held as the oracle recorded them and not taken from the standard lib
 
 - `Sources/Foundation/String/NSStringAdditions.swift` (ADR-0142): `NSRange.init(_:in:)` and
   `NSString.localizedStringWithFormat(_:_:)`, both without a selector. Range conversion uses
-  the target's UTF-16 offsets. Localized formatting uses the shared string formatter with the
-  current locale. The entries of the class
-  `NSString`, of `NSRange` and of `_NSRange` moved from `Foundation/Bridge` to this area by the
-  same ADR; their declarations stay where the list above places them.
+  the target's UTF-16 offsets, including offsets relative to a slice (H4) and an endpoint
+  inside a surrogate pair (H5). Localized formatting uses the shared string formatter with
+  the current locale (H19) and constructs the result through the receiving class (H10).
+- The API index assigns `NSString`, `NSRange` and `_NSRange` to this area. Their compile
+  probes are `compile_class_NSString`, `compile_typealias_NSRange` and
+  `compile_struct__NSRange`, respectively. The two added members are covered by
+  `compile_range_init_region_in` and `compile_localizedStringWithFormat`.
 
 ## Documented behavior
 
