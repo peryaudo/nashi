@@ -503,6 +503,9 @@ for (name, bytes, expected) in [
     ("ISO-8859-3", [0xA1], "Ħ"), ("latin3", [0xA1], "Ħ"), ("ISO-8859-15", [0xA4], "€"),
     ("ISO-8859-12", [0x41], "A"), ("ISO-8859-16", [0xA4], "€"),
     ("windows-1252", [0x80], "€"), ("cp1251", [0xDF], "Я"), ("Shift_JIS", [0x82, 0xA0], "あ"),
+    ("cp1250", [0x80], "€"), ("windows-1251", [0x80], "Ђ"), ("windows-1253", [0x80], "€"),
+    ("windows-1254", [0x80], "€"), ("TIS-620", [0xA1], "ก"), ("windows-1257", [0x81], "\u{81}"),
+    ("windows-1258", [0x80], "€"),
     ("EUC-JP", [0xA4, 0xA2], "あ"), ("cp1252", [0x80], "€"),
     ("ISO-2022-JP", [0x1B, 0x24, 0x42, 0x24, 0x22, 0x1B, 0x28, 0x42], "あ"),
 ] as [(String, [UInt8], String)] {
@@ -518,6 +521,8 @@ for prefix in ["", "a"] {
     expect(read(document) as? String, prefix + String(repeating: "あ", count: 2500), "split multibyte text")
 }
 for (name, byte) in [("Shift_JIS", 0x82), ("ISO-8859-3", 0xA5), ("ISO-8859-12", 0xA1),
+                     ("cp1250", 0x81), ("windows-1251", 0x98), ("cp1253", 0xAA),
+                     ("windows-1254", 0x81), ("windows-1258", 0x81), ("TIS-620", 0xDB),
                      ("windows-1252", 0x81), ("cp1252", 0x8D), ("windows-1252", 0x8F),
                      ("windows-1252", 0x90), ("windows-1252", 0x9D)] as [(String, UInt8)] {
     var format = Format.binary

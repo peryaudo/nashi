@@ -986,6 +986,56 @@ the raw values recorded by the simulator.
   (`n18_infinities_double`, `n18_infinities_mixed`). The NaN pairs share
   one double with bits 7ff8000000000000, including when the second double
   has payload 1 (`n18_nans_double`, `n18_nans_mixed`, `n18_nan_payload`).
+- N22 (R10, S16, N16). The 79 public `n22_*` probes read XML with a declared
+  encoding. Each success reports XML and the Unicode scalar below. Each failure
+  throws NSCocoaErrorDomain 3840 and leaves the format at binary. These probes
+  do not record the debug description. The table uses hexadecimal. Append the
+  input suffix to the probe prefix, as in `n22_windows1253_aa`. A dash means
+  the probes have no example of that outcome.
+
+  | Probe prefix | Input suffix → scalar | Failure suffix |
+  |---|---|---|
+  | `n22_windows1250_`, `n22_windows1254_`, `n22_windows1258_` | 80 → 20AC | 81 |
+  | `n22_windows1251_` | 80 → 0402 | 98 |
+  | `n22_windows1253_` | 80 → 20AC | aa |
+  | `n22_windows1255_` | 80 → 20AC | d9 |
+  | `n22_windows1256_` | 80 → 20AC, c1 → 0621 | — |
+  | `n22_windows1257_` | 80 → 20AC, 81 → 0081 | — |
+  | `n22_tis620_` | a1 → 0E01 | db |
+  | `n22_iso8859_4_`, `n22_iso8859_10_` | 80 → 0080, a1 → 0104 | — |
+  | `n22_iso8859_5_` | a1 → 0401, ad → 00AD | — |
+  | `n22_iso8859_6_` | c1 → 0621 | a1 |
+  | `n22_iso8859_7_` | a1 → 2018 | ae |
+  | `n22_iso8859_8_` | e0 → 05D0 | bf |
+  | `n22_iso8859_9_` | 80 → 0080, d0 → 011E | — |
+  | `n22_iso8859_11_` | a1 → 0E01 | dc |
+  | `n22_iso8859_13_` | 80 → 0080, a1 → 201D | — |
+  | `n22_iso8859_14_` | 80 → 0080, a1 → 1E02 | — |
+  | `n22_iso8859_15_`, `n22_iso8859_16_` | 80 → 0080, a4 → 20AC | — |
+  | `n22_cp437_` | 80 → 00C7, e1 → 00DF | — |
+  | `n22_cp850_` | 80 → 00C7 | — |
+  | `n22_cp866_` | 80 → 0410, f0 → 0401 | — |
+  | `n22_koi8r_` | 80 → 2500, c1 → 0430 | — |
+  | `n22_koi8u_` | 80 → 2500, a4 → 0454 | — |
+  | `n22_macroman_`, `n22_xmacroman_` | — | 80 |
+  | `n22_xmaccentraleurroman_` | 80 → 00C4 | — |
+  | `n22_xmaccyrillic_` | 80 → 0410, ff → 20AC | — |
+  | `n22_xmacgreek_` | 80 → 00C4, ff → 00AD | — |
+  | `n22_xmacturkish_` | 80 → 00C4, f5 → F8A0 | — |
+  | `n22_usascii_` | 41 → 0041, 80 → 0080 | — |
+  | `n22_utf7_` | plus_agedash → 0061 | plus_alone |
+  | `n22_utf8_` | c3_a9 → 00E9 | c3_alone |
+  | `n22_big5_` | a4_40 → 4E00 | a4_alone |
+  | `n22_euckr_` | b0_a1 → AC00 | b0_alone |
+  | `n22_gb18030_` | b0_a1 → 554A, 81_30_81_30 → 0080 | 81_alone |
+  | `n22_gbk_` | b0_a1 → 554A | 81_alone |
+  | `n22_iso2022jp_` | esc_dollar_b → 3042 | truncated |
+  | `n22_iso2022kr_` | esc → AC00 | truncated |
+
+  The pinned Linux reader [O-P] accepts six inputs that fail here. It returns
+  U+0081 for byte 81 on Windows-1250, 1254 and 1258, U+0098 for 98 on
+  Windows-1251, U+00AA for AA on Windows-1253 and U+F8C1 for DB on TIS-620.
+  The toolchain ICU converter with its stop callback gives the same six scalars.
 
 ## Boundaries and interactions of each symbol
 
@@ -996,7 +1046,7 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 |---|---|---|---|
 | `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, N18, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
 | `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7, S17 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, N22, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
@@ -1048,7 +1098,7 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N19. Repeat N16 with the remaining high bytes of windows-1252 and cp1252,
   and with an ASCII document declared as x-nextstep. The pinned Linux reader [O-P]
   rejected only 81, 8D, 8F, 90 and 9D in the windows-1252 range 80–FF. Nashi uses
-  strict ICU conversion and rejects those five bytes, which ICU maps to C1 controls.
+  glibc's strict Windows mapping, which rejects the same five bytes.
   A recognized name without a converter such as x-nextstep still reaches the
   unimplemented reader.
 - N20. Try Swift `Decimal` as an XML root, a dictionary value and a dictionary key,
@@ -1056,17 +1106,14 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   binary. Nashi follows the [swift-foundation framework bridge](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift)
   to NSDecimalNumber and uses the [decimal conversion to Double](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Math.swift)
   for the real payload, as for S18. N18 records only two Swift decimal ones.
-- N22 (R68, S16, N16, N19). Each declared XML encoding family that now converts through ICU has
-  probes for at least one byte sequence that is valid and one that is unassigned or malformed
-  (`n22_*`), recording the scalar values read or the Cocoa code and the format. Families:
-  ISO-8859-4 to -11 and -13 to -16, windows-1250 and 1253 to 1258, cp437, cp850, cp866,
-  koi8-r, koi8-u, TIS-620, macintosh and the x-mac greek, cyrillic, centraleurroman and turkish
-  tables, us-ascii, UTF-8, gb18030, gbk, big5, euc-kr, iso-2022-jp, iso-2022-kr and utf-7.
-  Public probes use other bytes than the holdout probes of the same families (the holdout files
-  are listed in `conformance/holdout/`). No expected values are stated: the oracle decides.
 - N21. Repeat N18 with negative Float zeros, negative infinity and a negative NaN.
   Nashi follows the pinned [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
   and binary writer [O-B] for sharing constants.
+- N23. Repeat N22 with each remaining high byte under the Windows and cp names,
+  including 874 and its TIS-620 alias, and record the debug description on failure.
+  Nashi uses glibc's single-byte converters for 874 and 1250–1254. It keeps ICU
+  for 1255–1258, rejecting C1 results on 1258. Try 61 EC on 1258 to distinguish
+  separate combining marks from composition. The ICU path keeps the marks separate.
 
 ## Ended the process
 
@@ -1104,7 +1151,8 @@ The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
 The first 15 direct stream probes brought the public total to 783. Four more compile
 probes and three direct stream probes brought it to 790. The S18 negative fraction
 probe brought the public total to 791. The S6 binary failure and five more direct
-stream probes brought it to 797. The 35 probes of N16–N18 bring it to 832.
+stream probes brought it to 797. The 35 probes of N16–N18 brought it to 832.
+N22 adds 79 public probes for a total of 911.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
