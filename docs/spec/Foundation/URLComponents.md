@@ -35,6 +35,9 @@ The oracle has run for U1 to U30, U32 and U34 (U31 has no probe yet). Every publ
 class and bits of the resulting optional reference (A33) and the masked descriptions of
 direct and bridged query items (A34). Six earlier versions of probes
 of a program's own subclass of `NSURLComponents` retired without goldens ("Retired probes").
+Three more public probes of such a subclass (`NSURLComponents_subclass_convert_inherited`,
+`..._convert_designated`, `..._copy_direct_bits_zero`) ended the simulator's process on oracle
+request 001797124854670-89ec35d2 and have no golden ("Ended the process").
 N9 and N10 describe the questions that remain open. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
