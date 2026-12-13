@@ -1091,3 +1091,7 @@ At branch head `1dcc07c15`, the `filemanager` run of
 `make conform FILTER=Foundation/FileManager` printed only
 `tools/conform --filter Foundation/FileManager`. The harness reported
 `state=exited` and `exit=killed` before the judge returned a verdict.
+
+At branch head `0f323287c`, `harness/long-run wait filemanager-conform`
+reported `state=exited` and `exit=killed` for
+`make conform FILTER=Foundation/FileManager`. The judge printed no verdict.
