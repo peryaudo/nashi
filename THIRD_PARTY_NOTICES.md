@@ -173,6 +173,7 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `Sources/Foundation/RunLoop/RunLoopClock.swift`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFRunLoop.c`)
 - `Sources/Foundation/Set/NSSet.m`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/SetBridging.swift`)
 - `Sources/Foundation/Set/include/Foundation/NSNull.h`: cites without adapting: `swiftlang/swift` (`stdlib/public/stubs/OptionalBridgingHelper.mm`)
+- `Sources/Foundation/String/NSStringAdditions.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/Darwin/Foundation/NSRange.swift`)
 - `Sources/Foundation/URL/Tests/Programs/URLs/main.swift`: cites without adapting: `swiftlang/swift-foundation` (`Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`)
 - `Sources/Foundation/UUID/NSUUID.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/UUID.swift`)
 - `Sources/Foundation/UUID/UUIDBridging.swift`: cites without adapting: `apple/swift` (`stdlib/public/Darwin/Foundation/UUID.swift`)
