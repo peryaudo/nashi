@@ -1,0 +1,283 @@
+{
+  "probe": "Foundation/FileManager/resource_values_package_suffixes_further",
+  "records": [
+    {
+      "key": "abbu",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "acorn",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "arobject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "atlas",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "bbprojectd",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "colorsynccalib",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "definition",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "diagsession",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dictionary",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "docarchive",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "dvdproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "epub",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fcpevent",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fcpproject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fxbundle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "fxplug",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "graffle",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "ibooks",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "iba",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "icbu",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "imovieproj",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "imovieproject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "keynote",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "key-tef",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "lbaction",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "logic",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "mdwindow",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "menuextra",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "numbers-tef",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "oo3",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pkpass",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "pkpasses",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "playgroundbook",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "playgroundpage",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pvm",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "pxm",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "qlpreview",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "rcproject",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "reality",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "savedsearch",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "scnassets",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "scpt",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "shortcut",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "slidesaver",
+      "kind": "value",
+      "value": "true"
+    },
+    {
+      "key": "spreporter",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "swiftmodule",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "trace",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "tracetemplate",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "usdz",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "vmwarevm",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "wpc",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcplayground",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcplugin",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xcresult",
+      "kind": "value",
+      "value": "false"
+    },
+    {
+      "key": "xpi",
+      "kind": "value",
+      "value": "false"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3956c968ce74f2a21a300ad59553a01379380501b9cfb6c9791b3c6f453fd03e"
+}
