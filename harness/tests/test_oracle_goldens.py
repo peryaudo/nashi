@@ -9,6 +9,7 @@ recorded. A request that ends with 0 or 1 must be followed, before any other age
 the run stuck. The command is run as the runner runs it, in a worktree whose item branch predates
 the script. harness/commit-goldens itself is run in a scratch repository.
 """
+import hashlib
 import json
 import os
 import re
@@ -16,6 +17,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from pathlib import Path
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
@@ -24,13 +26,15 @@ COMMIT_GOLDENS = os.path.join(HARNESS, "commit-goldens")
 ORACLE = "harness/oracle-request --area "
 COMMIT = "../../harness/commit-goldens "
 CHECK = "tools/conform --goldens"
+SOURCES = "../../harness/repair-sources"
 
 # Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
 # SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
 DRIVER = r"""
 const fs = require('fs')
 const path = require('path')
-const [file, scenarioText, argsText] = process.argv.slice(2)
+const { execFileSync } = require('child_process')
+const [file, scenarioText, argsText, harness] = process.argv.slice(2)
 const scenario = JSON.parse(scenarioText)
 function load(file) {
   const source = fs.readFileSync(file, 'utf8').replace(/^export const meta\b/m, 'const meta')
@@ -38,6 +42,27 @@ function load(file) {
 }
 const events = []
 let implementers = 0, authors = 0, requests = 0, checks = 0
+// A check's missing probes are {name: committed source}. Exercise the real
+// repair-sources step in a scratch repository, with a new commit even on no progress.
+function repairSources() {
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args])
+  if (!fs.existsSync('.git')) git('init', '-q', '-b', 'main')
+  const missing = scenario.missing[checks - 1]
+  const probes = missing === true ? {demo: 'original'} : missing
+  for (const set of ['probes', 'holdout']) {
+    const dir = path.join('conformance', set, 'Foundation/NSSet')
+    fs.mkdirSync(dir, { recursive: true })
+    for (const name of fs.readdirSync(dir)) fs.unlinkSync(path.join(dir, name))
+    if ((set === 'holdout') !== !!scenario.held) continue
+    for (const [name, source] of Object.entries(probes)) fs.writeFileSync(path.join(dir, name + '.swift'), source)
+  }
+  git('add', '--', 'conformance')
+  git('commit', '-q', '--allow-empty', '-m', 'check ' + checks)
+  if (scenario.dirty && checks > 1) fs.appendFileSync(scenario.dirty, 'uncommitted')
+  const output = execFileSync(path.join(harness, 'repair-sources'), { encoding: 'utf8' }).trimEnd()
+  if (scenario.held && Object.keys(probes).some(name => output.includes(name))) throw new Error('holdout name disclosed')
+  return { exit: 0, output, tail: output }
+}
 async function agent(prompt, opts) {
   const type = (opts && opts.agentType) || 'default'
   if (type === 'nashi-runner') {
@@ -53,11 +78,17 @@ async function agent(prompt, opts) {
     }
     if (command.includes('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
     if (command === 'tools/conform --goldens') {
-      const missing = authors && (scenario.missing || [])[checks++]
+      const missing = (authors || scenario.parked) && (scenario.missing || [])[checks++]
       if (checks > 10) throw new Error('unbounded repair loop')
-      const tail = missing ? 'missing golden in Foundation/NSSet\ncheck ' + checks : 'complete'
+      const names = scenario.held || missing === true ? '' : Object.keys(missing || {}).map(n => 'Foundation/NSSet/' + n + '\n').join('')
+      const tail = missing ? names + 'missing golden in Foundation/NSSet\ncheck ' + checks : 'complete'
       return { exit: missing ? scenario.checkExit || 1 : 0, tail, output: 'first line of report\n' + tail }
     }
+    if (command === '../../harness/repair-sources') return scenario.sourceReply || repairSources()
+    if (command.startsWith('../../harness/findings-holdout ')) {
+      return { exit: 0, json: JSON.stringify({ count: 1, digest: command.split(' ')[1], holdout: [] }) }
+    }
+    if (command === '../../harness/carrier-areas') return { exit: 0, json: '{"sources":false,"listed":[]}' }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }
@@ -67,7 +98,8 @@ async function agent(prompt, opts) {
     return { summary: 's', areas }
   }
   if (type === 'nashi-implementer') return { summary: 's', probeFindings: ++implementers === 1 && !scenario.cleanWork ? ['a probe is wrong'] : [] }
-  if (type === 'nashi-reviewer') return { findings: [] }
+  if (type === 'nashi-reviewer') return { findings: scenario.review ?
+    [{file: 'docs/spec/Foundation/NSSet.md', problem: 'add coverage', mustFix: true, where: 'probe'}] : [] }
   return 'done'
 }
 // A command step of a flow: the stand-in answers it as the branch of agent() above does.
@@ -101,8 +133,8 @@ def run_workflow(path, scenario, args=ARGS):
         driver = os.path.join(tmp, "driver.js")
         with open(driver, "w") as f:
             f.write(DRIVER)
-        ran = subprocess.run(["node", driver, path, json.dumps(scenario), json.dumps(args)],
-                             capture_output=True, text=True, timeout=60)
+        ran = subprocess.run(["node", driver, path, json.dumps(scenario), json.dumps(args), HARNESS],
+                             cwd=tmp, capture_output=True, text=True, timeout=60)
     if ran.returncode != 0:
         raise AssertionError("node could not run %s (exit %d): %s" % (path, ran.returncode, ran.stderr[-2000:]))
     return json.loads(ran.stdout.strip().splitlines()[-1])
@@ -189,21 +221,22 @@ class MissingGoldensTest(unittest.TestCase):
         out = run_workflow(os.path.join(WORKFLOWS, kind + ".js"), scenario, dict(ARGS, kind=kind))
         events = out["events"]
         for event in events:
-            if event.get("command") == CHECK:
+            if event.get("command") in (CHECK, SOURCES):
                 self.assertEqual(event["dir"], ".worktrees/Foundation_NSSet")
             if event["type"] != self.author:
                 self.assertNotIn("oracle/results/", event.get("prompt", ""))
                 self.assertNotIn("first line of report", event.get("prompt", ""))
         steps = [e.get("command", e["type"]) for e in events if e["type"] != "workflow"]
         prompts = [e["prompt"] for e in events if e["type"] == self.author]
-        return out["result"], steps[steps.index(self.author):], prompts
+        start = CHECK if scenario.get("parked") else self.author
+        return out["result"], steps[steps.index(start):], prompts
 
     def test_exit_one_repairs_then_rechecks_before_work_review_and_land(self):
         for kind in ("area", "fix"):
             for public in (False, True):
                 with self.subTest(kind=kind, public=public):
                     result, steps, prompts = self.run_item(kind, [True, False], publicOnly=public)
-                    self.assertEqual(steps, ([self.author] + self.request) * 2 + self.finish)
+                    self.assertEqual(steps, [self.author] + self.request + [SOURCES, self.author] + self.request + self.finish)
                     self.assertEqual(result["status"], "landed")
                     path = "oracle/results/" + ("" if public else "conformance/holdout/") + "job-1.json"
                     self.assertIn("Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. "
@@ -224,34 +257,94 @@ class MissingGoldensTest(unittest.TestCase):
                 self.assertEqual(steps, [self.author] + self.request + self.finish)
                 self.assertEqual(result["status"], "landed")
 
-    def test_still_missing_after_two_repairs_stops_with_the_last_check_only(self):
+    def assert_repair(self, prompt, check, job, names=()):
+        report = "first line of report\n" + "".join(self.area + "/" + name + "\n" for name in names)
+        report += "missing golden in Foundation/NSSet\ncheck %d" % check
+        self.assertIn("tools/conform --goldens:\n" + report + "\n", prompt)
+        self.assertIn("Discard each quarantined probe from the request.", prompt)
+        self.assertIn("tools/conform --discard", prompt)
+        expected = ["oracle/results/conformance/holdout/job-%d.json" % job] if job else []
+        self.assertEqual([line for line in prompt.splitlines() if line.startswith("oracle/results/")], expected)
+        if not job:
+            self.assertIn("No oracle request has run yet.", prompt)
+
+    def test_four_sets_at_start_work_and_review_each_get_a_repair(self):
+        batch = [self.author] + self.request
+        repair = [SOURCES] + batch
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
-                result, steps, prompts = self.run_item(kind, [True] * 4)
-                self.assertEqual(steps, ([self.author] + self.request) * 3)
-                self.assertIn("oracle/results/conformance/holdout/job-2.json", prompts[2])
-                self.assertEqual(result["status"], "stuck")
-                self.assertIn("missing golden in Foundation/NSSet\ncheck 3", result["reason"])
-                self.assertNotIn("oracle/results/", result["reason"])
-                self.assertNotIn("first line of report", result["reason"])
+                parked = kind == "fix"
+                missing = [{"first": "a"}, {"second": "a"}, False, {"third": "a"}, False, {"fourth": "a"}, False]
+                result, steps, prompts = self.run_item(kind, missing, parked=parked, cleanWork=False, review=True)
+                start = [CHECK] if parked else batch
+                reviews = [s for s in steps if s.startswith("../../harness/findings-holdout ")]
+                self.assertEqual(len(reviews), 1, result)
+                self.assertRegex(reviews[0], r"^\.\./\.\./harness/findings-holdout [0-9a-f]{16}$")
+                routing = reviews + (["../../harness/carrier-areas"] if parked else [])
+                self.assertEqual(steps, start + repair * 2 + [self.work] + batch + repair +
+                                 [self.work, "nashi-reviewer"] + routing + batch + repair +
+                                 [self.work, "harness/land " + self.area])
+                self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
+                offset = 0 if parked else 1
+                self.assertIn("a probe is wrong", prompts[offset + 2])
+                self.assertIn("add coverage", prompts[offset + 4])
+                for check, name in ((1, "first"), (2, "second"), (4, "third"), (6, "fourth")):
+                    self.assert_repair(prompts[offset + check - 1], check, check - int(parked), [name])
+
+    def test_three_committed_changes_of_one_probe_get_a_fourth_repair(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [{"same": s} for s in ("a", "b", "c", "a")] + [False])
+                batch = [self.author] + self.request
+                self.assertEqual(steps, batch + ([SOURCES] + batch) * 4 + self.finish)
+                for i in range(1, 5):
+                    self.assert_repair(prompts[i], i, i, ["same"])
+                self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
+
+    def assert_unchanged(self, result, label):
+        self.assertEqual(result["status"], "stuck")
+        self.assertEqual(result["reason"], "golden still missing after repair, committed source unchanged for " + label)
+        self.assertNotIn("oracle/results/", result["reason"])
+        self.assertNotIn("first line of report", result["reason"])
+
+    def test_one_unchanged_probe_stops_after_its_own_repair(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                missing = [{"changed": "a", "same": "b"}, {"changed": "c", "same": "b", "added": "d"}]
+                result, steps, prompts = self.run_item(kind, missing, dirty="conformance/probes/Foundation/NSSet/same.swift")
+                self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 2)
+                self.assert_repair(prompts[1], 1, 1, ["changed", "same"])
+                self.assert_unchanged(result, self.area + "/same")
+
+    def test_distinct_holdout_probes_in_one_area_each_get_their_own_repair(self):
+        missing = [{"scratch_one": "a"}, {"scratch_two": "a"}, {"scratch_two": "a"}]
+        result, steps, prompts = self.run_item("area", missing, held=True)
+        self.assertEqual(steps, ([self.author] + self.request + [SOURCES]) * 3)
+        for i in (1, 2):
+            self.assert_repair(prompts[i], i, i)
+        self.assert_unchanged(result, self.area)
+
+    def test_no_repair_on_a_failed_empty_malformed_or_duplicate_source_report(self):
+        line = "a" * 64 + " " + self.area + "/probe"
+        for reply in ({"exit": 1, "output": line}, {"exit": 0}, {"exit": 0, "output": ""},
+                      {"exit": 0, "output": line + "\ninvalid"}, {"exit": 0, "output": line + "\n" + line},
+                      {"exit": 0, "output": line + "\n" + "b" * 64 + " " + self.area + "/probe"}):
+            with self.subTest(reply=reply):
+                result, steps, _ = self.run_item("area", [True], sourceReply=reply)
+                self.assertEqual(steps, [self.author] + self.request + [SOURCES])
+                self.assertEqual((result["status"], result["reason"]), ("stuck", "harness/repair-sources gave no valid answer"))
 
     def test_no_area_from_the_findings_author_or_repair_author_still_checks(self):
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
                 # In area the first author always triggers the item's own oracle request.
                 initial = kind == "area"
-                result, steps, _ = self.run_item(kind, [False] * initial + [True] * 3, cleanWork=False,
-                                                 replies=[[self.area]] * initial + [[], [], []])
+                result, steps, prompts = self.run_item(kind, [False] * initial + [{"same": "a"}] * 2, cleanWork=False,
+                                                       replies=[[self.area]] * initial + [[], []])
                 before = [self.author] + self.request + [self.work] if initial else []
-                self.assertEqual(steps, before + [self.author, CHECK] * 3)
-                self.assertEqual(result["status"], "stuck")
-
-    def test_two_repairs_are_shared_across_the_area_and_its_fix_flow(self):
-        result, steps, _ = self.run_item("area", [True, False, True, True, False], cleanWork=False)
-        pair = ([self.author] + self.request) * 2
-        self.assertEqual(steps, pair + [self.work] + pair)
-        self.assertEqual(result["status"], "stuck")
-        self.assertIn("check 4", result["reason"])
+                self.assertEqual(steps, before + [self.author, CHECK, SOURCES] * 2)
+                self.assert_repair(prompts[-1], 1 + initial, int(initial), ["same"])
+                self.assert_unchanged(result, self.area + "/same")
 
     def test_complete_batch_is_checked_once_after_all_commits_without_repair(self):
         areas = [self.area, "Foundation/NSArray", "Foundation/NSDictionary"]
@@ -264,7 +357,7 @@ class MissingGoldensTest(unittest.TestCase):
         other = "Foundation/NSArray"
         result, steps, prompts = self.run_item("fix", [True, False], replies=[[self.area, other], [self.area]])
         self.assertEqual(steps, [self.author, ORACLE + self.area, COMMIT + "4 " + self.area,
-                                 ORACLE + other, COMMIT + "4 " + other, CHECK,
+                                 ORACLE + other, COMMIT + "4 " + other, CHECK, SOURCES,
                                  self.author] + self.request + self.finish)
         for job in ("job-1", "job-2"):
             self.assertIn("oracle/results/conformance/holdout/" + job + ".json", prompts[1])
@@ -274,7 +367,7 @@ class MissingGoldensTest(unittest.TestCase):
         for kind in ("area", "fix"):
             with self.subTest(kind=kind):
                 result, steps, _ = self.run_item(kind, [True, False], oracleExit=0)
-                self.assertEqual(steps, ([self.author] + self.request) * 2 + self.finish)
+                self.assertEqual(steps, [self.author] + self.request + [SOURCES, self.author] + self.request + self.finish)
                 self.assertEqual(result["status"], "landed")
 
     def test_unusable_tree_or_missing_result_path_stops_before_repair(self):
@@ -295,6 +388,65 @@ class MissingGoldensTest(unittest.TestCase):
                 self.assertEqual(steps, [self.author])
                 self.assertEqual(result["status"], "stuck")
                 self.assertIn("invalid or duplicate oracle area", result["reason"])
+
+
+class RepairSourcesTest(unittest.TestCase):
+    """harness/repair-sources.md, version 1."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.git("init", "-q", "-b", "main")
+        self.public = self.root / "conformance/probes" / ARGS["id"]
+        self.held = self.root / "conformance/holdout" / ARGS["id"]
+        for directory in (self.public, self.held):
+            directory.mkdir(parents=True)
+        (self.public / "sample.swift").write_text("original")
+        self.git("add", "--", "conformance")
+        self.git("commit", "-q", "-m", "probe")
+
+    def git(self, *args):
+        return subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *args],
+                              cwd=self.root, check=True, capture_output=True, text=True).stdout.strip()
+
+    def sources(self):
+        return subprocess.run([os.path.join(HARNESS, "repair-sources")], cwd=self.root,
+                              capture_output=True, text=True, timeout=10)
+
+    def test_key_uses_head_even_with_a_staged_change_and_ignores_hidden_entries(self):
+        (self.public / "sample.swift").write_text("staged")
+        self.git("add", "--", "conformance")
+        (self.held / ".hidden.swift").touch()
+        probe = ARGS["id"] + "/sample"
+        blob = self.git("rev-parse", "HEAD:conformance/probes/" + probe + ".swift")
+        key = hashlib.sha256((probe + "\0" + blob).encode()).hexdigest()
+        ran = self.sources()
+        self.assertEqual((ran.returncode, ran.stderr, ran.stdout), (0, "", key + " " + probe + "\n"))
+
+    def test_no_partial_answer_or_name_on_invalid_or_uncommitted_holdout_source(self):
+        path = self.held / "scratch_unusable.swift"
+        for kind in ("symlink", "fifo", "directory", "uncommitted", "case"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    path.symlink_to(self.public / "sample.swift")
+                elif kind == "fifo":
+                    os.mkfifo(path)
+                elif kind == "directory":
+                    path.mkdir()
+                else:
+                    path.touch()
+                    if kind == "case":
+                        (self.held / "SCRATCH_UNUSABLE.swift").touch()
+                        self.git("add", "--", "conformance")
+                        self.git("commit", "-q", "-m", "duplicate")
+                ran = self.sources()
+                self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+                self.assertEqual(ran.stderr, "repair-sources: cannot identify the committed probes without goldens\n")
+                if kind == "directory":
+                    path.rmdir()
+                else:
+                    path.unlink()
 
 
 class CommitStepInAnOldWorktreeTest(unittest.TestCase):

@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Identify the committed versions of probes without goldens for fix.js.
+
+Run in the item worktree after tools/conform --goldens exits 1.
+See harness/repair-sources.md, version 1.
+"""
+import hashlib
+import os
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools", "comparator"))
+import judge
+
+
+def committed_blobs():
+    roots = ["/".join(parts) for parts in judge.PROBE_DIRS.values()]
+    tree = subprocess.run(["git", "ls-tree", "-rz", "HEAD", "--", *roots], capture_output=True, check=True)
+    blobs = {}
+    for entry in tree.stdout.split(b"\0"):
+        if entry:
+            info, path = entry.split(b"\t", 1)
+            mode, kind, blob = info.split()
+            if kind == b"blob" and mode in (b"100644", b"100755"):
+                blobs[path] = blob
+    return blobs
+
+
+def sources():
+    _, missing = judge.without_golden(os.getcwd())
+    if not missing:
+        raise ValueError("no missing goldens")
+    blobs = committed_blobs()
+    for kind, probe_id, _, _ in missing:
+        path = "/".join((*judge.PROBE_DIRS[kind], probe_id + judge.SUFFIX))
+        key = hashlib.sha256(probe_id.encode() + b"\0" + blobs[path.encode()]).hexdigest()
+        label = probe_id if kind == judge.PUBLIC else judge.area_of(probe_id)
+        yield key + " " + label
+
+
+if __name__ == "__main__":
+    if len(sys.argv) != 1:
+        sys.exit("usage: harness/repair-sources")
+    try:
+        print("\n".join(sources()))
+    except (judge.ConformError, OSError, subprocess.CalledProcessError, KeyError, ValueError):
+        # Git errors and missing paths can name a holdout probe.
+        sys.exit("repair-sources: cannot identify the committed probes without goldens")

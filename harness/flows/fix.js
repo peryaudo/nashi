@@ -55,28 +55,53 @@ function oraclePath(ran) {
   return null
 }
 
-// One budget across the first area request, Work, review and landing retries.
-let repairsLeft = 2
 let lastOraclePaths = args.initial ? [oraclePath(args.initial.oracle)] : []
 const checkGoldens = phase => run(wt, 'tools/conform --goldens', phase, true)
 
-async function requireGoldens(phase, check) {
-  if (!check) return result('stuck', 'tools/conform --goldens gave no answer')
-  if (check.exit === 0) return null
-  // Only exit 1 reports missing goldens. Exit 2 means the tree could not be judged.
-  if (check.exit !== 1 || !repairsLeft) return result('stuck', `tools/conform --goldens failed (exit ${check.exit}):\n${check.tail}`)
-  if (lastOraclePaths.includes(null)) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
+// harness/repair-sources.md, version 1. A key identifies both the probe and
+// its committed source. A holdout probe's label names only its area.
+async function repairSources(phase) {
+  const ran = await run(wt, '../../harness/repair-sources', phase, true)
+  if (!ran || ran.exit !== 0 || typeof ran.output !== 'string') return null
+  const sources = new Map()
+  const publicIds = new Set()
+  for (const line of ran.output.split('\n')) {
+    const match = line.match(/^([0-9a-f]{64}) ([A-Za-z][A-Za-z0-9_]*\/[A-Za-z][A-Za-z0-9_]*(\/[A-Za-z0-9_]+)?)$/)
+    if (!match || sources.has(match[1])) return null
+    const [, key, label, name] = match
+    if (name && publicIds.has(label)) return null
+    if (name) publicIds.add(label)
+    sources.set(key, label)
+  }
+  return sources
+}
 
-  repairsLeft--
-  const source = lastOraclePaths.length
-    ? `Read the full oracle results (from the repository root):\n${lastOraclePaths.join('\n')}`
-    : 'No oracle request has run yet.'
-  const repaired = await author(`Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. Repair or discard a probe that crashed or timed out under the conditions below.
+async function requireGoldens(phase, check) {
+  let previous = new Map()
+  while (check && check.exit === 1) {
+    if (lastOraclePaths.includes(null)) return result('stuck', `missing oracle result path after tools/conform --goldens failed:\n${check.tail}`)
+    const missing = await repairSources(phase)
+    if (!missing) return result('stuck', 'harness/repair-sources gave no valid answer')
+    for (const [key, label] of missing) {
+      if (previous.has(key)) return result('stuck', `golden still missing after repair, committed source unchanged for ${label}`)
+    }
+    previous = missing
+
+    const source = lastOraclePaths.length
+      ? `Read the full oracle results (from the repository root):\n${lastOraclePaths.join('\n')}`
+      : 'No oracle request has run yet.'
+    const repaired = await author(`Discard each quarantined probe from the request. For the others, repair in place any probe that did not build. Repair or discard a probe that crashed or timed out under the conditions below.
 Commit and return in areas every Module/Area needing an oracle request, including any still missing goldens.
 ${source}
 tools/conform --goldens:
 ${check.output || check.tail}`, phase)
-  return requestGoldens(phase, repaired.areas)
+    const ended = await requestGoldens(phase, repaired.areas)
+    if (ended) return ended
+    check = await checkGoldens(phase)
+  }
+  if (!check) return result('stuck', 'tools/conform --goldens gave no answer')
+  if (check.exit !== 0) return result('stuck', `tools/conform --goldens failed (exit ${check.exit}):\n${check.tail}`)
+  return null
 }
 
 async function requestGoldens(phase, areas = []) {
@@ -94,14 +119,15 @@ async function requestGoldens(phase, areas = []) {
     paths.push(oraclePath(oracle))
   }
   if (paths.length) lastOraclePaths = paths
-  // The check covers the whole tree, including every area in this batch.
-  return requireGoldens(phase, await checkGoldens(phase))
+  return null
 }
 
 async function probes(findings, phase) {
   const authored = await author(`Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit.\n${JSON.stringify(findings)}`, phase)
   const ended = await requestGoldens(phase, authored.areas)
   if (ended) return ended
+  const blocked = await requireGoldens(phase, await checkGoldens(phase))
+  if (blocked) return blocked
   return implement(`Probes of the item changed and the oracle answered them again. Make the public probes pass, bring the memo in line, and commit.\nGoal of the item: ${goal}`, phase, true)
 }
 

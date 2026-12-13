@@ -42,6 +42,6 @@ if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refus
 const committed = await run('goldens', wt, `../../harness/commit-goldens ${milestone} ${id}`, 'Oracle')
 if (!committed || committed.exit !== 0) return result('stuck', `the goldens could not be committed: ${committed ? committed.tail.slice(-300) : 'no answer'}`)
 
-// The initial check and any later findings share fix.js's two repair rounds.
+// fix.js handles any repairs this check and later checks call for.
 const check = await run('check', wt, 'tools/conform --goldens', 'Oracle')
 return await workflow('fix', { id, kind, goal, milestone, started: true, baseline, initial: { oracle, check } })

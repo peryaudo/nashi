@@ -421,7 +421,11 @@ echo '{json.dumps(reply, indent=1)}'
 exit 1
 """, 0o755)
         write(os.path.join(self.root, "harness/commit-goldens"), f'#!/bin/sh\n[ "$*" = "4 {ITEM}" ]\n', 0o755)
-        git(self.root, "add", "tools/conform", "harness/oracle-request", "harness/commit-goldens")
+        # The same report after a committed change still calls for a second author.
+        write(os.path.join(self.root, "harness/repair-sources"), f"""#!/bin/sh
+if [ -f "$NASHI_RUN_DIR/asked" ]; then echo '{"b" * 64} {ITEM}/p'; else echo '{"a" * 64} {ITEM}/p'; fi
+""", 0o755)
+        git(self.root, "add", "tools/conform", "harness/oracle-request", "harness/commit-goldens", "harness/repair-sources")
         git(self.root, "commit", "-q", "-m", "stand-ins for a tree missing goldens")
         self.scenario({"probe-author": {"areas": [ITEM]}})
         result = self.flow("fix", ARGS)
