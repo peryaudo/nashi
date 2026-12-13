@@ -390,7 +390,9 @@ All probe names in this section are under `Foundation/Locale`.
   region initializer.
 - U4. `components_from_identifier` records the `kCFLocale` keys for language, region, script
   and variant, and legacy names such as `calendar` and `currency` for keywords.
-- U5. `nslocale_windows_locale_code` records 0 for an empty or unknown identifier.
+- U5. `windows_locale_code` records nil for an empty or unknown identifier, `root`
+  when decoding code 0, and nil for -1 and 2147483647. `nslocale_windows_locale_code`
+  records 0 when encoding an empty or unknown identifier.
 - U6. `current_pinned_locale` records `en_US_POSIX` for current and autoupdating current,
   an empty system identifier, and `["en"]` for the preferred languages and locale identifiers.
   It records 55 system languages and the first five maximal identifiers in order:
@@ -398,12 +400,27 @@ All probe names in this section are under `Foundation/Locale`.
   `system_languages_full` records all 55 maximal and minimal identifiers in order.
   The target constructs the supported languages from the language, script and region
   subtags in the full maximal sequence. ICU supplies the identifier conversions.
+- U7. `current_equality` records equality and matching hashes on repeated reads of
+  each current locale. The two kinds compare unequal to each other and to a locale
+  rebuilt from the current identifier.
+- U8. `description_and_mirror` records the same string for description and debug
+  description. The mirror has `identifier` and `locale` children. The locale description
+  identifies both the explicitly created locale and the pinned current locale as
+  `fixed`, and the autoupdating value as `autoupdating`.
+- U9. `calendar_and_timezone_of_locale` contradicts the documented Gregorian default
+  for identifiers without a calendar keyword. It records Buddhist for `th_TH`,
+  Islamic Umm al-Qura for `ar_SA`, and Persian for `fa_IR`.
 - U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
   `en_US@rg=gbzzzz`, with `en-US` for the language identifier. It records `zh-HK` as
   the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
   code is nil for `en_US`, `fr_FR` and `ja_JP`. `nslocale_object_for_key`
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
+- U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
+  zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
+  empty identifier for empty components. The US region override on British English
+  yields `en_GB@rg=uszzzz`, USD, and US measurements while preserving GB as the
+  language region.
 - U12. `exemplar_character_set` records a non-nil set for English, Japanese, Arabic and the
   unknown locale `xx_YY`. It observes membership with
   [`CharacterSet.contains(_:)`](https://developer.apple.com/documentation/foundation/characterset/contains(_:)).
@@ -411,6 +428,13 @@ All probe names in this section are under `Foundation/Locale`.
   scalars, the Japanese set contains `あ`, and the Arabic set contains `ا`.
 - U13. `nslocale_symbols_of_locales` records strings for all seven symbols and separators for
   each input, including empty and unknown identifiers.
+- U14. `localized_string_for_language_code` records nil for `xx`, `XX` and the
+  empty code in the sampled receivers. In `en_US`, it names both `en` and `EN`
+  “English” and names `und` “Unknown language”.
+- U15. `localized_string_for_identifier` records “Chinese, Traditional (Hong Kong)”
+  for `zh-Hant-HK` and “English (United States, Calendar=Japanese Calendar)” for
+  `en_US@calendar=japanese` in `en_US`. The full localized strings for the sampled
+  receivers and inputs are in that golden.
 - U16. `nslocale_display_name_for_key` records a display name for a calendar identifier
   string, nil for a Calendar object, and nil for a number passed as a language code.
 - U17, U18. `iso_region_codes`, `iso_language_codes` and `numbering_system_available`
@@ -425,11 +449,26 @@ All probe names in this section are under `Foundation/Locale`.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
+- U19. `component_identifier_storage` records the input spelling for all nine
+  component types, including the empty string. `component_case_equality` records
+  equality across case changes for each type and equal hashes for the four types
+  whose hashes it compares.
 - U22. `language_directions` records left-to-right characters and top-to-bottom lines for
   empty and unknown identifiers, although the documentation describes an unknown result
   when direction cannot be determined.
+- U23. `subdivision_for_region` records `USzzzz` and `GBzzzz` for the uppercase
+  region identifiers, and `001zzzz` and `ZZzzzz` for `001` and `ZZ`. The documented
+  US example spells the subdivision in lowercase.
 - U24. `coding_locale_json` records just `identifier` and `current` for fixed, current,
   and autoupdating locales, with respective discriminator values 0, 1 and 2.
+- U24. `coding_locale_round_trip` records equal decoded values for fixed locales
+  with and without keywords and for both kinds of current locale. The decoded
+  autoupdating value still compares equal to `autoupdatingCurrent`.
+- U25. `coding_decode_errors` records a type mismatch for a bare Locale string
+  and a missing `identifier` key for an empty object. A numeric identifier is a
+  type mismatch at the identifier key. It also records data corruption for the
+  weekday string `funday`, type mismatches for numeric weekdays and hour cycles,
+  and successful decoding of the hour cycle string `h23`.
 - U26. `nslocale_secure_coding` records secure coding support, identity-preserving copy,
   and the keyed archive field `NS.identifier`.
 - U27, U28. `bridge_locale_to_nslocale` records a distinct reference class and preservation
