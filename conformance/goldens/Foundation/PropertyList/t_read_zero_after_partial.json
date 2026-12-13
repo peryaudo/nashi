@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/PropertyList/t_read_zero_after_partial",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_zero",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "minus_one",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_minus_one",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "int_min",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_int_min",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 3, 170]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1b24d923c5623f9b5b7fc7365b97e66b18efa18c2da317342900234e1150444"
+}

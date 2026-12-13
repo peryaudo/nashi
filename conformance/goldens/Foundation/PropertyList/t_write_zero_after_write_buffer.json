@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_write_zero_after_write_buffer",
+  "records": [
+    {
+      "key": "first_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status_before",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "zero_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "has_space",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [7, 238, 238, 238]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c501b3dd65d76a98e550fb56a867f83df617c9b621693a11df0e6cf34505d4"
+}

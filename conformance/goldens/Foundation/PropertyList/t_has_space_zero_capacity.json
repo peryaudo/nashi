@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_has_space_zero_capacity",
+  "records": [
+    {
+      "key": "before_open",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_open",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status_open",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "zero_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after_zero_write",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "status_after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "byte",
+      "kind": "value",
+      "value": [238]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e95a8d3fed29925f7fd60d4a357a83616d8cadcb5ba4e3ae0490dbaa7e099bbf"
+}

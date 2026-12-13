@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/PropertyList/s6_binary_stream_failure_without_error",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 3851
+    },
+    {
+      "key": "is_write_stream",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15f53911b6739db4fd54b41e52544d96b07b2580d516ddd978dc16c6580abc02"
+}

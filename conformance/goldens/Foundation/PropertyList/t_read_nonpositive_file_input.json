@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/PropertyList/t_read_nonpositive_file_input",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_zero",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "minus_one",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "int_min",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status_int_min",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "next",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4403c658bba1b85f43fd22d8b0ccc6352ae40cc64130d99ea4d31298972d6cf"
+}
