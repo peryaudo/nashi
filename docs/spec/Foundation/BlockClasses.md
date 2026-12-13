@@ -49,8 +49,9 @@ The probes of this area use these members, and they need no new declaration.
 
 ### What the area changes
 
-The registered name `MallocBlockClassName` in the separate objc4 library changes. The
-Blocks runtime still exports the storage symbol `_NSConcreteMallocBlock` (D6).
+The separate objc4 library registers `_NSConcreteMallocBlock` as `__NSMallocBlock__`
+(N3, D6). The storage symbol stays unchanged. On the target, `NSStringFromClass`
+reads the registered name with `class_getName` (`Sources/Foundation/Root/Description.swift`).
 `Sources/ObjCRuntime/build-frameworks` builds the worktree's library and supplies it
 in the Swift resource directory so clients load that version of the runtime.
 
@@ -134,23 +135,6 @@ The separate N1 and N2 probes give the names and chains without calling `copy()`
 `n6_copy_of_copy` finds the second copy of the capturing block identical to the
 first, consistent with D6. The captured counters remain 1.
 
-### Mapping the observation to the runtime
-
-The N3 probes inspect a copy of a Swift block. On the target, the native test
-`toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
-It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
-`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It also sends
-`[stack copy]` and checks both classes afterwards. The original still uses the stack
-area and the distinct copy uses the malloc area. The test checks the heap class name
-against `n3_name_copy_capture` and the hierarchy through the root against
-`n3_chain_copy_capture`. The storage symbols identify the classes in that test
-independently of their registered names.
-
-The same native test inspects a file-scope Objective-C literal before sending
-`copy`. It checks that the original and result both use `_NSConcreteGlobalBlock`
-and are the same object (D4, D6). This exercises a different input from the Swift
-function reference in N8.
-
 ### N7. Block with an argument
 
 `n7_arg_block_name` gives `__NSMallocBlock__` for a block of type
@@ -170,8 +154,32 @@ block (D6).
 
 `make conform FILTER=Foundation/BlockClasses` reported 17/17 public probes passing
 against the Nashi target. Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
-ran 12 native tests and reported `OK`. These include two checks of registration
-when the Blocks runtime loads later.
+ran 12 native tests and reported `OK`.
+
+### Objective-C literals and copies
+
+The N3 probes inspect a copy of a Swift block. On the target, the native test
+`toolchain/tests/objc4/blocks.m` also exercises the transition that N3 cannot show.
+It checks that a capturing Objective-C literal uses `_NSConcreteStackBlock` before
+`Block_copy` and that the copy uses `_NSConcreteMallocBlock` (D4, D6). It also sends
+`[stack copy]` and checks both classes afterwards. The original still uses the stack
+area and the distinct copy uses the malloc area. The test checks the heap class name
+against `n3_name_copy_capture` and the hierarchy through the root against
+`n3_chain_copy_capture`. The storage symbols identify the classes in that test
+independently of their registered names.
+
+The same native test inspects a file-scope Objective-C literal before sending
+`copy`. It checks that the original and result both use `_NSConcreteGlobalBlock`
+and are the same object (D4, D6). This exercises a different input from the Swift
+function reference in N8.
+
+For each literal before copying and each result of sending `copy`, `checkChain`
+compares `[block class]` with the expected storage area. It sends `+superclass`
+at each step and checks for `NSBlock`, `NSObject`, then `Nil`. These checks exercise
+message dispatch separately from `class_getSuperclass`. Only the heap chain has
+a simulator observation for comparison.
+
+### Registration when the Blocks runtime loads later
 
 - In `objc4/blocks_late.m`, after first use of a block, looking up
   `__NSMallocBlock__` must recover the class of the copied block. The test
@@ -186,8 +194,9 @@ when the Blocks runtime loads later.
 ### Stack and global classes
 
 The oracle stages each probe as a Swift file and builds the app with `swiftc`
-(`oracle/OracleHost/run.py`, `staged` and `build_host`). There is no build step for an
-Objective-C literal in a probe. N1–N5 inspect Swift blocks converted to `AnyObject`.
+(`oracle/OracleHost/run.py`, `staged` and `build_host`). The host and ProbeKit also
+use Swift sources only. There is no build step for an Objective-C helper to create
+the literals below. N1–N5 inspect Swift blocks converted to `AnyObject`.
 Even `n5_name_nonescaping` and `n5_chain_nonescaping` see the heap class inside
 `withoutActuallyEscaping`. This does not establish that every Swift conversion
 produces a heap block.
@@ -212,15 +221,6 @@ An Objective-C helper compiled without ARC could do both walks in the defining
 scope and return only the strings and identity results to Swift. Passing the
 blocks back to Swift for inspection would leave the original storage in doubt.
 The missing observations are tracked in `docs/known-gaps.md`.
-
-Review answer (cycle of 2026-12-13): the review asked for probes of an uncopied capturing
-Objective-C literal and a file-scope Objective-C literal. No probe source can ask this under
-R29 and the oracle's build step: a probe is one Swift file, so it cannot contain an Objective-C
-block literal or an Objective-C helper, and every Swift route to a block object
-(`unsafeBitCast` of a `@convention(block)` value, including inside `withoutActuallyEscaping`)
-was observed in N1-N8 and gives the heap class. So no probe, public or holdout, was added,
-and no oracle request is needed. The open point stays open until the oracle can build an
-Objective-C helper target.
 
 ### Other areas
 

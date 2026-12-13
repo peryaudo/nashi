@@ -270,9 +270,12 @@ to a block and its identical copy give the same chain (`n8_chain_global_function
 
 Open:
 
-- **Stack and global blocks.** No Swift probe reached either class. Until a probe observes
-  a capturing Objective-C literal before copying it and a file-scope literal, the port keeps
-  their area names as placeholders and their direct superclass as `NSBlock`.
+- **Stack and global blocks.** The port still uses the area names and assumes direct
+  inheritance from `NSBlock`. The native test `toolchain/tests/objc4/blocks.m` walks
+  both chains before copying and walks the copies on Linux. Matching them to the
+  simulator requires the same observations on an uncopied capturing Objective-C
+  literal and a file-scope literal (see “Not probed” in the memo). The Swift probes
+  reached only the heap class.
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never
   turns on here; they stay empty.

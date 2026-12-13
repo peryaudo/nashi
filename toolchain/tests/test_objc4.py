@@ -530,7 +530,7 @@ class Blocks(Case):
     def test_blocks_are_copied_released_and_counted_as_objects_and_keep_what_they_capture(self):
         for variant in VARIANTS:
             with self.subTest(variant=variant):
-                self.runs(self.program(variant, "blocks", ["blocks.m"]), "blocks", 93)
+                self.runs(self.program(variant, "blocks", ["blocks.m"]), "blocks", 110)
 
     def test_blocks_are_objects_in_a_program_that_holds_the_areas_itself(self):
         # Without position-independent code the linker copies the areas into the program, and
@@ -541,7 +541,7 @@ class Blocks(Case):
                 relocations = self.toolchain.checked([self.toolchain.tool("llvm-readelf"), "-r", "-W", program])
                 copy = {"aarch64": "R_AARCH64_COPY", "x86_64": "R_X86_64_COPY"}[platform.machine()]
                 self.assertRegex(relocations, copy + r"\s+[0-9a-f]+\s+_NSConcreteStackBlock\b")
-                self.runs(program, "blocks", 93)
+                self.runs(program, "blocks", 110)
 
     def test_under_arc_a_method_keeps_a_block_it_was_passed_and_the_block_what_it_captured(self):
         for variant in VARIANTS:

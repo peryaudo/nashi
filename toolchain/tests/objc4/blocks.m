@@ -70,6 +70,19 @@ static void *hammer(void *arg)
     return NULL;
 }
 
+// Walk with +superclass as in Foundation/BlockClasses. Only the heap
+// class has an observed name, so identify each literal by its storage.
+static void checkChain(IntBlock block, Class expected)
+{
+    Class cls = [block class];
+    CHECK(cls == expected);
+    Class base = [cls superclass];
+    CHECK_STR(class_getName(base), "NSBlock");
+    Class root = [base superclass];
+    CHECK_STR(class_getName(root), "NSObject");
+    CHECK([root superclass] == Nil);
+}
+
 int main(void)
 {
     Class base = objc_getClass("NSBlock");
@@ -101,9 +114,11 @@ int main(void)
 
     // Foundation/BlockClasses D4 and D6. Inspect the literal before sending copy.
     CHECK(object_getClass(fileScope) == (Class)_NSConcreteGlobalBlock);
+    checkChain(fileScope, (Class)_NSConcreteGlobalBlock);
     IntBlock globalCopy = [fileScope copy];
     CHECK(globalCopy == fileScope);
     CHECK(object_getClass(globalCopy) == (Class)_NSConcreteGlobalBlock);
+    checkChain(globalCopy, (Class)_NSConcreteGlobalBlock);
     [globalCopy release];
 
     // A block on the stack; the object it captures is not retained.
@@ -112,6 +127,7 @@ int main(void)
     int factor = 3;
     IntBlock stack = ^(int x) { return x * factor + object->value; };
     CHECK(object_getClass(stack) == (Class)_NSConcreteStackBlock);
+    checkChain(stack, (Class)_NSConcreteStackBlock);
     CHECK([object retainCount] == 1);
     CHECK([stack retain] == stack);
     CHECK(objc_retain(stack) == stack);
@@ -157,6 +173,8 @@ int main(void)
     // The same through each way of copying and of releasing.
     heap = [stack copy];
     CHECK(heap != stack && [object retainCount] == 2);
+    checkChain(heap, (Class)_NSConcreteMallocBlock);
+    CHECK_STR(class_getName([heap class]), "__NSMallocBlock__");
     CHECK(object_getClass(stack) == (Class)_NSConcreteStackBlock);
     CHECK(object_getClass(heap) == (Class)_NSConcreteMallocBlock);
     objc_release(heap);
