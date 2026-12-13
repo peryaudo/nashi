@@ -399,6 +399,11 @@ After the generic flag access and autoupdating-zone archive changes,
 `make conform FILTER=Foundation/DateComponents` reported `247/247 PASS`,
 including the explicit-null JSON decoding probe.
 
+The named `NSCalendar.Identifier` constants are declared as documented in the
+identifier member pages cited by `api-docs/Foundation.json`. They use [SFC]'s
+CF spelling of the corresponding `Calendar.Identifier` through the same mapping
+as `NSCalendar.calendarIdentifier`. The compile probes exercise the declarations.
+
 ## Not probed
 
 - Unsupported raw units for the generic class access, with one and several bits set.

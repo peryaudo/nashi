@@ -18,6 +18,20 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
 
         public static let gregorian = Self(rawValue: Calendar.Identifier.gregorian._cfCalendarIdentifier)
         public static let buddhist = Self(rawValue: Calendar.Identifier.buddhist._cfCalendarIdentifier)
+        public static let chinese = Self(rawValue: Calendar.Identifier.chinese._cfCalendarIdentifier)
+        public static let coptic = Self(rawValue: Calendar.Identifier.coptic._cfCalendarIdentifier)
+        public static let ethiopicAmeteMihret = Self(rawValue: Calendar.Identifier.ethiopicAmeteMihret._cfCalendarIdentifier)
+        public static let ethiopicAmeteAlem = Self(rawValue: Calendar.Identifier.ethiopicAmeteAlem._cfCalendarIdentifier)
+        public static let hebrew = Self(rawValue: Calendar.Identifier.hebrew._cfCalendarIdentifier)
+        public static let ISO8601 = Self(rawValue: Calendar.Identifier.iso8601._cfCalendarIdentifier)
+        public static let indian = Self(rawValue: Calendar.Identifier.indian._cfCalendarIdentifier)
+        public static let islamic = Self(rawValue: Calendar.Identifier.islamic._cfCalendarIdentifier)
+        public static let islamicCivil = Self(rawValue: Calendar.Identifier.islamicCivil._cfCalendarIdentifier)
+        public static let japanese = Self(rawValue: Calendar.Identifier.japanese._cfCalendarIdentifier)
+        public static let persian = Self(rawValue: Calendar.Identifier.persian._cfCalendarIdentifier)
+        public static let republicOfChina = Self(rawValue: Calendar.Identifier.republicOfChina._cfCalendarIdentifier)
+        public static let islamicTabular = Self(rawValue: Calendar.Identifier.islamicTabular._cfCalendarIdentifier)
+        public static let islamicUmmAlQura = Self(rawValue: Calendar.Identifier.islamicUmmAlQura._cfCalendarIdentifier)
     }
 
     // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
