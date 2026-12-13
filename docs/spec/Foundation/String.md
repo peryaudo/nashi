@@ -1174,14 +1174,6 @@ assumes least, and the probe that would settle it:
 - X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
   string where the result is longer: the page names an exception; Nashi traps with
   `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
-- X2. For non-lossy ASCII, Nashi counts bytes following `__CFStringEncodeByteStream`
-  in swift-corelibs-foundation's `Sources/CoreFoundation/CFStringEncodings.c` at
-  swift-6.4.3-RELEASE. Printable ASCII, tab, LF and CR cost one byte, except a backslash
-  costs two. The remaining UTF-16 units cost four below 256 and six otherwise, including
-  each surrogate. Y11 and Y16 record the conversion bytes for related inputs. The byte
-  count for each receiver form is asked by `lengthOfBytes_non_lossy_ascii_receivers`
-  (see "Unspecified").
-  Other encodings outside the list above remain unimplemented.
 - X5. For supplementary marks Nashi steps back by whole scalars within the
   comparison range. Check `"z\u{1D165}a"` from UTF-16 offset 1 against
   `"\u{1D165}b"` in `en_US`.
@@ -1222,6 +1214,14 @@ assumes least, and the probe that would settle it:
 
 Oracle results for the target:
 
+- X2. Nashi counts non-lossy ASCII bytes using the UTF-16 escape widths in
+  `__CFStringEncodeByteStream` in swift-corelibs-foundation's
+  `Sources/CoreFoundation/CFStringEncodings.c` at swift-6.4.3-RELEASE. Printable
+  ASCII, tab, LF and CR cost one byte, except a backslash costs two. The remaining
+  UTF-16 units cost four below 256 and six otherwise, including each surrogate.
+  `lengthOfBytes_non_lossy_ascii_receivers` confirms the same 25-byte count for
+  the four tested receiver forms. See the result under “Unspecified” for the
+  conversion bytes on that input and Y11 and Y16 for related inputs.
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
   For `de_DE`, `%-6d` gives `[42    ]` inside brackets, `%05d` gives `00.042` and `%+d`
   gives `+42` (`format_locale_width_flags`). Integer precision also pads before grouping
