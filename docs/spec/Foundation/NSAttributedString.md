@@ -549,7 +549,10 @@ A trailing star denotes every public probe with that prefix.
   one unit at a time. Compare the two enumeration options, copies and equality
   with a string whose equal adjacent attributes share a range. The target uses
   `string` and the reported effective ranges for reads and the M1 primitives for
-  edits. The target program `AttributedStringPrimitives` exercises these cases.
+  edits. Also replace a surrogate pair with a second subclass instance carrying
+  two attribute runs (M7), and copy the `mutableString` view before editing it.
+  The target keeps the copied text unchanged. The target program
+  `AttributedStringPrimitives` exercises these cases.
 - Give adjacent runs distinct objects whose equality method reads the receiver's
   effective range during an edit. The target lets the read see the pre-edit runs.
   Try deleting each range during reverse enumeration through a second live
