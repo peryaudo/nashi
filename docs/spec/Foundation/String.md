@@ -339,12 +339,14 @@ split the text
   still require the Swift Regex path for patterns it accepts with nil locale.
 - Anchored, case-insensitive `(?<=x).` with nil and `en_US` locales on a nonzero-origin
   slice, in a range that starts on a decomposed é after the `x` and ends before its mark,
-  after it, or one unit further: `range_regex_lookbehind_split_grapheme`. It records the
-  returned bounds.
+  after it, or one unit further: `range_regex_lookbehind_split_grapheme`. With every
+  tested upper bound and either locale, the match spans 4..<5 in base-relative
+  UTF-16 units, excluding the combining mark.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
-  `A`: `range_regex_lookahead_outside_range`. It records whether text past the search range
-  or past the slice is seen.
+  `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
+  lookahead and 3..<4 for the negative lookahead on both slices. The following `y`
+  is invisible to the assertion in these searches even when it is inside the slice.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
