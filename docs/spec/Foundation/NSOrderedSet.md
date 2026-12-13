@@ -281,9 +281,10 @@ themselves are the probe author's stage.
   [MOSm].
 - D29. `array` is a view of the ordered set that behaves as an immutable array, and `set` one that
   behaves as an immutable set. Neither can change the ordered set, but a later change of the
-  ordered set shows through them, since no copy is made [OSm]. The simulator differs for the
-  Swift array. It still holds a, b, c after adding d and removing a (`a2_array_after_changes`).
-  `a2_set_after_changes` records only a count of three, unchanged by that pair of edits.
+  ordered set shows through them, since no copy is made [OSm]. The simulator differs for both
+  Swift values. After adding d and removing a, the saved array still holds a, b, c
+  (`a2_array_after_changes`) and the saved set still contains a and excludes d
+  (`a2_set_after_changes`).
 
 ### Text
 
@@ -575,10 +576,10 @@ statement about Apple's behavior.
 
 - A1. `array` of `a, b, c`: the members in order; `set` of `a, b, c`: `count` and the sorted
   members; both of the empty set: `count`.
-- A2. A mutable set `a, b, c`; `let arr = m.array; let st = m.set`; then `m.add("d")` and
-  `m.removeObject(at: 0)`: `arr.count`, `arr` converted, `st.count`. The open point is whether
-  the Swift values were copied when read (3, `a, b, c`) or keep following the set (D29: 3,
-  `b, c, d`, read after both changes).
+- A2. Read `m.array` or `m.set` from a mutable ordered set containing `a, b, c`, then call
+  `m.add("d")` and `m.removeObject(at: 0)`. Both saved values have count 3. The array still
+  reads `a, b, c` (`a2_array_after_changes`). The set answers false for `contains("d")` and
+  true for `contains("a")` (`a2_set_after_changes`). Both behave as snapshots (D29).
 - A3. `m.array as NSArray` and `m.set as NSSet`: `isKind(of: NSMutableArray.self)` and
   `isKind(of: NSMutableSet.self)`; whether two reads of `m.array as NSArray` `===` each other.
 
@@ -730,9 +731,7 @@ statement about Apple's behavior.
 
 ## Not probed
 
-- The implementation takes a Swift set value when `set` is read. An addition alone after
-  reading it, followed by a check for the new member, would distinguish a snapshot from a live
-  view. The order of several new members in `unionSet` follows Swift iteration as for C6. Compare
+- The order of several new members in `unionSet` follows Swift iteration as for C6. Compare
   the added suffix with iteration of the argument to settle this (`w1_unionset_three` sorts it).
 - V5 measures relations between hashes. Using the member count satisfies those relations.
   Comparing the hash with the count at multiple sizes would test the formula.
@@ -788,7 +787,7 @@ prints `1,5` (`t2_description_locale_german`).
 - `a1_empty_array_and_set`: array_count = 0; set_count = 0
 - `a1_set`: count = 3; sorted = ["a", "b", "c"]
 - `a2_array_after_changes`: count = 3; members = ["a", "b", "c"]
-- `a2_set_after_changes`: count = 3
+- `a2_set_after_changes`: count = 3; hasAdded = false; hasRemoved = true
 - `a3_array_view_identity`: same = false
 - `a3_array_view_kind`: is_mutable = false
 - `a3_set_view_kind`: is_mutable = false
