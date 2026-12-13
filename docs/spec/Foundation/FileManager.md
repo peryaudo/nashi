@@ -489,6 +489,12 @@ Errors
   from the fixed app build. They leave the behavior of unobserved suffixes and the effect
   of app declarations open. R68 requires a general rule or a complete authoritative source
   before implementing classification.
+- Answer to the review findings on package classification (R68). No probe can supply a
+  complete authoritative suffix list or a paired app build; `enumerator_url_package_suffixes_wide`
+  adds 48 further system and document suffixes (public) to widen the recorded domain, so the
+  implementer derives the rule from the union of the suffix goldens. A paired app-build
+  comparison with and without a document-type declaration stays unprobeable from probe files
+  and is unresolved; the implementation must not claim that declarations are or are not relevant.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
