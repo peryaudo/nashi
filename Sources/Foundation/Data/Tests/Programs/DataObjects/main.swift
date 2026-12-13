@@ -153,9 +153,24 @@ final class DataCoder: NSCoder {
     override func decodeData() -> Data? { value }
 }
 
+final class KeyedDataEncoder: NSCoder {
+    override var allowsKeyedCoding: Bool { true }
+    var keys: [String] = []
+    var payload: [UInt8]?
+    override func encodeBytes(_ bytes: UnsafePointer<UInt8>?, length: Int, forKey key: String) {
+        keys.append(key)
+        payload = Array(UnsafeBufferPointer(start: bytes, count: length))
+    }
+}
+
 // ValueClasses.md R2 and NSIndexSet.md R6: mutable data in a secure archive.
 for payload: [UInt8] in [[], [7, 0, 255]] {
     let source = mutable(payload)
+    for object in [immutable(payload), source] {
+        let encoder = KeyedDataEncoder()
+        object.encode(with: encoder)
+        check(encoder.keys == ["NS.bytes"] && encoder.payload == payload, "keyed bytes")
+    }
     let coder = DataCoder()
     source.encode(with: coder)
     let archive = try NSKeyedArchiver.archivedData(withRootObject: source, requiringSecureCoding: true)

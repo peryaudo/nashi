@@ -144,7 +144,8 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
         super.init()
         if coder.allowsKeyedCoding {
             var length = 0
-            guard let bytes = coder.decodeBytes(forKey: "NS.data", returnedLength: &length),
+            let key = coder is NSKeyedUnarchiver ? "NS.data" : "NS.bytes"
+            guard let bytes = coder.decodeBytes(forKey: key, returnedLength: &length),
                   length >= 0, coder.error == nil else { return nil }
             keepCopy(of: bytes, length)
         } else {
@@ -160,13 +161,15 @@ open class NSData: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
             coder.encode(snapshot)
             return
         }
-        // NSIndexSet.md R6. A nil pointer would encode a nil reference instead of empty data.
+        // ValueClasses.md R2 and NSIndexSet.md R6 distinguish the call from the archive field.
+        let key = coder is NSKeyedArchiver ? "NS.data" : "NS.bytes"
+        // A nil pointer would encode a nil reference instead of empty data.
         snapshot.withUnsafeBytes { buffer in
             if let bytes = buffer.bindMemory(to: UInt8.self).baseAddress {
-                coder.encodeBytes(bytes, length: buffer.count, forKey: "NS.data")
+                coder.encodeBytes(bytes, length: buffer.count, forKey: key)
             } else {
                 var empty: UInt8 = 0
-                coder.encodeBytes(&empty, length: 0, forKey: "NS.data")
+                coder.encodeBytes(&empty, length: 0, forKey: key)
             }
         }
     }

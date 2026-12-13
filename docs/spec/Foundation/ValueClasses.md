@@ -1165,8 +1165,7 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   with `true` and `NSKeyedUnarchiver.unarchivedObject(ofClass:from:)`: an `NSData` of 5
   bytes and of 0 bytes (the bytes), an `NSMutableData` (the bytes; whether what comes back
   `is NSMutableData` and can be appended to), an `NSDate` of 0.5 (the interval, exactly).
-  The archive's bytes are not recorded here. The golden of `r2_nsmutabledata`
-  records a mutable result with bytes [1, 2, 3] and [1, 2, 3, 4] after append.
+  The archive's bytes are not recorded here.
   [NSIndexSet R6](NSIndexSet.md#archive-fields-and-malformed-records-observed)
   records an `NSMutableData` dictionary with the bytes at `NS.data` in
   both two-range archives.
@@ -1189,7 +1188,7 @@ All three report true in `r1_supports_secure_coding`. Both `r2_nsdata_5` and
 `r2_nsdata_0` return nonnil objects with the original bytes. In `r2_nsmutabledata`
 the mutable result holds 1, 2, 3 and appending 4 gives 1, 2, 3, 4. The result in
 `r2_nsdate_0_5` is exactly 0.5. See [NSCoding](NSCoding.md) Y14 for date and
-immutable data representations and “Not probed” for the mutable data field.
+immutable data representations.
 
 ### X: together
 
@@ -1269,7 +1268,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - R2. The keyed recording decoder trials yielded no request logs. To distinguish
   the `NS.bytes` call from the `NS.data` archive field, observe a successful
   `NSKeyedUnarchiver` decode of [7, 0, 255] with the byte requests logged.
-  Nashi currently uses `NS.data` for both keyed encoding and decoding.
+  Nashi pairs each read with the corresponding write, using `NS.data` for
+  keyed archives and `NS.bytes` for other keyed coders. Try a missing key
+  alongside an empty payload, and valid bytes with a preexisting coder error.
+  Nashi returns nil for a missing payload or a coder error.
 - N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
   `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
   whose location lies beyond the length in `replaceBytes(in:withBytes:)` and
