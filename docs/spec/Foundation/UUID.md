@@ -284,8 +284,9 @@ golden of that text; each is repaired under its id.
   Checked on 2026-12-13 for the review finding that the golden predates an SDK declaring the
   method: `oracle/ORACLE_ENV.json` on `main` still pins Xcode 26.3 with iOS 26.2, so no oracle
   request for this area can answer it and none is asked. `docs/known-gaps.md` lists the gap.
-  The finding was raised again and checked at `e095e328a` and at `8324f7573`: the pin on `main`
-  is unchanged, so the answer stands until the pin moves.
+  The finding was raised again and checked at `e095e328a`, at `8324f7573` and, with `main` at
+  `86940bbc4`, at `250643b46`: the pin on `main` is unchanged, so no probe is changed and the
+  answer stands until the pin moves.
 
 ## Declarations
 
