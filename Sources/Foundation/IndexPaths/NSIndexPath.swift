@@ -37,8 +37,8 @@ internal func decodeIndexPath(
     _ permitsCoding: Bool,
     _ store: @convention(c) (NSIndexPath, UnsafePointer<Int>?, Int) -> Void
 ) -> Bool {
-    guard permitsCoding, coder.allowsKeyedCoding,
-          let decoded = decodePath(with: coder), coder.error == nil else {
+    guard coder.allowsKeyedCoding else { nashiUnimplemented("NSIndexPath.init(coder:)") }
+    guard permitsCoding, let decoded = decodePath(with: coder), coder.error == nil else {
         if coder.error == nil { coder.failWithError(codingError()) }
         return false
     }
