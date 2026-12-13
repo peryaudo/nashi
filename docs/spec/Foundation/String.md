@@ -337,6 +337,14 @@ split the text
   pattern matches 4..<5 with either anchoring option. Nashi uses the ICU region within
   the receiver when Swift Regex rejects the pattern. The split-grapheme results above
   still require the Swift Regex path for patterns it accepts with nil locale.
+- Anchored, case-insensitive `(?<=x).` with nil and `en_US` locales on a nonzero-origin
+  slice, in a range that starts on a decomposed é after the `x` and ends before its mark,
+  after it, or one unit further: `range_regex_lookbehind_split_grapheme`. It records the
+  returned bounds.
+- Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
+  that covers only `A`, on a slice that holds the following `y` and on one that ends after
+  `A`: `range_regex_lookahead_outside_range`. It records whether text past the search range
+  or past the slice is seen.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
@@ -747,17 +755,6 @@ documentation permits (PROMPT.md §3):
 
 - For both `range(of:)` and `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`,
   `caseInsensitive` and `anchored` together. Nashi applies both modifiers as described in [CmpOpt].
-- For nil-locale `range(of:)`, try `(?<=x).` on a nonzero-origin slice of `-xe\u{301}`
-  with the range starting at `e`, ending before or after the mark, and with `anchored`
-  and `caseInsensitive` together. Which bounds are returned when lookbehind and a
-  decomposed grapheme occur in the same pattern match? Nashi falls back to ICU when
-  Swift Regex cannot compile a pattern. The swift-foundation `_range` implementation
-  in `String+Comparison.swift` uses a Swift Regex cache and subsequence matching.
-- Does `range(of:)` with `regularExpression`, `anchored` and `caseInsensitive` let
-  `a(?=y)` see past the upper search bound on a slice of `-Ay-`? Try a range covering
-  only `A`, first with `y` in the slice and then with the slice ending after `A`,
-  with nil and `en_US` locales. The swift-foundation regex search matches a
-  subsequence. Nashi passes a region within the receiver to ICU for explicit locales.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
