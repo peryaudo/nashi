@@ -445,6 +445,11 @@ Errors
   suffix as a package. Record `isPackageKey` and whether the enumerator visits the child
   with package skipping enabled. A general rule or a complete source for the suffix
   domain is still needed.
+  Added: `enumerator_url_package_metadata` (same names with and without `Contents/Info.plist`,
+  novel suffix included, recording `isPackageKey` and descent) and
+  `enumerator_url_package_root_and_nested` (package as enumeration root, nested packages and
+  plain directories inside a package). A probe cannot declare an app-level package suffix, so
+  that comparison remains open (needs a probe app with a document-type declaration).
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
