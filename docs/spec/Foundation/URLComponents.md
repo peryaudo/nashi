@@ -1030,9 +1030,11 @@ target the module `Foundation` exports Apple's swift-foundation, vendored at the
     `URLQueryItem` ends the process on the target ([OSS-pin] unwraps it by force).
     T4 covers the other members of `NSURLComponents`.
   - The probes of N9 test a copy with `is NSURL` using the class in
-    `Sources/Foundation/URL/NSURL.swift`. The inherited `NSURL.init()` entry remains
-    under this area in `api-docs` pending reassignment to `Foundation/NSURL`
-    (see `NSURL.md`, K6 and C8).
+    `Sources/Foundation/URL/NSURL.swift`. The catalog lists the inherited `NSURL.init()`
+    under this area pending reassignment to `Foundation/NSURL`.
+    The `Foundation/NSURL` probes show that the initializer builds,
+    returns an object equal to `NSURL(string: "")!` and bridges to a `URL` with empty
+    relative and absolute strings (see `NSURL.md` K6, C8 and B9).
   - Objective-C selectors are not written on the declarations. The Objective-C side of [D-ref-item]
     spells the members `initWithName:value:`, `name`, `value`, and `copyWithZone:` is
     `NSCopying`'s; attaching them is the implementer's, where the target's bridge of `String`

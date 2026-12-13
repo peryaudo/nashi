@@ -67,7 +67,9 @@ each has a compile probe the oracle built.
 - `Copyable`, `Escapable`, and `SendableMetatype` are also listed on D-type; every struct has them
   without a declaration, so `api-docs` carries no entry for them.
 - The class entry for `NSURL` belongs to this area because `URL.ReferenceType`
-  names it. Its members are recorded under `Foundation/NSURL`.
+  names it. The catalog lists the inherited `NSURL.init()` under
+  `Foundation/URLComponents` and the other members under `Foundation/NSURL`.
+  The initializer's behavior is covered in `NSURL.md` K6, C8 and B9.
 - Out, each for a later area of its own, with no entry here: members that read the device's file
   system or sandbox layout (the common-directory properties, `currentDirectory()`,
   `homeDirectory`, `homeDirectory(forUser:)`, `init(for:in:appropriateFor:create:)`, resource

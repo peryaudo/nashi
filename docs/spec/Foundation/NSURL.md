@@ -110,6 +110,10 @@ wording is read as "when the string has the hierarchical form".
 Each entry names a compile probe under `compileProbe`, except the six `relativeToURL:` spellings
 that the oracle's build refused (K2, "What the oracle's build refused").
 
+The inherited `NSURL.init()` has a separate entry under `Foundation/URLComponents`
+with no assigned compile probe. The 74 entries above exclude it. This area checks
+the call in `k6_init_builds`, its result in C8 and the conversion to `URL` in B9.
+
 ### Decisions taken from the pages
 
 - The entry `NSURL` itself (kind `class`) stays the entry of `Foundation/URL`, which added it for
