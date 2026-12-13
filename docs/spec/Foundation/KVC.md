@@ -512,15 +512,19 @@ Probe names below are relative to `Foundation/KVC`.
   `m6_ordered_set_proxy_reads_indexed` (indexed accessors) and
   `m6_ordered_set_proxy_reads_property` (property with a setter) record the count, every
   element, and the first and last member before and after an insertion and a removal.
-  Lookup is asked one call per probe. On indexed accessors over ["p", "q", "s"],
-  `m6_ordered_set_proxy_contains_indexed` and `m6_ordered_set_proxy_index_of_indexed` call
-  `contains` and `index(of:)` (-1 for `NSNotFound`) with "s" and "zz".
+  Lookup is asked in separate probes. On accessors over ["p", "q", "s"] that include
+  `indexInItemsOfObject:`, `m6_ordered_set_proxy_contains_indexed` and
+  `m6_ordered_set_proxy_index_of_indexed` call `contains` and `index(of:)` (-1 for
+  `NSNotFound`) with "s" and "zz" and record whether that method was asked.
   `m6_ordered_set_proxy_contains_property` and `m6_ordered_set_proxy_index_of_property` make
   the same calls on a setter-backed proxy. For the duplicate,
   `m6_ordered_set_proxy_duplicate_elements` adds "q" and reads the count and elements without
   a lookup (count 4 or 3 tells apart a proxy that keeps every indexed position from one that
   removes duplicates), and `m6_ordered_set_proxy_index_of_duplicate` calls `index(of: "q")`
-  on accessors holding "q" at indexes 1 and 3. See "Ended the process".
+  on accessors holding "q" at indexes 1 and 3 whose `indexInItemsOfObject:` answers the
+  later one (3 is the accessor's answer, 1 the first position). The fetched pages do not
+  name this accessor; the oracle's record of whether it is asked settles its use. See
+  "Ended the process".
 
 ## Boundaries and interactions of each symbol
 
@@ -776,3 +780,13 @@ the U and M probes), and operators on collections that support them.
   `m2_ordered_set_indexed_methods_add_existing` (`add("q")`) and
   `m6_ordered_set_proxy_duplicate_elements`; nearest inputs: the other
   `m6_ordered_set_proxy_contains_*` and `m6_ordered_set_proxy_index_of_*` probes.
+- M6. The same proxy (those four accessors only, so no lookup accessor) also ended the
+  process in three separate probes: `contains("s")` then `contains("zz")`; `index(of: "s")`
+  then `index(of: "zz")`; and `index(of: "q")` over ["p", "q", "s", "q"]. In the first two,
+  which of the two calls failed is not isolated. Precondition (general): a membership or index
+  lookup on an ordered-set proxy over indexed accessors that offer no lookup by member.
+  These probes (`m6_ordered_set_proxy_contains_indexed`, `..._index_of_indexed`,
+  `..._index_of_duplicate`) were repaired by adding `indexInItemsOfObject:`, so the failing
+  forms have no golden. One step short: `m6_ordered_set_proxy_reads_indexed` and
+  `m6_ordered_set_proxy_duplicate_elements`; nearest inputs: the three repaired probes and
+  the `..._property` lookup probes.
