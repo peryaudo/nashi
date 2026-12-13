@@ -2,12 +2,12 @@
   "probe": "Foundation/FileManager/enumerator_path_symlink_not_followed",
   "records": [
     {
-      "key": "nil",
+      "key": "sequence",
       "kind": "value",
-      "value": true
+      "value": ["d", "d/a", "l"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "185d8d0e1a3df9af1484f62ffc22c5872682772025400b646cded98f1f9fe976"
+  "source_sha256": "e5e32ff5ba67371d63c1288c7dbe9493f2b0850a41267faf8a7ed94a1d5e1da1"
 }

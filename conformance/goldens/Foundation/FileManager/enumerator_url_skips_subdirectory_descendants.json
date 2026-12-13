@@ -9,7 +9,7 @@
     {
       "key": "sequence",
       "kind": "value",
-      "value": ["z", "a"]
+      "value": ["a", "z"]
     },
     {
       "key": "postOrder",
@@ -24,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5fc334bf0a592441b7acaea677e06231b8a9ebf761523b9f419bfc3b17410ec1"
+  "source_sha256": "1d9afe8e1503b05d4450dc6ed8ca4d97134ed4217144c47f7c3b9242099d9d99"
 }
