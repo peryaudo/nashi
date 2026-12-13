@@ -298,8 +298,8 @@ golden of that text; each is repaired under its id.
   `make conform FILTER=Foundation/UUID`, through `harness/long-run`, exited 0 and reported
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux
   compile check for `random(using:)`. The latest rerun through `harness/long-run`
-  (`uuid-verify-implementer`) reported `state=exited` and `exit=killed` with an empty
-  command log. It produced no conformance verdict.
+  (`uuid-conform`) printed `tools/conform --filter Foundation/UUID` and reported
+  `state=exited` and `exit=killed`. It produced no conformance verdict.
   The earlier metadata recheck verified that all 47 current Apple documentation entries link to distinct public
   compile probes in this area with matching golden IDs, source SHA-256 hashes, and
   `compiles: true` records.
