@@ -271,6 +271,10 @@ golden of that text; each is repaired under its id.
   No probe repair or added probe in this item can close that gap: any call that names the method
   on Darwin under the current pin does not build (K5), and moving the pin is a toolchain switch
   with a re-capture of the goldens (ADR-0037), outside this area.
+  The golden records `compiles` as true whether or not the call was compiled, so its content alone
+  never confirms the signature: the confirmation is that the oracle that made it was pinned to
+  Xcode 26.4 or later. The record cannot name the branch taken, since the Nashi build compiles the
+  call and has to match the golden.
 
 ## Declarations
 
