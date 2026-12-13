@@ -352,7 +352,9 @@ Errors
   the ancestor itself when intermediates are enabled. See the `createDirectory_existing_*`,
   `createDirectory_parent_is_file` and `createDirectory_intermediates_false_missing_parent`
   probes. `createDirectory_default_permissions` and `createFile_attributes_permissions`
-  record 0755 and 0644 under the oracle process. B3 makes these dependent on the process umask.
+  record default modes 0755 and 0644 with umask explicitly set to 0022.
+  `createFile_attributes_permissions` also records 0600 for the explicitly requested mode.
+  Both probes restore the previous umask.
 - U9–U10, U26. `errors_exists_destination_keys` records Cocoa 516 with POSIX 17.
   Copy, move and hard link report both operation paths and use the source for the file path
   and URL. Their messages name the source and the destination's containing folder. A symbolic
@@ -389,11 +391,14 @@ Errors
   and both spellings of skip suppress the descendants of the last directory.
   See `enumerator_path_missing_and_file`, `enumerator_path_chain`,
   `enumerator_path_attributes`, `enumerator_path_skip_descendants`
-  and `enumerator_path_skip_descendents`.
+  and `enumerator_path_skip_descendents`. With an existing root,
+  `enumerator_path_symlink_not_followed` records the directory, its child and a symbolic link
+  to the directory, with no descendants under the link.
 - U20. Post-order adds a second visit to each directory after its descendants, with the
   post-order flag set on that visit. Relative URLs use the root URL as their base. Skipping
   hidden files suppresses dot files and their subtrees. The shallow option yields only root
-  children. A missing URL root produces an empty enumerator and invokes a supplied handler
+  children at level 1, with neither entry marked as post-order. The probe records the entries
+  in name order. A missing URL root produces an empty enumerator and invokes a supplied handler
   with the root URL and Cocoa error 260. See `enumerator_url_post_order`,
   `enumerator_url_produces_relative_paths`, `enumerator_url_skips_hidden`,
   `enumerator_url_skips_subdirectory_descendants` and `enumerator_url_missing_directory_handler`.
@@ -412,19 +417,8 @@ Errors
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
-- The path enumerator's treatment of AppleDouble entries and symbolic links within an existing
-  root needs a probe that first creates the root and records its entries. The existing
-  `enumerator_path_symlink_not_followed` records a missing root.
-- `moveItem` across volumes (B7): the sandbox is on one volume.
-- The order of `contentsOfDirectory` is undefined by D-member. For the shallow URL
-  enumerator, `enumerator_url_skips_subdirectory_descendants` records `z` before `a` in
-  the golden and `a` before `z` on the target. Compare entries together with their levels
-  and post-order flags in a normalized order to isolate the effect of the shallow option.
-- The target judge observed default modes 0775 and 0664, consistent with the worker shell's
-  umask of 0002. The golden modes 0755 and 0644 are consistent with 0022. Run
-  `createDirectory_default_permissions` and `createFile_attributes_permissions` with the
-  same deliberately set and restored umask on both platforms to isolate FileManager's
-  creation behavior from the process environment.
+- The path enumerator's treatment of AppleDouble entries needs a probe that creates an
+  AppleDouble name and a regular dot name in the root and records the entries returned.
 - `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
   without other frameworks; a directory named `x.app` with one entry would settle whether a
   name alone makes a package.
@@ -443,4 +437,5 @@ The later run after the directory enumeration option layout fix reached the work
 It reported staging 41 previously omitted probes and ended before printing a verdict.
 The subsequent target judge reported 241 of 244 public probes passing. The three
 failures were the two default-permission cases and the shallow URL enumerator sibling order
-described under “Not probed.”
+recorded before the probes set and restored the umask and normalized sibling order. The
+current goldens include those probe repairs and the corrected path enumerator symlink setup.
