@@ -116,12 +116,16 @@ extension NSLocale {
 
     // Information about the locale.
     public var localeIdentifier: String { locale.identifier }
-    public var languageIdentifier: String { Locale(identifier: locale.language._components._identifier).identifier(.bcp47) }
+    public var languageIdentifier: String {
+        var language = locale.language._components
+        language.script = nil
+        return Locale(identifier: language._identifier).identifier(.bcp47)
+    }
     @available(iOS, deprecated: 27.3)
     public var countryCode: String? { regionCode }
     public var regionCode: String? { locale.region?.identifier }
     public var languageCode: String { locale.language.languageCode?.identifier ?? "" }
-    public var scriptCode: String? { locale.language.script?.identifier }
+    public var scriptCode: String? { locale.language._components.script?.identifier }
     public var variantCode: String? { locale.variant?.identifier }
     public var exemplarCharacterSet: CharacterSet { locale.exemplarCharacterSet ?? CharacterSet() }
     public var calendarIdentifier: String { locale.calendar.identifier._cfCalendarIdentifier }

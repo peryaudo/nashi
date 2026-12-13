@@ -386,7 +386,9 @@ All probe names in this section are under `Foundation/Locale`.
 - U6. `current_pinned_locale` records `en_US_POSIX` for current and autoupdating current,
   an empty system identifier, and `["en"]` for the preferred languages and locale identifiers.
 - U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
-  `en_US@rg=gbzzzz`, with `en-US` for the language identifier. `nslocale_object_for_key`
+  `en_US@rg=gbzzzz`, with `en-US` for the language identifier. It records `zh-HK` as
+  the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
+  code is nil for `en_US`, `fr_FR` and `ja_JP`. `nslocale_object_for_key`
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
 - U12. `exemplar_character_set` records a non-nil set for English, Japanese, Arabic and the

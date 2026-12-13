@@ -69,11 +69,12 @@ extension Locale {
 
     internal static func _legacyComponents(fromIdentifier string: String) -> [String: String] {
         let locale = Locale(identifier: string)
+        let language = Locale.Language.Components(identifier: string)
         var components: [String: String] = [:]
-        components[NSLocale.Key.languageCode.rawValue] = locale.languageCode
-        components[NSLocale.Key.countryCode.rawValue] = locale.regionCode
-        components[NSLocale.Key.scriptCode.rawValue] = locale.scriptCode
-        components[NSLocale.Key.variantCode.rawValue] = locale.variantCode
+        components[NSLocale.Key.languageCode.rawValue] = language.languageCode?.identifier
+        components[NSLocale.Key.countryCode.rawValue] = language.region?.identifier
+        components[NSLocale.Key.scriptCode.rawValue] = language.script?.identifier
+        components[NSLocale.Key.variantCode.rawValue] = locale.variant?.identifier
 
         let identifier = locale.identifier(.icu)
         if let separator = identifier.firstIndex(of: "@") {
