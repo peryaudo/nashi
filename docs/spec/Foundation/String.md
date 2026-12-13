@@ -1155,6 +1155,32 @@ Format symbols of each locale identifier
   list. ICU still supplies symbols and patterns outside the recorded
   domain and attributes the samples leave undecided.
 
+Open combinations asked after the split-surrogate, numbering and Shift JIS answers
+- Do BCP 47 and ICU spellings of one script-bearing identifier give the same separators
+  and grouping when a numbering override and a region override are combined?
+  `format_locale_script_spellings_overrides` pairs both spellings of three scripts.
+- What applies when an explicit numbering system equals a non-Latin default, with and
+  without a region override (`format_locale_default_non_latin_override`), and which
+  minimum and repeating grouping widths show on shorter and longer integers
+  (`format_locale_grouping_run_lengths`)?
+- With explicit Latin numbering and nil separators, what do narrow unsigned and signed
+  conversions give (`format_locale_explicit_latin_narrow`), width and zero padding
+  including `%+08.2f` (`format_locale_explicit_latin_padding`), and the radix of `%a`
+  and `%A` (`format_locale_explicit_latin_hex_float`)? Each compares with implicit
+  numbering.
+- For a slice starting at a trailing surrogate, which range does
+  `rangeOfCharacter(from:options:range:)` return when the upper bound is inside an Indic
+  conjunct (`rangeOfCharacter_surrogate_start_conjunct_end`), an emoji modifier sequence
+  (`rangeOfCharacter_surrogate_start_modifier_end`) or before a combining mark of a
+  supplementary base (`rangeOfCharacter_surrogate_start_supplementary_mark_end`)? Each
+  uses explicit and inverted sets in both directions, with and without anchoring.
+- Does lossy Shift JIS write one byte for a run of combining voicing marks after
+  half-width kana with no voiced full-width form
+  (`data_shift_jis_lossy_unvoiceable_halfwidth_mark_receivers`)? The controls are strict
+  conversion (`data_shift_jis_strict_unvoiceable_halfwidth_mark_receivers`) and
+  standalone marks and full-width kana
+  (`data_shift_jis_lossy_standalone_fullwidth_mark_receivers`).
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
@@ -1171,23 +1197,7 @@ also succeeded with combining marks (`data_ascii_lossy_latin_combining`).
 
 ## Not probed
 
-- For `rangeOfCharacter` on a nonzero-origin slice, does the split lower pair
-  match when the upper bound is immediately before a combining mark inside a
-  supplementary-base grapheme, inside an Indic conjunct, or before an emoji
-  modifier? Check explicit and inverted sets with both directions and anchoring.
-- For lossy Shift JIS, does one replacement byte cover a combining voicing
-  run after half-width kana whose full-width equivalent has no voiced form?
-  Check standalone marks, full-width kana and strict conversion as controls.
-- For formatting identifiers outside the default locale list, which digits,
-  symbols and grouping widths apply when an explicit numbering system is the
-  same as the default but is non-Latin, or a numbering override accompanies a
-  region override? Check localized separators and signed, fixed and scientific
-  fields. Compare BCP 47 and ICU spellings of the same script-bearing identifier
-  with those overrides. For the recorded default locales, check shorter integers and runs
-  longer than seven digits to distinguish minimum grouping and repeating widths.
-  For explicit Latin numbering with nil separators, compare signed and unsigned
-  narrow conversions, zero padding and field width in `%+08.2f`, and the radix
-  of `%a` and `%A` with the same formats under implicit numbering.
+No open case is listed here; the cases formerly listed have probes under “Unspecified”.
 
 
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
