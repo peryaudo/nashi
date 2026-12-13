@@ -292,25 +292,16 @@ Probe names below are relative to Foundation/DateComponents.
   fixed zone and `GMT` inside the calendar description.
   The Codable goldens record the named keys, omission of nil, retention of false flags,
   conversion of the integer sentinel to nil and rejection of a string at the year key.
-  `json_encode_calendar_and_time_zone` records `current: 1` for the nested Gregorian
-  calendar in GMT with the en_US_POSIX locale. [SFC] emits that marker when the calendar
-  equals `Calendar.current`. `json_encode_current_calendar_equality` records equality
-  for the fixture and inequality after changing its first weekday.
-  `json_encode_calendar_standalone_vs_nested` records the same marker in both
-  positions: 1 for the fixture and the current calendar, and 0 for the modified
-  fixture. The current calendar's locale encodes its own marker as 1, while the
-  explicitly constructed locale encodes 0. [SFC] derives the current calendar from
-  locale preferences and the system time zone.
-  `json_encode_key_order_unsorted` records the sorted set of three keys and the year after
-  parsing.
-
-  The target judge reports that these three calendar probes fail. The current calendar in
-  the oracle golden has locale `en_US_POSIX` and first weekday 1. The target's current
-  calendar has locale `en_001` and first weekday 2. The target reports the fixed fixture
-  as unequal to its current calendar and encodes its calendar marker as 0, both
-  standalone and nested. Its current calendar still encodes marker 1 in both positions.
-  These comparisons depend on locale defaults, which PROMPT.md §7.1 excludes from
-  probes.
+  `json_encode_current_calendar_equality` records equality for a calendar configured
+  from the current calendar's settings and inequality after changing its first weekday,
+  including when stored in DateComponents. [SFC] sets the current marker based on
+  equality with `Calendar.current`.
+  `json_encode_calendar_standalone_vs_nested` records identical calendar JSON in both
+  positions for the current calendar (marker 1) and its modified copy (marker 0).
+  `json_encode_calendar_and_time_zone` records Asia/Tokyo in both zone fields, first
+  weekday 3, and matching markers with different calendar JSON text.
+  `json_encode_key_order_unsorted` records the sorted set of three keys and the year
+  after parsing.
 - U12. `archive_xml_of_year_month_day` records NS.year, NS.month and NS.day as integers,
   NS.leapMonth as integer zero and NS.repeatedDay as a plist boolean.
   `archive_round_trip_fields` records equality to the original object with an unset
@@ -318,6 +309,11 @@ Probe names below are relative to Foundation/DateComponents.
   because the archive records unset as false and class equality distinguishes them
   (`repeated_day_unset_vs_false_equality`). The secure round-trip probes also record
   preservation of the sampled fields, flags, calendar identifier and zone.
+  `repeated_day_unset_vs_false_equality` records that explicit false survives JSON
+  coding and decodes as unset through keyed archiving.
+  `archive_round_trip_fixed_offset_zone` records equality after decoding GMT+0530
+  with an offset of 19800 seconds. `archive_round_trip_autoupdating_zone` records a
+  decoded zone with the current identifier and year 2024.
   `copy_is_distinct_and_independent` and `copy_keeps_calendar_and_flags` record distinct
   objects and preservation of the sampled values.
   `archive_xml_nested_zone_only` and `archive_xml_nested_calendar_and_zone` record
@@ -342,21 +338,13 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Not probed
 
-- Check equality and inequality using explicitly configured calendars that differ only
-  in first weekday. For the current-calendar marker, compare standalone and nested
-  encoding of `Calendar.current` and a copy with a different first weekday. Record
-  the markers and compare the nested payload with the standalone payload within each
-  run so the result is independent of the concrete locale and week settings. For the
-  calendar-and-time-zone encoding probe, assert the explicit fields and compare the
-  nested calendar payload with the encoding of the same calendar on its own.
 - Record the component description and mirror child for a nonzero fixed offset and a
   named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
   -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
   and bridged flags. Also try unsupported raw units with one and several bits set.
 - Inspect bridged flags before and after decoding an archive with absent and false flag
-  keys, and round-trip a class instance with an explicitly false repeated-day flag to
-  check equality. Inspect an archive with all fifteen numeric fields populated to settle the
+  keys. Inspect an archive with all fifteen numeric fields populated to settle the
   keys for fields absent from the existing XML samples.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
