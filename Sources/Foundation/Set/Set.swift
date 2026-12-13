@@ -29,7 +29,20 @@ extension NSSet: NSSecureCoding {
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
         // NSSet.md R1-R5 and NSCoding.md Y16, Y18. Snapshot before calling the coder.
-        if let counted = self as? NSCountedSet {
+        if !coder.allowsKeyedCoding {
+            // NSCoding.md Y18(d). Both the distinct count and multiplicities use I.
+            let counted = self as? NSCountedSet
+            let entries = allObjects.map { ($0, counted?.count(for: $0)) }
+            var size = UInt32(entries.count)
+            coder.encodeValue(ofObjCType: "I", at: &size)
+            for (member, count) in entries {
+                coder.encode(member)
+                if let count {
+                    var multiplicity = UInt32(count)
+                    coder.encodeValue(ofObjCType: "I", at: &multiplicity)
+                }
+            }
+        } else if let counted = self as? NSCountedSet {
             let entries = allObjects.map { ($0, counted.count(for: $0)) }
             coder.encode(Int64(entries.count), forKey: "NS.count")
             for (index, entry) in entries.enumerated() {

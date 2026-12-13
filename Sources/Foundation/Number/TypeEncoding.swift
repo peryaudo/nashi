@@ -28,6 +28,13 @@ internal enum TypeEncoding {
         return layout.size
     }
 
+    // NSGetSizeAndAlignment consumes just the first type of a sequence.
+    static func read(_ encoding: UnsafePointer<CChar>) -> (Layout, UnsafePointer<CChar>) {
+        var reader = Reader(next: UnsafeRawPointer(encoding).assumingMemoryBound(to: UInt8.self))
+        guard let layout = reader.type() else { fatalError("Invalid Objective-C type encoding") }
+        return (layout, UnsafeRawPointer(reader.next).assumingMemoryBound(to: CChar.self))
+    }
+
     private static let pointer = Layout(size: MemoryLayout<UnsafeRawPointer>.size,
                                         alignment: MemoryLayout<UnsafeRawPointer>.alignment, containsPointer: true)
 
@@ -180,4 +187,13 @@ internal enum TypeEncoding {
     private static func rounded(_ offset: Int, to alignment: Int) -> Int {
         (offset + alignment - 1) / alignment * alignment
     }
+}
+
+// https://developer.apple.com/documentation/foundation/nsgetsizeandalignment(_:_:_:)
+public func NSGetSizeAndAlignment(_ typePtr: UnsafePointer<CChar>, _ sizep: UnsafeMutablePointer<Int>?,
+                                  _ alignp: UnsafeMutablePointer<Int>?) -> UnsafePointer<CChar> {
+    let (layout, next) = TypeEncoding.read(typePtr)
+    sizep?.pointee = layout.size
+    alignp?.pointee = layout.alignment
+    return next
 }

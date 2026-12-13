@@ -9,6 +9,10 @@
 
 import Foundation
 
+final class KeyedCoder: NSCoder {
+    override var allowsKeyedCoding: Bool { true }
+}
+
 func check(_ holds: Bool, _ what: String, line: Int32 = #line) {
     STCheck(holds ? 1 : 0, what, "main.swift", line)
 }
@@ -109,6 +113,7 @@ if CommandLine.arguments.count > 1 {
     case "mutable-init-coder": _ = NSMutableSet(coder: NSCoder())
     case "counted-init-coder": _ = NSCountedSet(coder: NSCoder())
     case "encode-with": set(["a"]).encode(with: NSCoder())
+    case "encode-keyed": set(["a"]).encode(with: KeyedCoder())
     case "null-init-coder": precondition(NSNull(coder: NSCoder()) === NSNull())
     case "null-encode-with": NSNull().encode(with: NSCoder())
     default: break

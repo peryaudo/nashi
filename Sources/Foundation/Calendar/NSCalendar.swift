@@ -5,7 +5,6 @@
 
 import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
-internal import NashiRuntime
 
 @objc(NSCalendar)
 open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
@@ -34,9 +33,9 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
         public static let islamicUmmAlQura = Self(rawValue: Calendar.Identifier.islamicUmmAlQura._cfCalendarIdentifier)
     }
 
-    // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
+    // Keyed fields follow DateComponents.md U12 and NSCoding.md R9.
     open class var supportsSecureCoding: Bool { true }
-    internal let value: Calendar
+    internal private(set) var value: Calendar
 
     internal init(_ value: Calendar) {
         self.value = value
@@ -54,12 +53,24 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
         Identifier(rawValue: value.identifier._cfCalendarIdentifier)
     }
 
+    public convenience init?(calendarIdentifier calendarIdentifierConstant: Identifier) {
+        self.init(identifier: calendarIdentifierConstant)
+    }
+
+    open var firstWeekday: Int {
+        get { value.firstWeekday }
+        set { value.firstWeekday = newValue }
+    }
+
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.identifier"),
-              let identifier = Calendar.Identifier(identifierString: name as String),
-              let zone = coder.decodeObject(of: NSTimeZone.self, forKey: "NS.timezone")
-        else { return nil }
+        guard coder.allowsKeyedCoding,
+              let name = coder.decodeObject(of: NSString.self, forKey: "NS.identifier"),
+              let identifier = Calendar.Identifier(identifierString: name as String)
+        else {
+            if coder.error == nil { coder.failWithError(codingError()) }
+            return nil
+        }
 
         var calendar = Calendar(identifier: identifier)
         if coder.containsValue(forKey: "NS.locale") {
@@ -67,29 +78,36 @@ open class NSCalendar: NSObject, NSCopying, NSSecureCoding {
             else { return nil }
             calendar.locale = locale.locale
         }
-        calendar.timeZone = zone.value
+        if coder.containsValue(forKey: "NS.timezone") {
+            guard let zone = coder.decodeObject(of: NSTimeZone.self, forKey: "NS.timezone")
+            else { return nil }
+            calendar.timeZone = zone.value
+        }
         if coder.containsValue(forKey: "NS.firstwkdy") {
             calendar.firstWeekday = coder.decodeInteger(forKey: "NS.firstwkdy")
         }
         if coder.containsValue(forKey: "NS.mindays") {
             calendar.minimumDaysInFirstWeek = coder.decodeInteger(forKey: "NS.mindays")
         }
+        guard coder.error == nil else { return nil }
         value = calendar
         super.init()
     }
 
     open func encode(with coder: NSCoder) {
-        coder.encode(value.identifier._cfCalendarIdentifier as NSString, forKey: "NS.identifier")
-        if let locale = value.locale {
+        guard coder.allowsKeyedCoding else { return coder.failWithError(codingError()) }
+        let snapshot = value
+        coder.encode(snapshot.identifier._cfCalendarIdentifier as NSString, forKey: "NS.identifier")
+        if let locale = snapshot.locale {
             coder.encode(NSLocale(localeIdentifier: locale.identifier), forKey: "NS.locale")
         }
-        coder.encode(NSTimeZone.archiveObject(for: value.timeZone), forKey: "NS.timezone")
-        coder.encode(value.firstWeekday, forKey: "NS.firstwkdy")
-        coder.encode(value.minimumDaysInFirstWeek, forKey: "NS.mindays")
+        coder.encode(NSTimeZone.archiveObject(for: snapshot.timeZone), forKey: "NS.timezone")
+        coder.encode(snapshot.firstWeekday, forKey: "NS.firstwkdy")
+        coder.encode(snapshot.minimumDaysInFirstWeek, forKey: "NS.mindays")
     }
 
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("NSCalendar.copy(with:)")
+        NSCalendar(value)
     }
 }

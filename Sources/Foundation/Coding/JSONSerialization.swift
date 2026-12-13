@@ -48,7 +48,7 @@ open class JSONSerialization: NSObject {
         }
     }
 
-    public struct WritingOptions: OptionSet {
+    public struct WritingOptions: OptionSet, Sendable {
         public let rawValue: UInt
 
         public init(rawValue: UInt) {

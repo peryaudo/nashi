@@ -71,3 +71,4 @@ Foundation/URLRequest
 Foundation/Locale
 Foundation/FileManager
 Foundation/SandboxDirectories
+Foundation/NSCoding

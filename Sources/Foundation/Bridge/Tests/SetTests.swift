@@ -42,7 +42,8 @@ final class SetTests: XCTestCase {
             try expectAbstractCoder("containsValue(forKey:)", of: program, reaching: argument)
         }
         try expectAbstractCoder("decodeInt64(forKey:)", of: program, reaching: "counted-init-coder")
-        try expectAbstractCoder("encode(_:forKey:)", of: program, reaching: "encode-with")
+        try expectAbstractCoder("encode(_:forKey:)", of: program, reaching: "encode-keyed")
+        try expectAbstractCoder("encodeValue(ofObjCType:at:)", of: program, reaching: "encode-with")
         for argument in ["null-init-coder", "null-encode-with"] {
             let ended = try execute([program.path, argument])
             XCTAssertEqual(ended.status, 0)

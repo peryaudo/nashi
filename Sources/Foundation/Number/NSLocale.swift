@@ -12,21 +12,6 @@ import FoundationEssentials
 
 @objc(NSLocale)
 open class NSLocale: NSObject, NSSecureCoding {
-    // Keyed fields recorded in docs/spec/Foundation/DateComponents.md, U12.
-    open class var supportsSecureCoding: Bool { true }
-
-    @objc(initWithCoder:)
-    public required init?(coder: NSCoder) {
-        guard let name = coder.decodeObject(of: NSString.self, forKey: "NS.identifier")
-        else { return nil }
-        locale = Locale(identifier: name as String)
-        super.init()
-    }
-
-    open func encode(with coder: NSCoder) {
-        coder.encode(locale.identifier as NSString, forKey: "NS.identifier")
-    }
-
     internal let locale: Locale
 
     @objc open var localeIdentifier: String { locale.identifier }
@@ -35,6 +20,25 @@ open class NSLocale: NSObject, NSSecureCoding {
     public init(localeIdentifier string: String) {
         locale = Locale(identifier: string)
         super.init()
+    }
+
+    // NSCoding.md K5, R9 and swift-foundation Locale_ObjC.swift.
+    open class var supportsSecureCoding: Bool { true }
+
+    @objc(initWithCoder:)
+    public required convenience init?(coder: NSCoder) {
+        guard coder.allowsKeyedCoding,
+              let identifier = coder.decodeObject(of: NSString.self, forKey: "NS.identifier"),
+              coder.error == nil else {
+            if coder.error == nil { coder.failWithError(codingError()) }
+            return nil
+        }
+        self.init(localeIdentifier: identifier as String)
+    }
+
+    open func encode(with coder: NSCoder) {
+        guard coder.allowsKeyedCoding else { return coder.failWithError(codingError()) }
+        coder.encode(localeIdentifier, forKey: "NS.identifier")
     }
 
     internal init(locale: Locale) {
