@@ -24,7 +24,16 @@ extension CharacterSet {
             }
         }
 
-        func allows(_ scalar: UInt32) -> Bool {
+        // String.md Y4: the host set also contains the delimiters of an IP
+        // literal. The encoder decides where they can appear (E4).
+        func contains(_ scalar: UInt32) -> Bool {
+            if self == .host, let ascii = UInt8(exactly: scalar), ":[]".utf8.contains(ascii) {
+                return true
+            }
+            return allowsUnescaped(scalar)
+        }
+
+        func allowsUnescaped(_ scalar: UInt32) -> Bool {
             guard scalar < 128 else {
                 return false
             }
@@ -52,10 +61,11 @@ extension StringProtocol {
         }
         var body = bytes[...]
         var closing: UInt8?
-        switch allowedCharacters.urlComponent {
+        let component = allowedCharacters.urlComponent
+        switch component {
         case .path:
             while let byte = body.first, byte != UInt8(ascii: "/") {
-                write(byte, allowed: byte != UInt8(ascii: ":") && CharacterSet.URLComponent.path.allows(UInt32(byte)))
+                write(byte, allowed: byte != UInt8(ascii: ":") && CharacterSet.URLComponent.path.allowsUnescaped(UInt32(byte)))
                 body = body.dropFirst()
             }
         case .host where bytes.count >= 2 && bytes.first == UInt8(ascii: "[") && bytes.last == UInt8(ascii: "]"):
@@ -64,14 +74,15 @@ extension StringProtocol {
             closing = UInt8(ascii: "]")
             for byte in body {
                 // The set of a future IP literal is the user set and the colon.
-                write(byte, allowed: byte == UInt8(ascii: ":") || CharacterSet.URLComponent.user.allows(UInt32(byte)))
+                write(byte, allowed: byte == UInt8(ascii: ":") || CharacterSet.URLComponent.host.allowsUnescaped(UInt32(byte)))
             }
             body = []
         default:
             break
         }
         for byte in body {
-            write(byte, allowed: byte < 0x80 && allowedCharacters.holds(UInt32(byte)))
+            let scalar = UInt32(byte)
+            write(byte, allowed: byte < 0x80 && (component?.allowsUnescaped(scalar) ?? allowedCharacters.holds(scalar)))
         }
         if let closing {
             output.append(closing)

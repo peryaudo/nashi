@@ -662,6 +662,12 @@ check(pair(spaced.rangeOfCharacter(from: .letters, options: [.anchored, .backwar
 check(spaced.rangeOfCharacter(from: .letters, options: .anchored).location == NSNotFound, "a set at the start")
 check(pair(spaced.rangeOfCharacter(from: CharacterSet(charactersIn: "\u{1F600}"), options: [], range: NSRange(location: 8, length: 3))) == [NSNotFound, 0], "half a pair is not its character")
 
+// String.md Y4 and E4: host delimiters are members even where the encoder escapes them.
+let hostSet = CharacterSet.urlHostAllowed
+check("[a:b]/c:d]".trimmingCharacters(in: hostSet) == "/", "host delimiters in a character set")
+check("a[b:c]".addingPercentEncoding(withAllowedCharacters: hostSet) == "a%5Bb%3Ac%5D", "delimiters in a host name")
+check("[a[b:c]]".addingPercentEncoding(withAllowedCharacters: hostSet) == "[a%5Bb:c%5D]", "delimiters in an IP literal")
+
 // Japanese EUC writes JIS X 0201 kana and JIS X 0208, never code set 3 (JIS X 0212, byte 0x8F).
 let euc = "a\u{3042}\u{FF71}\u{3B1}"
 check(euc.data(using: .japaneseEUC).map { [UInt8]($0) } == [0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1], "Japanese EUC bytes")

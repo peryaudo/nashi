@@ -655,7 +655,7 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 689 probes (495 when the area was first written; the later ones record
+The public set has 701 probes (495 when the area was first written; the later ones record
 the encodings, transforms and percent sets the memo cites by name, locale-dependent casing,
 comparison, search, number formatting, the input classes the holdout covered alone, and the
 localized format conversions listed above).
@@ -665,14 +665,17 @@ Nashi target on 2026-12-12. Later that day,
 `tools/conform --filter Foundation/String --results .build/StringLocaleCheck/results --no-write`
 reported **667/667 PASS** for public probes run by ProbeHost on the Nashi target. On
 2026-12-13, `tools/conform --filter Foundation/String --results .build/StringX23/results --no-write`
-reported **672/672 PASS** for public probes run by ProbeHost on the Nashi target.
+reported **672/672 PASS** for public probes run by ProbeHost on the Nashi target. Later on
+2026-12-13, `tools/conform --filter Foundation/String --results .build/StringY4/results --no-write`
+reported **684/684 PASS** for public probes run by ProbeHost on the Nashi target.
 The run used a fresh build of Foundation with the value type modules from the
-worktree's target build. The five additions since the 667-probe run cover CR LF
+worktree's target build. The twelve additions since the 672-probe run check the
+six URL sets directly (Y4). The previous five additions cover CR LF
 replacement and case expansions without a locale (X23). The preceding 30 additions
 cover supplementary
 alphanumeric membership (Y5), Japanese EUC decoding (X13), emoji modifiers (X14),
 localized comparison (X16), Japanese conversions and Turkic folding on slices (X21),
-and format fields (X17, X19, X20 and X22). All three runs came before the localized format probes
+and format fields (X17, X19, X20 and X22). All four runs came before the localized format probes
 from `main` joined the set; the full set has not been judged together since.
 
 Every one of the 41 entries has one compile
@@ -877,7 +880,8 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   (`replacing_regex_template`).
 - E4. `urlPathAllowed` holds `;` (`percent_add_path`), as swift-foundation's mask says and
   `kURLPathAllowedCharacters` of `CFURLComponents_URIParser.c` does not: the simulator follows
-  swift-foundation, whose masks Nashi takes for all six sets; `urlHostAllowed` escapes `:` and
+  swift-foundation. Nashi uses its masks for encoding all six components (Y4).
+  Encoding with `urlHostAllowed` escapes `:` and
   `/` (`percent_add_host`). The path set's mask allows `:`, but a lone `:` is escaped
   (`percent_set_ascii_urlPathAllowed` has no 58): Nashi takes the rule of
   `URLEncoder.percentEncode(path:)` in swift-foundation `URLEncoder.swift`, which escapes every
@@ -1204,20 +1208,17 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`characterSet_newlines_astral_sample`). The last two probes call `CharacterSet.contains(_:)`
   (iOS 8.0, https://developer.apple.com/documentation/foundation/characterset/contains(_:),
   fetched 2026-12-08: whether the set holds the scalar), which Nashi declares and api-docs lists.
-- Y4. Which ASCII characters each URL set holds beyond the probed ones (E4): a probe recording,
-  for each of U+0020 to U+007E, the answer of `addingPercentEncoding(withAllowedCharacters:)` for
-  each of the six sets records them whole; whether any set holds a character above U+007F is
-  told apart by the same probe over U+0080 to U+00FF and a sample above.
-  Probes: `percent_set_ascii_<set>` and `percent_set_high_<set>` for each of the six sets (`urlPathAllowed` holds ';' per `percent_add_path`).
-  Oracle answer: for each one-character string of U+0020 to U+007E, the characters left as
-  they are (`percent_set_ascii_<set>`) are, for the query, fragment, user, password and host
-  sets, exactly those of their masks in `URLComponentAllowedMask`; for the path set, those of its
-  mask without `:` (58), which a lone `:` escapes (E4's colon rule; the golden does not say
-  whether a `:` after a `/` is escaped). No set leaves a character above U+007F as it is
-  (`percent_set_high_<set>`, which record an empty `allowed` for every set).
-  `CharacterSet.contains(_:)` over each set is recorded whole for U+0000 to U+007F in
-  `characterSet_contains_ascii_<set>` (so whether `urlPathAllowed` holds `:` is settled directly,
-  not hidden by the colon rule) and for a non-ASCII sample in `characterSet_contains_high_<set>`.
+- Y4. For all of ASCII, `characterSet_contains_ascii_<set>` records the members of each
+  URL set. Query, fragment, path, user and password match their respective swift-foundation
+  `URLComponentAllowedMask` values. The path set includes `:` and `;`. The host set contains
+  the host mask plus `:`, `[` and `]` (`characterSet_contains_ascii_urlHostAllowed`).
+  None of the six sets contains any of the ten non-ASCII scalars sampled in
+  `characterSet_contains_high_<set>`.
+  For single characters from U+0020 through U+007E, `percent_set_ascii_<set>` leaves
+  exactly the members unchanged except for a path colon and the three extra host
+  delimiters. E4 gives the rules for these characters in context. In
+  `percent_set_high_<set>`, each set escapes every scalar from U+0080 through U+00FF
+  as well as U+3042, U+20AC and U+1F600.
 
 - Y5. `CharacterSet.alphanumerics.contains(_:)` agrees with the target's `letters` plus
   the number categories Nd, Nl and No for every BMP scalar

@@ -29,7 +29,7 @@ public struct CharacterSet: Sendable {
             case .newlines:
                 return isNewlineScalar(scalar)
             case .url(let component):
-                return component.allows(scalar)
+                return component.contains(scalar)
             case .inverted(let members):
                 return !members.holds(scalar)
             }
