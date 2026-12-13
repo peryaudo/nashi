@@ -42,16 +42,12 @@ run covers the baseline probes, the later collection and value coding probes
 (Y16–Y19), and the six file archive probes (Y1), including `y1_file_invalid_root`
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
-probes described under Target dependencies. Subsequent verification attempts ended before a verdict. The build retry at
-`72611d10a` and the conformance retries through `10430bfce` reported
-`state=exited` and `exit=killed`. A fresh conformance retry at `d4b1ce267`
-printed `tools/conform --filter Foundation/NSCoding` and exited with the same
-status before producing a probe count. The retry at `d0268c260` also
-reported `state=exited` and `exit=killed` without a verdict. The retry at
-`f20aa313e` printed the filter command and reported the same exit status
-before producing a probe count. The retry at `505f363f4` also printed the
-filter command, then returned `state=exited` and `exit=killed` with no
-probe verdict.
+probes described under Target dependencies.
+
+Subsequent build and conformance retries through `03f72a125` reported
+`state=exited` and `exit=killed` before a verdict. The latest conformance
+retry printed `tools/conform --filter Foundation/NSCoding` and produced
+no probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
