@@ -32,7 +32,8 @@ decides (PROMPT.md §3).
 The oracle has run for U1 to U30, U32 and U34 (U31 has no probe yet). Every public probe under
 `conformance/probes/Foundation/URLComponents/` has a golden under
 `conformance/goldens/Foundation/URLComponents/`, including the conditional casts and the
-class and bits of the resulting optional reference (A33). Six earlier versions of probes
+class and bits of the resulting optional reference (A33) and the masked descriptions of
+direct and bridged query items (A34). Six earlier versions of probes
 of a program's own subclass of `NSURLComponents` retired without goldens ("Retired probes").
 N9 and N10 describe the questions that remain open. The
 goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
@@ -767,6 +768,12 @@ No public probe replaces the conversion probes; N10 stays open.
   objects and copies, as well as the components description. With `item-description` it
   trapped at `NSURLQueryItem.description`.
   Those were Linux results before the description probes of A34.
+- With the six A34 probes, `make conform FILTER=Foundation/URLComponents` reported
+  `Foundation/URLComponents: public 335/335 PASS` on the Nashi target. The separate
+  `URLComponents` program printed `checks: 40` and, with `item-description`, `checks: 5`.
+  The latter checks compare the unmasked address with each object's pointer and verify
+  both fields for direct, bridged and copied items. The oracle probes mask the address
+  and cover direct and bridged items only (N14).
 
 ## On the target (M4)
 
