@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TimeZone/nstz_seconds_int_min_neighbor",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "464d78ca02cbbde5683307409eab49fec8c34a5b9490fad599afb538aae19ebb"
+}
