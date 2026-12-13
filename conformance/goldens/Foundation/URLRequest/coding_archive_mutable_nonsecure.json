@@ -20,9 +20,19 @@
       "key": "secureDecodeThrew",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "secureDecodeThrewDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "secureDecodeThrewCode",
+      "kind": "value",
+      "value": 4865
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7714b298d926cd8c9d6e5a0ea305350909f3e9f058ed2857225ccb259d1e242c"
+  "source_sha256": "5f66b3884446f4b599164b42f79c087cc1105b97e2d7ea3d41912a3d09a175a3"
 }
