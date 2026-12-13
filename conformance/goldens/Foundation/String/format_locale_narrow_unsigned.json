@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_narrow_unsigned",
+  "records": [
+    {
+      "key": "sign_en",
+      "kind": "value",
+      "value": "18,446,744,073,709,551,488|18,446,744,073,709,518,848|18,446,744,071,562,067,968"
+    },
+    {
+      "key": "sign_nil",
+      "kind": "value",
+      "value": "128|32768|2147483648"
+    },
+    {
+      "key": "noSign_en",
+      "kind": "value",
+      "value": "127|32,767|2,147,483,647"
+    },
+    {
+      "key": "noSign_nil",
+      "kind": "value",
+      "value": "127|32767|2147483647"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f077da1c173a4df624542a165d2ebf39f38791f93c468ced9717d5f3d033b4"
+}

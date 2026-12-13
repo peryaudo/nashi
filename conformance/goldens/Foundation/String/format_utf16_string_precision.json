@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_utf16_string_precision",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [91, 32, 32, 128512, 93]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [91, 128512, 97, 93]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c211e7167a4109ab425a788d540ef8a043af2a1ee1cb11517d2321367b755639"
+}

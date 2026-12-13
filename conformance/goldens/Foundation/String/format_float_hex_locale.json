@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_float_hex_locale",
+  "records": [
+    {
+      "key": "de_DE",
+      "kind": "value",
+      "value": [91, 32, 48, 120, 49, 44, 52, 48, 112, 43, 48, 93, 91, 45, 48, 88, 49, 44, 56, 80, 43, 48, 93]
+    },
+    {
+      "key": "ar_EG",
+      "kind": "value",
+      "value": [91, 32, 48, 120, 49, 1643, 52, 48, 112, 43, 48, 93, 91, 45, 48, 88, 49, 1643, 56, 80, 43, 48, 93]
+    },
+    {
+      "key": "special",
+      "kind": "value",
+      "value": "inf nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aacc5793f2d31ffa0e92c6fed40400e9886e8eb5100477b1b950fa6887c5605"
+}

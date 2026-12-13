@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/String/characterSet_alphanumerics_plane2",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": [
+        [131072, 173791],
+        [173824, 177977],
+        [177984, 178205],
+        [178208, 183969],
+        [183984, 191456],
+        [191472, 192093],
+        [194560, 195101]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84ee67211eb455bbca30f7a9b07cb5c682c182252a74da9ee806acf3f4103f6"
+}

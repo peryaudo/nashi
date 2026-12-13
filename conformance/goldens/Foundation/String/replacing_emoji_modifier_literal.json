@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/replacing_emoji_modifier_literal",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "diacriticInsensitive",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": [128075, 127997]
+    },
+    {
+      "key": "replacedLiteral",
+      "kind": "value",
+      "value": [88, 127997]
+    },
+    {
+      "key": "compareDI",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6329791fd55c614747207d0efaaec742da02c5c39a55c33b900305e37a1195ce"
+}

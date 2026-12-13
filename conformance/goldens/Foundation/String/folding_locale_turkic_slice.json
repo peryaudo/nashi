@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/folding_locale_turkic_slice",
+  "records": [
+    {
+      "key": "fold_trv_TW",
+      "kind": "value",
+      "value": [305, 105]
+    },
+    {
+      "key": "range_trv_TW",
+      "kind": "value",
+      "value": [2, 5]
+    },
+    {
+      "key": "fold_azb_IR",
+      "kind": "value",
+      "value": [305, 105]
+    },
+    {
+      "key": "range_azb_IR",
+      "kind": "value",
+      "value": [2, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56edd58cedca59214d87459033c0e8e37075480f9eb2adb03f5b2b29a6b18016"
+}

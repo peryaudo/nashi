@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/characterSet_alphanumerics_plane12",
+  "records": [
+    {
+      "key": "runs",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "908a28d8bc761490ff0259ee41e61e5f5867da49782c2dc384123fedaeae9549"
+}

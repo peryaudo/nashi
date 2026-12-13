@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_locale_left_zero_flag",
+  "records": [
+    {
+      "key": "leftZero",
+      "kind": "value",
+      "value": "[7    ]"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "[00,007]"
+    },
+    {
+      "key": "leftZeroNil",
+      "kind": "value",
+      "value": "[7    ]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14a190f251ce1d526b9f8127f8e78cf4b5c47befe53d0ef027368b312e7c835"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_c_string_mac_roman",
+  "records": [
+    {
+      "key": "precision",
+      "kind": "value",
+      "value": [91, 32, 32, 65, 233, 93]
+    },
+    {
+      "key": "whole",
+      "kind": "value",
+      "value": [91, 65, 233, 66, 93]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": "[(null)]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e60534920ca98e8d6c9537185e312cc28a99ad8c8c9a29947fc2d6f53900d3b9"
+}

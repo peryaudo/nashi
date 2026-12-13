@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/data_euc_mixed_sequence",
+  "records": [
+    {
+      "key": "full",
+      "kind": "value",
+      "value": [65, 169, 12354, 65217, 67]
+    },
+    {
+      "key": "trailing8E",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "prefix",
+      "kind": "value",
+      "value": [65, 169, 12354]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483bb85f0c0772078dacfd6fd809de38d14db72f77d7ae25e730c63963bcb757"
+}

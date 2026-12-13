@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_star_positional",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "   3.50"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd92039d7c40447b2c974c682d50ff00977240dfa8a6aa328c49d3eb57ccb2a"
+}

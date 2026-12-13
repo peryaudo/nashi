@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_slice_japanese_encodings",
+  "records": [
+    {
+      "key": "eucStrict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "eucLossy",
+      "kind": "value",
+      "value": [63, 164, 162, 63, 63, 165, 162]
+    },
+    {
+      "key": "sjisStrict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sjisLossy",
+      "kind": "value",
+      "value": [63, 130, 160, 63, 63, 131, 65]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb713c79f44f28f519bc4fd0e7f48e6bfbb78115e4becfcc718216e6cb0c088b"
+}

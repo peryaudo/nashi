@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_utf16_char_fields",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [128512]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68e4954e655bd58083bdc6c1c36fb3ef9f11ec6ac8d019e087a67b4982f9d580"
+}

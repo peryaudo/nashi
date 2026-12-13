@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_char_field_bytes",
+  "records": [
+    {
+      "key": "zeroes",
+      "kind": "value",
+      "value": [91, 32, 32, 93, 91, 93, 91, 0, 93]
+    },
+    {
+      "key": "highBytes",
+      "kind": "value",
+      "value": [195, 169]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "539a81f8982c5650b23d879ea0955dc797b287674611389ce154014603e44917"
+}
