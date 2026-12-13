@@ -1632,13 +1632,9 @@ among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³�
 The exact maximum remains unknown. The attempted reads inside the bracket
 exceeded the one-second probe budget (R19) and yielded no decode result.
 
-This limit is not probeable under R19: the reader's cost grows with the
-multiplicity, so any value between 2²⁸ and 2⁶⁰ that the reader accepts takes
-longer than one second to read, and one it rejects is only told apart by
-waiting. No probe can record where acceptance ends within the time budget, so
-the maximum is left open on purpose and no further reads in the bracket are
-asked. The public probes at 2²⁸ (accepted) and 2⁶⁰ (rejected) are the
-whole observable boundary.
+The direct reads attempted within this bracket exceeded the R19 budget.
+The nearest completed observations are acceptance at 2²⁸ and rejection
+at 2⁶⁰. The exact maximum remains open pending a bounded observation.
 See Y19 under “Not probed” for the target's range check.
 
 ## Boundaries and interactions of each symbol
@@ -2015,9 +2011,9 @@ These cases lack direct observations. The inputs that would settle them are name
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
   multiplicity of 2³² + 1 in binary and XML.
-  Establishing the simulator limit needs a bounded read at the largest
-  accepted count and the next integer. A single-field read at 2³² would
-  distinguish the target choice from an unsigned 32-bit limit.
+  Establishing the simulator limit would require a bounded observation
+  that distinguishes acceptance at the largest count from rejection at
+  the next integer.
   Try counts 2 and 3 on the same reference and compare the result with a
   single field holding 5. On success, archive the merged set again and
   read it back to check both directions.
