@@ -268,7 +268,7 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 ### Dynamic classes of Objective-C literals
 
 N9 measures class registrations and ancestry. The Swift observations in N1–N5,
-N7 and N8 identify heap objects. To observe the object-to-class
+N7, N8 and N10 identify heap objects. To observe the object-to-class
 mapping directly on the simulator, inspect a literal capturing a local variable
 in its defining scope and a file-scope literal without captures, both before
 copying (D4). This observation requires an Objective-C helper compiled with
@@ -278,10 +278,10 @@ at first inspection. With the Objective-C helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
-Review findings on this gap are answered by this entry and not by a probe: Swift
-never sees an uncopied stack or global literal, and the probe build takes no
-Objective-C source, so no probe in this area can observe it. N9 stays the
-coverage (class lookup of the stack and global names and their chains).
+Every Swift block directly inspected by these probes has the heap class.
+The public probe build accepts only Swift sources, so the Objective-C helper
+setup above is outside current probe coverage. N9 covers the registered stack
+and global class names and their chains.
 
 ### Other areas
 
