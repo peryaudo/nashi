@@ -1036,3 +1036,8 @@ At branch head `2e40f0502`, the `filemanager-conform` run of
 `make conform FILTER=Foundation/FileManager` printed only the conform
 invocation. The harness reported `state=exited` and `exit=killed` before the
 judge printed a verdict.
+
+At branch head `2ac35f9a6`, the `fm-public` run of
+`make conform FILTER=Foundation/FileManager` ended with `state=exited`
+and `exit=killed` after printing only the conform invocation. The judge
+printed no verdict for the current suite.
