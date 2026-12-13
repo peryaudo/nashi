@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/format_locale_other_separators_public",
+  "records": [
+    {
+      "key": "swedish_float",
+      "kind": "value",
+      "value": "1 234,50"
+    },
+    {
+      "key": "spanish_float",
+      "kind": "value",
+      "value": "0,500"
+    },
+    {
+      "key": "austrian_integer",
+      "kind": "value",
+      "value": "9.876.543"
+    },
+    {
+      "key": "indian_integer",
+      "kind": "value",
+      "value": "98,76,543"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48df7316f147349b302ffd32657ed53e684a5245fc6833b02cbc264b52edd1fe"
+}
