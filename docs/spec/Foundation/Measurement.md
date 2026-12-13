@@ -957,10 +957,9 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   `.leastNonzeroMagnitude`, and classification for `.nan`
   (`nsmeasurement_init_nonfinite`); a plain `Unit` and a user subclass of `Unit` that overrides
   `copy(with:)` to return a new object: whether `unit` is the passed object or that copy
-  (`nsmeasurement_unit_copying`). Sign and payload of a NaN amount: the `bitPattern` of
-  `doubleValue` for a positive quiet NaN of payload 1 (`0x7ff8000000000001`) and a negative one
-  of payload `0xabc` (`0xfff8000000000abc`) with `UnitMass.grams`, which tells preserved bits
-  from a replaced NaN (`nsmeasurement_init_nan_payload`).
+  (`nsmeasurement_unit_copying`). With `UnitMass.grams`, the getter preserves the tested
+  positive and negative quiet NaNs bit for bit (`0x7ff8000000000001` and
+  `0xfff8000000000abc`, respectively, in `nsmeasurement_init_nan_payload`).
 - N2 `NSCopying`: `copy(with: nil)` `===` (`nsmeasurement_copy_zone`); a copy's `doubleValue`
   and `unit` (`nsmeasurement_copy_fields`); `isEqual` of two distinct measurements with one value
   and unit, and of two whose plain units are distinct objects of one symbol
@@ -1141,6 +1140,13 @@ centigrams and milliseconds. The tables and conversion probes record doubles as 
   immediately above 0.5 (`nsmeasurement_hash_half_boundary`). These observations
   support adding 0.5 before flooring the fractional magnitude and bounding the
   negative remainder at −0.5 before scaling.
+- N10 Every tested measurement compares equal to itself, including measurements of
+  NaN and either infinity. Distinct measurements of the same positive or negative
+  infinity compare unequal, as do the tested pairs involving NaN, even when the
+  NaN bits match. Distinct measurements of either sign of zero compare equal.
+  Both goldens show these results with a shared meters unit and with separately
+  created plain units of the same symbol, respectively
+  (`nsmeasurement_isequal_nonfinite_same_unit`, `nsmeasurement_isequal_nonfinite_plain_units`).
 - U11 The tested `NSData` and runtime-created `NSNumber` subclasses inherit a true
   `supportsSecureCoding` and archive successfully. The number probe additionally records
   that its `initWithCoder:` implementation differs from its superclass's
