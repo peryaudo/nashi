@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/Measurement/units_coder_class_duration",
+  "records": [
+    {
+      "key": "hours.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hours.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hours.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minutes.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minutes.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minutes.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seconds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "seconds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "seconds.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "milliseconds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "milliseconds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "milliseconds.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "microseconds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "microseconds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "microseconds.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanoseconds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanoseconds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanoseconds.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picoseconds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picoseconds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "picoseconds.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01a9692b44e9d7cba970f906fb8f987c04ae615f8f1e02df971b07c08ba0539c"
+}

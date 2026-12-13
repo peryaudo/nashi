@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/units_coder_class_temperature",
+  "records": [
+    {
+      "key": "kelvin.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kelvin.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kelvin.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "celsius.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fahrenheit.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fahrenheit.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fahrenheit.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a558cfde6b4eb0a5c96018ff7b58217713552dd567cffdf6d9dd2401ae11114d"
+}

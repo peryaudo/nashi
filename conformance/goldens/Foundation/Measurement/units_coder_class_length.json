@@ -1,0 +1,338 @@
+{
+  "probe": "Foundation/Measurement/units_coder_class_length",
+  "records": [
+    {
+      "key": "megameters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "megameters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "megameters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kilometers.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kilometers.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kilometers.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hectometers.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hectometers.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hectometers.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decameters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decameters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decameters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "meters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "meters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "meters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimeters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decimeters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decimeters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "centimeters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "centimeters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "centimeters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "millimeters.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "millimeters.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "millimeters.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "micrometers.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "micrometers.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "micrometers.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanometers.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanometers.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanometers.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picometers.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picometers.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "picometers.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inches.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "inches.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inches.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "feet.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "feet.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "feet.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "yards.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "yards.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "yards.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "miles.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "miles.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "miles.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scandinavianMiles.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scandinavianMiles.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scandinavianMiles.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightyears.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "lightyears.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightyears.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nauticalMiles.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nauticalMiles.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nauticalMiles.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fathoms.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fathoms.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fathoms.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "furlongs.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "furlongs.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "furlongs.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "astronomicalUnits.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "astronomicalUnits.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "astronomicalUnits.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parsecs.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parsecs.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parsecs.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed777aa55f7aaa8c1d9006806f9f3908cb0b57cf3f7668b12f9dca141abed2a"
+}

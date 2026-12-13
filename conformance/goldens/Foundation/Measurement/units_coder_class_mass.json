@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/Measurement/units_coder_class_mass",
+  "records": [
+    {
+      "key": "kilograms.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kilograms.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kilograms.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "grams.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "grams.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grams.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decigrams.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decigrams.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decigrams.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "centigrams.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "centigrams.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "centigrams.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "milligrams.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "milligrams.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "milligrams.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "micrograms.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "micrograms.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "micrograms.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanograms.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanograms.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanograms.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picograms.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "picograms.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "picograms.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ounces.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ounces.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ounces.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pounds.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pounds.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pounds.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stones.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stones.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stones.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metricTons.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "metricTons.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "metricTons.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shortTons.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shortTons.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shortTons.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "carats.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "carats.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "carats.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ouncesTroy.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ouncesTroy.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ouncesTroy.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slugs.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slugs.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "slugs.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e8865b08acd57abf6b6295ee7ac20adc0df66b3c00eaadb82450de75b361df"
+}

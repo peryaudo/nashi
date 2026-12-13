@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Measurement/units_coder_class_twin",
+  "records": [
+    {
+      "key": "parsecs.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parsecs.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parsecs.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slugs.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "slugs.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "slugs.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minutes.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minutes.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minutes.sameClass",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.originalIsDeclared",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "celsius.readIsDeclared",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "celsius.sameClass",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0062a09ac057bc5f066057ae687c7488ce7b568e8d4fd198de62565fcba0df6b"
+}
