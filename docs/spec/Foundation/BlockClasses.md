@@ -252,6 +252,14 @@ Swift-only sources (R41). With that helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
+Gap: Swift always yields a heap block when a `@convention(block)` closure is
+converted, so no Swift-only probe can observe a stack or a global storage
+block. The pairing of the stack and global storage symbols with
+`__NSStackBlock__` and `__NSGlobalBlock__` therefore stays unsettled until a
+probe-infrastructure item permits an Objective-C helper in the probe build
+(R41 forbids it today). That item is requested from the flow, not from this
+area; once it exists, the probes above are added here and in the holdout.
+
 ### Other areas
 
 `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
