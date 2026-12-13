@@ -1629,7 +1629,13 @@ reader combines unequal counts for the same reference.
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸, 2⁵⁵, 2⁵⁶ and 2⁵⁸ timed out and were discarded without goldens.
-The exact limit remains unknown. See Y19 under “Not probed” for the target's
+The only power of two between 2²⁸ and 2⁶⁰ without an observation is 2⁵⁹;
+`y19_g_counted_2p59` asks it. A rejection returns at once, so a read that
+timed out at a smaller count was accepted and still being worked through,
+and the limit lies above 2⁵⁸. If 2⁵⁹ also times out it is discarded like the
+others, and no probe within the one-second budget (R19) can place the limit
+more closely than the interval above 2⁵⁸ and up to 2⁶⁰. The exact limit
+remains unknown. See Y19 under “Not probed” for the target's
 range check.
 
 ## Boundaries and interactions of each symbol
