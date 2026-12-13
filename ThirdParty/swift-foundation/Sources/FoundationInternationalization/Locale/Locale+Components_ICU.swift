@@ -18,7 +18,7 @@
 import FoundationEssentials
 #endif
 
-#if NASHI_LEGACY_LOCALE
+#if canImport(_NashiFormatterTypes)
 internal import _NashiFormatterTypes
 #endif
 
