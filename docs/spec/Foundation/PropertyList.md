@@ -1056,6 +1056,14 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   binary. Nashi follows the [swift-foundation framework bridge](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Compatibility.swift)
   to NSDecimalNumber and uses the [decimal conversion to Double](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Decimal/Decimal+Math.swift)
   for the real payload, as for S18. N18 records only two Swift decimal ones.
+- N22 (R68, S16, N16, N19). Each declared XML encoding family that now converts through ICU has
+  probes for at least one byte sequence that is valid and one that is unassigned or malformed
+  (`n22_*`), recording the scalar values read or the Cocoa code and the format. Families:
+  ISO-8859-4 to -11 and -13 to -16, windows-1250 and 1253 to 1258, cp437, cp850, cp866,
+  koi8-r, koi8-u, TIS-620, macintosh and the x-mac greek, cyrillic, centraleurroman and turkish
+  tables, us-ascii, UTF-8, gb18030, gbk, big5, euc-kr, iso-2022-jp, iso-2022-kr and utf-7.
+  Public probes use other bytes than the holdout probes of the same families (the holdout files
+  are listed in `conformance/holdout/`). No expected values are stated: the oracle decides.
 - N21. Repeat N18 with negative Float zeros, negative infinity and a negative NaN.
   Nashi follows the pinned [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
   and binary writer [O-B] for sharing constants.
@@ -1115,7 +1123,7 @@ The holdout column retains the earlier counts.
 | `s*` | 46 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
-| `n*` | 35 | — | N16 to N18 |
+| `n*` | 114 | 6 | N16 to N18, N22 |
 
 - Every holdout probe repeats the behavior of a public probe of the same item with other inputs
   (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the
