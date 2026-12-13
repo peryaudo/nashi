@@ -254,6 +254,11 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
+- C10. Archive `[1, 2]` as a plain path, an empty top-level subclass, and an empty
+  function-local subclass. Record whether each archive names the class of its input
+  in the running executable. Decode each with its own class in the allowed list and
+  record the error domain and code on failure. U29's module-qualified name varies by
+  executable, and its nil result does not identify the cause of the decoding failure.
 
 ## Oracle answers
 
@@ -347,13 +352,3 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 - Nashi's keyed round-trip stores signed 64-bit little-endian indexes as a data object under
   `NS.indexes`. Interchange with simulator archives awaits a stable layout observation (U27).
   Subclass archives use the class name of the running binary.
-
-## Probe coverage gaps
-
-- C6 needs more numeric observations or a cited implementation to establish the reference
-  hash rule. The four recorded hashes distinguish it from the Swift value hash.
-- The class name in U29's golden embeds the oracle's executable module name. To compare
-  the archive across hosts, record whether the class entry matches the name of the subclass
-  in the running executable and report the decode result separately. Compare an empty
-  top-level subclass with a function-local subclass to isolate the scope of the decode
-  behavior, and record any decoding error.
