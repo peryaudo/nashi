@@ -26,8 +26,12 @@ a golden disagree, the golden decides (PROMPT.md §3), and the statement says so
 The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
-The listing check (`make conform FILTER=Foundation/NSCoding`) reported all 575
-public probes passing against the Nashi target build, including the baseline probes.
+The listing check (`make conform FILTER=Foundation/NSCoding`) reported
+`Foundation/NSCoding: public 575/575 PASS` against the Nashi target build. This
+run covers the baseline probes and the later collection and value coding probes
+(Y16–Y19). The oracle answers and remaining coverage gaps are recorded in
+[Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
+[Not probed](#not-probed).
 
 The reference pages say which coding methods a subclass must override, what a keyed unarchiver
 returns for a missing key, which numeric coercions it allows and which raise, that secure coding
