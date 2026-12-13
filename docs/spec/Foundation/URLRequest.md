@@ -280,16 +280,14 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ## Not probed
 
-- Assign a relative URL with a base to an existing mutable reference and record its
-  relative string and base URL. The reference probes supply this input at initialization.
+- Probed since: relative URL assignment on a mutable reference (`url_relative_assign_mut`).
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
 - Compare archive fields for omitted cache policy and timeout against explicitly
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
   Property assignments of the defaults are probed (U33).
-- Archive a fresh structure after setting its method to nil. The target keeps
-  the method implicit in this case. Compare the archive's property count with an
-  untouched request and one assigned GET explicitly.
+- Probed since: a fresh structure with method set to nil (`coding_archive_fields_method_nil_fresh`),
+  to compare with the default and explicit-GET archives.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - Blocked: the target has no `InputStream`, so body-stream probes (assignment exclusion, copying,
