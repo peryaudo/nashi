@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n13_copy_dispatch_destructor_free",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyChain",
+      "kind": "value",
+      "value": ["__NSGlobalBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3264ae67f72b785a53c8bc9e0dc081e10f1aa517234920a4b5408fdc3cdee487"
+}

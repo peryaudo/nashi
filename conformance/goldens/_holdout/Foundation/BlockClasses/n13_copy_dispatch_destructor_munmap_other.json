@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n13_copy_dispatch_destructor_munmap_other",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyChain",
+      "kind": "value",
+      "value": ["__NSGlobalBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "552353aacd8846d3f3c798e87f5a289895fa1501103d05e3170e8c728b488761"
+}

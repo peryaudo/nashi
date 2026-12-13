@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/BlockClasses/n13_chain_dispatch_destructor_munmap",
+  "records": [
+    {
+      "key": "found",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSGlobalBlock__", "NSBlock", "NSObject"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb112a2336ae497a77ca95110ab77124320c3536bb4be54832ed7b9a100b9ee6"
+}
