@@ -26,6 +26,8 @@ a golden disagree, the golden decides (PROMPT.md §3), and the statement says so
 The baseline used the official toolchain's Foundation on Linux (PROMPT.md §7.6).
 With `Foundation/NSCoding` in `conformance/TARGET_AREAS.txt`, the same probes now
 exercise Nashi's Foundation on the target (PROMPT.md §6.3).
+The listing check (`make conform FILTER=Foundation/NSCoding`) reported all 575
+public probes passing against the Nashi target build, including the baseline probes.
 
 The reference pages say which coding methods a subclass must override, what a keyed unarchiver
 returns for a missing key, which numeric coercions it allows and which raise, that secure coding
