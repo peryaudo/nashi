@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h18_explicit_locale_array_number",
+  "records": [
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "(\n    \"1.5\"\n)"
+    },
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": "(\n    \"1.5\"\n)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ad445c9b5a1585bfad3b69a09fee1ce68139ebbaef0cacecc09225c5f49d554"
+}
