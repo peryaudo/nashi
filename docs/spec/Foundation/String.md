@@ -367,6 +367,14 @@ split the text
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
   lookahead and 3..<4 for the negative lookahead on both slices. The following `y`
   is invisible to the assertion in these searches even when it is inside the slice.
+- Case-insensitive `\b` and `\B` before and after a match whose neighboring letters are
+  outside the search range, unanchored and anchored, with nil and `en_US` locales, on a
+  slice that holds those letters and on one equal to the range:
+  `range_regex_word_boundary_context_slice`.
+- Unanchored, case-insensitive `a(?=x)` and `a(?!x)`, forward and `backwards`, with nil
+  and `en_US` locales, where the range ends before the `x` of the last candidate, on a
+  slice that holds the `x` and on one that ends with the range:
+  `range_regex_lookahead_unanchored_outside_range`.
 
 - Anchored, case-insensitive ICU set intersection combined with lookbehind, lookahead or
   both, with a nil locale on a nonzero-origin slice, in ranges that start on a base letter
@@ -417,6 +425,11 @@ split the text
   and negative lookbehind gives nil. Offsets are base-relative UTF-16.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
+- An empty range at the trailing surrogate of a supplementary scalar, with a set holding
+  the scalar and with a set that inverts one BMP letter, in all four combinations of
+  `backwards` and `anchored`, on a nonzero-origin slice and on a `String`:
+  `rangeOfCharacter_surrogate_empty_substring` and
+  `rangeOfCharacter_surrogate_empty_string`. Every recorded result is nil (Y10).
 - With backwards search and split surrogate pairs at both bounds, the lower-pair
   set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
   set matches 3..<5 for adjacent pairs and 6..<7 with BMP letters between them
