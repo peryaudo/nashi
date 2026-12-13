@@ -312,14 +312,14 @@ Probe names below are relative to `Foundation/KVC`.
   ivars of its two string storage classes from direct KVC lookup. Subclass ivars remain
   eligible under G4 and T2.
 - G15, G4, T2 (string subclasses). `g15_subclass_ivar_string` and
-  `g15_subclass_ivar_mutable_string` build a subclass of NSString and NSMutableString with an
-  integer ivar and no accessor (`_n`, `m`). Each records the class property, the value
-  `value(forKey:)` reads, the ivar after `setValue(_:forKey:)` and any key that reaches the
-  undefined-key hooks.
+  `g15_subclass_ivar_mutable_string` both record true for direct ivar access and an
+  empty log of undefined-key calls. With no accessor, the NSString subclass reads
+  31 from `_n` and stores 47. The NSMutableString subclass reads −5 from `m` and
+  stores 12.
 - T2, T3 (read-only `length`). `t3_read_only_length_string` and
-  `t3_read_only_length_mutable_string` assign a number to `length` on one built-in string
-  instance whose class has a recoverable `setValue(_:forUndefinedKey:)` hook. Each records
-  the keys the hook receives and the length before and after.
+  `t3_read_only_length_mutable_string` each record one call to the undefined-key
+  setter with `length` after assigning a number to that key. The recorded length
+  stays 40 for the immutable string and 80 for the mutable string.
 
 ### Setters, undefined keys and batch operations
 
@@ -726,6 +726,11 @@ passing, including both G15 string probes. All 44 failures occurred before
 the probes could exercise KVC. Twenty-eight could not compile because the
 geometry types were out of scope and 16 crashed in setup at
 `imp_implementationWithBlock`.
+
+After the string-subclass and read-only-length oracle run, the target judge
+reported 238 of 282 public probes passing with a worktree-local Clang module
+cache. All four new probes passed. The 28 geometry compile failures and 16
+`imp_implementationWithBlock` setup crashes remain.
 
 ## Not probed
 
