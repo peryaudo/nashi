@@ -215,6 +215,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - K6. Dynamic casts to `CaseIterable` and `Comparable` report false for both types
   (`compile_ThermalState_case_iterable`, `compile_ThermalState_comparable`,
   `compile_ActivityOptions_case_iterable`, `compile_ActivityOptions_comparable`).
+- K7. Unspecified: whether `OperatingSystemVersion` itself conforms to CustomStringConvertible
+  or CustomDebugStringConvertible. A conformance shows in a dynamic cast of a value to the
+  protocol existential, which
+  `compile_OperatingSystemVersion_customStringConvertible` and
+  `_customDebugStringConvertible` record (no result yet). The description text of O4 alone does
+  not settle it, since `String(describing:)` also describes a type with neither conformance.
 
 - P1, P3–P6. The shared object retains its identity across reads
   (`p1_shared_identity*`). Arguments equal the Swift command line (`p3_arguments_equal_commandline`).
@@ -236,7 +242,14 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - G5. The suffix increased by fewer than 1,000 units on consecutive reads and by
   more than 100,000 units across a 0.2 s driven run-loop wait
   (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
-  and advances by at least one tick per call. The golden bounds the differences.
+  and advances by at least one tick per call. That golden only bounds the differences.
+  Unspecified on the simulator: the unit of the field. `g5_suffix_tick_rate` divides the
+  suffix delta by the elapsed `CLOCK_MONOTONIC_RAW` time over driven intervals of 0.1, 0.2
+  and 0.3 s and records which of milliseconds, microseconds, 100 ns, 24 MHz ticks or
+  nanoseconds each rate is within 2% of (no result yet). The OSS source names
+  `mach_absolute_time()`, whose unit is set by the host's hardware timebase, so a result
+  describes the pinned oracle host. A minimum step of one between reads cannot be observed
+  where a read takes longer than a tick.
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
@@ -314,8 +327,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   neither whether source builds nor what it does, and a golden holds no compiler diagnostic. The
   deprecation is taken from the pages and recorded in `api-docs`.
 - The hostname source requires observing a host whose network name, configured local name
-  and gethostname value differ. Measure suffix deltas against elapsed monotonic
-  time over several driven intervals to determine the tick duration.
+  and gethostname value differ.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
@@ -353,7 +365,7 @@ dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform FILTER=Foundation/ProcessInfo`
 exited with status 0 and reported `Foundation/ProcessInfo: public 161/161 PASS`
-on the Nashi target.
+on the Nashi target, before `g5_suffix_tick_rate` and the two K7 probes were added.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
