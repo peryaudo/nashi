@@ -265,7 +265,9 @@ Probe names below are relative to Foundation/DateComponents.
   stored calendar's zone in either assignment order. Clearing the component zone leaves the
   calendar's zone in place.
 - U4 and U5. `value_for_non_numeric_components` and `set_value_for_non_numeric_components`
-  record nil and no change respectively. The single-unit class probes record access to the
+  record nil and no change respectively. `set_value_flag_units` records nil from generic
+  access to the Swift flags and no change when assigning to them through the generic setter.
+  The single-unit class probes record access to the
   named integer field. The calendar, time zone and union getter probes return the undefined
   sentinel, and the calendar and union setter probes record no change. The leap-month getter
   records 1 for true. `unit_raw_values` records all nineteen values, and
@@ -287,11 +289,15 @@ Probe names below are relative to Foundation/DateComponents.
   probes reject their mismatches. `valid_skipped_hour_in_new_york` rejects the skipped
   hour with the calendar zone and accepts it with a GMT override. `ns_valid_without_calendar`
   records false, clarifying the impossible nil mentioned by [Nvalid].
+  `valid_explicit_false_leap_month_in_leap_month` records a valid Chinese calendar date
+  with the leap-month flag set to false, unset, or set to true.
 - U10 and U11. The description and mirror goldens record the field order in S7.
   `class_description_prefix_and_struct` records a nonempty class description starting
   with `<NSDateComponents: 0x` and a value description of `year: 2024 month: 3 `.
   `description_calendar_and_time_zone` records `GMT (0)` for the component's
   fixed zone and `GMT` inside the calendar description.
+  `description_fixed_offset_and_named_zone` records `GMT (19800)` and `GMT (-28800)`
+  for the fixed offsets and the identifier for the named zones in all three representations.
   The Codable goldens record the named keys, omission of nil, retention of false flags,
   conversion of the integer sentinel to nil and rejection of a string at the year key.
   `json_encode_current_calendar_equality` records equality for a calendar configured
@@ -311,6 +317,8 @@ Probe names below are relative to Foundation/DateComponents.
   because the archive records unset as false and class equality distinguishes them
   (`repeated_day_unset_vs_false_equality`). The secure round-trip probes also record
   preservation of the sampled fields, flags, calendar identifier and zone.
+  `archive_decode_leap_month_absent_and_false` records that unset and explicit false
+  flags both bridge as nil after a keyed round trip, while true flags survive.
   `repeated_day_unset_vs_false_equality` records that explicit false survives JSON
   coding and decodes as unset through keyed archiving.
   `archive_round_trip_fixed_offset_zone` records equality after decoding GMT+0530
@@ -342,15 +350,6 @@ Probe names below are relative to Foundation/DateComponents.
 ## Target conformance
 
 The Nashi target judge reported `218/218 PASS` for the public probes in this area.
-
-## Added probes (awaiting oracle goldens)
-
-`set_value_flag_units` records `setValue` and `value(for:)` through the flag units;
-`description_fixed_offset_and_named_zone` records description, debug description and mirror
-children for nonzero fixed and named zones; `archive_decode_leap_month_absent_and_false`
-records bridged flags after decoding absent, false and true flags;
-`valid_explicit_false_leap_month_in_leap_month` records validity with an explicit false flag
-in an actual leap month.
 
 ## Not probed
 

@@ -35,8 +35,8 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         for (key, field) in Self.codedFields where coder.containsValue(forKey: key) {
             components.setValue(coder.decodeInteger(forKey: key), for: field)
         }
-        if coder.containsValue(forKey: "NS.leapMonth") {
-            components.isLeapMonth = coder.decodeInteger(forKey: "NS.leapMonth") != 0
+        if coder.containsValue(forKey: "NS.leapMonth"), coder.decodeInteger(forKey: "NS.leapMonth") != 0 {
+            components.isLeapMonth = true
         }
         if coder.containsValue(forKey: "NS.repeatedDay"), coder.decodeBool(forKey: "NS.repeatedDay") {
             components.isRepeatedDay = true
