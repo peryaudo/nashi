@@ -154,6 +154,65 @@ do {
     }
 }
 
+// NumberFormatter.md, Core Foundation scaling and decimal parsing.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    f.multiplier = 1
+    let wide = 9_007_199_254_740_993
+    check(f.string(from: NSNumber(value: wide)) == "9,007,199,254,740,993", "identity scaling")
+    check(f.number(from: String(wide))?.stringValue == String(wide), "integer parse with identity scaling")
+    check(f.string(from: NSNumber(value: UInt64.max)) == "18,446,744,073,709,551,615", "unsigned identity scaling")
+    f.multiplier = 2
+    check(f.number(from: String(wide * 2))?.stringValue == String(wide), "exact quotient")
+    f.maximum = NSNumber(value: wide - 1)
+    check(f.number(from: String(wide * 2)) == nil, "exact bound after division")
+    f.maximum = nil
+    f.multiplier = -1
+    check(f.number(from: String(Int64.min))?.doubleValue == -Double(Int64.min), "quotient outside Int64")
+    f.multiplier = -1.5
+    check(f.string(from: 3.0) == "-6" && f.number(from: "6")?.intValue == -4, "signed fractional multiplier")
+    f.multiplier = nil
+    f.numberStyle = .percent
+    check(f.number(from: String(wide * 100) + "%")?.stringValue == String(wide), "pattern scaling")
+    f.maximumFractionDigits = 10
+    check(f.string(from: NSNumber(value: Float(0.1))) == "10%", "scaled Float precision")
+    f.numberStyle = .decimal
+    check(f.number(from: "1e-400") == nil && f.number(from: "1e400") == nil, "decimal range")
+    f.allowsFloats = false
+    check(f.number(from: "9223372036854775808") == nil, "integer range")
+    f.allowsFloats = true
+    f.generatesDecimalNumbers = true
+    check((f.number(from: String(wide)) as? NSDecimalNumber)?.stringValue == String(wide), "decimal integer")
+}
+
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    let text = "x  3. 25!"
+    check(f.number(from: "3. 25") == nil, "strict inner space")
+    f.isLenient = true
+    check(f.number(from: "3. 25")?.doubleValue == 3.25, "lenient inner space")
+    check(f.number(from: "1 2") == nil, "leniency joined adjacent digits")
+    var range = NSRange(location: 1, length: text.utf16.count - 1)
+    var object: AnyObject?
+    try f.getObjectValue(&object, for: text, range: &range)
+    check((object as? NSNumber)?.doubleValue == 3.25 && range == NSRange(location: 1, length: 7),
+          "lenient parse lost source range")
+    f.zeroSymbol = "zero"
+    check(f.number(from: " zero ")?.intValue == 0, "surrounding spaces on zero")
+    f.numberStyle = .currencyPlural
+    check(f.positiveFormat == nil && f.currencyCode == nil, "plural pattern defaults")
+    f.positiveFormat = "0.000"
+    f.multiplier = 3
+    f.maximumFractionDigits = 0
+    check(f.string(from: 2.5) == "2.50 US dollars", "plural style used decimal overrides")
+    f.numberStyle = .decimal
+    check(f.string(from: 2) == "6", "lost overrides after changing style")
+}
+
 let gmt = TimeZone(identifier: "GMT")!
 
 // One component alone is the empty text, whatever the instant (U10).

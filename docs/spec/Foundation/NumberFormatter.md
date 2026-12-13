@@ -842,7 +842,43 @@ The names below use the abbreviations in the public probe index above.
   secure-coding setting before decoding, contrary to the general restriction
   in NSCoding.md D28. `coding_secure_coding_required` throws.
 
+## Core Foundation scaling and decimal parsing
+
+The target uses Apple's open-source
+[CFNumberFormatter.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/8ddfb630bbb581f71fba5960a821dbbd9215a70e/Sources/CoreFoundation/CFNumberFormatter.c)
+for details beyond the observations above.
+
+- `CFNumberFormatterCreate` and `CFNumberFormatterSetFormat` take the
+  multiplier out of ICU after selecting the pattern. An explicit setting
+  takes precedence. `CFNumberFormatterCreateStringWithValue` skips arithmetic
+  for a factor of one and converts a scaled Float back to Float before
+  formatting. Its `GET_MULTIPLIER` compares the signed fractional part with
+  Float epsilon. This rounds negative fractional factors down on output.
+  Parsing uses the original factor.
+- `CFNumberFormatterGetValueFromString` reads up to 1024 UTF-16 units
+  through ICU's decimal parser. `CFNumberFormatterCreateNumberFromString`
+  tries integer division first, preserving exact integer quotients beyond
+  Double precision. A floating result is allowed only with `allowsFloats`.
+  A conversion range error in the decimal input fails the parse.
+- Lenient parsing normalizes whitespace and removes it around punctuation,
+  retaining a space between letters or between decimal digits. A consumed
+  range includes removed spaces up to the last matched character.
+- The format and property accessors exclude plural currencies, ordinal
+  numbers and spelling from pattern and symbol configuration. Context
+  and leniency still apply. This agrees with `currencyCode_plural_style`
+  and the digit defaults recorded for those three styles.
+
 ## Not probed on the target
+
+- For an integer beyond Double precision such as 9007199254740993 with
+  `generatesDecimalNumbers` on, the target keeps the integer when constructing
+  the decimal result. Compare its string value with the input. For
+  Int64.min divided by -1, the target falls back to Double if floats are
+  allowed. Test both settings of `allowsFloats`.
+- The target applies [num]'s surrounding space rule to custom zero and
+  infinity strings. Test " zero " with `zeroSymbol` set to "zero".
+  For a lenient range beginning after the first character, try the
+  range (1, 8) of "x  3. 25!". The target consumes seven UTF-16 units.
 
 - To check reentrancy, replace or clear a text attribute whose last
   reference is held by the formatter. Have its deinitializer read the

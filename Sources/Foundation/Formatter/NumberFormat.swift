@@ -10,6 +10,13 @@ final class NumberFormat {
     let settings: NumberSettings
     private let handle: UnsafeMutablePointer<UNumberFormat?>
     private let validRounding: Bool
+    private var patternMultiplier: Int32 = 1
+
+    // CFNumberFormatterSetFormat and CFNumberFormatterSetProperty treat
+    // plural currencies like the two rule-based styles.
+    private var usesPattern: Bool {
+        settings.style != .spellOut && settings.style != .ordinal && settings.style != .currencyPlural
+    }
 
     init(_ settings: NumberSettings) {
         self.settings = settings
@@ -34,8 +41,14 @@ final class NumberFormat {
             apply(String(repeating: "#", count: 41) + "0")
             set(UNUM_MAX_INTEGER_DIGITS, 42)
         }
-        if let positive = settings.positive { apply(positive) }
-        if let negative = settings.negative, let positivePattern { apply(positivePattern + ";" + negative) }
+        if usesPattern {
+            if let positive = settings.positive { apply(positive) }
+            if let negative = settings.negative, let positivePattern { apply(positivePattern + ";" + negative) }
+            // CFNumberFormatterCreate and CFNumberFormatterSetFormat move
+            // scaling outside ICU, including for percent and per mille.
+            patternMultiplier = swift_unum_getAttribute(handle, UNUM_MULTIPLIER)
+            if patternMultiplier != 1 { set(UNUM_MULTIPLIER, 1) }
+        }
 
         let context: UDisplayContext
         switch settings.context {
@@ -49,10 +62,9 @@ final class NumberFormat {
         swift_unum_setContext(handle, context, &status)
         set(UNUM_LENIENT_PARSE, settings.isLenient ? 1 : 0)
         set(UNUM_PARSE_INT_ONLY, settings.allowsFloats ? 0 : 1)
-        if settings.style == .ordinal || settings.style == .spellOut { return }
+        guard usesPattern else { return }
 
-        if let code = settings.texts[Int(UNUM_CURRENCY_CODE.rawValue)], !code.isEmpty,
-           settings.style != .currencyPlural {
+        if let code = settings.texts[Int(UNUM_CURRENCY_CODE.rawValue)], !code.isEmpty {
             setText(UNUM_CURRENCY_CODE, code.uppercased())
         }
         for (key, value) in settings.symbols {
@@ -89,7 +101,6 @@ final class NumberFormat {
                     UNUM_SIGNIFICANT_DIGITS_USED] {
             if let value = settings[key], value >= 0 { set(key, value) }
         }
-        if settings.multiplier != nil { set(UNUM_MULTIPLIER, 1) }
     }
 
     deinit { swift_unum_close(handle) }
@@ -126,50 +137,65 @@ final class NumberFormat {
 
     var multiplier: NSNumber? {
         if let explicit = settings.multiplier { return explicit.number }
-        let factor = swift_unum_getAttribute(handle, UNUM_MULTIPLIER)
-        return factor > 1 ? NSNumber(value: factor) : nil
+        return patternMultiplier == 1 ? nil : NSNumber(value: patternMultiplier)
+    }
+
+    private var scale: Double {
+        guard usesPattern else { return 1 }
+        return settings.multiplier?.number.doubleValue ?? Double(patternMultiplier)
+    }
+
+    // CFNumberFormatter.c GET_MULTIPLIER compares the signed fraction
+    // with FLT_EPSILON on output only.
+    private var outputScale: Double {
+        let factor = scale
+        let fraction = factor - factor.rounded(.towardZero)
+        return fraction < Double(Float.ulpOfOne) ? factor.rounded(.down) : factor
     }
 
     var positivePattern: String? { settings.positive ?? patterns?.first.map(String.init) }
     var negativePattern: String? { settings.negative ?? patterns?.last.map(String.init) }
 
     private var patterns: [Substring]? {
-        guard settings.style != .spellOut, settings.style != .ordinal else { return nil }
+        guard usesPattern else { return nil }
         return read { swift_unum_toPattern(handle, 0, $0, $1, &$2) }?.split(separator: ";")
     }
 
     func attribute(_ key: UNumberFormatAttribute) -> Int {
         if let value = settings[key] { return value }
-        switch settings.style {
-        case .currencyPlural, .ordinal, .spellOut: return 0
-        default: return Int(swift_unum_getAttribute(handle, key))
-        }
+        return usesPattern ? Int(swift_unum_getAttribute(handle, key)) : 0
     }
 
     func symbol(_ key: UNumberFormatSymbol) -> String? {
-        settings.symbols[Int(key.rawValue)] ?? read { swift_unum_getSymbol(handle, key, $0, $1, &$2) }
+        if let value = settings.symbols[Int(key.rawValue)] { return value }
+        guard usesPattern else { return nil }
+        return read { swift_unum_getSymbol(handle, key, $0, $1, &$2) }
     }
 
     func text(_ key: UNumberFormatTextAttribute) -> String? {
-        settings.texts[Int(key.rawValue)] ?? read { swift_unum_getTextAttribute(handle, key, $0, $1, &$2) }
+        if let value = settings.texts[Int(key.rawValue)] { return value }
+        guard usesPattern else { return nil }
+        return read { swift_unum_getTextAttribute(handle, key, $0, $1, &$2) }
     }
 
     func string(_ number: NSNumber) -> String? {
-        guard validRounding else { return nil }
+        guard !usesPattern || validRounding else { return nil }
         var value = number.doubleValue
-        if value == 0, let zero = settings.zeroSymbol { return zero }
-        let scale = settings.multiplier?.number.doubleValue
+        if usesPattern, value == 0, let zero = settings.zeroSymbol { return zero }
+        let factor = outputScale
         switch number.contents {
         case .integer(let n):
             // Integer inputs stay integral after scaling, including NSNumber's
             // truncation and saturation for products outside the signed range.
-            let scaled = scale.map { NSNumber(value: value * $0).int64Value } ?? n
+            let scaled = factor == 1 ? n : NSNumber(value: value * factor).int64Value
             return read { swift_unum_formatInt64(handle, scaled, $0, $1, nil, &$2) }
-        case .unsigned(let n) where scale == nil:
+        case .unsigned(let n) where factor == 1:
             let digits = String(n)
             return read { swift_unum_formatDecimal(handle, digits, Int32(digits.utf8.count), $0, $1, nil, &$2) }
+        case .float:
+            value = Double(Float(value * factor))
         default:
-            if let scale { value *= scale }
+            value *= factor
         }
         if value.isInfinite {
             return value.sign == .minus ? settings.negativeInfinitySymbol : settings.positiveInfinitySymbol
@@ -177,46 +203,87 @@ final class NumberFormat {
         return read { swift_unum_formatDouble(handle, value, $0, $1, nil, &$2) }
     }
 
-    func parse(_ units: [UInt16], entire: Bool) -> (NSNumber, Int)? {
+    func parse(_ input: [UInt16], entire: Bool) -> (NSNumber, Int)? {
+        let compressed = settings.isLenient ? Self.compress(input) : nil
+        let units = compressed?.units ?? input
         guard !units.isEmpty, let length = Int32(exactly: units.count) else { return nil }
         let start = units.prefix(while: Self.space).count
-        let text = String(decoding: units.dropFirst(start), as: UTF16.self)
+        let end = units.lastIndex(where: { !Self.space($0) }).map { $0 + 1 } ?? 0
+        guard end > start else { return nil }
+        let text = String(decoding: units[start..<end], as: UTF16.self)
         var position = Int32(start)
         var result: NSNumber
         if text == settings.positiveInfinitySymbol || text == settings.negativeInfinitySymbol {
             result = NSNumber(value: text == settings.positiveInfinitySymbol ? Double.infinity : -Double.infinity)
-            position = length
-        } else if text == settings.zeroSymbol {
+            position = Int32(end)
+        } else if usesPattern, text == settings.zeroSymbol {
             result = 0
-            position = length
+            position = Int32(end)
         } else {
-            var status = U_ZERO_ERROR
-            var value = swift_unum_parseDouble(handle, units, length, &position, &status)
-            guard status.rawValue <= 0, position > start, value.isFinite else { return nil }
-            if let scale = settings.multiplier {
-                value /= scale.number.doubleValue
-                guard value.isFinite else { return nil }
-            }
-            guard settings.allowsFloats || value == value.rounded(.towardZero) else { return nil }
-            result = NSNumber(value: value)
-            if value == value.rounded(.towardZero) {
-                if settings.multiplier == nil {
-                    var end = Int32(start)
-                    status = U_ZERO_ERROR
-                    let integer = swift_unum_parseInt64(handle, units, length, &end, &status)
-                    if status.rawValue <= 0, end == position { result = NSNumber(value: integer) }
-                } else if let integer = Int64(exactly: value) {
-                    result = NSNumber(value: integer)
-                }
-            }
+            guard let number = parseNumber(units, length: length, position: &position) else { return nil }
+            result = number
         }
         if entire && !units.dropFirst(Int(position)).allSatisfy(Self.space) { return nil }
         if let minimum = settings.minimum, result.compare(minimum.number) == .orderedAscending { return nil }
         if let maximum = settings.maximum, result.compare(maximum.number) == .orderedDescending { return nil }
         if settings.generatesDecimalNumbers {
-            result = NSDecimalNumber(value: result.doubleValue)
+            if case .integer(let integer) = result.contents {
+                result = NSDecimalNumber(value: integer)
+            } else {
+                result = NSDecimalNumber(value: result.doubleValue)
+            }
         }
-        return (result, Int(position))
+        let used = Int(position)
+        return (result, compressed?.ends[used - 1] ?? used)
+    }
+
+    // CFNumberFormatterGetValueFromString asks ICU for decimal text. Try
+    // exact division before rounding either operand to floating point.
+    private func parseNumber(_ units: [UInt16], length: Int32, position: inout Int32) -> NSNumber? {
+        let start = position
+        var status = U_ZERO_ERROR
+        let capacity: Int32 = 1024
+        let limit = start + min(capacity, length - start)
+        var digits = [CChar](repeating: 0, count: Int(capacity) + 1)
+        let count = swift_unum_parseDecimal(handle, units, limit, &position, &digits, capacity, &status)
+        guard status.rawValue <= 0, position > start, count > 0, count <= capacity else { return nil }
+        let text = digits.withUnsafeBufferPointer { String(cString: $0.baseAddress!) }
+        let factor = scale
+        let integer = Int64(text)
+        if let integer, let divisor = Int64(exactly: factor), divisor != 0 {
+            let division = integer.dividedReportingOverflow(by: divisor)
+            if !division.overflow, integer % divisor == 0 { return NSNumber(value: division.partialValue) }
+        }
+        guard let value = Double(text), value.isNormal || integer == 0 else { return nil }
+        let scaled = value / factor
+        if integer != nil, abs(factor) >= 1, factor.isFinite, factor != factor.rounded(),
+           value.truncatingRemainder(dividingBy: factor) == 0, let quotient = Int64(exactly: scaled) {
+            return NSNumber(value: quotient)
+        }
+        guard settings.allowsFloats else { return nil }
+        return scaled.isFinite ? NSNumber(value: scaled) : nil
+    }
+
+    // Keep the original UTF-16 ends for getObjectValue after lenient
+    // whitespace normalization (CFNumberFormatter.c).
+    private static func compress(_ input: [UInt16]) -> (units: [UInt16], ends: [Int]) {
+        var units: [UInt16] = []
+        var ends: [Int] = []
+        for (index, unit) in input.enumerated() {
+            if space(unit) {
+                guard let previous = units.last.flatMap(Unicode.Scalar.init), index + 1 < input.count,
+                      let next = Unicode.Scalar(input[index + 1]) else { continue }
+                let letters = previous.properties.isAlphabetic && next.properties.isAlphabetic
+                let digits = previous.properties.generalCategory == .decimalNumber
+                    && next.properties.generalCategory == .decimalNumber
+                guard letters || digits else { continue }
+                units.append(32)
+            } else {
+                units.append(unit)
+            }
+            ends.append(index + 1)
+        }
+        return (units, ends)
     }
 
     private static func space(_ unit: UInt16) -> Bool {
