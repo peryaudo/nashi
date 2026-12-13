@@ -1,14 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
-// The two initializers of String that fill a format string from arguments,
-// https://developer.apple.com/documentation/swift/string/init(format:_:) and
-// https://developer.apple.com/documentation/swift/string/init(format:arguments:), with the
+// String initializers that fill a format string from arguments, with the
 // specifiers of
 // https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/Strings/Articles/formatSpecifiers.html
 // (docs/spec/Foundation/String.md, "Format initializers"): those of printf, which the C library
 // formats one at a time (StringFormatSupport.m), `%@` for the description of an object, `%C` and `%S` for UTF-16, and
 // `n$` for an argument by its position. A width on `%@` is not applied and a specifier the
-// format ends in is left out, as that memo says. The initializers with a locale are
-// not declared yet.
+// format ends in is left out, as that memo says.
 
 import ObjectiveC
 import Glibc
@@ -21,6 +18,11 @@ extension String {
 
     public init(format: String, arguments: [any CVarArg]) {
         self = String.filled(format, from: arguments)
+    }
+
+    // https://developer.apple.com/documentation/swift/string/init(format:locale:_:)
+    public init(format: String, locale: Locale?, _ arguments: any CVarArg...) {
+        self = String.filled(format, from: arguments, locale: locale)
     }
 
     /// The printf conversions that the C library formats, each from one argument.
