@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ContiguousBytes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e05d6877e5d3883fc1ce5b55742b9ab23ff3328fba8193ecdcbc013111ed181c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NetServiceBrowserDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f5f092943086d89e051fdefda0ccef410bac8337baf2c0d44d7c5d8e1a27faa"
+}

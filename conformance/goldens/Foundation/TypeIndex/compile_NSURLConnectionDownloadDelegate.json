@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSURLConnectionDownloadDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b68ed3172e9bb22381386f798f371e8280423f4bdb76222351e4daf1d37326f4"
+}

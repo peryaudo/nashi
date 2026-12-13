@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileManagerDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6e445b7a89a92499d661686194fa90e84330e065db0ed83027b82e136f73d8b"
+}

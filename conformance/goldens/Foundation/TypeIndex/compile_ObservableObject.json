@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ObservableObject",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f470d7e164f32329e0d3ce11a6e9246b2685aa7bd88f86a189897ef44d6eaf4"
+}

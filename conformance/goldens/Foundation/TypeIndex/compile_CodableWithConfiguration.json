@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_CodableWithConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cb58cd601d5460f0867f8a2f325b549595846ddb2a8ddb683c5b884ebd08b6e"
+}

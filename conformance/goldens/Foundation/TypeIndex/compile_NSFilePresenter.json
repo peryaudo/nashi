@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSFilePresenter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e8b2da758b50a5ac9e24cc8946bbaf355d3e4134740824772cfd44ea369d314"
+}

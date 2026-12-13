@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSExtensionRequestHandling",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d918dd0fb37e929917f6913269a4b0014d2fb2bea1ab657fcab6b350712c7824"
+}

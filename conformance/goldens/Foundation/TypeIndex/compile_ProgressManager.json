@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ProgressManager",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f3566e7081a1d259822e3028e15a45cb75ebd37b256443b30e95ad7b367df4"
+}

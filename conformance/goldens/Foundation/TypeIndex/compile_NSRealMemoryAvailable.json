@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSRealMemoryAvailable",
+  "records": [
+    {
+      "key": "ran",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1b16b4c0b1ac9c9250232aee26877cf3eb805e42c12af636d5ac13ced723748"
+}

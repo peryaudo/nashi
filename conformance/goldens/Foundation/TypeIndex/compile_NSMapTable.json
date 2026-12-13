@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSMapTable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcabd34f9ed576303a37c70e37bff6c1e24090935a679a03ed5a9e9684480606"
+}

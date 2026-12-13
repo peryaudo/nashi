@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ParseableFormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d651360a76707a7bd7826dfd233895843416f51da9d60f3d98c403b0acdf2c1"
+}

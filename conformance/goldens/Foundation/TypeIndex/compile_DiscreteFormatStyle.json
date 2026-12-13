@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DiscreteFormatStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a971f1641ca4cd6899cf087b872bb5346c401072a1889e401d348de589b0ef"
+}

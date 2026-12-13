@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AttributedStringProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa2cef86d317d7cf0584f64ef9fc09450a3037afaab0fa2d583520569e55927c"
+}

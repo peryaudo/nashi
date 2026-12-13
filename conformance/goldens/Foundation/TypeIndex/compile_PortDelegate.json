@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PortDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42e849855db5bc8c1e4326f0895ac109bcd65f2bd94daf0fa98ef3d2c0a6c6e1"
+}

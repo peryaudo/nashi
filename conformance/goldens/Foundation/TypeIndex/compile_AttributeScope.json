@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_AttributeScope",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc7941095659d46922ca84b0cf70e6a83685f247caf44df684ed53daa6262ea"
+}

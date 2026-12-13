@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PredicateExpression",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0486bf1e218a828db1a5d6141b4e6601e5a8fac687c6b36c9e85f9216e99517"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_EncodingConfigurationProviding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a59fb8d9cb38c2030b2a73f3af8b85c5579572e124437e9e663800cdb1fbac3"
+}

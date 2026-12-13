@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_ParseStrategy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5f77d77e90127b6515c630c5fda1cdcbba15be68c69b57aeaee502bba48509"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLAuthenticationChallengeSender",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8f876ddbd2755fb549ec9701f61aeefab5bb35c4424a6673bc9ccd45806c1a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_DecodableWithConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7c772321c0b564579c5e90a8f2cef91e41e0b44f518d460aa94748a0db13811"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSHashTable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b5f01a00592773cfe23b3777ae0384b4066a72215b0aaa26eda85e1503f3a23"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_CustomLocalizedStringResourceConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812acf98b6ada3f76e9dc55e81e067ed505eb3633a2895d2a3b23fa0f073442d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_NSUnarchiver",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12434ce184682cd85332620a1d0ceb6e0c6b5e48b0244632b09b3d1588e1c381"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_StreamDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98974725572b5aff4b709f975a49a399199283b4e90be30a91b9a9689ac3081b"
+}

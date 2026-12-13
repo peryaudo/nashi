@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_MutableDataProtocol",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7a1e71ed6fc17fa8c820cfe1be94d33f67244458b7a9e95219874ab929e756"
+}

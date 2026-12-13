@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_PredicateCodableKeyPathProviding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b84a2fef296e13ace02021766759bf918d0d1fcb1c3c72fcc9b627c2126fb22"
+}

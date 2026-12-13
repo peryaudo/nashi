@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_XMLParserDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f23b8e70a6dc832c9223dd63263e84dba032901bb36106645161b8009798ee9"
+}
