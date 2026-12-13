@@ -13,7 +13,7 @@ individual untracked files that Git does not ignore. The boolean
 `api-docs/` and paths restricted by the root hook for that item. Holdout
 paths stop at the area directory and queue paths at the queue directory.
 
-`harness/flows/fix.js` compares the set of paths across editable dirty
+`harness/flows/fix.py` compares the set of paths across editable dirty
 reports from both landing and pre-landing lints (ADR-0122). A new set
 goes to a fresh implementer, then back to review. The second consecutive
 report of the same set goes to another implementer with a warning that

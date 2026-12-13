@@ -17,7 +17,7 @@ none runs, so a request that is left to wait has a daemon for as long as it take
 killed leaves its job queued, and nobody starts a daemon for it once the one that runs has left. A
 run of many probes takes
 longer than the 600 seconds an agent's foreground command gets: start it detached, as
-harness/flows/area.js does in its oracle step.
+harness/flows/area.py does in its oracle step.
 
 The request ends with status 6 before --timeout when the Mac stays unreachable: the daemon keeps
 harness/state/oracle-unreachable-since from its first failed connection until the Mac answers

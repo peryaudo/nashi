@@ -2,11 +2,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """harness/findings-holdout <digest>: which review findings name a holdout probe (§7.4).
 
-The step of harness/flows/fix.js before it hands review findings to the implementer;
+The step of harness/flows/fix.py before it hands review findings to the implementer;
 the flow's driver may read the holdout, the implementer may not. The findings are those the reviewer wrote
 to the findings file of the current directory's worktree; <digest> is the digest of the findings
 the caller holds, 16 lowercase hex digits, and the script answers only when it is the digest of the
-findings it read, as harness/review-findings.md (version 3), the contract this script and fix.js
+findings it read, as harness/review-findings.md (version 3), the contract this script and fix.py
 share, states.
 
 A finding names a holdout probe when one of its strings does, by the definition of
@@ -28,33 +28,11 @@ import stat
 import subprocess
 import sys
 
+from flow_common import canonical, digest
 from holdout_names import HOLDOUT, HoldoutNames, fail
 
 FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
 MAX_BYTES = 8 * 1024 * 1024
-
-
-def utf16_order(value):
-    """value with the keys of every object in the order of their UTF-16 code units, as fix.js sorts them."""
-    if isinstance(value, list):
-        return [utf16_order(item) for item in value]
-    if isinstance(value, dict):
-        return {key: utf16_order(value[key]) for key in sorted(value, key=lambda k: k.encode("utf-16-be", "surrogatepass"))}
-    return value
-
-
-def canonical(findings):
-    """The canonical text of harness/review-findings.md: keys in UTF-16 order, no spaces, no \\u escapes."""
-    return json.dumps(utf16_order(findings), separators=(",", ":"), ensure_ascii=False)
-
-
-def digest(text):
-    """FNV-1a 64 over the UTF-16 code units of text, as 16 lowercase hex digits."""
-    data = text.encode("utf-16-le", "surrogatepass")
-    h = 0xCBF29CE484222325
-    for i in range(0, len(data), 2):
-        h = ((h ^ (data[i] | data[i + 1] << 8)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
-    return "%016x" % h
 
 
 def unique_keys(pairs):

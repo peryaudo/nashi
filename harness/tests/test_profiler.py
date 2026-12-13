@@ -139,7 +139,7 @@ class LiveServer(unittest.TestCase):
 
     def run_page(self, page, data, browser):
         script = page.split("<script>", 1)[1].split("</script>", 1)[0]
-        return subprocess.run(["node", "-e", browser + script], input=data, text=True,
+        return subprocess.run(["gjs", "-c", browser + script, data], text=True,
                               stdout=subprocess.PIPE, check=True, timeout=5).stdout.splitlines()
 
 
@@ -158,11 +158,11 @@ class Restart(LiveServer):
     def page_action(self, page):
         # Run the page's first poll with the response the live server now gives it.
         browser = """
-const data=JSON.parse(require("fs").readFileSync(0,"utf8"));
+const data=JSON.parse(ARGV[0]);
 const document={addEventListener(){},getElementById(){return {}}};
 const fetch=async path=>({json:async()=>path==="/api/data"?data:null});
-const location={reload(){console.log("reload")}};
-const setTimeout=()=>console.log("poll");
+const location={reload(){print("reload")}};
+const setTimeout=()=>print("poll");
 """
         return self.run_page(page, self.get("/api/data"), browser)
 
@@ -238,11 +238,11 @@ with Path(__file__).with_name("calls").open("a") as f:
         self.assertLess(page.index("<h2>Dispatcher status</h2>"), page.index("<h2>Totals</h2>"))
         self.assertIn('id="dispatch-status"', page)
         browser = """
-const data=JSON.parse(require("fs").readFileSync(0,"utf8")), section={};
+const data=JSON.parse(ARGV[0]), section={};
 const document={addEventListener(){},getElementById(id){return id==="dispatch-status"?section:{}}};
 let polls=0;
 const fetch=async path=>({json:async()=>path!=="/api/data"?null:polls?data:{...data,dispatch_status:null}});
-const setTimeout=next=>{console.log(JSON.stringify(section.innerHTML));if(++polls===1)next()};
+const setTimeout=next=>{print(JSON.stringify(section.innerHTML));if(++polls===1)next()};
 """
         waiting, html = self.run_page(page, json.dumps(data), browser)
         self.assertEqual(json.loads(waiting), "Waiting for dispatcher status…")

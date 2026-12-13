@@ -191,6 +191,7 @@ CASES = [
     (DENY, "implementer", tool("Edit", file_path="CLAUDE.md", old_string="a", new_string="b"), "worker edits CLAUDE.md"),
     (DENY, "probe-author", tool("Edit", file_path=".claude/settings.json", old_string="a", new_string="b"), "ordinary worker edits settings"),
     (DENY, "implementer", tool("Write", file_path="harness/land", content="x"), "ordinary worker edits the harness"),
+    (DENY, "implementer", tool("Write", file_path="harness/flows/fix.py", content="x"), "ordinary worker edits a flow"),
     (DENY, "probe-author", bash("echo '{}' > .claude/settings.json"), "ordinary worker overwrites settings from the shell"),
     (DENY, "", tool("Write", file_path="conformance/goldens/UIKit/a.json", content="{}"), "hand-written golden"),
     (DENY, "", tool("Edit", file_path="conformance/goldens/_holdout/UIKit/a.json", old_string="1", new_string="2"), "edited holdout golden"),

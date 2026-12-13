@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Repair sources, version 2
 
-After `tools/conform --goldens` exits 1, `harness/flows/fix.js` runs
+After `tools/conform --goldens` exits 1, `harness/flows/fix.py` runs
 `../../harness/repair-sources` without arguments in the item worktree.
 The command uses the same `judge.without_golden` as the check. It writes
 one line per missing probe, then exits 0.

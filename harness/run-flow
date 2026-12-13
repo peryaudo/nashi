@@ -1,221 +1,287 @@
-#!/usr/bin/env node
-// SPDX-License-Identifier: Apache-2.0
-// Runs one flow of harness/flows/ to its end, as a process of its own:
-//
-//   harness/run-flow <area|fix|nightly> '<args as JSON>'
-//
-// A flow is the script of one item (PROMPT.md §4.5): it decides, and this driver does. Its steps:
-//   agent(task, {agentType, schema})   a fresh session of the role, started by harness/agent-run;
-//                                      the answer; a session that gave none ends the run stuck
-//   shell({name, dir, command})        the command, run here by bash in dir (relative to the root
-//                                      checkout) for up to eight hours: {exit, json, tail}, json
-//                                      the last line of its output that is a JSON object.
-//                                      With capture, output holds all lines (e.g. pretty JSON).
-//                                      asImplementer checks the role's hook and protected paths;
-//                                      a denied command returns {refusal} without starting bash.
-//                                      A timeout returns the reason in stopped with the output tail.
-//   workflow(name, args)               another flow, in this process
-//   parallel(thunks), phase(title), log(text)
-// Prints the flow's result as one JSON line and writes it to result.json of the run's directory,
-// harness/state/runs/<slug>/ (<slug> the item id with "/" replaced by "_", or the nightly's id),
-// beside `log` (one line per step), `steps.jsonl` (harness/agent-run) and the output of each
-// command. Nothing an agent is told or answers is written there: a reviewer's findings may name
-// holdout probes. Exit 0 when the flow returned a result, 1 when it could not be run.
-//
-// After every implementer step the driver compares the item branch with what it held before: an
-// implementer that changed a probe, a golden, a list of the judges or, outside an item under
-// harness/, a rule or tool ends the run stuck, whatever harness the role runs in.
-'use strict'
-const fs = require('fs')
-const path = require('path')
-const { spawn, spawnSync } = require('child_process')
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""harness/run-flow <area|fix|nightly> '<args as JSON>'
 
-const ROOT = path.dirname(path.dirname(fs.realpathSync(__filename)))
-const FLOWS = process.env.NASHI_FLOWS_DIR || path.join(ROOT, 'harness', 'flows')
-const AGENT_RUN = process.env.NASHI_AGENT_RUN || path.join(ROOT, 'harness', 'agent-run')
-const COMMAND_CAP_MS = 8 * 3600 * 1000
-const IMPLEMENTER_CAP_MS = 3600 * 1000
-const PROTECTED = /^conformance\/(probes|holdout|goldens|regressions)\/|^conformance\/(PASSING\.txt|STATUS\.json|quarantine\.txt)$/
-const RULES = /^(harness\/|tools\/|\.claude\/|Makefile$|Package\.swift$|PROMPT\.md$|CLAUDE\.md$)/
+Flows decide, Driver performs their steps. Each agent-run starts a fresh session
+and appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
+Publish one JSON line to result.json and stdout, including for a stuck item.
+Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
+"""
+import json
+import os
+import re
+import runpy
+import shutil
+import signal
+import stat
+import subprocess
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from pathlib import Path
 
-const [name, argsText] = process.argv.slice(2)
-let args
-try { args = JSON.parse(argsText) } catch { args = null }
-if (!/^(area|fix|nightly)$/.test(name || '') || !args || typeof args !== 'object') {
-  console.error("usage: harness/run-flow <area|fix|nightly> '<args as JSON>'")
-  process.exit(2)
-}
-const item = name === 'nightly' ? `nightly-${args.date}` : String(args.id)
-if (!/^[A-Za-z0-9_.\/+-]+$/.test(item)) { console.error(`run-flow: bad item id: ${item}`); process.exit(2) }
-const slug = item.replaceAll('/', '_')
-const runDir = process.env.NASHI_RUN_DIR || path.join(ROOT, 'harness', 'state', 'runs', slug)
-fs.mkdirSync(runDir, { recursive: true })
-fs.rmSync(path.join(runDir, 'result.json'), { force: true })
-fs.writeFileSync(path.join(runDir, 'pid'), String(process.pid))
-const note = text => fs.appendFileSync(path.join(runDir, 'log'), `${new Date().toISOString()} ${text}\n`)
-const children = new Set()
-class Stuck extends Error {}
+from flow_common import compact
 
-// The item branch's own changes of protected paths: {path: blob id, or "" for a deleted file}.
-function protectedState() {
-  const wt = path.join(ROOT, '.worktrees', slug)
-  // Without the linked worktree's .git file, git -C can find the root checkout instead.
-  if (!fs.lstatSync(wt, { throwIfNoEntry: false })?.isDirectory() ||
-      !fs.lstatSync(path.join(wt, '.git'), { throwIfNoEntry: false })?.isFile()) {
-    throw new Stuck(`missing item worktree: .worktrees/${slug}`)
-  }
-  const git = (...argv) => {
-    const ran = spawnSync('git', ['-C', wt, ...argv], { encoding: 'utf8', maxBuffer: 1 << 28 })
-    if (ran.status !== 0) throw new Stuck(`git ${argv.join(' ')} failed in the item worktree: ${String(ran.stderr).trim().slice(-200)}`)
-    return ran.stdout
-  }
-  const guarded = file => PROTECTED.test(file) || (!item.startsWith('harness/') && RULES.test(file))
-  const state = {}
-  for (const file of git('diff', '--no-renames', '--name-only', '-z', 'main...HEAD').split('\0').filter(Boolean)) {
-    if (!guarded(file)) continue
-    const blob = spawnSync('git', ['-C', wt, 'rev-parse', '-q', '--verify', `HEAD:${file}`], { encoding: 'utf8' })
-    state[file] = blob.status === 0 ? blob.stdout.trim() : ''
-  }
-  for (const line of git('status', '--no-renames', '--porcelain', '-z', '--untracked-files=all').split('\0').filter(Boolean)) {
-    const file = line.slice(3)
-    if (guarded(file)) state[file] = 'uncommitted'
-  }
-  return state
-}
+ROOT = Path(__file__).resolve().parents[1]
+FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
+AGENT_RUN = os.environ.get("NASHI_AGENT_RUN") or ROOT / "harness/agent-run"
+NAMES = ("area", "fix", "nightly")
+COMMAND_CAP = 8 * 3600
+IMPLEMENTER_CAP = 3600
+PROTECTED = re.compile(r"conformance/(?:(?:probes|holdout|goldens|regressions)/|(?:PASSING\.txt|STATUS\.json|quarantine\.txt)\Z)")
+RULES = re.compile(r"harness/|tools/|\.claude/|(?:Makefile|Package\.swift|PROMPT\.md|CLAUDE\.md)\Z")
 
-function checkProtected(before) {
-  const after = protectedState()
-  const changed = Object.keys({ ...before, ...after }).filter(file => before[file] !== after[file])
-  if (changed.length) throw new Stuck(`the implementer changed paths it may not change: ${changed.slice(0, 5).join(', ')}`)
-}
 
-function agentRun(role, task, schema) {
-  return new Promise(resolve => {
-    const argv = [role, ...(schema ? ['--schema', JSON.stringify(schema)] : [])]
-    const child = spawn(AGENT_RUN, argv, { cwd: ROOT, env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['pipe', 'pipe', 'pipe'] })
-    children.add(child)
-    let out = '', err = ''
-    child.stdout.on('data', d => { out += d })
-    child.stderr.on('data', d => { err = (err + d).slice(-2000) })
-    child.on('error', error => { children.delete(child); resolve({ answer: null, reason: String(error) }) })
-    child.on('close', code => {
-      children.delete(child)
-      if (code !== 0) return resolve({ answer: null, reason: `exit ${code}: ${err.trim().split('\n').slice(-1)[0] || ''}` })
-      try { resolve({ answer: JSON.parse(out.trim().split('\n').slice(-1)[0]) }) } catch { resolve({ answer: null, reason: 'the answer was not one JSON line' }) }
-    })
-    child.stdin.on('error', () => {})
-    child.stdin.end(task)
-  })
-}
+class Stuck(Exception):
+    """A reason the flow cannot go on."""
 
-async function agent(task, opts) {
-  const role = String((opts && opts.agentType) || '').replace(/^nashi-/, '')
-  if (!/^[a-z][a-z-]*$/.test(role)) throw new Stuck(`a flow step names no role: ${opts && opts.agentType}`)
-  const before = role === 'implementer' && name !== 'nightly' ? protectedState() : null
-  const started = Date.now()
-  note(`agent ${role} start`)
-  const { answer, reason } = await agentRun(role, task, opts && opts.schema)
-  note(`agent ${role} end ${Math.round((Date.now() - started) / 1000)}s ${answer === null ? 'no answer: ' + reason : 'ok'}`)
-  if (before) checkProtected(before)
-  if (answer === null) throw new Stuck(`the ${role} gave no answer: ${reason}`)
-  return answer
-}
 
-async function shell(step) {
-  if (!step.asImplementer) return runShell(step)
-  if (step.dir !== `.worktrees/${slug}`) throw new Stuck('a capped command must run in the item worktree')
-  const cwd = path.join(ROOT, step.dir)
-  const hook = path.join(ROOT, '.claude', 'hooks', 'pretool.py')
-  if (!fs.lstatSync(hook, { throwIfNoEntry: false })?.isFile()) throw new Stuck('pretool.py is missing or not a regular file')
-  fs.accessSync(hook, fs.constants.R_OK)
-  const event = { hook_event_name: 'PreToolUse', agent_type: 'nashi-implementer', cwd,
-    tool_name: 'Bash', tool_input: { command: step.command } }
-  const checked = spawnSync('python3', [hook], { cwd, input: JSON.stringify(event), encoding: 'utf8',
-    env: { ...process.env, CLAUDE_PROJECT_DIR: ROOT }, timeout: 50000 })
-  if (checked.error || checked.status === null) throw new Stuck(`pretool.py failed: ${checked.error || checked.signal}`)
-  if (checked.status === 2) {
-    note('pretool.py refused a capped command')
-    return { refusal: checked.stderr.trim() || 'pretool.py refused the command (exit 2)' }
-  }
-  if (checked.status !== 0) throw new Stuck(`pretool.py failed (exit ${checked.status}): ${checked.stderr.trim().slice(-300)}`)
-  const before = protectedState()
-  const ran = await runShell(step)
-  checkProtected(before)
-  return ran
-}
+def regular(path):
+    return path.is_file() and not path.is_symlink()
 
-function runShell({ name: step, dir, command, asImplementer, capture }) {
-  return new Promise(resolve => {
-    const file = path.join(runDir, `${String(step).replace(/[^A-Za-z0-9._-]/g, '_')}.out`)
-    const out = fs.openSync(file, 'w')
-    const started = Date.now()
-    note(`shell start [${dir}] ${command}`)
-    const [program, ...argv] = asImplementer
-      ? ['python3', '-I', path.join(ROOT, 'harness', 'capped-command'), command]
-      : ['bash', '-c', command]
-    const child = spawn(program, argv, { cwd: path.join(ROOT, dir), env: { ...process.env, NASHI_RUN_DIR: runDir, NASHI_ITEM: item }, stdio: ['ignore', out, out], detached: true })
-    children.add(child)
-    let stopped
-    const cap = setTimeout(() => {
-      if (asImplementer) {
-        // The supervisor kills the group and reaps descendants even across setsid.
-        if (child.kill('SIGTERM')) stopped = 'stopped at the one-hour limit'
-      } else {
-        try { process.kill(-child.pid, 'SIGKILL') } catch {}
-      }
-    }, asImplementer ? IMPLEMENTER_CAP_MS : COMMAND_CAP_MS)
-    const done = exit => {
-      clearTimeout(cap)
-      children.delete(child)
-      fs.closeSync(out)
-      if (stopped) note(`capped command ${stopped}`)
-      const output = fs.readFileSync(file, 'utf8').trimEnd()
-      const lines = output.split('\n')
-      // A worker's output is feedback for that role, never a judge's file to copy.
-      const json = asImplementer ? '' : [...lines].reverse().find(line => { try { const v = JSON.parse(line); return v !== null && typeof v === 'object' && !Array.isArray(v) } catch { return false } }) || ''
-      // What the judge measured and wrote goes on with the run: the item's worktree is removed when it ends.
-      try {
-        const said = JSON.parse(json)
-        if (said.phases) note(`land ${JSON.stringify(said.phases)}`)
-        if (typeof said.output === 'string' && fs.statSync(said.output).isFile()) fs.copyFileSync(said.output, file.replace(/\.out$/, '.judge.out'))
-      } catch {}
-      note(`shell end ${Math.round((Date.now() - started) / 1000)}s exit ${exit} [${dir}] ${command}`)
-      resolve({ exit, json, tail: lines.slice(-20).join('\n'), ...(stopped ? { stopped } : {}), ...(capture ? { output } : {}) })
-    }
-    // A failed spawn emits close after error. Finish and close the output only once.
-    child.on('error', error => fs.writeSync(out, `run-flow: the command could not be started: ${error}\n`))
-    child.on('close', code => done(code === null || code < 0 ? -1 : code))
-  })
-}
 
-function load(flow) {
-  if (!/^(area|fix|nightly)$/.test(flow)) throw new Stuck(`no flow named ${flow}`)
-  const source = fs.readFileSync(path.join(FLOWS, flow + '.js'), 'utf8').replace(/^export const meta\b/m, 'const meta')
-  return new (Object.getPrototypeOf(async function () {}).constructor)('args', 'agent', 'parallel', 'phase', 'workflow', 'shell', 'log', source)
-}
-const parallel = thunks => Promise.all(thunks.map(thunk => thunk()))
-const phase = title => note(`phase ${title}`)
-const workflow = (flow, flowArgs) => load(flow)(flowArgs, agent, parallel, phase, workflow, shell, note)
+def elapsed(start):
+    return int(time.monotonic() - start + 0.5)
 
-function stop() {
-  for (const child of children) { try { process.kill(child.spawnargs[0] === 'bash' ? -child.pid : child.pid, 'SIGTERM') } catch {} }
-  note('stopped by a signal')
-  process.exit(143)
-}
-process.on('SIGTERM', stop)
-process.on('SIGINT', stop)
 
-note(`run ${name} ${JSON.stringify(args)}`)
-workflow(name, args)
-  .catch(error => {
-    note(`failed: ${error && error.stack || error}`)
-    const reason = error instanceof Stuck ? error.message : `the flow failed: ${String(error && error.message || error).slice(0, 300)}`
-    return name === 'nightly' ? { status: 'failed', item, reason } : { status: 'stuck', item, branch: `item/${slug}`, reason }
-  })
-  .then(result => {
-    const line = JSON.stringify(result === undefined ? null : result)
-    fs.writeFileSync(path.join(runDir, 'result.json.tmp'), line + '\n')
-    fs.renameSync(path.join(runDir, 'result.json.tmp'), path.join(runDir, 'result.json'))
-    note(`result ${line}`)
-    console.log(line)
-  })
+class Driver:
+    def __init__(self, name, item):
+        self.name, self.item = name, item
+        self.slug = item.replace("/", "_")
+        self.run_dir = Path(os.environ.get("NASHI_RUN_DIR") or ROOT / "harness/state/runs" / self.slug)
+        self.env = dict(os.environ, NASHI_RUN_DIR=str(self.run_dir), NASHI_ITEM=item)
+        self.children = {}
+
+    def log(self, text):
+        stamp = datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+        with (self.run_dir / "log").open("a", encoding="utf-8") as log:
+            log.write(f"{stamp} {text}\n")
+
+    def stop(self, signum, frame):
+        for pid in list(self.children.values()):
+            try:
+                os.kill(pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+        self.log("stopped by a signal")
+        os._exit(143)
+
+    def protected_state(self):
+        wt = ROOT / ".worktrees" / self.slug
+        # Without the linked worktree's .git file, git could inspect the root instead.
+        if wt.is_symlink() or not wt.is_dir() or not regular(wt / ".git"):
+            raise Stuck(f"missing item worktree: .worktrees/{self.slug}")
+
+        def git(*args, deleted=False):
+            ran = subprocess.run(["git", "-C", wt, *args], capture_output=True)
+            if deleted and ran.returncode == 1:
+                return ""
+            if ran.returncode:
+                why = ran.stderr.decode(errors="replace").strip()[-200:]
+                raise Stuck(f"git {' '.join(args)} failed in the item worktree: {why}")
+            return ran.stdout.decode(errors="surrogateescape")
+
+        def guarded(path):
+            return PROTECTED.match(path) or (not self.item.startswith("harness/") and RULES.match(path))
+
+        state = {}
+        for path in git("diff", "--no-renames", "--name-only", "-z", "main...HEAD").split("\0"):
+            if guarded(path):
+                state[path] = git("rev-parse", "-q", "--verify", "HEAD:" + path, deleted=True).strip()
+        for line in git("status", "--no-renames", "--porcelain", "-z", "--untracked-files=all").split("\0"):
+            if guarded(line[3:]):
+                state[line[3:]] = "uncommitted"
+        return state
+
+    def check_protected(self, before):
+        after = self.protected_state()
+        changed = [path for path in before | after if before.get(path) != after.get(path)]
+        if changed:
+            raise Stuck("the implementer changed paths it may not change: " + ", ".join(changed[:5]))
+
+    def agent(self, agent_type, task, phase, label, schema=None):
+        role = agent_type.removeprefix("nashi-")
+        if not re.fullmatch("[a-z][a-z-]*", role):
+            raise Stuck(f"a flow step names no role: {agent_type}")
+        before = self.protected_state() if role == "implementer" and self.name != "nightly" else None
+        start = time.monotonic()
+        self.log(f"agent {role} start")
+        argv = [AGENT_RUN, role]
+        if schema is not None:
+            argv.extend(["--schema", compact(schema)])
+        answer, reason = None, "undefined"
+        try:
+            child = subprocess.Popen(argv, cwd=ROOT, env=self.env, stdin=subprocess.PIPE,
+                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        except OSError as error:
+            reason = str(error)
+        else:
+            self.children[child] = child.pid
+            try:
+                out, err = child.communicate(task.encode())
+            finally:
+                del self.children[child]
+            if child.returncode:
+                code = child.returncode if child.returncode > 0 else "null"
+                why = err.decode(errors="replace")[-2000:].strip().split("\n")[-1]
+                reason = f"exit {code}: {why}"
+            else:
+                try:
+                    answer = json.loads(out.strip().split(b"\n")[-1])
+                except ValueError:
+                    reason = "the answer was not one JSON line"
+        outcome = "ok" if answer is not None else "no answer: " + reason
+        self.log(f"agent {role} end {elapsed(start)}s {outcome}")
+        if before is not None:
+            self.check_protected(before)
+        if answer is None:
+            raise Stuck(f"the {role} gave no answer: {reason}")
+        return answer
+
+    def shell(self, name, directory, command, phase, *, capture=False, as_implementer=False):
+        if not as_implementer:
+            return self.command(name, directory, command, capture, False)
+        if directory != f".worktrees/{self.slug}":
+            raise Stuck("a capped command must run in the item worktree")
+        hook = ROOT / ".claude/hooks/pretool.py"
+        if not regular(hook):
+            raise Stuck("pretool.py is missing or not a regular file")
+        cwd = ROOT / directory
+        event = dict(hook_event_name="PreToolUse", agent_type="nashi-implementer", cwd=str(cwd),
+                     tool_name="Bash", tool_input={"command": command})
+        try:
+            checked = subprocess.run(["python3", hook], cwd=cwd, input=compact(event), text=True,
+                                     env=dict(os.environ, CLAUDE_PROJECT_DIR=str(ROOT)), timeout=50, capture_output=True)
+        except (OSError, subprocess.TimeoutExpired) as error:
+            raise Stuck(f"pretool.py failed: {error}") from error
+        if checked.returncode == 2:
+            self.log("pretool.py refused a capped command")
+            return {"refusal": checked.stderr.strip() or "pretool.py refused the command (exit 2)"}
+        if checked.returncode < 0:
+            raise Stuck(f"pretool.py failed: {signal.Signals(-checked.returncode).name}")
+        if checked.returncode:
+            raise Stuck(f"pretool.py failed (exit {checked.returncode}): {checked.stderr.strip()[-300:]}")
+        before = self.protected_state()
+        ran = self.command(name, directory, command, capture, True)
+        self.check_protected(before)
+        return ran
+
+    def command(self, name, directory, command, capture, capped):
+        path = self.run_dir / (re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".out")
+        argv = (["python3", "-I", ROOT / "harness/capped-command", command] if capped
+                else ["bash", "-c", command])
+        result = {}
+        with path.open("wb") as out:
+            start = time.monotonic()
+            self.log(f"shell start [{directory}] {command}")
+            try:
+                child = subprocess.Popen(argv, cwd=ROOT / directory, env=self.env, stdin=subprocess.DEVNULL,
+                                         stdout=out, stderr=out, start_new_session=True)
+            except OSError as error:
+                out.write(f"run-flow: the command could not be started: {error}\n".encode())
+                code = -1
+            else:
+                # Bash owns a process group. The capped supervisor reaps even detached descendants.
+                self.children[child] = child.pid if capped else -child.pid
+                try:
+                    code = child.wait(timeout=IMPLEMENTER_CAP if capped else COMMAND_CAP)
+                except subprocess.TimeoutExpired:
+                    try:
+                        os.kill(self.children[child], signal.SIGTERM if capped else signal.SIGKILL)
+                        if capped:
+                            result["stopped"] = "stopped at the one-hour limit"
+                    except ProcessLookupError:
+                        pass
+                    code = child.wait()
+                finally:
+                    del self.children[child]
+        if "stopped" in result:
+            self.log("capped command " + result["stopped"])
+        output = path.read_bytes().decode(errors="replace").rstrip()
+        lines = output.split("\n")
+        # An implementer's output is feedback only, never a judge's file to copy.
+        line = "" if capped else self.judge_output(lines, path)
+        code = max(-1, code)
+        self.log(f"shell end {elapsed(start)}s exit {code} [{directory}] {command}")
+        if capture:
+            result["output"] = output
+        return dict(result, exit=code, json=line, tail="\n".join(lines[-20:]))
+
+    def judge_output(self, lines, path):
+        for line in reversed(lines):
+            if not line.lstrip().startswith("{"):
+                continue
+            try:
+                said = json.loads(line)
+            except ValueError:
+                continue
+            if said.get("phases") is not None:
+                self.log("land " + compact(said["phases"]))
+            # Preserve the judge's output across removal of the worktree.
+            source = said.get("output")
+            if isinstance(source, str) and os.path.isfile(source):
+                shutil.copyfile(source, path.with_suffix(".judge.out"))
+            return line
+        return ""
+
+    def parallel(self, *tasks):
+        with ThreadPoolExecutor(max_workers=len(tasks)) as pool:
+            futures = [pool.submit(task) for task in tasks]
+            return [future.result() for future in futures]
+
+    def phase(self, title):
+        self.log("phase " + title)
+
+    def workflow(self, name, args):
+        if name not in NAMES:
+            raise Stuck(f"no flow named {name}")
+        path = FLOWS / (name + ".py")
+        if not regular(path):
+            raise Stuck(f"missing flow: {path}")
+        return runpy.run_path(str(path))["flow"](args, self)
+
+    def run(self, args):
+        self.run_dir.mkdir(parents=True, exist_ok=True)
+        target = self.run_dir / "result.json"
+        target.unlink(missing_ok=True)
+        (self.run_dir / "pid").write_text(str(os.getpid()))
+        signal.signal(signal.SIGTERM, self.stop)
+        signal.signal(signal.SIGINT, self.stop)
+        self.log(f"run {self.name} {compact(args)}")
+        try:
+            result = self.workflow(self.name, args)
+        except Exception as error:
+            self.log(f"failed: {error}")
+            reason = str(error) if isinstance(error, Stuck) else f"the flow failed: {str(error)[:300]}"
+            if self.name == "nightly":
+                result = dict(status="failed", item=self.item, reason=reason)
+            else:
+                result = dict(status="stuck", item=self.item, branch="item/" + self.slug, reason=reason)
+        line = compact(result)
+        tmp = target.with_suffix(".json.tmp")
+        tmp.write_text(line + "\n", encoding="utf-8")
+        tmp.replace(target)
+        self.log("result " + line)
+        print(line)
+
+
+def main(argv):
+    try:
+        name, text = argv
+        args = json.loads(text)
+        item = "nightly-" + args["date"] if name == "nightly" else args["id"]
+        if name not in NAMES or not isinstance(item, str):
+            raise ValueError
+    except (ValueError, TypeError, KeyError):
+        print("usage: harness/run-flow <area|fix|nightly> '<args as JSON>'", file=sys.stderr)
+        return 2
+    if not re.fullmatch(r"[A-Za-z0-9_./+-]+", item) or item in (".", ".."):
+        print(f"run-flow: bad item id: {item}", file=sys.stderr)
+        return 2
+    Driver(name, item).run(args)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

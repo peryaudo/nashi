@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Failure units for fix.js. See harness/check-signature.md, version 1."""
+"""Failure units for fix.py. See harness/check-signature.md, version 1."""
 import hashlib
 import json
 import os

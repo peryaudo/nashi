@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Pre-landing lint result, version 1
 
-Before each landing, `harness/flows/fix.js` runs `harness/preland-lints <id>`
+Before each landing, `harness/flows/fix.py` runs `harness/preland-lints <id>`
 from the root checkout. The command requires a clean worktree before it
 rebases the item branch onto main. It then uses the rebased worktree's
 `tools/check` command list and lint runner.

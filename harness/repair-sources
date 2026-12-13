@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Identify probes without goldens and their committed area trees for fix.js.
+"""Identify probes without goldens and their committed area trees for fix.py.
 
 Run in the item worktree after tools/conform --goldens exits 1.
 See harness/repair-sources.md, version 2.

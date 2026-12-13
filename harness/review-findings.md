@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # The review findings file, version 3
 
-The contract (`.claude/agents/nashi-implementer.md` R51) between `harness/flows/fix.js`, the
+The contract (`.claude/agents/nashi-implementer.md` R51) between `harness/flows/fix.py`, the
 `nashi-reviewer` it starts, and `harness/findings-holdout`, which the flow runs before any
 must-fix finding is handed on (PROMPT.md §7.4). `harness/tests/test_findings_holdout.py` holds both sides
 to the example below. The version rises with every incompatible change of this file, in the same
@@ -48,7 +48,7 @@ their UTF-16 code units (as JavaScript's `sort()` orders strings), no space betw
 basis `cbf29ce484222325`, prime `100000001b3`) over the UTF-16 code units of that text, each unit
 taken whole, written as 16 lowercase hex digits.
 
-`fix.js` gives the script the digest of the reviewer's answer and takes its answer only when it
+`fix.py` gives the script the digest of the reviewer's answer and takes its answer only when it
 exits 0, `count` is the number of findings of that answer, every index is one of them, and
 `digest` is the one it gave; any other outcome, a stale or rewritten file among them, ends the run
 stuck, with a reason that carries the end of the script's stderr (which holds no finding text), so

@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """The nightly: the full run of every probe on main (PROMPT.md §4.2).
 
-  tools/nightly <date>   run it (from the root checkout, by the flow harness/flows/nightly.js)
+  tools/nightly <date>   run it (from the root checkout, by the flow harness/flows/nightly.py)
   tools/nightly --due    print "due" immediately when the nightly changes or has never run,
                          otherwise after a day if the tree under test changed
 

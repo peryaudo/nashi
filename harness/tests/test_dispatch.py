@@ -32,9 +32,9 @@ from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/capped-command",
+COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py", "harness/capped-command",
           "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/failure-origin", "harness/holdout_names.py",
-          "harness/preland-lints", "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
+          "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
@@ -384,7 +384,7 @@ class RunFlowTest(Scratch):
         self.check_probe_move(uncommitted=True)
 
     def test_an_implementer_step_requires_a_worktree_even_after_start(self):
-        # Enter fix.js as the area flow does, after the initial check succeeded.
+        # Enter fix.py as the area flow does, after the initial check succeeded.
         initial = {"oracle": {"output": '{"id":"job"}'}, "check": {"exit": 0}}
         wt = Path(self.root, ".worktrees/Foundation_Demo")
         wt.parent.mkdir()
@@ -529,9 +529,9 @@ class CappedCommandTest(Scratch):
         # Scale just the scratch driver's clock for this timer. No production override.
         driver = Path(self.root, "harness/run-flow")
         source = driver.read_text()
-        hour = "const IMPLEMENTER_CAP_MS = 3600 * 1000"
+        hour = "IMPLEMENTER_CAP = 3600"
         self.assertEqual(source.count(hour), 1)
-        driver.write_text(source.replace(hour, "const IMPLEMENTER_CAP_MS = 1000"))
+        driver.write_text(source.replace(hour, "IMPLEMENTER_CAP = 1"))
         git(self.root, "commit", "-qm", "one-second implementer limit", "--", "harness/run-flow")
 
     def test_timeout_kills_group_and_detached_child_and_hands_tail_to_next_implementer(self):
@@ -2749,6 +2749,4 @@ class CodexHookTest(unittest.TestCase):
 
 
 if __name__ == "__main__":
-    if not shutil.which("node"):
-        raise SystemExit("test_dispatch: node is needed to run harness/run-flow and was not found")
     unittest.main()

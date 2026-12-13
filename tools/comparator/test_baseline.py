@@ -377,7 +377,7 @@ class Records(Baseline):
 
 
 class ReadByAreaLoop(Baseline):
-    """What .claude/workflows/area-loop.js has its helpers take from a plain run over a baseline
+    """What harness/flows/area.py has its helpers take from a plain run over a baseline
     area (harness/tests/test_workflow_merge.py holds the workflow to the same two commands)."""
 
     def test_the_counts_of_an_earlier_run_are_in_the_json_of_a_plain_run(self):

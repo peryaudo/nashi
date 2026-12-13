@@ -263,3 +263,6 @@ THIRD_PARTY_NOTICES.md:
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).
+
+Profiler page tests only (not bundled):
+  GNOME GJS, MIT or LGPL-2.0-or-later, installed by the system.

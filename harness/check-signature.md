@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Check signature, version 1
 
-`harness/flows/fix.js` runs `../../harness/check-signature <output file>`
+`harness/flows/fix.py` runs `../../harness/check-signature <output file>`
 in the item worktree after a failed check or lint run. The file is a
 regular UTF-8 file ending in a newline. The command reads the file anew
 on every invocation and writes one JSON line on success (exit 0).

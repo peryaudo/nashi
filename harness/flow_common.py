@@ -1,0 +1,33 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Pure helpers shared by the flows and the review findings check."""
+import json
+
+QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075). For an unquarantined probe that crashed or timed out, repair it in place or discard it with the same command. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.'
+
+
+def compact(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+# harness/review-findings.md, version 3.
+def utf16_order(value):
+    """value with the keys of every object in the order of their UTF-16 code units, as fix.py sorts them."""
+    if isinstance(value, list):
+        return [utf16_order(item) for item in value]
+    if isinstance(value, dict):
+        return {key: utf16_order(value[key]) for key in sorted(value, key=lambda k: k.encode("utf-16-be", "surrogatepass"))}
+    return value
+
+
+def canonical(findings):
+    """The canonical text of harness/review-findings.md: keys in UTF-16 order, no spaces, no \\u escapes."""
+    return json.dumps(utf16_order(findings), separators=(",", ":"), ensure_ascii=False)
+
+
+def digest(text):
+    """FNV-1a 64 over the UTF-16 code units of text, as 16 lowercase hex digits."""
+    data = text.encode("utf-16-le", "surrogatepass")
+    h = 0xCBF29CE484222325
+    for i in range(0, len(data), 2):
+        h = ((h ^ (data[i] | data[i + 1] << 8)) * 0x100000001B3) & 0xFFFFFFFFFFFFFFFF
+    return "%016x" % h
