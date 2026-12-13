@@ -1607,6 +1607,10 @@ reader combines unequal counts for the same reference.
 
 The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
+`y19_g_counted_2p26` (67,108,864) probes one further step; its result is not yet
+observed. Until a golden shows an upper limit, Nashi's acceptance of large
+multiplicities rests on an assumption: any multiplicity the native reference
+buffer can represent is accepted. The oracle has not confirmed it.
 
 ## Boundaries and interactions of each symbol
 
@@ -1928,6 +1932,11 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
   reversed. Record identity, the error after each read and both initialization counts
   to isolate the effect of changing the class mapping.
+- Y15. The seven `y15_i_*` probes separate the secure-coding override from the allowed
+  classes for a renamed `NSError` subclass mapped back with `setClass`. They cross an
+  override of `supportsSecureCoding` (present or absent) with the reader's class list
+  (subclass only, `NSError` only, both) and with a reader that does not require secure
+  coding. Their results are not yet observed.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
   `objCType`, value and error on reading with the Y15 class list. For each Y15 subclass,
