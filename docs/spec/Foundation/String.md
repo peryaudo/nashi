@@ -308,6 +308,10 @@ Each item is followed by the public probes that record it.
 - Overlapping occurrences, and from which end they are paired under `backwards`:
   `replacing_overlapping`, `replacing_backwards`, `replacing_backwards_odd`.
 - Whether inserted text is searched again: `replacing_no_rescan`.
+- A target that is one half of a CR LF pair, and the pair itself inside `CR CR LF`:
+  `replacing_crlf_cr`, `replacing_crlf_lf`, `replacing_crlf_crlf_in_crcrlf`. Each replaces with `|`
+  and the golden records what the oracle returns, so whether either half of the pair can match is
+  settled by the oracle alone.
 - What `anchored` means for "every occurrence": `replacing_anchored`,
   `replacing_anchored_backwards`.
 - An occurrence cut by the search range, and an empty range: `replacing_range_boundary`.
