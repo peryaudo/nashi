@@ -1270,3 +1270,10 @@ completed without a reported failure.
 The public-area rerun at `25e20520f` also reported
 `Foundation/FileManager: public 310/324 PASS (14 TRAP)` and exited with
 status 2. Its trap diagnostics all named `URLResourceValues.isPackage`.
+
+The target rerun at `0f5a223b8` reported
+`Foundation/FileManager: public 310/324 PASS (14 TRAP)` and exited with
+status 2. Each trap still names `URLResourceValues.isPackage`. The run
+completed without sharing its compile-failure record because the shared
+record lock could not be opened. Both TypeIndex entries matched main in
+key order and values, and the target area was listed once.
