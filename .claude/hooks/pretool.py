@@ -554,8 +554,12 @@ def check_bash(event, role):
     if role not in PRIVILEGED_ROLES:
         timeout = inp.get("timeout")
         if inp.get("run_in_background") or (isinstance(timeout, (int, float)) and timeout > MAX_TIMEOUT_MS):
-            deny("subagents run no command in the background and none with a timeout above %d ms: a context must not wait past its prompt cache. "
-                 "Use harness/long-run start, then harness/long-run wait until the command exits (PROMPT.md §4)." % MAX_TIMEOUT_MS)
+            if role in FABLE_ROLES:
+                guidance = "End with a note naming the command; the flow runs it itself"
+            else:
+                guidance = "Use harness/long-run start, then harness/long-run wait until the command exits"
+            deny(f"subagents run no command in the background and none with a timeout above {MAX_TIMEOUT_MS} ms: "
+                 f"a context must not wait past its prompt cache. {guidance} (PROMPT.md §4).")
     commands = simple_commands(strip_heredocs(raw))
     cwd = event.get("cwd") or ROOT
     image_message = "image files must not be written into conformance/ or docs/ (PROMPT.md §7.8). Only conformance/fixtures/ may hold self-made test inputs."
