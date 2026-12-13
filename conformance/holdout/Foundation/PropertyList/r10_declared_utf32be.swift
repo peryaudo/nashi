@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// R10: an XML input of ASCII bytes declaring x-mac-roman: the string read, or the error.
+// R10: an XML input of ASCII bytes declaring UTF32BE: the string read, or the error.
 import Foundation
 import ProbeKit
 
@@ -102,6 +102,6 @@ private func noteRead(_ r: Recorder, _ data: Data, _ options: PropertyListSerial
     r.record("format", fname(f))
 }
 
-func probe_Foundation_PropertyList_r10_declared_x_mac_roman(_ r: Recorder) {
-    noteRead(r, utf8("<?xml version=\"1.0\" encoding=\"x-mac-roman\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>b</string>\n</array>\n</plist>\n"), [], preset: .binary)
+func probe_Foundation_PropertyList_r10_declared_utf32be(_ r: Recorder) {
+    noteRead(r, utf8("<?xml version=\"1.0\" encoding=\"UTF32BE\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<string>b</string>\n</plist>\n"), [], preset: .binary)
 }

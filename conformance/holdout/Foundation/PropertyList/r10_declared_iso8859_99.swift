@@ -103,5 +103,5 @@ private func noteRead(_ r: Recorder, _ data: Data, _ options: PropertyListSerial
 }
 
 func probe_Foundation_PropertyList_r10_declared_iso8859_99(_ r: Recorder) {
-    noteRead(r, utf8("<?xml version=\"1.0\" encoding=\"ISO-8859-99\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<array>\n\t<string>b</string>\n</array>\n</plist>\n"), [], preset: .binary)
+    noteRead(r, utf8("<?xml version=\"1.0\" encoding=\"ISO-8859-99\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<string>b</string>\n</plist>\n"), [], preset: .binary)
 }
