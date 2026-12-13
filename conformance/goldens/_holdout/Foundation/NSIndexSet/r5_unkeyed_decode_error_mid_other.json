@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_decode_error_mid_other",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [3, 9],
+        [200, 50]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["value I", "value I", "value I", "value I", "value I"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f5ed9679a831c540450b634aa5719ff99cfd54181fd863a8997f8a069d01688"
+}

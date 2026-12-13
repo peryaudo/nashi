@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSIndexSet/r8_total_sum_at_other",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 9223372036854775804
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 9223372036854775804]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "contains NSRangeData", "object NSRangeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7796f7c672052d7f1155287ef149f1dddfc338447381b1feafa34da12baf2ae"
+}

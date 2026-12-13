@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSIndexSet/r10_negative_add_to_low_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 1],
+        [60, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2e888402db7b51ea06c3595601b2ec6f85a507709fa91c913a5ff2536da5e51"
+}

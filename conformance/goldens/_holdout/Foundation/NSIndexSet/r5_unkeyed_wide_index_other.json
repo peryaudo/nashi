@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_wide_index_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value I 1", "value I 5", "value I 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecabbae97c33e8f24f018503ba22d97438785bffc9a76d6e0ccda606b2de1f7a"
+}

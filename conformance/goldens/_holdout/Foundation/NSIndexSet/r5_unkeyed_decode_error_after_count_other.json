@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_decode_error_after_count_other",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [3, 9],
+        [200, 50]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["value I", "value I", "value I", "value I", "value I"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error_set",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f32c73f6f369b1ddae27e8e11dec1f8617bb1c91fc4c214e3a53d55da04f90fa"
+}
