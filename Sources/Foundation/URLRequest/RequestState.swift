@@ -37,11 +37,7 @@ internal struct RequestState: Sendable {
     var httpMethod: String { explicitHTTPMethod ?? "GET" }
 
     mutating func setHTTPMethod(_ method: String?) {
-        if let method {
-            explicitHTTPMethod = method.uppercased()
-        } else if explicitHTTPMethod != nil {
-            explicitHTTPMethod = "GET"
-        }
+        explicitHTTPMethod = method?.uppercased() ?? "GET"
     }
 
     func value(for field: String) -> String? {

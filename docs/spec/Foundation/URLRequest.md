@@ -172,7 +172,9 @@ The overlay's storage and forwarding details are historical implementation detai
 - U14–U16. The `httpMethod_set_*_struct` probes show uppercasing of lowercase POST and
   the tested accented letter, with empty strings and trailing spaces preserved.
   `httpMethod_struct_nil` resets to GET. The `url_relative_kept_*` probes show that
-  initializers resolve against the base, whereas structure assignment retains the base.
+  initializers resolve against the base, whereas assignment retains the relative string
+  and base on both the structure and the mutable reference (`url_relative_kept_struct`,
+  `url_relative_assign_mut`).
   `url_assign_nil_struct` clears the URL. The `timeout_set_*_struct` probes preserve
   negative, zero, fractional, tiny, large, infinite and NaN timeouts.
 - Q1–Q4. The `*_raw_*` probes record policies protocol 0, ignore local 1, cache else
@@ -249,9 +251,10 @@ The overlay's storage and forwarding details are historical implementation detai
   an explicitly assigned cache policy or timeout even when the assigned value
   is the default (`coding_archive_fields_cachePolicy_explicit_default` and
   `coding_archive_fields_timeout_explicit_default`).
-  Setting a method explicitly, including GET, or adding headers, setting a
-  a body also makes an HTTP section appear. After assigning PUT, assigning GET
-  explicitly or assigning nil keeps the section and stores GET in both coding modes
+  Assigning a method, adding headers, or setting a body also makes an HTTP section
+  appear. Assigning nil on a fresh structure creates the section and stores GET in
+  both coding modes (`coding_archive_fields_method_nil_fresh`). After assigning PUT,
+  assigning GET or nil keeps the section and stores GET
   (`coding_archive_fields_method_reset_get`, `coding_archive_fields_method_nil_after_put`). See
   `coding_archive_fields_method_explicit_get`, `coding_archive_fields_headers_empty_assign`,
   `coding_archive_fields_body_empty`.
@@ -280,14 +283,11 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ## Not probed
 
-- Probed since: relative URL assignment on a mutable reference (`url_relative_assign_mut`).
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
 - Compare archive fields for omitted cache policy and timeout against explicitly
   supplying their default values to each initializer. The target marks nondefault
   initializer values as explicit and always marks property assignments as explicit.
   Property assignments of the defaults are probed (U33).
-- Probed since: a fresh structure with method set to nil (`coding_archive_fields_method_nil_fresh`),
-  to compare with the default and explicit-GET archives.
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
 - Blocked: the target has no `InputStream`, so body-stream probes (assignment exclusion, copying,
