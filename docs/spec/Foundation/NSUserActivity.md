@@ -88,6 +88,10 @@ The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members p
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
 The existing golden can judge the probe once the target provides the bundle lookup.
+The probe source therefore stays as it is: it has a golden, so it is not discarded, and reading
+the key some other way would fit the probe to what the target declares (CLAUDE.md §2.3.3). Until
+`Foundation/Bundle` provides the lookup, this area does not meet its condition that all its public
+probes pass on the target.
 
 ### Not in this area
 
