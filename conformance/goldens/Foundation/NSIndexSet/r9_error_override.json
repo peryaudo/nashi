@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/NSIndexSet/r9_error_override",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 136
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [2, 7],
+        [128, 129]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "contains NSRangeData", "object NSRangeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 1,
+        "domain": "R9"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629e07ff15a3b6e97258506b2b5a7bb414495093e7b8f1f8738c2e051626c7c5"
+}

@@ -1,0 +1,50 @@
+{
+  "probe": "Foundation/NSIndexSet/r10_negative_roundtrip_add",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [61, 3],
+        [9223372036854775806, 1]
+      ]
+    },
+    {
+      "key": "after_add_count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "after_add_ranges",
+      "kind": "value",
+      "value": [
+        [2, 1],
+        [61, 3],
+        [9223372036854775806, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29b3801b2d19db936d58a54ecd57fc9470104f01eed68ab5f07340e5e9fbb449"
+}

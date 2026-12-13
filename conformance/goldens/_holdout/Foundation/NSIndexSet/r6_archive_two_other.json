@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSIndexSet/r6_archive_two_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "classnames": [
+          ["NSMutableData", "NSMutableData", "NSData", "NSObject"],
+          ["NSIndexSet", "NSIndexSet", "NSObject"]
+        ],
+        "data_elements": [],
+        "dicts": [
+          {
+            "keys": ["$class", "NSRangeCount", "NSRangeData"],
+            "kinds": {
+              "NSRangeCount": "int:2",
+              "NSRangeData": "other"
+            }
+          },
+          {
+            "keys": ["$class", "NS.data"],
+            "kinds": {
+              "NS.data": "data:0503e80701"
+            }
+          }
+        ],
+        "objects_count": 5,
+        "readable": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3804aa20fb2b1605c0123384b8536f3f66847016b826c66db80bc29b996b7ff7"
+}

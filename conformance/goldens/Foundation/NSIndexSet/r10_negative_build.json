@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/NSIndexSet/r10_negative_build",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [61, 3],
+        [9223372036854775806, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05b4c72a8842b0c7e39c42f5f31018aa883aa1bf272fca5fd3c5465f8923fad8"
+}

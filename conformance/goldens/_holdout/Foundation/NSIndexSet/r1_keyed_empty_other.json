@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r1_keyed_empty_other",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Int NSRangeCount 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f5dfa92441e5c519442994668ddc80a7156bd12e318e55466bd49038a826cf0"
+}

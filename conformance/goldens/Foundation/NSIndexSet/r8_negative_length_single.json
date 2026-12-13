@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSIndexSet/r8_negative_length_single",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 59
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 59]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "Int NSLocation", "Int NSLength"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "577c722eb8edff23e77224c2a8f31d5550ac680f098130c06b021290fb717640"
+}

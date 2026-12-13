@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/NSIndexSet/r6_archive_single_immutable",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "classnames": [
+          ["NSIndexSet", "NSIndexSet", "NSObject"]
+        ],
+        "data_elements": [],
+        "dicts": [
+          {
+            "keys": ["$class", "NSLength", "NSLocation", "NSRangeCount"],
+            "kinds": {
+              "NSLength": "int:129",
+              "NSLocation": "int:128",
+              "NSRangeCount": "int:1"
+            }
+          }
+        ],
+        "objects_count": 3,
+        "readable": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "831f95c69680b9a78aa95bf62f124f78e7ce09125697308ca854c2b918d6f29a"
+}

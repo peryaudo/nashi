@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/NSIndexSet/r11_roundtrip_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [7, 2],
+        [20, 1]
+      ]
+    },
+    {
+      "key": "after_add_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "after_add_ranges",
+      "kind": "value",
+      "value": [
+        [7, 3],
+        [20, 1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e60cb6d4f2678c1291c6860a8b2a7f71f29f49cdd370f91f738b6370abd3b133"
+}

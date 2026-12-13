@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_two_immutable",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value I 2", "value I 2", "value I 7", "value I 128", "value I 129"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8b2bc8eb310d0277a9b54a19063e4543b4b2641fb6aa236994238f918e81c7b"
+}

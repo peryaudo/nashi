@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSIndexSet/r7_decode_single_immutable",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 129
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [128, 129]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "Int NSLocation", "Int NSLength"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "646a3a2b473917546bba8fa877f3fde6c4d35f16731baa0488b3bfb845f52d20"
+}

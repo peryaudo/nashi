@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_empty_mutable",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value I 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7d08d1b22fc2650fdd40697fdd840222bb53a29b96de5ac5bea3e96b6ceb6e2"
+}

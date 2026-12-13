@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r1_keyed_two_other",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Int NSRangeCount 2", "object NSRangeData data:0503e80701"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8217c13457c1e67b11fae347d800e71e7ea9d4423b8e3e49181018089267305"
+}

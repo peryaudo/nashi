@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSIndexSet/r6_archive_empty_mutable",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "archive",
+      "kind": "value",
+      "value": {
+        "classnames": [
+          ["NSMutableIndexSet", "NSMutableIndexSet", "NSIndexSet", "NSObject"]
+        ],
+        "data_elements": [],
+        "dicts": [
+          {
+            "keys": ["$class", "NSRangeCount"],
+            "kinds": {
+              "NSRangeCount": "int:0"
+            }
+          }
+        ],
+        "objects_count": 3,
+        "readable": true
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4be36283faa24e1bb1fa035dbaf6874a5407c01bf90641ebdfcd065ca6fceca"
+}

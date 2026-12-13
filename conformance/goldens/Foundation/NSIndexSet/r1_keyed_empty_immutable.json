@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r1_keyed_empty_immutable",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Int NSRangeCount 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8afd696f582e14ad8b66226c97558ae0855279013bf8d86155e510c3da0f307e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r5_unkeyed_single_other",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["value I 1", "value I 7", "value I 40"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "662bcf17a17063b65efaae5a5ebadff583357de603230b5729da61b297cbc1f1"
+}

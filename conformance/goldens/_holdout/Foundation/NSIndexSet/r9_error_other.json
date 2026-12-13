@@ -1,0 +1,49 @@
+{
+  "probe": "Foundation/NSIndexSet/r9_error_other",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [5, 3],
+        [1000, 1]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "contains NSRangeData", "object NSRangeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": ["R9b 7"]
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 7,
+        "domain": "R9b"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052ceac4f3d2f35e8fefaa4f7fd3d62015ed804b5d5689780851773670954b1f"
+}

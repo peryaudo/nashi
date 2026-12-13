@@ -1,0 +1,45 @@
+{
+  "probe": "Foundation/NSIndexSet/r8_overlap_other",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [20, 10]
+      ]
+    },
+    {
+      "key": "requests",
+      "kind": "value",
+      "value": ["Int NSRangeCount", "contains NSRangeData", "object NSRangeData"]
+    },
+    {
+      "key": "failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "decd8e9e41edaf677b7d1a5c6534fc39b8948df438a90cf6d2384a37d1aad46e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSIndexSet/r1_keyed_single_mutable",
+  "records": [
+    {
+      "key": "allows_keyed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["Int NSRangeCount 1", "Int NSLocation 128", "Int NSLength 129"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "178c62928997950841b1c47bfa66831af91dc8ddeda5fcdd433f61007fcdef65"
+}
