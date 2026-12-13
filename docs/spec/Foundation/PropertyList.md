@@ -19,7 +19,7 @@ compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream pr
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
 fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
-stream probes were answered in fb8b23719, N16–N18 in e1303f6e7, N22 in cd637fadd, N24 in f3dc2859d, and N25 in 8474fb242.
+stream probes were answered in fb8b23719, N16–N18 in e1303f6e7, N22 in cd637fadd, N24 in f3dc2859d, N25 in 8474fb242, and N26 in 6abc9d6e7.
 All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
@@ -1065,6 +1065,21 @@ the raw values recorded by the simulator.
   For example, `n25_sweep_windows1256` rejects 8A and FF, and
   `n25_sweep_windows1257` rejects A1 and A5 while preserving 81 as U+0081.
 
+- N26 (N25). Ten more `n25_sweep_*` probes run the same 256-byte
+  sweep for CP855, CP857, CP860, CP861, CP862, CP863, CP865, Windows-1252,
+  Windows-874, and TIS-620. All ten give the same low-byte outcomes as
+  N25. Every high byte gives one scalar or Cocoa 3840.
+  `n25_sweep_cp861` gives U+0106 at 80 and U+0141 at AD, where the
+  pinned ICU IBM-861 converter gives U+00C7 and U+00A1. Nashi uses the
+  full high-byte mapping from that sweep for declarations resolving to
+  code page 861. The other DOS sweeps agree with the existing decoder.
+  `n25_sweep_cp857` rejects D5, E7, and F2, and the other six DOS sweeps
+  decode all high bytes.
+  `n25_sweep_windows1252` rejects 81, 8D, 8F, 90, and 9D.
+  `n25_sweep_windows874` and `n25_sweep_tis620` have identical results,
+  including U+20AC at 80, U+0E01 at A1, and Cocoa 3840 at DB. The
+  existing ICU decoding and rejection rules match all three sweeps.
+
 ## Boundaries and interactions of each symbol
 
 The cases the probe stage covers for each entry beyond its compile probe (PROMPT.md §7.6 step
@@ -1074,7 +1089,7 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 |---|---|---|---|
 | `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, N18, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
 | `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7, S17 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, N22, N24, N25, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, N16, N17, N22, N24, N25, N26, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
@@ -1123,12 +1138,9 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   any zero-length read, then record the status and next ordinary read.
   `t_read_nonpositive_file_input` tries negative lengths only at end. Nashi returns
   0 for a negative length on an open file and leaves the stream open.
-- N19. Repeat N16 with the remaining high bytes of windows-1252 and cp1252,
-  and with an ASCII document declared as x-nextstep. The pinned Linux reader [O-P]
-  rejected only 81, 8D, 8F, 90 and 9D in the windows-1252 range 80–FF. Nashi uses
-  the pinned toolchain's ICU mapping with C1 results rejected, which rejects
-  the same five bytes.
-  A recognized name without a converter such as x-nextstep still reaches the
+- N19. Repeat the N26 Windows-1252 sweep under cp1252 and try an ASCII
+  document declared as x-nextstep. N16 covers cp1252 at 80 and 81.
+  A recognized name without a converter such as x-nextstep reaches the
   unimplemented reader.
 - N20. Try Swift `Decimal` as an XML root, a dictionary value and a dictionary key,
   and write `Decimal.nan`, `leastNonzeroMagnitude` and `greatestFiniteMagnitude` in
@@ -1138,21 +1150,11 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N21. Repeat N18 with negative Float zeros, negative infinity and a negative NaN.
   Nashi follows the pinned [CFNumber](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumber.c)
   and binary writer [O-B] for sharing constants.
-- N23. Repeat the N25 sweeps under alternate declarations for the same pages,
-  and sweep Windows-874 and its TIS-620 alias. Record the debug description on
-  failure to distinguish decoding from XML parsing. Try 61 EC on 1258 to
-  distinguish separate marks from composition. Nashi applies each N25 table
-  to the declarations that resolve to its numeric code page and decodes each
-  byte independently. Windows-1252 and Windows-874 use the pinned toolchain
-  ICU (ADR-0134) with C1 results rejected and private-use results also
-  rejected on Windows-874.
-- N26. Extend the N25 byte sweeps to the remaining DOS pages accepted by the
-  XML declaration reader, including CP855, CP857 and the accepted pages in
-  CP860 through CP865 other than CP864. For each declaration, place each byte
-  from 00 through FF in its own XML string and record the decoded scalar
-  or the error domain and code. Use the same sweep for Windows-1252 and
-  Windows-874 (also reached through TIS-620) to check the ICU mappings and
-  rejection rules against the simulator.
+- N23. Repeat the N25 and N26 sweeps under other declarations resolving
+  to the same code pages. On a rejected high byte, record the debug
+  description to distinguish decoding from XML parsing. Try 61 EC on
+  Windows-1258 to distinguish separate marks from composition. Nashi
+  decodes the single-byte tables one byte at a time.
 
 ## Ended the process
 
@@ -1192,7 +1194,7 @@ probes and three direct stream probes brought it to 790. The S18 negative fracti
 probe brought the public total to 791. The S6 binary failure and five more direct
 stream probes brought it to 797. The 35 probes of N16–N18 brought it to 832.
 N22 adds 79 public probes for a total of 911. N24 adds 14 for a total of 925.
-N25 adds 15 for a total of 940.
+N25 adds 15 for a total of 940. N26 adds 10 for a total of 950.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
@@ -1211,7 +1213,7 @@ The holdout column retains the earlier counts.
 | `s*` | 46 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
-| `n*` | 143 | 6 | N16 to N18, N22, N24, N25 |
+| `n*` | 153 | 6 | N16 to N18, N22, N24, N25, N26 |
 
 - Every holdout probe repeats the behavior of a public probe of the same item with other inputs
   (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the
