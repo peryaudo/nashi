@@ -34,7 +34,7 @@ final class NSC_y3_getter_writes_other_Node: NSObject, NSCoding {
             a.encode(23, forKey: "q")
             a.encodeConditionalObject(self, forKey: "d")
         }
-        return type(of: self)
+        return NSString.self
     }
 }
 
@@ -86,6 +86,7 @@ func probe_Foundation_NSCoding_y3_getter_writes_other(_ r: Recorder) {
         return
     }
     reader.requiresSecureCoding = false
+    reader.setClass(N.self, forClassName: "NSString")
     let root = reader.decodeObject(forKey: "root")
     r.record("root_is_node", root is N)
     r.record("root_value", (root as? N)?.value)
