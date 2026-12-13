@@ -2418,6 +2418,11 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N33. Localized numeric formatting when the ICU formatter fails. In Apple's
   [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c),
   `__CFStringAppendFormatCore` uses its `snprintf` path when `__CFStringFormatLocalizedNumber`
-  fails. The oracle has no record of this fallback. A bounded test would inject a formatter
-  failure for `String(format: "%.1e", locale: Locale(identifier: "de_DE"), 1.5)` and record
-  the output and whether the process exits normally.
+  reports failure. No probe records this: no public API replaces or breaks the formatter, and
+  no input is known that makes ICU report an error. A long result is not such an input in
+  [CFNumberFormatter.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumberFormatter.c),
+  which formats again into a larger buffer; what iOS returns for one is asked in the
+  Foundation/String memo (`format_locale_long_precision`, `format_locale_long_width`). The
+  source also reads an undocumented environment variable that turns localization off; a probe
+  may not use it, and it is read once for the whole process. The fallback therefore rests on the
+  source alone.

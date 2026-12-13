@@ -546,6 +546,11 @@ Format initializers
   `format_locale_swiss_french_separators`.
 - What `%hhu`, `%hu` and `%u` give for a negative `Int32`, with `en_US` and with a nil locale:
   `format_locale_unsigned_negative`.
+- Whether a localized number longer than 768 UTF-16 code units keeps the locale's separator or
+  takes the printf text. Apple's
+  [CFNumberFormatter.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFNumberFormatter.c)
+  moves such a result to a larger buffer and formats it again, and each probe asks for one in
+  `de_DE`: `format_locale_long_precision`, `format_locale_long_width`.
 
 ## Not probed
 
@@ -572,7 +577,7 @@ documentation permits (PROMPT.md §3):
 
 ## Probes
 
-The public set has 520 probes. Every one of the 41 entries has one compile
+The public set has 525 probes. Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
