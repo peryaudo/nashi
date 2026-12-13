@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_long_language_codes",
+  "records": [
+    {
+      "key": "i:abcd",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:qaaa",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:qaab",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:zzzz",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:abcde",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:abcdefgh",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:engl",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:enus",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:english",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:English",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:welsh",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:burmese",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:abcd_Latn",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:qaaa_Shaw",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:abcd_POSIX",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:abcd_US",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:abcd_GB",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:qaaa_LR",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:abcd@rg=gbzzzz",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:qaaa@ms=ussystem",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:abcd@measure=uksystem",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "841a7dab1cf0a04398ebaff9daad11ac98a99d4ce386debf1f253c724af14c21"
+}

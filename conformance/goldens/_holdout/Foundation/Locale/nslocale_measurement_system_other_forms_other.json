@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_other_forms_other",
+  "records": [
+    {
+      "key": "i:es_LR@measure=imperial",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:cy_GB@measure=metric-system",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:es_US@measure=x_1-y",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_MM@measure=Imperial",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:es_US@measure=x:y",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:wxyz",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:qabc_Cyrl",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:welshman",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_Grek",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:cy_Shaw",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:nv_Arab",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:de_Shaw",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f0333361522ac38c79c38b7e09da48b436e7a9515d1518100e8d35da87158a6"
+}

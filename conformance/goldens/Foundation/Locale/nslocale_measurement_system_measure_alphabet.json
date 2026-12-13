@@ -1,0 +1,113 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_measure_alphabet",
+  "records": [
+    {
+      "key": "i:en_US@measure=imperial",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_GB@measure=imperial",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:fr_FR@measure=imperial",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_US@measure=IMPERIAL",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=unknown-value",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=unknown-value",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=a_b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=a_b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=a-b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=123",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=-",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=_",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=A_B-9",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=a.b",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_GB@measure=a.b",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_US@measure=a+b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@measure=a/b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=a b",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@measure=imperial;rg=frzzzz",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_GB@measure=a_b;ms=ussystem",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:@measure=imperial",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5348fe131c92c14ae6f487d73157337f9ec941adb4c3a5a579bb72fdb1d4610b"
+}
