@@ -396,7 +396,8 @@ All probe names in this section are under `Foundation/Locale`.
   It records 55 system languages and the first five maximal identifiers in order:
   `en-Latn-US`, `en-Latn-GB`, `en-Latn-AU`, `en-Latn-IN`, and `zh-Hans-CN`.
   `system_languages_full` records all 55 maximal and minimal identifiers in order.
-  The target uses the full maximal sequence to construct the supported languages.
+  The target constructs the supported languages from the language, script and region
+  subtags in the full maximal sequence. ICU supplies the identifier conversions.
 - U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
   `en_US@rg=gbzzzz`, with `en-US` for the language identifier. It records `zh-HK` as
   the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
