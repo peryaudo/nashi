@@ -19,7 +19,7 @@ other place names a role's model. The session starts in the root checkout, as ev
 
   harness/agent-run --preflight   checks that every role's harness can run on this machine: its
                                   program is installed and, for codex with the sandbox on, the
-                                  a detached long-run survives its starting command. Exit 0 when
+                                  sandbox starts and a detached long-run survives. Exit 0 when
                                   all can, 1 with the reasons otherwise.
 
 Prints one line: the answer as JSON (the object the schema asks for, or a JSON string). Exit 0 with
@@ -126,7 +126,14 @@ def preflight():
             try:
                 check_sandbox_long_run()
             except (RuntimeError, OSError, subprocess.SubprocessError) as error:
-                errors.append(f"Codex sandbox long-run check failed: {error}")
+                errors.append(
+                    f"Codex sandbox long-run check failed: {error}\n"
+                    "If sandbox startup is blocked by unprivileged user namespace restrictions, "
+                    "allow those namespaces (on Ubuntu, use an AppArmor profile for bwrap or "
+                    "`sudo sysctl kernel.apparmor_restrict_unprivileged_userns=0`). "
+                    "To run Codex without its sandbox, set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env. "
+                    "The hook .claude/hooks/codex.py then is the only guard."
+                )
     for error in errors:
         print("agent-run: " + error)
     return 1 if errors else 0

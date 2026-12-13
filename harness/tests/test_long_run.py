@@ -412,6 +412,8 @@ class AgentLongRunTest(unittest.TestCase):
                         self.assertEqual(done.returncode, 1)
                         self.assertIn("the run did not survive its starting command", done.stdout)
                         self.assertIn("state=exited\nexit=killed", done.stdout)
+                        self.assertIn("allow those namespaces", done.stdout)
+                        self.assertIn("set `NASHI_CODEX_SANDBOX=off` in ~/.nashi.env", done.stdout)
 
     def run_case(self, sandbox, case):
         with tempfile.TemporaryDirectory() as temp:
