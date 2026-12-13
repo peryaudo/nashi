@@ -57173,6 +57173,78 @@
       "url": "https://developer.apple.com/documentation/foundation/outputstream/write(_:maxlength:)",
       "area": "Foundation/PropertyList",
       "compileProbe": "Foundation/PropertyList/compile_OutputStream_write_maxLength"
+    },
+    {
+      "name": "Stream.PropertyKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stream/propertykey/init(rawvalue:)",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_Stream_PropertyKey_init_rawValue"
+    },
+    {
+      "name": "Stream.PropertyKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stream/propertykey/rawvalue",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_Stream_PropertyKey_rawValue"
+    },
+    {
+      "name": "Stream.PropertyKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension Stream.PropertyKey : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/stream/propertykey",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_Stream_PropertyKey_conforms_rawrepresentable"
+    },
+    {
+      "name": "OutputStream.hasSpaceAvailable",
+      "kind": "property",
+      "declaration": "var hasSpaceAvailable: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/outputstream/hasspaceavailable",
+      "area": "Foundation/PropertyList",
+      "compileProbe": "Foundation/PropertyList/compile_OutputStream_hasSpaceAvailable"
     }
   ]
 }
