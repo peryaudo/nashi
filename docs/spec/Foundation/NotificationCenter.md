@@ -235,10 +235,9 @@ The 59:
   with that name; with `nil`, the name is not a criterion; with an object, only entries with
   that sender; with `nil`, the sender is not a criterion. Removed entries receive nothing more
   [Crm]. The pages recommend removing with the same name and object the registration was made
-  with. What "an entry with this name" means for an entry registered with `nil` is not said
-  (R5, R6).
-  For the token of a block the oracle removes the registration whatever the name and object
-  (A-R4 to A-R6).
+  with. For a block token the oracle removes the registration even with a mismatched name
+  or object (A-R4 to A-R6). For a selector observer the criteria apply (A-S6), and removal
+  by a specific name leaves a registration for all names intact (A-S7).
 
 ### NotificationCenter: the selector-based registration
 
@@ -463,11 +462,12 @@ the cited golden records; a question the golden leaves open stays an item below.
   thread, when `post` returned (G:q1_main_queue).
 - A-Q2. With a serial queue of the probe's own, the block had run when `post` returned, on a
   thread other than the poster's, once (G:q2_own_queue): the post waits for the queued block.
-- A-Q3. A block without a queue and one with a queue are both called by one post
-  (G:q3_queue_and_no_queue). A-Q4. A removed registration with a queue is not called
-  (G:q4_remove_with_queue).
-- A-Q5. Both blocks on the concurrent queue had run by the return from posting. The total
-  after waiting was two (G:q5_concurrent_queue).
+- A-Q3. The direct block had run when the post returned. After waiting for the serial
+  queue, the counts were one direct call and one queued call (G:q3_queue_and_no_queue).
+- A-Q4. A removed registration with a queue received zero calls (G:q4_remove_with_queue).
+- A-Q5. The two registrations on a new queue with its default settings gave a total
+  of two calls at return and two after waiting (G:q5_concurrent_queue). The shared counter
+  does not distinguish the blocks or show whether they overlapped.
 - A-Q6. Registering direct, serial queue, direct in that order produced the log 1, 3, 2
   (G:q6_order_with_queue). A-O1's registration order alone does not describe this mix.
 - A-Q7. Posting from an operation delivered once on that operation's thread to a block
@@ -569,7 +569,8 @@ the cited golden records; a question the golden leaves open stays an item below.
   block and method (G:s3_order_between_kinds).
 - A-S4. Registering twice gave two calls. The count remained two after one matching
   removal and another post (G:s4_registered_twice).
-- A-S5. Both selectors appeared in registration order (G:s5_two_selectors).
+- A-S5. The first selector ran once and the log was `obs, obs.second`, in registration
+  order (G:s5_two_selectors).
 - A-S6. For a registration with A and o1, removal with either criterion omitted, both
   omitted or both matching gave zero calls. Each mismatched pair left one call
   (G:s6_remove_pair_observer). D16 applies here, unlike A-R4.
@@ -579,8 +580,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   the separate block (G:s8_remove_whole_observer).
 - A-S9. The weak observer was gone and posting returned with an empty log
   (G:s9_observer_not_kept).
-- A-S10. After the scope with removal in `deinit`, posting returned and the other block
-  ran once (G:s10_deinit_removes).
+- A-S10. After the observer's autorelease pool drained, posting returned and the other
+  block ran once (G:s10_deinit_removes). The probe sets `released` to a constant after
+  the pool. It does not observe whether `deinit` called and returned from removal.
 - A-S11. With mutual removal one method ran on each of two posts (G:s11_mutual_removal).
 - A-S12. Posting within the method produced `obs, A-begin, B, A-end` (G:s12_method_posts).
 
@@ -590,7 +592,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   the original name, object text and one dictionary entry `k: v` (G:c1_archive_keyed).
   Foundation/NSCoding `y10_archive_notification` records the keys `NS.name`, `NS.object`
   and `NS.userinfo` (lowercase `i`). `y10a_calls_notification` records the encoder writing
-  those keys in that order.
+  those keys in that order. With an absent sender, Foundation/NSCoding
+  `r8_notification_userinfo` recovered the name and the integer 1 for key `k`, while
+  `r8_notification_no_userinfo` recovered the name and a nil dictionary.
 - A-C2, A-C4. Requiring secure coding for the notification or giving it an uncodable
   sender with security off made archiving throw `NSCocoaErrorDomain` 4866
   (G:c2_archive_secure, G:c4_archive_plain_object).
@@ -993,22 +997,22 @@ apart; each names the value that separates the open answers.
   string objects' identity.
 - N6. (review; A-N4) The empty name against "no name": a block registered with `name: nil` and a
   block registered for `Name("")`, one post of `Name("")` and one of another name. Record the
-  count of each block per post. The `nil` block's count for the empty post (1 or 0) tells
-  whether the empty name is posted as a name; the `Name("")` block's count for the other post
-  (0 or 1) whether registering the empty name means "any name".
+  cumulative count of each block after each post. The first count for the `nil` block
+  tells whether it received the empty name. An increase for the `Name("")` block on
+  the second post would mean registering the empty name matches other names too.
 - P15. (review; A-P11) Two new centers `c1`, `c2`, both without registrations: `c1 == c2`,
   `c1.isEqual(c2)`, `c1.hash == c2.hash`, and after registering one block on each for the same
   name, `c1 == c2` again. `true` for an empty pair means equality is not identity; `false` for
   all means identity (the answer A-P11 cannot separate, since the default center and a new one
   differ in their registrations).
 - P16. (review; A-P7) Senders that are `Int` and `String` values of several sizes, each in its
-  own probe key. For `Int` 255, 2^24, 2^40, 2^56, −1, `Int.min + 1`, and for ASCII strings of
+  own probe. For `Int` 255, 2^24, 2^40, 2^56, −1, `Int.min + 1`, and for ASCII strings of
   lengths 1, 7, 8, 11, 12, 15, 16 and a 2-character non-ASCII string: hold `h = v as AnyObject`
   for the whole probe, register with `object: h`, post with `h`, with the constant `v`, and
-  with an equal value built at run time (arithmetic, or concatenation). Record the three counts
-  per value. A count of 1 for the built value means the conversion of equal values yields the
-  identical object at that size; 0 means a new object. The held conversion stays alive, so no
-  match comes from a reused address.
+  with an equal value built at run time by arithmetic, repetition or concatenation.
+  Record one count per post. The last two counts distinguish a match with the original
+  value alone from a match with both equal values. The held conversion stays alive, so
+  no match comes from a reused address.
 - P17. (X15) Register directly with a long literal, run an empty autorelease pool and
   record counts for two posts with the literal and one with separately built equal text.
   This tests whether matching requires the explicit strong reference of P16.
@@ -1052,49 +1056,52 @@ item releases it.
 
 - S1. One observer, `addObserver(o, selector: #selector(Observer.received(_:)), name: A,
   object: nil)`, then `post(name: A, object: s, userInfo: ["k": 1])`: the count, the received
-  name, `object === s`, the value of `"k"`; and the log `before`, `method`, `after` around the
-  post (synchrony, D10).
+  name, `object === s`, the value of `"k"` and the log `before`, `obs`, `method`, `after`
+  around the post (synchrony, D10).
 - S2. The four kinds of P4 as four observers, and the six posts of P4: one log per observer.
 - S3. Order between kinds: block 1, observer 1, block 2, observer 2 registered in that order for
   A; one post; the log. Registration order overall, or blocks and selectors grouped.
 - S4. One observer registered twice with the same selector, name, and object: the count for one
   post (1 or 2, D15), then the cumulative count after `removeObserver(o, name: A, object: nil)`
   and a second post (unchanged or one more).
-- S5. One observer registered with two selectors for A: the count of each method for one post,
-  and the log of their order.
+- S5. Register one observer with two selectors for A. For one post, record the first
+  method's call count and the log of both methods in delivery order.
 - S6. (A-R4) `removeObserver(o, name:object:)` on an observer registered with (A, o1), one
   observer per case, the seven pairs of R4; post (A, o1) and record the count. D16 predicts 0
   for the first four and 1 for (B, o1), (A, o2), (B, `nil`); A-R4 shows the block's token
   ignores the pair, and this item tells whether an observer object does too.
-- S7. (D16) The same on an observer registered with (`nil`, `nil`), removed with (A, `nil`): post
-  A and B and record both counts (1, 1: kept; 0, 1: narrowed; 0, 0: removed whole).
+- S7. (D16) Register an observer with (`nil`, `nil`) and remove it with (A, `nil`). Post
+  A and B and record the names received. Both names indicate an intact registration,
+  B alone a narrowed registration, and an empty log a complete removal.
 - S8. `removeObserver(o)` on an observer registered for three names and one object: the counts
   of three posts (0, 0, 0), and that a block on the same center is still called.
 - S9. (D18) An observer held only inside a scope and never removed; after the scope a weak
   reference to it and a post of its name: record the weak reference (`nil`: the center does not
   keep the observer) and that `post` returned. May end the process; alone in its probe.
-- S10. An observer whose `deinit` calls `center.removeObserver(self)`, released while still
-  registered, then a post of its name: record that the post returned and the count of a separate block. May not
-  return; alone in its probe.
+- S10. Register an observer whose `deinit` calls `center.removeObserver(self)` inside an
+  autorelease pool. Post after leaving the pool and record that the post returned and
+  the count of a separate block. A flag set in `deinit` after removal would also show
+  whether removal completed before the post (A-S10).
 - S11. During a delivery: two observers for A, each of whose methods removes the other
   (`removeObserver(_:)`); one post, then a second. Record the number of methods called by each
   post (as M2).
-- S12. A method that posts B, observed by a block: the log `A-begin`, `B`, `A-end` (as M4).
+- S12. A method that posts B, observed by a block. Record the observer tag `obs` and
+  the nesting of `A-begin`, `B`, `A-end` (as M4).
 
 #### Q: more queues
 
 - Q5. (A-Q2) Whether the post waits for a queue that runs several operations: `OperationQueue()`
-  with the default `maxConcurrentOperationCount`, two blocks for A on it. Record under the lock
-  whether both had run when `post` returned, then wait and record both counts.
+  with the default `maxConcurrentOperationCount`, two blocks for A on it. Check under the lock
+  whether the shared count is two when `post` returns, then wait and record the total.
 - Q6. Order with a queue: on a serial queue of the probe's own, three blocks registered in turn
-  for A (`nil` queue, the queue, `nil` queue) append tags under the lock; one post, wait; record
-  the log (registration order means each queued block is waited for before the next).
+  for A (`nil` queue, the queue, `nil` queue) append tags under the lock. Post once, wait and
+  record the log to locate the queued block relative to the two direct blocks.
 - Q7. A post made from an operation of the probe's queue (`addOperation`, then
   `waitUntilAllOperationsAreFinished()`) to a block without a queue: record whether the block
   ran on the operation's thread (`Thread.current ===` the thread the operation records).
 - Q8. A block with the probe's queue that removes its own token: three posts, waiting after
   each; the counts per post (1, 0, 0).
-- Q9. (X14) From an operation on a serial queue, post to a block registered on that queue.
+- Q9. From an operation on a serial queue, post to a block registered on that queue.
   Log the block and both sides of the post to distinguish synchronous from deferred delivery.
 
 #### C: archiving an NSNotification (X5 of the baseline)
@@ -1125,19 +1132,19 @@ above.
 |---|---|---|---|
 | `NotificationCenter` (the class, `NSObject.init()`) | K1, P1 | P5, L1, L3 | P10, P11, P15 |
 | `NotificationCenter.default` | D1, P11 | P11 (read twice) | P10, K1 |
-| `addObserver(forName:object:queue:using:)` | D4, P1, P4 | P4 (`nil`, `nil`), N4, O3, O5, P7 | O1, O2, M3, Q1 to Q3, R8, R9 |
+| `addObserver(forName:object:queue:using:)` | D4, P1, P4 | P4 (`nil`, `nil`), N4, N6, O3, O5, P7, P16, P17 | O1, O2, M3, Q1 to Q3, Q5 to Q9, R8, R9, L2, L3 |
 | `addObserver(_:selector:name:object:)` | D17, S1, S2 | S4, S5, S9, S10 | S3, S6 to S8, S11, S12 |
 | `removeObserver(_:)` | D16, R1, S8 | R2, R3, R7, R11 | M1, M2, M7, M8, O4, Q4, Q8, L4, S10 |
 | `removeObserver(_:name:object:)` | D16, R4, S6 | R4 (`nil`, `nil`), R5, R6, S7 | K7, R10, S4 |
-| `post(_:)` | D9, P3 | P13 (changed, posted twice) | B3, B9, P12 |
-| `post(name:object:userInfo:)` | D9, P1 | P3 (`nil`, `[:]`), P5, P9 | P4, M4 to M6, Q2 |
-| `post(name:object:)` | D9, K2 | P3 (`nil` object) | P4, P8, M4 |
-| conformances `Equatable`, `Hashable`, `NSObjectProtocol` of the center | P11 | P11 (itself) | K1 |
+| `post(_:)` | D9, P3 | P13 (changed, posted twice) | B3, B9, B11, P12 |
+| `post(name:object:userInfo:)` | D9, P1 | P3 (`nil`, `[:]`), P5, P9 | S1 |
+| `post(name:object:)` | D9, K2 | P3 (`nil` object) | P4, P8, M4 to M6, Q1 to Q9 |
+| conformances `Equatable`, `Hashable`, `NSObjectProtocol` of the center | P11 | P11 (itself) | K1, P15 |
 | conformances `CVarArg`, `CustomStringConvertible`, `CustomDebugStringConvertible`, `Sendable`, `SendableMetatype` of the center | the conformance builds | none | none (X6, X7) |
 | `Notification`, `init(name:object:userInfo:)` | D20, V1 | K3 (defaults), V1 (name only) | B1, P3, P13 |
 | `Notification.name`, `object`, `userInfo` | V1, K5 | V2, P3 (`nil` against `[:]`) | P1, P8, P9, P12 |
-| `Notification.==(_:_:)` | D21, V3 | V4, V5, V6 (`nil` against `[:]`), V7 | V11, B4, B7 |
-| `Notification.hash(into:)` | D22, V8 | V8 (key order) | V11, B7 |
+| `Notification.==(_:_:)` | D21, V3 | V4, V5, V6 (`nil` against `[:]`), V7, V13 | V11, B4, B7 |
+| `Notification.hash(into:)` | D22, V8 | V8 (key order), V12 | V11, B7 |
 | `Notification.description`, `debugDescription` | D23, V9 | V9 (`[:]`, name only) | V9 (interpolation) |
 | `Notification.customMirror` | D24, V10 | V10 (name only) | V10 (with both) |
 | `Notification.ReferenceType`, conformance `ReferenceConvertible` | D25, K8 | none (an alias) | B1, B2 |
@@ -1145,10 +1152,10 @@ above.
 | `NSNotification`, `init(name:object:userInfo:)`, `init(name:object:)` | D26, K3, B8 | B8 (`nil`, `[:]`) | B2, B9 |
 | `NSNotification.name`, `object`, `userInfo` | B1, B8 | B8 (Swift values) | B2, B3 |
 | `NSNotification.init(coder:)`, `encode(with:)`, conformance `NSCoding` | C1 | C2, C3 | C4 |
-| conformances `Equatable`, `Hashable`, `NSObjectProtocol` of `NSNotification` | B4 | B4 (itself, `nil` against `[:]`) | B5, B7, V6 |
+| conformances `Equatable`, `Hashable`, `NSObjectProtocol` of `NSNotification` | B4 | B4 (itself, `nil` against `[:]`) | B5, B7, V6, V13 |
 | conformance `NSCopying` of `NSNotification`, `copy(with:)` | B6 | none | B6 (`isEqual` of the copy) |
-| conformances `CustomStringConvertible`, `CustomDebugStringConvertible`, `CVarArg` of `NSNotification` | B6 | none | none (X6, X7) |
-| `NSNotification.Name`, `init(_:)`, `init(rawValue:)`, `rawValue` | D31, N1, N2 | N1 (empty, long), N3, N4 | K4, K6, P4 |
+| conformances `CustomStringConvertible`, `CustomDebugStringConvertible`, `CVarArg` of `NSNotification` | B6 | B10 | none (X6, X7) |
+| `NSNotification.Name`, `init(_:)`, `init(rawValue:)`, `rawValue` | D31, N1, N2 | N1 (empty, long), N3, N4, N6 | K4, K6, P4, N5 |
 | conformances `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`, `SendableMetatype` of the name | N2 | N3 | N2 (set), K6 |
 
 ## Not probed
@@ -1164,7 +1171,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   thread during a delivery on another, and the concurrency D6 allows between blocks on a queue
   that runs several operations at a time. It would be settled by a queue with
   `maxConcurrentOperationCount` above 1, several blocks that record overlapping intervals under
-  a lock, and many repetitions. Probes run on one thread and may not depend on timing.
+  a lock, and many repetitions. Q5 counts calls across threads without measuring overlap.
 - X3. A post from a thread other than the main one to a block registered with
   `OperationQueue.main` (the guard of Q1): it would be settled by a probe run on a secondary
   thread while the main run loop is being served, recording whether `post` returned before the
@@ -1176,19 +1183,6 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   survives the bridge.
 - X5. Archiving with a non-keyed coder (`NSArchiver` is not in iOS) or with a coder subclass of
   the probe: no public coder other than the keyed ones exists on iOS; group C covers those.
-- X15. A-P17 does not test draining the pool that surrounded registration. Register with
-  the long literal inside an autorelease pool and post after leaving it, then compare
-  counts with A-P17. Nashi assumes that matching lasts while the literal shares its
-  UTF-8 storage, including after the pool drains. When bridging a Swift string produces
-  distinct wrappers, the registration keeps the string value and compares live buffers
-  (A-P16, A-P17, A-V13). Object senders and Swift strings that bridge to their own
-  storage remain weak. To test the latter, register with a dynamically built long string,
-  keep a weak reference to its bridge, release the string and check the reference after
-  the pool drains. A-L2 observes release only for an `NSObject`.
-  For tagged values, the bounds used for D13 come
-  from the Swift LLVM sources cited in
-  `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
-  width from Apple's objc4 `runtime/objc-internal.h` (see `ObjectIdentity.swift`).
 - X6. `description` and `debugDescription` of a center, and the whole text of the description
   of an `NSNotification`: they hold addresses. They would be settled by a comparison after the
   addresses are replaced by a fixed text.
@@ -1205,18 +1199,38 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   and whether a later block sees the change: the areas of those classes. It would be settled by
   an `NSMutableArray` as a value, changed by the first of two blocks, with the two blocks made
   independent of O1 by each recording what it saw and then appending.
-- X12. Registering with an `object` that is released and whose address a later object reuses
-  (the unreliable count of L2): it cannot be forced from a probe.
+- X12. L2 creates the second object before releasing the registered sender. It cannot settle
+  whether a new sender allocated at the released sender's address would match. Nashi
+  checks a live weak reference for an ordinary `NSObject` sender. A probe cannot force
+  address reuse.
 - X13. What the build rejects: a block that captures a value that is not `Sendable`, a call of
   `NSNotification()`, an assignment to a property of an `NSNotification`. A probe that does not
   build records nothing; the compile probes show only what builds.
+- X14. Q9 shows a synchronous post to a block on the posting operation's own queue.
+  It leaves open the order with other observers. Register a block on a serial queue
+  between two blocks with no queue, then post from an operation on that serial queue.
+  Compare the log with A-Q6. Nashi treats the current queue as direct delivery, so
+  the three blocks run in registration order.
+- X15. A-P17 does not test draining the pool that surrounded registration. Register with
+  the long literal inside an autorelease pool and post after leaving it, then compare
+  counts with A-P17. Nashi assumes that matching lasts while the literal shares its
+  UTF-8 storage, including after the pool drains. When bridging a Swift string produces
+  distinct wrappers, the registration keeps the string value and compares live buffers
+  (A-P16, A-P17, A-V13). Object senders and Swift strings that bridge to their own
+  storage remain weak. To test the latter, register with a dynamically built long string,
+  keep a weak reference to its bridge, release the string and check the reference after
+  the pool drains. A-L2 observes release only for an `NSObject`.
+  For tagged values, the bounds used for D13 come
+  from the Swift LLVM sources cited in
+  `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
+  width from Apple's objc4 `runtime/objc-internal.h` (see `ObjectIdentity.swift`).
 
 ## Probes
 
 189 probes of the baseline: 151 public and 38 holdout (20.1%), all with goldens (summarized under
 "Oracle answers"). The target stage adds a public probe for each of N5, N6, P15, P16 (one per
 size), P17, V12, V13, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q9, and C1 to C4.
-The area now has 200 public goldens.
+The 200 public goldens cover 59 compile probes and 141 behavior probes.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,
