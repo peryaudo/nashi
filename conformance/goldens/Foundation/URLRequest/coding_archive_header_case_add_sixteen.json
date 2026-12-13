@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_add_sixteen",
+  "records": [
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["x-KEY", "X-keY", "x-keY", "X-kEY", "x-kEY", "X-key", "x-kEy", "X-KEy", "x-KEy", "X-KeY", "x-KeY"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e,f", "a,b,c,d,e,f,g", "a,b,c,d,e,f,g,h", "a,b,c,d,e,f,g,h,i", "a,b,c,d,e,f,g,h,i,j", "a,b,c,d,e,f,g,h,i,j,k", "a,b,c,d,e,f,g,h,i,j,k,l", "a,b,c,d,e,f,g,h,i,j,k,l,m", "a,b,c,d,e,f,g,h,i,j,k,l,m,n", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["x-KEY", "X-keY", "x-keY", "X-kEY", "x-kEY", "X-key", "x-kEy", "X-KEy", "x-KEy", "X-KeY", "x-KeY"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c,d,e,f]", "[a,b,c,d,e,f,g]", "[a,b,c,d,e,f,g,h]", "[a,b,c,d,e,f,g,h,i]", "[a,b,c,d,e,f,g,h,i,j]", "[a,b,c,d,e,f,g,h,i,j,k]", "[a,b,c,d,e,f,g,h,i,j,k,l]", "[a,b,c,d,e,f,g,h,i,j,k,l,m]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p]"]
+    },
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["x-KEY", "X-keY", "x-keY", "X-kEY", "x-kEY", "X-key", "x-kEy", "X-KEy", "x-KEy", "X-KeY", "x-KeY"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e,f", "a,b,c,d,e,f,g", "a,b,c,d,e,f,g,h", "a,b,c,d,e,f,g,h,i", "a,b,c,d,e,f,g,h,i,j", "a,b,c,d,e,f,g,h,i,j,k", "a,b,c,d,e,f,g,h,i,j,k,l", "a,b,c,d,e,f,g,h,i,j,k,l,m", "a,b,c,d,e,f,g,h,i,j,k,l,m,n", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["x-KEY", "X-keY", "x-keY", "X-kEY", "x-kEY", "X-key", "x-kEy", "X-KEy", "x-KEy", "X-KeY", "x-KeY"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["a,b,c,d,e,f", "a,b,c,d,e,f,g", "a,b,c,d,e,f,g,h", "a,b,c,d,e,f,g,h,i", "a,b,c,d,e,f,g,h,i,j", "a,b,c,d,e,f,g,h,i,j,k", "a,b,c,d,e,f,g,h,i,j,k,l", "a,b,c,d,e,f,g,h,i,j,k,l,m", "a,b,c,d,e,f,g,h,i,j,k,l,m,n", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o", "a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["x-KEY", "X-keY", "x-keY", "X-kEY", "x-kEY", "X-key", "x-kEy", "X-KEy", "x-KEy", "X-KeY", "x-KeY"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[a,b,c,d,e,f]", "[a,b,c,d,e,f,g]", "[a,b,c,d,e,f,g,h]", "[a,b,c,d,e,f,g,h,i]", "[a,b,c,d,e,f,g,h,i,j]", "[a,b,c,d,e,f,g,h,i,j,k]", "[a,b,c,d,e,f,g,h,i,j,k,l]", "[a,b,c,d,e,f,g,h,i,j,k,l,m]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o]", "[a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e270f56bb2da9949eecf6ef4b346540daec92ab48559e350f5a57b79ffb2990"
+}
