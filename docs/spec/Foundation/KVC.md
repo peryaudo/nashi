@@ -446,21 +446,16 @@ Earlier areas’ goldens send keys to the root class's getter:
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
-- S3. Repeat the string assignments from `s3_bool` with a computed Swift Bool
-  property and with an Objective-C BOOL property encoded as signed char.
-  Nashi uses the Swift field type when the Objective-C metadata identifies a
-  backing field and diagnoses NSString assignment to an ambiguous char encoding.
-- O15. Record the distinct union's result class on an NSArray of sets, and vary
-  the position of the empty set in `o15_union_sets_multiplicity`.
+- Requested of the oracle and not yet answered: `m0_remove_last_{setter,ivar,indexed}_empty`
+  (empty `removeLastObject()` per backing), `m0_nil_*` (add or insert through array, set
+  and ordered-set proxies over a nil relationship, setter-backed and ivar-backed, with the
+  setter log and final value), `s3_{u8,i16,u16}_string` (other narrow encodings; the
+  Int8 string probe stays discarded), `s3_bool_computed` (computed Swift Bool given
+  strings; an Objective-C BOOL cannot be declared from Swift, so only the computed Bool is
+  asked), `o15_distinct_union_sets_class` (result class) and `o15_union_sets_empty_first`
+  (position of the empty inner set). One-step-short probes: `m0_remove_last_setter_nonempty`,
+  `m0_nonnil_set_add_setter`, `s3_bool_computed_number`.
 - M5 with an empty set and ordered set at `inner.tags`.
-
-- M0. Call `removeLastObject()` on an empty mutable array proxy backed by a
-  setter, an ivar, and indexed mutation methods in separate runs. Nashi diagnoses
-  empty removal through the proxy pending an oracle result.
-- M0. Start with a readable nil array, set or ordered-set relationship and call
-  add or insert through each applicable proxy. Check the setter log and final
-  relationship value, and repeat with a direct ivar. Nashi diagnoses mutations
-  that require a collection to copy or edit in place when the value is nil.
 
 ## Ended the process
 
