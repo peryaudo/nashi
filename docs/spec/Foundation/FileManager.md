@@ -630,6 +630,9 @@ Packages
   The probe records the same `names` array for a string array and for an array of
   `URLResourceKey` values mapped through `rawValue`, so the golden leaves the payload type
   unspecified.
+  The Linux probe build requires `URLResourceKey.rawValue`. The Foundation API inventory
+  lists `URLResourceKey` and `isPackageKey` but omits `rawValue`, so U37 needs API coverage
+  before the probe can verify the error on Linux.
 
 ## Not probed
 
