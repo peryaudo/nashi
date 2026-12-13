@@ -1510,3 +1510,9 @@ The target judge at `fab8cd1be` exited with status 2 and reported
 probes and five direct lookups trapped at `URLResourceValues.isPackage`.
 The judge completed without a shared compile-failure record because it
 could not open the lock.
+
+At `566ce03fe`, the target judge reported `Foundation/FileManager: public
+318/332 PASS (14 TRAP)` and the command exited with status 2. Nine
+enumeration probes and five direct resource lookups trapped at
+`URLResourceValues.isPackage`. The judge could not open the shared
+compile-failure record lock. The target list contains the area once.
