@@ -283,6 +283,9 @@ golden of that text; each is repaired under its id.
   `oracle/ORACLE_ENV.json` still pins Xcode 26.3 with iOS 26.2, and the golden's
   `source_sha256` is that of the current probe text. No probe or golden changed, and a new
   oracle request under this pin would not observe the call. It stays open until the pin moves.
+  Nor can the probe record which branch was built: a golden of Xcode 26.3 would then hold that
+  the call was excluded, which a target that compiles the call could not match. Moving the pin
+  is not a change of this area's probes or memo.
 
 ## Declarations
 
