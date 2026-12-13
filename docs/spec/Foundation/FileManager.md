@@ -1064,3 +1064,8 @@ printed only the conform invocation. The harness reported `state=exited` and
 At `6ace66d14`, `make conform FILTER=Foundation/FileManager` printed only
 the conform invocation. The harness reported `state=exited` and
 `exit=killed` before the judge returned a verdict.
+
+At `913d8c93b`, the FileManager conformance rerun again printed only the
+conform invocation before the harness reported `state=exited` and
+`exit=killed`. The current public suite has no target verdict. Both TypeIndex
+entries match main in key order and values, and the target area is listed.
