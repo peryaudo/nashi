@@ -39,8 +39,12 @@ Three more public probes of such a subclass (`NSURLComponents_subclass_convert_i
 `..._convert_designated`, `..._copy_direct_bits_zero`) were discarded after the simulator's
 process ended without recording values on oracle request 001797124854670-89ec35d2
 ("Ended the process").
-N9 and N10 describe the questions that remain open. The
-goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
+N9 and N10 describe the remaining subclass questions. For U31 the oracle recorded
+14 additional public goldens in `a4a94db20` and six in `8a1644b46`. The latter cover
+five valid assignments bounding the failures in request 001797128026326-85f7b6ac
+and a call with the `url:` label (A31 b, e). N15 describes the remaining gaps.
+
+The goldens of the probes added for U27 to U30 (`bridge_*`, `URLQueryItem_bridge_*`,
 `NSURLComponents_class_name`, `NSURLQueryItem_init_class_name`,
 `NSURLComponents_subclass_copy_type`, the two `NSURLComponents_subclass_*_init_type` probes,
 the four `*_password_*_colon` probes of U29 and `NSStringFromClass_*`), and their holdout goldens under `conformance/goldens/_holdout/`, were
@@ -764,12 +768,15 @@ The following gaps include the answers from later runs where a public golden now
   pointer before masking and record a copied item with name `a b` and value `%2B&`.
   Also compare a bridged item with an empty value to the direct case.
 
-- N15. U31 (e) remains open and no probe settles it: a `URL:` call that the compiler
-  rejects stops the area's build and leaves no golden, a compile probe records only a
-  successful build, and the probe `compile_NSURLComponents_initWithUppercaseURLBase`
-  (kept for its golden, so not renamed) calls the lower-case `url:`. A `URL:` probe is
-  to be added only with the oracle's compiler diagnostic for the spelling in hand (A31). Both spellings on the
-  target use the same resolution flag. The target delegates to the value type
+- N15. U31 (e) remains open. The rename in `b04417f24` preserved the `URL:` call in
+  `compile_NSURLComponents_initWithUppercaseURLBase`. Commit `f7d9b0508` changed
+  the label to `url:` before the first golden for that probe (A31 e). Its
+  `source_sha256` matches the revised source. A rejected call would stop the build
+  without a golden. To settle the question, record the oracle compiler's response
+  to `NSURLComponents(URL: u, resolvingAgainstBaseURL: true)` with
+  `u = URL(string: "https://h/a")!` before adding a compile probe for that spelling.
+  On the target the `URL:` initializer forwards the URL and resolution flag to
+  the `url:` initializer. The target delegates to the value type
   [OSS-pin] with the path, integer port and range conversions of [OSS-objc].
   - A31 (f) records identity only for an assigned Int. The target reuses an ordinary
     integer number, boxes other conversions as Int and keeps a stable box for each
