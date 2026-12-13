@@ -406,15 +406,6 @@ Packages
   `enumerator_url_appledouble_links` and `enumerator_url_appledouble_fifo`. Does it leave
   out a `._`-prefixed Unix domain socket, with or without a companion, at the top of the
   walk or below it? See `enumerator_url_appledouble_sockets`.
-- U32. `setAttributes` of `.hfsCreatorCode`, `.hfsTypeCode` and `.busy`, each alone on a
-  regular file: does it throw, and what does `attributesOfItem` then hold for the key? See
-  `setAttributes_hfs_creator_code`, `setAttributes_hfs_type_code` and `setAttributes_busy`.
-- U33. `.extensionHidden` set to `true`, then `false`, on a writable file: the result of each
-  call and the readback. See `setAttributes_extension_hidden`.
-- U34. `.creationDate` and `.extensionHidden`, each on a file of mode `0o444`: does the call
-  throw, and does the readback change? See `setAttributes_creation_date_read_only` and
-  `setAttributes_extension_hidden_read_only`.
-
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
@@ -613,7 +604,26 @@ Packages
   `currentDirectory_change_failures` records false and preservation of the current
   directory when asked to change to a missing path or a regular file.
 
+- U32. On regular files, writes of the HFS creator code, HFS type code and busy flag
+  return successfully and leave the corresponding key absent in
+  `setAttributes_hfs_creator_code`, `setAttributes_hfs_type_code` and `setAttributes_busy`.
+  This limits B18's statement that those attributes can be set.
+- U33. `setAttributes_extension_hidden` records false initially, then true and false
+  after successful writes of the respective values.
+- U34. On a file with mode `0o444`, `setAttributes_creation_date_read_only` records
+  success and reads back the new date. `setAttributes_extension_hidden_read_only` records
+  Cocoa 513 with underlying POSIX 13, a description naming the file and its folder, and
+  the keys `NSFilePath`, `NSURL`, `NSURLKeysOfUnsetValuesKey` and `NSUnderlyingError`.
+  Visibility stays false and the mode is unchanged in both probes. The visibility
+  error contradicts B18's statement that refusals are ignored.
+
 ## Not probed
+
+- Creation-date writes on files whose owners cannot open them for reading, and non-finite
+  creation dates. Settled by: set a finite date on an owned mode-`0o000` file, and try
+  NaN and both infinities on an otherwise writable file, recording errors and readback.
+- The value of `NSURLKeysOfUnsetValuesKey` for a rejected extension visibility write.
+  Settled by: record that value in the read-only case.
 
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
@@ -695,3 +705,7 @@ of `make conform FILTER=Foundation/FileManager` exited 0 and reported
 With `enumerator_url_appledouble_sockets` and its oracle golden added, the supplied flow
 run of `make conform FILTER=Foundation/FileManager` exited 0 and reported
 `Foundation/FileManager: public 272/272 PASS` against the Nashi target build.
+
+
+With the metadata attribute probes added, the supplied target run exited 2 and
+reported `Foundation/FileManager: public 287/292 PASS (5 FAIL)`.

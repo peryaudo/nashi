@@ -242,6 +242,47 @@ extension FileAttributeKey {
 #if os(iOS) && canImport(Glibc)
 private let creationDateAttribute = "user.nashi.creation-date"
 private let extensionHiddenAttribute = "user.nashi.extension-hidden"
+
+private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
+    let value = Data(String(date.timeIntervalSince1970).utf8)
+    try creationDateAttribute.withCString { key in
+        try value.withUnsafeBytes { bytes in
+            if setxattr(representation, key, bytes.baseAddress, bytes.count, 0) == 0 {
+                return
+            }
+            let writeError = errno
+            guard writeError == EACCES else {
+                throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
+            }
+
+            // Linux requires write permission even for the owner to change a user xattr.
+            let fd = open(representation, O_RDONLY | O_NONBLOCK | O_CLOEXEC)
+            guard fd >= 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            defer { close(fd) }
+            var item = stat()
+            guard fstat(fd, &item) == 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            let mode = item.st_mode & 0o7777
+            guard item.st_uid == geteuid(), mode & S_IWUSR == 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
+            }
+            guard fchmod(fd, mode | S_IWUSR) == 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            let result = fsetxattr(fd, key, bytes.baseAddress, bytes.count, 0)
+            let attributeError = errno
+            guard fchmod(fd, mode) == 0 else {
+                throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            if result != 0 {
+                throw CocoaError.errorWithFilePath(path, errno: attributeError, reading: false)
+            }
+        }
+    }
+}
 #endif
 
 extension _FileManagerImpl {
@@ -998,22 +1039,19 @@ extension _FileManagerImpl {
             }
             
             #if os(iOS) && canImport(Glibc)
-            try Self._setCatInfoAttributes(attributes.filter { $0.key != .creationDate && $0.key != .extensionHidden }, path: path)
+            // The HFS codes and busy flag have no catalog values on iOS.
             if let date = attributes[.creationDate] as? Date, date.timeIntervalSince1970.isFinite {
-                let value = Data(String(date.timeIntervalSince1970).utf8)
-                try creationDateAttribute.withCString { key in
-                    try value.withUnsafeBytes { bytes in
-                        if setxattr(fileSystemRepresentation, key, bytes.baseAddress, bytes.count, 0) != 0 {
-                            throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-                        }
-                    }
-                }
+                try setCreationDateAttribute(date, at: fileSystemRepresentation, path: path)
             }
             if let hidden = _readFileAttributePrimitive(attributes[.extensionHidden], as: Bool.self) {
                 var value: UInt8 = hidden ? 1 : 0
                 try extensionHiddenAttribute.withCString { key in
                     if setxattr(fileSystemRepresentation, key, &value, 1, 0) != 0 {
-                        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+                        let failure = errno
+                        let error = CocoaError.errorWithFilePath(path, errno: failure, reading: false)
+                        var info = error.userInfo
+                        info["NSURLKeysOfUnsetValuesKey"] = ["NSURLHasHiddenExtensionKey"]
+                        throw CocoaError(error.code, userInfo: info)
                     }
                 }
             }

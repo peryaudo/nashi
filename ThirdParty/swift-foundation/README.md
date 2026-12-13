@@ -874,3 +874,13 @@ and extension visibility. Report extended attribute write failures through the
 existing file-write error conversion.
 
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-read-only-metadata`
+
+Match the iOS metadata observations in FileManager memo U32–U34. HFS catalog
+writes complete without exposing catalog values. On a read-only file owned
+by the caller, retry a creation-date xattr write with owner write permission
+and restore the original mode on the same descriptor. Extension visibility
+continues to require write permission and reports the unset resource key on error.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.

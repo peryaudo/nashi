@@ -82,6 +82,9 @@ internal enum SystemErrorDomains {
         case 256: return "The file “\(name)” couldn’t be opened."
         case 260 where variant == "Folder": return "The folder “\(name)” doesn’t exist."
         case 260: return "The file “\(name)” couldn’t be opened because there is no such file."
+        case 513 where info["NSURLKeysOfUnsetValuesKey"] != nil:
+            let folder = url.deletingLastPathComponent().lastPathComponent
+            return "You don’t have permission to save the file “\(name)” in the folder “\(folder)”."
         case 512, 516:
             let folder = url.deletingLastPathComponent().lastPathComponent
             let message = "The file “\(name)” couldn’t be saved in the folder “\(folder)”"
