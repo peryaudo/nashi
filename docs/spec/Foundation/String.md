@@ -1521,7 +1521,13 @@ assumes least, and the probe that would settle it:
   substitution. Strict conversion fails when composition leaves further Latin
   combining marks. Lossy conversion emits the composed byte and one question
   mark for the remaining run. Check both modes with `e\u{301}\u{301}x` in
-  ISO Latin 1, Windows Latin 1, and Mac Roman.
+  ISO Latin 1, Windows Latin 1, and Mac Roman. One probe per mode and encoding
+  does so, so that a conversion ending the process does not hide the others:
+  `data_strict_stacked_acute_isoLatin1`, `data_lossy_stacked_acute_isoLatin1`,
+  `data_strict_stacked_acute_windows1252`, `data_lossy_stacked_acute_windows1252`,
+  `data_strict_stacked_acute_macRoman` and `data_lossy_stacked_acute_macRoman`.
+  Their oracle results are pending; the rule above is a reading of the source
+  until then.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
@@ -1553,7 +1559,13 @@ Oracle results for the target:
   differing from the simulator formatting in X4 and Y7. Compare the
   simulator's two `Locale` separator properties with formatting
   `%ld|%.1f` for 12345 and 12345.5 in `fr_CH`, `de_CH`, `it_CH`
-  and their alternate numbering systems.
+  and their alternate numbering systems. The probes
+  `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
+  and `format_locale_swiss_separators_italian` record both properties and the
+  formatted text for each language's default, `arab` and `arabext` numbering;
+  their oracle results are pending. A property that matches the formatted text
+  puts the difference in the `Locale` data; one that differs from it puts it in
+  String formatting.
 - X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
   to include the preceding character and back up over marks and punctuation.
   It applies `__CompareSpecials` with `literal`. The probes record the resulting
