@@ -4,7 +4,7 @@
     {
       "key": "class_names",
       "kind": "value",
-      "value": ["OracleHost.NSC_y3_class_table_wins_Base"]
+      "value": ["probe.y3.base_named"]
     },
     {
       "key": "top_keys",
@@ -44,5 +44,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "955a383183f11186c1fe0e391be0e68bb7b274da938af4c403a628a97307c394"
+  "source_sha256": "971fbea1b752a497a5b93b22654877fc06ff0a5b8adf1f5e37e188c9b6069966"
 }
