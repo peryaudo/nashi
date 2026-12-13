@@ -89,9 +89,13 @@ try:
 except ValueError:
     sys.exit("agent-run: NASHI_AGENT_STEP_CAP_S must be an integer from 1 to 21600")
 MAX_CONTINUATIONS = 3
-# What a sandboxed Codex session writes besides the root checkout: git's own directory (the
-# worktrees commit into it) and the caches of the build.
-CODEX_WRITABLE = [os.path.join(ROOT, ".git"), os.path.expanduser("~/.cache")]
+def codex_writable_roots():
+    # In a linked checkout .git is a pointer file. Codex's writable roots must be directories.
+    git_dir = worktree_git(Path(ROOT), time.monotonic() + 10,
+                           "rev-parse", "--path-format=absolute", "--git-common-dir")
+    if not Path(git_dir).is_dir():
+        raise ContinuationFailed(f"Codex Git writable root is not a directory: {git_dir}")
+    return [git_dir, os.path.expanduser("~/.cache")]
 
 
 def codex_sandbox():
@@ -112,7 +116,7 @@ def codex_sandbox():
 
 def sandbox_command():
     return ["codex", "sandbox", "-c", 'sandbox_mode="workspace-write"',
-            "-c", f"sandbox_workspace_write.writable_roots={json.dumps(CODEX_WRITABLE)}",
+            "-c", f"sandbox_workspace_write.writable_roots={json.dumps(codex_writable_roots())}",
             "-c", "sandbox_workspace_write.network_access=true", "--"]
 
 
@@ -188,7 +192,7 @@ def codex_command(role, front, schema_file, answer_file, session=None, *, cwd=RO
     sandbox = codex_sandbox()
     if sandbox:
         command += ["-s", "workspace-write"]
-        for writable in CODEX_WRITABLE:
+        for writable in codex_writable_roots():
             command += ["--add-dir", writable]
     if session:
         command += ["resume"]
@@ -744,6 +748,8 @@ def check_long_run_evidence(done, scratch, script):
         if item["type"] != "command_execution":
             if item["type"] == "agent_message" and isinstance(item.get("text"), str):
                 other_tools.append(f"Codex message: {item['text'][:500]}")
+            elif item["type"] == "error":
+                other_tools.append(f"Codex tool error: {json.dumps(item)[:1000]}")
             elif item["type"] != "reasoning":
                 other_tools.append(f"Codex item: {item['type']}")
             continue
@@ -884,6 +890,8 @@ def long_run_verdict():
             except (ValueError, RecursionError) as error:
                 status, reason = "fails", f"invalid Codex judge input: {error}"
             reason = reason.replace(directory, "<scratch>")
+    except ContinuationFailed as error:
+        status, reason = "fails", str(error)
     except (OSError, subprocess.SubprocessError, SessionStopped, SystemExit) as error:
         status, reason = "undetermined", f"could not complete the Codex session check: {error}"
     return status, reason

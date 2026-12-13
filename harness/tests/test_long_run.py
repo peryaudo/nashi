@@ -529,14 +529,21 @@ import time
 
 args = sys.argv[1:]
 case = os.environ["TEST_CHECK_CASE"]
+root = Path(os.environ["TEST_CHECK_ROOT"])
+git_root = subprocess.check_output(["git", "-C", root, "rev-parse", "--path-format=absolute",
+                                    "--git-common-dir"], text=True).strip()
+expected_roots = [git_root, os.path.expanduser("~/.cache")]
+assert Path(git_root).is_dir()
 if args[0] == "sandbox":
+    config = next(arg for arg in args if arg.startswith("sandbox_workspace_write.writable_roots="))
+    assert json.loads(config.split("=", 1)[1]) == expected_roots
     if case == "fails":
         sys.exit("test sandbox lost the worker")
     command = args[args.index("--") + 1:]
     os.execvp(command[0], command)
 
-root = Path(os.environ["TEST_CHECK_ROOT"])
 assert args[0] == "exec" and args[args.index("-s") + 1] == "workspace-write"
+assert [args[index + 1] for index, arg in enumerate(args) if arg == "--add-dir"] == expected_roots
 assert args[args.index("-m") + 1] == "test-implementer-model"
 assert "--output-schema" in args and "--json" in args
 assert "NASHI_ITEM" not in os.environ
@@ -726,6 +733,16 @@ class CodexSessionCheckTest(unittest.TestCase):
                     self.assertIn(detail, done.stderr)
                     self.assertIn("usage limit reached", done.stderr)
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
+
+    def test_check_from_linked_checkout_uses_common_git_directory(self):
+        linked = self.repo / "linked"
+        self.git("worktree", "add", "--detach", str(linked))
+        self.assertTrue((linked / ".git").is_file())
+        done = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=linked,
+                              env=dict(self.env, TEST_CHECK_ROOT=str(linked), TEST_CHECK_CASE="works"),
+                              capture_output=True, text=True, timeout=15)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+        self.assertEqual(json.loads(done.stdout)["status"], "works")
 
     def test_judge_reports_deadline_failures_with_captured_output(self):
         for case, reason in (("deadline", "Codex exceeded the session deadline"),
