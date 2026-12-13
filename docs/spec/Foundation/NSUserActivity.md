@@ -77,10 +77,13 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-The target judge reported `public 202/203 PASS (1 FAIL)`. The oracle golden for
+The current target judge run (`make conform FILTER=Foundation/NSUserActivity`) reported
+`public 202/203 PASS (1 FAIL)`. The oracle golden for
 `c3_info_types_absent` records `absent: true`. The target judge reports `build_error`
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
+The golden establishes the absence of the key in that bundle. It records no call to
+the initializer itself.
 The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
