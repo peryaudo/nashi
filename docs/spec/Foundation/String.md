@@ -359,7 +359,8 @@ split the text
   `range_regex_set_intersection_slice`. Open: whether each search gives nil, as when the
   Swift Regex compilation error reaches the caller (the vendored swift-foundation search in
   `String+Comparison.swift` propagates it), or matches as ICU would, and then over which
-  units. A literal letter is the control. No result is recorded yet.
+  units. A literal letter is the control. No result is recorded yet. Until it is, Nashi
+  tries ICU, following the lookbehind observations above.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
