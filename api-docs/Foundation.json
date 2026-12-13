@@ -18253,6 +18253,15 @@
       "area": "Foundation/Root"
     },
     {
+      "name": "NSObject.setValue(_:forKey:)",
+      "kind": "method",
+      "declaration": "func setValue(_ value: Any?, forKey key: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkey:)",
+      "area": "Foundation/KVC"
+    },
+    {
       "name": "NSObject.superclass()",
       "kind": "method",
       "declaration": "class func superclass() -> AnyClass?",

@@ -87,18 +87,23 @@ Not in this area:
   `style_unnamed_after_percent` needs the inherited
   [NSObject.setValue(_:forKey:)](https://developer.apple.com/documentation/objectivec/nsobject-swift.class/setvalue(_:forkey:)).
   Its Swift signature is `func setValue(_ value: Any?, forKey key: String)`.
-  The Foundation inventory has entries for NSMutableDictionary, NSArray
-  and NSSet only. The target needs the NSObject entry and declaration
-  before it can compile this call. A compile probe can bind the method
-  on an NSObject instance to `(Any?, String) -> Void`.
+  The inventory records the inherited method under Foundation/KVC.
+  Its platform introduction versions and a dedicated compile probe
+  remain open there. The Formatters unit program binds the method
+  on an NSObject reference to `(Any?, String) -> Void`.
   Apple's [accessor search rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/SearchImplementation.html)
-  make `setNumberStyle:` the first setter to try for this key. The
+  put `set<Key>:` before `_set<Key>:`, so the first selector for
+  this key is `setNumberStyle:`. The
   [scalar conversion rules](https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/KeyValueCoding/DataTypes.html)
   use the accessor's argument type to extract a number from the box.
   On the target, the Formatters unit program checks the Objective-C
   argument and return encodings of the style setter and getter against
   `Q` (unsigned 64-bit, see NSNumber.md D5 and T2) and calls both through
-  `method(for:)`. These checks leave lookup by key and unboxing to KVC.
+  `method(for:)`. It also sets the style by key before the first
+  conversion and changes it back to percent with an NSNumber.
+  The target handles object and numeric setter arguments. Direct
+  instance variable access, undefined keys, nil for a scalar and
+  unboxing structures remain unimplemented in Foundation/KVC.
   The public control `style_direct_unnamed_99_after_percent` uses Swift
   assignment with the same locale, initial style and input. Both oracle
   runs record raw value 99 and "1,234.5" on the first conversion. Only
@@ -1192,6 +1197,14 @@ formatted text and a parse of that text.
   applies digit and grouping overrides in order relative to that pattern.
   Repeat after copying and after an archive round trip.
 
+- Does setting `numberStyle` by key with an NSNumber after formatting
+  reset the percent multiplier just as direct assignment does? Try
+  percent, then raw 99, then percent again with 0.75 in en_US, reading
+  the raw style and formatting after each change. The target uses the
+  same setter in both cases. For the inherited API, compare an object
+  with both `setCount:` and `_setCount:` to one with only the latter,
+  and try 257 for an unsigned byte and NaN for a double. The target
+  uses the corresponding NSNumber conversions (NSNumber.md).
 - Does raw style 7 format 3661 as a duration without a preceding
   style change, and can it parse the result? Compare en_US and fr_FR
   with and without an explicit multiplier and pattern. The target

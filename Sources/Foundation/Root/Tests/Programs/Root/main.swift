@@ -129,5 +129,59 @@ do {
     check(!relay.responds(to: relay.asked[0]), "the receiver still has no method for the selector")
 }
 
+// Setter selection and conversion of the boxed value (NumberFormatter.md).
+final class Fields: NSObject {
+    @objc dynamic var enabled = false
+    @objc dynamic var signedByte: Int8 = 0
+    @objc dynamic var byte: UInt8 = 0
+    @objc dynamic var short: Int16 = 0
+    @objc dynamic var unsignedShort: UInt16 = 0
+    @objc dynamic var count: Int32 = 0
+    @objc dynamic var capacity: UInt32 = 0
+    @objc dynamic var size: UInt64 = 0
+    @objc dynamic var fraction: Float = 0
+    @objc dynamic var ratio: Double = 0
+    @objc dynamic var owner: NSObject?
+    var total: Int64 = 0
+
+    @objc(_setTotal:) func update(_ value: Int64) { total = value }
+    @objc(_setCount:) func alternate(_ value: Int32) { count = -value }
+}
+
+do {
+    let fields = Fields()
+    let set: (Any?, String) -> Void = (fields as NSObject).setValue(_:forKey:)
+    set(true, "enabled")
+    check(fields.enabled, "Bool setter")
+    set(-2, "signedByte")
+    set(257, "byte")
+    check(fields.signedByte == -2 && fields.byte == 1, "signed and truncating unsigned byte setters")
+    set(-1024, "short")
+    set(UInt16.max, "unsignedShort")
+    check(fields.short == -1024 && fields.unsignedShort == .max, "short setters")
+    set(128, "count")
+    check(fields.count == 128, "setCount: precedes _setCount:")
+    set(UInt32.max, "capacity")
+    check(fields.capacity == .max, "unsigned int setter")
+    set(Int64.min, "total")
+    check(fields.total == .min, "_setTotal: used when setTotal: is absent")
+    set(UInt64.max, "size")
+    check(fields.size == .max, "full unsigned range")
+    set(Double.infinity, "fraction")
+    set(Double.nan, "ratio")
+    check(fields.fraction == .infinity && fields.ratio.isNaN, "nonfinite floating-point setters")
+    set(-1.5, "fraction")
+    set(NSNumber(value: 2.75), "ratio")
+    check(fields.fraction == -1.5 && fields.ratio == 2.75, "Float and Double setters")
+    let page = Page()
+    set(page, "owner")
+    check(fields.owner === page, "object setter retains identity")
+    set(nil, "owner")
+    check(fields.owner == nil, "object setter takes nil")
+    let note = FRNote()
+    note.setValue(-7, forKey: "number")
+    check(note.number == -7, "Objective-C setter")
+}
+
 FRObjectiveCChecks()
 print("checks:", FRChecks())

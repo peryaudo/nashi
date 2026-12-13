@@ -308,6 +308,19 @@ do {
     check(f.string(from: 1234.5) == "1,234.5", "Objective-C style setter retained percent scaling")
 }
 
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .percent
+    let object: NSObject = f
+    let set: (Any?, String) -> Void = object.setValue(_:forKey:)
+    set(99, "numberStyle")
+    check(f.numberStyle.rawValue == 99, "KVC sets the raw number style")
+    check(f.string(from: 1234.5) == "1,234.5", "KVC replaces the percent style before formatting")
+    set(NSNumber(value: NumberFormatter.Style.percent.rawValue), "numberStyle")
+    check(f.string(from: 0.75) == "75%", "KVC also takes a boxed style after formatting")
+}
+
 // NumberFormatter.md, Oracle answers. Change style before the first conversion.
 for (raw, expected) in [(UInt(7), "20:34"), (99, "1,234.5"), (4096, "1,234.5"), (UInt.max, "1,234.5")] {
     let f = NumberFormatter()

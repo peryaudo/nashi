@@ -697,7 +697,7 @@ final class FoundationRootTests: FrameworkTestCase {
     /// Foundation supplies descriptions of both classes and instances. ObjectiveCModuleTests
     /// checks that all four methods trap without Foundation.
     func testCopyingForwardingAndPrinting() throws {
-        try expectChecks(39, of: try frameworks().program("Root", in: rootPrograms))
+        try expectChecks(51, of: try frameworks().program("Root", in: rootPrograms))
     }
 
     func testMembersThatNeedMoreOfFoundationAreUnimplemented() throws {
