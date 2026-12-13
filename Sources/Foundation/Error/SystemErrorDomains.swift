@@ -70,6 +70,8 @@ internal enum SystemErrorDomains {
             switch error.code {
             case 4 where variant == "Move":
                 return "“\(name)” couldn’t be moved to “\(folder)” because either the former doesn’t exist, or the folder containing the latter doesn’t exist."
+            case 4 where variant == "Copy":
+                return "The file “\(name)” doesn’t exist."
             case 516:
                 return "“\(name)” couldn’t be \(verb) to “\(folder)” because an item with the same name already exists."
             default: return nil

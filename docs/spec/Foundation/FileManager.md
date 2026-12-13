@@ -454,6 +454,12 @@ Packages
   `destinationOfSymbolicLink_not_a_link` records Cocoa 256 with POSIX 22 for an existing
   non-link, and Cocoa 260 with POSIX 2 for a missing item.
   `moveItem_onto_itself` succeeds and `copyItem_onto_itself` throws Cocoa 516.
+  With missing destination ancestors, `copyItem_destination_ancestors_missing` and
+  `moveItem_destination_ancestors_missing` record Cocoa 4 with POSIX 2, both operation
+  path keys, and the source as the file path and URL. The copy description names the
+  source as missing. The move description names the source and the destination's
+  containing folder, and the probe records the original contents. Both trees contain
+  only the source after the failure.
 - U11. For a regular file, `copyItem_preserves_permissions` and
   `copyItem_preserves_modification_date` record equal modes and modification times. They say
   nothing about a directory: that answer is what the goldens of
