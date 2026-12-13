@@ -27,7 +27,14 @@ verb="$1"; name="$2"; shift 2
 case "$name" in ''|*[!A-Za-z0-9._-]*) echo "long-run: bad name: $name" >&2; exit 2 ;; esac
 top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "long-run: not in a worktree" >&2; exit 2; }
 dir="$top/.harness/long-run/$name"
-alive() { [ -s "$dir/pid" ] && kill -0 "$(cat "$dir/pid")" 2>/dev/null; }
+# A run is over once its exit file is written. A process whose parent does not reap it (a subreaper such
+# as harness/agent-run reaps only at the end of its step) stays a zombie that kill -0 still finds.
+alive() {
+  [ ! -f "$dir/exit" ] && [ -s "$dir/pid" ] || return 1
+  local pid; pid="$(cat "$dir/pid")"
+  kill -0 "$pid" 2>/dev/null || return 1
+  [ "$(awk '/^State:/{print $2}' "/proc/$pid/status" 2>/dev/null)" != Z ]
+}
 case "$verb" in
   start)
     [ $# -ge 1 ] || usage
@@ -46,7 +53,7 @@ case "$verb" in
     seconds="${1:-200}"
     case "$seconds" in ''|*[!0-9]*) usage ;; esac
     [ "$seconds" -le 200 ] || seconds=200
-    if alive; then timeout "$seconds" tail --pid="$(cat "$dir/pid")" -f /dev/null; fi
+    end=$((SECONDS + seconds)); while alive && [ "$SECONDS" -lt "$end" ]; do sleep 1; done
     if alive; then echo "state=running"; exit 0; fi
     echo "state=exited"
     if [ -f "$dir/exit" ]; then echo "exit=$(cat "$dir/exit")"; else echo "exit=killed"; fi
