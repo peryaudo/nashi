@@ -99,13 +99,13 @@ in the same way.
 - Out: an initializer of the class. [PLS] lists none and every member is a type method; no
   entry is made and no probe makes an instance.
 - Out: `Copyable` and `Escapable`, which the compiler derives; nothing is declared for them.
-- The listing item adds 31 supporting declarations under the same area. Of these,
-  26 cover `Stream`, `InputStream`, `OutputStream` and their members for S1–S15. The other
-  five are `NSErrorPointer`, `CocoaError.errorCode`, `NSObject.classForKeyedArchiver`,
-  `NSDecimalNumber.init(string:)` and `NSDecimalNumber.decimalValue`. These entries have
-  documentation links in the inventory but no dedicated compile probes or availability
-  records. The public result below covers the original compile probes and the calls made
-  by the behavioral probes.
+- The listing item adds 31 supporting declarations under the same area, each with its own
+  compile probe named in `compileProbe` of its `api-docs` entry (`compile_type_Stream`,
+  `compile_Stream_Status_notOpen`, `compile_OutputStream_init_toBuffer_capacity`,
+  `compile_NSDecimalNumber_init_string`, and so on). Availability is recorded for the stream
+  classes and their members, `NSDecimalNumber` members and `NSObject.classForKeyedArchiver`
+  (2.0, as the standard row of this module). `NSErrorPointer` and `CocoaError.errorCode`
+  have no availability recorded: their pages were not read for it in this item.
 - Out: the members of `CocoaError` and `CocoaError.Code` that name the same codes belong
   to `Foundation/NSError`. The probes compare error codes with the global constants of [EC].
 - Out: `PropertyListEncoder` and `PropertyListDecoder` (their own areas; the encoder's memo is
@@ -869,17 +869,19 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N10. R10 settles the ASCII documents. To distinguish Latin-2 from Latin-1, declare
   ISO-8859-2 and put byte A1 in the string. Nashi uses the toolchain ICU converter for
   the encoding identified by [swift-foundation's charset list](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/IANACharsetNames.swift).
-- N11. Inspect the underlying error of S4 (the implementation assumes POSIX ENOMEM),
-  try a buffer exactly large enough, and inspect the stream after a second open or a
-  zero-length read. The stream support here covers the memory, fixed buffer and file
-  input operations used in S. The declarations supporting those calls need independent
-  compile probes and availability checks against [Stream](https://developer.apple.com/documentation/foundation/stream),
-  [InputStream](https://developer.apple.com/documentation/foundation/inputstream) and
-  [OutputStream](https://developer.apple.com/documentation/foundation/outputstream).
-- N12. Try invalid decimal strings, nil and a decimal beyond binary64 precision. The
-  implementation uses Decimal parsing, assumes NaN on failure and uses its double
-  conversion for serialization. Try unarchiving a standalone NSData with only NSData
-  allowed and checking its class. The implementation applies M1 to direct data leaves.
+- N11. Observed since the listing item by probes without a golden yet: a buffer stream one
+  byte short of, exactly at and one byte above the binary output of `["a"]`
+  (`s17_buffer_binary_capacity_45`, `_46`, `_47`), capacity 0 and 1 (`s17_buffer_capacity_0`,
+  `s17_buffer_xml_capacity_1`). Still open: the underlying error of S4, a second open, a
+  zero-length read.
+- N12. Probes without a golden yet: `NSDecimalNumber(string:)` of a valid, invalid, nil, empty,
+  38-digit and 40-significant-digit string (`s18_decimal_string_*`), a decimal in an array
+  written as XML and as binary (`s18_decimal_in_array_*`), a standalone `NSData` unarchived
+  with only `NSData`, with an empty one, and with only `NSString` allowed
+  (`s19_unarchive_standalone_nsdata*`). Non-ASCII Latin-2 decoding is `s16_latin2_byte_a1`,
+  `_b1`, `_ff`, with controls `s16_latin1_byte_a1` and `s16_latin2_byte_41`: the scalars read
+  tell Latin-2 (U+0104 for A1) from Latin-1 (U+00A1). Holdout covers the same behaviors
+  under `conformance/holdout/Foundation/PropertyList/`.
 
 ## Ended the process
 

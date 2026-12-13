@@ -56640,7 +56640,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nserrorpointer",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_NSErrorPointer"
     },
     {
       "name": "CocoaError.errorCode",
@@ -56650,297 +56650,529 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/customnserror/errorcode",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_CocoaError_errorCode"
     },
     {
       "name": "NSObject.classForKeyedArchiver",
       "kind": "property",
       "declaration": "var classForKeyedArchiver: AnyClass? { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforkeyedarchiver",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_NSObject_classForKeyedArchiver"
     },
     {
       "name": "NSDecimalNumber.init(string:)",
       "kind": "init",
       "declaration": "init(string numberValue: String?)",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(string:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_NSDecimalNumber_init_string"
     },
     {
       "name": "NSDecimalNumber.decimalValue",
       "kind": "property",
       "declaration": "var decimalValue: Decimal { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/decimalvalue",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_NSDecimalNumber_decimalValue"
     },
     {
       "name": "Stream",
       "kind": "class",
       "declaration": "class Stream",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_type_Stream"
     },
     {
       "name": "InputStream",
       "kind": "class",
       "declaration": "class InputStream",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/inputstream",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_type_InputStream"
     },
     {
       "name": "OutputStream",
       "kind": "class",
       "declaration": "class OutputStream",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/outputstream",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_type_OutputStream"
     },
     {
       "name": "Stream.Status",
       "kind": "enum",
       "declaration": "enum Status : UInt",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status"
     },
     {
       "name": "Stream.Status.notOpen",
       "kind": "case",
       "declaration": "case notOpen",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/notopen",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_notOpen"
     },
     {
       "name": "Stream.Status.opening",
       "kind": "case",
       "declaration": "case opening",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/opening",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_opening"
     },
     {
       "name": "Stream.Status.open",
       "kind": "case",
       "declaration": "case open",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/open",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_open"
     },
     {
       "name": "Stream.Status.reading",
       "kind": "case",
       "declaration": "case reading",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/reading",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_reading"
     },
     {
       "name": "Stream.Status.writing",
       "kind": "case",
       "declaration": "case writing",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/writing",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_writing"
     },
     {
       "name": "Stream.Status.atEnd",
       "kind": "case",
       "declaration": "case atEnd",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/atend",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_atEnd"
     },
     {
       "name": "Stream.Status.closed",
       "kind": "case",
       "declaration": "case closed",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/closed",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_closed"
     },
     {
       "name": "Stream.Status.error",
       "kind": "case",
       "declaration": "case error",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/status/error",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_Status_error"
     },
     {
       "name": "Stream.PropertyKey",
       "kind": "struct",
       "declaration": "struct PropertyKey",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/propertykey",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_PropertyKey"
     },
     {
       "name": "Stream.PropertyKey.dataWrittenToMemoryStreamKey",
       "kind": "property",
       "declaration": "static let dataWrittenToMemoryStreamKey: Stream.PropertyKey",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/propertykey/datawrittentomemorystreamkey",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_PropertyKey_dataWrittenToMemoryStreamKey"
     },
     {
       "name": "Stream.streamStatus",
       "kind": "property",
       "declaration": "var streamStatus: Stream.Status { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/streamstatus",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_streamStatus"
     },
     {
       "name": "Stream.streamError",
       "kind": "property",
       "declaration": "var streamError: (any Error)? { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/streamerror",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_streamError"
     },
     {
       "name": "Stream.open()",
       "kind": "method",
       "declaration": "func open()",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/open()",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_open"
     },
     {
       "name": "Stream.close()",
       "kind": "method",
       "declaration": "func close()",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/close()",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_close"
     },
     {
       "name": "Stream.property(forKey:)",
       "kind": "method",
       "declaration": "func property(forKey key: Stream.PropertyKey) -> AnyObject?",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/stream/property(forkey:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_Stream_property_forKey"
     },
     {
       "name": "InputStream.init(data:)",
       "kind": "init",
       "declaration": "init(data: Data)",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/inputstream/init(data:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_InputStream_init_data"
     },
     {
       "name": "InputStream.init(fileAtPath:)",
       "kind": "init",
       "declaration": "init?(fileAtPath path: String)",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/inputstream/init(fileatpath:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_InputStream_init_fileAtPath"
     },
     {
       "name": "InputStream.hasBytesAvailable",
       "kind": "property",
       "declaration": "var hasBytesAvailable: Bool { get }",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/inputstream/hasbytesavailable",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_InputStream_hasBytesAvailable"
     },
     {
       "name": "InputStream.read(_:maxLength:)",
       "kind": "method",
       "declaration": "func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/inputstream/read(_:maxlength:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_InputStream_read_maxLength"
     },
     {
       "name": "OutputStream.init(toMemory:)",
       "kind": "init",
       "declaration": "init(toMemory: ())",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/outputstream/init(tomemory:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_OutputStream_init_toMemory"
     },
     {
       "name": "OutputStream.init(toBuffer:capacity:)",
       "kind": "init",
       "declaration": "init(toBuffer buffer: UnsafeMutablePointer<UInt8>, capacity: Int)",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/outputstream/init(tobuffer:capacity:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_OutputStream_init_toBuffer_capacity"
     },
     {
       "name": "OutputStream.write(_:maxLength:)",
       "kind": "method",
       "declaration": "func write(_ buffer: UnsafePointer<UInt8>, maxLength len: Int) -> Int",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/outputstream/write(_:maxlength:)",
       "area": "Foundation/PropertyList",
-      "compileProbe": null
+      "compileProbe": "Foundation/PropertyList/compile_OutputStream_write_maxLength"
     }
   ]
 }
