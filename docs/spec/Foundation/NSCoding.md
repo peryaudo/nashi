@@ -1979,6 +1979,9 @@ These cases lack direct observations. The inputs that would settle them are name
   `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
   1,073,741,824) both timed out on the oracle and were discarded without
   goldens in `cb03b600e`. The largest accepted multiplicity remains unknown.
+  `y19_g_counted_2p48` and `y19_g_counted_2p62` set `NS.count0` to 2⁴⁸ and 2⁶² to
+  find where the range check starts, since rejections return at once while accepted
+  values above 2²⁸ timed out. A timeout of either again gives no bound.
   The timed-out reads give no upper bound. The recorded successes and
   rejections establish behavior only at the measured inputs.
   Nashi adds duplicate counts with native overflow checking. For a keyed
