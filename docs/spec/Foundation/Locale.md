@@ -383,6 +383,12 @@ All probe names in this section are under `Foundation/Locale`.
   `zh-Hant-HK` for hyphenated input. The legacy language conversion produces
   `zh-Hant-HK` for both. The canonical locale and language conversions record
   `he_IL` / `he-IL` for `iw_IL` and `nb_NO` / `nb-NO` for `no_NO`.
+  `canonical_aliases_and_scripts` also records `nb` for bare `no`, `he` for bare
+  `iw`, `nb_SE` / `nb-SE` for `no_SE`, `he_US` / `he-US` for `iw_US`,
+  and `nb_NO_NY` / `nb-NO` for `no_NO_NY`. It records `en_GB` / `en-GB`
+  and `sr_RS` / `sr-RS` for `en_Latn_GB` and `sr_Cyrl_RS`, respectively.
+  Its language-components initializer records `en_GB`, `sr_RS`, `he_US`, and
+  `nb_SE` for the corresponding components.
 - U2. `identifier_of_strings`, `identifier_type_from_string` and
   `identifier_types_of_locales` record the same locale normalization where they
   exercise those inputs. `language_init_forms` records `en_US` from the language
@@ -416,6 +422,9 @@ All probe names in this section are under `Foundation/Locale`.
   code is nil for `en_US`, `fr_FR` and `ja_JP`. `nslocale_object_for_key`
   records a Calendar, a Boolean metric flag, a measurement-system string, and a CharacterSet
   for the corresponding keys. `nslocale_key_raw_values` records the raw key spellings.
+  `nslocale_language_identifier_scripts` records explicit scripts in `zh-Hans-HK`,
+  `sr-Latn-RS`, `uz-Arab-AF`, and `zh-Hant`. It records `en-US` and a nil
+  script code for `en_Latn_US` and `en_US_POSIX`.
 - U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
   zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
   empty identifier for empty components. The US region override on British English
@@ -484,10 +493,13 @@ All probe names in this section are under `Foundation/Locale`.
 - The ordering algorithm used by either available-identifier API. Comparing many
   consecutive reads across fresh launches could distinguish a repeating sequence
   of orders from variation across launches.
-- Legacy alias conversion and redundant-script removal are recorded by `canonical_aliases_and_scripts`
-  (`no`, `no_SE`, `iw_US`, `en_Latn_GB`, `sr_Cyrl_RS` through both legacy conversions and the
-  language-components initializer); a holdout probe covers other aliases and scripts. The kept script of
-  `NSLocale.languageIdentifier` is recorded by `nslocale_language_identifier_scripts` (holdout counterpart exists).
+- Legacy conversion of other aliases, including aliases that add a script.
+  Inputs such as `in_ID` and `sh_RS` would show which ICU aliases carry over
+  to each legacy API and how any added script is rendered.
+- The effect of separators on `NSLocale.languageIdentifier` when the region
+  implies a different script from the language alone. Comparing `zh_Hant_HK`
+  with `zh-Hant-HK`, and `uz-Arab-AF` with `uz_Arab_AF`, would show whether
+  separators affect script omission in these cases.
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
   `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's

@@ -199,7 +199,8 @@ public struct Locale : Hashable, Equatable, Sendable {
 #if FOUNDATION_FRAMEWORK
         self = Locale(identifier: languageComponents.identifier)
 #else
-        self = Locale(identifier: languageComponents.omittingDefaultScript.identifier)
+        self = Locale(identifier: Self._canonicalLocaleIdentifier(
+            from: languageComponents.omittingDefaultScript.identifier))
 #endif
     }
 
@@ -905,8 +906,10 @@ public struct Locale : Hashable, Equatable, Sendable {
                 let delimiter = languageForm ? "-" : separator
                 if !hasScript && isScript {
                     let script = Script(String(subtag))
-                    if languageForm || separator != "_" || end == base.endIndex || base[end] != "_"
-                        || !_localeHasDefaultScript(String(base)) {
+                    let defaultScript = languageForm
+                        ? _localeHasDefaultScript(String(base[..<end]))
+                        : _localeHasDefaultScript(String(base))
+                    if separator != "_" || end == base.endIndex || base[end] != "_" || !defaultScript {
                         result += "-" + script._normalizedIdentifier
                     }
                     hasScript = true
@@ -915,18 +918,16 @@ public struct Locale : Hashable, Equatable, Sendable {
                     result += subtag.uppercased()
                     hasRegion = true
                 } else if separator == "_" && (hasRegion || subtag.isEmpty) {
-                    result.append(delimiter)
-                    result += subtag.uppercased()
+                    if !languageForm || subtag.utf8.count >= 4 {
+                        result.append(delimiter)
+                        result += subtag.uppercased()
+                    }
                 } else {
                     result += "-"
                     result += subtag.lowercased()
                 }
             } else {
-                switch subtag.lowercased() {
-                case "iw": result += "he"
-                case "no": result += "nb"
-                default: result += subtag.lowercased()
-                }
+                result += _localeCanonicalLanguageSubtag(String(subtag).lowercased())
             }
 
             guard end < base.endIndex else { break }

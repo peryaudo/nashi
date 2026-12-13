@@ -920,6 +920,15 @@ extension Locale.LanguageDirection {
 }
 
 #if !FOUNDATION_FRAMEWORK
+@_dynamicReplacement(for: _localeCanonicalLanguageSubtag(_:))
+private func _localeCanonicalLanguageSubtag_localized(_ identifier: String) -> String {
+    // The legacy Foundation APIs prefer Bokmål for the Norwegian macrolanguage.
+    if identifier == "no" { return "nb" }
+    return _withFixedCharBuffer { buffer, size, status in
+        ualoc_canonicalForm(identifier, buffer, size, &status)
+    }?.replacing("_", with: "-") ?? identifier
+}
+
 @_dynamicReplacement(for: _localeHasDefaultScript(_:))
 private func _localeHasDefaultScript_localized(_ identifier: String) -> Bool {
     var components = Locale.Language.Components(identifier: identifier)

@@ -841,3 +841,11 @@ Nashi's NSLocale delegates to the same Swift API.
 
 Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
 and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
+
+### `locale-legacy-icu-language-aliases`
+
+Resolve legacy language subtags with the ICU data in
+`FoundationInternationalization/Locale/Locale+Components_ICU.swift`. The legacy
+conversion also prefers Bokmål for the Norwegian macrolanguage, as recorded by
+`canonical_aliases_and_scripts`. See the Foundation/Locale memo for the observed
+identifier and script forms.
