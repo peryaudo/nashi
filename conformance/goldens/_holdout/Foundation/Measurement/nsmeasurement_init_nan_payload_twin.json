@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_init_nan_payload_twin",
+  "records": [
+    {
+      "key": "positive",
+      "kind": "value",
+      "value": "7ffc000000001234"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "fff800000000beef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ad5a521af55d8041c3a61cd8fb950489a053ef6ed4bc8b719906aca654ca8c2"
+}
