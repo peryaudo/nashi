@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_root_and_nested",
+  "records": [
+    {
+      "key": "rootIsPackage",
+      "kind": "value",
+      "value": ["inner", "sub.app"]
+    },
+    {
+      "key": "rootNoOption",
+      "kind": "value",
+      "value": ["inner", "sub.app", "sub.app/deep"]
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": ["pkg.app"]
+    },
+    {
+      "key": "nestedNoOption",
+      "kind": "value",
+      "value": ["pkg.app", "pkg.app/plain", "pkg.app/plain/deep", "pkg.app/top"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "164733fc257d3c13b0e5d1dfc6815bd5710da65fa105edf88c4f89162f4e0ea3"
+}
