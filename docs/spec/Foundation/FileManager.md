@@ -906,6 +906,15 @@ for U1–U44. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
+At `9949dba13`, the Nashi target judge exited with status 2 and reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
+probes and five direct resource lookup probes trapped at
+`URLResourceValues.isPackage`. The judge reported that it could not open
+the shared compile-failure record lock. Both TypeIndex entries matched
+`main` at `394d81563` in field order and values, and the target list
+contained `Foundation/FileManager` once. The sampled classifications in
+U20 and U27 still leave the system type declarations unresolved.
+
 The target judge at `b381c8cf8` exited with status 2 and reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. All 14 traps named
 `URLResourceValues.isPackage`, nine in URL enumeration and five in direct
