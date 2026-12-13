@@ -310,6 +310,8 @@ golden of that text; each is repaired under its id.
   area list are identical to that run. On the rerun from `41f8ed6e7`,
   `harness/long-run wait uuid-final` reported `state=exited` and `exit=killed`
   after printing the `tools/conform` invocation and before the judge issued a verdict.
+  The rerun from `b46d87bd0` (`uuid-verify`) also exited with `exit=killed` before
+  a judge verdict. All 47 linked public compile probes still match their golden source hashes.
   The checked-in `conformance/PASSING.txt`
   contains no UUID area entries, so the completed area run is the recorded target evidence.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
