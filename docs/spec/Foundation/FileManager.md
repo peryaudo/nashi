@@ -793,7 +793,7 @@ Change time across a creation-date read
   read 2026-12-13). Settled by: a paired oracle app build that compares a directory with the same
   novel extension with and without the declaration, which needs a change of the oracle host that
   this area's probes cannot make. As of 2026-12-13 the host's app bundle
-  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `13b4daa42`) writes a fixed
+  (`bundle` in `oracle/OracleHost/run.py`, on this branch and on `main` at `a2bb7a4e9`) writes a fixed
   `Info.plist` with neither `CFBundleDocumentTypes` nor an exported or imported type
   declaration. That change and the search for a type-declaration source above are the two
   open inputs for package classification.
