@@ -59304,7 +59304,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
       "area": "Foundation/NSUserActivity",
-      "compileProbe": "Foundation/TypeIndex/compile_NSUserActivity"
+      "compileProbe": "Foundation/NSUserActivity/compile_NSUserActivity"
     },
     {
       "name": "NSUserActivityDelegate",
@@ -59322,7 +59322,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitydelegate",
       "area": "Foundation/NSUserActivity",
-      "compileProbe": "Foundation/TypeIndex/compile_NSUserActivityDelegate"
+      "compileProbe": "Foundation/NSUserActivity/compile_NSUserActivityDelegate"
     },
     {
       "name": "ProcessInfo",
@@ -70620,7 +70620,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/init(activitytype:)",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_init_activityType"
     },
     {
       "name": "NSUserActivity.init()",
@@ -70646,7 +70647,8 @@
         "watchOS": "3.0"
       },
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/init()",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_init"
     },
     {
       "name": "NSUserActivity.delegate",
@@ -70663,7 +70665,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/delegate",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_delegate"
     },
     {
       "name": "NSUserActivity.activityType",
@@ -70680,7 +70683,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/activitytype",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_activityType"
     },
     {
       "name": "NSUserActivity.title",
@@ -70697,7 +70701,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/title",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_title"
     },
     {
       "name": "NSUserActivity.keywords",
@@ -70714,7 +70719,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/keywords",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_keywords"
     },
     {
       "name": "NSUserActivity.persistentIdentifier",
@@ -70730,7 +70736,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/persistentidentifier",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_persistentIdentifier"
     },
     {
       "name": "NSUserActivityPersistentIdentifier",
@@ -70747,7 +70754,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitypersistentidentifier",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_NSUserActivityPersistentIdentifier"
     },
     {
       "name": "NSUserActivity.isEligibleForHandoff",
@@ -70764,7 +70772,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforhandoff",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_isEligibleForHandoff"
     },
     {
       "name": "NSUserActivity.isEligibleForSearch",
@@ -70781,7 +70790,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforsearch",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_isEligibleForSearch"
     },
     {
       "name": "NSUserActivity.isEligibleForPublicIndexing",
@@ -70798,7 +70808,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforpublicindexing",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_isEligibleForPublicIndexing"
     },
     {
       "name": "NSUserActivity.isEligibleForPrediction",
@@ -70813,7 +70824,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/iseligibleforprediction",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_isEligibleForPrediction"
     },
     {
       "name": "NSUserActivity.expirationDate",
@@ -70830,7 +70842,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/expirationdate",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_expirationDate"
     },
     {
       "name": "NSUserActivity.targetContentIdentifier",
@@ -70847,7 +70860,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/targetcontentidentifier",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_targetContentIdentifier"
     },
     {
       "name": "NSUserActivity.webpageURL",
@@ -70864,7 +70878,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/webpageurl",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_webpageURL"
     },
     {
       "name": "NSUserActivity.referrerURL",
@@ -70881,7 +70896,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/referrerurl",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_referrerURL"
     },
     {
       "name": "NSUserActivityTypeBrowsingWeb",
@@ -70898,7 +70914,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitytypebrowsingweb",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_NSUserActivityTypeBrowsingWeb"
     },
     {
       "name": "NSUserActivity.userInfo",
@@ -70915,7 +70932,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/userinfo",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_userInfo"
     },
     {
       "name": "NSUserActivity.addUserInfoEntries(from:)",
@@ -70932,7 +70950,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/adduserinfoentries(from:)",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_addUserInfoEntries"
     },
     {
       "name": "NSUserActivity.requiredUserInfoKeys",
@@ -70949,7 +70968,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/requireduserinfokeys",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_requiredUserInfoKeys"
     },
     {
       "name": "NSUserActivity.becomeCurrent()",
@@ -70966,7 +70986,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/becomecurrent()",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_becomeCurrent"
     },
     {
       "name": "NSUserActivity.resignCurrent()",
@@ -70983,7 +71004,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/resigncurrent()",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_resignCurrent"
     },
     {
       "name": "NSUserActivity.invalidate()",
@@ -71000,7 +71022,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/invalidate()",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_invalidate"
     },
     {
       "name": "NSUserActivity.needsSave",
@@ -71017,7 +71040,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/needssave",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_needsSave"
     },
     {
       "name": "NSUserActivity.supportsContinuationStreams",
@@ -71034,7 +71058,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity/supportscontinuationstreams",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_supportsContinuationStreams"
     },
     {
       "name": "NSUserActivityDelegate.userActivityWillSave(_:)",
@@ -71051,7 +71076,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitydelegate/useractivitywillsave(_:)",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_delegate_userActivityWillSave"
     },
     {
       "name": "NSUserActivityDelegate.userActivityWasContinued(_:)",
@@ -71068,7 +71094,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitydelegate/useractivitywascontinued(_:)",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_delegate_userActivityWasContinued"
     },
     {
       "name": "NSUserActivityDelegate.userActivity(_:didReceive:outputStream:)",
@@ -71085,7 +71112,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivitydelegate/useractivity(_:didreceive:outputstream:)",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_delegate_userActivity_didReceive"
     },
     {
       "name": "NSUserActivity:CVarArg",
@@ -71102,7 +71130,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_CVarArg"
     },
     {
       "name": "NSUserActivity:CustomDebugStringConvertible",
@@ -71119,7 +71148,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_CustomDebugStringConvertible"
     },
     {
       "name": "NSUserActivity:CustomStringConvertible",
@@ -71136,7 +71166,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_CustomStringConvertible"
     },
     {
       "name": "NSUserActivity:Equatable",
@@ -71153,7 +71184,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_Equatable"
     },
     {
       "name": "NSUserActivity:Hashable",
@@ -71170,7 +71202,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_Hashable"
     },
     {
       "name": "NSUserActivity:NSObjectProtocol",
@@ -71187,7 +71220,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuseractivity",
-      "area": "Foundation/NSUserActivity"
+      "area": "Foundation/NSUserActivity",
+      "compileProbe": "Foundation/NSUserActivity/compile_conforms_NSObjectProtocol"
     }
   ]
 }

@@ -64,8 +64,8 @@ No Apple open-source repository holds `NSUserActivity`; nothing in this memo res
 ### The declarations
 
 36 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSUserActivity"`: the class
-and the protocol (moved here from `Foundation/TypeIndex`, as ADR-0131 Decision 1 asks; they keep
-the compile probes of TypeIndex until the probe author names this area's), 23 members of the class
+and the protocol (moved here from `Foundation/TypeIndex`, as ADR-0131 Decision 1 asks; their
+compile probes are now this area's, and those of TypeIndex stay in place), 23 members of the class
 and the two top-level names, the three optional requirements of the protocol, and the six
 conformances [UA] lists that the class has through `NSObject` (`CVarArg`,
 `CustomDebugStringConvertible`, `CustomStringConvertible`, `Equatable`, `Hashable`,
@@ -318,5 +318,18 @@ None yet. Every item above stays open until a cited golden records its answer.
 
 ## Probes
 
-None yet; the probe author writes them under `conformance/probes/Foundation/NSUserActivity/` from
-the items above.
+Public probes are under `conformance/probes/Foundation/NSUserActivity/`; holdout probes, under
+`conformance/holdout/Foundation/NSUserActivity/`, take behaviors of the public set with other
+inputs.
+
+- `compile_*`: one compile probe per entry of the area in `api-docs/Foundation.json`.
+- The other public names start with the group letter and number of the item they answer: `c1_` to
+  `c4_`, `d0_`, `d1_`, `k1_` to `k4_`, `e1_` to `e4_`, `w1_` to `w4_`, `i1_` to `i7_`, `l1_` to
+  `l4_`, `g1_` to `g3_`, `s1_`; `s2_` covers the `NSObject` membership of the class.
+- Each URL scheme of U-W1 and U-W3, each input of U-I5 and each lifecycle sequence of U-L1 is a
+  probe of its own, so one that ends the process costs no other answer. `w1_*_no_scheme` and
+  `w3_*_no_scheme` add a URL without a scheme.
+- A wait for delegate calls spins the main run loop for 0.8 s, not the 1 s of U-G1, so that the
+  probe ends within one second.
+- No probe can trigger `userActivityWasContinued(_:)` or the stream method from the system; the
+  `d1_` probes call them through the `delegate` property.
