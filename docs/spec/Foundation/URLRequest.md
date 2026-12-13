@@ -496,12 +496,15 @@ The overlay's storage and forwarding details are historical implementation detai
   (`coding_coder_keyed_state_setter_mutable` and
   `coding_coder_keyed_state_setter_struct`).
 
-### Not probed
+- U54. `coding_coder_keyed_state_each_setter_mutable` and
+  `coding_coder_keyed_state_each_setter_struct` store a cleared marker and a
+  cleared bit 2, decode a fresh request for each entry, change one property and
+  record both fields on re-encoding. The entries are no change, each settable
+  property of the request and the two header methods. These probes ask which
+  changes other than the timeout setter in U53 set bit 2; this memo states no
+  answer until the oracle has recorded one.
 
-- The coding probes exercise the timeout setter on decoded state. Replaying
-  a cleared marker with bit 2 clear into a mutable request, setting only
-  another property such as `cachePolicy`, then re-encoding would show whether
-  that setter also sets bit 2.
+### Not probed
 
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
