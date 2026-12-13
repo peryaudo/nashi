@@ -924,6 +924,21 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   (`nsmeasurement_coder_round_trip`); a measurement of a plain `Unit` read with
   `[NSMeasurement.self]` only, and one of `UnitLength.feet` read the same way: throws (domain,
   code), nil or reads (`nsmeasurement_coder_classes`).
+- N6 `hash` with one shared meters unit, each pair recording `isEqual` and whether the hashes
+  match. Opposite signs for 1.5, 0.5 and `greatestFiniteMagnitude`, and the last against its
+  next value down and against zero (`nsmeasurement_hash_signs`); the smallest subnormal against
+  zero, its negation, its double and `leastNormalMagnitude`, and that against its negation
+  (`nsmeasurement_hash_subnormal`); each infinity and NaN against zero, `+infinity` against
+  `-infinity` and against NaN (`nsmeasurement_hash_nonfinite`).
+- U11 The U8 question for two more class clusters, a secure archive with
+  `archivedData(withRootObject:requiringSecureCoding:)` and the inherited
+  `supportsSecureCoding`: an `NSData` subclass that declares `init(coder:)`
+  (`secure_cluster_data_own_coder`), and an `NSNumber` subclass with its own `initWithCoder:`
+  (`secure_cluster_number_own_coder`). The latter is made with the Objective-C runtime, its
+  methods taken from another class, and records that its initializer differs from `NSNumber`'s;
+  a Swift subclass that declares `init(coder:)` would also have to declare `NSNumber`'s literal
+  initializers. It also gives its own `encodeWithCoder:` and value accessors, so it does not
+  rely on inherited primitives.
 
 #### P: the predefined units
 
@@ -987,10 +1002,8 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
 
 ### Not probed (unit members)
 
-- The finite `NSMeasurement` hash beyond the pairs in N5. The implementation hashes finite
-  magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
-  subnormal amounts, and the largest finite values would test whether those rules extend
-  across the finite range.
+- The `NSMeasurement` hash beyond the amounts of N5 and N6. The probes sample pairs of
+  amounts; they do not record a rule over the whole range of doubles.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
