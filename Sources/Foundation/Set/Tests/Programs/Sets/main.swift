@@ -77,6 +77,18 @@ final class OrderedLiteral: NSMutableOrderedSet {
     }
 }
 
+// NSOrderedSet.md D1, K10. Only the six primitives can see this storage.
+final class SeparateOrderedSet: NSMutableOrderedSet {
+    private let storage = NSMutableOrderedSet()
+
+    override var count: Int { storage.count }
+    override func object(at idx: Int) -> Any { storage.object(at: idx) }
+    override func index(of object: Any) -> Int { storage.index(of: object) }
+    override func insert(_ object: Any, at idx: Int) { storage.insert(object, at: idx) }
+    override func removeObject(at idx: Int) { storage.removeObject(at: idx) }
+    override func replaceObject(at idx: Int, with object: Any) { storage.replaceObject(at: idx, with: object) }
+}
+
 struct Point: Hashable {
     let x: Int
 }
@@ -110,6 +122,36 @@ if CommandLine.arguments.count > 1 {
 do {
     let ordered: OrderedLiteral = ["b", "a", "b"]
     check(strings(ordered.array) == ["b", "a"], "a subclass can initialize an ordered set with capacity")
+}
+
+do {
+    let ordered = SeparateOrderedSet()
+    ordered.add("c")
+    ordered.addObjects(from: ["a", "b", "c"])
+    let plain: NSOrderedSet = ["c", "a", "b"]
+    check(strings(ordered.array) == ["c", "a", "b"], "add and addObjects populate subclass storage")
+    check(ordered.firstObject as? String == "c" && ordered.lastObject as? String == "b", "subclass endpoints")
+    check(ordered.isEqual(to: plain) && plain.isEqual(to: ordered), "equality reads either operand through its primitives")
+    check(ordered.contains("a") && !ordered.contains("d"), "membership uses the subclass lookup")
+    check(strings(ordered.objectEnumerator().allObjects) == ["c", "a", "b"], "enumeration reads subclass storage")
+    check(ordered.index(ofObjectPassingTest: { value, _, _ in value as? String == "a" }) == 1, "search reads subclass storage")
+    check(ordered.description == plain.description, "description reads subclass storage")
+    check(strings(ordered.reversed.array) == ["b", "a", "c"], "reversal reads subclass storage")
+    let copy = ordered.copy() as! NSOrderedSet
+    ordered.exchangeObject(at: 0, withObjectAt: 2)
+    check(strings(ordered.array) == ["b", "a", "c"] && copy.isEqual(to: plain), "exchange edits only the subclass receiver")
+    ordered.sort(comparator: { ($0 as! NSString).compare($1 as! String) })
+    check(strings(ordered.array) == ["a", "b", "c"], "sort writes back through subclass primitives")
+    ordered[1] = "d"
+    check(strings(ordered.array) == ["a", "d", "c"], "the subscript uses subclass replacement")
+    ordered.union(plain)
+    check(strings(ordered.array) == ["a", "d", "c", "b"], "union inserts through subclass primitives")
+    ordered.minus(["a", "c"])
+    check(strings(ordered.array) == ["d", "b"], "minus removes nonadjacent subclass members")
+    ordered.intersect(plain)
+    check(strings(ordered.array) == ["b"], "intersection filters subclass storage")
+    ordered.removeAllObjects()
+    check(ordered.count == 0, "removeAllObjects clears subclass storage")
 }
 
 // A2, A3: the order of the members is that of the buckets of the table.
