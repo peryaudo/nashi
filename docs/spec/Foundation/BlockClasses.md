@@ -104,7 +104,7 @@ between a concrete block class and `NSBlock`.
 
 | Registered class | Immediate superclass | Name evidence | Chain evidence |
 |---|---|---|---|
-| `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | N1–N5 chain probes and `n8_chain_global_function` |
+| `__NSMallocBlock__` | `NSBlock` | `n1_name_nocapture`, `n2_name_capture`, `n3_name_copy_capture` | N1–N5 chain probes, `n8_chain_global_function`, and `n8_filescope_literal` |
 | `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` | `n9_stack_class_lookup` |
 | `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` | `n9_global_class_lookup` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` | `n9_nsblock_class_lookup` |
@@ -194,8 +194,9 @@ Blocks runtime storage symbol with the corresponding observed class name.
 Registration uses `NSBlock` as the immediate superclass for all three,
 following the superclass chains above. D4 and D6 identify the storage
 areas by their roles in construction and copying. The simulator records
-the heap name on Swift objects and confirms the stack and global names
-and ancestry by class lookup. The Linux BlockLiterals test below checks
+the heap name on Swift objects, including the file-scope Swift literal
+before copying in `n8_filescope_literal`. N9 confirms the registered stack
+and global names and ancestry by class lookup. The Linux BlockLiterals test below checks
 which registered classes the original Objective-C literals and their copies use.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
