@@ -74,11 +74,15 @@ conformances [UA] lists that the class has through `NSObject` (`CVarArg`,
 
 The implementation is in `Sources/Foundation/UserActivity/NSUserActivity.swift`.
 The conformances come from `NSObject`. The delegate is weak and its three Objective-C
-requirements are optional. The deprecated zero-argument initializer remains a declaration
-until the target has main-bundle metadata lookup. The public oracle probe
-`c3_info_types_absent` records the oracle app's configuration. On the Nashi target it
-requires `Bundle.main.object(forInfoDictionaryKey:)`, which is outside this area's API
-inventory and is unavailable on the target.
+requirements are optional. The deprecated zero-argument initializer remains an unimplemented
+declaration until the target has main-bundle metadata lookup.
+
+The public probe `c3_info_types_absent` does not build on the Nashi target: it calls
+`Bundle.main.object(forInfoDictionaryKey:)`, which belongs to the queued area
+`Foundation/Bundle`. It stays a `FAIL` outside `PASSING.txt` until that lookup exists; the
+area's other public probes build without it. It has a golden, so it is neither discarded nor
+rewritten to do without `Bundle` (PROMPT.md §2.3 item 3), and the key's absence, the
+precondition it records for `init()`, can only be read through the bundle.
 
 ### Not in this area
 
