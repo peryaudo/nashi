@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/format_locale_symbols_keyword_variants",
+  "records": [
+    {
+      "key": "es-ES-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-7654321|5432125|9876500E+03"]
+    },
+    {
+      "key": "it-IT-u-nu-arab",
+      "kind": "value",
+      "value": ["٬", "٫", "؜-٧٬٦٥٤٬٣٢١|٥٤٬٣٢١٫٢٥|٩٫٨٧٦٥٠٠اس؜+٠٣"]
+    },
+    {
+      "key": "ko-KR-u-nu-arabext",
+      "kind": "value",
+      "value": ["٬", "٫", "‎-‎۷٬۶۵۴٬۳۲۱|۵۴٬۳۲۱٫۲۵|۹٫۸۷۶۵۰۰×۱۰^‎+‎۰۳"]
+    },
+    {
+      "key": "pt-BR-u-nu-beng",
+      "kind": "value",
+      "value": [".", ",", "-৭.৬৫৪.৩২১|৫৪.৩২১,২৫|৯,৮৭৬৫০০E+০৩"]
+    },
+    {
+      "key": "en-GB-u-rg-atzzzz",
+      "kind": "value",
+      "value": [".", ",", "-7.654.321|54.321,25|9,876500E+03"]
+    },
+    {
+      "key": "es-MX-u-rg-chzzzz",
+      "kind": "value",
+      "value": ["’", ".", "-7’654’321|54’321.25|9.876500E+03"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56c01579ab64d01a8f90a5523e49ae6481db018053e996657567e76cc07f8e34"
+}

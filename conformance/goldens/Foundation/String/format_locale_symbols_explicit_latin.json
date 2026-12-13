@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/format_locale_symbols_explicit_latin",
+  "records": [
+    {
+      "key": "en-US-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-1234567|123455|1234500e+03"]
+    },
+    {
+      "key": "de-DE-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-1234567|123455|1234500e+03"]
+    },
+    {
+      "key": "fr-FR-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-1234567|123455|1234500e+03"]
+    },
+    {
+      "key": "de-CH-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-1234567|123455|1234500e+03"]
+    },
+    {
+      "key": "it-CH-u-nu-latn",
+      "kind": "value",
+      "value": ["nil", "nil", "-1234567|123455|1234500e+03"]
+    },
+    {
+      "key": "ar-EG-u-nu-latn",
+      "kind": "value",
+      "value": [",", ".", "‎-1,234,567|12,345.5|1.234500E‎+03"]
+    },
+    {
+      "key": "fa-IR-u-nu-latn",
+      "kind": "value",
+      "value": [",", ".", "‎−1,234,567|12,345.5|1.234500E‎+03"]
+    },
+    {
+      "key": "bn-BD-u-nu-latn",
+      "kind": "value",
+      "value": [",", ".", "-12,34,567|12,345.5|1.234500E+03"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b882228e14ed45ab24047c83abd05acaa5fcf5fa3973eefcef9c8e9458647f"
+}

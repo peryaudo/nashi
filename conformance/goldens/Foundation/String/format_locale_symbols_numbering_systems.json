@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/format_locale_symbols_numbering_systems",
+  "records": [
+    {
+      "key": "en-US-u-nu-arab",
+      "kind": "value",
+      "value": ["٬", "٫", "؜-١٬٢٣٤٬٥٦٧|١٢٬٣٤٥٫٥|١٫٢٣٤٥٠٠اس؜+٠٣"]
+    },
+    {
+      "key": "en-US-u-nu-arabext",
+      "kind": "value",
+      "value": ["٬", "٫", "‎-‎۱٬۲۳۴٬۵۶۷|۱۲٬۳۴۵٫۵|۱٫۲۳۴۵۰۰×۱۰^‎+‎۰۳"]
+    },
+    {
+      "key": "en-US-u-nu-deva",
+      "kind": "value",
+      "value": [",", ".", "-१,२३४,५६७|१२,३४५.५|१.२३४५००E+०३"]
+    },
+    {
+      "key": "en-US-u-nu-thai",
+      "kind": "value",
+      "value": [",", ".", "-๑,๒๓๔,๕๖๗|๑๒,๓๔๕.๕|๑.๒๓๔๕๐๐E+๐๓"]
+    },
+    {
+      "key": "de-DE-u-nu-arab",
+      "kind": "value",
+      "value": ["٬", "٫", "؜-١٬٢٣٤٬٥٦٧|١٢٬٣٤٥٫٥|١٫٢٣٤٥٠٠اس؜+٠٣"]
+    },
+    {
+      "key": "de-DE-u-nu-arabext",
+      "kind": "value",
+      "value": ["٬", "٫", "‎-‎۱٬۲۳۴٬۵۶۷|۱۲٬۳۴۵٫۵|۱٫۲۳۴۵۰۰×۱۰^‎+‎۰۳"]
+    },
+    {
+      "key": "de-DE-u-nu-deva",
+      "kind": "value",
+      "value": [".", ",", "-१.२३४.५६७|१२.३४५,५|१,२३४५००E+०३"]
+    },
+    {
+      "key": "de-DE-u-nu-thai",
+      "kind": "value",
+      "value": [".", ",", "-๑.๒๓๔.๕๖๗|๑๒.๓๔๕,๕|๑,๒๓๔๕๐๐E+๐๓"]
+    },
+    {
+      "key": "ja-JP-u-nu-arab",
+      "kind": "value",
+      "value": ["٬", "٫", "؜-١٬٢٣٤٬٥٦٧|١٢٬٣٤٥٫٥|١٫٢٣٤٥٠٠اس؜+٠٣"]
+    },
+    {
+      "key": "ja-JP-u-nu-hanidec",
+      "kind": "value",
+      "value": [",", ".", "-一,二三四,五六七|一二,三四五.五|一.二三四五〇〇E+〇三"]
+    },
+    {
+      "key": "fr-CH-u-nu-deva",
+      "kind": "value",
+      "value": ["’", ".", "-१’२३४’५६७|१२’३४५.५|१.२३४५००E+०३"]
+    },
+    {
+      "key": "ar-EG-u-nu-arabext",
+      "kind": "value",
+      "value": ["٬", "٫", "‎-‎۱٬۲۳۴٬۵۶۷|۱۲٬۳۴۵٫۵|۱٫۲۳۴۵۰۰×۱۰^‎+‎۰۳"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3605bd74ade05ac5484736adf1a017daab93c5e81936bbec25fc26f073cb2b9b"
+}

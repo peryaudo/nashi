@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/format_locale_symbols_region_override",
+  "records": [
+    {
+      "key": "de-DE-u-rg-chzzzz",
+      "kind": "value",
+      "value": ["’", ".", "-1’234’567|12’345.5|1.234500E+03"]
+    },
+    {
+      "key": "en-US-u-rg-dezzzz",
+      "kind": "value",
+      "value": [".", ",", "-1.234.567|12.345,5|1,234500E+03"]
+    },
+    {
+      "key": "de-CH-u-rg-frzzzz",
+      "kind": "value",
+      "value": [" ", ",", "-1 234 567|12 345,5|1,234500E+03"]
+    },
+    {
+      "key": "fr-CH-u-rg-frzzzz",
+      "kind": "value",
+      "value": [" ", ",", "-1 234 567|12 345,5|1,234500E+03"]
+    },
+    {
+      "key": "en-GB-u-rg-inzzzz",
+      "kind": "value",
+      "value": [",", ".", "-12,34,567|12,345.5|1.234500E+03"]
+    },
+    {
+      "key": "it-IT-u-rg-chzzzz",
+      "kind": "value",
+      "value": ["’", ".", "-1’234’567|12’345.5|1.234500E+03"]
+    },
+    {
+      "key": "en-US-u-rg-chzzzz",
+      "kind": "value",
+      "value": ["'", ".", "-1'234'567|12'345.5|1.234500E+03"]
+    },
+    {
+      "key": "ja-JP-u-rg-frzzzz",
+      "kind": "value",
+      "value": [" ", ",", "-1 234 567|12 345,5|1,234500E+03"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b891244f1d1a51c94b3090ae90e9015760e0b73e986b4ad34558e2616202f1e"
+}
