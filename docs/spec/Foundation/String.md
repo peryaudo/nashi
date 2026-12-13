@@ -810,6 +810,9 @@ and byte-count goldens in `3d03ed4e3`, the same command exited 0 and reported
 **938/938 PASS** on the Nashi target. With the two anchored regex folding
 probes and the search change in Y18, the same command exited 0 and reported
 **940/940 PASS** on the Nashi target.
+After the regex folding, locale and option probes in `44d7aee82` and the
+regex option handling change in `587343a7f`, the same command exited 0 and
+reported **950/950 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
