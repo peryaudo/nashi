@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r10_declared_unicode_1_1_utf_8",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bf44854eb1cfcfee456031bcd8f668c928b0c5abd40a9e0b73e662bfa4ca9f8"
+}

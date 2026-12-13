@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r10_declared_latin3",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "b"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03b59907cd3951671b6bbdb9b4f42615e3da77d588f4bc6bc1b52a7b6eb1660f"
+}

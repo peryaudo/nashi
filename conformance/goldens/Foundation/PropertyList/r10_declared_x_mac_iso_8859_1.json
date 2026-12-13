@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/PropertyList/r10_declared_x_mac_iso_8859_1",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "error_code",
+      "kind": "value",
+      "value": 3840
+    },
+    {
+      "key": "error_is_read_corrupt",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_is_read_unknown_version",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_read_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_stream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_is_write_invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_userinfo_keys",
+      "kind": "value",
+      "value": ["NSDebugDescription"]
+    },
+    {
+      "key": "error_debug_description",
+      "kind": "value",
+      "value": "Encountered unknown encoding (x-mac-iso-8859-1)"
+    },
+    {
+      "key": "error_localized_description",
+      "kind": "value",
+      "value": "The data couldn’t be read because it isn’t in the correct format."
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f226c3748f1cd8db8a88e7d669b4dcf2781592d24e93fd505074e9745e95baf4"
+}

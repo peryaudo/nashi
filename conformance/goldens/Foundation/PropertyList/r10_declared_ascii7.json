@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r10_declared_ascii7",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66022cbca037495f083cf174bade85f8b995aeea7b061226289bbebbadbd66ea"
+}

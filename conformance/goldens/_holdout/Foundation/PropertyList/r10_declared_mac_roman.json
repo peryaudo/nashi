@@ -1,5 +1,5 @@
 {
-  "probe": "Foundation/PropertyList/r10_declared_x_mac_roman",
+  "probe": "Foundation/PropertyList/r10_declared_mac_roman",
   "records": [
     {
       "key": "threw",
@@ -64,5 +64,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f8d73ba8c9c32337f73d85eb9029350ceb523ac59b6acc2cc1aab1edcc07454c"
+  "source_sha256": "67a64a4701504ef5dff552b3c1c654ddf156d4b4360744e46c33a767858e14ba"
 }

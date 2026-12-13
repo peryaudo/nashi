@@ -1,0 +1,25 @@
+{
+  "probe": "Foundation/PropertyList/r10_declared_cp819",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": {
+        "string": "a"
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "xml"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "147ed28fa454060b7c3696389210924930e21c24fa0b4448be252d871779bcd4"
+}
