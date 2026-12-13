@@ -31,8 +31,15 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     @objc(initWithCoder:)
     public required init?(coder: NSCoder) {
-        guard let symbol = coder.decodeObject(of: NSString.self, forKey: "NS.symbol") else { return nil }
-        storedSymbol = symbol as String
+        let symbol = coder.decodeObject(of: [NSString.self, NSNumber.self], forKey: "NS.symbol")
+        switch symbol {
+        case let string as NSString:
+            storedSymbol = string as String
+        case let number as NSNumber:
+            storedSymbol = number.stringValue
+        default:
+            return nil
+        }
         super.init()
     }
 

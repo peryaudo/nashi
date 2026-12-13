@@ -459,7 +459,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-The target judge reported 301/301 public probes passing. Every member and operator of `Measurement` has
+The target judge reported 303/303 public probes passing. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -1175,14 +1175,17 @@ A process that ends gets no golden (PROMPT.md §7.2):
 
 ### Unit archives without a string symbol
 
-Unspecified: what reading a unit archive gives when `NS.symbol` is missing, and when it holds a
-value that is not a string. `unit_coder_missing_symbol` and `unit_coder_number_symbol` (an
-`NSNumber`) ask this. Each archives a custom root under the class name `NSUnitLength` with a
-linear `NS.converter` and integer `NS.specifier`, reads it with secure coding through
-`unarchivedObject(ofClasses:from:)`, and records either whether the result is nil and a unit, or
-the error's domain and code. A string-symbol control read in the same probe shows that the forged
-archive is otherwise readable. The holdout repeats both with other unit classes and values. No
-golden is recorded yet.
+The secure unarchiver returns a non-nil `UnitLength` for both probes' string controls.
+With `NS.symbol` omitted, it throws `NSCocoaErrorDomain` 4865
+(`unit_coder_missing_symbol`). With an `NSNumber` containing 7 as `NS.symbol`,
+it returns a non-nil `UnitLength` (`unit_coder_number_symbol`). The fixtures write
+a custom root under the class name `NSUnitLength` with a linear converter and
+an integer specifier.
+
+Not probed: the returned unit's `symbol` and the type and value of the symbol field
+when archived again. Read `symbol` and re-archive units decoded from integer 7
+and fractional −2.5 symbol fields to settle this. Nashi uses the number's
+`stringValue` for the unit's Swift string property.
 
 ## Ended the process
 
