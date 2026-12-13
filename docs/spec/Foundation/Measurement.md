@@ -655,9 +655,10 @@ Conformances
   converter's has `NS.coefficient` and `NS.constant` (reals); the class chains are
   `NSMeasurement, NSObject`, `NSUnitLength, NSDimension, NSUnit, NSObject` and
   `NSUnitConverterLinear, NSUnitConverter, NSObject`. For 7.5 g (`y10_archive_measurement_mass`)
-  `NS.specifier` is 1536.0, the class `NSUnitMass`. `encode(with:)` of an `NSMeasurement` sends
-  exactly two calls: the double under `NS.value`, then the unit object under `NS.unit`
-  (`y10a_calls_measurement`).
+  the golden records the numeric specifier value 1536 and the class `NSUnitMass`. The
+  golden reports the value without the binary plist scalar type.
+  `encode(with:)` of an `NSMeasurement` sends exactly two calls: the double under
+  `NS.value`, then the unit object under `NS.unit` (`y10a_calls_measurement`).
 - An archived `NSMeasurement` of 2.5 m decodes with `ofClasses: [NSMeasurement, UnitLength]` to
   2.5 and symbol `m` with a unit that is not `===` `UnitLength.meters`, and also decodes with
   `ofClass: NSMeasurement.self` alone without throwing and not nil (`r10_measurement_classes`,
