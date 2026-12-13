@@ -38,7 +38,7 @@ run covers the baseline probes, the later collection and value coding probes
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies. Subsequent verification attempts
-ended before a verdict. The latest run, from the kept branch at `22b31b75d`,
+ended before a verdict. The latest run, from the kept branch at `3bed57348`,
 reported `state=exited` and `exit=killed` for
 `make conform FILTER=Foundation/NSCoding` after printing the judge command.
 It gave no probe count.
