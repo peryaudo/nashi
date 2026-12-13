@@ -398,6 +398,10 @@ The overlay's storage and forwarding details are historical implementation detai
   for the public dictionary, the outer archive dictionary and the decoded header payload
   in both coding modes. The public and outer dictionaries hold the five values joined
   by commas. The payload holds that same string as a single array element.
+- U43. `coding_archive_header_case_add_sixteen` appends to one field with each of the
+  sixteen casings of `X-Key` in turn. After each of the sixth to sixteenth appends it
+  records the names and values in the public dictionary, the outer archive dictionary
+  and the decoded header payload in both coding modes. Its golden holds the result.
 
 ### Not probed
 
@@ -411,5 +415,3 @@ The overlay's storage and forwarding details are historical implementation detai
   content (U37), the binary layout (U38) and decoding reconstructed fixtures
   (U40). They do not establish that either system accepts the other's exact
   bytes.
-- No probe observes the public dictionary and both archive dictionaries after six
-  successive appends to the same header using six different casings.
