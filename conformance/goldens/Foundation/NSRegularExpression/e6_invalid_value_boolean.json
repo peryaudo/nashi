@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_boolean",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 1 is invalid.\" UserInfo={NSInvalidValue=true}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 1 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "239e0be7c9a5a5db1724402d2b165f3aad8e44a5af24459bc797233f77de3463"
+}

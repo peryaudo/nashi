@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_large_unsigned",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 18446744073709551615 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 18446744073709551615 is invalid.\" UserInfo={NSInvalidValue=18446744073709551615}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 18446744073709551615 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd6b0b21e5d4907587a8863d35c5e2bae199c923251752083f245098c1da8af6"
+}

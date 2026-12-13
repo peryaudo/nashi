@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_nonfinite_value",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value -INF is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -INF is invalid.\" UserInfo={NSInvalidValue=-infinity}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value -INF is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c00c3ffa05fa56e6572d4b1aa66231c473f24bef29ff429a30a1e2c88fe25949"
+}

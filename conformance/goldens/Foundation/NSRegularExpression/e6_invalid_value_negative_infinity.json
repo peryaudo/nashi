@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_negative_infinity",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value -INF is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -INF is invalid.\" UserInfo={NSInvalidValue=-infinity}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value -INF is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4812ab0048bf06fe8f300c61951ca530e07ea80621fb146fb07a17f35c7e1fc"
+}

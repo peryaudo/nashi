@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_invalid_value_nan",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value NaN is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value NaN is invalid.\" UserInfo={NSInvalidValue=nan}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value NaN is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a36dad7942fda8c131e251ca5ea8c9cf4adbe07d214e8a88f24146dd91e0765"
+}

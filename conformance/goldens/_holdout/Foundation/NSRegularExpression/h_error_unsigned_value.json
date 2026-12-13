@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_error_unsigned_value",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 9223372036854775809 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 9223372036854775809 is invalid.\" UserInfo={NSInvalidValue=9223372036854775809}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 9223372036854775809 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71f6d91982484240fc94964decabcef19880652a961d3ffaf688e7d83899391"
+}
