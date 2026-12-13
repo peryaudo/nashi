@@ -179,8 +179,12 @@ open class UnitConverter: NSObject {
     }
 }
 
+// The oracle compiler rejects Sendable for the converter hierarchy (Measurement memo, Conformances).
+@available(*, unavailable)
+extension UnitConverter: @unchecked Sendable {}
+
 @objc(NSUnitConverterLinear)
-open class UnitConverterLinear: UnitConverter, NSSecureCoding, @unchecked Sendable {
+open class UnitConverterLinear: UnitConverter, NSSecureCoding {
     private let storedCoefficient: Double
     private let storedConstant: Double
 
