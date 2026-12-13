@@ -52,6 +52,9 @@ At `6be3b9d7c`, the retry again printed
 `tools/conform --filter Foundation/NSCoding` and reported `exit=killed`
 without a probe count. At `b49418496`, the retry printed the same command
 and reported `state=exited` and `exit=killed` without a probe count.
+The target judge retry at `d32a9bbf3` also printed
+`tools/conform --filter Foundation/NSCoding` and reported `state=exited`
+and `exit=killed` without a probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
