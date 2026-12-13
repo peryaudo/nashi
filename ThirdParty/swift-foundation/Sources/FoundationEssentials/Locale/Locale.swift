@@ -887,7 +887,9 @@ public struct Locale : Hashable, Equatable, Sendable {
     private static func normalizeIdentifierCase(_ identifier: String, languageForm: Bool) -> String {
         let suffixStart = identifier.firstIndex(where: { $0 == "@" || $0 == "." }) ?? identifier.endIndex
         let base = identifier[..<suffixStart]
-        var result = ""
+        var language = ""
+        var languageOverride: String?
+        var subtags = ""
         var start = base.startIndex
         var separator: Character?
         var hasScript = false
@@ -910,24 +912,40 @@ public struct Locale : Hashable, Equatable, Sendable {
                         ? _localeHasDefaultScript(String(base[..<end]))
                         : _localeHasDefaultScript(String(base))
                     if separator != "_" || end == base.endIndex || base[end] != "_" || !defaultScript {
-                        result += "-" + script._normalizedIdentifier
+                        subtags += "-" + script._normalizedIdentifier
                     }
                     hasScript = true
                 } else if !hasRegion && isRegion {
-                    result.append(delimiter)
-                    result += subtag.uppercased()
+                    let region = subtag.uppercased()
+                    if language == "sh", region == "RS" {
+                        languageOverride = "sr"
+                    }
+                    if languageForm, language == "cmn", region == "TW", !hasScript {
+                        subtags += "-Hant"
+                    } else {
+                        subtags.append(delimiter)
+                        subtags += region
+                    }
                     hasRegion = true
                 } else if separator == "_" && (hasRegion || subtag.isEmpty) {
                     if !languageForm || subtag.utf8.count >= 4 {
-                        result.append(delimiter)
-                        result += subtag.uppercased()
+                        subtags.append(delimiter)
+                        subtags += subtag.uppercased()
                     }
                 } else {
-                    result += "-"
-                    result += subtag.lowercased()
+                    subtags += "-"
+                    subtags += subtag.lowercased()
                 }
             } else {
-                result += _localeCanonicalLanguageSubtag(String(subtag).lowercased())
+                language = subtag.lowercased()
+                switch language {
+                case "sh", "mo":
+                    languageOverride = language
+                case "cmn":
+                    languageOverride = "zh"
+                default:
+                    break
+                }
             }
 
             guard end < base.endIndex else { break }
@@ -935,7 +953,7 @@ public struct Locale : Hashable, Equatable, Sendable {
             start = base.index(after: end)
         }
 
-        return result + identifier[suffixStart...]
+        return (languageOverride ?? _localeCanonicalLanguageSubtag(language)) + subtags + identifier[suffixStart...]
     }
 #endif
 

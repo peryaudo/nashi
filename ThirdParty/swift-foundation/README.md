@@ -849,3 +849,10 @@ Resolve legacy language subtags with the ICU data in
 conversion also prefers Bokmål for the Norwegian macrolanguage, as recorded by
 `canonical_aliases_and_scripts`. See the Foundation/Locale memo for the observed
 identifier and script forms.
+
+### `locale-legacy-regional-language-aliases`
+
+Apply the legacy Serbian, Moldavian, and Mandarin language alias behavior
+observed by `canonical_script_adding_aliases` (Foundation/Locale memo, U30).
+
+File changed: `Sources/FoundationEssentials/Locale/Locale.swift`.

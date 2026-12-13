@@ -508,11 +508,15 @@ All probe names in this section are under `Foundation/Locale`.
   to Serbian without a script subtag. Both classes map `in` to `id`, `jw` to `jv`,
   and `tl` to `fil` for the recorded inputs. For `cmn_TW`, both return `zh_TW`
   from locale canonicalization and `zh-Hant` from language canonicalization.
+  The legacy canonicalizers therefore preserve the observed legacy language
+  codes where ICU would replace them, and apply the Serbian alias by region.
 - U31. `nslocale_language_identifier_separators` records `zh-HK` and `zh-TW`
   for traditional Chinese in either separator form, with a nil script code
   in the underscore form and `Hant` in the hyphen form. Both forms of simplified
   Chinese in Hong Kong yield `zh-Hans-HK` and `Hans`. Both forms of Uzbek in
-  Afghanistan yield `uz-Arab-AF` and `Arab`.
+  Afghanistan yield `uz-Arab-AF` and `Arab`. For Chinese, NSLocale uses the
+  explicitly supplied script when checking whether the region makes it
+  redundant in the language identifier.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
@@ -520,8 +524,10 @@ All probe names in this section are under `Foundation/Locale`.
 
 - The full set of legacy language and region aliases used by the canonicalizers.
   U30 distinguishes selected Apple and ICU behaviors. Identifiers with explicit
-  script subtags, other regions for `sh`, and other regions for `cmn` would help
-  distinguish a regional alias from suppression of a redundant component.
+  script subtags (such as `sh-Latn-RS`), other regions for `sh` (such as
+  `sh_ME`), and other regions for `cmn` (such as `cmn_CN` and `cmn_HK`)
+  would help distinguish a regional alias from suppression of a redundant
+  component.
 - Script elision for further languages whose inferred script varies by region.
   Inputs such as `pa_Arab_PK` and `pa-Arab-PK` would distinguish elision based
   on the language default from elision based on the region.

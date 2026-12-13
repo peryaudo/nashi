@@ -123,6 +123,9 @@ extension NSLocale {
         guard components.region != nil else { return components }
         // Chinese also uses the region to determine whether the script is redundant.
         if components.languageCode == Locale.LanguageCode("zh") {
+            if components.script == nil {
+                components.script = Locale.Language.Components(identifier: identifierForLanguageComponents).script
+            }
             return components.omittingDefaultScript
         }
         var languageOnly = components
