@@ -16,8 +16,8 @@ extension UUID: ReferenceConvertible {
         NSUUID(value: self)
     }
 
-    public static func _forceBridgeFromObjectiveC(_ x: NSUUID, result: inout UUID?) {
-        result = x.bridgedValue
+    public static func _forceBridgeFromObjectiveC(_ source: NSUUID, result: inout UUID?) {
+        _ = _conditionallyBridgeFromObjectiveC(source, result: &result)
     }
 
     public static func _conditionallyBridgeFromObjectiveC(_ input: NSUUID, result: inout UUID?) -> Bool {

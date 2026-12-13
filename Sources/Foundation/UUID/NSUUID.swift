@@ -77,6 +77,7 @@ open class NSUUID: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return ComparisonResult(rawValue: (descending ? 1 : 0) - (ascending ? 1 : 0))!
     }
 
+    /// True in `ns_supportsSecureCoding` (docs/spec/Foundation/UUID.md, C1).
     open class var supportsSecureCoding: Bool { true }
 
     @objc(initWithCoder:)
