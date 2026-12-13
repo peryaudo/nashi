@@ -124,9 +124,20 @@ so the `compile_member_*` goldens do not show that a lone Foundation-only file f
 - `observable_object_nsobject_subclass` records `[0]` from the change callback when an
   `NSObject` subclass sets its published property from `0` to `1`.
 
+## U5 in a module without import Combine
+
+The area `Foundation/CombineMemberLookup` asks U5 apart from this area: every probe file in it,
+public and holdout, imports only `Foundation` and `ProbeKit`, and the oracle builds the probes of
+an area it is asked for as their own module. `sink` records the values received, `assign_to` the
+mirrored property before and after a set, and `map` the reflected type of the result. A golden
+there shows that the member resolves in that module; a build diagnostic naming the member shows
+that it does not. The `compile_member_*` goldens of this area answer neither.
+
+The module is not free of other imports altogether: it also holds the oracle host's own files,
+which import `Foundation`, `ProbeKit` and `UIKit` (`oracle/OracleHost/Sources`), none of them
+`Combine` by name.
+
 ## Not probed
 
-- U5 in an isolated module. Compile a single file importing only Foundation, with an
-  `ObservableObject` model declaring two `@Published` properties and calling `sink`,
-  `assign(to:)`, and `map` on a projected value. This would establish which extension
-  members resolve when no other file in the module imports Combine.
+- A single file built with no other file at all. The host's files named above are always part of
+  the module.
