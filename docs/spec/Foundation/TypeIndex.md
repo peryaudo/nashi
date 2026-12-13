@@ -75,28 +75,30 @@ letters and digits becomes `_`, with none at the ends. Examples:
   no other module. Possible answers: the probe builds and prints its line; the compiler reports
   the name as not in scope; the name resolves only with another import. U1 matters most for the
   type aliases `Published` and `ObservableObject` (declared on Foundation's pages as aliases of
-  Combine's types) and for `CFBridgingRetain(_:)`. The golden's output line or its compiler
-  diagnostic tells these answers apart.
+  Combine's types) and for `CFBridgingRetain(_:)`. Only a build and the golden's output line
+  are observed (the oracle records no compiler diagnostic): a probe that builds shows the name
+  resolves; for a name whose probe does not build, the three answers stay unsettled.
 - U2. For the seven names that are deprecated on iOS (among them `NSArchiver`, `NSUnarchiver`,
   `NSRealMemoryAvailable()` and `NSLinguisticTagger`), whether writing the name is a warning or
-  an error in the oracle's Swift language mode. If the probe builds, it is a warning. A
-  compile-error diagnostic in the golden means an error.
+  an error in the oracle's Swift language mode. If the probe builds, it is a warning. For a name
+  whose probe does not build, the oracle records no diagnostic, so warning versus error versus
+  not-in-scope stays unsettled.
 - U3. Whether the declaration that a page shows is the one the compiler accepts for the probe's
   use. Examples: the generic parameters of `Decimal.ParseStrategy`, and the tuple arity of
   `uuid_t` and `uuid_string_t`. The probe's build answers this for the use that it writes and
   for nothing more.
 - U4. For entries whose page gives a deprecation version above the oracle's iOS version
   (`NSLinguisticTagger`, `NetService`, `NetServiceBrowser` at 27.3, `NSBundleResourceRequest`
-  at 27.0), whether the oracle's compiler gives any deprecation diagnostic. If none is recorded,
-  the name was not deprecated on that release.
+  at 27.0), whether the oracle's compiler gives any deprecation diagnostic. The oracle records no
+  diagnostic, so this stays unsettled; a build that succeeds says nothing about it.
 
 ## Not probed
 
 - Six names have no compile probe that builds the name: `NSArchiver`, `NSUnarchiver` and
-  `NSRealMemoryAvailable()` (unavailable to iOS code in the oracle's SDK), and `ProgressManager`,
+  `NSRealMemoryAvailable()` (their probes that write the name did not build in the oracle's SDK; the cause is not recorded), and `ProgressManager`,
   `ProgressReporter` and `Subprogress` (iOS 27.0 names, above the oracle's iOS version, U4). Their
   `compileProbe` in `api-docs` is null. The oracle records no compiler diagnostic in a golden, so
-  U1 and U2 are settled for these six only by that build failure. Each has a public probe of the
+  U1, U2 and U4 stay unsettled for these six. Each has a public probe of the
   same file name that records something else, and the goldens are recorded:
   `compile_NSArchiver` and `compile_NSUnarchiver` (`NSClassFromString`, key `present`) record
   true: both classes exist at runtime. `compile_NSRealMemoryAvailable` (`dlsym`, key
@@ -106,14 +108,6 @@ letters and digits becomes `_`, with none at the ends. Examples:
   runtime version, not Foundation behavior of these names, and change when the oracle's runtime
   moves. `compile_ProgressReporter_previous` (key `previousMajorReached`, `#available(iOS 26.0,
   macOS 26.0, *)`) asks the same one major lower.
-- `NSSwapLittleLongLongToHost(_:)` (function; iOS 2.0)
-- `NSSwapLittleLongToHost(_:)` (function; iOS 2.0)
-- `NSSwapLittleShortToHost(_:)` (function; iOS 2.0)
-- `NSSwapLong(_:)` (function; iOS 2.0)
-- `NSSwapLongLong(_:)` (function; iOS 2.0)
-- `NSSwappedDouble` (struct; iOS 2.0)
-- `NSSwappedFloat` (struct; iOS 2.0)
-- `NSSwapShort(_:)` (function; iOS 2.0)
 
 ## Printed type names
 
@@ -127,15 +121,16 @@ Public probes (`compile_<Name>_name`, key `name`), by category: bridged classes 
 `FileManager`, `Progress`, `ByteCountFormatter`, `DateComponentsFormatter`; classes whose Swift
 name has the NS prefix `NSExpression`, `NSOrderedSet`; bridged structures `Locale`, `IndexPath`,
 `DateInterval`, `Decimal`, `AttributedString`; `Dimension` subclass `UnitLength`; imported NS
-enumerations `NSGrammaticalCase`, `NSKeyValueSetMutationKind`; Swift-only enumeration
-`FormatStyleCapitalizationContext`; Swift-only error structure `CocoaError`; nested types
+enumerations `NSGrammaticalCase`, `NSKeyValueSetMutationKind`; an imported typed-string
+structure `NSKeyValueChangeKey`; Swift-only enumerations `SortOrder`, `InflectionConcept`; a
+Swift-only structure `FormatStyleCapitalizationContext`; Swift-only error structure `CocoaError`; nested types
 `Decimal.FormatStyle` and `Date.FormatStyle`. Their goldens are written by the oracle. The claim is
-limited to these 19 recorded names (every category the holdout also samples has a public entry);
+limited to these 22 recorded names (each category the holdout samples has a public entry: imported typed-string structure, Swift-only enumeration, and the others above);
 the rest of the domain is not recorded, and the memo states no rule for it beyond what these show.
 
 ## Probe files
 
-- Public: 288 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
-  `compiled` = true, one per entry with an iOS version; 19 record a printed type name, 7 record
+- Public: 291 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 22 record a printed type name, 7 record
   runtime presence or version reached.
 - Holdout: files under the protected holdout path.
