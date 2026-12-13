@@ -814,3 +814,11 @@ memo, U2 and U3.
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`,
 `Sources/FoundationEssentials/Locale/Locale+Language.swift`, and
 `Sources/FoundationInternationalization/Locale/Locale+Components_ICU.swift`.
+
+### `locale-system-languages`
+
+Use the full ordered product-localization list recorded on the pinned oracle.
+Construct language components from its maximal identifiers and use the existing
+ICU operations for identifier conversion (Foundation/Locale memo, U6).
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale+Language.swift`.

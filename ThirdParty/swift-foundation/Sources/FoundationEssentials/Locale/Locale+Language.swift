@@ -105,8 +105,20 @@ extension Locale {
             }
         }()
 #else
-        // TODO: Read language list for other platforms
-        private static let _systemLanguages: [Language] = []
+        // Product localizations in oracle order (Foundation/Locale memo, U6).
+        private static let _systemLanguages: [Language] = [
+            "en-Latn-US", "en-Latn-GB", "en-Latn-AU", "en-Latn-IN", "zh-Hans-CN",
+            "zh-Hant-TW", "zh-Hant-HK", "ja-Jpan-JP", "es-Latn-ES", "es-Latn-US",
+            "es-Latn-419", "fr-Latn-FR", "fr-Latn-CA", "de-Latn-DE", "ru-Cyrl-RU",
+            "pt-Latn-BR", "pt-Latn-PT", "it-Latn-IT", "ko-Kore-KR", "tr-Latn-TR",
+            "nl-Latn-NL", "ar-Arab-EG", "th-Thai-TH", "sv-Latn-SE", "da-Latn-DK",
+            "vi-Latn-VN", "nb-Latn-NO", "pl-Latn-PL", "fi-Latn-FI", "id-Latn-ID",
+            "he-Hebr-IL", "el-Grek-GR", "ro-Latn-RO", "hu-Latn-HU", "cs-Latn-CZ",
+            "ca-Latn-ES", "sk-Latn-SK", "uk-Cyrl-UA", "hr-Latn-HR", "ms-Latn-MY",
+            "kk-Cyrl-KZ", "bg-Cyrl-BG", "sl-Latn-SI", "lt-Latn-LT", "bn-Beng-BD",
+            "gu-Gujr-IN", "hi-Deva-IN", "kn-Knda-IN", "ml-Mlym-IN", "mr-Deva-IN",
+            "or-Orya-IN", "pa-Guru-IN", "ta-Taml-IN", "te-Telu-IN", "ur-Aran-PK",
+        ].map { Language(components: Components(identifier: $0)) }
 #endif
         
 

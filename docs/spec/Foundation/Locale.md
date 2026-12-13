@@ -395,6 +395,8 @@ All probe names in this section are under `Foundation/Locale`.
   an empty system identifier, and `["en"]` for the preferred languages and locale identifiers.
   It records 55 system languages and the first five maximal identifiers in order:
   `en-Latn-US`, `en-Latn-GB`, `en-Latn-AU`, `en-Latn-IN`, and `zh-Hans-CN`.
+  `system_languages_full` records all 55 maximal and minimal identifiers in order.
+  The target uses the full maximal sequence to construct the supported languages.
 - U9, U10. `nslocale_properties_match_locale` records `GB` for both country and region with
   `en_US@rg=gbzzzz`, with `en-US` for the language identifier. It records `zh-HK` as
   the language identifier of `zh-Hant-HK`, while the script code is `Hant`. The script
@@ -431,22 +433,17 @@ All probe names in this section are under `Foundation/Locale`.
   `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
   equality between `en_US` and the corresponding bridged value.
 
-- Complete lists: `available_identifiers_full` and `nslocale_available_identifiers_full` record
-  `Locale.availableIdentifiers` and `NSLocale.availableLocaleIdentifiers` whole, in returned order;
-  `system_languages_full` records the whole ordered `Locale.Language.systemLanguages` (maximal and
-  minimal identifiers) under the pinned locale. Their goldens, once the oracle writes them, are
-  the full oracle account; the older count and membership probes remain.
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
 
-- The complete identifier sets returned by `Locale.availableIdentifiers` and
-  `NSLocale.availableLocaleIdentifiers`. `nslocale_lists` records a count and inequality,
-  and `list_membership` records selected membership only. Record both complete sets sorted
-  for comparison.
-- The complete ordered languages returned by `Locale.Language.systemLanguages` on the
-  pinned host. `current_pinned_locale` records a count and the first five entries
-  only. Record the full sequence of language components.
+- The complete stable membership of `Locale.availableIdentifiers` and
+  `NSLocale.availableLocaleIdentifiers`. The full-list probes
+  `available_identifiers_full` and `nslocale_available_identifiers_full` recorded
+  returned order and were quarantined after three oracle runs disagreed.
+  Record both lists sorted, preserving duplicates. Sorting would distinguish
+  changes in membership or multiplicity from changes in order. The count and
+  array comparison in `nslocale_lists` do not identify the missing entries.
 - Legacy alias conversion outside the observed regions and redundant scripts in
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
@@ -488,6 +485,3 @@ whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference 
 - `NSLocale.LanguageDirection` aliases the target's `Locale.LanguageDirection`,
   so both names denote one type as [dir] states. The target uses a raw-value
   wrapper to preserve unnamed values as observed by `nslocale_language_direction_values`.
-
-The vendored non-framework implementation returns an empty `Language.systemLanguages`
-list. The complete oracle sequence is required to replace it.
