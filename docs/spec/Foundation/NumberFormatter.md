@@ -46,7 +46,7 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 
 ## Scope
 
-In this area, 132 entries of `api-docs/Foundation.json` with `"area":
+In this area, 135 entries of `api-docs/Foundation.json` with `"area":
 "Foundation/NumberFormatter"`:
 
 - the class and the ten conformances [NF] lists (`CVarArg`, `CustomDebugStringConvertible`,
@@ -57,9 +57,13 @@ In this area, 132 entries of `api-docs/Foundation.json` with `"area":
   `RoundingMode` (7 cases), each with `init(rawValue:)` and the six conformances its page lists
   (`BitwiseCopyable`, `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`,
   `SendableMetatype`);
-- `NSNumber` [N] and `NSDecimalNumber` [DN] as kind `class`, by type only
-  (`membersTranscribed: false`): they are the argument and result types of the conversion
-  methods, and their members belong to their own areas.
+- `NSNumber` [N] and `NSDecimalNumber` [DN] as argument and result types of the
+  conversion methods;
+- three members used by the behavior probes. `Formatter.string(for:)` [Fs] takes
+  nil, numbers and other objects. The probes use
+  [NSDecimalNumber.init(string:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/init(string:))
+  and [NSDecimalNumber.notANumber](https://developer.apple.com/documentation/foundation/nsdecimalnumber/notanumber)
+  to supply decimal inputs.
 
 Not in this area:
 
@@ -68,13 +72,12 @@ Not in this area:
   `attributedStringForNil`, `attributedStringForNotANumber`, and the case
   `Behavior.behavior10_0` [Beh]. They are not available on iOS, so they get no entry and no
   probe.
-- `Formatter` [F] and its members (`string(for:)`, `attributedString(for:withDefaultAttributes:)`,
+- `Formatter` [F] and its other members (`attributedString(for:withDefaultAttributes:)`,
   `editingString(for:)`, `getObjectValue(_:for:errorDescription:)`, the two
   `isPartialStringValid` methods, `init(coder:)`), and `Formatter.Context` [FC]: an area of
   their own. The class entry `Formatter` is written by the area that first needed it
-  (Foundation/DateFormatter). The probes here use `string(for:)` in three places as an input,
-  because [sym] gives `nilSymbol` no other way to show, and `Formatter.Context` cases as values
-  of `formattingContext`.
+  (Foundation/DateFormatter). The probes use `Formatter.Context` cases as values of
+  `formattingContext`.
 - `NSDecimalNumberHandler`, which [NF] lists only as the type of the macOS-only
   `roundingBehavior`.
 - The members of `NSObject` the conformances bring (`copy()`, `isEqual(_:)`, `hash`,
@@ -247,6 +250,9 @@ Style
 - The raw values, and what `init(rawValue:)` does with a value no case has:
   `style_raw_values`, `style_init_raw_value`, `style_init_raw_value_unknown`,
   `style_init_raw_value_assigned`, `style_hashable_set`.
+- Both `numberStyle_unnamed_raw_value` (Swift assignment after decimal)
+  and `style_unnamed_after_percent` (key-value coding after percent)
+  read back raw style 99 and format 1234.5 as "1,234.5" in en_US.
 
 Behavior
 - The behavior of a new formatter and of the class, and their raw values:
@@ -599,6 +605,9 @@ Conformances (no member pages under [NF])
   `ReferenceWritableKeyPath` of its type, which also checks that it is settable; an implicitly
   unwrapped property has the optional type there. A method is bound to a variable of its
   function type. `compile_minimumGroupingDigits` checks availability first.
+  The three additional members listed in Scope have no separate
+  compile probes. Their observations are in `string_for_*`, `nilSymbol_string_for_nil`,
+  `string_from_decimal_number` and `string_from_decimal_number_nan`.
 - Behavior probes: at least three per member (a normal case, a boundary, an interaction with
   another API). An enumeration case is exercised through the property that takes it: three
   probes per style, rounding mode, and pad position; the two behavior cases share the
@@ -899,11 +908,13 @@ for details beyond the observations above.
 
 ## Not probed on the target
 
-- To check the Swift setter after percent, assign an unnamed
-  `NumberFormatter.Style(rawValue:)` directly as in
-  `numberStyle_unnamed_raw_value`. The target uses decimal formatting.
-  `style_unnamed_after_percent` uses `setValue(_:forKey:)`, which is
-  outside the target's current NSObject API.
+- `style_unnamed_after_percent` needs `NSObject.setValue(_:forKey:)` to
+  compile on the target. The Foundation API inventory lists this method
+  only on NSMutableDictionary, NSArray and NSSet. No public probe records
+  the Swift setter after percent. To check it,
+  set `.percent`, assign `NumberFormatter.Style(rawValue: 99)!` to
+  `numberStyle` and record the raw value and the en_US text for 1234.5.
+  The target uses decimal formatting for unnamed styles.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
   the decimal result. Compare its string value with the input.
