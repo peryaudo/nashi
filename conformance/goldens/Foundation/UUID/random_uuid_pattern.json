@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/random_uuid_pattern",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": [8, 4, 4, 4, 12]
+    },
+    {
+      "key": "allowedCharacters",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26d90d929796c13de58aaf813d1131aaa3fc7c21c88bffed0857ca78c9bb94bd"
+}

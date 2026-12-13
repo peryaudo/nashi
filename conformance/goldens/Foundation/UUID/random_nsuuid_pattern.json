@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/UUID/random_nsuuid_pattern",
+  "records": [
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "groups",
+      "kind": "value",
+      "value": [8, 4, 4, 4, 12]
+    },
+    {
+      "key": "allowedCharacters",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f18bef507255c7313f722e94e6221985077471e345660f85901edd7da01e25f2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_random_using",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d9e19b19e257effae1a6d445d054ce2aa908c1746d410476ecf4076b2831787"
+}
