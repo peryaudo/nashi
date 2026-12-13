@@ -518,7 +518,7 @@ A trailing star denotes every public probe with that prefix.
 | U16 | Empty ranges make no calls. | `u16_empty_*` |
 | U17 | Whole range gives one call, empty ranges at and beyond the end none. Nonempty overrun ended the process as recorded below. | `u17_enumerate_*` |
 | U18 | Reverse visits lower locations in descending order and honors stop after one call. | `u18_reverse_*`, `e3_reverse_*` |
-| U19 | With the option the adjacent equal halves produce one call each for name and dictionary. On U12's input the default gives one for the name and three for dictionaries. | `u19_*` |
+| U19 | With the option both enumerations report a single (0, 4) range spanning the two equal halves. On U12's input the default gives one for the name and three for dictionaries. | `u19_*` |
 | U20 | Both enumerations clip to (2, 2). | `u20_cut_*` |
 | U21 | The next location after deletion is 0, after lengthening 4. Both walks make three calls. Deletion leaves cdef. | `u21_*` |
 | U22 | Equality holds across edit histories, mutability, equal mutable string values and equal integer and floating-point numbers. | `u22_*` |
@@ -545,6 +545,11 @@ A trailing star denotes every public probe with that prefix.
 
 ## Not probed
 
+- Give a subclass separate storage and have `attributes(at:effectiveRange:)` report
+  one unit at a time. Compare the two enumeration options, copies and equality
+  with a string whose equal adjacent attributes share a range. The target uses
+  `string` and the reported effective ranges for reads and the M1 primitives for
+  edits. The target program `AttributedStringPrimitives` exercises these cases.
 - Give adjacent runs distinct objects whose equality method reads the receiver's
   effective range during an edit. The target lets the read see the pre-edit runs.
   Try deleting each range during reverse enumeration through a second live

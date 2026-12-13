@@ -19,8 +19,9 @@ extension Attributes {
         return result
     }
 
-    func matches(_ other: Attributes) -> Bool {
-        count == other.count && allSatisfy { sameValue($0.value, other[$0.key]) }
+    func matches(_ other: Attributes, for name: NSString? = nil) -> Bool {
+        if let name { return sameValue(self[name], other[name]) }
+        return count == other.count && allSatisfy { sameValue($0.value, other[$0.key]) }
     }
 }
 
@@ -65,28 +66,10 @@ internal struct AttributeRuns {
         return low
     }
 
-    func lookup(at location: Int, expanding name: NSString? = nil, within limit: NSRange? = nil) -> (Attributes, NSRange) {
+    func lookup(at location: Int) -> (Attributes, NSRange) {
         if runs.isEmpty { return ([:], NSMakeRange(0, 0)) }
         let i = index(at: location)
-        let values = runs[i].values
-        var first = i, last = i
-        if let name, let limit {
-            let value = values[name]
-            while start(first) > limit.location && sameValue(runs[first - 1].values[name], value) {
-                first -= 1
-            }
-            while runs[last].end < NSMaxRange(limit) && sameValue(runs[last + 1].values[name], value) {
-                last += 1
-            }
-        }
-        let range = NSMakeRange(start(first), runs[last].end - start(first))
-        return (values, limit.map { NSIntersectionRange(range, $0) } ?? range)
-    }
-
-    func matches(_ other: AttributeRuns) -> Bool {
-        runs.count == other.runs.count && zip(runs, other.runs).allSatisfy {
-            $0.end == $1.end && $0.values.matches($1.values)
-        }
+        return (runs[i].values, NSMakeRange(start(i), runs[i].end - start(i)))
     }
 
     private mutating func append(length: Int, values: Attributes) {
@@ -99,17 +82,10 @@ internal struct AttributeRuns {
         }
     }
 
-    func slice(_ span: Range<Int>, changing: (Attributes) -> Attributes = { $0 }) -> AttributeRuns {
-        var result = AttributeRuns(length: 0, values: [:])
-        var offset = span.lowerBound
-        var i = index(at: offset)
-        while offset < span.upperBound {
-            let end = min(runs[i].end, span.upperBound)
-            result.append(length: end - offset, values: changing(runs[i].values))
-            offset = end
-            i += 1
+    init(copying source: NSAttributedString, in span: Range<Int>) {
+        source.forEachEffectiveRun(in: span) { values, part in
+            append(length: part.length, values: values)
         }
-        return result
     }
 
     // M2. Insertion inherits from the left if possible, otherwise from the right.

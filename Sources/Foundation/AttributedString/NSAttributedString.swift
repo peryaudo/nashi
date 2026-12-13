@@ -39,7 +39,8 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     }
 
     public convenience init(attributedString attrStr: NSAttributedString) {
-        self.init(units: attrStr.units, runs: attrStr.runs)
+        let characters = Array(attrStr.string.utf16)
+        self.init(units: characters, runs: AttributeRuns(copying: attrStr, in: characters.indices))
     }
 
     // docs/spec/Foundation/NSCoding.md D2.
@@ -54,35 +55,78 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     }
 
     open var string: String { String(decoding: units, as: UTF16.self) }
-    open var length: Int { units.count }
+    open var length: Int { string.utf16.count }
 
     internal func checked(_ range: NSRange) -> Range<Int> {
-        precondition(range.location >= 0 && range.location <= length &&
-                     range.length >= 0 && range.length <= length - range.location)
+        let count = length
+        precondition(range.location >= 0 && range.location <= count &&
+                     range.length >= 0 && range.length <= count - range.location)
         return range.location..<NSMaxRange(range)
     }
 
     open func attributedSubstring(from range: NSRange) -> NSAttributedString {
         let span = checked(range)
-        let characters = Array(units[span])
-        let part = runs.slice(span)
+        let characters = Array(string.utf16.dropFirst(span.lowerBound).prefix(span.count))
+        let part = AttributeRuns(copying: self, in: span)
         if self is NSMutableAttributedString {
             return NSMutableAttributedString(units: characters, runs: part)
         }
         return NSAttributedString(units: characters, runs: part)
     }
 
-    private func lookup(_ location: Int, _ name: NSString?, _ range: NSRangePointer?,
-                        limit: NSRange? = nil) -> Attributes {
-        if let limit { _ = checked(limit) }
-        precondition(location >= 0 && (location < length || (limit == nil && length == 0 && location == 0)))
-        let (values, effective) = runs.lookup(at: location, expanding: name, within: range == nil ? nil : limit)
+    open func attributes(at location: Int, effectiveRange range: NSRangePointer?) -> [Key: Any] {
+        precondition(location >= 0 && (location < units.count || (units.isEmpty && location == 0)))
+        let (values, effective) = runs.lookup(at: location)
         range?.pointee = effective
-        return values
+        return values.keyed
     }
 
-    open func attributes(at location: Int, effectiveRange range: NSRangePointer?) -> [Key: Any] {
-        lookup(location, nil, range).keyed
+    private func effectiveRun(at location: Int) -> (values: Attributes, range: NSRange) {
+        var range = NSMakeRange(0, 0)
+        let values = attributes(at: location, effectiveRange: &range)
+        return (Attributes(keys: values), range)
+    }
+
+    // Copies and attribute-only edits never shift the remaining text.
+    internal func forEachEffectiveRun(in span: Range<Int>, _ visit: (Attributes, NSRange) -> Void) {
+        var start = span.lowerBound
+        while start < span.upperBound {
+            let run = effectiveRun(at: start)
+            let end = min(NSMaxRange(run.range), span.upperBound)
+            visit(run.values, NSMakeRange(start, end - start))
+            start = end
+        }
+    }
+
+    // A2, L4. Even adjacent equal dictionaries may have separate effective ranges.
+    private func run(at location: Int, for name: NSString?, within limit: NSRange,
+                     longest: Bool) -> (Attributes, NSRange) {
+        let current = effectiveRun(at: location)
+        var start = current.range.location
+        var end = NSMaxRange(current.range)
+        if longest {
+            while start > limit.location {
+                let previous = effectiveRun(at: start - 1)
+                guard previous.values.matches(current.values, for: name) else { break }
+                start = previous.range.location
+            }
+            while end < NSMaxRange(limit) {
+                let next = effectiveRun(at: end)
+                guard next.values.matches(current.values, for: name) else { break }
+                end = NSMaxRange(next.range)
+            }
+        }
+        return (current.values, NSIntersectionRange(NSMakeRange(start, end - start), limit))
+    }
+
+    private func lookup(_ location: Int, _ name: NSString?, _ range: NSRangePointer?,
+                        limit: NSRange) -> Attributes {
+        _ = checked(limit)
+        precondition(location >= 0 && location < length)
+        guard let range else { return Attributes(keys: attributes(at: location, effectiveRange: nil)) }
+        let (values, effective) = run(at: location, for: name, within: limit, longest: true)
+        range.pointee = effective
+        return values
     }
 
     open func attributes(at location: Int, longestEffectiveRange range: NSRangePointer?,
@@ -92,7 +136,7 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
 
     open func attribute(_ attrName: Key, at location: Int, effectiveRange range: NSRangePointer?) -> Any? {
         let name = attrName.rawValue as NSString
-        return lookup(location, name, range)[name]
+        return Attributes(keys: attributes(at: location, effectiveRange: range))[name]
     }
 
     open func attribute(_ attrName: Key, at location: Int, longestEffectiveRange range: NSRangePointer?,
@@ -117,12 +161,12 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         guard range.length != 0 else { return }
         var remaining = checked(range)
         let backwards = options.contains(.reverse)
-        let expanding = options.contains(.longestEffectiveRangeNotRequired) ? nil : name
+        let longest = !options.contains(.longestEffectiveRangeNotRequired)
         var stop = ObjCBool(false)
         while !remaining.isEmpty {
             let index = backwards ? remaining.upperBound - 1 : remaining.lowerBound
             let limit = NSMakeRange(remaining.lowerBound, remaining.count)
-            let (values, part) = runs.lookup(at: index, expanding: expanding, within: limit)
+            let (values, part) = run(at: index, for: name, within: limit, longest: longest)
             let before = length
             block(values, part, &stop)
             if stop.boolValue { break }
@@ -137,7 +181,18 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
     }
 
     open func isEqual(to other: NSAttributedString) -> Bool {
-        self === other || (units == other.units && runs.matches(other.runs))
+        if self === other { return true }
+        let characters = string.utf16
+        guard characters.elementsEqual(other.string.utf16) else { return false }
+        let count = characters.count
+        var index = 0
+        while index < count {
+            let lhs = effectiveRun(at: index)
+            let rhs = other.effectiveRun(at: index)
+            guard lhs.values.matches(rhs.values) else { return false }
+            index = min(NSMaxRange(lhs.range), NSMaxRange(rhs.range))
+        }
+        return true
     }
 
     open override func isEqual(_ object: Any?) -> Bool {
@@ -145,7 +200,7 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
         return isEqual(to: other)
     }
 
-    open override var hash: Int { units.hashValue }
+    open override var hash: Int { Array(string.utf16).hashValue }
 
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any { self }
@@ -160,8 +215,9 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
 @_cdecl("_NashiAttributedStringDescription")
 internal func attributedStringDescription(_ text: NSAttributedString) -> NSString {
     var result = ""
-    text.enumerateAttributes(in: NSMakeRange(0, text.length)) { values, range, _ in
-        result += String(decoding: text.units[text.checked(range)], as: UTF16.self)
+    let characters = Array(text.string.utf16)
+    text.enumerateAttributes(in: NSMakeRange(0, characters.count)) { values, range, _ in
+        result += String(decoding: characters[range.location..<NSMaxRange(range)], as: UTF16.self)
         result += (values as NSDictionary).description
     }
     return result as NSString

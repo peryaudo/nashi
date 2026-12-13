@@ -33,20 +33,20 @@ open class NSMutableAttributedString: NSAttributedString {
         let span = checked(range)
         if span.isEmpty || attrs.isEmpty { return }
         let new = Attributes(keys: attrs)
-        let merged = runs.slice(span) { $0.merging(new) { _, value in value } }
-        runs = runs.replacing(span, with: merged)
+        changeAttributes(in: span) { $0.merge(new) { _, value in value } }
     }
 
     open func removeAttribute(_ name: Key, range: NSRange) {
-        let span = checked(range)
-        if span.isEmpty { return }
         let key = name.rawValue as NSString
-        let removed = runs.slice(span) { values in
-            var kept = values
-            kept.removeValue(forKey: key)
-            return kept
+        changeAttributes(in: checked(range)) { $0.removeValue(forKey: key) }
+    }
+
+    private func changeAttributes(in span: Range<Int>, _ change: (inout Attributes) -> Void) {
+        forEachEffectiveRun(in: span) { values, part in
+            var updated = values
+            change(&updated)
+            setAttributes(updated.keyed, range: part)
         }
-        runs = runs.replacing(span, with: removed)
     }
 
     open func deleteCharacters(in range: NSRange) {
@@ -98,12 +98,10 @@ private final class MutableText: NSMutableString {
     }
 
     override var length: Int { owner.length }
-    override func character(at index: Int) -> unichar { owner.units[index] }
+    override func character(at index: Int) -> unichar { (owner.string as NSString).character(at: index) }
 
     override func getCharacters(_ buffer: UnsafeMutablePointer<unichar>, range: NSRange) {
-        for (index, unit) in owner.units[owner.checked(range)].enumerated() {
-            buffer[index] = unit
-        }
+        (owner.string as NSString).getCharacters(buffer, range: range)
     }
 
     override func copy(with zone: NSZone? = nil) -> Any { owner.string as NSString }
