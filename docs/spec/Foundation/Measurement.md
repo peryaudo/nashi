@@ -526,7 +526,11 @@ check on an official simulator release would reopen the catalog decision.
 The 70th symbol has no positive compile probe by design: the form that states the
 requirement is the one the simulator refuses. A build that only passes by relaxing the
 diagnostic (such as a `@preconcurrency` import) would not show that the conformance
-exists, so no probe uses one.
+exists, so no probe uses one. No runtime probe can ask either: `Sendable` is a marker protocol,
+which an `is` or `as?` check cannot name
+([SE-0302](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md)).
+The coverage of 69 of the 70 symbols therefore stays, and `unitconverterlinear_sendable_overload`
+is what observes the 70th.
 
 The public probe `unitconverterlinear_sendable_overload` records overload selection.
 The three detached-task probes observe converter use through unchecked holders.
