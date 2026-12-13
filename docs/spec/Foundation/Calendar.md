@@ -572,13 +572,8 @@ Conformances of `Calendar` (no member pages)
   buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
   are probed at one instant in `component_isRepeatedDay_more_icu_calendars`: all answer false
   but `.iso8601`, which answers nil (as `.gregorian`).
-- Vietnamese leap months, dates before the astronomical zone change and dates outside [AICU]'s
-  tables: public probes `identifier_vietnamese_leap_scan_2025`, `..._leap_scan_1967`,
-  `..._scan_1800` and `..._scan_2200` record year, month, day, `isLeapMonth` and the
-  `date(from:)` round trip over 400 days each; `..._month_add_across_leap_2025`,
-  `..._month_add_across_leap_1967` and `..._month_add_from_leap_2025` record `date(byAdding: .month)`
-  from -14 to +14 across a leap month (the add and roll paths, and the ordinal month resolution),
-  and the month and day ranges. Goldens come from the oracle.
+- Vietnamese date construction without either an era or a year, such as
+  `DateComponents(month: 1, day: 1)`. The scans below supply a cycle year.
 - Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
   `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
   from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
@@ -761,6 +756,14 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
 - Answered (`identifier_vietnamese_date_from_components`): in era 78 at noon UTC, year 42,
   month 5, day 20 gives 771681600 seconds from the reference date and year 1, month 1, day 1
   gives -533736000 for both calendars.
+- Answered (`identifier_vietnamese_leap_scan_2025`, `identifier_vietnamese_leap_scan_1967`,
+  `identifier_vietnamese_scan_1800`, `identifier_vietnamese_scan_2200`): the goldens record
+  400 days of year, month, day and leap-month fields per scan. Reconstruction supplies
+  those fields and noon UTC with the era omitted. The first recorded offsets are 0,
+  +21912, +87677 and -65766 days, respectively, consistent with resolving the supplied
+  year in cycle 78. The target supplies that cycle in Foundation date construction
+  when the year is present and the era is absent. [AICU]'s `chnsecal.cpp` defaults
+  to cycle 1 in ICU field resolution.
 - Answered (`identifier_vietnamese_symbols`): Vietnamese and Chinese month and era arrays
   agree in en_US (`First Month` through `Twelfth Month`, `BC`, `AD`) and vi_VN (`tháng 1`
   through `tháng 12`, `TCN`, `SCN`).

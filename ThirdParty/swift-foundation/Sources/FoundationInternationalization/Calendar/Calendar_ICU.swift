@@ -1184,7 +1184,11 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
 
             var nanosecond = 0.0
 
-            if let value = components.era { ucal_set(ucalendar, UCAL_ERA, Int32(truncatingIfNeeded: value)) }
+            // The Vietnamese date construction scans resolve a year without an era in cycle 78.
+            let defaultEra = identifier == .vietnamese && components.year != nil ? 78 : nil
+            if let value = components.era ?? defaultEra {
+                ucal_set(ucalendar, UCAL_ERA, Int32(truncatingIfNeeded: value))
+            }
             if let value = components.year { ucal_set(ucalendar, UCAL_YEAR, Int32(truncatingIfNeeded: value)) }
             // quarter is unsupported
             if let value = components.weekOfYear { ucal_set(ucalendar, UCAL_WEEK_OF_YEAR, Int32(truncatingIfNeeded: value)) }
