@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_hex_octal",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a968f52019bb2796e33ec20d5bdd779865d363fb04b257f767af89a96bfac8c"
+}

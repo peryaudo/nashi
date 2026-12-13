@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u4_concurrent",
+  "records": [
+    {
+      "key": "returned_calls",
+      "kind": "value",
+      "value": 400
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1a8fc3ab606ce1a50391fdd614443eb67131d0a73ae7514164545d7c2bd2666"
+}

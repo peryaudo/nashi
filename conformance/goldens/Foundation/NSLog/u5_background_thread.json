@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u5_background_thread",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffa6312ff0c8cd7138dfedc5c6b9b2c8db182772eb536c8111ff5364f22b38a2"
+}

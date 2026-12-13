@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/h_logv_two",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closure_value",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ecab394320799c3abcad73ff1be63b28b594a68c64ec49542616b98267fc722"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u3_unused_argument",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "202a1fed2e50762f9f0332e8fcc3b4690f45f01c2fabe8a735f61b8ede732679"
+}

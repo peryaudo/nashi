@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_literal",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3276803d70c4f173b886796f00fbdaf2192a2f5053e64cc93f9dc74415d3f2"
+}

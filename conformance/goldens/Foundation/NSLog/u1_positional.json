@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_positional",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ee8a87cf080a9e9864db7f43eb5c7dd1924ca3d758c08333ec8f5620810c069"
+}

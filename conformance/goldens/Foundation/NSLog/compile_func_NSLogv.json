@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/compile_func_NSLogv",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9724e7e3a1a135979397ff4727ff87b7b644f8e0d91ddc7851ca519cdcecc57"
+}

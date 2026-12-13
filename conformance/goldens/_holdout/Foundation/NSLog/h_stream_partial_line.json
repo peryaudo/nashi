@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_stream_partial_line",
+  "records": [
+    {
+      "key": "bytes_after_log",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "710cab955cd0c0b416515505f70d2ae1e23826ce94d4a3b0d4604f0f4393fe60"
+}

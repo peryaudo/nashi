@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_plain",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cd8277b87989160ae7f1f2430ebb6abfe35bb2a69830638f743fea8cb9501e9"
+}

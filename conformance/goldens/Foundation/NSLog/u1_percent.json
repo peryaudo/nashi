@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_percent",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf41d1930e98026fdd1959cc5f8389cc3b7a271c2472b15cdfcef2f38c5d2c2f"
+}

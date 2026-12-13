@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_inner_newline",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34aae91909ead8b88f89df35105c01b69622df8448a72df42eb12a137f2c0a62"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_width_precision",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8dcd35ac881ec5b741fcdb76644ea4dc50ba09e5ad617dcadcbd527acb11446"
+}

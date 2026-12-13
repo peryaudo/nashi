@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_int_max",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c5554a92b62678a7db343efcca5680a43a70172c7592a84b870e56470211c9"
+}

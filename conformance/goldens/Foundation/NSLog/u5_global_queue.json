@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u5_global_queue",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20ebc0152b61ae96df5359846e5f02cbce98c112cf2cef8aa51ba6ca18650602"
+}

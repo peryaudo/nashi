@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u6_stream_not_flushed_logv",
+  "records": [
+    {
+      "key": "bytes_after_log",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes_after_flush",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db80ef8048832b3c5307b64b70e973c0df078f9e3ed802272d84d1f77f41509d"
+}

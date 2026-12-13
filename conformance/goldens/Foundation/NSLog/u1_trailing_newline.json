@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_trailing_newline",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb8493a8a1d35b7cd65ff88d9a702e6e113bf13a9fb0e58f25533f8bd2678f0f"
+}

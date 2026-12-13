@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_three_times",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f1adb69a5aca1fcc28067985de09500dd91002ac860d4ba34690c132e5ca151"
+}

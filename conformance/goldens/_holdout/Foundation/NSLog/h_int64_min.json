@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_int64_min",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749a61fd1946977cadad613b91f639b81b759fb1810e54f1af008820b27a49a5"
+}

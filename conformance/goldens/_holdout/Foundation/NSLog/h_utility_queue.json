@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_utility_queue",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6ba0a28d1330b7b54db2ae492a44721565b2daf41c13be39c9b70c86b5d1053"
+}

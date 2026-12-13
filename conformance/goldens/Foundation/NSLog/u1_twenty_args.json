@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_twenty_args",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fb854b7288d05aadaa22ba64faaa3daaddfa4451939ce4f1789a12af7e3ae60"
+}

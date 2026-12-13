@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_nsstring",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95240fb7f2645da53d9bdcff3588e4bf11bccd47bdeddba4852f2259f3ea9ec9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u3_twice",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc4ad02facabdf047ccd5f108b0098ab010da7dddceabb2306e15bda09edf849"
+}

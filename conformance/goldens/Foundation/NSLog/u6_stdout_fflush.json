@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u6_stdout_fflush",
+  "records": [
+    {
+      "key": "buffered",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fflush",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0f79c6a0a2c4605e546c2988083cc0b3339660f0094a62b653be8cdff159046"
+}

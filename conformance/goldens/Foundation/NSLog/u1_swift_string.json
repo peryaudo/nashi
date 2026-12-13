@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_swift_string",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5fac76bf97f039bf57f2c33b978b2e677329265cc51135b9ad714c7154683fc"
+}

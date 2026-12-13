@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u1_floats",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fd94d6ed8d13072686d18b064d673d401e9f5c9b5628ca0738092a16755b896"
+}

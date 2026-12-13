@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/u3_logv",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a3c9bb8f9adb6c94d6eedb3526932bb91641ac376bd669849bdd74331758e38"
+}

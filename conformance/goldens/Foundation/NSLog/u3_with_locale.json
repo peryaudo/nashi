@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u3_with_locale",
+  "records": [
+    {
+      "key": "description_calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "locale_calls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed91f20ca09685c4a8e9d694d6c70ff0f6a5d86349befdb940781b82c7b106f9"
+}

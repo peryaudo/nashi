@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u2_logv_mixed",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "closure_value",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ac9662b2677abe76d4d6211197abcf00f38cc62feef4c8cfb5d953d1c434786"
+}

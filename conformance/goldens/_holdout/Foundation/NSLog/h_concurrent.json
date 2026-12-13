@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSLog/h_concurrent",
+  "records": [
+    {
+      "key": "returned_calls",
+      "kind": "value",
+      "value": 120
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2745d45dcd5ae152461c5e8ea4761da19ee040068712ad5ede81670051a76a8a"
+}
