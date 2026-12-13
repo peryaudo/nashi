@@ -14,14 +14,11 @@ inputs that distinguish possible answers. "What the goldens answered" cites the 
 probes recorded in `conformance/goldens/Foundation/NSIndexSet/`. Observations from
 `Foundation/NSSet` and `Foundation/IndexSet` explain why some cases have separate probes.
 
-The area was written as a baseline area (PROMPT.md §7.6, "Baseline areas"). The classes, the
-iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/` and in
-`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift` from this memo
-and the public probes (see "On the target"), so that `Foundation/IndexSet` can declare
-`ReferenceConvertible` and is judged on the target again. `Foundation/NSIndexSet` itself is still
-not listed in `conformance/TARGET_AREAS.txt`: its probes are built with the official toolchain,
-and the getIndexes compile probe needed the API entry for `NSRangePointer`, which
-`api-docs/Foundation.json` now has (`compile_typealias_NSRangePointer`). Both classes now implement coding (see "On the target").
+`Foundation/NSIndexSet` began as a baseline area (PROMPT.md §7.6).
+It is now listed in `conformance/TARGET_AREAS.txt` alongside `Foundation/IndexSet`.
+`Sources/Foundation/IndexSets/` implements both classes, including coding, and
+declares `NSRangePointer`. The iterator and bridge are in
+`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`.
 
 The reference pages say that an index set holds distinct non-negative integers below
 `NSNotFound`, kept sorted as ranges, that the class must not be subclassed, which initializers
@@ -732,7 +729,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 ## Probes
 
-Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 71 compile probes (one per
+Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
 `compile_<Type>_conforms_<protocol>`) and 212 probes of behavior. A behavior probe is named by the
 item it answers: the letter and number of the item (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
@@ -750,7 +747,7 @@ build.
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-The source digests of all 282 public goldens match the current probes. Only
+The source digests of all 283 public goldens match the current probes. Only
 `s6_concurrent_indexes` lacks a golden ("Not stable").
 
 ## What the goldens answered
@@ -762,7 +759,9 @@ Each answer below is what the named golden records, for those inputs only.
   compiles as `(NSCoder) -> NSIndexSet?`. Both classes satisfy `NSCoding` and `NSSecureCoding`
   (`compile_NSIndexSet_conforms_nscoding`, `compile_NSIndexSet_conforms_nssecurecoding`,
   `compile_NSMutableIndexSet_conforms_nscoding`, `compile_NSMutableIndexSet_conforms_nssecurecoding`).
-- G1. `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` records that the call compiles
+- G1. `compile_typealias_NSRangePointer` confirms that Swift accepts an `NSRangePointer`
+  as an `UnsafeMutablePointer<NSRange>` and vice versa without a cast.
+  `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` records that the call compiles
   with an `NSRangePointer?` argument. With a pointer to the range (1, 100) and capacity 20,
   `g1_page_example` records 20 copied indexes, 1 through 20, and the remaining range (21, 80).
 - S2. On `{1, 4, 6, 9}`, `.reverse` has the block see 9, 6, 4, 1 (`s2_order_reverse`).
@@ -883,70 +882,15 @@ the original indexes and class in each case, including the four ranges
 sent as an `NSMutableIndexSet`. `IndexSetTests.testSecureArchivesInteroperateWithCorelibs`
 checks both directions. This leaves iOS archive interchange unverified.
 
-The coding compile probes, `Foundation/NSCoding/r9_indexset` and the G1–G6 buffer
-probes type-check against the rebuilt target. Type-checking all 283 public files together
-reported one error in `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. The target
-cannot find `NSRangePointer`. The trial listing failed the ratchet because this probe
-is in `conformance/PASSING.txt`.
+### Earlier target trials
 
-The subsequent filtered run printed 1/1 PASS with the area unlisted, so it tested the
-toolchain's Foundation. The probe still names the alias, as does the `getIndexes`
-signature in `api-docs/Foundation.json`. The catalog has no entry for the alias itself.
-It needs an entry and compile coverage under §7.5 before the target can declare it and
-the area can be listed. The unlisted full run on 2026-12-12 printed 255 of 283 PASS,
-27 FAIL and 1 QUARANTINED.
-
-### Earlier target trials (2026-12-08)
-
-`Sources/Foundation/IndexSets/` declares `NSIndexSet` and `NSMutableIndexSet`, and
-`ThirdParty/swift-overlay/Sources/Foundation/IndexSetMembers.swift`, adapted from [OvN] and
-[OvI], `NSIndexSetIterator` and the bridge; `IndexSet` (`Sources/Foundation/ValueTypes/IndexSet.swift`) holds its ranges in
-an immutable `NSIndexSet`, which is the object it bridges to. Declared from `api-docs` except:
-
-- `init(coder:)` (required, as `NSCoding` makes it for a class that can be subclassed) and
-  `encode(with:)` are declared and trap with `nashiUnimplemented`. Their parameter type
-  `NSCoder` is declared in `Sources/Foundation/ValueTypes/Essentials/NSCoding.swift` as the class alone, with
-  none of its members, which `Foundation/NSCoding` adds with the archivers.
-- `getIndexes(_:maxCount:inIndexRange:)` spells its third parameter
-  `UnsafeMutablePointer<NSRange>?`: `api-docs` holds no entry for the alias `NSRangePointer`
-  the page uses, so the target does not declare it.
-
-With the line `Foundation/NSIndexSet` added to `TARGET_AREAS.txt` in the worktree only
-(`make conform FILTER=Foundation/NSIndexSet`, 2026-12-08), 275 of the 282 public probes pass,
-one is quarantined, and six do not build on the target: `compile_NSIndexSet_init_coder`
-(`NSCoder`), `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` (`NSRangePointer`), and
-`b6_any_array_to_indexset`, `b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`
-(`NSArray(array:)` and `NSArray.firstObject`, entries of `Foundation/NSArray` the target does
-not declare yet). The line is therefore not kept.
-
-After `init(coder:)` was declared and the probe `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
-respelled (below), the same run in the worktree (2026-12-08) printed 276 of 282 PASS:
-`compile_NSIndexSet_init_coder` passes, the four `NSArray` probes FAIL (they do not build), the
-respelled getIndexes probe is NO_GOLDEN until the oracle records it again, and
-`s6_concurrent_indexes` is quarantined.
-
-After the probe text of `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` was restored and
-the oracle recorded `h3_left_past_zero_keeps_below`, the same run in the worktree (2026-12-08)
-printed 277 of 283 PASS, 5 FAIL and 1 QUARANTINED: the four `NSArray` probes and the getIndexes
-compile probe do not build (the target declares no `NSRangePointer`, which `api-docs` holds no
-entry for), and `h3_left_past_zero_keeps_below` passes.
-
-Answers to the review of these six (the first answer below is withdrawn: the probe text the
-golden was recorded from is restored, so `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
-spells `NSRangePointer?` again; the target not declaring that alias is a gap of the target, for
-`docs/known-gaps.md`):
-
-- `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` now spells the third parameter
-  `UnsafeMutablePointer<NSRange>?`, the type `NSRangePointer` aliases, so it no longer needs an
-  alias `api-docs` does not hold. The `api-docs` declaration keeps the page's spelling.
-- `compile_NSIndexSet_init_coder` stays: `init(coder:)` and `encode(with:)` belong to the
-  conformance `NSCoding` and need `NSCoder`, an entry of `Foundation/NSCoding`; a compile probe
-  of `init(coder:)` cannot be written without naming `NSCoder`. It builds on the target now that
-  `NSCoder` is declared as a class, and `encode(with:)` has no entry here (it is covered by the `NSCoding`
-  conformance probes).
-- `b6_any_array_to_indexset`, `b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`
-  observe the bridge and equality against an `NSArray`, so they must construct one; they wait for
-  `Foundation/NSArray` on the target and are not rewritten to avoid it.
+On 2026-12-08 the trial listing reached 277 of 283 PASS, 5 FAIL and 1 QUARANTINED.
+Four probes needed `NSArray(array:)` or `NSArray.firstObject` (`b6_any_array_to_indexset`,
+`b8_array_to_indexsets`, `b8_indexset_in_array`, `p2_vs_array`). The fifth,
+`compile_NSIndexSet_getIndexes_maxCount_inIndexRange`, needed `NSRangePointer`.
+On 2026-12-12 only the missing alias still prevented type-checking. Before the alias
+was added, the unlisted run against the toolchain printed 255 of 283 PASS, 27 FAIL
+and 1 QUARANTINED.
 
 ## For the implementer
 

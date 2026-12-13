@@ -15,6 +15,9 @@
 import ObjectiveC
 import FoundationEssentials
 
+// https://developer.apple.com/documentation/foundation/nsrangepointer
+public typealias NSRangePointer = UnsafeMutablePointer<NSRange>
+
 @objc(NSIndexSet)
 open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     internal var ranges: [Range<Int>]
@@ -344,7 +347,7 @@ open class NSIndexSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     /// The range left is the part of the given one above the last index copied; it stays as
     /// it was when nothing is copied. A count below 1 copies nothing.
     @objc(getIndexes:maxCount:inIndexRange:)
-    open func getIndexes(_ indexBuffer: UnsafeMutablePointer<Int>, maxCount bufferSize: Int, inIndexRange range: UnsafeMutablePointer<NSRange>?) -> Int {
+    open func getIndexes(_ indexBuffer: UnsafeMutablePointer<Int>, maxCount bufferSize: Int, inIndexRange range: NSRangePointer?) -> Int {
         let window = range.map { NSIndexSet.window(of: $0.pointee) }
         var copied = 0
         fill: for part in ranges.clipped(to: window) {
