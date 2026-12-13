@@ -244,7 +244,9 @@ Options [CmpOpt]
 - Paragraphs end only at CR, LF, and U+2029.
 
 Normalization [nfd], [nfc], [nfkd], [nfkc]
-- The receiver in Unicode normalization form D, C, KD, and KC.
+- The receiver in Unicode normalization form D, C, KD, and KC. The simulator
+  departs from form C for U+AC00 followed by a trailing jamo (E16)
+  and from form KC for halfwidth voiced kana (E5).
 
 `enumerateSubstrings(in:options:_:)` [enumSub], [EnumOpt]
 - Calls the closure for each piece of the kind chosen (`byLines`, `byParagraphs`,
@@ -426,6 +428,10 @@ Each item is followed by the public probes that record it.
   (`data_ascii_lossy`, `data_ascii_lossy_non_bmp`). Decomposed é gives 65 FF
   (`data_ascii_lossy_decomposed`). In particular the accented letter in the
   probe receives a substitution, unlike the example in [data].
+  In `data_ascii_lossy_latin_combining`, the base survives and each mark
+  contributes one FF. In hex, q with acute gives 71 FF, e with acute and
+  dot below gives 65 FF FF, x with diaeresis followed by y gives 78 FF 79,
+  and a leading acute before a gives FF 61.
 - Both Japanese encodings write one 3F for é between ASCII letters or kana
   and two for U+1F600 between ASCII letters (`data_lossy_euc_jp`,
   `data_lossy_shift_jis`, E15).
@@ -535,6 +541,8 @@ Normalization
   (`precomposedCanonical_composition_exclusion`). Canonical decomposition puts
   U+0323 before U+0301 and keeps U+0301 before U+0300 for equal combining classes
   (`decomposedCanonical_mark_order`).
+- Canonical composition keeps U+AC00 and a trailing jamo separate. Canonical
+  decomposition splits the syllable and keeps the trailing jamo (E16).
 - Compatibility decomposition gives U+30AB U+3099 for both forms of voiced kana
   (`decomposedCompatibility_voiced_kana`). Compatibility composition gives `IV`
   for U+2163 and `MHz` for U+3392 (`precomposedCompatibility_roman_and_squared`).
@@ -630,14 +638,17 @@ Format initializers
 
 ## Ended the process
 
-The oracle ended its process at `data(using: .isoLatin1, allowLossyConversion: true)` on a
-`String` holding a Latin base letter followed by a combining mark (`q` + U+0301, `e` + U+0301,
-`e` + U+0323 + U+0301, `z` + U+030C): an `NSInternalInconsistencyException` "didn't convert
-all characters". No precondition on the receiver is known that predicts it; the combining
-sequences are the only common property of the inputs. Public probes one step short:
-`data_latin1_lossy_precomposed` (precomposed letters, same call) and
-`data_latin1_lossy_base_only` (the base letters alone). The ASCII lossy variants with
-combining marks (`data_ascii_lossy_latin_combining`) keep their goldens.
+The oracle ended the process with an `NSInternalInconsistencyException`
+("didn't convert all characters") in a probe of
+`data(using: .isoLatin1, allowLossyConversion: true)`. The probe listed
+`q\u{301}`, `e\u{301}`, `e\u{323}\u{301}` and `z\u{30C}` in that order.
+The run gave no individual results. No receiver precondition for the
+exception is known. Nashi therefore keeps the conversion rule under
+“Not probed” (E6 and E19) without adding a trap.
+
+The shorter probes `data_latin1_lossy_precomposed` and
+`data_latin1_lossy_base_only` succeeded (E6). The separate ASCII conversion
+also succeeded with combining marks (`data_ascii_lossy_latin_combining`).
 
 ## Not probed
 
@@ -695,9 +706,14 @@ from `main` joined the set; the full set has not been judged together since.
 After the E6, E16 and E19 follow-ups on 2026-12-13, the same public ProbeHost
 and stage ran against a rebuilt Foundation with the worktree's target value types.
 `tools/conform --filter Foundation/String --results .build/StringComposition/results --no-write`
-reported **684/684 PASS**. The Strings unit program now checks mixed Hangul
-syllables and jamo and successful and failed Latin compositions. The follow-up
-inputs under “Not probed” still need simulator observations.
+reported **684/684 PASS**.
+
+After rebasing onto `93d365c12`, ProbeKit, the public stage and ProbeHost
+were rebuilt against the existing `.build/StringComposition` target frameworks.
+`tools/conform --filter Foundation/String --results .build/StringFollowups/results --no-write`
+reported **689/689 PASS** on 2026-12-13. The five additions cover Hangul
+composition and decomposition (E16), lossy ASCII with combining marks and
+lossy ISO Latin 1 with plain and precomposed letters (E6).
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -920,7 +936,9 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   and U+FB01 (`data_isoLatin1_lossy_cyrillic_ligature`). In `data_latin1_lossy_other`
   `"\u{153}x\u{2122}\u{E9}"` gives bytes [63, 120, 63, 233], preserving the encodable
   characters and substituting once each for U+0153 and U+2122. Strict conversion of
-  `"\u{153}x"` returns nil. Windows Latin 1 also writes `?` for the unencodable BMP
+  `"\u{153}x"` returns nil. Lossy ISO Latin 1 writes 71 for q and 65 7A for ez
+  (`data_latin1_lossy_base_only`, hex), E9 for é and FC 78 for üx
+  (`data_latin1_lossy_precomposed`). Windows Latin 1 also writes `?` for the unencodable BMP
   characters and two for the emoji (`data_lossy_windows_1252`). See E15 for Japanese encodings.
 - E7. With `tr_TR`, capital I folds to dotless small i and a case-insensitive search for U+0131
   finds the I at UTF-16 offset 1 of `"DIYARBAKIR"`; with `en_US` and without a locale it does neither
@@ -1032,7 +1050,13 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   consonant takes no second one (`precomposedCanonical_hangul_syllable_trailing`).
   Both syllable inputs in that probe start with U+D55C, which already has a final
   consonant. The sequence U+1112 U+1161 U+11AB composes to U+D55C
-  (`precomposedCanonical_hangul`).
+  (`precomposedCanonical_hangul`). By contrast, U+AC00 already encodes a
+  leading consonant and vowel. Canonical composition leaves it unchanged
+  with U+11A8, U+11AB or two U+11A8 following it, preserving the trailing
+  units separately (`precomposedCanonical_hangul_lv_trailing`). This differs
+  from [nfc]. Canonical decomposition gives U+1100 U+1161 for U+AC00 alone
+  and U+1100 U+1161 U+11A8 for U+AC00 U+11A8
+  (`decomposedCanonical_hangul_lv_trailing`).
 - E17. `compare` with a locale and `forcedOrdering` (X5): Oracle answers: with `en_US`, `"a"` and
   `"A"` under `caseInsensitive` are the same without `forcedOrdering` and -1 (the reverse 1)
   with it; `"e"` against `"e\u{301}"` under `diacriticInsensitive` and `forcedOrdering` is -1
@@ -1095,14 +1119,16 @@ assumes least, and the probe that would settle it:
   group number sets the digit count, an absent group contributes nothing and a trailing
   backslash disappears. Check `$02`, `$3` and a final backslash with two groups and
   `$10$01$11` with ten.
-- E16 follow-up. Check U+AC00 U+11A8 under both canonical and compatibility
-  composition. Nashi leaves the two scalars separate following `CFStringNormalize`
+- E16 follow-up. Check U+AC00 U+11A8 under compatibility composition.
+  Nashi leaves the two scalars separate following `CFStringNormalize`
   in [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
   The jamo rule starts with a leading consonant. The separate rule that joins a
   composable character of class zero requires a non-base character.
-- E6 and E19 follow-up. Check lossy ISO Latin 1, Windows Latin 1 and Mac Roman
-  on `q\u{301}`, `q\u{323}`, `I\u{307}` and `e\u{301}\u{301}`. Nashi uses the
-  Latin combining set of [CFBuiltinConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFBuiltinConverters.c)
+- E6 and E19 follow-up. The ISO Latin 1 run under “Ended the process”
+  did not establish which combining sequences convert successfully. Check
+  `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and
+  Mac Roman on those inputs, `q\u{301}`, `I\u{307}` and `e\u{301}\u{301}`.
+  Nashi uses the Latin combining set of [CFBuiltinConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFBuiltinConverters.c)
   and the conversion rule of [CFStringEncodingUnicodeToBytes](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingConverter.c).
   An unsuccessful composition with a mark in that set substitutes one question
   mark for the base and its run of such marks. An unrelated mark gets its own

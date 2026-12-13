@@ -673,7 +673,16 @@ let mixedHangul = "\u{1100}\u{1161}\u{11A8}\u{AC00}\u{11A8}\u{AC01}\u{11A8}"
 let hangulUnits: [UInt16] = [0xAC01, 0xAC00, 0x11A8, 0xAC01, 0x11A8]
 check(Array(mixedHangul.precomposedStringWithCanonicalMapping.utf16) == hangulUnits, "canonical composition of jamo and syllables")
 check(Array(mixedHangul.precomposedStringWithCompatibilityMapping.utf16) == hangulUnits, "compatibility composition of jamo and syllables")
+let splitSyllable = "\u{D788}\u{11C2}"
+let jamo = splitSyllable.decomposedStringWithCanonicalMapping
+check(Array(splitSyllable.precomposedStringWithCanonicalMapping.utf16) == [0xD788, 0x11C2], "a syllable does not absorb a trailing jamo")
+check(Array(jamo.utf16) == [0x1112, 0x1175, 0x11C2], "decomposition preserves the trailing jamo")
+check(Array(jamo.precomposedStringWithCanonicalMapping.utf16) == [0xD7A3], "a leading jamo starts a full composition")
 check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x9CB], "class zero combining vowel")
+
+// Lossy ASCII replaces each non-ASCII scalar, including marks on either side of a base.
+check("\u{308}n\u{303}\u{323}\u{1F600}".data(using: .ascii, allowLossyConversion: true) == Data([0xFF, 0x6E, 0xFF, 0xFF, 0xFF]),
+      "lossy ASCII keeps the base and replaces each mark and supplementary scalar once")
 
 // String.md E6 and E19: substitution of a Latin combining run.
 for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
