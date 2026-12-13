@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_missing_symbol",
+  "records": [
+    {
+      "key": "string.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string.isUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a9a84c122af2814dbf4b116573d6d33276bfe0dbb72995fa686952d5dac7d4d"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_missing_symbol_twin",
+  "records": [
+    {
+      "key": "string.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string.isUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "234b09aa58982eeb1fb60d986f77f28493f4c35c47f399630ebaf5e384845d9c"
+}

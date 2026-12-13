@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol",
+  "records": [
+    {
+      "key": "string.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string.isUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number.isUnit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6ea791073bd1391f3ec25bbfa78cd64dfb11c9208040112aa0c608c88719c67"
+}

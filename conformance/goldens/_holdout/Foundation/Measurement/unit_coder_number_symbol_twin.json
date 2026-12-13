@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol_twin",
+  "records": [
+    {
+      "key": "string.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string.isUnit",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "number.isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "number.isUnit",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49d79583bd2085b62a89083c005c389ce1c3b973e2e3f0aad0bbd0588d1874a1"
+}
