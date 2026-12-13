@@ -286,16 +286,16 @@ golden of that text; each is repaired under its id.
   with the compile probe `compile_type_UUID`; every member of the type that has a page is listed
   here, so it carries no `membersTranscribed: false`. The probe `Foundation/TypeIndex/compile_UUID`
   stays where it is.
-- The area has 55 API entries after moving the struct from TypeIndex. Of those, 47 have
-  Apple documentation URLs and non-null iOS availability, and all 47 name compile probes
-  with public goldens in this area. Each link was checked against its Swift probe
-  source and JSON golden. `UUID.init()` names `compile_init`,
+- The area has 55 API entries after moving the struct from TypeIndex. Of those, 47 are
+  current entries with Apple documentation URLs, and all 47 name public compile probes
+  in this area. Each golden names the linked probe and its source hash matches the Swift file.
+  `UUID.init()` names `compile_init`,
   `UUID.init(uuidString:)` names `compile_init_uuidString`, and `NSUUID.init(coder:)` names
   `compile_NSUUID_init_coder_label`. The other two Apple documentation entries are the
   unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
-  The latest item run of `make conform FILTER=Foundation/UUID` completed in 33 seconds
+  The last completed item run of `make conform FILTER=Foundation/UUID` took 33 seconds
   and exited 0. The judge reported `Foundation/UUID: public 186/186 PASS` against the
   Nashi target build, including the Linux compile check for `random(using:)`.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
