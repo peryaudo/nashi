@@ -456,6 +456,20 @@ split the text
   matches 4..<6 when the range ends just after the mark. Positive lookahead for the
   hyphen matches 4..<6 when the range includes it. The other searches give nil.
 
+- Case-insensitive ICU set intersections with Block properties, forward, `backwards`, and
+  anchored `backwards`, with a nil locale on a nonzero-origin slice, in ranges whose upper
+  bound falls before, between the halves of, or after a supplementary scalar:
+  `range_regex_icu_only_backwards_split_surrogate`. The patterns ask whether the split
+  scalar, or one of its surrogates, can match, what `$` and a lookahead see at the bound,
+  and which of two candidates `backwards` returns. No result is recorded yet.
+- Unanchored, case-insensitive search for a literal spelled canonically differently from the
+  text, combined with `\b` or `\B`, with nil, `en_US` and `tr_TR` locales on a
+  nonzero-origin slice, in ranges that start on the base letter or on the first or second
+  mark of a decomposed grapheme:
+  `range_regex_explicit_locale_inside_grapheme_word_boundary`. The literals are
+  precomposed or decomposed é, and a grapheme's two marks in their stored and reversed
+  orders. No result is recorded yet.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
   the scalar and with a set that inverts one BMP letter, in all four combinations of
