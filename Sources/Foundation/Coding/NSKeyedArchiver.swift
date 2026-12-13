@@ -240,10 +240,14 @@ open class NSKeyedArchiver: NSCoder {
     }
 
     // Measurement.md U5. A subclass must declare its own support for secure archiving.
-    private static func supportsSecureArchive(_ object: AnyObject) -> Bool {
+    private static func supportsSecureArchive(_ object: AnyObject, archiveClass: AnyClass) -> Bool {
         let cls: AnyClass = type(of: object)
         guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
-        let selector = #selector(getter: Unit.supportsSecureCoding)
+        // Built-in class clusters code their contents through the normalized archive class.
+        if cls != archiveClass {
+            return (archiveClass as? NSSecureCoding.Type)?.supportsSecureCoding == true
+        }
+        let selector = #selector(getter: NSSecureCoding.supportsSecureCoding)
         guard let inherited = class_getClassMethod(class_getSuperclass(cls), selector) else { return true }
         return class_getClassMethod(cls, selector) != inherited
     }
@@ -251,8 +255,9 @@ open class NSKeyedArchiver: NSCoder {
     private func reference(to object: AnyObject) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
+        let cls: AnyClass = defaultCodingClass(object)
         guard let coding = object as? NSCoding,
-              !secure || Self.supportsSecureArchive(object) else {
+              !secure || Self.supportsSecureArchive(object, archiveClass: cls) else {
             rejectInvalidCodingValue()
             return nil
         }
@@ -267,8 +272,7 @@ open class NSKeyedArchiver: NSCoder {
         }
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
-        // values can be leaves. Use the storage's coding class before consulting overrides.
-        let cls: AnyClass = defaultCodingClass(object)
+        // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
