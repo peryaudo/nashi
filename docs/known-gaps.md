@@ -152,6 +152,7 @@ Public probes whose golden the toolchain's Foundation does not match on Linux (F
 - 2026-11-26 `M2/objc4-elf` (cycle 23), not ported (`ThirdParty/objc4/elf/README.md`): blocks as method implementations (`imp_implementationWithBlock` aborts); upstream's tests are not run.
 - 2026-11-26 `M2/objc4-elf` (cycle 23, ten findings open, none must-fix; in full in `harness/review-findings.jsonl`): old method caches are never freed in a multithreaded process; the thread count needs a readable `/proc/self/stat`.
 - 2026-11-26 `M2/blocks-runtime` (cycle 23): blocks are objects over the toolchain's BlocksRuntime; the names of the three block classes are placeholders until `Foundation/BlockClasses` observes them (queued).
+- 2026-12-12 `Foundation/BlockClasses`: `NSBlock` and the concrete block classes have no documentation page and are no public API; nothing is declared or listed in `api-docs`. `NSBlock : NSObject` rests on objc4's `test/cacheflush-constant.m`; the concrete names and any intermediate class rest only on the area's probes (`docs/spec/Foundation/BlockClasses.md`). Blocks written in Objective-C (clang's global and stack literals) are not probed.
 
 ## Toolchain (the patch series of the Swift fork)
 
