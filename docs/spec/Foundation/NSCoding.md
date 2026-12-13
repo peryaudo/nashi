@@ -421,7 +421,8 @@ statement about Apple's behavior.
   under S10); where an item asks for the keys of `userInfo`, they are recorded sorted. Whether a call threw is recorded as a `Bool` under its own key, before anything
   that depends on the result.
 - **Numbers.** `Int`, `Int32`, `Int64` and `UInt32` are recorded as integers, except values
-  beyond 2^53 in magnitude (`Int64.max`, `Int64.min`), which are recorded as their decimal text.
+  beyond 2^53 in magnitude (`Int64.max`, `Int64.min`), which are generally recorded as decimal
+  text. X8 records the keyed coders' `NSNotFound` as an integer and checks equality separately.
   `Float` is recorded as `Double(value)`. A value that may be NaN, infinite or negative zero is
   recorded as a string the probe builds (`"nan"`, `"inf"`, `"-inf"`, `"-0"`, otherwise the
   decimal text of `Double(value)`), or with the default kind, which writes it as a string.
@@ -687,7 +688,7 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   `encodeCInt(_:forKey:)` and `decodeCInt(forKey:)`. With secure coding on,
   `p12_cint_roundtrip` reads back 123, `p12_cint_as_int64` reads a C integer as `Int64` (−7),
   `p12_cint_from_int64` reads `Int64(5)` as a C integer (5), and `p12_cint_absent` reads 0
-  for an absent key. All three stored values fit in `Int32`.
+  for an absent key after storing 4 under another key. All four stored values fit in `Int32`.
 
 ### B: bytes
 
@@ -1010,7 +1011,9 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   and `0x?`. The S10 refusals say “The data couldn’t be read because it isn’t in the correct
   format.” The debug text identifies the unexpected node class under the key in the table,
   then lists `NSString` and the outer collection class (`NSArray` or `NSDictionary`).
-  The full strings in the cited goldens still include simulator and application bundle paths.
+  The full strings in the cited goldens still include simulator and application bundle paths
+  with device and installation identifiers. The inner reads record both descriptions. For
+  the outer throw the holder probes record only the domain and code.
 
 ### F: failures, the policy, and the error
 
@@ -1271,12 +1274,18 @@ The archive probes read the property list with `PropertyListSerialization` (see
   `y10a_calls_dictionary`, `y10a_calls_value_range`, `y10a_calls_error`,
   `y10a_calls_notification`, `y10a_calls_measurement`. No class ended the process on the
   recording coder. A string and a mutable string each make one call, `encodeBytes` under
-  `NS.bytes` with the three bytes `[97, 98, 99]`. An array encodes `NS.object.0`, `NS.object.1`
-  and a dictionary `NS.key.0`, `NS.object.0`, each by `encode(_:forKey:)`. A range makes
-  `encode(Int)` of `NS.special` 4 and two number objects under `NS.rangeval.length` and
-  `NS.rangeval.location`. An error makes `encode(Int)` of `NSCode` 7, then `NSDomain` and
-  `NSUserInfo`; a notification `NS.name`, `NS.object` (`nil`) and `NS.userinfo`; a measurement
-  `encode(Double)` of `NS.value` 1.5 and an object (not one of the listed kinds) under `NS.unit`.
+  `NS.bytes` with the three bytes `[97, 98, 99]`. The other logs give these calls in order.
+  Object calls use `encode(_:forKey:)`.
+
+  | Receiver | First call | Second call | Third call |
+  |---|---|---|---|
+  | Array | `NS.object.0` NSNumber | `NS.object.1` NSString | — |
+  | Dictionary | `NS.key.0` NSString | `NS.object.0` NSNumber | — |
+  | Range | `NS.special` Int 4 | `NS.rangeval.length` NSNumber | `NS.rangeval.location` NSNumber |
+  | Error | `NSCode` Int 7 | `NSDomain` NSString | `NSUserInfo` NSDictionary |
+  | Notification | `NS.name` NSString | `NS.object` nil | `NS.userinfo` NSDictionary |
+  | Measurement | `NS.value` Double 1.5 | `NS.unit` other | — |
+
   For the strings, compare the leaf and inline `NS.string` in Y10 with the `NS.bytes` call here.
 - Y10b. `encodeEncodable(_:forKey:)` of an `Int` succeeds. In `y10b_archive_scalar` and
   `y10b_archive_scalar_negative` the binary archive has the Y10 archiver and version, one
@@ -1312,7 +1321,8 @@ The archive probes read the property list with `PropertyListSerialization` (see
       description reports corrupt data, missing archive components or an oversized object.
     - `y12_e_null_replaced` attempts to put `"y"` at index 0 of `$objects`. It returns
       `"abc"` without throwing. The conditional edit is unverified (see "Not probed").
-    - `y12_e_root_integer` substitutes 99 for the root reference in `$top`. It throws
+    - `y12_e_root_integer` attempts to substitute 99 for the root reference in `$top`.
+      This edit also depends on a mutable container cast. The read throws
       `NSCocoaErrorDomain` 4865, debug text `requested key: 'root'`, localized description
       “The data couldn’t be read because it is missing.”
 - Y13. In `y13_class_names`, `NSStringFromClass(_:)` ([Names]) gives `"NSObject"` for
@@ -1547,9 +1557,11 @@ These cases lack direct observations. The inputs that would settle them are name
 - S10. For `unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)`, try `[Node: "v"]`
   and `["k": 1]` with only `NSString` in each list. Record the values, throw, error text
   and node initialization count as in S10(d,e). R13 uses a different overload.
-- Y12(e). Verify the changed null marker in the serialized input before decoding.
-  `y12_e_null_replaced` edits only if a mutable array cast succeeds and the array is
-  nonempty. Its golden records neither the branch taken nor the serialized marker.
+- Y12(e). Verify the edits in the serialized input before decoding. `y12_e_null_replaced`
+  edits only if a mutable array cast succeeds and the array is nonempty.
+  `y12_e_root_integer` edits only if `$top` casts to a mutable dictionary. Neither golden
+  records the branch taken or the replacement value. Read back `$objects[0]` and
+  `$top.root` in the respective probes to confirm the string `"y"` and the integer 99.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
   `objCType`, value and error on reading with the Y15 class list.
