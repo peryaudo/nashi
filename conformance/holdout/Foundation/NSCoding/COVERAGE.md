@@ -5,4 +5,7 @@ Each holdout probe observes a behavior that a public probe also observes with ot
 - `x8_version_archiver_other`, `x8_version_unarchiver_other` (class `NSNumber`): public `x8_version_archiver`, `x8_version_unarchiver`, `x8_version_archiver_classes`, `x8_version_unarchiver_classes`.
 - `y10_archive_measurement_other` (kilometers): public `y10_archive_measurement` (meters), `y10_archive_measurement_mass` (grams).
 - `y10_archive_string_other`, `y10a_calls_string_other` (non-ASCII text): public `y10_archive_string_nonascii`, `y10a_calls_string_nonascii`, besides the ASCII `y10_archive_string`, `y10a_calls_string`.
+- `y10_archive_unit_other` (millimeters): public `y10_archive_unit_kilometers`, `y10_archive_unit_centimeters`, `y10_archive_unit_miles` and the other `y10_archive_unit_*` probes.
+- `y19_d_counted_other` (multiplicity of one million): public `y19_d_counted_int32_max`, `y19_d_counted_uint32_max` and the other `y19_d_counted_*` probes.
+- `y18_f_set_unkeyed_init_only_other` (member "b"): public `y18_f_set_unkeyed_init_only`, `y18_f_mutable_set_unkeyed_init_only`, `y18_f_counted_set_unkeyed_init_only`.
 - every other `*_other` holdout probe: the public probe of the same name without the `_other` suffix.

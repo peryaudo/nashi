@@ -109623,6 +109623,60 @@
       "url": "https://developer.apple.com/documentation/foundation/url/userdirectory",
       "area": "Foundation/SandboxDirectories",
       "compileProbe": "Foundation/SandboxDirectories/compile_URL_userDirectory"
+    },
+    {
+      "name": "NSCalendar:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSCalendar : NSSecureCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCalendar_conforms_nssecurecoding"
+    },
+    {
+      "name": "NSCalendar.init(calendarIdentifier:)",
+      "kind": "init",
+      "declaration": "init?(calendarIdentifier calendarIdentifierConstant: NSCalendar.Identifier)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/init(calendaridentifier:)",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCalendar_init_calendarIdentifier"
+    },
+    {
+      "name": "NSCalendar.firstWeekday",
+      "kind": "property",
+      "declaration": "var firstWeekday: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/firstweekday",
+      "area": "Foundation/NSCoding",
+      "compileProbe": "Foundation/NSCoding/compile_NSCalendar_firstWeekday"
     }
   ]
 }

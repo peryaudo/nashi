@@ -1891,6 +1891,24 @@ target listing as the line `Foundation/NSCodingListing`.
   `NS.count = -1` and `NS.count0` set to 0, -1 or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
 
+### Probes added for the review findings
+
+- Y10: `y10_archive_unit_*` archive one measurement each of kilometers, centimeters, miles,
+  kilograms, seconds, minutes, celsius, kelvin, degrees, liters, square meters, joules,
+  pascals, hertz, meters per second and watts; `y10_archive_custom_converters` archives two
+  custom dimensions of one symbol and different linear coefficients. The `NS.specifier`
+  values they record are open until the oracle answers.
+- Y18(d): `y18_e_*_unkeyed_encode_only` encodes each set class without an initializer, and
+  `y18_f_*_unkeyed_init_only` runs each `init(coder:)` alone against a coder that supplies
+  a count of one and a member. Each is a probe of its own because any may end the process.
+- Y19: `y19_d_counted_*` read a counted set whose multiplicity is `Int32.max`, one more,
+  `UInt32.max`, one more, and `Int.max - 1`.
+- R13 and Y16/Y18: api-docs now lists `NSCalendar` and `NSLocale` secure coding,
+  `NSCalendar.init(calendarIdentifier:)`, `NSCalendar.Identifier` and `.gregorian`,
+  `calendarIdentifier`, `firstWeekday`, `NSLocale.localeIdentifier`, `JSONSerialization`
+  with `isValidJSONObject(_:)`, `data(withJSONObject:options:)` and `WritingOptions.sortedKeys`,
+  and `NSGetSizeAndAlignment`, each with a `compile_` probe of this area.
+
 ### Target dependencies
 
 The target compiler needs additional Foundation API coverage before this
