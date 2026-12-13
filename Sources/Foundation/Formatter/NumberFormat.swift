@@ -13,11 +13,7 @@ final class NumberFormat {
     private var patternMultiplier: Int32 = 1
     private static let parseCapacity: Int32 = 1024  // CFNumberFormatterGetValueFromString
 
-    // CFNumberFormatterSetFormat and CFNumberFormatterSetProperty treat
-    // plural currencies like the two rule-based styles.
-    private var usesPattern: Bool {
-        settings.style != .spellOut && settings.style != .ordinal && settings.style != .currencyPlural
-    }
+    private let usesPattern: Bool
 
     init(_ settings: NumberSettings) {
         self.settings = settings
@@ -25,17 +21,19 @@ final class NumberFormat {
         validRounding = settings.rounding <= NumberFormatter.RoundingMode.halfUp.rawValue
             && (increment <= 0 || increment.isFinite)
         let style: UNumberFormatStyle
-        switch settings.style {
-        case .currency: style = UNUM_CURRENCY
-        case .currencyISOCode: style = UNUM_CURRENCY_ISO
-        case .currencyPlural: style = UNUM_CURRENCY_PLURAL
-        case .currencyAccounting: style = UNUM_CURRENCY_ACCOUNTING
-        case .scientific: style = UNUM_SCIENTIFIC
-        case .percent: style = UNUM_PERCENT
-        case .spellOut: style = UNUM_SPELLOUT
-        case .ordinal: style = UNUM_ORDINAL
+        // The raw styles from decimal through duration share ICU's numbering
+        // (NumberFormatter.md, Oracle answers). The currency variants diverge.
+        switch settings.styleValue {
+        case UInt(UNUM_DECIMAL.rawValue)...UInt(UNUM_DURATION.rawValue):
+            style = UNumberFormatStyle(UInt32(settings.styleValue))
+        case NumberFormatter.Style.currencyISOCode.rawValue: style = UNUM_CURRENCY_ISO
+        case NumberFormatter.Style.currencyPlural.rawValue: style = UNUM_CURRENCY_PLURAL
+        case NumberFormatter.Style.currencyAccounting.rawValue: style = UNUM_CURRENCY_ACCOUNTING
         default: style = UNUM_DECIMAL
         }
+        // CFNumberFormatterSetFormat treats plural currencies like rule-based styles.
+        usesPattern = style != UNUM_CURRENCY_PLURAL && style != UNUM_SPELLOUT
+            && style != UNUM_ORDINAL && style != UNUM_DURATION
         var status = U_ZERO_ERROR
         handle = swift_unum_open(style, nil, 0, settings.locale.identifier, nil, &status)!
         if settings.style == .none {

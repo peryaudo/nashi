@@ -263,6 +263,8 @@ Style
 - Both `numberStyle_unnamed_raw_value` (Swift assignment after decimal)
   and `style_unnamed_after_percent` (key-value coding after percent)
   read back raw style 99 and format 1234.5 as "1,234.5" in en_US.
+  For Swift assignment after percent see the three
+  `style_direct_unnamed_<raw>_after_percent` observations below.
 
 Behavior
 - The behavior of a new formatter and of the class, and their raw values:
@@ -606,7 +608,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-872 public probes, including 160 `combo_*` probes that vary settings together,
+879 public probes, including 160 `combo_*` probes that vary settings together,
 the order of assignment, the locale and the conversion being requested.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
@@ -656,6 +658,14 @@ The names below use the abbreviations in the public probe index above.
   With a width of eight, `paddingPosition_unnamed_raw_value`
   writes 12 without padding. `roundingMode_unnamed_raw_value` returns
   nil for 2.5 with zero fraction digits.
+- In en_US, after selecting percent and before any conversion,
+  `style_direct_unnamed_7_after_percent`, `style_direct_unnamed_99_after_percent`
+  and `style_direct_unnamed_4096_after_percent` each construct the style
+  in Swift and read back the assigned raw value. For 1234.5, raw style 7
+  writes "20:34" and both 99 and 4096 write "1,234.5". The target maps
+  decimal through ordinal and the unnamed style immediately following
+  ordinal to the corresponding ICU styles by raw value. ICU's duration
+  rules give the observed text for the last of these styles.
 - `defaultFormatterBehavior_initial`, `formatterBehavior_default` and both
   `*_set_default_case` observations give 1040, including after setting
   default. `formatterBehavior_keeps_configuration` retains the digit setting.
@@ -839,6 +849,12 @@ The names below use the abbreviations in the public probe index above.
   positive precision. `positiveFormat_invalid_pattern` retains the input
   pattern while formatting as before. `positiveFormat_reflects_property_changes`
   quotes a literal plus in the generated pattern.
+- With en_US percent style and only `negativeFormat` set to `(#,##0%)`,
+  `negativeFormat_percent_format_only` writes "(25%)" for -0.25 and
+  `negativeFormat_percent_positive_only` writes "25%" for 0.25.
+  On fresh formatters `negativeFormat_percent_parse_negative_only` reads
+  "(25%)" as -0.25 and `negativeFormat_percent_parse_positive_only` reads
+  "25%" as 0.25.
 - The `<Y>_default`, `<Y>_custom_format`, `<Y>_empty` and listed
   `*_set_nil` cases distinguish an explicit empty string from restoring
   locale and style defaults. The currency separators are independent of
@@ -1090,17 +1106,13 @@ formatted text and a parse of that text.
   applies digit and grouping overrides in order relative to that pattern.
   Repeat after copying and after an archive round trip.
 
-- Public probes `style_direct_unnamed_7_after_percent`, `..._99_...` and
-  `..._4096_...` record a direct Swift assignment of an unnamed style after
-  percent. The earlier note follows.
-- (Earlier note) No public probe recorded a direct Swift assignment of an unnamed style
-  after percent. `style_init_raw_value_unknown` checks construction of 7
-  and 4096. `style_unnamed_after_percent` sets 99 through key-value coding.
-  To isolate the Swift setter, start with a fresh en_US formatter for each
-  raw value (7, 99 and 4096), set `.percent`, then assign
-  `NumberFormatter.Style(rawValue: raw)!` to `numberStyle` before the first
-  conversion. Record the raw value and the text for 1234.5. The target
-  preserves the raw value and uses decimal grouping without percent scaling.
+- Does raw style 7 format 3661 as a duration without a preceding
+  style change, and can it parse the result? Compare en_US and fr_FR
+  with and without an explicit multiplier and pattern. The target
+  treats duration like the other rule-based styles. After switching
+  back to decimal it uses the decimal pattern. For an unrecognized
+  raw value such as UInt.max it keeps the full value and falls back to
+  decimal formatting. Try each transition with 1234.5 in en_US.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
   the decimal result. Compare its string value with the input.
@@ -1153,11 +1165,10 @@ process. An empty range at the end is within bounds
 The discarded `combo_negativeFormat_percent_parse` crashed without a
 golden. It set a negative pattern in en_US percent style, formatted a
 negative fraction and requested two parses with different signs. The
-discard record does not identify which operation failed. Separate
-formatting and parsing probes isolate the cause:
-`negativeFormat_percent_format_only`, `negativeFormat_percent_positive_only`,
-`negativeFormat_percent_parse_positive_only` and
-`negativeFormat_percent_parse_negative_only`, one operation each.
+discard record does not identify which operation failed. The four
+`negativeFormat_percent_*` observations above cover the operations
+individually. They leave open what happens when the same formatter
+parses both signs after formatting a negative value.
 
 Request 001797112611925-c9def8c5 timed out after ten seconds on each of the following
 original probes (en_US decimal). No step returned a recorded value.

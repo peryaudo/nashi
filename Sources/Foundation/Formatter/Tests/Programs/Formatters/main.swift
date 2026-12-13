@@ -300,14 +300,16 @@ do {
     check(f.string(from: 1234.5) == "1,234.5", "Objective-C style setter retained percent scaling")
 }
 
-// NumberFormatter.md, Not probed. Change style before the first conversion.
-for raw in [UInt(7), 99, 4096] {
+// NumberFormatter.md, Oracle answers. Change style before the first conversion.
+for (raw, expected) in [(UInt(7), "20:34"), (99, "1,234.5"), (4096, "1,234.5"), (UInt.max, "1,234.5")] {
     let f = NumberFormatter()
     f.locale = Locale(identifier: "en_US")
     f.numberStyle = .percent
     f.numberStyle = NumberFormatter.Style(rawValue: raw)!
-    check(f.numberStyle.rawValue == raw && f.string(from: 1234.5) == "1,234.5",
-          "grouping and scale after switching from percent to raw style \(raw)")
+    check(f.numberStyle.rawValue == raw, "raw style retained after percent: \(raw)")
+    check(f.string(from: 1234.5) == expected, "format after switching from percent to raw style \(raw)")
+    f.numberStyle = .decimal
+    check(f.string(from: 1234.5) == "1,234.5", "grouping and scale after leaving raw style \(raw)")
 }
 
 // ICU may recognize a currency code before the end of a currency name.
