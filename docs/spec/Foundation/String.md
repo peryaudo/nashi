@@ -352,6 +352,14 @@ split the text
   inside the range. `[a-z]` matches only when the range ends before the first mark.
   The precomposed class matches `a` plus diaeresis when the range ends before the dot below,
   and `I` plus dot above whenever the range includes the dot. Its other results are nil.
+- Anchored, case-insensitive ICU set intersections with a nil locale on a nonzero-origin
+  slice, using `\p{Block=...}` and `\p{Word_Break=...}` properties, which Swift Regex in the
+  Linux 6.4.3 toolchain refuses to compile and ICU accepts, in ranges that start on a base
+  letter and end before its combining mark, after it, or one unit further:
+  `range_regex_set_intersection_slice`. Open: whether each search gives nil, as when the
+  Swift Regex compilation error reaches the caller (the vendored swift-foundation search in
+  `String+Comparison.swift` propagates it), or matches as ICU would, and then over which
+  units. A literal letter is the control. No result is recorded yet.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
@@ -779,12 +787,6 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
-- Nil-locale `range(of:)` with `regularExpression` and a pattern accepted by ICU but rejected
-  by Swift Regex, beyond the recorded lookbehind cases. Try an anchored case-insensitive
-  search with an ICU Unicode set intersection on a nonzero-origin slice, ending the range
-  before and after a combining mark. The vendored swift-foundation search in
-  `String+Comparison.swift` propagates a Swift Regex compilation error to its caller.
-  Nashi tries ICU, following the lookbehind observations above.
 
 ## Probes
 
