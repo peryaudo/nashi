@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/archive_xml_of_every_numeric_field",
+  "records": [
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n<plist version=\"1.0\">\n<dict>\n\t<key>$archiver</key>\n\t<string>NSKeyedArchiver</string>\n\t<key>$objects</key>\n\t<array>\n\t\t<string>$null</string>\n\t\t<dict>\n\t\t\t<key>$class</key>\n\t\t\t<dict>\n\t\t\t\t<key>CF$UID</key>\n\t\t\t\t<integer>2</integer>\n\t\t\t</dict>\n\t\t\t<key>NS.day</key>\n\t\t\t<integer>10</integer>\n\t\t\t<key>NS.dayOfYear</key>\n\t\t\t<integer>70</integer>\n\t\t\t<key>NS.era</key>\n\t\t\t<integer>1</integer>\n\t\t\t<key>NS.hour</key>\n\t\t\t<integer>11</integer>\n\t\t\t<key>NS.leapMonth</key>\n\t\t\t<integer>0</integer>\n\t\t\t<key>NS.minute</key>\n\t\t\t<integer>12</integer>\n\t\t\t<key>NS.month</key>\n\t\t\t<integer>3</integer>\n\t\t\t<key>NS.nanosec</key>\n\t\t\t<integer>14</integer>\n\t\t\t<key>NS.quarter</key>\n\t\t\t<integer>3</integer>\n\t\t\t<key>NS.repeatedDay</key>\n\t\t\t<false/>\n\t\t\t<key>NS.second</key>\n\t\t\t<integer>13</integer>\n\t\t\t<key>NS.weekOfMonth</key>\n\t\t\t<integer>4</integer>\n\t\t\t<key>NS.weekOfYear</key>\n\t\t\t<integer>15</integer>\n\t\t\t<key>NS.weekday</key>\n\t\t\t<integer>1</integer>\n\t\t\t<key>NS.weekdayOrdinal</key>\n\t\t\t<integer>2</integer>\n\t\t\t<key>NS.year</key>\n\t\t\t<integer>2024</integer>\n\t\t\t<key>NS.yearForWOY</key>\n\t\t\t<integer>2023</integer>\n\t\t</dict>\n\t\t<dict>\n\t\t\t<key>$classes</key>\n\t\t\t<array>\n\t\t\t\t<string>NSDateComponents</string>\n\t\t\t\t<string>NSObject</string>\n\t\t\t</array>\n\t\t\t<key>$classname</key>\n\t\t\t<string>NSDateComponents</string>\n\t\t</dict>\n\t</array>\n\t<key>$top</key>\n\t<dict>\n\t\t<key>root</key>\n\t\t<dict>\n\t\t\t<key>CF$UID</key>\n\t\t\t<integer>1</integer>\n\t\t</dict>\n\t</dict>\n\t<key>$version</key>\n\t<integer>100000</integer>\n</dict>\n</plist>\n"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c854d65457d648fb25f4b48febd78ce912a99b0ae5212dbf3c70bdea450580ff"
+}

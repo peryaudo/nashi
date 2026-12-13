@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/copy_on_write_other_fields",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": ["12", "nil"]
+    },
+    {
+      "key": "valueWeekday",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "objectWeekday",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10ceae78217f083757f19a545e6bdb5a436b0356f1edd586dcf31491a2345188"
+}

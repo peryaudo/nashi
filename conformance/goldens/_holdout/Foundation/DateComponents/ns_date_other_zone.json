@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/ns_date_other_zone",
+  "records": [
+    {
+      "key": "noCalendar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": -78795000.0
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": -78757200.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccd487d124472ccc67a1d92ced7981e517a61510b386e907e2713f5e5d937502"
+}

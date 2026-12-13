@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/hash_other_equal_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f0ffcf780ba3e4c4b90b30143bf8309c1795b171bb39541f1b937c7c84a6bc1"
+}

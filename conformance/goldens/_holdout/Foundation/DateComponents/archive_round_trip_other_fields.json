@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/archive_round_trip_other_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": [41, 3, 2001, 200]
+    },
+    {
+      "key": "repeatedDay",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "yearUnset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd40091effc515bb42dba80e91d5b69f598e6de1579f42a8d30a40a7d2d2ac3"
+}

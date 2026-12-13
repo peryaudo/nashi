@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/DateComponents/unit_option_set_other_members",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2138112
+    },
+    {
+      "key": "containsNanosecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "containsMonth",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "minusTimeZone",
+      "kind": "value",
+      "value": 40960
+    },
+    {
+      "key": "fromRawEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f40ec77f67e8f83862ac8330d266c028def6c4b408f5dc9ecdab453611064a82"
+}

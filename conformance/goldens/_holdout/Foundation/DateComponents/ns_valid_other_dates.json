@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_valid_other_dates",
+  "records": [
+    {
+      "key": "noCalendar",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "feb29",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "apr30",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minute75",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d96b30096bf715b8adb6549c339fdc7282869e2b5d71f8c9af9ea52ce344001"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_set_value_for_component_other_units",
+  "records": [
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "nanosecond",
+      "kind": "value",
+      "value": 250
+    },
+    {
+      "key": "dayOfYear",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "monthUnset",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0b7725decfd8ad11f8421b2f42d14a894e0a4e972d334df991e721e4bbf46bc"
+}

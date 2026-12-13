@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/DateComponents/plist_round_trip_other_fields",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["-7", "3", "1", "2"]
+    },
+    {
+      "key": "hourNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dffb4f308dbf2412ebcbaa062c134afe9fc0477e69bb0a9033de4b3e9d176ce"
+}

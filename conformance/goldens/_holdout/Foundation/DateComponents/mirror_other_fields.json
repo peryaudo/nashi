@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/DateComponents/mirror_other_fields",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": ["hour=8", "nanosecond=3", "weekOfYear=20", "isRepeatedDay=false"]
+    },
+    {
+      "key": "isStruct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1b010e428ec0433e09df947bdf5af05befd3357ddd546a694daa94f35857555"
+}

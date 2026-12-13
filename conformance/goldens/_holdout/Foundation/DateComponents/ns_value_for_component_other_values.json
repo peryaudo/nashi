@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/DateComponents/ns_value_for_component_other_values",
+  "records": [
+    {
+      "key": "weekday",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "quarter",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "yearForWeekOfYear",
+      "kind": "value",
+      "value": 1999
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcd3560ca350e55e4b6a297c35869997cb479340fe5cf63d479684227caac73f"
+}
