@@ -611,6 +611,10 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 
 ## Not probed
 
+- Abstract result coding and named ranges: call `encode(with:)` with a keyed archiver and
+  `range(withName: "group")` in separate probes on fresh `NSTextCheckingResult()` instances.
+  Record any exception, or the archive contents or returned range if the call completes.
+
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
   a pattern ICU stops with a stack or time limit (for example `(a|a)*b` on a few thousand `a`)

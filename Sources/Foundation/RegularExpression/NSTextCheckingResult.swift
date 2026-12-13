@@ -53,11 +53,10 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
     open func copy(with zone: NSZone? = nil) -> Any { self }
 
     open func encode(with coder: NSCoder) {
-        guard coder.allowsKeyedCoding else {
+        guard let expression, let match = ranges.first, coder.allowsKeyedCoding else {
             nashiUnimplemented("NSTextCheckingResult.encode(with:)")
         }
         coder.encode(expression, forKey: "NSRegularExpression")
-        guard let match = ranges.first else { return }
         coder.encode(match.location, forKey: "NSRangeLocation")
         coder.encode(match.length, forKey: "NSRangeLength")
         coder.encode(NSMutableArray(array: ranges.map(NSValue.init(range:))), forKey: "NSRangeArray")
@@ -84,7 +83,10 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
 
     @available(iOS 11.0, *)
     open func range(withName name: String) -> NSRange {
-        guard let index = expression?.groupIndex(named: name), index < numberOfRanges else {
+        guard let expression else {
+            nashiUnimplemented("NSTextCheckingResult.range(withName:)")
+        }
+        guard let index = expression.groupIndex(named: name), index < numberOfRanges else {
             return regexNotFound
         }
         return range(at: index)
