@@ -94,6 +94,11 @@ the constants. See the oracle answers below for the cases exercised.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
+- G8's `g6_rect` needs `import Foundation` to supply an Objective-C-representable
+  `CGRect` and `CGRect(x:y:width:height:)`. The oracle compiled the property and initializer.
+  The target cannot compile the property until the geometry declarations are available.
+  The API inventory lacks them, and [the CGFloat memo](CGFloat.md) assigns them to
+  separate areas. The KVC getter already handles the nested structure encoding.
 
 ### Not in this area
 
@@ -358,6 +363,12 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
+- G5, G8, T4. `g6_rect` checks the class of the box only. Record its `objCType` and
+  the coordinates and dimensions after assigning the box to a second rectangle property.
+  For a structure independent of geometry, read an `@objc` NSRange property, check both
+  fields through `rangeValue`, then set it from `NSValue(range:)` with different fields.
+  The implementation copies the structure bytes in both directions (see also
+  [NSNumber P8–P10](NSNumber.md) for NSValue's range operations).
 - G11, U7. Ask for `hidden`, `_hidden` and `plain` on Swift-only stored Int properties
   `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
   uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
