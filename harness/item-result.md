@@ -43,6 +43,12 @@ a new streak. Review rounds have no limit.
   For `varying` failures alone the flow retries landing once, including
   pre-landing lints, without another worker. A second consecutive
   landing with only `varying` failures ends the run `blocked`.
+- The flow compares nonempty `probeFindings` reports from Work as sets
+  of finding strings across the run. As with lint failures, a report
+  repeats if it contains the preceding set or matches any earlier set.
+  The first repeat warns the probe author. A second consecutive repeat
+  stops the run before another probe repair, even if the author returned
+  no areas for the oracle.
 - Editable `dirty` reports go to the implementer. Compare the exact
   path sets from both commands, ignoring order.
 - For each probe missing a golden, compare its [repair key](repair-sources.md).
@@ -54,6 +60,12 @@ a new streak. Review rounds have no limit.
 Invalid command results, protected edits by an implementer, protected
 conflicts or dirty paths, dirty baseline items and `judge-changed` still
 stop the run immediately.
+
+Baseline items skip initial implementation and go straight to Review
+after probe-only repairs. Explicit code findings, lint failures,
+editable conflicts and check failures assigned to Work still go to the
+implementer for repair, with instructions to leave `Sources/` alone.
+Review runs again before landing.
 
 ## Missing results across runs
 

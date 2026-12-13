@@ -256,14 +256,23 @@ class Item:
         if paths:
             self.oracle_paths = paths
 
-    def probes(self, findings):
+    def probes(self, findings, task=None, *, warn=False):
+        warning = "\n" + REPEAT if warn else ""
         authored = self.author("Answer these findings in the probes or the spec memo of the item (repair, add, or say why not), and commit. "
-                               "Return every Module/Area needing an oracle request in areas.\n" + compact(findings))
+                               "Return every Module/Area needing an oracle request in areas.\n" + compact(findings) + warning)
         self.request_goldens(authored.get("areas", []))
         self.require_goldens(self.check_goldens())
+        if self.args.get("baseline"):
+            return task
+        # A mixed review needs one implementation after probe repairs.
+        return (task + "\n" if task else "") + (
+            "Make the public probes pass, bring the memo in line, and commit.\n"
+            f"Goal of the item: {self.goal}")
 
     def implement(self, task):
         self.enter("Work")
+        if self.args.get("baseline"):
+            task += "\nThis is a baseline repair. Write nothing under Sources/."
         findings, prompt = [], task
         while True:
             done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}", WORK)
@@ -546,22 +555,18 @@ class Item:
 
     def cycle(self):
         task, probes = self.start(), []
+        reported = History()
         while True:
-            if self.args.get("baseline") and task:
-                probes.append(task)
-                task = None
             if probes:
-                self.probes(probes)
-                if not self.args.get("baseline"):
-                    # A mixed review needs one implementation after probe repairs.
-                    task = (task + "\n" if task else "") + (
-                        "Make the public probes pass, bring the memo in line, and commit.\n"
-                        f"Goal of the item: {self.goal}")
-            if task:
-                probes = self.implement(task)
-                task = None
-                if probes:
-                    continue
+                task = self.probes(probes, task)
+            while task:
+                findings = self.implement(task)
+                if not findings:
+                    break
+                state = reported.record((finding,) for finding in findings)
+                if state == "stuck":
+                    self.stuck("implementer probe findings repeated three times in a row")
+                task = self.probes(findings, warn=state == "warn")
             task, probes = self.review()
             if not task and not probes:
                 task, probes = self.land()

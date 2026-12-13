@@ -1253,6 +1253,31 @@ else:
         self.assertIn("Its output is failed-check.out;", self.calls()[-4]["task"])
         self.assertEqual(json.loads(self.calls()[-3]["task"].splitlines()[1]), ["invalid probe"])
 
+    def test_repeated_implementer_findings_warn_then_stop_when_the_author_returns_no_areas(self):
+        findings = ["missing case", "unclear memo"]
+        turns = [{"probeFindings": report} for report in (findings, findings[::-1], findings)]
+        self.scenario({"implementer": {"turns": turns}})
+        result = self.run_item([])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "implementer probe findings repeated three times in a row"))
+        self.assert_route(self.work + (["Spec and probes", "probe-author", "Oracle"] + self.work) * 2)
+        first, second = [c["task"] for c in self.calls() if c["role"] == "probe-author"][-2:]
+        self.assertEqual(json.loads(first.splitlines()[1]), findings)
+        self.assertEqual(json.loads(second.splitlines()[1]), findings[::-1])
+        self.assertNotIn(self.repeat, first)
+        self.assertIn(self.repeat, second)
+
+    def test_changed_implementer_findings_start_a_new_streak(self):
+        reports = ["missing case", "missing case", "unclear memo", "unclear memo"]
+        self.scenario({"implementer": {"turns": [{"probeFindings": [report]} for report in reports]},
+                       "probe-author": {"areas": [ITEM]}})
+        result = self.run_item([])
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_route((self.work + self.repair) * 4 + self.clean)
+        tasks = [c["task"] for c in self.calls() if c["role"] == "probe-author"][-4:]
+        self.assertEqual([json.loads(task.splitlines()[1]) for task in tasks], [[r] for r in reports])
+        self.assertEqual([self.repeat in task for task in tasks], [False, True, False, True])
+
     def test_an_oracle_refusal_goes_back_to_the_probe_author(self):
         write(Path(self.root, "harness/oracle-request"), """#!/bin/sh
 echo '{"id":"job"}'
@@ -1589,6 +1614,35 @@ exit 2
 
 class AreaConflictTest(FixConflictTest):
     kind = "area"
+
+    def test_baseline_review_lint_check_and_conflict_repairs_return_to_work(self):
+        memo = f"docs/spec/{ITEM}.md"
+        finding = dict(file=memo, problem="wrong count", where="code", mustFix=True)
+        self.scenario({"reviewer": {"turns": [{"findings": [finding]}]},
+                       "implementer": {"write": memo, "turns": [{"write": memo}, {"write": "docs/known-gaps.md"}]}})
+        write(Path(self.root, LINTS[1]), """#!/bin/sh
+if [ ! -f docs/known-gaps.md ]; then
+    echo 'license-check: missing notice'
+    exit 1
+fi
+""", 0o755)
+        git(self.root, "commit", "-qm", "require notice", "--", LINTS[1])
+        path = Path(self.root, ".git/land-failures")
+        path.write_text(json.dumps([self.check, dict(self.conflict, paths=[memo])]))
+        result = self.flow("area", dict(ARGS, kind="baseline"))
+        self.assertEqual(result["status"], "landed", result)
+        self.assert_owners()
+        self.assert_route(self.review + ["findings-holdout"] + self.clean[:-1] + self.clean * 3)
+        tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        review, lint, check, conflict = tasks
+        self.assertEqual(json.loads(review.splitlines()[1]), [finding])
+        self.assertIn("Lints failed before landing.", lint)
+        self.assertIn("Its output is failed-check.out;", check)
+        self.assertIn(f'rebase conflict in ["{memo}"]', conflict)
+        self.assertIn("run `git rebase main`", conflict)
+        for task in tasks:
+            self.assertIn("Write nothing under Sources/.", task)
+            self.assertNotIn("Make the public probes pass", task)
 
     def test_dirty_baseline_still_runs_no_implementer(self):
         path = Path(self.root, ".git/land-failures")
