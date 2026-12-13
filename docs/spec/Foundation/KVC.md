@@ -512,10 +512,15 @@ Probe names below are relative to `Foundation/KVC`.
   `m6_ordered_set_proxy_reads_indexed` (indexed accessors) and
   `m6_ordered_set_proxy_reads_property` (property with a setter) record the count, every
   element, and the first and last member before and after an insertion and a removal.
-  `m6_ordered_set_proxy_lookup_indexed` looks up a present member and an absent one, then
-  adds "q" to ["p", "q", "s"] and records `contains`, `index(of:)` (-1 for `NSNotFound`),
-  the count and the element at index 3. Index 1 or 3 and count 4 or 3 tell apart a proxy
-  that forwards every indexed position from one that removes duplicates.
+  Lookup is asked one call per probe. On indexed accessors over ["p", "q", "s"],
+  `m6_ordered_set_proxy_contains_indexed` and `m6_ordered_set_proxy_index_of_indexed` call
+  `contains` and `index(of:)` (-1 for `NSNotFound`) with "s" and "zz".
+  `m6_ordered_set_proxy_contains_property` and `m6_ordered_set_proxy_index_of_property` make
+  the same calls on a setter-backed proxy. For the duplicate,
+  `m6_ordered_set_proxy_duplicate_elements` adds "q" and reads the count and elements without
+  a lookup (count 4 or 3 tells apart a proxy that keeps every indexed position from one that
+  removes duplicates), and `m6_ordered_set_proxy_index_of_duplicate` calls `index(of: "q")`
+  on accessors holding "q" at indexes 1 and 3. See "Ended the process".
 
 ## Boundaries and interactions of each symbol
 
@@ -688,7 +693,7 @@ The `kvc-conform` target run exited `killed` after printing the
 
 ## Ended the process
 
-G13, P4, U6, S4, M4, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
+G13, P4, U6, S4, M4, M6, O15, O17, O18, O20, O21 and O22. These calls ended the oracle process on an NSObject
 subclass or a collection. The discarded probes and the original versions of the two probes
 repaired in `c641e38d3` have no golden for the failing call.
 
@@ -761,3 +766,13 @@ the U and M probes), and operators on collections that support them.
   `setValue:forUndefinedKey:` override ended the process with `NSUnknownKeyException`.
   Precondition: the general one above (the key is not handled for writing). One step short:
   the three repaired `s8_string_to_*` probes, which override that method.
+- M6. An indexed-backed ordered-set proxy (accessors `countOfItems`, `objectInItemsAtIndex:`,
+  `insertObject:inItemsAtIndex:` and `removeObjectFromItemsAtIndex:` over ["p", "q", "s"])
+  ended the process in a probe that called, in order, `contains("s")`, `index(of: "s")`,
+  `contains("zz")`, `index(of: "zz")`, `add("q")`, `contains("q")`, `index(of: "q")`, `count`
+  and `object(at: 3)`. The failing call is not isolated and no precondition can be given yet.
+  Probe `m6_ordered_set_proxy_lookup_indexed` was discarded and has no golden. One step short:
+  `m6_ordered_set_proxy_reads_indexed` (count and element reads),
+  `m2_ordered_set_indexed_methods_add_existing` (`add("q")`) and
+  `m6_ordered_set_proxy_duplicate_elements`; nearest inputs: the other
+  `m6_ordered_set_proxy_contains_*` and `m6_ordered_set_proxy_index_of_*` probes.
