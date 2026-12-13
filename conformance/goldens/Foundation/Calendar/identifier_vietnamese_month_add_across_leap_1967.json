@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/Calendar/identifier_vietnamese_month_add_across_leap_1967",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": [43, 11, 22, 0]
+    },
+    {
+      "key": "years",
+      "kind": "value",
+      "value": [42, 42, 42, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 43, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 44, 45]
+    },
+    {
+      "key": "months",
+      "kind": "value",
+      "value": [10, 11, 12, 1, 2, 3, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 1]
+    },
+    {
+      "key": "days",
+      "kind": "value",
+      "value": [22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22, 22]
+    },
+    {
+      "key": "leaps",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, true, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "month_range_in_year",
+      "kind": "value",
+      "value": [1, 13]
+    },
+    {
+      "key": "day_range_in_month",
+      "kind": "value",
+      "value": [1, 31]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c68f591cc2f4a88a0f858b8937dbc2d49f6f6f2221332e5553073fc9a49f38d"
+}
