@@ -162,8 +162,10 @@ Before queuing a run, the requester runs `tools/gen-registry --check` on the who
 If that check refuses the tree, the requester writes and prints a version 1 result itself
 with status 2, empty `probes`, null `oracle_env_sha256` and the diagnostic in `error`.
 For probe ids equal ignoring case, the diagnostic names both public ids. If any member is
-held, it gives only the area and the holdout tree path. A command-line error or an empty
-area still gives no result.
+held, it gives only the area and the holdout tree path. For conflicting top-level declarations
+in an area (ADR-0118), it names the two public ids and the declared name. If either probe is
+held, it gives only the area and the path of a fresh report under the worktree's holdout
+directory. A command-line error or an empty area still gives no result.
 
 ## Exit statuses
 

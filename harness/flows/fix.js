@@ -128,6 +128,7 @@ async function requestArea(phase, area, oracle) {
     previous = head.output
     await author(`The oracle refused ${area}. Read the full result from the repository root:
 ${path}
+If the error points to a declaration report, read it in the item worktree. Resolve conflicting top-level declarations without changing what the probes ask.
 Repair the probe tree and commit. Never delete a probe by hand. For a case collision, preserve the question and use git mv to give the new probe without a golden or passing line a distinct name, updating its function name as needed. The flow will request ${area} again.`, phase)
     oracle = null
   }

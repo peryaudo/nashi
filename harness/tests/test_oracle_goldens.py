@@ -297,6 +297,7 @@ class MissingGoldensTest(unittest.TestCase):
                     for i, prompt in enumerate(prompts[1:], 1):
                         path = "oracle/results/" + ("" if public else "conformance/holdout/") + "job-%d.json" % i
                         self.assertEqual([line for line in prompt.splitlines() if line.startswith("oracle/results/")], [path])
+                        self.assertIn("If the error points to a declaration report, read it in the item worktree.", prompt)
                         self.assertIn("Never delete a probe by hand", prompt)
                         self.assertIn("tools/conform --discard", prompt)
 
@@ -584,6 +585,25 @@ class RequestCaseTest(unittest.TestCase):
                         for name in ("Lookup", "LOOKUP"):
                             self.assertIn(self.area + "/" + name, result["error"].split())
             twin.unlink()
+
+    def test_clashing_declarations_refused_before_queuing_with_a_saved_repair_result(self):
+        (self.public / "Lookup.swift").write_text("final class SameHelper {}")
+        (self.held / "Another.swift").write_text("struct SameHelper {}")
+        ran = subprocess.run(["harness/oracle-request", "--area", self.area, "--timeout", "2"], cwd=self.root,
+                             capture_output=True, text=True, timeout=10)
+        self.assertFalse((self.root / "started").exists())
+        self.assertEqual(list((self.root / "oracle/queue").iterdir()), [])
+        self.assertEqual((ran.returncode, ran.stderr), (2, ""))
+        result = json.loads(ran.stdout)
+        self.assertEqual((result["ok"], result["exit"], result["probes"]), (False, 2, []))
+        saved = self.root / "oracle/results" / (result["id"] + ".json")
+        self.assertEqual(json.loads(saved.read_text()), result)
+        for secret in ("Lookup", "Another", "SameHelper"):
+            self.assertNotIn(secret, ran.stdout + ran.stderr)
+        self.assertRegex(result["error"], r"^gen-registry: Alpha/Beta: see conformance/holdout/\.[\w-]+\.txt\Z")
+        report = self.root / result["error"].split()[-1]
+        self.assertEqual(report.read_text(), "Alpha/Beta: conflicting top-level name 'SameHelper' "
+                         "in Alpha/Beta/Another and Alpha/Beta/Lookup\n")
 
     def test_broken_registry_does_not_publish_or_start_a_repair(self):
         # tools/gen-registry, --check report version 1.

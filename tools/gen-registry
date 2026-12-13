@@ -22,10 +22,9 @@ Two documents decide it, and the self-test holds this tool to their text:
   conformance/holdout; an id belongs to one set; names that start with `.` are not probes; no
   file over 16 MiB is read.
 
-Id and function come from the path alone. The source is never searched for a declaration: whether
-the function exists, is visible, and has the right type is the compiler's to say when the table
-is built (.claude/agents/nashi-implementer.md R50). A source is opened only to see that it is a
-readable UTF-8 file.
+Id and function come from the path alone. When the table is built, the compiler decides whether
+the function exists, is visible, and has the right type (.claude/agents/nashi-implementer.md R50).
+Table generation checks that each source is readable UTF-8. Only --check examines declarations.
 
 The table (format 2)
 --------------------
@@ -64,6 +63,15 @@ areas and the path of the holdout tree identify the group (ADR-0117). On success
 above is the entire output. A refusal prints one or more lines beginning with `gen-registry: `
 on standard error and nothing on standard output.
 
+--check also checks top-level names across both sets in each area (ADR-0118). Swift's
+-dump-parse JSON identifies declarations visible across files. Only repeated names involving
+functions require overload resolution, using the compiler's redeclaration and ambiguity
+diagnostics and their notes. For parameter types the Linux compiler cannot find, we repeat
+the signature check with a distinct nominal type per missing identifier. This cannot
+resolve SDK-only type aliases. Other type errors are for the oracle. No build is needed.
+The syntax trees and diagnostics travel over private pipes. For conflicts involving the
+holdout a fresh file there keeps the details for that refusal.
+
 What fails
 ----------
 Any of these is reported on standard error, the exit status is 1, and nothing is written, because
@@ -88,13 +96,15 @@ a probe that dropped out of the table would never be judged:
 - an --output path that exists and is not a regular file, or a table that cannot be written.
 
 Passed over, and never opened: names that start with `.`, and entries that are neither
-directories nor named .swift, whatever kind they are. Diagnostics name paths only, never file
-contents. A wrong command line exits with status 2.
+directories nor named .swift, whatever kind they are. Table diagnostics name paths only.
+--check may also name conflicting public declarations. A wrong command line exits with status 2.
 
 A failure of this tool that is none of the above is reported as `gen-registry: internal error
 (<type of the error>)` with exit status 3, so that it is never read as a verdict on the tree.
 """
 import argparse
+import concurrent.futures
+import itertools
 import json
 import os
 import re
@@ -212,7 +222,7 @@ def scan_tree(root, tree, holdout, errors, check=False):
 
 
 def check_source(root, probe, errors):
-    """Report a source that is not a readable UTF-8 file of at most MAX_SOURCE_BYTES bytes."""
+    """Return the source bytes, reporting any file that is not readable UTF-8 within the limit."""
     try:
         # Without O_NONBLOCK a FIFO that took the file's place after the listing would block here.
         handle = os.open(os.path.join(root, probe.path), os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK | os.O_CLOEXEC)
@@ -230,8 +240,187 @@ def check_source(root, probe, errors):
             errors.append("%s: larger than 16 MiB, which no source that is read may be" % probe.path)
             return
         data.decode("utf-8")
+        return data
     except (OSError, UnicodeDecodeError) as error:
         errors.append("%s: unreadable (%s)" % (probe.path, type(error).__name__))
+
+
+class CheckFailure(Exception):
+    """The compiler did not give a usable answer."""
+
+
+FRONTEND = ["swiftc", "-frontend", "-swift-version", "6", "-parse-as-library", "-suppress-warnings",
+            "-diagnostic-style", "llvm", "-debug-diagnostic-names", "-show-diagnostics-after-fatal"]
+DIAGNOSTIC = re.compile(r"(.+):(\d+):(\d+): (error|note|warning): .* \[(\w+)\]$")
+DECLARATIONS = {"class_decl", "struct_decl", "enum_decl", "protocol", "typealias", "func_decl", "var_decl"}
+
+
+def compiler(arguments, paths, extra=b""):
+    # Neither the syntax trees nor raw diagnostics may reach the caller's output.
+    ran = subprocess.run(FRONTEND + arguments, input=extra, capture_output=True)
+    diagnostics = []
+    missing = set()
+    for line in ran.stderr.decode("utf-8", "replace").splitlines():
+        match = DIAGNOSTIC.fullmatch(line)
+        if match:
+            path, row, column, level, code = match.groups()
+            diagnostics.append((path, int(row), int(column), level, code))
+            if code == "cannot_find_type_in_scope":
+                name = line.split("'")[-2]
+                if name.isidentifier():
+                    missing.add(name)
+    errors = {path for path, _, _, level, _ in diagnostics if level == "error"}
+    if ran.returncode != (1 if errors else 0) or not errors.issubset(paths):
+        raise CheckFailure("Swift compiler failed during %s (exit %d)" % (arguments[0], ran.returncode))
+    return ran.stdout.decode(), diagnostics, missing
+
+
+def parse_batch(batch):
+    """One compiler JSON object per primary file, with byte ranges in that file."""
+    paths = [p.full_path for p in batch]
+    args = [arg for path in paths for arg in ("-primary-file", path)]
+    options = ["-dump-ast-format", "json", "-experimental-skip-all-function-bodies"]
+    text, diagnostics, _ = compiler(["-dump-parse", *options, *args], paths)
+    invalid = {path for path, _, _, level, _ in diagnostics if level == "error"}
+    if invalid:
+        return invalid
+    decoder = json.JSONDecoder()
+    position = 0
+    for probe in batch:
+        tree, position = decoder.raw_decode(text, position)
+        # -dump-parse omits conditional blocks. Ask the compiler for its active clauses.
+        if b"#if" in probe.source:
+            active, _, _ = compiler(["-dump-ast", *options, probe.full_path], [probe.full_path])
+            tree = json.loads(active)
+        if tree["_kind"] != "source_file" or tree["filename"] != probe.full_path:
+            raise CheckFailure("unexpected Swift parser output")
+        probe.declarations = list(declarations(tree, len(probe.source)))
+    if position != len(text):
+        raise CheckFailure("extra Swift parser output")
+    return set()
+
+
+def declarations(tree, size):
+    """Visible top-level names and the source ranges where the compiler points to them."""
+    for item in tree.get("items", []):
+        kind = item["_kind"]
+        if kind not in DECLARATIONS or item.get("implicit"):
+            continue
+        if any(attr["_kind"] == "access_control_attr" and attr["access_level"] in ("private", "fileprivate")
+               for attr in item.get("attrs", [])):
+            continue
+        name = item["name"]["base_name"]["name"]
+        start, end = item["range"]["start"], item["range"]["end"]
+        # Restrict diagnostics to the header, excluding local and member declarations.
+        if kind == "func_decl":
+            end = item["params"]["range"]["start"]
+        for member in item.get("members", []):
+            if not member.get("implicit"):
+                end = min(end, member["range"]["start"] - 1)
+        if (not isinstance(name, str) or not name or type(start) is not int or type(end) is not int
+                or not 0 <= start <= end < size):
+            raise CheckFailure("invalid Swift declaration")
+        yield name, kind, start, end
+
+
+def typecheck(probes, overloads):
+    """Link each redeclaration or ambiguous lookup to the declarations the compiler names."""
+    paths = {p.full_path: p for p in probes}
+    # Keep the whole module in scope. Only bodies mentioning a candidate name can
+    # contribute a lookup, including a call in a third file.
+    inputs = []
+    for path, probe in paths.items():
+        if any(name in probe.source for name in overloads):
+            inputs.append("-primary-file")
+        inputs.append(path)
+    text, diagnostics, missing = compiler(["-typecheck", *inputs], paths)
+    if missing:
+        # An unresolved parameter type suppresses redeclaration diagnostics. Give each missing
+        # type its own identity for a second signature pass, without judging calls against it.
+        extra = "// SPDX-License-Identifier: Apache-2.0\n" + "".join("class `%s` {}\n" % name for name in sorted(missing))
+        output, signatures, _ = compiler(["-typecheck", "-experimental-skip-all-function-bodies", *inputs, "-"],
+                                         paths, extra.encode())
+        text += output
+        diagnostics.extend(d for d in signatures if d[-1] in ("invalid_redecl", "invalid_redecl_prev"))
+    if text:
+        raise CheckFailure("unexpected Swift type checker output")
+    pairs = set()
+    candidates = []
+    error = None
+    for path, row, column, level, code in diagnostics:
+        if level == "error":
+            error, candidates = code, []
+        if path not in paths or not (
+                (error == "invalid_redecl" and code in ("invalid_redecl", "invalid_redecl_prev"))
+                or (error and error.startswith("ambiguous_") and level == "note" and code.startswith("found_candidate"))):
+            continue
+        probe = paths[path]
+        lines = probe.source.splitlines(keepends=True)
+        offset = sum(map(len, lines[:row - 1])) + column - 1
+        for name, _, start, end in probe.declarations:
+            if start <= offset <= end:
+                for other_name, other in candidates:
+                    if name == other_name and probe.id != other:
+                        pairs.add((name, *sorted((probe.id, other))))
+                candidates.append((name, probe.id))
+    return pairs
+
+
+def conflicts(probes):
+    names = {}
+    for probe in probes:
+        for name, kind, _, _ in probe.declarations:
+            names.setdefault(name, []).append((probe, kind))
+    pairs = set()
+    overloads = set()
+    for name, group in names.items():
+        for (left, a), (right, b) in itertools.combinations(group, 2):
+            if left == right:
+                continue
+            # Types and globals cannot overload. This also catches a global whose initializer
+            # cannot be resolved without the simulator. Functions need overload resolution.
+            if "func_decl" in (a, b):
+                overloads.add(name.encode())
+            else:
+                pairs.add((name, left.id, right.id))
+    if overloads:
+        pairs.update(typecheck(probes, overloads))
+    return pairs
+
+
+def declaration_errors(root, probes):
+    areas = {}
+    for probe in probes:
+        probe.full_path = os.path.abspath(os.path.join(root, probe.path))
+        areas.setdefault(probe.id.rsplit("/", 1)[0], []).append(probe)
+    # Bound the argument list and the size of each AST. A batch is only parsed, never linked.
+    batches = [probes[i:i + 256] for i in range(0, len(probes), 256)]
+    with concurrent.futures.ThreadPoolExecutor(max_workers=min(12, os.cpu_count() or 1)) as pool:
+        invalid = set().union(*pool.map(parse_batch, batches))
+    if invalid:
+        return ["%s: Swift syntax error" % area for area, files in areas.items() if any(p.full_path in invalid for p in files)]
+
+    errors, protected = [], {}
+    held = {p.id for p in probes if p.holdout}
+    for area, files in areas.items():
+        pairs = conflicts(files)
+        hidden = {name for name, left, right in pairs if left in held or right in held}
+        for name, left, right in sorted(pairs):
+            message = "%s: conflicting top-level name '%s' in %s and %s" % (area, name, left, right)
+            if name in hidden:
+                protected.setdefault(area, []).append(message)
+            else:
+                errors.append(message)
+    if protected:
+        tree = TREES[1][0]
+        with tempfile.NamedTemporaryFile(mode="w", dir=os.path.join(root, tree), encoding="utf-8",
+                                         prefix=".holdout-names-clashes-", suffix=".txt", delete=False) as report:
+            for messages in protected.values():
+                for message in messages:
+                    print(message, file=report)
+        for area in protected:
+            errors.append("%s: see %s/%s" % (area, tree, os.path.basename(report.name)))
+    return errors
 
 
 def collision(group):
@@ -242,7 +431,7 @@ def collision(group):
 
 
 def collect(root, check=False):
-    """All probes sorted by id, and the errors that keep the table from being generated."""
+    """All probes sorted by id, and errors in the tree or the additional --check pass."""
     errors = []
     probes = []
     conformance = os.path.join(root, "conformance")
@@ -280,13 +469,14 @@ def collect(root, check=False):
     for probe in probes:
         # Lowercased, because the oracle builds on a file system that ignores case.
         by_function.setdefault(probe.function.lower(), []).append(probe)
-        if check and probe.holdout:
-            problems = []
-            check_source(root, probe, problems)
-            if problems:
-                errors.append("%s: unreadable source in conformance/holdout" % probe.id.rsplit("/", 1)[0])
+        problems = []
+        source = check_source(root, probe, problems)
+        if check:
+            probe.source = source
+        if check and probe.holdout and problems:
+            errors.append("%s: unreadable source in conformance/holdout" % probe.id.rsplit("/", 1)[0])
         else:
-            check_source(root, probe, errors)
+            errors.extend(problems)
     for group in by_function.values():
         if len(group) > 1:
             if check and any(p.holdout for p in group):
@@ -294,6 +484,8 @@ def collect(root, check=False):
                 continue
             errors.append("%s: these paths give the same function name %s (§7.1)"
                           % (", ".join(p.path for p in group), group[0].function))
+    if check and probes and not errors:
+        errors += declaration_errors(root, probes)
     return probes, sorted(errors)
 
 
@@ -454,6 +646,9 @@ def run(argv):
     """main, with every failure it did not foresee reported under a status of its own."""
     try:
         return main(argv)
+    except CheckFailure as error:
+        complain(str(error))
+        return 3
     except Exception as error:  # the top level: a failure of this tool is no verdict on the tree
         complain("internal error (%s)" % type(error).__name__)
         return 3
@@ -642,6 +837,91 @@ class SelfTest(unittest.TestCase):
         result = self.run_tool("--check")
         self.assertEqual((result.returncode, result.stdout), (1, ""))
         self.assertIn("conformance/probes/A/stray.swift: a probe must be at", result.stderr)
+
+    def test_check_rejects_visible_top_level_declarations_across_public_files(self):
+        self.put("conformance/probes/Alpha/Beta/First.swift", """
+import ProbeKit
+final class Helper { }
+func convert(_ x: Int) -> Int { x }
+func record(_ r: Recorder) {}
+let (_, shared) = (1, 2)
+""")
+        self.put("conformance/probes/Alpha/Beta/Second.swift", """
+import ProbeKit
+struct Helper { }
+func convert(_ value: Swift.Int) -> Int { value }
+func record(_ value: Recorder) {}
+private(set) var shared = 42
+""")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (1, "", "".join(
+            "gen-registry: Alpha/Beta: conflicting top-level name '%s' in Alpha/Beta/First and Alpha/Beta/Second\n"
+            % name for name in ("Helper", "convert", "record", "shared"))))
+
+    def test_check_allows_file_scoped_nested_and_overloaded_names(self):
+        for tree, filename, parameter in (("probes", "First", "Int"), ("holdout", "Second", "String")):
+            self.put("conformance/%s/Alpha/Beta/%s.swift" % (tree, filename), """
+private class Helper { }
+fileprivate let shared = 1
+private func make() {}
+struct %s { class Inner { } }
+func convert(_ value: %s) { struct Local { } }
+""" % (filename, parameter))
+        self.put("conformance/probes/Alpha/Gamma/Third.swift", "struct First {}")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr), (0, "gen-registry: OK 3 probes\n", ""))
+
+        for tree, filename in (("probes", "First"), ("holdout", "Second")):
+            self.put("conformance/%s/Alpha/Beta/%s.swift" % (tree, filename), "class Helper {}")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout), (1, ""))
+        self.assertRegex(result.stderr, r"^gen-registry: Alpha/Beta: see conformance/holdout/\.[\w-]+\.txt\n\Z")
+
+    def test_check_rejects_ambiguous_use_in_a_third_file_only_for_candidates(self):
+        for name, parameter in (("First", "UInt8"), ("Second", "Int32"), ("Third", "String")):
+            self.put("conformance/probes/Alpha/Beta/%s.swift" % name, "func choose(_ x: %s) {}" % parameter)
+        self.put("conformance/probes/Alpha/Beta/Caller.swift", "func run() { choose(1) }")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: Alpha/Beta: conflicting top-level name 'choose' "
+                          "in Alpha/Beta/First and Alpha/Beta/Second\n"))
+
+    def test_check_uses_compiler_for_conditional_declarations(self):
+        self.put("conformance/probes/Alpha/Beta/First.swift", "typealias Active = Int\nclass Inactive {}")
+        self.put("conformance/probes/Alpha/Beta/Second.swift",
+                 "#if true\nclass Active {}\n#else\nclass Inactive {}\n#endif\n")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stdout, result.stderr),
+                         (1, "", "gen-registry: Alpha/Beta: conflicting top-level name 'Active' "
+                          "in Alpha/Beta/First and Alpha/Beta/Second\n"))
+
+    def test_check_keeps_both_ids_and_name_in_a_fresh_protected_report(self):
+        self.put("conformance/probes/Alpha/Beta/PublicSide.swift", "func concealedName() {}")
+        self.put("conformance/holdout/Alpha/Beta/OtherSide.swift", "func concealedName() {}")
+        reports = set()
+        for _ in range(2):
+            result = self.run_tool("--check")
+            self.assertEqual((result.returncode, result.stdout), (1, ""))
+            for secret in ("PublicSide", "OtherSide", "concealedName"):
+                self.assertNotIn(secret, result.stdout + result.stderr)
+            self.assertRegex(result.stderr, r"^gen-registry: Alpha/Beta: see conformance/holdout/\.holdout-names-clashes-[\w-]+\.txt\n\Z")
+            path = result.stderr.split()[-1]
+            reports.add(path)
+            with open(os.path.join(self.root, path), encoding="utf-8") as report:
+                self.assertEqual(report.read(), "Alpha/Beta: conflicting top-level name 'concealedName' "
+                                 "in Alpha/Beta/OtherSide and Alpha/Beta/PublicSide\n")
+        self.assertEqual(len(reports), 2)
+
+    def test_check_compiler_failure_is_never_a_pass_or_a_tree_refusal(self):
+        self.put("conformance/probes/Alpha/Beta/First.swift")
+        for answer in ("exit 17", "echo broken", "exit 0"):
+            with self.subTest(answer=answer):
+                self.put("swiftc", "#!/bin/sh\n" + answer + "\n")
+                os.chmod(os.path.join(self.root, "swiftc"), 0o755)
+                with unittest.mock.patch.dict(os.environ, PATH=self.root):
+                    result = self.run_tool("--check")
+                self.assertEqual((result.returncode, result.stdout), (3, ""))
+                self.assertTrue(result.stderr.startswith("gen-registry: "))
 
     def test_check_reports_both_public_ids_even_in_differently_cased_directories(self):
         for twin in ("Alpha/Beta/loOKup", "alpha/Beta/Lookup", "Alpha/BETA/Lookup"):
