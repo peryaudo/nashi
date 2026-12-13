@@ -389,13 +389,17 @@ Probe identifiers below are relative to `Foundation/Decimal`.
   at −1, −127, −128, −166 and −200 (`nsdecimalround_scale_zero_nan_exponents`; the inputs are
   zero, a zero parsed as `0.000` and NaN, so that keeping the input's exponent and replacing it
   come out differently).
-- `pow` with the exponent `Int.min`, which has no positive counterpart, is asked for the bases
-  1 and −1, each in a probe of its own (`pow_int_min_base_one`, `pow_int_min_base_minus_one`;
-  U14).
+- `pow` with the exponent `Int.min`, which has no positive counterpart, ended the oracle's
+  process (E5). The bases 1 and −1 are asked one step above it, each in a probe of its own
+  (`pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one`), and at −1001 and
+  −1000 (`pow_negative_thousand_unit_bases`; U14).
 - How a user's `switch` over the two enumerations compiles is asked with every named case,
-  once with no default and once with `@unknown default`
+  once with `@unknown case _` and once with `@unknown default`
   (`compile_enum_RoundingMode_switch_no_default`, `…_switch_unknown_default`,
   `compile_enum_CalculationError_switch_no_default`, `…_switch_unknown_default`; U12, U13).
+  With neither, the oracle's compiler rejected both switches (run of 2026-12-13): "switch
+  covers known cases, but '…' may have additional unknown values". So a `switch` that names
+  every case of either enumeration still needs a clause for unknown values.
 - The modes with raw values 4, 5 and `UInt.max` stand next to the four named ones on inputs
   that need rounding (`nsdecimalround_unnamed_mode`, `nsdecimalround_unnamed_mode_coarse`,
   `nsdecimaladd_unnamed_mode`, `…subtract…`, `…multiply…`, `…divide…`, `…power…`,
@@ -467,6 +471,16 @@ E4. `NSDecimalRound` of zero or NaN at scale `Int.min + 1`.
   values and four modes does not return in time was not observed, so none narrower can be
   given.
 - Bounded by `nsdecimalround_scale_minus_100000_zero_nan` (same values, a nearer scale).
+
+E5. `pow(_:_:)` with the exponent `Int.min`.
+- Recorded call (oracle run of 2026-12-13; the probes `pow_int_min_base_one` and
+  `pow_int_min_base_minus_one` were discarded): the free function `pow(x, Int.min)`, one
+  probe with `x` equal to `Decimal(1)` and one with `Decimal(-1)`. It has no receiver state;
+  nothing preceded the call. Each probe ended the process.
+- Precondition: the exponent is `Int.min` and the base is 1 or −1. Other bases were not
+  observed.
+- Bounded by `pow_int_min_plus_one_base_one`, `pow_int_min_plus_one_base_minus_one` (one
+  step above) and `pow_negative_thousand_unit_bases`.
 
 ## Implementation notes
 
