@@ -10,6 +10,7 @@ internal import NashiRuntime
 open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCoding {
     public typealias Key = __NSAttributedStringKey
 
+    @frozen
     public struct EnumerationOptions: OptionSet, BitwiseCopyable, Sendable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }

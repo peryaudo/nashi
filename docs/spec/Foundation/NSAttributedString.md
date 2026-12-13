@@ -635,8 +635,16 @@ golden.
 With the target line added locally on 2026-12-12, the first build of
 `make conform FILTER=Foundation/NSAttributedString` left out 4 of 321 probes
 because they did not compile. That diagnostic did not identify the four probes
-or give a final result. The target line was left out of the commit to preserve
-the baseline passes pending the range pointer declaration described above.
+or give a final result. Type-checking all 72 public compile probes together with
+the target compiler then reported `cannot find type 'NSRangePointer' in scope`
+on the four function references for A1, A4, L1 and L2. All four probes are in
+`PASSING.txt`. The area stays on the baseline pending the range pointer
+declaration described above.
+
+Compiling the public behavior probes as a target client also triggered Swift's
+trivial-lowering assertion for `EnumerationOptions`. Its single `UInt` now has
+a frozen layout across the Foundation module boundary, as in
+`ISO8601DateFormatter.Options`. The target build still needs verification.
 
 `make conform FILTER=Foundation/NSAttributedString` against the toolchain's Foundation
 ([SCF]), 2026-12-07: 306 of the 321 public probes PASS and 15 FAIL, none TRAP. The figure was
