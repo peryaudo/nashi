@@ -17,11 +17,9 @@ has happened and its answers are in "Oracle answers" below; the items above keep
 `Foundation/NSSet`, `Foundation/NSArray` or `Foundation/NSIndexSet`, it says so, and that is a
 fact about those classes only; here it is a reason to keep a case apart, not an answer.
 
-This is a baseline area (PROMPT.md §7.6, "Baseline areas"): it is not listed in
-`conformance/TARGET_AREAS.txt`, so the unit is this memo, the `api-docs` entries, the probes and
-their goldens, and nothing under `Sources/`. The BACKLOG line
-`Foundation/NSOrderedSetImplementation` implements the classes from this memo and the public
-probes and lists the area.
+The area is listed in `conformance/TARGET_AREAS.txt`. The classes are implemented in
+`Sources/Foundation/Set/NSOrderedSet.swift`, with Objective-C enumeration and description
+support in `OrderedSetSupport.m` and the shared collection formatter in `NSDictionary.m`.
 
 The reference pages say that an ordered set is an ordered collection of distinct objects, static
 for `NSOrderedSet` and changeable for `NSMutableOrderedSet`, and that it is meant for cases where
@@ -229,7 +227,10 @@ themselves are the probe author's stage.
   `.firstEqual` or `.lastEqual` the index among equal members those options name, and
   `NSNotFound` if nothing matches; with `.insertionIndex` it answers where the object would have
   to be inserted to keep the order: a match's index as before, otherwise the index of the
-  smallest greater member, or the end when the object is greater than all. A range whose end is
+  smallest greater member, or the end when the object is greater than all. With both
+  `.lastEqual` and `.insertionIndex`, the simulator gives the
+  position *after* the last match (3 in `b2_tens_insertion_last`, beside 2 in
+  `b2_tens_last_equal`), contrary to the page's matching-index description. A range whose end is
   past `count` raises; on an unsorted set the result is undefined [OSm].
 
 ### Block searches
@@ -245,7 +246,9 @@ themselves are the probe author's stage.
 - D20. The three `indexes` searches are declared to answer an `IndexSet`. Their pages describe
   the result as for the `index` searches: the index of a passing member, `NSNotFound` when none
   passes, and, for `indexes(options:ofObjectsPassingTest:)`, the last match when the options ask
-  for reverse order [OSm]. That text does not fit the declared type; S5 asks what they answer.
+  for reverse order [OSm]. The simulator contradicts that text. It returns all passing indexes,
+  including in reverse order of traversal (`s5_indexes_reverse_b_and_d` gives [1, 3]), or an
+  empty index set (`s5_indexes_none` and `s5_indexes_reverse_none`).
 
 ### Enumerating
 
@@ -278,8 +281,9 @@ themselves are the probe author's stage.
   [MOSm].
 - D29. `array` is a view of the ordered set that behaves as an immutable array, and `set` one that
   behaves as an immutable set. Neither can change the ordered set, but a later change of the
-  ordered set shows through them, since no copy is made [OSm]. Whether the Swift values of type
-  `[Any]` and `Set<AnyHashable>` keep that property is A2.
+  ordered set shows through them, since no copy is made [OSm]. The simulator differs for the
+  Swift array. It still holds a, b, c after adding d and removing a (`a2_array_after_changes`).
+  `a2_set_after_changes` records only a count of three, unchanged by that pair of edits.
 
 ### Text
 
@@ -714,6 +718,23 @@ statement about Apple's behavior.
 - `CVarArg`, `NSObjectProtocol`: compile probes only.
 
 ## Not probed
+
+- The implementation takes a Swift set value when `set` is read. An addition alone after
+  reading it, followed by a check for the new member, would distinguish a snapshot from a live
+  view. The order of several new members in `unionSet` follows Swift iteration as for C6. Compare
+  the added suffix with iteration of the argument to settle this (`w1_unionset_three` sorts it).
+- V5 measures relations between hashes. Using the member count satisfies those relations.
+  Comparing the hash with the count at multiple sizes would test the formula.
+- On growth during block enumeration the implementation finishes the batch, then reads from
+  the start up to the increase in count. `e6_add_inside_enumerate` records a, b, a for a single
+  append to a, b. Append two objects to three and record both indexes and objects to distinguish
+  how later batches start. E6 records no removal or replacement. An enumerator or iterator here
+  retains the original order, which a replacement of the next object would test.
+- When several bulk replacements collide with remaining members, skipped insertions here reduce
+  the subsequent insertion positions. Replace indexes 0 and 2 in a, b, c, d with d and x and
+  record the order to settle it. M12 and M13 observe a single collision each.
+- Levels outside the tested indentation range use the set formatter's existing bound
+  in `NSDictionary.m`. Levels -1 and 101 would distinguish clamping and rejection.
 
 - The calls the pages say raise: `object(at:)` and the subscript with an index at or above
   `count` or below zero; `objects(at:)` with an index outside the set;

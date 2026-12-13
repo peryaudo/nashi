@@ -709,23 +709,37 @@ static void appendMember(Text *text, id object, id locale, NSUInteger level) {
 // The description of a set (T1, T3, T4, T6): its members in the order of `allObjects`, one to a
 // line, separated by commas, between `{(` and `)}`, with the indent and the limit of levels of
 // the other collections' descriptions.
-NSString *_NashiDescriptionOfSet(NSSet *set, id locale, NSUInteger level) {
+static NSString *describeMembers(NSArray *members, id locale, NSUInteger level, BOOL ordered) {
     if (level > 100) {
         level = 100;
     }
-    NSArray *members = [set allObjects];
     NSUInteger count = [members count];
     Text text = {0};
     appendIndent(&text, level);
     appendASCII(&text, "{(\n");
     for (NSUInteger index = 0; index < count; index++) {
         appendIndent(&text, level + 1);
-        appendMember(&text, [members objectAtIndex:index], locale, level + 1);
+        id member = [members objectAtIndex:index];
+        if (ordered && [member respondsToSelector:@selector(descriptionWithLocale:indent:)]) {
+            appendString(&text, [member descriptionWithLocale:locale indent:level + 1]);
+        } else {
+            appendMember(&text, member, locale, level + 1);
+        }
         appendASCII(&text, index + 1 < count ? ",\n" : "\n");
     }
     appendIndent(&text, level);
     appendASCII(&text, ")}");
     return finished(&text);
+}
+
+NSString *_NashiDescriptionOfSet(NSSet *set, id locale, NSUInteger level) {
+    return describeMembers([set allObjects], locale, level, NO);
+}
+
+// NSOrderedSet.md D30, D31, T1 to T5. Swift owns the returned text.
+__attribute__((visibility("hidden")))
+NSString *_NashiOrderedSetDescription(NSArray *members, id locale, NSUInteger level) {
+    return [describeMembers(members, locale, level, YES) retain];
 }
 
 static NSInteger compareUnits(NSString *one, NSString *other);

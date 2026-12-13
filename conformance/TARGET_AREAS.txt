@@ -28,3 +28,4 @@ Foundation/JSONEncoder
 Foundation/CGFloat
 Foundation/JSONDecoder
 Foundation/DateFormatter
+Foundation/NSOrderedSet
