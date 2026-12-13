@@ -488,12 +488,23 @@ split the text
   text (precomposed é, reordered marks, U+0341 for U+0301), combine it with `\b` or `\B`,
   and the template refers to captures. The probe records UTF-16 units:
   `replacing_regex_range_inside_grapheme_word_boundary`. The method takes no locale.
-  The holdout has one probe of this on other text.
+  The unanchored precomposed patterns replace only the precomposed occurrence.
+  The unanchored decomposed pattern replaces the decomposed occurrence when its
+  base is still in range. A trailing word boundary permits replacement of the
+  marks in stored order only when the range begins at their base. The reordered
+  marks and the U+0341 patterns leave the receiver unchanged. With anchoring,
+  only the decomposed literal with a leading word boundary replaces text, when
+  the range begins exactly at its base.
 - Case-insensitive search with `\b` and `\B` before and after combining marks, a
   following letter and the dotted I itself, where a decomposed or precomposed dotted I
   carries further marks, with `tr_TR`, `az_AZ` and `en_US` locales, on a nonzero-origin
   slice, in ranges that start on the I or on a mark:
-  `range_regex_turkic_dotted_i_marks_word_boundary`.
+  `range_regex_turkic_dotted_i_marks_word_boundary`. All three locales record the
+  same UTF-16 offsets. When the range includes the dotted I, the following marks
+  and letter match with `\B`. When the range starts on a mark, a boundary after
+  the remaining marks or before the following letter matches. The tested dotted
+  I literals match with a leading `\b` or a trailing `\B` when their base is in
+  range.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
