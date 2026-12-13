@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u26_description_value_with_spaces",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab{\n    k = \"a b;c\";\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe57199a51ae24706944db68d9cec17a6633ed58aa6d91e13a40350edcaba24"
+}

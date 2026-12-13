@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u26_description_nested_values",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "ab{\n    k =     (\n        x,\n        \"y z\"\n    );\n}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd41b0b4df54a3ef0bd8fab66a68428936188857fe8c1bc94345888b9a87de0c"
+}

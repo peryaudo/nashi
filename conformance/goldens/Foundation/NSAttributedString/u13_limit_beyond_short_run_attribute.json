@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u13_limit_beyond_short_run_attribute",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d267a68d336adcc7bc5fcd992ae29abf7ea323ef1ba174eff7de08afc1179b3"
+}

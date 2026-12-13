@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSAttributedString/u24_hash_different_length",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb4b1b335ad097b4492567c8d56205250c88ec56a298c27c9c11c64d68c56403"
+}

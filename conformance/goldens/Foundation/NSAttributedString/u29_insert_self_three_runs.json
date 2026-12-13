@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u29_insert_self_three_runs",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "ababcc"
+    },
+    {
+      "key": "cells",
+      "kind": "value",
+      "value": ["k", "j", "k", "j", "k", "i"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "980a077da2b8eaa3e5cbd4ac17c81ba4c74e39694bcd9c68421d5af53e0cd0fa"
+}

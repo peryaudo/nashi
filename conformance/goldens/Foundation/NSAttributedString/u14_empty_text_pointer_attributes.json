@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSAttributedString/u14_empty_text_pointer_attributes",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59196ddcfc805feb92d8ee3559ab3897127e0680d45958bba6a37858d2e522c6"
+}
