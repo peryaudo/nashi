@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_native_value_integer_min",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value -9223372036854775808 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value -9223372036854775808 is invalid.\" UserInfo={NSInvalidValue=-9223372036854775808}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value -9223372036854775808 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7cbdbc1fcfbe86f12adb418eda6b1ecf38b129a905f51e1f2ab55c97895f101"
+}

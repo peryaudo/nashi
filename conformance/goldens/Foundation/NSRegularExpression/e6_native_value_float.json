@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSRegularExpression/e6_native_value_float",
+  "records": [
+    {
+      "key": "localized",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    },
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "Error Domain=NSCocoaErrorDomain Code=2048 \"The value 0.1 is invalid.\" UserInfo={NSInvalidValue=0.10000000149011612}"
+    },
+    {
+      "key": "failureReason_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "failureReason",
+      "kind": "value",
+      "value": "The value 0.1 is invalid."
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d154e8b50c6fc91269f1b5150510f44fad7cec3858bf8ef07d1fe79ab60db45"
+}
