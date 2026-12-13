@@ -74,7 +74,9 @@ private func exact(_ date: Date?) -> Int? { date.map { Int($0.timeIntervalSince1
 func probe_Foundation_FileManager_removeItem_symlink_to_directory(_ r: Recorder) {
     let s = Sandbox("removeItem_symlink_to_directory")
     defer { s.cleanup() }
-    s.write("d/a", "x"); s.link("l", s.p("d"))
+    s.mkdir("d"); s.write("d/a", "x"); s.link("l", s.p("d"))
     r.record("result", attempt(s) { try fm.removeItem(atPath: s.p("l")) })
     r.record("tree", s.tree())
+    r.record("target_exists", s.exists("d"))
+    r.record("child_kept", s.read("d/a") ?? "<none>")
 }

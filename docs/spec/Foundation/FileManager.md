@@ -528,3 +528,7 @@ The flow's `make conform FILTER=Foundation/FileManager` exited 2. It reported
 `enumerator_url_skips_package_descendants`. These probes observe descent for particular
 directories in the oracle app. Implementing classification for arbitrary directories requires
 a general rule or a complete authoritative source for the suffix domain (R68).
+
+Review answer (symbolic-link removal): `removeItem_symlink_to_directory` now creates the target
+directory and its child before linking, and records that both survive removal of the link.
+The package-classification finding stays answered above: no general rule is observable from probe files.
