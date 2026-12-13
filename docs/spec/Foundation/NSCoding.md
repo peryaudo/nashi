@@ -1,6 +1,13 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/NSCoding
 
+**Ten-entry replacement (ADR-0140): done.** The `Foundation/NSCodingListing` goal
+asks the implementer to report, before other work, that ten `api-docs` entries
+are to be made main's. They equal main `b4e43bf85`'s in keys, key order and
+values, so there is nothing left to report: an implementer session goes on to
+the rest of its work. The entry names, and why their position in the branch's
+file is left alone, are at the paragraph beginning "Under ADR-0140" below.
+
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
 `init(coder:)`, `encode(with:)` and `supportsSecureCoding`), for the abstract class `NSCoder`
 (keyed and sequential encoding and decoding, secure coding, the decoding failure policy and the
