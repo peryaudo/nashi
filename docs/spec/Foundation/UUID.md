@@ -295,11 +295,10 @@ golden of that text; each is repaired under its id.
   describe the unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
-  The last completed run of `make conform FILTER=Foundation/UUID` exited 0; the judge reported
-  `Foundation/UUID: public 186/186 PASS` against the Nashi target build, including the Linux
-  compile check for `random(using:)`. Two successive reruns through
-  `harness/long-run` reported `state=exited` and `exit=killed` after starting
-  `tools/conform --filter Foundation/UUID`. Neither produced a judge verdict.
+  A run of `make conform FILTER=Foundation/UUID` through `harness/long-run` on 2026-12-13
+  exited 0; the judge reported `Foundation/UUID: public 186/186 PASS` against the Nashi target
+  build, including the Linux compile check for `random(using:)`. Two earlier reruns there had
+  ended with `exit=killed` before a verdict; their cause is not known.
   The metadata audit found one struct entry in this area, one target-area listing, and
   49 Apple documentation URLs among the 55 area entries. The 47 current documentation entries
   link to 47 distinct public compile probes. Each golden names its probe, matches its Swift
