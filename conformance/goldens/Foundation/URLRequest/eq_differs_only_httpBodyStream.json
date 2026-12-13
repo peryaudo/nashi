@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_differs_only_httpBodyStream",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21caf761b66e5bec3c3b3c79c0d72cba1af9b13c74b8206cdc4805a630c71bf5"
+}

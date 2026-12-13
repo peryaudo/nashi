@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_identity_bridge",
+  "records": [
+    {
+      "key": "storedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changedCopySame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bridgedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bridgedBackSame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e031c50d17a6733d9e59fb40ddf7ac0a1e302060909e4f9f395e0685009504b8"
+}

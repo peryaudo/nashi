@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_nil_assign_over_stream_mut",
+  "records": [
+    {
+      "key": "hasStream",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f70028f17fae6259e63d649d399a98538d17ca8f2465457f4a21b3f9e4102d1"
+}

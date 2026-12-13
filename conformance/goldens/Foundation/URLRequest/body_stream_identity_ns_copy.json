@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/body_stream_identity_ns_copy",
+  "records": [
+    {
+      "key": "storedSame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copySame",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopySame",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad88c53616b743122b560207d4dc60c1a329a21858d87381318ecfba137fc7ca"
+}

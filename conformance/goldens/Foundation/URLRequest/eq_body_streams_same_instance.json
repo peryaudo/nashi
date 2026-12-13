@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_body_streams_same_instance",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1f38d37fe1890ba16f6fb54e01cf534870c24306aa4d3f1f82f14aae7112423"
+}

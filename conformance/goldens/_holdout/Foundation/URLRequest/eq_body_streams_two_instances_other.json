@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_body_streams_two_instances_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c47fe95e4a2b3a8edb1cef95447a420117bbf055dba8ff3d9fcdde9010a9ad3"
+}
