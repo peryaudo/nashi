@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_negative_values",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[-1.234.567][-9.876.543.210][-1.234,50][-0,0]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[-1 234 567][-9 876 543 210][-1 234,50][-0,0]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3d813406c2e3dab4b23d9b5a2992ea52e00f99b56fb525637dde31acd33e8b1"
+}

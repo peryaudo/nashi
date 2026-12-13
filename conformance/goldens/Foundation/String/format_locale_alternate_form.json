@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_alternate_form",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[1.234][5E+00][1.234][0xff][010]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[1 234][5E+00][1 234][0xff][010]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68c8dc1635cc1b6171a9a42a176b5031dc7fd39d8c4c0ec302a80dc19088b75e"
+}

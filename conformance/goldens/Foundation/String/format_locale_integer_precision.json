@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_integer_precision",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[007][     001.234][    -001.234][0][001.234.567][+000.042]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[007][     001 234][    -001 234][0][001 234 567][+000 042]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "717068b8fafdb6a0429602204a931422ec217466e034d8109365346142b9da49"
+}

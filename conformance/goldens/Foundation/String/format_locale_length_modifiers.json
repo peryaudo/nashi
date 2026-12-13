@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_length_modifiers",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[4.464][44][4.464][44][1.234.567.890][-1.234.567.890.123][1.234.567]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[4 464][44][4 464][44][1 234 567 890][-1 234 567 890 123][1 234 567]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bb8b77857c37709077e863ba45a3fdaef11ec277c6fc4065a2ed75fdbe3eee4"
+}

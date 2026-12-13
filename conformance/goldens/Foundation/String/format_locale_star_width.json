@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_star_width",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[   1.234.567][1.234.567][1.234,500]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[   1 234 567][1 234 567][1 234,500]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9d4c06fe4fbad6ae948de335b39661c0c8d75cab429b3318bf9c468c489755"
+}

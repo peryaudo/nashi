@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_width",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[   1.234.567][-1.234.567  ][    1.234,50][-1.234,50   ][1.234.567]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[   1 234 567][-1 234 567  ][    1 234,50][-1 234,50   ][1 234 567]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac4dd4bad630005b98d61e8f54710afc55c020b39a0676e66f8c1034737d7185"
+}

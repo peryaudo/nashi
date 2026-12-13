@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_flags_width_other",
+  "records": [
+    {
+      "key": "swiss",
+      "kind": "value",
+      "value": "[-0’000’054’321][  98’765.2][+54’321   ][-00’321]"
+    },
+    {
+      "key": "italian",
+      "kind": "value",
+      "value": "[-0.000.054.321][  98.765,2][+54.321   ][-00.321]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eea94c5340581a9f9e65c288e47f63462740df4219285935c1dd5346e5b2606"
+}

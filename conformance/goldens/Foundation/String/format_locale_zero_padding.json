@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_zero_padding",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[000.001.234.567][-000.001.234.567][-   1.234,50][+000.000.000.042][42          ]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[000 001 234 567][-000 001 234 567][-   1 234,50][+000 000 000 042][42          ]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e02b4c3d502f02e51937c64d740afb48602928cad7aa4add08d31ecc6a71d97c"
+}

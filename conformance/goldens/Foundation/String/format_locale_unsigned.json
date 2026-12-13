@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_unsigned",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[18.446.744.073.414.584.320][18.446.744.073.709.551.615][1.234.567][000.000.001.234]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[18 446 744 073 414 584 320][18 446 744 073 709 551 615][1 234 567][000 000 001 234]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40a91259859b274388ebf169f8e803dc32a62cbf51d84aaefbb175dde384790c"
+}

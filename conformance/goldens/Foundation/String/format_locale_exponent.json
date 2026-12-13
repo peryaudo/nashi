@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_exponent",
+  "records": [
+    {
+      "key": "german",
+      "kind": "value",
+      "value": "[1,234568E+03][-1,234000E-05][1,00E+100][+    1,235E+03][5,0E+00       ][0,000000E+00]"
+    },
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "[1,234568E+03][-1,234000E-05][1,00E+100][+    1,235E+03][5,0E+00       ][0,000000E+00]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "232698d5faa660ec67d4d5f8ee1c6f92bafddc3c90ab3affc3f5fe8fc7e22854"
+}

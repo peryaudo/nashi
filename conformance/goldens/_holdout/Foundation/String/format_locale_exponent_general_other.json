@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_locale_exponent_general_other",
+  "records": [
+    {
+      "key": "swiss",
+      "kind": "value",
+      "value": "[-9.8765E+04][+2.500000E-04][9.9E+04][-2.5E+06]"
+    },
+    {
+      "key": "italian",
+      "kind": "value",
+      "value": "[-9,8765E+04][+2,500000E-04][9,9E+04][-2,5E+06]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3151d553162415ea2009ed6d79855048354034385bf3a1c1106a3ecde14cea2"
+}
