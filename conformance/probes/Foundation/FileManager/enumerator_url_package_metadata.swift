@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Package classification: same names with and without bundle metadata.
+// Package skipping: same names with and without bundle metadata.
 import Foundation
 import ProbeKit
 
@@ -95,8 +95,6 @@ func probe_Foundation_FileManager_enumerator_url_package_metadata(_ r: Recorder)
     let names = ["plainmeta", "plainempty", "bare.app", "meta.app", "meta.txt", "novel.zzqpkg", "novelmeta.zzqpkg"]
     let skipped = Set(visited(s, "t", [.skipsPackageDescendants]))
     for n in names {
-        let v = try? s.u("t/" + n).resourceValues(forKeys: [.isPackageKey]).isPackage
-        r.record("isPackage_" + n, v.map { $0 as Any } ?? "nil")
         r.record("descends_" + n, skipped.contains(n + "/inner"))
     }
 }

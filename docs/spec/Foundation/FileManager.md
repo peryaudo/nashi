@@ -415,18 +415,17 @@ Errors
   `.numbers`, `.key`, `.xpc`, `.kext`, `.prefPane`, `.saver`, `.dSYM`,
   `.photoslibrary`, `.APPEX`, `.mdimporter`, `.qlgenerator`, and `.wdgt`. Children are
   visited under the other tested names, including `.app.bak`.
-  In `enumerator_url_package_metadata`, both `.app` directories report
-  `isPackage == true` and their children are skipped, with or without
-  `Contents/Info.plist`. Both suffixless directories, the `.txt` directory with
-  that file, and both `.zzqpkg` directories report `isPackage == false` and their
-  children are visited.
+  In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
+  with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
+  directory with that file, and both `.zzqpkg` directories are visited. The probe records
+  only enumeration, since URL resource values are absent from the API inventory.
   In `enumerator_url_package_root_and_nested`, package skipping starts inside
   an `.app` root and yields its nested `.app` entry without visiting its child.
   From a plain root it yields the `.app` entry and omits its subtree. Without
   package skipping both walks visit the descendants.
-  The target judge reports four traps for package skipping and a build error for
-  the metadata probe's call to `URL.resourceValues(forKeys:)`. The public resource
-  values declarations this probe needs are absent from the Foundation API inventory.
+  The target judge reports four traps for package skipping. The metadata probe no longer
+  calls `URL.resourceValues(forKeys:)`, which the API inventory lacks, so its golden needs
+  a new oracle run.
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
@@ -450,8 +449,9 @@ Errors
   Settled by: nothing a probe of the sandbox can make.
 - Package classification beyond the observed directories. Compare the same novel
   suffix in probe app builds with and without a public document-type declaration
-  marking it as a package. Record `isPackageKey` and whether the enumerator visits
-  its child with package skipping enabled. The existing probes cover
+  marking it as a package. Record whether the enumerator visits its child with package
+  skipping enabled. That needs a probe app build with the declaration, which the probe
+  files cannot supply; `isPackageKey` stays unrecorded until URL resource values enter the inventory. The existing probes cover
   `Contents/Info.plist` and package roots. Classification still needs a general
   rule or a complete source for the suffix domain (R68).
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
