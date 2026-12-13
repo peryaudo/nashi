@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TimeZone/init_seconds_int_min_neighbor",
+  "records": [
+    {
+      "key": "min+1.identifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "min+1.offset",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "min+1.abbreviation",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea227b8f7927fc2773d67f631c5176de904bc8b0f1977922a925f5c862436436"
+}
