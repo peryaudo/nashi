@@ -340,23 +340,23 @@ Probe names below are relative to `Foundation/KVC`.
   types. The two conversions require distinct metadata to preserve S3's
   Boolean behavior and Int8 truncation.
 
-  After the S8 setter changes, the target judge reported 172 of 185 passing
-  (11 failures and two traps). Five NSNumber-to-Bool mismatches and the two
-  NSString-to-Bool traps remain. The flow needs to build the compiler with
-  patch 0024, rebuild the target and ProbeKit, and rerun the focused test and
-  KVC judge. The other six failures are compile errors in the Point, Size
-  and Rect variants of `s8_responder_to_*` and `s8_value_to_*`. Those probes
-  import Foundation and require `CGPoint`, `CGSize` and `CGRect` in scope.
-  They stay as written: the simulator answered
-  them, and no spelling asks a CGPoint, CGSize or CGRect question without the type.
-  Nashi declares none of the three, and this area's `api-docs` entries do not list them.
-  `docs/spec/Foundation/CGFloat.md` leaves them to areas of their own, and PROMPT.md §9.1
-  puts the geometry types in M5. The six therefore fail on the target until those types,
-  with their `api-docs` entries and declarations, are available through `import
-  Foundation`; listing this area in `conformance/TARGET_AREAS.txt` does not make them
-  pass. Until then, only NSRange checks a structure setter on the target, through
-  `s8_responder_to_range` and `g6_range_set_roundtrip`; the geometry branches of the
-  conversion are unchecked there.
+  The flow's target judge reported 172 of 185 passing (11 failures and two
+  traps). Its output includes false for NaN in `s3_bool_computed_number_nan`
+  and false for 0.5 in `s3_bool_inherited_setter`. The `boolValue` conversion
+  treats both as nonzero. The result does not establish which encodings the
+  probe binaries used. Verify patch 0024 with `PropertyEncodings` on the
+  compiler used to build the target, ProbeKit and probes before attributing
+  those failures to the KVC setter.
+
+  The same run reports six compile errors in the Point, Size and Rect
+  variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
+  these probes with `import Foundation`. The target requires API inventory
+  entries and declarations for `CGPoint`, `CGSize` and `CGRect` that are
+  available through the same import. `docs/spec/Foundation/CGFloat.md`
+  leaves them to areas of their own, and PROMPT.md §9.1 puts them in M5.
+  `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an NSRange
+  setter on the target. The six geometry probes can exercise the other
+  structure conversions once their types compile.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
