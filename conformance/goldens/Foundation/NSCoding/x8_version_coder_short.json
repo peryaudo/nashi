@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/x8_version_coder_short",
+  "records": [
+    {
+      "key": "known",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unknown_is_notfound",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "system_version",
+      "kind": "value",
+      "value": 1000
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a3005958b2199327e7b35dd8e26b31071d9725fee97983806f4bcbe2cc506b7"
+}
