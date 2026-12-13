@@ -1938,6 +1938,32 @@ These cases lack direct observations. The inputs that would settle them are name
   For these coders Nashi retains the full positive native counter range
   and requires distinct members.
 
+### Public probes for the open choices above
+
+Each choice Nashi acts on has a public probe that records its answer; the oracle
+golden settles it. Until then the answer below is Nashi's, not Apple's.
+
+- Y18(d), Y19 (counted set): `y19_counted_set_empty_roundtrip` records the count of an
+  empty set read back; `y19_counted_set_unequal_counts` records multiplicities 2 and 3
+  read back. Nashi: both survive unchanged, counts add with overflow checking.
+- Y10: `y10_custom_unit_roundtrip` records symbol, equality with `meters` and the
+  converter result for a hand-made unit and for `meters`. Nashi: the symbol and
+  converter survive; a custom dimension is archived with specifier -1.
+- Y10b: `y10b_encodable_scalar_roundtrip` records Bool, Double and a Codable struct
+  through `encodeEncodable` and `decodeTopLevelDecodable`. Nashi: numbers are boxed,
+  compound values use property-list data.
+- Y15 (error): `y15_error_empty_user_info` records absent, empty and one-entry user info
+  after a round trip (Nashi writes a null reference for the first two);
+  `y15_error_subclass_renamed_secure` records a renamed subclass read securely
+  with and without a mapping (Nashi rejects it without one).
+- Y15 (string): `y15_string_subclass_roundtrip` records a string subclass that
+  inherits `character(at:)` with and without a name mapping.
+- F6/Y12(d): covered by `y12_d_failing_twice` and `f6_fail_continue`.
+- Still without a public probe: the base `NSCoder` data fallbacks, the unkeyed array
+  read (negative count, nil member), and the UTF-8 reading of `NS.bytes`. They need a
+  recording coder that the existing `y18_*` probes already model; their answers
+  stay Unspecified and Nashi's choices are the ones listed above.
+
 ## For the implementer
 
 The baseline is followed by the carrier `Foundation/NSCodingSources` (ADR-0055). The base
