@@ -513,8 +513,9 @@ The supplied flow result for `make conform FILTER=Foundation/KVC` exited 2.
 Rejudging the saved public target results with
 `tools/conform --filter Foundation/KVC --results .build/conform/results --no-write`
 exited 1 and reproduced 172 of 185 passes, 11 failures and two traps.
-A fresh run through the long-run wrapper ended with `exit=killed`
-before producing a judge result.
+The latest retry through `harness/long-run` reported `state=exited` and
+`exit=killed` before producing a fresh judge result. The 172 of 185 passes
+therefore describe the saved results.
 
 - Boolean setters. The judge reports false for 256, 0.5, 1e-300, −0.5,
   negative infinity and NaN in the computed-setter probes, and for 0.5
@@ -526,8 +527,10 @@ before producing a judge result.
   conversion for Int8. The focused `PropertyEncodings` test exited 5
   during setup because the installed compiler ends at patch 0023 and the
   worktree requires 0024. `toolchain/build --status` reported a running
-  compiler job. Verification of S3 requires a successful compiler build,
-  the focused metadata test, and a fresh target and probe build.
+  compiler job. Patch 0024 distinguishes Swift Bool from Int8 in Objective-C
+  metadata. Verification of S3 requires a successful compiler build, the
+  focused metadata test, and a fresh target and probe build. The saved judge
+  results do not verify the behavior with that patch installed.
 - Geometry setters. `s8_responder_to_point`, `s8_responder_to_size`,
   `s8_responder_to_rect`, `s8_value_to_point`, `s8_value_to_size` and
   `s8_value_to_rect` compiled on the simulator with `import Foundation`.
