@@ -1629,13 +1629,9 @@ reader combines unequal counts for the same reference.
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
-The exact maximum remains unknown. The attempted reads inside the bracket
-exceeded the one-second probe budget (R19) and yielded no decode result.
-
-The direct reads attempted within this bracket exceeded the R19 budget.
-The nearest completed observations are acceptance at 2²⁸ and rejection
-at 2⁶⁰. The exact maximum remains open pending a bounded observation.
-See Y19 under “Not probed” for the target's range check.
+The timed-out reads yielded no decode result within the one-second probe
+budget (R19). The exact maximum remains open pending a bounded observation.
+See Y19 under “Not probed” for the target’s range check.
 
 ## Boundaries and interactions of each symbol
 
