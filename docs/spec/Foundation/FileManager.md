@@ -808,3 +808,10 @@ The review removed the sampled extension table and restored persistent
 creation-date writes with permission-aware readback. The worker's `make build`
 run through `harness/long-run` ended with `exit=killed` before producing a build
 result or a target verdict.
+
+The latest worker run of `make conform FILTER=Foundation/FileManager` started through
+`harness/long-run`. The wait reported `state=exited` and `exit=killed` before a judge
+verdict. Package classification remains open for both URL enumeration and resource
+values. The U20 and U27 records describe samples from the simulator's package registry,
+as detailed under Package classification, and the target still needs a supported
+source for the system declarations and the running app's declarations.
