@@ -46,7 +46,8 @@ The conformance attempt printed no probe count. A retry at kept branch
 revision `82fe481d4` also reported `exit=killed` after printing
 `tools/conform --filter Foundation/NSCoding`, with no probe count.
 Retries at kept branch revisions `47a206288`, `a364e8e8d`, `f8d5033b0` and
-`54114cac3` produced the same output and ended before a verdict.
+`54114cac3` produced the same output and ended before a verdict. The retry at `d5b9ae9c6`
+reported `state=exited` and `exit=killed` with no command output or probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
