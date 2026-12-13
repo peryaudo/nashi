@@ -535,3 +535,22 @@ M0 was recorded complete on 2026-11-23 (cycle 1): `make build` and `make check` 
 - No process item is queued: in both runs the judges and the flow did what their rules say.
 - Rejected: for (1), cutting the branch into an item that lands the sources unlisted and a `fix Foundation/StringListing` for the ratchet (the failure does not come from the size: nine tenths of the paths are probes and goldens no review redoes, a landing takes five to ten minutes, and the ratchet would fail the listing item the same way; main would carry sources with a behavior known to be wrong for two areas to build on; and whether 183 new public probes of an unlisted area, some failing against the toolchain's Foundation, pass the overfit rule was not checked, ADR-0130) — it is the next means if the item sticks again; cutting the area by member (the area is one directory of probes, goldens and holdout, and the judge names the area only, so the cut itself would have to move goldens); a new branch (16 thousand lines of reviewed work redone); telling a worker which holdout probe fails or moving it to the public set (§7.4; ADR-0128). For (2), discarding the two probes (they have goldens); a fresh branch (179 passing probes redone for two files); a harness item for the probe authors that changed nothing (why they did not was not read, and a goal that names the repair removes the need to guess).
 - Not verified: nothing was built or run. For (1), that the gap lies in a combination is an inference, as in ADR-0128; how many holdout probes fail and whether the same ones failed at each landing was not read. For (2), who asked for the stronger probes (an implementer's finding at 02:16 is likely) and why the last two probe authors committed nothing were not read; whether the vendored `UUID` declares a setter was not read; the oracle's holdout entries were not read.
+
+## ADR-0134 — Decode legacy property-list code pages with the pinned toolchain ICU
+
+- Decision. Use the converters bundled with swift-foundation-icu (ADR-0041) for
+  DOS, Windows Thai and Windows 1250–1258. Keep ASCII control values on DOS pages
+  and reject the Windows mappings described in PropertyList.md N23. A converter
+  that cannot open produces the same corrupt-property-list error as invalid
+  encoded text.
+- Rationale. The previous implementation selected glibc iconv because it
+  rejects unassigned Windows bytes that ICU maps to C1 controls, private-use
+  values or, on Windows Greek, U+00AA. The ICU stop callback alone accepts those
+  mappings. Explicit validation preserves the observed rejections with the
+  converters already bundled for Foundation.
+- Licensing and distribution. The required property-list reader cannot use
+  LGPL glibc gconv modules under §2.2.4, which permits dynamically linking
+  system-installed LGPL libraries only for optional features. The host's
+  converter set also varies by installation. The Unicode-3.0 toolchain ICU
+  already ships with Nashi. Its existing THIRD_PARTY_NOTICES.md and NOTICE
+  attribution covers these converters.

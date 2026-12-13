@@ -1099,7 +1099,8 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N19. Repeat N16 with the remaining high bytes of windows-1252 and cp1252,
   and with an ASCII document declared as x-nextstep. The pinned Linux reader [O-P]
   rejected only 81, 8D, 8F, 90 and 9D in the windows-1252 range 80–FF. Nashi uses
-  glibc's strict Windows mapping, which rejects the same five bytes.
+  the pinned toolchain's ICU mapping with C1 results rejected, which rejects
+  the same five bytes.
   A recognized name without a converter such as x-nextstep still reaches the
   unimplemented reader.
 - N20. Try Swift `Decimal` as an XML root, a dictionary value and a dictionary key,
@@ -1112,12 +1113,17 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
   and binary writer [O-B] for sharing constants.
 - N23. Repeat N22 with each remaining high byte under the Windows and cp names,
   including 874 and its TIS-620 alias, and record the debug description on failure.
-  Nashi uses glibc's strict single-byte mappings for DOS pages, 874, 1250–1254
-  and 1256. Try 88 on 1250 and 80 on DOS page 869 to check unassigned bytes.
-  For 1255 and 1258 Nashi keeps ICU's separate combining marks and rejects C1
-  results. Try 81 on 1255 to check that assumption and 61 EC on 1258 to distinguish
-  separate marks from composition. For 1257 Nashi accepts ICU's C1 mappings
-  based on `n22_windows1257_81`. Repeat with 83 to check another control.
+  Nashi uses the pinned toolchain ICU (ADR-0134). It rejects C1 results for
+  the Windows pages except 1257, which keeps ICU's C1 mappings based on
+  `n22_windows1257_81`. It rejects Windows Thai private-use results, including
+  DB (`n22_tis620_db`), and U+00AA on Windows Greek (`n22_windows1253_aa`).
+  Try 88 on 1250, 83 on 1257 and 81 on 1255 to check the C1 policy. Try 61 EC
+  on 1258 to distinguish separate marks from composition.
+- N24. Sweep bytes on the DOS pages listed in `CFStringEncodingNames.swift`,
+  in particular CP437 E6, CP851 B7/B8/F7, CP852 AA, CP864 25/9F/D7/D8/F1,
+  CP869 80/88/EF and controls 1A/1C/7F on each page. The full mapping comes
+  from the toolchain's IBM converters with the three ASCII control values
+  preserved. The public DOS probes in N22 settle only the bytes listed there.
 
 ## Ended the process
 

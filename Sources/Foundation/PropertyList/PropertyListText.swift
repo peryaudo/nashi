@@ -3,42 +3,39 @@
 // document, rejecting invalid sequences instead of inserting replacement characters.
 
 internal import _FoundationICU
-internal import NashiRuntime
-import Glibc
 
 internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, codePage page: Int) -> [UInt16]? {
     switch page {
-    case 1257:
-        // Preserve ICU's Baltic mappings. N22 records U+0081 on this page.
-        return decodePropertyListText(bytes, "windows-\(page)")
-    case 1255, 1258:
-        // Keep Hebrew and Vietnamese combining marks separate. Reject ICU's
-        // C1 substitutions for unassigned bytes (N22, N23).
-        guard let units = decodePropertyListText(bytes, "windows-\(page)"),
-              !units.contains(where: { (0x80...0x9F).contains($0) }) else { return nil }
-        return units
+    case 874, 1250...1258:
+        return decodeWindowsPropertyListText(bytes, codePage: page)
     default:
-        break
-    }
-    // These single-byte pages produce one BMP character per assigned byte.
-    // glibc's mappings reject holes that ICU fills even with the STOP callback.
-    guard !bytes.isEmpty else { return [] }
-    guard let converter = iconv_open("UTF-16LE", "CP\(page)"),
-          converter != UnsafeMutableRawPointer(bitPattern: -1) else {
-        nashiUnimplemented("PropertyListSerialization.propertyList(from:options:format:)")
-    }
-    defer { iconv_close(converter) }
-    var source = UnsafeMutablePointer(mutating: bytes.bindMemory(to: CChar.self).baseAddress)
-    var remaining = bytes.count
-    var units = [UInt16](repeating: 0, count: bytes.count)
-    let converted = units.withUnsafeMutableBufferPointer { buffer in
-        buffer.withMemoryRebound(to: CChar.self) { output in
-            var target = output.baseAddress
-            var space = output.count
-            return iconv(converter, &source, &remaining, &target, &space) == 0 && remaining == 0 && space == 0
+        guard var units = decodePropertyListText(bytes, "ibm-\(page)"),
+              units.count == bytes.count else { return nil }
+        // Preserve ASCII control bytes that the IBM converters remap.
+        for (index, byte) in bytes.enumerated() {
+            switch byte {
+            case 0x1A, 0x1C, 0x7F: units[index] = UInt16(byte)
+            default: break
+            }
         }
+        return units
     }
-    return converted ? units : nil
+}
+
+private func decodeWindowsPropertyListText(_ bytes: UnsafeRawBufferPointer, codePage page: Int) -> [UInt16]? {
+    // Use the Windows Thai mapping explicitly because TIS-620 is also an IBM alias.
+    let name = page == 874 ? "windows-874-2000" : "windows-\(page)"
+    guard let units = decodePropertyListText(bytes, name) else { return nil }
+    // Preserve the C1 mappings on Baltic Windows (N22).
+    if page == 1257 { return units }
+    // The STOP callback accepts C1 and private-use mappings supplied by ICU.
+    // Windows Greek also maps AA to U+00AA, which the oracle rejects.
+    guard !units.contains(where: {
+        (0x80...0x9F).contains($0) ||
+        (page == 874 && (0xE000...0xF8FF).contains($0)) ||
+        (page == 1253 && $0 == 0x00AA)
+    }) else { return nil }
+    return units
 }
 
 internal func decodePropertyListText(_ bytes: UnsafeRawBufferPointer, _ name: String) -> [UInt16]? {
