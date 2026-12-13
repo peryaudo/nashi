@@ -652,10 +652,9 @@ Files changed: `Sources/FoundationEssentials/TimeZone/TimeZone.swift`,
 
 Files added: `Sources/FoundationInternationalization/TimeZone/NashiTimeZoneNames.swift`.
 
-### `calendar-zero-offset-zone-description`
+### `calendar-stored-zone-description`
 
-Format a zero-offset GMT zone as `GMT` in the calendar description. The
-`Foundation/DateComponents/description_calendar_and_time_zone` golden records
-the nested calendar's GMT text alongside the standalone zone's `GMT (0)` text.
-
-Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`.
+Use the upstream Calendar formatting, which prints the stored time zone's
+description. The `Foundation/TimeZone/calendar_description_zero_offset_zones`
+golden records the distinctions between zero-offset zone representations after
+the calendar changes zones.

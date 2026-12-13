@@ -453,10 +453,10 @@ Only what the cited goldens record (R70); everything else is open above.
   equal (`equality_alias_zones`, `equality_zero_and_offset_zones`). In addition to A1,
   the value initialized with `GMT` and the static `gmt` describe themselves as
   `GMT (0)`, while the pinned current zone describes itself as `GMT`
-  (`text_zero_zones`, `text_current_zones`). A Calendar assigned the zone created
-  with `GMT` prints `time zone: GMT`, while the DateComponents zone field prints
-  `timeZone: GMT (0)` (`Foundation/DateComponents/description_calendar_and_time_zone`). The recorded mirrors have the five
-  fields of O8 (`mirror_named_zone`, `mirror_offset_zone`, `mirror_autoupdating_zone`).
+  (`text_zero_zones`, `text_current_zones`). The DateComponents description prints
+  `time zone: GMT` for its nested calendar and `timeZone: GMT (0)` for its own
+  zone (`Foundation/DateComponents/description_calendar_and_time_zone`). The
+  recorded mirrors have the five fields of O8 (`mirror_named_zone`, `mirror_offset_zone`, `mirror_autoupdating_zone`).
   The reference descriptions of the fixed and named standard zones include the
   identifier, parenthesized abbreviation and offset (`nstz_description_zones`).
   Reference equality accepts a matching Swift value (`nstz_is_equal_value_argument`).
@@ -489,6 +489,14 @@ Only what the cited goldens record (R70); everything else is open above.
   concrete type as the call on `NSTimeZone`. The result is neither `NSTimeZone` itself
   nor the caller's subclass or any of its descendants.
 
+- U42. After changing a calendar from Tokyo to a zero-offset zone, the calendar
+  prints the stored zone's description. The seconds, static GMT, GMT identifier
+  and GMT abbreviation forms print `GMT (0)`. The UTC and GMT+0 identifier forms
+  print `GMT`. All six stored identifiers are `GMT`
+  (`calendar_description_zero_offset_zones`).
+- U43. A secure archive of Tokyo with `NS.data` referring to the name string fails
+  with `NSCocoaErrorDomain` code 4864 (`unarchive_known_name_data_string`).
+
 ## On the target
 
 - The vendored `TimeZone` uses the oracle's whole ordered identifier list and complete
@@ -510,3 +518,7 @@ Only what the cited goldens record (R70); everything else is open above.
   standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
   uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
   `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
+- Calendar descriptions use the stored time zone's description. An assignment of an
+  equal time zone retains the previous value, so assigning GMT directly under the
+  pinned zone can keep the current zone text `GMT`. A change from another zone
+  stores the new value and uses its text (U42).

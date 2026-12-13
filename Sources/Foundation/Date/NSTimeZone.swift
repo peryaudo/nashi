@@ -53,6 +53,9 @@ open class NSTimeZone: NSObject, NSSecureCoding, NSCopying, @unchecked Sendable 
         // The archive may omit NS.data (docs/spec/Foundation/TimeZone.md, U39).
         if coder.containsValue(forKey: "NS.data"),
            coder.decodeObject(of: NSData.self, forKey: "NS.data") == nil {
+            if coder.error == nil {
+                coder.failWithError(codingError())
+            }
             return nil
         }
         value = zone
