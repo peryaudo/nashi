@@ -1206,3 +1206,8 @@ At `e4195d754`, `make conform FILTER=Foundation/FileManager` printed only
 `tools/conform --filter Foundation/FileManager`. The long-run harness
 reported `state=exited` and `exit=killed` before the judge returned a
 verdict.
+
+At `0ba43acbc`, the `filemanager-conform` run of
+`make conform FILTER=Foundation/FileManager` returned `state=exited` and
+`exit=killed` without a target verdict. Both TypeIndex entries matched main
+in key order and values.
