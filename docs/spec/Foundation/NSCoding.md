@@ -2190,7 +2190,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json`
-at main `13b4daa42`: the text of each entry is the same byte for byte. The entries name
+at main `a2bb7a4e9`: the text of each entry is the same byte for byte. The entries name
 `Foundation/TypeIndex` compile probes from main. Those probe and golden files
 are not in the branch's own tree: main added them (`7cac2a199`) after the
 branch's merge base, so they arrive with main when the branch is rebased to
