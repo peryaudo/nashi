@@ -151,6 +151,7 @@ extension FileManager {
         public static let withoutUI = Self(rawValue: 1 << 1)
     }
     
+    @frozen
     public struct DirectoryEnumerationOptions : OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         

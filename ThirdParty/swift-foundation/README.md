@@ -846,3 +846,10 @@ Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`
 `Sources/FoundationEssentials/FileManager/FileManager+Directories.swift`,
 `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
 `Sources/_FoundationCShims/include/filemanager_shims.h`.
+
+### `directory-enumeration-options-layout`
+
+Expose the fixed unsigned-integer layout of the bitwise-copyable directory
+enumeration options to modules built with library evolution.
+
+Files changed: `Sources/FoundationEssentials/FileManager/SwiftFileManager.swift`.
