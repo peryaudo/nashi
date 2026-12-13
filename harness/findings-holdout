@@ -29,18 +29,11 @@ import subprocess
 import sys
 
 sys.dont_write_bytecode = True
-from flow_common import canonical, digest
+from flow_common import canonical, digest, parse_json
 from holdout_names import HOLDOUT, HoldoutNames, fail
 
 FINDINGS = os.path.join(HOLDOUT, ".review-findings.json")
 MAX_BYTES = 8 * 1024 * 1024
-
-
-def unique_keys(pairs):
-    keys = [key for key, _ in pairs]
-    if len(set(keys)) != len(keys):
-        raise ValueError("a key appears twice in one object")
-    return dict(pairs)
 
 
 def read_findings(top):
@@ -64,7 +57,7 @@ def read_findings(top):
     if len(raw) > MAX_BYTES:
         fail("%s is larger than %d bytes" % (FINDINGS, MAX_BYTES))
     try:
-        findings = json.loads(raw.decode("utf-8"), object_pairs_hook=unique_keys)
+        findings = parse_json(raw.decode("utf-8"))
     except (ValueError, UnicodeDecodeError) as error:
         fail("the findings are not JSON: %s" % error)
     if not isinstance(findings, list) or not all(isinstance(f, dict) for f in findings):

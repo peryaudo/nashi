@@ -7,7 +7,6 @@ and appends to steps.jsonl. Keep prompts and answers out of the log (§7.4).
 Publish one JSON line to result.json and stdout, including for a stuck item.
 Exit 0 with a result, 1 on driver failure, 2 on usage, 143 on cancellation.
 """
-import json
 import os
 import re
 import runpy
@@ -22,7 +21,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from flow_common import compact
+from flow_common import compact, parse_json
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
@@ -129,7 +128,7 @@ class Driver:
                 reason = f"exit {code}: {why}"
             else:
                 try:
-                    answer = json.loads(out.strip().split(b"\n")[-1])
+                    answer = parse_json(out.strip().split(b"\n")[-1].decode("utf-8"))
                 except ValueError:
                     reason = "the answer was not one JSON line"
         outcome = "ok" if answer is not None else "no answer: " + reason
@@ -214,7 +213,7 @@ class Driver:
             if not line.lstrip().startswith("{"):
                 continue
             try:
-                said = json.loads(line)
+                said = parse_json(line)
             except ValueError:
                 continue
             if said.get("phases") is not None:
@@ -270,7 +269,7 @@ class Driver:
 def main(argv):
     try:
         name, text = argv
-        args = json.loads(text)
+        args = parse_json(text)
         item = "nightly-" + args["date"] if name == "nightly" else args["id"]
         if name not in NAMES or not isinstance(item, str):
             raise ValueError

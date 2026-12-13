@@ -436,8 +436,10 @@ def check_flow_source(errors, path, source, tree):
 
 # Direct commands, shebangs, shell strings and the executable in an argument list.
 NODE_CALL = re.compile(
-    r"""(?:^\s*[@+\-]*|\#![^\n]*?[/\s]|(?:[;|]|&&)\s*|\$\(\s*|=|\b(?:exec|env|sudo|shell|command|time|xargs)\s+|"""
-    r"""[\[(]\s*['"]|['"](?=node(?:js)?\s)|\bcommand\s+-v\s+)"""
+    r"""(?:^[ \t]*[@+\-]*[ \t]*|\#![^\n]*?[/\s]|(?:[;|]|&&|\$\()\s*|=[ \t]*|"""
+    r"""\b(?:exec|env|sudo|shell|command|time|xargs|if|then|else|while|do)\s+|\bcommand\s+-v\s+|"""
+    r"""\b\w+=\S+\s+|[\[(]\s*['"]|['"](?:[\w./+\-]+/)?env['"]\s*,\s*['"]|"""
+    r"""['"`](?=(?:[\w./+\-]+/)?node(?:js)?\s))"""
     r"""(?:[\w./+\-]+/)?node(?:js)?(?=[\s'";&|)`]|$)""", re.M)
 
 
@@ -447,10 +449,14 @@ def check_no_javascript(errors, root):
 
     def inspect(relative):
         source = regular_text(root, relative)
-        if relative.endswith(".md") and not source.startswith("#!"):
-            return
-        for match in NODE_CALL.finditer(source):
-            errors.append("%s:%d: Node invocation (ADR-0125)" % (relative, source.count("\n", 0, match.end()) + 1))
+        # In Markdown only code spans and fenced blocks are commands.
+        spans = (re.finditer(r"(`+)(.+?)\1", source, re.S)
+                 if relative.endswith(".md") and not source.startswith("#!") else [None])
+        for span in spans:
+            start, end = span.span(2) if span else (0, len(source))
+            for match in NODE_CALL.finditer(source[start:end]):
+                line = source.count("\n", 0, start + match.end()) + 1
+                errors.append("%s:%d: Node invocation (ADR-0125)" % (relative, line))
 
     inspect("Makefile")
     for top in ("harness", "tools", ".claude"):
@@ -967,6 +973,11 @@ class SelfTest(unittest.TestCase):
         files = {"harness/.hidden/old.JS": "", "tools/code.mjs": "", ".claude/test.cjs": "",
                  "harness/script": "#!/usr/bin/env " + runtime,
                  "tools/script": 'subprocess.run(["' + runtime + '", script])',
+                 "tools/env": 'subprocess.run(["/usr/bin/env", "' + runtime + '", script])',
+                 "harness/check": "if " + runtime + " script; then exit 1; fi",
+                 "harness/with-env": "MODE=check " + runtime + " script",
+                 ".claude/agents/old.md": "Run `" + runtime + " script`.",
+                 ".claude/config.json": '{"command": "/usr/bin/' + runtime + ' script"}',
                  ".claude/hooks/check": 'os.system("' + runtime + ' script")',
                  "tools/nested/test": "true && /usr/bin/" + runtime + " script",
                  "Makefile": "all:\n\t@" + runtime + " script"}
@@ -974,6 +985,7 @@ class SelfTest(unittest.TestCase):
             self.write(path, body + "\n")
         self.write("tools/notes.md", runtime + " of a tree\n")
         self.write("tools/test.c", "f(&" + runtime + ");\n")
+        self.write("tools/test.py", "if type(" + runtime + ") is not dict: raise TypeError\n")
         errors = []
         check_no_javascript(errors, self.root)
         self.assertCountEqual([e.split(":")[0] for e in errors], files.keys())

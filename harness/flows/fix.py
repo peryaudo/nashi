@@ -1,9 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 """Implement, review, repair and land one item (harness/item-result.md, version 1)."""
-import json
 import re
 
-from flow_common import QUARANTINED, canonical, compact, digest
+from flow_common import QUARANTINED, canonical, compact, digest, parse_json
 
 META = {
     'name': 'fix',
@@ -43,7 +42,7 @@ PROBE_REPEAT = ("The previous repair changed nothing of this failure. Each named
 
 def parsed(ran):
     try:
-        value = json.loads(ran["json"])
+        value = parse_json(ran["json"])
         return value if isinstance(value, dict) else None
     except (KeyError, TypeError, ValueError):
         return None
@@ -56,7 +55,7 @@ def text(value):
 def oracle_path(ran):
     """oracle/README.md, Result. oracle-request prints one multiline document."""
     try:
-        reply = json.loads(ran.get("output") or ran.get("json") or ran.get("tail"))
+        reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
     except (TypeError, ValueError):
         return None
     if isinstance(reply, dict):

@@ -771,6 +771,7 @@ class FindingsHoldoutScriptTest(Scratch):
         for text, words in (("[", "not JSON"), ("{}", "array of objects"), ('["a"]', "array of objects"),
                             ("[1]", "array of objects"), ("null", "array of objects"), ("", "not JSON"),
                             (b"\xff[]", "not JSON"), ('[{"problem": "a", "problem": "b"}]', "not JSON"),
+                            ('[{"line":NaN}]', "not JSON"), ('[{"line":Infinity}]', "not JSON"),
                             ('[{"a": {"k": 1, "k": 2}}]', "a key appears twice")):
             with self.subTest(text=text):
                 self.refused(self.check_text(text), words)

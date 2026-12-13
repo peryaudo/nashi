@@ -9,6 +9,25 @@ def compact(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
+def unique_keys(pairs):
+    result = dict(pairs)
+    if len(result) != len(pairs):
+        raise ValueError("a key appears twice in one object")
+    return result
+
+
+def finite_number(token):
+    value = float(token)
+    if not abs(value) < float("inf"):
+        raise ValueError("non-finite JSON number")
+    return value
+
+
+def parse_json(text):
+    """Reject ambiguous objects and numbers that cannot be written back as JSON."""
+    return json.loads(text, object_pairs_hook=unique_keys, parse_constant=finite_number, parse_float=finite_number)
+
+
 # harness/review-findings.md, version 3.
 def utf16_order(value):
     """value with the keys of every object in the order of their UTF-16 code units, as fix.py sorts them."""

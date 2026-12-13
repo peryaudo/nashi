@@ -438,6 +438,35 @@ class RunFlowTest(Scratch):
         result = self.flow("nightly", {"date": "2026-12-12"})
         self.assertEqual((result["status"], result["reason"]), ("failed", "broken"))
 
+    def test_malformed_json_cannot_publish_a_success_or_replace_a_valid_answer(self):
+        date = "2026-12-12"
+        item = "nightly-" + date
+        run = Path(self.root, "harness/state/runs", item)
+        for bad in ('"value":NaN', '"value":Infinity', '"value":-Infinity', '"value":1.8e308',
+                    '"status":"broken","status":"clean"'):
+            with self.subTest(bad=bad):
+                line = '{"status":"clean",' + bad + '}'
+                write(Path(self.root, "tools/nightly"), f"#!/bin/sh\necho '{line}'\n", 0o755)
+                expected = {"status": "failed", "item": item, "reason": line}
+                self.assertEqual(self.flow("nightly", {"date": date}), expected)
+                self.assertEqual(json.loads((run / "result.json").read_text()), expected)
+        write(Path(self.root, "tools/nightly"),
+              """#!/bin/sh
+echo '{"status":"failed","duration":1.25}'
+echo '{"status":"clean","value":NaN}'
+""", 0o755)
+        self.assertEqual(self.flow("nightly", {"date": date}), {"status": "failed", "duration": 1.25})
+
+    def test_a_non_json_agent_answer_stops_the_flow_before_review(self):
+        write(Path(self.root, "harness/agent-run"), """#!/bin/sh
+echo '{"summary":"ok","extra":NaN}'
+""", 0o755)
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the implementer gave no answer: the answer was not one JSON line"))
+        log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertNotIn("agent reviewer start", log)
+
     def test_a_parked_fix_checks_first_and_only_the_author_gets_the_full_report(self):
         report = "\n".join("missing golden %d" % i for i in range(25))
         reply = {"id": "job", "probes": [{"status": "crash"}] * 10}
@@ -474,7 +503,8 @@ if [ -f "$NASHI_RUN_DIR/asked" ]; then echo '{"b" * 64} {ITEM}/p'; else echo '{"
             self.assertNotIn("missing golden", call["task"])
 
     def test_a_bad_command_line_is_refused(self):
-        for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})]):
+        for argv in (["fix"], ["fix", "not json"], ["other", "{}"], ["fix", json.dumps({"id": "a b"})],
+                     ["fix", '{"id":"a","id":"b"}'], ["nightly", '{"date":"2026-12-12","extra":NaN}']):
             ran = subprocess.run([os.path.join(self.root, "harness/run-flow"), *argv], cwd=self.root, env=scratch_env(),
                                  capture_output=True, text=True, timeout=60)
             self.assertEqual(ran.returncode, 2, argv)

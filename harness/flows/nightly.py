@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-import json
+from flow_common import parse_json
 
 META = {
     'name': 'nightly',
@@ -16,7 +16,7 @@ def flow(args, steps):
     ran = steps.shell(item, ".", f"tools/nightly {date}", "Nightly")
     code, tail = ran["exit"], ran["tail"][-300:]
     if ran["json"]:
-        result = json.loads(ran["json"])
+        result = parse_json(ran["json"])
         if code == 0 or result.get("status") == "failed":
             return result
         reason = f"tools/nightly exited {code}\n{tail}"
