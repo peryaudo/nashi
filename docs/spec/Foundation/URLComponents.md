@@ -897,10 +897,10 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
 ## Probes
 
 - Compile probes (§7.5 item 2) typically bind a symbol to a variable of its documented
-  type and record `compiled: true`. The `compileProbe` entries in `api-docs` for both
-  `NSURLComponents` URL initializer spellings point to the same lower-case binding.
-  The separate `compile_NSURLComponents_initWithUppercaseURLBase` calls the lower-case
-  initializer too (A31 e, N15).
+  type and record `compiled: true`. For the `NSURLComponents` URL initializers,
+  `api-docs` links the `url:` spelling to its binding probe and leaves `compileProbe`
+  null for `URL:`. The separate `compile_NSURLComponents_initWithUppercaseURLBase`
+  also calls the `url:` initializer (A31 e, N15).
   The conformances are checked by `compile_URLComponents_conformances`
   and `compile_URLQueryItem_conformances`, and `ReferenceType` by the two `…_reference_type`
   probes, which need `NSURLComponents` and `NSURLQueryItem` to exist as types.
@@ -951,6 +951,9 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   The latter exercises a second use of `url:` (N15).
 - With the Boolean and parsed port probes (A31 f), `make conform FILTER=Foundation/URLComponents`
   reported `Foundation/URLComponents: public 393/393 PASS` on the Nashi target.
+- With the four setter probes for host, fragment and credentials (A31 g), the flow's
+  `make conform FILTER=Foundation/URLComponents` run reported
+  `Foundation/URLComponents: public 397/397 PASS` on the Nashi target.
 
 ## On the target (M4)
 
