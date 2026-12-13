@@ -300,7 +300,7 @@ golden of that text; each is repaired under its id.
   compile check for `random(using:)`. A separate metadata check verified all 47 current
   documentation links against the probe IDs and source hashes in their public goldens,
   and confirmed that the area appears exactly once in the target list. Subsequent
-  conformance reruns reported `exit=killed`. The latest run, `uuid-verify-dec13`, printed
+  conformance reruns reported `exit=killed`. The latest run, `uuid-verify-current`, printed
   `tools/conform --filter Foundation/UUID` before it exited and produced no judge verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
