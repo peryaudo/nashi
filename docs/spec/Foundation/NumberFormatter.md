@@ -481,6 +481,10 @@ Format patterns
   `negativeFormat_without_number_placeholders`, `negativeFormat_updates_affixes`,
   `negativeFormat_accounting_default`, `negativeFormat_minus_sign_placeholder`,
   `negativeFormat_parse`.
+- With only the negative pattern set in percent style, both signs retain
+  percent scaling when formatting and parsing. The four
+  `negativeFormat_percent_*_only` observations below use a fresh formatter
+  for each direction and sign.
 
 The 23 string properties `<Y>`
 - The value under en_US with the style that shows it (most pages state no default, and none per
@@ -966,6 +970,15 @@ The names below use the abbreviations in the public probe index above.
 - `combo_coding_round_trip_padding_currency` sets width twelve, then
   the padding character and its position. After decoding, the currency
   string for 42.5 is "$******42.50".
+  In `combo_coding_round_trip_decimal_de_DE` the formatter gets a maximum
+  of one fraction digit, half-down rounding and a positive prefix of "+".
+  Decoding succeeds, the locale reads de_DE and 1234.25 gives "+1.234,2".
+- In `combo_copy_changed_after_copy_symbols` a de_DE currency formatter
+  has symbol E when copied. After changing the original's symbol to F
+  and locale to en_US, it writes "F 1.50" for 1.5 and the copy writes
+  "1,50 E". Both spaces are U+00A0. In `combo_copy_keeps_padding_scientific`
+  the copy reports width twelve and writes "1,23456789E4" in fr_FR.
+  That text already fills the width, so it does not test the pad character.
 - `combo_integer_digits_order_grouping` sets a maximum of two integer
   digits and then a minimum of five. Both limits read five and 123456.5
   gives "23 456,5" in fr_FR. In `combo_integer_digits_max_below_min_currency`
@@ -992,12 +1005,23 @@ The names below use the abbreviations in the public probe index above.
   `combo_roundingIncrement_before_mode_order` sets ceiling, then a maximum
   of one fraction digit, then an increment of 0.5. In de_DE the results
   for 1.01, 1.51 and -1.01 are "1,5", "2" and "-1".
+  In `combo_roundingIncrement_quarter_half_even` the order is a maximum
+  of two fraction digits, an increment of 0.25 and half-even rounding.
+  The ties 0.125 and 0.375 give "0" and "0.5" in en_US decimal style.
+  In `combo_significant_scientific_mode` the formatter enables significant
+  digits, sets a maximum of two and then rounds away from zero. The
+  en_US scientific strings for 12345 and 0.00123 are "1.3E4" and "1.3E-3".
 - `combo_secondaryGroupingSize_before_primary` sets the secondary size
   to two and then the primary to one. They read back unchanged and
   9876543 gives "98.76.54.3" in de_DE. With the position and character
   set before the width, `combo_padding_position_before_width` writes
   "12.5___ kg". With width ten set before the character,
   `combo_formatWidth_width_before_character` writes "~~~~~~12,5" in fr_FR.
+- The four `combo_padding_*_percent_affixes` probes set the affixes,
+  pad character, width and position in that order in fr_FR. For 0.5
+  and -0.5 each inserts nine asterisks at the requested position.
+  With padding before the suffix the results are "[50********* %" and
+  "(-50*********)". The U+00A0 belongs to the positive suffix.
 - `combo_currencyCode_bhd_fr_FR_digits` reads three for both fraction
   limits in ISO currency style with code BHD and writes "3,500 BHD".
   In de_DE ISO currency, `combo_internationalCurrencySymbol_set_de_DE`
@@ -1022,12 +1046,22 @@ The names below use the abbreviations in the public probe index above.
   `combo_generatesDecimalNumbers_large_fraction_de_DE` reads
   "1.234.567.890.123.456.789,125" as an NSDecimalNumber with text
   "1234567890123457000".
+- In en_US decimal style, `combo_usesGroupingSeparator_false_parse_decimal`
+  disables grouping, writes and reads "1234567.5" and rejects "1,234,567.5".
+  In `combo_isLenient_currency_symbol_missing` lenient en_US currency
+  parsing accepts "15.5", "15.5$" and "$ 15.5" as 15.5. Turning leniency
+  off rejects all three. In `combo_isLenient_percent_de_DE` the lenient
+  parser reads "40", "40 %" and "40 %" as 0.4. After disabling leniency
+  only the last form, with U+00A0, succeeds.
 - `combo_getObjectValue_subrange_middle_percent` reads 0.4 from "was 40% off"
   and leaves the supplied range (4, 3) unchanged. In
   `combo_getObjectValue_partial_match_currency` the range (0, 12) on
   "$30.25 or less" becomes (0, 6) and the value is 30.25. In
   `combo_getObjectValue_fr_FR_decimal_tail` the range (1, 6) on "=12,75 kg"
   becomes (1, 5) and the value is 12.75.
+  In `combo_getObjectValue_error_details_word`, parsing "free" as en_US
+  currency throws error 2048 in NSCocoaErrorDomain and leaves (0, 4)
+  unchanged.
 
 ## Core Foundation scaling and decimal parsing
 
