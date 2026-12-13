@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_regex_first",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a4515dbb808f7deee2e9b1bd437c4d69079a1256898326514be422eea2d9bd5"
+}

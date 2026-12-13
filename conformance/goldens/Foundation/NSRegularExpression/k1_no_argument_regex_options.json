@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_regex_options",
+  "records": [
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af452d009a93002a30bc44286003ef2c52bceba962787723782afe0e4ef5caa"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "Foundation/NSRegularExpression/h_anchored_reporting",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 1}", "0"],
+        ["{1, 0}", "0"],
+        ["nil", "2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492833e7a4d15fdcfb96516c6adbe8a627f5438d5ba9d0eb52f85e423eeac655"
+}

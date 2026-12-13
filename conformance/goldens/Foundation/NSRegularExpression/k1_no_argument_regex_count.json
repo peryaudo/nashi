@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_regex_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "323363c3449010677b336310de4694d732a9023600b4342b7631a14f1f0ded96"
+}

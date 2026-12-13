@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_reporting_empty_gap",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 0}", "0"],
+        ["nil", "6"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbf331af4e8cb413a0ecfd8a6d7fa08920e18a76f647c90121fcd08b8f45f31a"
+}

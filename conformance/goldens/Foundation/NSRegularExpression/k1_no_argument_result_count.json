@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/k1_no_argument_result_count",
+  "records": [
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "322da6fe26a9418ac748dd7a64c4ce0832d35e30a65f36a42b2d8a15e9d5e9a4"
+}
