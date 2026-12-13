@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_default",
+  "records": [
+    {
+      "key": "root.coderClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root.archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent.coderClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent.archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child.coderClassIsOwn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child.archiverClassIsOwn",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb9e51c4d7f91cfb2f9ec244f7abbcfbcfd641b808fe9ec32757d0acd6b53a49"
+}

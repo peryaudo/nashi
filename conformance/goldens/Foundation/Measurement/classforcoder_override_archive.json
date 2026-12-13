@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_override_archive",
+  "records": [
+    {
+      "key": "child.archiverClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child.readClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child.readCount",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "grandchild.archiverClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild.readClassIsBase",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "grandchild.readCount",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c0ffdbd064015367ce798066a4b15429ec1b361265478f3119589ec7c1cd2e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_NSObject_classForCoder",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99330d753e102642854f2c56397fd1a4917c61484bdbda6827ebf9d28993c3fb"
+}

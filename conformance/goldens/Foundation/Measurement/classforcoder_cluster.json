@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_cluster",
+  "records": [
+    {
+      "key": "array.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableArray.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionary.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableDictionary.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableString.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableData.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableSet.coderClassIsPublic",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a0b857ad467481d60bea784d526e51097c891d82b4ea6f92fc9c4bad19a10cb"
+}

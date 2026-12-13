@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/classforcoder_twin",
+  "records": [
+    {
+      "key": "root.coderClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root.archiverClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leaf.coderClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leaf.archiverClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set.coderClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set.archiverClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string.coderClassMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "string.archiverClassMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28f759ea9fa64eef3d59ca006e5182c27a72ba34654442cefbab424b79c5580b"
+}
