@@ -395,8 +395,11 @@ the cited golden records; a question the golden leaves open stays an item below.
   G:p16_sender_string_len{1,7,8,11} gave three matches for the repeated ASCII letter.
   G:p16_sender_string_len{12,15} and G:p16_sender_string_nonascii2 matched only the held
   conversion. In G:p16_sender_string_len16 the held object and the original literal each
-  matched once. The separately built string gave zero calls. X15 describes how Nashi makes
-  that distinction.
+  matched once. The separately built string gave zero calls.
+- A-P17. After registering with a long literal and running an empty autorelease pool,
+  each of two posts with that literal called the block once. A post with equal text built
+  by concatenation gave zero calls (G:p17_sender_string_long_literal_lifetime). The pool
+  did not enclose registration, so this leaves the lifetime question in X15 open.
 
 ### Order and multiplicity (O)
 
@@ -471,6 +474,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   without a queue (G:q7_post_from_operation).
 - A-Q8. A queued block removing itself ran once, then zero times on each subsequent post
   (G:q8_queue_block_removes_itself).
+- A-Q9. When an operation posted to a block registered on its own serial queue, the log
+  was `before`, `block`, `after` (G:q9_post_from_serial_operation_same_queue). Nashi delivers
+  directly when the registered queue is current to avoid waiting on the posting operation.
 
 ### The value type (V)
 
@@ -506,6 +512,9 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-V12. Among 16 variants per field, varying just the object gave one hash, varying just
   the dictionary value gave one, and varying the name gave 16 (G:v12_hash_fields).
   This supports D22.
+- A-V13. Two notifications carrying the same long literal compared equal. Replacing one
+  literal with equal text built by concatenation made them unequal. Both `Notification.==`
+  and `NSNotification.isEqual(_:)` gave these results (G:v13_equal_by_object_string_long_literal).
 
 ### NSNotification and bridging (B)
 
@@ -1000,11 +1009,18 @@ apart; each names the value that separates the open answers.
   per value. A count of 1 for the built value means the conversion of equal values yields the
   identical object at that size; 0 means a new object. The held conversion stays alive, so no
   match comes from a reused address.
+- P17. (X15) Register directly with a long literal, run an empty autorelease pool and
+  record counts for two posts with the literal and one with separately built equal text.
+  This tests whether matching requires the explicit strong reference of P16.
 - V12. (review; A-V8) Whether the object and the values of `userInfo` enter the hash: 16
   notifications of one name that differ only in the object (16 `NSObject`s held for the whole
   probe); 16 that differ only in the value of the key `"k"` (`Int` 0 to 15); and, as the
   control, 16 that differ only in the name. Record the count of distinct `hashValue`s of each
   group. 1 means the field does not enter the hash; a count near 16 means it does.
+- V13. (X15) Compare notifications of the same name carrying the same long literal,
+  then compare one with a notification carrying separately constructed equal text.
+  Record both comparisons for the value and reference types to distinguish identity
+  from content equality.
 - B10. (review; A-B6) What the description of an `NSNotification` holds besides the name: made
   with the name `"probeNameZ9"`, the object `"probeObjectW5" as NSString`, and `userInfo`
   `["probeKeyQ7": "probeValueV3"]`. Record whether `description` contains each of the four
@@ -1078,6 +1094,8 @@ item releases it.
   ran on the operation's thread (`Thread.current ===` the thread the operation records).
 - Q8. A block with the probe's queue that removes its own token: three posts, waiting after
   each; the counts per post (1, 0, 0).
+- Q9. (X14) From an operation on a serial queue, post to a block registered on that queue.
+  Log the block and both sides of the post to distinguish synchronous from deferred delivery.
 
 #### C: archiving an NSNotification (X5 of the baseline)
 
@@ -1158,17 +1176,10 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   survives the bridge.
 - X5. Archiving with a non-keyed coder (`NSArchiver` is not in iOS) or with a coder subclass of
   the probe: no public coder other than the keyed ones exists on iOS; group C covers those.
-- X14. A post made from an operation of a serial queue to a block registered with that same
-  queue: if the post waits for the queue (A-Q2), it may wait for itself. It would be settled by
-  `q9_post_from_serial_operation_same_queue`, whose operation records before and after the post, run under the oracle's timeout,
-  recording the order of the records. Nashi delivers directly on the current queue
-  to preserve synchronous handling without waiting for the same operation to finish.
-- X15. For a long literal, A-P16 holds the bridge alive. Register with the raw literal,
-  drain an autorelease pool, then post the literal to settle the lifetime of a temporary
-  bridge. `p17_sender_string_long_literal_lifetime` records the lifetime case and
-  `v13_equal_by_object_string_long_literal` the equality of two notifications carrying that literal and one carrying a separately
-  built copy. Nashi keeps only a weak reference
-  for allocated senders and compares the live UTF-8 buffers of repeatedly bridged strings.
+- X15. A-P17 does not test draining the pool that surrounded registration. Register with
+  the long literal inside an autorelease pool and post after leaving it, then compare
+  counts with A-P17. Nashi keeps only a weak reference for allocated senders and compares
+  live UTF-8 buffers for repeated string bridges (A-P16, A-V13).
   For tagged values, the bounds used for D13 come
   from the Swift LLVM sources cited in
   `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
@@ -1199,7 +1210,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 189 probes of the baseline: 151 public and 38 holdout (20.1%), all with goldens (summarized under
 "Oracle answers"). The target stage adds a public probe for each of N5, N6, P15, P16 (one per
-size), V12, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q8, and C1 to C4. The area now has 197 public goldens.
+size), P17, V12, V13, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q9, and C1 to C4.
+The area now has 200 public goldens.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,
