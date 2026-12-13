@@ -19,7 +19,7 @@ import FoundationEssentials
 #endif
 
 #if canImport(_NashiFormatterTypes)
-internal import _NashiFormatterTypes
+public import _NashiFormatterTypes
 #endif
 
 internal import _FoundationICU

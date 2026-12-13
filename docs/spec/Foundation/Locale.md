@@ -529,6 +529,8 @@ All probe names in this section are under `Foundation/Locale`.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
+  The target imports an open C enum for `Locale.LanguageDirection`, which
+  `NSLocale.LanguageDirection` also exposes.
 - U19. `component_identifier_storage` records the input spelling for all nine
   component types, including the empty string. `component_case_equality` records
   equality across case changes for each type and equal hashes for the four types
