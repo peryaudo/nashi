@@ -127,13 +127,21 @@ enumerations `NSGrammaticalCase`, `NSKeyValueSetMutationKind`; renamed imported 
 `ComparisonResult`; an imported typed-string
 structure `NSKeyValueChangeKey`; Swift-only enumerations `SortOrder`, `InflectionConcept`; a
 Swift-only structure `FormatStyleCapitalizationContext`; Swift-only error structure `CocoaError`; nested types
-`Decimal.FormatStyle` and `Date.FormatStyle`. Their goldens are written by the oracle. The claim is
-limited to these 23 recorded names (each category the holdout samples has a public entry: imported typed-string structure, Swift-only enumeration, and the others above);
+`Decimal.FormatStyle` and `Date.FormatStyle`. A second batch widens the families the first left thin
+(each name below has a public probe `compile_<Name>_name`): stream, URL-loading, regular-expression,
+predicate, cache, text, process and defaults classes `OutputStream`, `URLSession`, `URLCache`,
+`HTTPCookieStorage`, `NSURLConnection`, `NSRegularExpression`, `NSDataDetector`,
+`NSCompoundPredicate`, `NSCache`, `Scanner`, `UndoManager`, `ProcessInfo`, `UserDefaults`, `Pipe`,
+`FileWrapper`, `NSFileCoordinator`, `NSItemProvider`; `Dimension` subclasses `UnitAngle`,
+`UnitSpeed`, `UnitEnergy`; structures and generics `URLRequest`, `PersonNameComponents`,
+`TimeZone`, `UUID`, `Morphology`, `Predicate<Int>`, `SortDescriptor<Int>`,
+`KeyPathComparator<String>`; Swift-only decoder `PropertyListDecoder`. Their goldens are written by the oracle. The claim is
+limited to the recorded names (each category the holdout samples has public entries: imported typed-string structure, Swift-only enumeration, and the others above);
 the rest of the domain is not recorded, and the memo states no rule for it beyond what these show.
 
 ## Probe files
 
-- Public: 292 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
-  `compiled` = true, one per entry with an iOS version; 23 record a printed type name, 7 record
+- Public: 320 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 51 record a printed type name, 7 record
   runtime presence or version reached.
 - Holdout: files under the protected holdout path.
