@@ -320,6 +320,7 @@ do {
 // A zero-length write ends the memory stream and leaves its data intact.
 do {
     let output = OutputStream(toMemory: ())
+    check(output.property(forKey: .dataWrittenToMemoryStreamKey) != nil, "t_property_unset_keys: unopened memory output")
     output.open()
     expect(output.write([4], maxLength: 1), 1, "initial write")
     expect(output.write([5], maxLength: 0), 0, "zero-length write")
@@ -327,6 +328,23 @@ do {
     check(output.streamError == nil, "no error after zero-length write")
     expect(output.property(forKey: .dataWrittenToMemoryStreamKey) as? Data, Data([4]), "retained data")
     output.close()
+}
+
+// T. Filling the buffer succeeds. Only the next write sets an error.
+do {
+    var bytes = [UInt8](repeating: 0, count: 3)
+    bytes.withUnsafeMutableBufferPointer { buffer in
+        let output = OutputStream(toBuffer: buffer.baseAddress!, capacity: buffer.count)
+        output.open()
+        check(output.property(forKey: .dataWrittenToMemoryStreamKey) == nil, "t_property_unset_keys: fixed buffer")
+        expect(output.write([6, 7, 8], maxLength: 3), 3, "exact write")
+        expect(output.streamStatus, .open, "open after exact write")
+        expect(output.write([9], maxLength: 1), -1, "write past capacity")
+        expect(output.streamStatus, .error, "error after overflow")
+        check(output.streamError != nil, "overflow sets the stream error")
+        output.close()
+    }
+    expect(bytes, [6, 7, 8], "overflow preserves the buffer")
 }
 
 // S4. A failed write leaves the fixed buffer untouched.

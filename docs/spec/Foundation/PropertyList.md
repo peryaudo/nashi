@@ -1061,6 +1061,9 @@ The holdout column retains the earlier counts.
   All three failures were build errors. `compile_Stream_PropertyKey` and
   `t_property_unset_keys` need `Stream.PropertyKey.init(rawValue:)`.
   `t_write_exact_room_then_one_more` needs `OutputStream.hasSpaceAvailable`.
+  After the key lookup and archiver changes in `f0bd7f495`, the flow again
+  reported `Foundation/PropertyList: public 780/783 PASS (3 FAIL)` with
+  the same three build errors.
   The simulator results for those calls are recorded under Scope and T.
 
 ## For the implementer

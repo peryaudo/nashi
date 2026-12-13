@@ -1700,10 +1700,13 @@ These cases lack direct observations. The inputs that would settle them are name
   items (P7, P8, F4 to F6).
 - Y3. The delegates and the substitution methods (see "Not in this area").
   Try an `NSObject` conforming to `NSCoding` whose `classForKeyedArchiver` returns
-  `NSString.self` and writes a field through the same archiver. Inspect `$top`,
-  the object's fields and its `$class` reference. Nashi uses the substitution
-  only for the class record and scopes both the getter's and encoder's writes
-  to the object (D14).
+  `NSString.self` and writes a field and a conditional reference to itself
+  through the same archiver. Inspect `$top`, the object's fields and its
+  `$class` reference. Map the recorded name back to the original class on
+  decoding and check whether the reference resolves to that instance.
+  Nashi uses the substitution only for the class record. The object already
+  has an identity when the getter runs, and both the getter and the encoder
+  write into the object's fields (D14).
 - Y4. Coding from several threads at once: no page says whether a coder may be shared. It would
   be settled by two threads encoding into one archiver.
 - Y5. `decodeArray(ofObjCType:count:at:)` and `decodeValue(ofObjCType:at:...)` with the type code

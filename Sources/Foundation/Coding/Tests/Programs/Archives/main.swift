@@ -142,12 +142,19 @@ check(try roundTrip(AppMutableString(string: "text")) as String == "text")
 check(try roundTrip(EmptyString()).length == 0)
 
 // A class substitution must preserve the object's fields, including reentrant writes.
-final class Substituted: NSObject, NSCoding {
-    unowned let writer: NSKeyedArchiver
+final class Substituted: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
+    weak var writer: NSKeyedArchiver?
+    weak var backReference: Substituted?
+
     init(_ writer: NSKeyedArchiver) { self.writer = writer; super.init() }
-    init?(coder: NSCoder) { return nil }
+    init?(coder: NSCoder) {
+        super.init()
+        backReference = coder.decodeObject(of: Substituted.self, forKey: "owner")
+    }
     override var classForKeyedArchiver: AnyClass? {
-        writer.encode(true, forKey: "inGetter")
+        writer?.encode(true, forKey: "inGetter")
+        writer?.encodeConditionalObject(self, forKey: "owner")
         return NSString.self
     }
     func encode(with coder: NSCoder) { coder.encode(true, forKey: "inEncoder") }
@@ -163,6 +170,11 @@ check(table.count == 3)
 let fields = table[1] as! NSDictionary
 check(fields["inGetter"] as? Bool == true && fields["inEncoder"] as? Bool == true)
 check(fields["$class"] != nil && (table[2] as! NSDictionary)["$classname"] as? String == "NSString")
+let restoring = try NSKeyedUnarchiver(forReadingFrom: substituting.encodedData)
+restoring.setClass(Substituted.self, forClassName: "NSString")
+let restored = restoring.decodeObject(of: Substituted.self, forKey: "object")
+check(restored != nil && restored?.backReference === restored)
+restoring.finishDecoding()
 
 // Y15. The archived collection class is the base. Mapping it back exercises the
 // inherited initializers of the application classes with the same contents.

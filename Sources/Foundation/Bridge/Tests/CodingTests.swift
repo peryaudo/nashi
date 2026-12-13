@@ -12,7 +12,7 @@ final class CodingTests: XCTestCase {
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
-        try expectChecks(71, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+        try expectChecks(72, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
     }
 
     func testSecureCodingMembersInBinaryAndXML() throws {
