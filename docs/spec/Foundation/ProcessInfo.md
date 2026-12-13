@@ -194,16 +194,6 @@ values such as the identifier, host name, uptime, environment values, paths, cou
 memory are checked through relations. A probe never starts a run loop longer than needed
 for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
-## Unspecified: confirm with a probe
-
-### K: what the compiler decides (compile probes)
-
-- K5. Whether `ProcessInfo.processInfo.userName` is usable on iOS: the pages lead to not. A probe
-  declares its own `userName` of another type in a protocol extension; overload resolution takes
-  that one only when the class's member is unavailable or absent (`k5_user_name_resolution`, with
-  `processName` as the control). The two cases are not told apart; either way source that needs
-  the class's `String` does not build.
-
 ## Oracle results and implementation
 
 - K1. Assigning the shared instance to an `NSObject` compiles
@@ -216,6 +206,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
   All three components can be reassigned and read back
   (`compile_OperatingSystemVersion_mutable`).
+
+- K5. On iOS, `k5_user_name_resolution` selected the probe's fallback for `userName`
+  and the class's `String` member for `processName`. The result establishes that the
+  account-name member is unusable in this expression. The vendored declarations mark
+  `userName` and `fullUserName` unavailable on iOS.
 
 - K6. Dynamic casts to `CaseIterable` and `Comparable` report false for both types
   (`compile_ThermalState_case_iterable`, `compile_ThermalState_comparable`,
