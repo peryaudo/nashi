@@ -408,6 +408,19 @@ Further questions
   `languageCode`, `scriptCode` and `regionCode` of `NSLocale` for the inputs of U37: whether
   the object replaces the same aliases and leaves out the same scripts as the canonicalizers.
 
+Input limits of the legacy canonicalizers. U44 to U46 each record both canonicalizers of `Locale`
+and `NSLocale`, with every string written in ASCII escapes.
+
+- U44. `canonical_non_ascii_inputs`: inputs holding a scalar outside ASCII, in the language,
+  region, variant or keyword position, with DEL as the nearest ASCII control: whether such an
+  input comes back unchanged, partly canonicalized, or empty.
+- U45. `canonical_embedded_nul_inputs`: NUL at the start, inside and at the end of an
+  identifier: whether the result is empty, stops at the NUL, or keeps it.
+- U46. `canonical_length_boundary`: ASCII identifiers of 153 to 158, 255, 256 and 1000 bytes,
+  as a bare subtag, with a variant after a region that is recased or aliased, and with a
+  keyword: at which length, if any, the result stops being the canonical form, and what
+  replaces it.
+
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
 with scripts, regions and separators); the legacy names and multi-letter tags are those of the
@@ -642,9 +655,6 @@ All probe names in this section are under `Foundation/Locale`.
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
   the `NSLocale` sweeps, scripts outside the sweeps' lists, and combinations of variants and
   keywords other than U40's.
-- The legacy canonicalizers' input limits follow the CoreFoundation ASCII
-  buffer. A string containing an embedded NUL, a non-ASCII locale name, and
-  ASCII identifiers at 155 and 156 bytes would settle those boundaries.
 - The exhaustive switch diagnostic for the five direction cases in the Swift 5
   language mode: the oracle builds every probe in the Swift 6 mode only, and a golden
   holds no warning. Building a `switch` over
