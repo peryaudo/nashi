@@ -494,6 +494,11 @@ Errors
   classification rule or authoritative data covering the default classifier and its
   handling of app declarations (R68). The consulted sources and public goldens leave
   that coverage unresolved, so the enumerator traps when it needs package classification.
+  The suffix domain is unbounded and no documented rule generates the packages among it,
+  so the eight package-descendant probes stay sampled sets of suffixes and R68 cannot be met
+  by a larger public sample. A probe source cannot declare document types: they belong to the
+  app's Info.plist, which the oracle build fixes. Settled by: a paired oracle app build with
+  and without a declaration for one novel suffix, or an authoritative list; neither is on hand.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
