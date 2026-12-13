@@ -735,22 +735,19 @@ statement about Apple's behavior.
 - `Sendable`, `SendableMetatype`: K4.
 - `CVarArg`, `NSObjectProtocol`: compile probes only.
 
-## Not probed
+## Added after review
 
-- The order of several new members in `unionSet` follows Swift iteration as for C6. Compare
-  the added suffix with iteration of the argument to settle this (`w1_unionset_three` sorts it).
-- V5 measures relations between hashes. Using the member count satisfies those relations.
-  Comparing the hash with the count at multiple sizes would test the formula.
-- On growth during block enumeration the implementation finishes the batch, then reads from
-  the start up to the increase in count. `e6_add_inside_enumerate` records a, b, a for a single
-  append to a, b. Append two objects to three and record both indexes and objects to distinguish
-  how later batches start. E6 records no removal or replacement. An enumerator or iterator here
-  retains the original order, which a replacement of the next object would test.
-- When several bulk replacements collide with remaining members, skipped insertions here reduce
-  the subsequent insertion positions. Replace indexes 0 and 2 in a, b, c, d with d and x and
-  record the order to settle it. M12 and M13 observe a single collision each.
-- Levels outside the tested indentation range use the set formatter's existing bound
-  in `NSDictionary.m`. Levels -1 and 101 would distinguish clamping and rejection.
+Probes now record the behaviors the implementation fixed by choice:
+`v5_hash_by_size` (hash at 2, 3, 5 members), `w1_unionset_order` (added suffix against iteration of
+the argument), `e6_add_two_inside_enumerate`, `e6_remove_inside_enumerate`,
+`e6_replace_inside_enumerate`, `e6_replace_between_next`, `m12_replace_objects_at_two_collisions`,
+`m13_replace_in_two_collisions`, `m5_insert_indexset_existing_later` (a member already present with
+a later index above `count`; it may end the process, so precondition: none known beyond an index set
+that reaches past `count` after the skipped member), `t3_description_indent_neg1`, `_100`, `_101`,
+and `k10_subclass_primitives` (subclass overriding `count`, `object(at:)`, `index(of:)`, the
+primitive members of the subclassing notes).
+
+## Not probed
 
 - The calls the pages say raise: `object(at:)` and the subscript with an index at or above
   `count` or below zero; `objects(at:)` with an index outside the set;
