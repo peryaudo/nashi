@@ -375,6 +375,11 @@ Probe names below are relative to Foundation/DateComponents.
   differently cased, and whitespace-suffixed values.
   `calendar_identifier_raw_in_date_components` records that the bridged Gregorian
   calendar validates February 29, 2024 and a failed initializer leaves the calendar nil.
+- `identifier_constant_raw_values` records the raw spellings of all sixteen named
+  `NSCalendar.Identifier` constants, including `ethiopic`, `ethiopic-amete-alem`,
+  `iso8601`, `roc`, `islamic-civil`, `islamic-tbla`, and `islamic-umalqura`.
+  `identifier_constant_nscalendar_round_trip` records that every constant constructs
+  an `NSCalendar` whose `calendarIdentifier.rawValue` matches the original spelling.
 - `timezone_alias_names` records that the sampled zoneinfo aliases preserve their
   names, with `UTC` resolving to `GMT`. `timezone_case_and_abbreviation_names`
   records nil for the sampled case variants and preserves `PST` and `JST` as
@@ -410,10 +415,6 @@ as `NSCalendar.calendarIdentifier`. The compile probes exercise the declarations
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 - Try `ethioaa` as a raw calendar identifier.
-- Record the raw values of the named `NSCalendar.Identifier` constants and their
-  initializer round trips. Every documented constant has an inventory entry and a
-  compile probe (`compile_NSCalendar_Identifier_<name>`); the existing raw-string probes
-  exercise sampled CF spellings directly.
 
 ## Domains recorded whole
 
