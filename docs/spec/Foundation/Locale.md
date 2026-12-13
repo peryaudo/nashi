@@ -444,8 +444,9 @@ All probe names in this section are under `Foundation/Locale`.
   `available_identifiers_sorted` and `nslocale_available_identifiers_sorted` record
   the complete membership of both arrays. `available_identifiers_pair_counts` records
   1,040 unique identifiers in each, identical sorted arrays, and different returned
-  orders. The target uses this shared membership, retaining swift-foundation’s set
-  iteration for `Locale` and choosing ascending order for `NSLocale`.
+  orders. `available_identifiers_repeat_stable` records different orders on two
+  consecutive reads of each API and equal counts across the APIs. The target
+  shuffles the shared membership per read.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
@@ -480,10 +481,9 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The exact returned order of either available-identifier list. The earlier probes
-  recorded order and were discarded after three oracle runs disagreed. A probe
-  comparing ordered arrays from repeated calls within one launch could establish
-  whether each API keeps its order within that launch.
+- The ordering algorithm used by either available-identifier API. Comparing many
+  consecutive reads across fresh launches could distinguish a repeating sequence
+  of orders from variation across launches.
 - Legacy alias conversion outside the observed regions and redundant scripts in
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the

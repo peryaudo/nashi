@@ -6,7 +6,7 @@ import FoundationEssentials
 
 extension Locale {
     // Membership from the simulator’s complete sorted lists (Foundation/Locale memo, U17).
-    internal static let availableIdentifierSet: Set<String> = [
+    internal static let availableIdentifierList: [String] = [
         "af", "af_NA", "af_ZA", "agq", "agq_CM", "ain", "ain_JP", "ak",
         "ak_GH", "am", "am_ET", "apw", "apw_US", "ar", "ar_001", "ar_AE",
         "ar_BH", "ar_DJ", "ar_DZ", "ar_EG", "ar_EH", "ar_ER", "ar_IL", "ar_IQ",

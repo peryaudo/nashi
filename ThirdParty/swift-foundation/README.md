@@ -832,3 +832,12 @@ NSLocale presents the same membership in ascending order.
 
 Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
 and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
+
+### `locale-available-identifier-order`
+
+Shuffle the complete shared identifier list per read. The simulator returned
+different orders on consecutive reads of both APIs (Foundation/Locale memo, U17).
+Nashi's NSLocale delegates to the same Swift API.
+
+Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
+and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.

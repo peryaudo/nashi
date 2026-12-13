@@ -1533,7 +1533,7 @@ extension Locale {
 
     /// A list of available identifiers.
     public static var availableIdentifiers: [String] {
-        Array(availableIdentifierSet)
+        availableIdentifierList.shuffled()
     }
 
     /// A list of common currency codes.
