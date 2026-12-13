@@ -79,7 +79,7 @@ in the same way.
 
 ## Scope
 
-- In: the 48 entries of `api-docs/Foundation.json` with `"area": "Foundation/PropertyList"`:
+- In: the 48 original entries for `Foundation/PropertyList` in `api-docs/Foundation.json`:
   - the class and the six conformances [PLS] lists (`CVarArg`, `CustomDebugStringConvertible`,
     `CustomStringConvertible`, `Equatable`, `Hashable`, `NSObjectProtocol`);
   - the seven type methods: `data(fromPropertyList:format:options:)`,
@@ -99,16 +99,21 @@ in the same way.
 - Out: an initializer of the class. [PLS] lists none and every member is a type method; no
   entry is made and no probe makes an instance.
 - Out: `Copyable` and `Escapable`, which the compiler derives; nothing is declared for them.
-- Out: the members of `CocoaError` and `CocoaError.Code` that name the same codes; they belong
-  to `Foundation/NSError`. A probe here compares a thrown error's code with the global constants
-  of [EC] only.
+- The listing item adds 31 supporting declarations under the same area. Of these,
+  26 cover `Stream`, `InputStream`, `OutputStream` and their members for S1–S15. The other
+  five are `NSErrorPointer`, `CocoaError.errorCode`, `NSObject.classForKeyedArchiver`,
+  `NSDecimalNumber.init(string:)` and `NSDecimalNumber.decimalValue`. These entries have
+  documentation links in the inventory but no dedicated compile probes or availability
+  records. The public result below covers the original compile probes and the calls made
+  by the behavioral probes.
+- Out: the members of `CocoaError` and `CocoaError.Code` that name the same codes belong
+  to `Foundation/NSError`. The probes compare error codes with the global constants of [EC].
 - Out: `PropertyListEncoder` and `PropertyListDecoder` (their own areas; the encoder's memo is
   `docs/spec/Foundation/PropertyListEncoder.md`), the property-list files of `NSArray` and
   `NSDictionary` (`write(to:)`, `init(contentsOf:)`; their areas), `NSKeyedArchiver`
   (`Foundation/NSCoding`), and the Core Foundation functions of the same purpose, which need
   another module.
-- Out: `InputStream` and `OutputStream` themselves. The probes make memory streams, open them
-  and read the written data back, because the stream members cannot be exercised without them.
+- Out: stream behavior beyond the property-list calls and the observations in S1–S15.
 - Deprecated: the two obsolete methods, since iOS 8.0 (their entries carry `deprecatedAt`).
 
 ## Documented behavior
@@ -891,11 +896,9 @@ process" were answered.
 
 ## Probes
 
-Not a statement about Apple's behavior. The probes are written after this memo, under
-`conformance/probes/Foundation/PropertyList/`; the name of each begins with its item in lower
-case (`x3_`, `p14_`), the compile probes are the 48 that `api-docs` names (prefix `compile_`),
-and each case of an item has a probe of its own where the item lists several inputs whose
-answers are independent. Holdout probes are counted here once they exist and never named.
+The public probes are under `conformance/probes/Foundation/PropertyList/`. The 48 compile
+probes (prefix `compile_`) cover the original entries. Behavioral probe names begin with
+the item in lower case (`x3_`, `p14_`). Each independent case has its own probe. Holdout probes are counted here once they exist and never named.
 
 No two probe file names of the area, public and holdout together, may differ only in letter
 case: the oracle's checkout is on a case-insensitive file system, keeps one file of such a pair,
@@ -951,6 +954,10 @@ The holdout column retains the earlier counts.
   the memo item: compile 7, b 4, e 3, l 17, m 21, o 23, p 70, q 30, r 23, s 17, t 8, v 1, w 23,
   x 1. The three W10 probes pass; 133 of the failures differ from the golden only in the
   `localizedDescription` of the error. They are listed in `docs/known-gaps.md`.
+- With `Foundation/PropertyList` listed in `conformance/TARGET_AREAS.txt`, the flow ran
+  `make conform FILTER=Foundation/PropertyList` on the Nashi target at `0ec27fabb` and
+  reported `Foundation/PropertyList: public 716/716 PASS`. This includes all 19 R10
+  declarations and the 58 probes that failed to build at the earlier codec stage.
 
 ## For the implementer
 
