@@ -168,8 +168,8 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     }
     _Bool charBool = *type == 'c' && storedBool(object, key, method, ivar);
     if ([value isKindOfClass:[NSString class]]) {
-        // S3. NSString handles boolValue, but has no char or short conversion.
-        if (!charBool && strchr("cCsS", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
+        // S3, T4. NSString does not implement these scalar conversion selectors.
+        if (!charBool && strchr("cCsSIQ", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
         value = _NashiKeyNumber(value, charBool ? 'B' : *type);
     }
 #define WRITE(T, v) do { \

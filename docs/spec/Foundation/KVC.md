@@ -506,6 +506,11 @@ Earlier areas’ goldens send keys to the root class's getter:
   NSSet enumeration. Check actual contents after a nil leaf in the ordinary object union
   (assumed omitted as in O23), and nil in nested unions (O7).
 - O2. Test `@sum` with no right path on an empty and a nonempty array.
+- T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
+  Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
+  and `unsignedLongLongValue`).
+- O11. Check `@avg.self` on positive and negative inputs around the decimal division
+  underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
 - M5 with an empty set and ordered set at `inner.tags`.
 
@@ -544,7 +549,8 @@ repaired in `c641e38d3` have no golden for the failing call.
   Nashi permits the underflow case above only for `@sum`.
   `@avg.self` on a single NSNumber of 1e-100 also ended the process, with
   `NSDecimalNumberUnderflowException` (discarded `o11_avg_small_e100`, no golden); `@sum` of the
-  same value succeeds (`o11_sum_small_e100`).
+  same value succeeds (`o11_sum_small_e100`). The target regression program checks that
+  Nashi stops at `NSObject.value(forKeyPath:)` when decimal division fails for this average.
 - M4. A read or mutation through a mutable array proxy requires a readable relationship
   when there are no accessors or accessible ivars. With only the undefined-key setter
   overridden, reading `count` and calling `add` separately each ended the process with

@@ -19,6 +19,8 @@ final class WithGetters: WriteOnly {
 
 final class Scalar: NSObject {
     @objc var number = 1
+    @objc var uint32: UInt32 = 0
+    @objc var uint: UInt = 0
 }
 
 final class WithSetter: NSObject {
@@ -63,6 +65,10 @@ if let argument = CommandLine.arguments.dropFirst().first {
         let array = NSArray(array: [NSNumber(value: value)])
         let path = argument == "averageOverflow" ? "@avg.self" : "@sum.self"
         _ = array.value(forKeyPath: path)
+    case "averageUnderflow":
+        _ = NSArray(array: [NSNumber(value: 1e-100)]).value(forKeyPath: "@avg.self")
+    case "uint32String": Scalar().setValue("42", forKey: "uint32")
+    case "uintString": Scalar().setValue("42", forKey: "uint")
     case "missingPath": _ = NSArray().value(forKeyPath: "@sum")
     case "unknown": _ = NSArray().value(forKeyPath: "@unknown.self")
     default: break

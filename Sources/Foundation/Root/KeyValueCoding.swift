@@ -99,6 +99,8 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
         if averaging {
             guard !members.isEmpty else { return nil }
             total /= Decimal(members.count)
+            // O11. Decimal division reports underflow as NaN.
+            guard !total.isNaN else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
         }
         return NSDecimalNumber(decimal: total)
     case .minimumKeyValueOperator, .maximumKeyValueOperator:
