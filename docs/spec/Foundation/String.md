@@ -482,6 +482,19 @@ split the text
   only the stored order followed by a word boundary matches 4..<6, and only
   when the range starts on the base letter. The remaining variants give nil.
 
+- Case-insensitive `replacingOccurrences` with `regularExpression`, with and without
+  `anchored`, on a nonzero-origin slice, in ranges that start on a base letter or inside
+  its decomposed grapheme. The patterns spell a literal canonically differently from the
+  text (precomposed é, reordered marks, U+0341 for U+0301), combine it with `\b` or `\B`,
+  and the template refers to captures. The probe records UTF-16 units:
+  `replacing_regex_range_inside_grapheme_word_boundary`. The method takes no locale.
+  The holdout has one probe of this on other text.
+- Case-insensitive search with `\b` and `\B` before and after combining marks, a
+  following letter and the dotted I itself, where a decomposed or precomposed dotted I
+  carries further marks, with `tr_TR`, `az_AZ` and `en_US` locales, on a nonzero-origin
+  slice, in ranges that start on the I or on a mark:
+  `range_regex_turkic_dotted_i_marks_word_boundary`.
+
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
   the scalar and with a set that inverts one BMP letter, in all four combinations of
