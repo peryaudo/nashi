@@ -1,0 +1,108 @@
+{
+  "probe": "Foundation/String/replacing_regex_lookbehind_before_lower_bound",
+  "records": [
+    {
+      "key": "inSlice anchored search",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "inSlice anchored replace",
+      "kind": "value",
+      "value": "a_aBq"
+    },
+    {
+      "key": "inSlice unanchored search",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "inSlice unanchored replace",
+      "kind": "value",
+      "value": "a_a_q"
+    },
+    {
+      "key": "inSliceNegated anchored search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "inSliceNegated anchored replace",
+      "kind": "value",
+      "value": "aBaBq"
+    },
+    {
+      "key": "inSliceNegated unanchored search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "inSliceNegated unanchored replace",
+      "kind": "value",
+      "value": "aBaBq"
+    },
+    {
+      "key": "inSliceVariable anchored search",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "inSliceVariable anchored replace",
+      "kind": "value",
+      "value": "a_aBq"
+    },
+    {
+      "key": "inSliceVariable unanchored search",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "inSliceVariable unanchored replace",
+      "kind": "value",
+      "value": "a_a_q"
+    },
+    {
+      "key": "outsideSlice anchored search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "outsideSlice anchored replace",
+      "kind": "value",
+      "value": "aBaBq"
+    },
+    {
+      "key": "outsideSlice unanchored search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "outsideSlice unanchored replace",
+      "kind": "value",
+      "value": "aBaBq"
+    },
+    {
+      "key": "outsideSliceNegated anchored search",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "outsideSliceNegated anchored replace",
+      "kind": "value",
+      "value": "_BaBq"
+    },
+    {
+      "key": "outsideSliceNegated unanchored search",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "outsideSliceNegated unanchored replace",
+      "kind": "value",
+      "value": "_B_Bq"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdcb9fec40a1498d9958eb03912b7b02780a0625b4c6f1ce7dbe6e4f83b9d8c8"
+}

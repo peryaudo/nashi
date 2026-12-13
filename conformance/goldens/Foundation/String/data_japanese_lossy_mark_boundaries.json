@@ -1,0 +1,128 @@
+{
+  "probe": "Foundation/String/data_japanese_lossy_mark_boundaries",
+  "records": [
+    {
+      "key": "emojiVoiced scalars",
+      "kind": "value",
+      "value": ["1f600", "3099"]
+    },
+    {
+      "key": "emojiVoiced shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "emojiVoiced shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emojiVoiced japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63]
+    },
+    {
+      "key": "ideographSemivoiced scalars",
+      "kind": "value",
+      "value": ["20bb7", "309a", "61"]
+    },
+    {
+      "key": "ideographSemivoiced shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 97]
+    },
+    {
+      "key": "ideographSemivoiced shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideographSemivoiced japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 97]
+    },
+    {
+      "key": "runAfterLetter scalars",
+      "kind": "value",
+      "value": ["3099", "309a", "3099", "61", "62"]
+    },
+    {
+      "key": "runAfterLetter shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "runAfterLetter shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "runAfterLetter japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 97, 98]
+    },
+    {
+      "key": "runAfterKana scalars",
+      "kind": "value",
+      "value": ["3099", "3099", "7a"]
+    },
+    {
+      "key": "runAfterKana shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "runAfterKana shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "runAfterKana japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "runAfterSupplementary scalars",
+      "kind": "value",
+      "value": ["309a", "309a", "79"]
+    },
+    {
+      "key": "runAfterSupplementary shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 121]
+    },
+    {
+      "key": "runAfterSupplementary shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "runAfterSupplementary japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 121]
+    },
+    {
+      "key": "runOnly scalars",
+      "kind": "value",
+      "value": ["3099", "3099"]
+    },
+    {
+      "key": "runOnly shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63]
+    },
+    {
+      "key": "runOnly shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "runOnly japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e69b5686736b9ad8e4f8d8d50a81bd8d41394b7e792444c57d9a31c4afc5f696"
+}

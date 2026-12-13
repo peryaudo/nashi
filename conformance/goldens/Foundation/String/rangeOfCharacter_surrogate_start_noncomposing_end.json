@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_noncomposing_end",
+  "records": [
+    {
+      "key": "adjacent to5 listed forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "adjacent to5 listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to5 listed backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "adjacent to5 listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "adjacent to5 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to5 inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to5 inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to5 inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 listed forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "adjacent to6 listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 listed backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "adjacent to6 listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adjacent to6 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to6 inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "adjacent to6 inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "adjacent to6 inverse anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to6 listed forward",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to6 listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to6 listed backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to6 listed anchoredBackwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to6 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to6 inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to6 inverse backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "separated to6 inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to7 listed forward",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to7 listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to7 listed backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "separated to7 listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "separated to7 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to7 inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "separated to7 inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "separated to7 inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b340b28835540b1dd03a5cc23bb27d30fc678919070a80efe2c6fe06716c1e43"
+}

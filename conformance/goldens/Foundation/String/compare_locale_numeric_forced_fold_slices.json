@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_forced_fold_slices",
+  "records": [
+    {
+      "key": "largerDigit all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "largerDigit all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "largerDigit unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "largerDigit unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "largerAfterSharpS all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "largerAfterSharpS all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "largerAfterSharpS unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "largerAfterSharpS unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leadingZero all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leadingZero all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leadingZero unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "leadingZero unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "leadingZeroThenAccent all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "leadingZeroThenAccent all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "leadingZeroThenAccent unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "leadingZeroThenAccent unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligature all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ligature all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ligature unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ligature unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ligatureZero all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ligatureZero all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ligatureZero unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligatureZero unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "accentThenDigit all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "accentThenDigit all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "accentThenDigit unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "accentThenDigit unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalDigits all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalDigits all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equalDigits unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equalDigits unforced BA",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a16c01a67248223ff95cf3d9294392912ee400d403ce0cc48bc904d2bd8b428"
+}

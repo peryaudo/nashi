@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_forced_fold_slices_other",
+  "records": [
+    {
+      "key": "larger all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "larger all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "larger unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "larger unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zeros all AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "zeros all BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "zeros unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zeros unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ligature all AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ligature all BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ligature unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ligature unforced BA",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "594be67e48a604ad4262c13fe90a14b6d3a37d3ab329a8669cad61b4013e1d99"
+}
