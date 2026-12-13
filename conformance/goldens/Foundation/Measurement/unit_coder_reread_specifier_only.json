@@ -1,0 +1,155 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_reread_specifier_only",
+  "records": [
+    {
+      "key": "originalSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "unchanged.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "unchanged.inputSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "unchanged.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unchanged.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "unchanged.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "unchanged.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unchanged.specifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "removed.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.symbol"]
+    },
+    {
+      "key": "removed.inputSpecifier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed.read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed.symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "removed.coefficient",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "removed.isSingleton",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "removed.specifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "zero.inputSpecifier",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "zero.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "own.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "own.inputSpecifier",
+      "kind": "value",
+      "value": 1280.0
+    },
+    {
+      "key": "own.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "mass.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "mass.inputSpecifier",
+      "kind": "value",
+      "value": 1536.0
+    },
+    {
+      "key": "mass.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "unknown.inputKeys",
+      "kind": "value",
+      "value": ["$class", "NS.converter", "NS.specifier", "NS.symbol"]
+    },
+    {
+      "key": "unknown.inputSpecifier",
+      "kind": "value",
+      "value": 9999.0
+    },
+    {
+      "key": "unknown.error",
+      "kind": "value",
+      "value": {
+        "code": 4865,
+        "domain": "NSCocoaErrorDomain"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67d5641b8ee199ecf21590654eb412a4f25dcb6cb15a99b3cbd22f6d155302f0"
+}

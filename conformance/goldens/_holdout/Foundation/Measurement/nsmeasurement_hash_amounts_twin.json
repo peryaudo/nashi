@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_amounts_twin",
+  "records": [
+    {
+      "key": "same.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "neighbours.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "neighbours.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "small.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "small.sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "signs.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "signs.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "large.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "large.sameHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca4ab2dacd160965fd17171b6b94ee26dfa093ceec42070f1a845141cad9eaaa"
+}
