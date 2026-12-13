@@ -1157,3 +1157,7 @@ At `84bf24c4a`, `harness/long-run wait filemanager` reported
 conform invocation. The judge printed no verdict. Both TypeIndex entries
 matched main in key order and values, and the area was listed once in
 `conformance/TARGET_AREAS.txt`.
+
+The rerun at `5be7d5a81` also ended with `state=exited` and `exit=killed`.
+The only output was `tools/conform --filter Foundation/FileManager`.
+The judge printed no verdict for the current suite.
