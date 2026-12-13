@@ -1,0 +1,538 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_fields_timeout_explicit_default",
+  "records": [
+    {
+      "key": "plain_$0",
+      "kind": "value",
+      "value": "number:2"
+    },
+    {
+      "key": "plain_$1",
+      "kind": "value",
+      "value": "number:9"
+    },
+    {
+      "key": "plain_$10",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_$11",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_$12",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "plain_$13",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$14",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$15",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$16",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$17",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$18",
+      "kind": "value",
+      "value": "number:-1"
+    },
+    {
+      "key": "plain_$19",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_$2",
+      "kind": "value",
+      "value": "number:16"
+    },
+    {
+      "key": "plain_$3",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "plain_$4",
+      "kind": "value",
+      "value": "object:NSURL:NS.base,NS.relative"
+    },
+    {
+      "key": "plain_$5",
+      "kind": "value",
+      "value": "number:60"
+    },
+    {
+      "key": "plain_$6",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_$7",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_$8",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "plain_$9",
+      "kind": "value",
+      "value": "number:260"
+    },
+    {
+      "key": "plain_allowOnlyPartitionedCookies",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowPrivateAccessTokensForThirdParty",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowedProtocolTypes",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowsConstrainedNetworkAccess",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowsExpensiveNetworkAccess",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowsPersistentDNS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_allowsUCA",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_assumesHTTP3Capable",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_attribution",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_blockTrackers",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_boundInterfaceIdentifier",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_contentDispositionEncodingFallbackArray",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_cookiePartitionIdentifier",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_failInsecureLoadWithHTTPSDNSRecord",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_ignoreHSTS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_isWebSearchContent",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_knownTracker",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_payloadTransmissionTimeout",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_preventHSTSStorage",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_privacyProxyFailClosed",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_privacyProxyFailClosedForUnreachableHosts",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_privacyProxyFailClosedForUnreachableNonMainHosts",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_privacyProxyStrictFailClosed",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_prohibitPrivacyProxy",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_requiresDNSSECValidation",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_requiresShortConnectionTimeout",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_schemeWasUpgradedDueToDynamicHSTS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_startTimeoutTime",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_trackerContext",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "plain_unsafeAllowedInEarlyData",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_useEnhancedPrivacyMode",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "plain_ownerClass",
+      "kind": "value",
+      "value": "NSMutableURLRequest"
+    },
+    {
+      "key": "plain_ownerKeys",
+      "kind": "value",
+      "value": ["$0", "$1", "$10", "$11", "$12", "$13", "$14", "$15", "$16", "$17", "$18", "$19", "$2", "$3", "$4", "$5", "$6", "$7", "$8", "$9", "allowOnlyPartitionedCookies", "allowPrivateAccessTokensForThirdParty", "allowedProtocolTypes", "allowsConstrainedNetworkAccess", "allowsExpensiveNetworkAccess", "allowsPersistentDNS", "allowsUCA", "assumesHTTP3Capable", "attribution", "blockTrackers", "boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "cookiePartitionIdentifier", "failInsecureLoadWithHTTPSDNSRecord", "ignoreHSTS", "isWebSearchContent", "knownTracker", "payloadTransmissionTimeout", "preventHSTSStorage", "privacyProxyFailClosed", "privacyProxyFailClosedForUnreachableHosts", "privacyProxyFailClosedForUnreachableNonMainHosts", "privacyProxyStrictFailClosed", "prohibitPrivacyProxy", "requiresDNSSECValidation", "requiresShortConnectionTimeout", "schemeWasUpgradedDueToDynamicHSTS", "startTimeoutTime", "trackerContext", "unsafeAllowedInEarlyData", "useEnhancedPrivacyMode"]
+    },
+    {
+      "key": "secure_$0",
+      "kind": "value",
+      "value": "number:2"
+    },
+    {
+      "key": "secure_$1",
+      "kind": "value",
+      "value": "number:9"
+    },
+    {
+      "key": "secure_$2",
+      "kind": "value",
+      "value": "number:16"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_0",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_1",
+      "kind": "value",
+      "value": "object:NSURL:NS.base,NS.relative"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_10",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_11",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_12",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_13",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_14",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_15",
+      "kind": "value",
+      "value": "number:-1"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_2",
+      "kind": "value",
+      "value": "number:60"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_3",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_4",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_5",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_6",
+      "kind": "value",
+      "value": "number:260"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_7",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_8",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_prop_obj_9",
+      "kind": "value",
+      "value": "number:1"
+    },
+    {
+      "key": "secure___nsurlrequest_proto_props",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure_allowOnlyPartitionedCookies",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowPrivateAccessTokensForThirdParty",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowedProtocolTypes",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowsConstrainedNetworkAccess",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowsExpensiveNetworkAccess",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowsPersistentDNS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_allowsUCA",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_assumesHTTP3Capable",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_attribution",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_blockTrackers",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_boundInterfaceIdentifier",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure_contentDispositionEncodingFallbackArray",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure_cookiePartitionIdentifier",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure_failInsecureLoadWithHTTPSDNSRecord",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_ignoreHSTS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_isWebSearchContent",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_knownTracker",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_payloadTransmissionTimeout",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_preventHSTSStorage",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_privacyProxyFailClosed",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_privacyProxyFailClosedForUnreachableHosts",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_privacyProxyFailClosedForUnreachableNonMainHosts",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_privacyProxyStrictFailClosed",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_prohibitPrivacyProxy",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_requiresDNSSECValidation",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_requiresShortConnectionTimeout",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_schemeWasUpgradedDueToDynamicHSTS",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_startTimeoutTime",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_trackerContext",
+      "kind": "value",
+      "value": "string:$null"
+    },
+    {
+      "key": "secure_unsafeAllowedInEarlyData",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_useEnhancedPrivacyMode",
+      "kind": "value",
+      "value": "number:0"
+    },
+    {
+      "key": "secure_ownerClass",
+      "kind": "value",
+      "value": "NSMutableURLRequest"
+    },
+    {
+      "key": "secure_ownerKeys",
+      "kind": "value",
+      "value": ["$0", "$1", "$2", "__nsurlrequest_proto_prop_obj_0", "__nsurlrequest_proto_prop_obj_1", "__nsurlrequest_proto_prop_obj_10", "__nsurlrequest_proto_prop_obj_11", "__nsurlrequest_proto_prop_obj_12", "__nsurlrequest_proto_prop_obj_13", "__nsurlrequest_proto_prop_obj_14", "__nsurlrequest_proto_prop_obj_15", "__nsurlrequest_proto_prop_obj_2", "__nsurlrequest_proto_prop_obj_3", "__nsurlrequest_proto_prop_obj_4", "__nsurlrequest_proto_prop_obj_5", "__nsurlrequest_proto_prop_obj_6", "__nsurlrequest_proto_prop_obj_7", "__nsurlrequest_proto_prop_obj_8", "__nsurlrequest_proto_prop_obj_9", "__nsurlrequest_proto_props", "allowOnlyPartitionedCookies", "allowPrivateAccessTokensForThirdParty", "allowedProtocolTypes", "allowsConstrainedNetworkAccess", "allowsExpensiveNetworkAccess", "allowsPersistentDNS", "allowsUCA", "assumesHTTP3Capable", "attribution", "blockTrackers", "boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "cookiePartitionIdentifier", "failInsecureLoadWithHTTPSDNSRecord", "ignoreHSTS", "isWebSearchContent", "knownTracker", "payloadTransmissionTimeout", "preventHSTSStorage", "privacyProxyFailClosed", "privacyProxyFailClosedForUnreachableHosts", "privacyProxyFailClosedForUnreachableNonMainHosts", "privacyProxyStrictFailClosed", "prohibitPrivacyProxy", "requiresDNSSECValidation", "requiresShortConnectionTimeout", "schemeWasUpgradedDueToDynamicHSTS", "startTimeoutTime", "trackerContext", "unsafeAllowedInEarlyData", "useEnhancedPrivacyMode"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1418d9759838ec15a86cbf39fbc1ead4845b1dc308d5aa0b09fccfda9ccc0dda"
+}
