@@ -1354,6 +1354,11 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   in `h17_range_zero_length` and `{0, 0}` in `h17_range_zero_both`. Each records whether the
   result is nil and, if it is not, its UTF-16 bounds. The oracle records bounds `[0, 1]` for
   `{0, 1}`, `[1, 1]` for `{1, 0}`, and `[0, 0]` for `{0, 0}`.
+- H18. `%@` of `NSArray(object: NSNumber(value: 1.5))` through `String(format:locale:_:)`, the
+  initializer D79 names for this method: under `fr_FR` the element is written with a comma
+  (the array's locale-aware description reaches it) or with a point (it does not); with a
+  `nil` locale the text is recorded for comparison. `h18_explicit_locale_array_number` asks
+  both; no golden records them yet.
 
 ### A: asked after the run
 
@@ -1819,7 +1824,7 @@ above. A conformance without behavior of its own is covered when it builds.
 | `NSRange.init(_:in:)` | D75, D76, H1, H2 | H1 (empty string, whole string), H3 (a cluster of several scalars), H5 (inside a pair), N30 | H4 (`Substring`), H6 (`Range.init?(_:in:)`, `substring(with:)`) |
 | `Range.init?(_:in:)` (both forms) | D82, H6, H13 | H13 (empty at the end, past the end), H14, H15, H17 (zero fields; a negative field ends the process) | H16 (`Substring`), H6 (`NSRange.init(_:in:)`) |
 | `String: CVarArg` | D81, H7 | H12 (beyond ASCII), H11 | H8, H9 (`String(format:)`) |
-| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8 | H11 (empty format, extra argument), H12 (beyond ASCII), N31 | H9 (`String(format:)`), H10 (`NSMutableString`) |
+| `NSString.localizedStringWithFormat(_:_:)` | D78, D79, H7, H8 | H11 (empty format, extra argument), H12 (beyond ASCII), N31 | H9 (`String(format:)`), H10 (`NSMutableString`), H18 (explicit locale) |
 
 The items of A extend the rows of the members they name: A1 `init()`; A2 to A5, A23 to A25 the
 initializers from bytes and data, `data(using:allowLossyConversion:)` and
@@ -2370,7 +2375,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   the probe would depend on the current locale,
   which PROMPT.md §7.1 forbids, and the method takes no locale. What it gives under a locale
   the run sets (`nashi set locale fr_FR`, then `"%.1f"` with 1.5: `"1,5"` by D79, or `"1.5"`)
-  is for an area whose probes may set the locale of the run.
+  is for an area whose probes may set the locale of the run. For the `NSArray` case, H18 asks
+  the formatting D79 names, with the locale as an argument; it does not observe this method.
 - N32. A negative field in the reverse conversion other than the two calls under "Ended the
   process" (for example `{-1, 0}`, `{0, -1}` or `{-1, 2}` on `"abc"`) is not asked: it breaks
   the precondition stated there. The same precondition applies when the target is a
