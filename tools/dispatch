@@ -3,6 +3,8 @@
 """The dispatcher: a process without a model that starts the items of BACKLOG.md and records how
 they end (PROMPT.md §4.6). All it knows is in git, BACKLOG.md and harness/state/, read anew on
 every tick, so it can be stopped and started at any time.
+Between ticks the loop checks tools/dispatch for edits and execs the updated script in place.
+If compilation fails it reports the edit once and keeps running until the next change.
 
   tools/dispatch start            start detached in its own user scope when possible (./dev does this)
   tools/dispatch run              the loop itself, in the foreground
@@ -45,12 +47,15 @@ import os
 import re
 import shutil
 import signal
+import stat
 import subprocess
 import sys
 import time
 from contextlib import contextmanager
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPT = os.path.abspath(__file__)
+ROOT = os.path.dirname(os.path.dirname(SCRIPT))
+MAIN_LOCK = os.path.join(ROOT, ".git", "nashi-main.lock")
 STATE = os.environ.get("NASHI_STATE_DIR") or os.path.join(ROOT, "harness", "state")
 DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "runs"), os.path.join(STATE, "history")
 TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
@@ -540,22 +545,102 @@ def start_loop():
     return 0
 
 
+@contextmanager
+def regular_file(filename, mode):
+    def opener(name, flags):
+        return os.open(name, flags | os.O_NOFOLLOW | os.O_NONBLOCK)
+
+    with open(filename, mode, opener=opener) as file:
+        if not stat.S_ISREG(os.fstat(file.fileno()).st_mode):
+            raise OSError(f"{filename} is not a regular file")
+        yield file
+
+
+def dispatch_source():
+    with regular_file(SCRIPT, "rb") as script:
+        return script.read()
+
+
+def exec_dispatch(lock, main):
+    """Hold both locks across exec. Only the loop lock lives past startup."""
+    os.environ["NASHI_DISPATCH_LOCKS"] = f"{lock.fileno()} {main.fileno()}"
+    try:
+        os.set_inheritable(lock.fileno(), True)
+        os.set_inheritable(main.fileno(), True)
+        os.execv(sys.executable, getattr(sys, "orig_argv", [sys.executable, *sys.argv]))
+    finally:
+        del os.environ["NASHI_DISPATCH_LOCKS"]
+        os.set_inheritable(lock.fileno(), False)
+        os.set_inheritable(main.fileno(), False)
+
+
+def replace_if_changed(loop, lock, current, seen):
+    try:
+        source = dispatch_source()
+    except OSError as error:
+        loop.once("dispatch-source", "dispatcher-replace-failed", old=current, error=str(error))
+        return seen
+    loop.said.discard("dispatch-source")
+    version = hashlib.sha256(source).hexdigest()
+    if version in (current, seen):
+        return version
+    try:
+        # Keep land from changing the checked script until Python has loaded it.
+        with regular_file(MAIN_LOCK, "a") as main:
+            try:
+                fcntl.flock(main, fcntl.LOCK_SH | fcntl.LOCK_NB)
+            except BlockingIOError:
+                return seen
+            if not source.strip():
+                raise SyntaxError("empty script")
+            compile(source, SCRIPT, "exec")
+            loop.save()
+            if dispatch_source() != source:
+                return seen
+            event("dispatcher-replacing", pid=os.getpid(), old=current, new=version)
+            exec_dispatch(lock, main)
+    except (SyntaxError, ValueError, OverflowError, RecursionError, OSError) as error:
+        event("dispatcher-replace-failed", old=current, new=version, error=f"{type(error).__name__}: {error}")
+    return version
+
+
+def reap_children():
+    # After exec the children are still ours but their Popen objects are gone.
+    try:
+        while os.waitpid(-1, os.WNOHANG)[0]:
+            pass
+    except ChildProcessError:
+        pass
+
+
 def run_loop():
     os.makedirs(DISPATCH, exist_ok=True)
-    lock = open(path("lock"), "w")
+    current = seen = hashlib.sha256(dispatch_source()).hexdigest()
+    inherited = os.environ.pop("NASHI_DISPATCH_LOCKS", None)
+    if inherited:
+        loop_fd, main_fd = map(int, inherited.split())
+        if not os.path.samefile(loop_fd, path("lock")) or not os.path.samefile(main_fd, MAIN_LOCK):
+            sys.exit("dispatch: wrong inherited locks")
+        os.close(main_fd)
+        os.set_inheritable(loop_fd, False)
+        lock = os.fdopen(loop_fd, "w")
+    else:
+        lock = open(path("lock"), "w")
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         sys.exit("dispatch: a loop is already running (pid %s)" % daemon_pid())
-    write_json(path("pid"), os.getpid())
     stopping = []
     signal.signal(signal.SIGTERM, lambda *_: stopping.append(1))
     signal.signal(signal.SIGINT, lambda *_: stopping.append(1))
     loop = Loop()
-    event("dispatcher-started", pid=os.getpid())
-    loop.adopt()
+    if not inherited:
+        write_json(path("pid"), os.getpid())
+        event("dispatcher-started", pid=os.getpid())
+        loop.adopt()
     while not stopping:
         try:
+            reap_children()
             loop.tick()
         except Exception as error:  # the loop outlives a failed tick; the next one reads everything anew
             loop.once("tick:" + type(error).__name__, "tick-failed", error="%s: %s" % (type(error).__name__, error))
@@ -563,6 +648,8 @@ def run_loop():
         while not stopping and waited < TICK_S:
             time.sleep(0.2)
             waited += 0.2
+        if not stopping:
+            seen = replace_if_changed(loop, lock, current, seen)
     event("dispatcher-stopped", pid=os.getpid())
     try:
         os.remove(path("pid"))

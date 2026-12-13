@@ -11,6 +11,7 @@ tools/load and tools/nightly. An item then really runs from the backlog line to 
 """
 import ctypes
 import fcntl
+import hashlib
 import importlib.util
 import io
 import json
@@ -1635,6 +1636,128 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         with patch.object(dispatch, "open", side_effect=FileNotFoundError("gone"), create=True):
             with self.assertRaisesRegex(SystemExit, "^dispatch: cannot read /proc/123/cgroup: gone$"):
                 dispatch.loop_cgroup(123)
+
+
+class DispatchReplaceTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.script = Path(self.root, "tools/dispatch")
+        self.state = Path(self.root, "harness/state")
+        self.source = self.script.read_text()
+        self.original = self.install("old")
+
+    def install(self, version, extra=""):
+        # Count completed ticks in memory after the tick's own save.
+        code = f'''
+class Loop(Loop):
+    def tick(self):
+        super().tick()
+        self.memory["ticks"] = self.memory.get("ticks", 0) + 1
+        event("test-tick", version={version!r}, n=self.memory["ticks"], pid=os.getpid(),
+              argv=sys.argv, group=loop_cgroup(os.getpid()))
+'''
+        entry = 'if __name__ == "__main__":'
+        updated = self.source.replace(entry, code + "\n" + entry) + extra
+        replacement = self.script.with_suffix(".new")
+        write(replacement, updated, 0o755)
+        stamp = self.script.stat().st_mtime_ns
+        os.utime(replacement, ns=(stamp, stamp))
+        replacement.replace(self.script)
+        return hashlib.sha256(updated.encode()).hexdigest()
+
+    def tick(self, version, minimum=1):
+        tick = self.wait_for(lambda e: e["event"] == "test-tick" and e["version"] == version
+                             and e["n"] >= minimum, seconds=5)
+        self.assertEqual(tick["pid"], self.daemon.pid)
+        self.assertEqual(json.loads((self.state / "dispatch/pid").read_text()), self.daemon.pid)
+        self.assertEqual(tick["argv"], [str(self.script), "run"])
+        return tick
+
+    def test_replacement_keeps_the_running_item_and_records_it_once(self):
+        write(Path(self.root, "harness/run-flow"), """#!/bin/sh
+set -e
+remaining=400
+while [ ! -f .git/finish ]; do
+    [ "$remaining" -gt 0 ] || exit 1
+    remaining=$((remaining - 1))
+    sleep 0.05
+done
+echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.json"
+""", 0o755)
+        git(self.root, "commit", "-qm", "hold the result", "--", "harness/run-flow", "tools/dispatch")
+        self.start()
+        started = self.wait_for(lambda e: e["event"] == "item-started", seconds=5)
+        old = self.tick("old")
+        with open(Path(self.root, ".git/nashi-main.lock"), "w") as main:
+            fcntl.flock(main, fcntl.LOCK_EX)
+            updated = self.install("new")
+            git(self.root, "commit", "-qm", "change dispatcher", "--", "tools/dispatch")
+            last = max(e["n"] for e in self.events() if e["event"] == "test-tick")
+            self.tick("old", last + 2)
+        new = self.tick("new")
+        self.assertEqual(old["group"], new["group"])
+        ticks = [e for e in self.events() if e["event"] == "test-tick" and e["version"] == "old"]
+        self.assertEqual(new["n"], ticks[-1]["n"] + 1)
+        with open(self.state / "dispatch/lock") as lock, self.assertRaises(BlockingIOError):
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        Path(self.root, ".git/finish").touch()
+        self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
+        self.stop()
+        self.assertEqual(self.daemon.returncode, 0)
+        events = self.events()
+        self.assertEqual([(e["old"], e["new"]) for e in events if e["event"] == "dispatcher-replacing"],
+                         [(self.original, updated)])
+        self.assertEqual([e["item"] for e in events if e["event"] == "item-started"], [ITEM])
+        self.assertEqual([(e["item"], e["status"]) for e in events if e["event"] == "item-ended"],
+                         [(ITEM, "landed")])
+        archived, = (self.state / "history").glob("Foundation_Demo.*/meta.json")
+        self.assertEqual(json.loads(archived.read_text())["pid"], started["pid"])
+        self.assertNotIn(ITEM, self.backlog())
+
+    def test_syntax_error_is_reported_once_and_the_next_edit_runs(self):
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        self.start()
+        self.tick("old")
+        broken = self.install("bad", "if :\n")
+        failure = self.wait_for(lambda e: e["event"] == "dispatcher-replace-failed", seconds=5)
+        self.assertEqual(failure["new"], broken)
+        self.assertEqual(failure["error"].split(":", 1)[0], "SyntaxError")
+        events = self.events()
+        last = max(e["n"] for e in events if e["event"] == "test-tick")
+        self.tick("old", last + 2)
+        updated = self.install("fixed")
+        self.tick("fixed")
+        self.stop()
+        self.assertEqual(self.daemon.returncode, 0)
+        self.assertEqual([e for e in self.events() if e["event"] == "dispatcher-replace-failed"], [failure])
+        self.assertEqual([(e["old"], e["new"]) for e in self.events() if e["event"] == "dispatcher-replacing"],
+                         [(self.original, updated)])
+
+    def test_replacement_opens_only_the_exact_regular_script_and_lock(self):
+        dispatcher = self.load_script("tools/dispatch")
+        self.script.rename(self.script.with_name("Dispatch"))
+        self.script.with_name(".dispatch").write_text(self.source)
+        with self.assertRaises(FileNotFoundError):
+            dispatcher.dispatch_source()
+        real_open = os.open
+
+        def nonblocking(name, flags):
+            self.assertTrue(flags & os.O_NONBLOCK)
+            return real_open(name, flags)
+
+        for file, mode in ((self.script, "rb"), (Path(dispatcher.MAIN_LOCK), "a")):
+            with self.subTest(file=file):
+                file.symlink_to(self.script.with_name("Dispatch"))
+                with self.assertRaises(OSError), dispatcher.regular_file(file, mode):
+                    self.fail("followed symlink")
+                file.unlink()
+                file.mkdir()
+                with self.assertRaises(IsADirectoryError), dispatcher.regular_file(file, mode):
+                    self.fail("opened directory")
+                file.rmdir()
+                os.mkfifo(file)
+                with patch.object(os, "open", nonblocking), self.assertRaises(OSError), dispatcher.regular_file(file, mode):
+                    self.fail("opened FIFO")
 
 
 class DispatchTest(Scratch):
