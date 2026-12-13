@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSObject_accessInstanceVariablesDirectly",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7630357ccc78e580e7a94cca6dcd29822195d58bc9462cbbb2a7ebe60bf324e9"
+}

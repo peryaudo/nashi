@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g3_bool",
+  "records": [
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bool_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "int_value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d35ccbdcd760941daec190fa6a078291a3c145975b5b4fe75bc6480cafefd2aa"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSKeyValueOperator_unionOfSetsKeyValueOperator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3e52badbf9077c3ff881d74b9f381228167fc2ac8b7219a43354d4d5613b2b7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o16_left_path_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1817b4768f80117baee8f3989ebfe46ba842e3dd85bf36af009f2ab9cf01cb97"
+}

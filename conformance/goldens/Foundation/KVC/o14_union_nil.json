@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o14_union_nil",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc76bdde8342fbe2ae6bff40e85ede752762b818b0c86a51d543554c93b0d317"
+}

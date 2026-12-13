@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s7_set_string_other",
+  "records": [
+    {
+      "key": "nsstring",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa6c7a8eb191b71718de75a70b9cb4d55aa133c260cdacca3a531fbe4b9da111"
+}

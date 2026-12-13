@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/d4_set_values_null_int",
+  "records": [
+    {
+      "key": "i",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["i"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "157c403af4dd5e15ba4e355404eca4ed4a26c01ce4079a1cc656213e9dc11ad9"
+}

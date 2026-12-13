@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/p5_set_path",
+  "records": [
+    {
+      "key": "child_name",
+      "kind": "value",
+      "value": "z"
+    },
+    {
+      "key": "root_name",
+      "kind": "value",
+      "value": "a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d03113889da4bd19bcb523a0b74dc6d10426bf73e091d7c96ed08058e96cc8"
+}

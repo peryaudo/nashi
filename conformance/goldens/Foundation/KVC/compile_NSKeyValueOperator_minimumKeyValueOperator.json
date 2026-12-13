@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSKeyValueOperator_minimumKeyValueOperator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30188fa7bf8388a9da25f4080e4dd22fcf3bb438df7ee04f8928ac60198ef74"
+}

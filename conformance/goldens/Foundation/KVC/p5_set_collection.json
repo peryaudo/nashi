@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/p5_set_collection",
+  "records": [
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["same", "same"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404c9ef09a6d3a0e2364e5d40db59f5b0439e5ac1e78f960d26ae6a5a3d05b6e"
+}

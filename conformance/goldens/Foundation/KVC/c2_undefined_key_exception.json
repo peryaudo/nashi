@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/c2_undefined_key_exception",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "NSUnknownKeyException"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0d63b6dc5d405cfefe2d8383755f8a2d40c5049ba7eedf2f4f794c1072808fb"
+}

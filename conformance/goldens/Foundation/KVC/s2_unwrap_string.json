@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s2_unwrap_string",
+  "records": [
+    {
+      "key": "from_string",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2a7affe3701b83931f25d1443344155a87a5551ac3b69ba0ad7266af404a4ee"
+}

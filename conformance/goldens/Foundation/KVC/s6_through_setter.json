@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s6_through_setter",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["didSet:v"]
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "408362d486b395cf9ab21e0d3d0e61fdf2007287eb7d9219a7e1f2cc3d5e3e26"
+}

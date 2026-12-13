@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/g10_uppercase_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "u"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17b8a2d5470a1e9187c839f46905e6d0504d93c15b7af7a052c15e2a6d99ac00"
+}

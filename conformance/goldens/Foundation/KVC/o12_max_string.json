@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o12_max_string",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": "zebra"
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": "apple"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9621bf329f4e47fe3619d2c51d4c137296060ab01ed005acebfbbd3b4beabbc"
+}

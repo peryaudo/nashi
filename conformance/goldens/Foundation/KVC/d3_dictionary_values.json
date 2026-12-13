@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/d3_dictionary_values",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "o_is_null",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65375cf7448c59098f044e523b8fbde6b1c2a41bfe6b2ae07ec05a53751ba23d"
+}

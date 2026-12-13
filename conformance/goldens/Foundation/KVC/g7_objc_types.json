@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g7_objc_types",
+  "records": [
+    {
+      "key": "int",
+      "kind": "value",
+      "value": "q"
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": "d"
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": "c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b42b82cbc90530410b5730f6ec706e2b2a29bcbbc0ad67d0ea7dc58329ae2a24"
+}

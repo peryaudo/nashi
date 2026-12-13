@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/p1_three_levels_other",
+  "records": [
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbded2abf75be46e92baada52eaa459323bbb875bad753943850ebaa85e04123"
+}

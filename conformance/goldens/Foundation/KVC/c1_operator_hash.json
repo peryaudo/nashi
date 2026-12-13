@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/c1_operator_hash",
+  "records": [
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668056f48cd22a7cfcf6eeeaaec5bd8ef5e08a0a3cf1be3a82ac7fbbf720535d"
+}

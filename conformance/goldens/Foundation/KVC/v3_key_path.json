@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/v3_key_path",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "inner"
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["validateS"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c973bd0e21829bb72df11c4bcc1f492eca4c6a22cdeef90f07a5bda9b5703f41"
+}

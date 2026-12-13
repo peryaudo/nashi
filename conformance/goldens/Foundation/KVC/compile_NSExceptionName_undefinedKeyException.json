@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSExceptionName_undefinedKeyException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d1361845894feeb453f1e87c9fb59638d93fd231eaccba1063710ab36c0edf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g5_nil_optional",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after_set",
+      "kind": "value",
+      "value": "set"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cfd2f1e2e3dea44f325eb8a37cef672aa96d8d60ffe94aa8b7574e841e28fc"
+}

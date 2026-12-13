@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o11_sum_type",
+  "records": [
+    {
+      "key": "objc_type",
+      "kind": "value",
+      "value": "d"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "713d68de8748a1884a87be041f66c8a243c986bac404f89a408b02edbd12a149"
+}

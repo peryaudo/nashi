@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g12_nsobject_keys",
+  "records": [
+    {
+      "key": "description_is_string",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_proxy",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56578dbc61b88b99af56f69297de8caa21bc40ba85b77a072a88eb16a3f080d4"
+}

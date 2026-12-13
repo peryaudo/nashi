@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/p2_dictionary",
+  "records": [
+    {
+      "key": "k",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "missing_is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc4f0ba4e6ae595f481fe0bfc1f481a7ec584c371da3285ea2542085f1908273"
+}

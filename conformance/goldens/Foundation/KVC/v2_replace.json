@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/v2_replace",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "fixed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a230141257e58f2741afbbf068943b3ce44eb1e54967bc6438fb1b536062372"
+}

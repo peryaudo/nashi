@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s3_bool",
+  "records": [
+    {
+      "key": "from_YES",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "from_no",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "from_2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74eb87551e07b061efe4424af287ffd2c2217c17fa87797aac7cf4410fc8d7c5"
+}

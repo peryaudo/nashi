@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/KVC/c1_operator_raw_values",
+  "records": [
+    {
+      "key": "average",
+      "kind": "value",
+      "value": "avg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": "count"
+    },
+    {
+      "key": "distinctUnionOfArrays",
+      "kind": "value",
+      "value": "distinctUnionOfArrays"
+    },
+    {
+      "key": "distinctUnionOfObjects",
+      "kind": "value",
+      "value": "distinctUnionOfObjects"
+    },
+    {
+      "key": "distinctUnionOfSets",
+      "kind": "value",
+      "value": "distinctUnionOfSets"
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": "max"
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": "min"
+    },
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": "sum"
+    },
+    {
+      "key": "unionOfArrays",
+      "kind": "value",
+      "value": "unionOfArrays"
+    },
+    {
+      "key": "unionOfObjects",
+      "kind": "value",
+      "value": "unionOfObjects"
+    },
+    {
+      "key": "unionOfSets",
+      "kind": "value",
+      "value": "unionOfSets"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9295a87ed11359c9c63d45fdc1ea118df401948ce81c223fa9a8cd547534c1e6"
+}

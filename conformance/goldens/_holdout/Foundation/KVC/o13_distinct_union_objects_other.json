@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o13_distinct_union_objects_other",
+  "records": [
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["y", "z"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88aeeb563ceed4488f2c947da1b88d34696ba6c3a77a95d34c23ad3d662b58e6"
+}

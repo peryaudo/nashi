@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/c3_validation_error",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1024
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6af80187d5b8aface0892107a0eeca7a66db46230be24b443291f4eceabe7d6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/c1_operator_init",
+  "records": [
+    {
+      "key": "round_trip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unknown_raw",
+      "kind": "value",
+      "value": "nonsense"
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12ab72a2080ae43f3e9089d71db63995cf2e2da31e8acd703e2aff2e3e88d00e"
+}

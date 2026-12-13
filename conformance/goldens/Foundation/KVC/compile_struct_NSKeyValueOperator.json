@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_struct_NSKeyValueOperator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15d913b68196a7c407ed2cd4f35969e56676b8cc82c31efd65860c984055bda3"
+}

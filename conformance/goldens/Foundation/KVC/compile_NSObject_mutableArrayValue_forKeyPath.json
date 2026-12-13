@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSObject_mutableArrayValue_forKeyPath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4cecca20790d25606f1c94d42416781439aaa55de03421c2462d0c5230f3f8a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/m1_array_proxy",
+  "records": [
+    {
+      "key": "count_before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "items",
+      "kind": "value",
+      "value": ["a", "x"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88cea518c3a875fa7622a56d6f083b04326f588d0a7c91dd75ce2e852155c26f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o10_count_empty",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a4a3b19b7288bf8baf79f7fa2c18ba5a2768f591d1db1a9ef4bef6c9530eaf5"
+}

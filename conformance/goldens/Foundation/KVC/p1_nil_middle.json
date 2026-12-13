@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/p1_nil_middle",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d306fd55702b5f0c28a6b61079f408d09bb109c361513fece22ba86f0ca57aee"
+}

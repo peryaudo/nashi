@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g9_accessor_order",
+  "records": [
+    {
+      "key": "all_four",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "without_get",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "is_and_underscore",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "underscore_only",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa7a348e4737dd0ad1031899c70771a941a112b4db10f97e70600968dcc95405"
+}

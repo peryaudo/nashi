@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/compile_NSObject_setValuesForKeys",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef8febdc13d13659f4e12393bbe319b3437c218fef79dacbdf6092d9c67729db"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g14_set_proxy",
+  "records": [
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3d9c1e6d2ab5b1f8d450f44828e192130911422ccdcf6c87e5f36362265b2ac"
+}

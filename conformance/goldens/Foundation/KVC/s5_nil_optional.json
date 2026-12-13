@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s5_nil_optional",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3250bedbcab4b58bd7ce4aaf76c7259cde8387351e4dd53078e99c495013884"
+}

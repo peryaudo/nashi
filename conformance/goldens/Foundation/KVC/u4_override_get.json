@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/u4_override_get",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "u:nope"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a552f06cefb612405dc6f55d5fd03ff8f7e5fd829c46aea21856dc4c16a845fc"
+}

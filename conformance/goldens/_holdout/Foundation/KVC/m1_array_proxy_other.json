@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/m1_array_proxy_other",
+  "records": [
+    {
+      "key": "items",
+      "kind": "value",
+      "value": ["b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41f5d6e370fd1ee26ec4c118dd9db7718e29ebb9b6277361ab16b48c10aae4a"
+}

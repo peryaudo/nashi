@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/g4_string",
+  "records": [
+    {
+      "key": "as_string",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "is_nsstring",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dafd03158d53f9070e597ea4414250337f17ae7ffbfe5f1338b3cf8a3381c6e"
+}

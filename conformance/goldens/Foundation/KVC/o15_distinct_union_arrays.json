@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o15_distinct_union_arrays",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0646eee103a42af686fe9eb64aba9a089a0b6755a6e12348d165155c7c685785"
+}

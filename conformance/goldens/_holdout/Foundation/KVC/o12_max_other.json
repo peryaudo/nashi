@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o12_max_other",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "min",
+      "kind": "value",
+      "value": -9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e67dddddd97501449b2adb81e266e0c4cf649d02ba61a29cf60685f89be176e"
+}

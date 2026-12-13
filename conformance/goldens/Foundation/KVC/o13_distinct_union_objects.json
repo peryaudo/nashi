@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/o13_distinct_union_objects",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "as_given",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5561a5bf4b6f4afa8b53730ceddbeaeaef872b16bc948ed43f9084c92a53c79"
+}

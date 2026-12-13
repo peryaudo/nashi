@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/g9_accessor_order_other",
+  "records": [
+    {
+      "key": "q_pair",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "q_underscore",
+      "kind": "value",
+      "value": 30
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5fec054a5c207e4b970b2c6b98cf3f3e7094532b16f351aa05b39503bf0f947"
+}

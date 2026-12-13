@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g15_access_ivars",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "overridden",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a46e3e14dd8cd9dda81f966af9d05824cc63a17325914d05ab80fdb4357bcc0"
+}

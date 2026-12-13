@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o12_min",
+  "records": [
+    {
+      "key": "min",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67f9471174cf9d4185a35b714442a93a9699954e342bc9d02cf6cdca495af10b"
+}

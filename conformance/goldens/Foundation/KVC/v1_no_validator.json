@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/v1_no_validator",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdf05be5542e53887a831600fe4b6bc2555d94d5bba8335d459b998bc7e90e0c"
+}

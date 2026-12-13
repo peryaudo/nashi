@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s7_set_string",
+  "records": [
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "hello"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "861efcd3359a41dd6f46c66e4979819e04f81d9408cb81cc2e4c607bfc9ff54a"
+}

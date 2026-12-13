@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/g2_double",
+  "records": [
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_double",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e42d302b8dbfd9eac734c96031774c3bd198e50262d0ca8131f93603bb85ff3f"
+}

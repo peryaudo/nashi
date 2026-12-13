@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/p3_collection_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["x", "y"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863df65f039c2ecf1df8ed51647b1d6647ab8cd6513548dc4955322b6c90acd4"
+}

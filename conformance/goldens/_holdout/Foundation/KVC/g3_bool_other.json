@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/g3_bool_other",
+  "records": [
+    {
+      "key": "bool_value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "int_value",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0277b35bd66d2c7992504c7d873eeb1d8fe153b83a826235be042be1fbe3dc6f"
+}

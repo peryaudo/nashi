@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s1_setter_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["setK"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "579ed22645e8b3b81768d67ebe070b6746471b11439853f871353b3b0d5392ea"
+}

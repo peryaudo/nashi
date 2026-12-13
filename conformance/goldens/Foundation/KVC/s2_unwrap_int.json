@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s2_unwrap_int",
+  "records": [
+    {
+      "key": "from_int",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "from_double",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "from_bool",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3964e57118c0f92697eae805f84cbf35bb0956faa2491e935db227e136dd5979"
+}

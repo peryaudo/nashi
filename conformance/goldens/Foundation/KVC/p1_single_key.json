@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/p1_single_key",
+  "records": [
+    {
+      "key": "same_object",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6185e1146f59564b776a32b2431c604e88e31a28743c72392a080605036d077"
+}

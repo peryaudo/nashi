@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/g6_rect",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a42bdc33f29bcc2c59a2f93efa27b7fbb59e40e75ecc7d5fe4a0341c4c824f83"
+}

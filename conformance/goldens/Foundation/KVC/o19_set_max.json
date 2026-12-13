@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o19_set_max",
+  "records": [
+    {
+      "key": "max",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "307d815b4e869c4536d020fa9c000bec767a39efc129b115aaa53c5b315b9188"
+}

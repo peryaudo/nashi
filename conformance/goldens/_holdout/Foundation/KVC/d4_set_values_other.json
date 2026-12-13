@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/d4_set_values_other",
+  "records": [
+    {
+      "key": "i_unchanged",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "i",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "s",
+      "kind": "value",
+      "value": "q"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d560114208bdd4c19621a0117755c9c45989524877fb76ef4e54c98d7975e087"
+}

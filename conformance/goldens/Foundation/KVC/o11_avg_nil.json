@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o11_avg_nil",
+  "records": [
+    {
+      "key": "as_double",
+      "kind": "value",
+      "value": 1.666667
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee31f94b01aa5d75a2ccbc74a00f414ec37d5a67d6d287acb52840d9b5ddf922"
+}

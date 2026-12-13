@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o16_left_path_sum",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8f60b3d4129458eb84ed50d6c4d1e6d5a97ea26ed78e46b1af11e0757675254"
+}

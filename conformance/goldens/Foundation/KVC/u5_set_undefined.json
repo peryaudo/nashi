@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/u5_set_undefined",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["nope"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5df552dfc463b1ab6c1d5d0c028206b293e3cc4c570dcdee0f2a467775ae50f5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o19_set_count",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1313cfa13590bd60eeba72276e849d30b1eea327b2bc8ce2701a8a98eed46cbc"
+}

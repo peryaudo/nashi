@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s2_unwrap_int_other",
+  "records": [
+    {
+      "key": "from_negative_double",
+      "kind": "value",
+      "value": -7
+    },
+    {
+      "key": "from_zero",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d50d50edc40afe8f28ef146c7a85488a39065b3e3268e3003a61033046f4d603"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o13_union_objects",
+  "records": [
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "names",
+      "kind": "value",
+      "value": ["b", "a", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba8812d35aab9aab1a5c0c6b77a621e8d696ecbc23dc40f91a13986e289e205d"
+}

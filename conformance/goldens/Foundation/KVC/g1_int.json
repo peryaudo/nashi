@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g1_int",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_number",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_int",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "as_double",
+      "kind": "value",
+      "value": 7.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "801449dfb1395f57ee234936e038cdeca27a52767fc4c4d58ddf61a99fbe60ef"
+}

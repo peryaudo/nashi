@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/o19_set_sum",
+  "records": [
+    {
+      "key": "sum",
+      "kind": "value",
+      "value": 6.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03f1c44d6c24fa080d52cdc164780d74924f8bbdec210ea18541419d2a4b013a"
+}

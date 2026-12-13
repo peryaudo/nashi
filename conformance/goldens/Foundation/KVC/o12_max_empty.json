@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/o12_max_empty",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_int",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae59d66608223a51bd5dd35813dc15489add4606cf3cf3f74d771ff4901f5d0a"
+}
