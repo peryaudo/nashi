@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSTimeZone_init_name",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "156357ce7f96e427800a2bda4fc71345d7bc044920fa2b2f18237bf1401ce0dc"
+}

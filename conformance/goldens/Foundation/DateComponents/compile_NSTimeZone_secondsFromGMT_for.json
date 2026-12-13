@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/compile_NSTimeZone_secondsFromGMT_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3160348c2c64a226f923e1fd57a4cbee9325c1d9a3d7592bbd25622e69ccebd3"
+}
