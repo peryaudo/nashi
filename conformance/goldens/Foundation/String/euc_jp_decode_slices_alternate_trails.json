@@ -1,0 +1,533 @@
+{
+  "probe": "Foundation/String/euc_jp_decode_slices_alternate_trails",
+  "records": [
+    {
+      "key": "0-1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-2",
+      "kind": "value",
+      "value": ["ff71"]
+    },
+    {
+      "key": "0-3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-4",
+      "kind": "value",
+      "value": ["ff71", "3042"]
+    },
+    {
+      "key": "0-5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-6",
+      "kind": "value",
+      "value": ["ff71", "3042", "ff72"]
+    },
+    {
+      "key": "0-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-8",
+      "kind": "value",
+      "value": ["ff71", "3042", "ff72", "fec1"]
+    },
+    {
+      "key": "0-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-10",
+      "kind": "value",
+      "value": ["ff71", "3042", "ff72", "fec1", "ff73"]
+    },
+    {
+      "key": "0-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-12",
+      "kind": "value",
+      "value": ["ff71", "3042", "ff72", "fec1", "ff73", "a9"]
+    },
+    {
+      "key": "0-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "0-14",
+      "kind": "value",
+      "value": ["ff71", "3042", "ff72", "fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "1-2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-3",
+      "kind": "value",
+      "value": ["97fb"]
+    },
+    {
+      "key": "1-4",
+      "kind": "value",
+      "value": ["97fb", "22"]
+    },
+    {
+      "key": "1-5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-6",
+      "kind": "value",
+      "value": ["97fb", "22", "ff72"]
+    },
+    {
+      "key": "1-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-8",
+      "kind": "value",
+      "value": ["97fb", "22", "ff72", "fec1"]
+    },
+    {
+      "key": "1-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-10",
+      "kind": "value",
+      "value": ["97fb", "22", "ff72", "fec1", "ff73"]
+    },
+    {
+      "key": "1-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-12",
+      "kind": "value",
+      "value": ["97fb", "22", "ff72", "fec1", "ff73", "a9"]
+    },
+    {
+      "key": "1-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "1-14",
+      "kind": "value",
+      "value": ["97fb", "22", "ff72", "fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "2-3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-4",
+      "kind": "value",
+      "value": ["3042"]
+    },
+    {
+      "key": "2-5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-6",
+      "kind": "value",
+      "value": ["3042", "ff72"]
+    },
+    {
+      "key": "2-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-8",
+      "kind": "value",
+      "value": ["3042", "ff72", "fec1"]
+    },
+    {
+      "key": "2-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-10",
+      "kind": "value",
+      "value": ["3042", "ff72", "fec1", "ff73"]
+    },
+    {
+      "key": "2-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-12",
+      "kind": "value",
+      "value": ["3042", "ff72", "fec1", "ff73", "a9"]
+    },
+    {
+      "key": "2-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "2-14",
+      "kind": "value",
+      "value": ["3042", "ff72", "fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "3-4",
+      "kind": "value",
+      "value": ["22"]
+    },
+    {
+      "key": "3-5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3-6",
+      "kind": "value",
+      "value": ["22", "ff72"]
+    },
+    {
+      "key": "3-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3-8",
+      "kind": "value",
+      "value": ["22", "ff72", "fec1"]
+    },
+    {
+      "key": "3-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3-10",
+      "kind": "value",
+      "value": ["22", "ff72", "fec1", "ff73"]
+    },
+    {
+      "key": "3-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3-12",
+      "kind": "value",
+      "value": ["22", "ff72", "fec1", "ff73", "a9"]
+    },
+    {
+      "key": "3-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "3-14",
+      "kind": "value",
+      "value": ["22", "ff72", "fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "4-5",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4-6",
+      "kind": "value",
+      "value": ["ff72"]
+    },
+    {
+      "key": "4-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4-8",
+      "kind": "value",
+      "value": ["ff72", "fec1"]
+    },
+    {
+      "key": "4-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4-10",
+      "kind": "value",
+      "value": ["ff72", "fec1", "ff73"]
+    },
+    {
+      "key": "4-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4-12",
+      "kind": "value",
+      "value": ["ff72", "fec1", "ff73", "a9"]
+    },
+    {
+      "key": "4-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "4-14",
+      "kind": "value",
+      "value": ["ff72", "fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "5-6",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-8",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-10",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-12",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "5-14",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6-7",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6-8",
+      "kind": "value",
+      "value": ["fec1"]
+    },
+    {
+      "key": "6-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6-10",
+      "kind": "value",
+      "value": ["fec1", "ff73"]
+    },
+    {
+      "key": "6-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6-12",
+      "kind": "value",
+      "value": ["fec1", "ff73", "a9"]
+    },
+    {
+      "key": "6-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "6-14",
+      "kind": "value",
+      "value": ["fec1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "7-8",
+      "kind": "value",
+      "value": ["1"]
+    },
+    {
+      "key": "7-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7-10",
+      "kind": "value",
+      "value": ["1", "ff73"]
+    },
+    {
+      "key": "7-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7-12",
+      "kind": "value",
+      "value": ["1", "ff73", "a9"]
+    },
+    {
+      "key": "7-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "7-14",
+      "kind": "value",
+      "value": ["1", "ff73", "a9", "ff40"]
+    },
+    {
+      "key": "8-9",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8-10",
+      "kind": "value",
+      "value": ["ff73"]
+    },
+    {
+      "key": "8-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8-12",
+      "kind": "value",
+      "value": ["ff73", "a9"]
+    },
+    {
+      "key": "8-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "8-14",
+      "kind": "value",
+      "value": ["ff73", "a9", "ff40"]
+    },
+    {
+      "key": "9-10",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9-12",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "9-14",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "10-11",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "10-12",
+      "kind": "value",
+      "value": ["a9"]
+    },
+    {
+      "key": "10-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "10-14",
+      "kind": "value",
+      "value": ["a9", "ff40"]
+    },
+    {
+      "key": "11-12",
+      "kind": "value",
+      "value": ["41"]
+    },
+    {
+      "key": "11-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "11-14",
+      "kind": "value",
+      "value": ["41", "ff40"]
+    },
+    {
+      "key": "12-13",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "12-14",
+      "kind": "value",
+      "value": ["ff40"]
+    },
+    {
+      "key": "13-14",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "895c72d3656cf3cd08ca2354076190c68976e3ea310a6332039ef526439bc520"
+}

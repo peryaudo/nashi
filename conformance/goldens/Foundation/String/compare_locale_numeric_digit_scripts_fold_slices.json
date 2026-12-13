@@ -1,0 +1,668 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_digit_scripts_fold_slices",
+  "records": [
+    {
+      "key": "nil arabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil arabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil arabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil arabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil arabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil arabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil arabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil arabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedArabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedArabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedArabicAscii forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedArabicAscii forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedArabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedArabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedArabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedArabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedAsciiFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedAsciiFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedAsciiFullwidth forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedAsciiFullwidth forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil sharpSArabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpSArabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpSArabicAscii forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil sharpSArabicAscii forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil sharpSFullwidthArabic unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpSFullwidthArabic unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpSFullwidthArabic forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil sharpSFullwidthArabic forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil sharpSSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil sharpSSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil sharpSSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil sharpSSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedSecondArabic unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedSecondArabic unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dottedSecondArabic forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedSecondArabic forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dotlessControl unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dotlessControl unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dotlessControl forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dotlessControl forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR arabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR arabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR arabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR arabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR arabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR arabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR arabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR arabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedArabicAscii unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedArabicAscii unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedArabicAscii forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedArabicAscii forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedArabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedArabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedArabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedArabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedAsciiFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedAsciiFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedAsciiFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedAsciiFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSArabicAscii unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSArabicAscii unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSArabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSArabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSFullwidthArabic unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSFullwidthArabic unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSFullwidthArabic forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSFullwidthArabic forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpSSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpSSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedSecondArabic unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedSecondArabic unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dottedSecondArabic forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedSecondArabic forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dotlessControl unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotlessControl unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotlessControl forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dotlessControl forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG arabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG arabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG arabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG arabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG arabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG arabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG arabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG arabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedArabicAscii unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedArabicAscii unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedArabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedArabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedArabicFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedArabicFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedArabicFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedArabicFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedAsciiFullwidth unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedAsciiFullwidth unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedAsciiFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedAsciiFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSArabicAscii unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSArabicAscii unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSArabicAscii forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSArabicAscii forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSFullwidthArabic unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSFullwidthArabic unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSFullwidthArabic forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSFullwidthArabic forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSSecondLarger unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSSecondLarger unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpSSecondLarger forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpSSecondLarger forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedSecondArabic unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedSecondArabic unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dottedSecondArabic forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedSecondArabic forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dotlessControl unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dotlessControl unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dotlessControl forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dotlessControl forced BA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd000ddcc2d3dc76211d7816cad894020f6a91412878c7d8e3cf6ecfcad4fef"
+}

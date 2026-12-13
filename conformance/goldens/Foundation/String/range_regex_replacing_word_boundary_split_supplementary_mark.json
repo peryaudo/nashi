@@ -1,0 +1,1928 @@
+{
+  "probe": "Foundation/String/range_regex_replacing_word_boundary_split_supplementary_mark",
+  "records": [
+    {
+      "key": "tremolo splitLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo splitLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "tremolo splitLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "tremolo splitLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "tremolo splitLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo afterX nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo afterX nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo afterX en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "tremolo afterX en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo afterX en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo afterX en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1d167", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1d167", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1d167", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1d167", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo splitUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tremolo beforeX en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1d167", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector splitLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "selector splitLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "selector splitLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector splitLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "selector splitLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "selector splitLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector splitLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector afterX nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector afterX nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector afterX en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "selector afterX en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector afterX en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector afterX en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "e0100", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "e0100", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "e0100", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "e0100", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector splitUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil unanchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil anchored AB\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "selector beforeX en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "selector beforeX en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "selector beforeX en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "e0100", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji splitLower nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "emoji splitLower nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil anchored .\\bCD search",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "emoji splitLower nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US anchored \\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": [5, 8]
+    },
+    {
+      "key": "emoji splitLower en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "fffd", "3c", "fffd", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitLower en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitLower en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji afterX nil unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji afterX nil anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX nil anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX nil anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US unanchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji afterX en_US unanchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US unanchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US unanchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US unanchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US unanchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US unanchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US unanchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US anchored \\bCD search",
+      "kind": "value",
+      "value": [6, 8]
+    },
+    {
+      "key": "emoji afterX en_US anchored \\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "3c", "63", "64", "3e", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US anchored \\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US anchored \\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US anchored .\\bCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US anchored .\\bCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji afterX en_US anchored .\\BCD search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji afterX en_US anchored .\\BCD replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1f600", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1f600", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "emoji splitUpper en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1f600", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": [2, 6]
+    },
+    {
+      "key": "emoji splitUpper en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "1f600", "3e", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji beforeX nil anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX nil anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX nil anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US unanchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB\\b search",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "3c", "61", "62", "3e", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB.\\b search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB.\\b replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB.\\B search",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji beforeX en_US anchored AB.\\B replace",
+      "kind": "value",
+      "value": ["71", "2d", "61", "62", "1f600", "63", "64", "2d", "7a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aa3cc6963732741e96862979a700271661a876ddb6ec38eb028dd9c8acde2b9"
+}

@@ -1,0 +1,2168 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_start_supplementary_grapheme_mixed_sets",
+  "records": [
+    {
+      "key": "marks to5 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snail inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snail inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starter listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starter listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to5 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snail inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to6 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snail inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 starter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "marks to7 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "marks to7 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to6 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snail inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to6 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snail inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 starter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to7 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to7 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to8 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snail inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to8 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to8 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 starter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to8 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "zwj to8 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "zwj to8 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "flag to5 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snail inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snail inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starter listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starter listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to5 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snail inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to6 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snail listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snail listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snail listed backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snail listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snail inverse forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snail inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snail inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snail inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starter listed forward",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starter listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 starter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starter inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 starter inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 starter inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 starter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndStarter listed forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndStarter listed anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndStarter listed backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snailAndStarter listed anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snailAndStarter inverse forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndStarter inverse anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndStarter inverse backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndStarter inverse anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snailAndAbsentBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 snailAndInnerBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP listed forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP listed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP listed backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP listed anchoredBackwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP inverse anchored",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP inverse backwards",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "flag to7 starterAndLaterBMP inverse anchoredBackwards",
+      "kind": "value",
+      "value": [4, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6635e23475c1c6ddcdef91445e841c013795dd1c656ba7451cd51995d4b47316"
+}

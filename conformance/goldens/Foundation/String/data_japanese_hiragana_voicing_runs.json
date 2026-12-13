@@ -1,0 +1,1808 @@
+{
+  "probe": "Foundation/String/data_japanese_hiragana_voicing_runs",
+  "records": [
+    {
+      "key": "ka voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 170, 122]
+    },
+    {
+      "key": "ka voiced string shiftJIS strict",
+      "kind": "value",
+      "value": [130, 170, 122]
+    },
+    {
+      "key": "ka voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 172, 122]
+    },
+    {
+      "key": "ka voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": [164, 172, 122]
+    },
+    {
+      "key": "ka voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 170, 122]
+    },
+    {
+      "key": "ka voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": [130, 170, 122]
+    },
+    {
+      "key": "ka voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 172, 122]
+    },
+    {
+      "key": "ka voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": [164, 172, 122]
+    },
+    {
+      "key": "ka voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ka three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ka three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ka three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 206, 122]
+    },
+    {
+      "key": "ha voiced string shiftJIS strict",
+      "kind": "value",
+      "value": [130, 206, 122]
+    },
+    {
+      "key": "ha voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 208, 122]
+    },
+    {
+      "key": "ha voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": [164, 208, 122]
+    },
+    {
+      "key": "ha voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [130, 206, 122]
+    },
+    {
+      "key": "ha voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": [130, 206, 122]
+    },
+    {
+      "key": "ha voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [164, 208, 122]
+    },
+    {
+      "key": "ha voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": [164, 208, 122]
+    },
+    {
+      "key": "ha voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ha voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ha voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three string shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three string japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ha three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ha three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "u three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "u three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "u three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "a three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "a three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "a three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "emoji voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "emoji voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "emoji three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "emoji three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "emoji three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ideograph voiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 122]
+    },
+    {
+      "key": "ideograph voiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedTwice fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedTwice fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph voicedSemivoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph semivoicedVoiced fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three string shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph three string shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three string japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph three string japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three fromBase shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph three fromBase shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three fromBase japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 63, 122]
+    },
+    {
+      "key": "ideograph three fromBase japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three fromMark shiftJIS lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph three fromMark shiftJIS strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "ideograph three fromMark japaneseEUC lossy",
+      "kind": "value",
+      "value": [63, 63, 122]
+    },
+    {
+      "key": "ideograph three fromMark japaneseEUC strict",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd036314a1e4258833d90b4e7da53a42a53de12dd15ca24418a5551bde2ef83"
+}

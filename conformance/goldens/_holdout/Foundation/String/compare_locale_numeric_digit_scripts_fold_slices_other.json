@@ -1,0 +1,248 @@
+{
+  "probe": "Foundation/String/compare_locale_numeric_digit_scripts_fold_slices_other",
+  "records": [
+    {
+      "key": "nil dotted unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dotted unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil dotted forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dotted forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedFullwidth unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedFullwidth unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil dottedFullwidth forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil dottedFullwidth forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil ligature unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil ligature unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil ligature forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil ligature forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil sharpS unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpS unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil sharpS forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "nil sharpS forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dotted unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotted unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR dotted forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dotted forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedFullwidth unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedFullwidth unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR dottedFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR dottedFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR ligature unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR ligature unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tr_TR ligature forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR ligature forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpS unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpS unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "tr_TR sharpS forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tr_TR sharpS forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dotted unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dotted unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG dotted forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dotted forced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedFullwidth unforced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedFullwidth unforced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG dottedFullwidth forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG dottedFullwidth forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG ligature unforced AB",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG ligature unforced BA",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ar_EG ligature forced AB",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG ligature forced BA",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpS unforced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpS unforced BA",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "ar_EG sharpS forced AB",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "ar_EG sharpS forced BA",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f261ba1e0adce3fd463b246c8d00935a069e6094d126d2b0f73ca6a5d2cb0c48"
+}
