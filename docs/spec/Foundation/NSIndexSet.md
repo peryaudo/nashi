@@ -1038,6 +1038,11 @@ separate data coder calls.
 Before these corrections, `harness/limited make conform FILTER=Foundation/NSIndexSet`
 reported 290/335 PASS and 45 FAIL (18 mismatches and 27 build failures).
 The subsequent stored-range round trip alone reported 1/1 PASS.
+After the corrections, `tools/conform --results` judged the saved public
+results from the item worktree on 2026-12-13. It reported 336/336 PASS
+for this area and 1/1 PASS for each of the ten new
+[`Foundation/ValueClasses` R2](ValueClasses.md#r-archiving) coder probes.
+
 [Not probed](#not-probed) covers the remaining questions about unwritten
 fields, malformed ranges, mutation outside the first word and interchange
 with the simulator.

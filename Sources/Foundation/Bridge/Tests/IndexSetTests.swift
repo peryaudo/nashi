@@ -17,7 +17,7 @@ final class IndexSetTests: XCTestCase {
     /// The members against a model of random sets, the unobserved choices, the selectors and
     /// the reference type.
     func testMembersAgreeWithAModelAndTheRecordedChoices() throws {
-        try expectChecks(4916, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
+        try expectChecks(4925, of: try FrameworkBuild.made().program("IndexSets", in: indexSetPrograms))
     }
 
     /// Exchange secure archives with the toolchain's Foundation (NSIndexSet.md [CL]).

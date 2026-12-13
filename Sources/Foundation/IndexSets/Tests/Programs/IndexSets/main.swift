@@ -224,6 +224,19 @@ do {
     restored?.add(2)
     check(restored.map(ranges) == [[-3, 6], [NSNotFound - 1, 1]], "mutable after decoding")
 
+    // R10. Adding a range to an empty set can change the run before encoding.
+    let added = NSMutableIndexSet()
+    added.add(in: R(-4, 6))
+    added.add(NSNotFound - 1)
+    let stored = [[60, 4], [NSNotFound - 1, 1]]
+    check(ranges(added) == stored && added.count == 5, "negative insertion uses the low word")
+    let archive = try NSKeyedArchiver.archivedData(withRootObject: added, requiringSecureCoding: true)
+    let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSMutableIndexSet.self, from: archive)
+    check(decoded.map(ranges) == stored && decoded?.count == 5, "archive holds the inserted runs")
+    decoded?.add(59)
+    check(decoded.map(ranges) == [[59, 5], [NSNotFound - 1, 1]] && decoded?.count == 6 &&
+          ranges(added) == stored, "decoded runs can grow independently")
+
     let writer = NSKeyedArchiver(requiringSecureCoding: true)
     source.encode(with: writer)
     let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
@@ -325,14 +338,18 @@ do {
     }
 }
 
-func checkCorrupt(_ count: Int, bytes: [UInt8]? = nil, location: Int = 0, length: Int = 0,
-                  line: Int = #line) throws {
+func archiveReader(_ count: Int, bytes: [UInt8]? = nil, location: Int = 0, length: Int = 0) throws -> NSKeyedUnarchiver {
     let writer = NSKeyedArchiver(requiringSecureCoding: true)
     writer.encode(count, forKey: "NSRangeCount")
     writer.encode(location, forKey: "NSLocation")
     writer.encode(length, forKey: "NSLength")
     if let bytes { writer.encode(NSData(data: Data(bytes)), forKey: "NSRangeData") }
-    let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+    return try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+}
+
+func checkCorrupt(_ count: Int, bytes: [UInt8]? = nil, location: Int = 0, length: Int = 0,
+                  line: Int = #line) throws {
+    let reader = try archiveReader(count, bytes: bytes, location: location, length: length)
     let result = NSIndexSet(coder: reader)
     let error = reader.error as NSError?
     check(result == nil && error?.domain == NSCocoaErrorDomain && error?.code == NSCoderReadCorruptError,
@@ -343,6 +360,12 @@ try checkCorrupt(2)
 try checkCorrupt(Int.max, bytes: [0, 1, 3, 1])
 try checkCorrupt(1, location: Int.min, length: -1)
 let maximum = [UInt8](repeating: 255, count: 8) + [127]
+// R8. A length sum above Int.max is valid when the union still fits.
+let overlap = try archiveReader(2, bytes: [0] + maximum + [0, 1])
+let union = NSIndexSet(coder: overlap)
+check(union?.count == Int.max && union.map(ranges) == [[0, Int.max]] && overlap.error == nil,
+      "secure decoder counts overlapping indexes once")
+
 let invalid: [[UInt8]] = [
     [], [0], [0, 1], [0, 1, 4], [0, 1, 4, 128], [0, 1, 4, 1, 7], [0, 1, 4, 1, 7, 1],
     [0, 1] + maximum + [128],
@@ -390,6 +413,16 @@ do {
             check(decoded.map(ranges) == expected && decoded?.count == Int(length) &&
                   reader.offset == 3 && reader.error as NSError? === reader.marker, "error at field \(position)")
         }
+    }
+
+    // A newly reported error must not stop the next pair of reads.
+    for position in 1...5 {
+        let reader = WordCoder()
+        reader.words = [2, 4, 3, 0, 2]
+        reader.errorAt = position
+        let decoded = NSMutableIndexSet(coder: reader)
+        check(decoded.map(ranges) == [[0, 2], [4, 3]] && decoded?.count == 5 &&
+              reader.offset == 5 && reader.error as NSError? === reader.marker, "two runs with error at field \(position)")
     }
 
     for (location, length, count) in [(12, -4, 52), (1, -1, 63), (65, -1, 63), (67, -2, -2)] {
