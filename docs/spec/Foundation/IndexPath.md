@@ -260,8 +260,6 @@ Each item names the inputs whose answers settle it. Paths are written as their i
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
   for each. Archive a negative singleton to check the signed scalar representation.
-- C12. Compile a subclass that overrides `compare(_:)` and call the method on a base-typed
-  reference to check Swift override availability and dispatch.
 
 ## Oracle answers
 
@@ -312,6 +310,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `[-1]` after `[0]` and `[Int.min]` after `[Int.max]`, opposite to value comparison.
   The other tested pairs agree with the value type. Probes `ns_adding`,
   `ns_removing_last_index`, and `ns_compare_pairs`.
+- U20 override follow-up. Direct calls and calls through a base-typed reference each
+  invoke the Swift subclass override once and return `.orderedSame` in the tested case.
+  A plain base instance returns `.orderedAscending` for the same comparison. Probe
+  `ns_subclass_compare_override`.
 - U21–U22. Equal reference paths have equal hashes. Different paths, numbers, arrays,
   and nil compare unequal. The four recorded numeric hashes are 6, 14, 270, and 4194582
   for `[]`, `[0]`, `[1]`, and `[1, 2]`. Separate initializations of each tested equal
@@ -378,10 +380,6 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   remaining designated for subclass calls to `super.init(indexes:length:)` (D12, U29).
   It uses a locked weak cache keyed by the copied path. The empty initializer, singleton
   initializer, and value bridge all use this entry point.
-- `compare(_:)` is a Swift extension member. Swift subclasses cannot override it through
-  that declaration. The public probes cover its return values (U20). Probe
-  `ns_subclass_compare_override` (C12) overrides it in a subclass: a build error on the
-  oracle means override is unavailable; otherwise it records dispatch through a base reference.
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
   The inherited encoder rejects subclass instances when an `NSKeyedArchiver` requires
   secure coding (U29).
