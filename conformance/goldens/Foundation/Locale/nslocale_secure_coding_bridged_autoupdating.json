@@ -1,0 +1,59 @@
+{
+  "probe": "Foundation/Locale/nslocale_secure_coding_bridged_autoupdating",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "$class": "<dict><key>CF$UID</key><integer>3</integer></dict>",
+          "NS.identifier": "<dict><key>CF$UID</key><integer>2</integer></dict>"
+        },
+        "en_US_POSIX",
+        {
+          "$classes": ["NSAutoLocale", "NSLocale", "NSObject"],
+          "$classname": "NSAutoLocale"
+        }
+      ]
+    },
+    {
+      "key": "decodedIdentifier",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "decodedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsFixed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b769e45441990f872d7e5d3d5ac8d54729fd3a27b2cf9953d2466b68fe37f4ed"
+}

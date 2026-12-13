@@ -1,0 +1,59 @@
+{
+  "probe": "Foundation/Locale/nslocale_secure_coding_bridged_current",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "$class": "<dict><key>CF$UID</key><integer>3</integer></dict>",
+          "NS.identifier": "<dict><key>CF$UID</key><integer>2</integer></dict>"
+        },
+        "en_US_POSIX",
+        {
+          "$classes": ["NSLocale", "NSObject"],
+          "$classname": "NSLocale"
+        }
+      ]
+    },
+    {
+      "key": "decodedIdentifier",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "decodedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsFixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b226a11556e1743a9c05dfc1767c682cd469c81b1090455dd26f1bb54b3fb19"
+}

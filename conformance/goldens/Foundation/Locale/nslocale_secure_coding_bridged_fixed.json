@@ -1,0 +1,59 @@
+{
+  "probe": "Foundation/Locale/nslocale_secure_coding_bridged_fixed",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "$class": "<dict><key>CF$UID</key><integer>3</integer></dict>",
+          "NS.identifier": "<dict><key>CF$UID</key><integer>2</integer></dict>"
+        },
+        "en_GB@calendar=japanese",
+        {
+          "$classes": ["NSLocale", "NSObject"],
+          "$classname": "NSLocale"
+        }
+      ]
+    },
+    {
+      "key": "decodedIdentifier",
+      "kind": "value",
+      "value": "en_GB@calendar=japanese"
+    },
+    {
+      "key": "decodedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsFixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3f0beb1318e1b4ffc5a9c09a2969e8235c3f5e885960ec45d0fd84f301e1015"
+}

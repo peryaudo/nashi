@@ -1,0 +1,59 @@
+{
+  "probe": "Foundation/Locale/nslocale_secure_coding_bridged_fixed_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "$class": "<dict><key>CF$UID</key><integer>3</integer></dict>",
+          "NS.identifier": "<dict><key>CF$UID</key><integer>2</integer></dict>"
+        },
+        "zh-Hant-HK",
+        {
+          "$classes": ["NSLocale", "NSObject"],
+          "$classname": "NSLocale"
+        }
+      ]
+    },
+    {
+      "key": "decodedIdentifier",
+      "kind": "value",
+      "value": "zh-Hant-HK"
+    },
+    {
+      "key": "decodedIsEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsFixed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsAutoupdating",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5c4e05f9b07eacdb5240b5dc94fb82402315d14d96dccbe3b9ec0122986ca1b"
+}
