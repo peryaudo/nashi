@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_subclass_copy_null_reference",
+  "records": [
+    {
+      "key": "copyCastsToComponents",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "887c0dbb6df106bfa3eb1483ac52b7df54afbc2cb073ba4ba3c5539ed4386aea"
+}
