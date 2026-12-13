@@ -240,13 +240,19 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   would need to share the clock used by POSIX calls in the same process.
 - T1–T3. The named thermal values are 0 through 3 and the simulator reports nominal. The
   failable initializer preserves all tested inputs, including -1, 4 and Int.max
-  (`t1_thermal_*`). The target models the open integer domain with a raw-value struct.
+  (`t1_thermal_init_raw`). Both public switch probes select the four named branches
+  (`compile_enum_ThermalState_switch_exhaustive` and
+  `compile_enum_ThermalState_switch_unknown_default`). The target imports an open
+  integer enum and exposes it as `ProcessInfo.ThermalState`.
   Low Power Mode is false (`t2_low_power`). Both notification names are implemented
   from `t3_notification_names`.
 - A1–A2. All eleven masks and the empty set are implemented from `a1_option_raw_values`
   and `a1_empty_options`. The option containment relations are recorded in
   `a1_user_initiated_contains`. Each begin returns a distinct _NSActivityAssertion token
   and ending its activity returns (`a2_*`).
+- A3 and A6. Ending an already ended token and ending a foreign object both return
+  (`a3_end_twice`, `a3_end_foreign`). Beginning a background activity with an empty
+  reason returns (`a6_begin_empty_reason`).
 - A4–A5. Synchronous activity calls the block once on the calling thread for empty
   options, and once with userInitiated (`a4_perform_*`). The foreground expiring
   activity recorded one `false` argument (`a5_expiring_sequence`) and ran off the main
@@ -261,12 +267,6 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   string or empty reason string", ends the process). Precondition: the reason must be non-empty.
   Public probes one step short: `a4_perform_sync` and `a4_perform_user_initiated` call it with
   non-empty reasons and other options.
-- `beginActivity(options:reason:)` with an empty reason (`a6_begin_empty_reason`): the oracle's
-  message names beginning the activity, so the same precondition holds (non-empty reason). One
-  step short: `a2_begin_end_returns`.
-- A3, `endActivity` of an already ended token (`a3_end_twice`) or of an object that is not an
-  activity token (`a3_end_foreign`): may end the process; no precondition is known. One step
-  short: `a3_end_after_other_begin`, `a2_begin_end_returns`.
 
 ## Not probed
 
@@ -282,14 +282,17 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.
-- A3 requires ending the same activity twice and ending a foreign object. The target treats
-  both as having no active assertion to end.
 - The gate probe establishes that the callback can wait for the caller to return. Determining
   whether a worker can enter the callback before the caller returns requires recording callback
   entry separately from the gate opening.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
+- A thermal-state switch listing the four named cases without a default has no public
+  compiler-diagnostic probe. Both existing switch probes include `@unknown default`.
+  A compile probe omitting the default would settle the diagnostic. Switching over
+  a value constructed from raw value 4 with `@unknown default` would settle the
+  fallback branch for unnamed values.
 - The two notifications being posted: the simulator's thermal state and Low Power Mode cannot be
   changed by a probe through public API. Settled only by an input that changes them, which no
   probe has.
@@ -306,8 +309,7 @@ conformance. K1 and K4 have successful compile goldens. The other K cases remain
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
 `m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported all 93
 public probes passing against the refreshed goldens. `A3` (`endActivity` twice or of
-a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`; both
-may end the process (see "Ended the process"). K2 (`compile_ProcessInfo_init`), K3
+a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
 

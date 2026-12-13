@@ -93,19 +93,7 @@ extension ProcessInfo {
         public static let animationTrackingEnabled = ActivityOptions(rawValue: 0x200000000000)
     }
 
-    // Preserve unnamed integer values observed on the simulator (memo T1).
-    public struct ThermalState: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        public let rawValue: Int
-
-        public init?(rawValue: Int) {
-            self.rawValue = rawValue
-        }
-
-        public static let nominal = ThermalState(rawValue: 0)!
-        public static let fair = ThermalState(rawValue: 1)!
-        public static let serious = ThermalState(rawValue: 2)!
-        public static let critical = ThermalState(rawValue: 3)!
-    }
+    public typealias ThermalState = __NSProcessInfoThermalState
 }
 
 private final class _NSActivityAssertion: NSObject {
