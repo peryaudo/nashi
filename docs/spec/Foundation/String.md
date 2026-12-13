@@ -356,11 +356,12 @@ split the text
   slice, using `\p{Block=...}` and `\p{Word_Break=...}` properties, which Swift Regex in the
   Linux 6.4.3 toolchain refuses to compile and ICU accepts, in ranges that start on a base
   letter and end before its combining mark, after it, or one unit further:
-  `range_regex_set_intersection_slice`. Open: whether each search gives nil, as when the
-  Swift Regex compilation error reaches the caller (the vendored swift-foundation search in
-  `String+Comparison.swift` propagates it), or matches as ICU would, and then over which
-  units. A literal letter is the control. No result is recorded yet. Until it is, Nashi
-  tries ICU, following the lookbehind observations above.
+  `range_regex_set_intersection_slice`. With all three upper bounds, the Basic Latin
+  and `Word_Break=ALetter` intersections match the base letter at 3..<4 in base-relative
+  UTF-16 units. The Greek block intersection and the literal `A` control give nil for
+  all three bounds. The vendored swift-foundation search in `String+Comparison.swift`
+  propagates Swift Regex compilation errors. Nashi tries ICU when Swift Regex rejects
+  the pattern, as it does for the lookbehind cases above.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
@@ -788,6 +789,19 @@ documentation permits (PROMPT.md §3):
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.
 - `compare` and `range(of:)` with `Locale.current`.
+- For `range(of:options:range:locale:)`, try an anchored, case-insensitive ICU
+  set intersection followed by lookbehind or lookahead on a nonzero-origin slice
+  with a split grapheme at the upper bound. The intersection and lookaround
+  probes above exercise those constructs separately. Nashi uses ICU with the
+  receiver as context when Swift Regex rejects the whole pattern. The vendored
+  swift-foundation `String+Comparison.swift` path propagates the parse error.
+- For `rangeOfCharacter(from:options:range:)`, try a nonzero-origin slice whose
+  range contains only the base of a decomposed grapheme after starting at the
+  trailing surrogate of a supplementary scalar. Compare anchored and backwards
+  searches with a set containing the base and the supplementary scalar, and
+  with its inverse. Nashi repairs the split surrogate bound before scanning
+  the UTF-16 range. The vendored swift-foundation `StringProtocol+Essentials.swift`
+  path slices first and searches the resulting scalar view.
 
 ## Probes
 
@@ -860,6 +874,8 @@ reported **950/950 PASS** on the Nashi target.
 With the split-grapheme and lookbehind probes in `f23c4bfee` and the
 regex search change in `ef6c616fd`, the same command exited 0 and reported
 **952/952 PASS** on the Nashi target.
+With the later regex bounds and set-intersection goldens, the same command
+exited 0 and reported **956/956 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
