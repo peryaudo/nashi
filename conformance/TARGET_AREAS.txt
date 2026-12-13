@@ -45,3 +45,4 @@ Foundation/UUID
 Foundation/BlockClasses
 Foundation/DateComponents
 Foundation/ProcessInfo
+Foundation/CombineAliases

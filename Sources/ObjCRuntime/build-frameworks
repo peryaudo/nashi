@@ -19,12 +19,13 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
     include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
-    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Foundation, and the modules of the
+    include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, Foundation, and the modules of the
                              value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
     include/_FoundationCShims/, include/_foundation_unicode/   the C modules those two import
     lib/swift/               the Swift resource directory with this tree's libobjc and objcrt.o
     lib/libNashiRuntime.so   Sources/NashiRuntime
+    lib/libCombine.so        Sources/Combine, which Foundation uses for its Combine aliases
     lib/libswiftObjectiveC.so      the module's own library: Sources/ObjCRuntime/*.swift, *.m and
                              the assembly of the machine, which hold what the root class needs
                              beyond the runtime library, libobjc
@@ -81,7 +82,7 @@ steps run at once only as far as what they hold adds up to no more, each in a th
 of its own. The steps that need nothing of each other may run at once: the value types (their C
 sources and _FoundationCollections, then each module after the one it imports, then each file or
 directory of them renamed into place whole), NashiRuntime and the
-Objective-C sources of ObjectiveC (then ObjectiveC, which imports NashiRuntime), and the
+Objective-C sources of ObjectiveC (then ObjectiveC and Combine, which import NashiRuntime), and the
 Objective-C sources of Foundation; FoundationEssentials, which holds Nashi's sources of
 <foundation>/ValueTypes/Essentials besides swift-foundation's and imports ObjectiveC, after
 ObjectiveC; Foundation is built last, against all of them. With one thread
@@ -775,7 +776,12 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
     objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
                               threads, runtime)
-    steps = runtime + [objective_c_module]
+    combine_directory = os.path.join(SOURCES, "Combine")
+    combine_sources = [os.path.join(combine_directory, name) for name in tree_files(combine_directory, ".swift")]
+    combine_module = Step(lambda: swift_library("Combine", "Combine", combine_sources,
+                                               ["-swift-version", "6", "-whole-module-optimization"]),
+                          threads, runtime[:1])
+    steps = runtime + [objective_c_module, combine_module]
     if earlier is not None:
         made_value_types = taken_value_types(out, earlier)
     else:

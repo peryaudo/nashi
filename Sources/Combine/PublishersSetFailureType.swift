@@ -12,7 +12,7 @@ extension Publishers {
         }
 
         public func receive<S>(subscriber: S) where S: Subscriber, Failure == S.Failure, Upstream.Output == S.Input {
-            upstream.subscribe(ForwardingSubscriber<Upstream.Output, Never, S>(name: "SetFailureType", downstream: subscriber, value: { $0 }, failure: { never in switch never {} }))
+            upstream.subscribe(ForwardingSubscriber<Upstream.Output, Never, S>(name: "SetFailureType", downstream: subscriber, value: { $0 }, failure: { $0 }))
         }
 
         public func setFailureType<E>(to failure: E.Type) -> Publishers.SetFailureType<Upstream, E> where E: Error {

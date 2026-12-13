@@ -97,53 +97,36 @@ import visibility rule an extension member can be found through another file's i
 (https://github.com/swiftlang/swift-evolution/blob/main/proposals/0444-member-import-visibility.md),
 so the `compile_member_*` goldens do not show that a lone Foundation-only file finds those members.
 
-## Unspecified: confirm with a probe
+## Answers from the public goldens
 
-Each item states the inputs; the probe records the values named.
-
-- U1. Identity of the alias targets. In a file importing only `Foundation`: record
-  `String(describing: Published<Int>.self)`, `String(reflecting: Published<Int>.self)`,
-  `String(reflecting: (any ObservableObject).self)`, and the same for
-  `Published<String>.Publisher.self`. Answers to tell apart: the module shown is `Combine`
-  (`Combine.Published<Swift.Int>`, `Combine.ObservableObject`), or `Foundation`, or some other
-  spelling. A probe importing both `Foundation` and `Combine` records
-  `Foundation.Published<Int>.self == Combine.Published<Int>.self` (true or false) and
-  `ObjectIdentifier` equality of the two metatypes.
-- U2. Behavior through the Foundation name, with only `import Foundation`: a class
-  `final class Model: ObservableObject { @Published var value = 20 }`, a sink on `$value` that
-  appends every received value to an array, and a sink on `objectWillChange` that appends the
-  value of `value` read inside the closure; then set `value = 25`, then `value = 25` again.
-  Record both arrays after the first set and again after the second. After the first set the
-  pages ([CPub], [COO]) give `[20, 25]` for the first sink and `[20]` for the second (the old
-  value read in `willSet`); a probe tells whether the simulator matches. The pages do not say
-  whether setting an equal value publishes again: after the second set the first array is
-  `[20, 25, 25]` or stays `[20, 25]`, and the second is `[20, 25]` or stays `[20]`.
-- U3. Whether `Model.ObjectWillChangePublisher.self == ObservableObjectPublisher.self` can be
-  written with only `import Foundation` (does the name `ObservableObjectPublisher` resolve:
-  builds or not in scope), and, in a probe importing Combine too, whether the comparison is true.
-- U4. Which other names of Combine resolve with only `import Foundation`, each as its own compile
-  probe that names the type and records `compiled` = true: `AnyCancellable`, `Just`,
-  `PassthroughSubject`, `Publisher`, `ObservableObjectPublisher`, `Set<AnyCancellable>`. Answers:
-  the probe builds (the name is visible) or the build fails (not in scope). Apps commonly keep
-  `Set<AnyCancellable>` in files that import only Foundation, so the answer decides whether Nashi
-  re-exports Combine from Foundation or declares only the two aliases.
-- U5. Whether the members of the target that are declared in extensions of Combine's
-  `Publisher` (`sink(receiveValue:)`, `assign(to:)`, `map`) can be called on `$value` in a file
-  importing only Foundation: builds or not. U2 needs `sink`; if this fails the behavior probes of
-  U2 must import Combine for the subscription and only declare the model in a Foundation-only
-  file.
-- U6. Whether a file that imports both `Foundation` and `Combine` can write the unqualified
-  names `@Published` and `ObservableObject`: builds, or the compiler rejects the name as
-  ambiguous. Nashi's declaration must match: two declarations of one name that name the same
-  type must not make the name ambiguous if the simulator accepts it.
-- U7. Whether a property marked `@Foundation.Published` (the attribute spelled with the module)
-  builds with only `import Foundation`.
+- U1. `published_type_names` reflects `Combine.Published<Swift.Int>` and
+  `Combine.Published<Swift.String>.Publisher`. `observable_object_type_name` reflects
+  `Combine.ObservableObject`. `published_same_type_as_combine` and
+  `observable_object_same_type_as_combine` record equal metatypes and object identifiers.
+  The former also records equal nested publisher metatypes.
+- U2. `published_sink_values` records `[20, 25]` after the first set and `[20, 25, 25]`
+  after the second. `object_will_change_reads_value` records `[20]` and then `[20, 25]`.
+  Setting an equal value emits again on both publishers.
+- U3. `compile_objectWillChange_publisher_comparison` records equal metatypes with both
+  imports. `observable_object_publisher_type_name` reflects `Combine.ObservableObjectPublisher`
+  through the associated type using Foundation alone. The first-run diagnostic above covers
+  lookup of the publisher by its unqualified name.
+- U4. The first-run diagnostics above give the Foundation-only name lookup results.
+  With both imports, `compile_name_AnyCancellable`, `compile_name_Just`,
+  `compile_name_PassthroughSubject`, `compile_name_Publisher`,
+  `compile_name_ObservableObjectPublisher`, and `compile_name_Set_AnyCancellable` record
+  the corresponding Combine types, with the last recording `Swift.Set<Combine.AnyCancellable>`.
+- U5. `compile_member_sink`, `compile_member_assign_to`, and `compile_member_map` record
+  compilation for the Foundation-only probe files in the combined probe module.
+- U6. `compile_unqualified_names_both_imports` records compilation of unqualified
+  `@Published` and `ObservableObject` with both imports.
+- U7. `compile_qualified_attribute` records compilation of `@Foundation.Published`.
+- `observable_object_nsobject_subclass` records `[0]` from the change callback when an
+  `NSObject` subclass sets its published property from `0` to `1`.
 
 ## Not probed
 
-- Every item above; no golden of this area exists yet. The oracle records no compiler
-  diagnostic, so a failed compile probe answers only "does not build", not why.
-- The `ObservableObject` conformance of a class that descends from `NSObject` with a
-  `@Published` property, written through the Foundation names (inputs: `class M: NSObject,
-  ObservableObject { @Published var v = 0 }`, sink on `objectWillChange`, set `v = 1`; record the
-  calls). `docs/spec/Combine/Published.md` left this case to M4.
+- U5 in an isolated module. Compile a single file importing only Foundation, with an
+  `ObservableObject` model declaring two `@Published` properties and calling `sink`,
+  `assign(to:)`, and `map` on a projected value. This would establish which extension
+  members resolve when no other file in the module imports Combine.
