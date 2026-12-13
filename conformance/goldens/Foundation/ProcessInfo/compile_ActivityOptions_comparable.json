@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ActivityOptions_comparable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "404ce61d2b48ffb228b21079039be2b3e361740f0783ae0d149c0958e28ce469"
+}

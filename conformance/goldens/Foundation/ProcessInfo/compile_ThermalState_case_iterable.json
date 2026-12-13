@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ThermalState_case_iterable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "775397677e0750be0e37fbdfd6915d15658d1d4bd41be32fbc5d69a8dbb9329a"
+}

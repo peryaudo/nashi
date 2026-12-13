@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/h_deprecated_os_queries",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["5", "NSMACHOperatingSystem"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a414af940a3d73e9fcbc6cf59da625d8fbc98ff1620bd18d78c3d0c87c498ebe"
+}

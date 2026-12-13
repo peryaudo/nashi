@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o5_operating_system",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41fab440ee6d503895fa50363f3865b88261a79ce74375ee68a2c06eb1ac75a5"
+}

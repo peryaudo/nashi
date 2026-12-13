@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_operatingSystemName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8796761db3ae8895dc0507ebcb449d516d62a711bb996c46d50c574275c631f"
+}

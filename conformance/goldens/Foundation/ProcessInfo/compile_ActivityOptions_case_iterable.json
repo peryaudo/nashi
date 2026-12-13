@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ActivityOptions_case_iterable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f471539a2fe5b7e4f10709a7ec18c5cc96c5eb81e5598e70c7a818ee9328592"
+}

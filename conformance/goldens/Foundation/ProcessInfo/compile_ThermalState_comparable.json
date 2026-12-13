@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/compile_ThermalState_comparable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f456f158d5b3f4de9b8cdacfc3bf5935fe1f35a2d38c2b49b5e083567301439e"
+}

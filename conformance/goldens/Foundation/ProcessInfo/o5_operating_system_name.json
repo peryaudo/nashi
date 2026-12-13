@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ProcessInfo/o5_operating_system_name",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "NSMACHOperatingSystem"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61006d7d37c11251f7b8279107a497a210ebe3e50936ad7c56afb6561de06259"
+}

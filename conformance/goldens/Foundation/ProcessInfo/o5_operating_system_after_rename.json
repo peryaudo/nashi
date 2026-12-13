@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ProcessInfo/o5_operating_system_after_rename",
+  "records": [
+    {
+      "key": "system_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name_same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07afbf0c1ee72cfe8b0c78916fa10ad08fc0127d8ee0737dee0166e62a9c9273"
+}
