@@ -151,6 +151,14 @@ The oracle host files in this build import `Foundation`, `ProbeKit` and `UIKit`
 
 ## Not probed
 
-- Isolated member lookup. Compile one source file that imports only `Foundation`, declares
-  an `@Published var value = 3`, and calls `sink`, `assign(to:)`, and `map` on the projected
-  publisher, with no oracle host files in its module.
+- Isolated member lookup: one source file that imports only `Foundation`, declares an
+  `@Published var value = 3`, and calls `sink`, `assign(to:)`, and `map` on the projected
+  publisher, in a module with no other file. No probe can settle this. The oracle builds every
+  probe in one module together with the oracle host's sources and the registration table
+  (`oracle/OracleHost/run.py`, `build_host`); its build of a probe "by itself"
+  (`oracle/OracleHost/README.md`) follows only a failed build and includes the host's sources
+  too. A compile probe in an area of its own would therefore build in the same setting as
+  `Foundation/CombineMemberLookup`, whose probe files already import only `Foundation` and
+  `ProbeKit`. What stays open is only whether the `UIKit` import of a host file contributes to
+  the lookup. Settling it takes a separate compile step in the oracle, which is a change under
+  `oracle/` and not a probe.
