@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/URLResourceKey_bridge_from_strings",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": "castFailed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37207a90d0d823373a81c006959bbd753bc9b947d64a0ffde0c84379638ccefe"
+}

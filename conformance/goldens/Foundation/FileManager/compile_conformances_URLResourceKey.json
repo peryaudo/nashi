@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/compile_conformances_URLResourceKey",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "619878bf7b1f1b3307c7c7db6d6872f41f8e6c990699b919bd3120d0f50f0afb"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/URLResourceKey_bridge_to_strings",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": "castFailed"
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["NSURLIsPackageKey"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b9df613bab9055b95ee79a57dbc5d8176614270fa7ef924993044ab59b66ec2"
+}

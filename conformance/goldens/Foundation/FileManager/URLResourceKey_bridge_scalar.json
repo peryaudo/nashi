@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/URLResourceKey_bridge_scalar",
+  "records": [
+    {
+      "key": "key",
+      "kind": "value",
+      "value": "castFailed"
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "castFailed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3ad095dfdfc3a9e4636e7712e50bffe8d22d432b02fc8a3abf81bd264853a56"
+}

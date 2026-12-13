@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/FileManager/URLResourceKey_bridge_unknown_and_empty",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": "castFailed"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a667a89b31d0ef53a3a54a6a06bf274a3e1f8f44b1971185609906066244959"
+}

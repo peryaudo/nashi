@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FileManager/URLResourceKey_bridge_mixed_elements",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": "castFailed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15a74c45295d0ac51bcd53b897852f48367f7feae724c4c746a689487651976e"
+}

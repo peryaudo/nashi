@@ -1,0 +1,32 @@
+{
+  "probe": "Foundation/FileManager/setAttributes_creation_date_fraction_near_upper_other",
+  "records": [
+    {
+      "key": "seed",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1000000000
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "threw": false
+      }
+    },
+    {
+      "key": "microsecondsPastLimit",
+      "kind": "value",
+      "value": 812500
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7f054f818362cd42c8220da7408d0794d4f2cf35a9a5dc6590a4d977dd9a018"
+}
