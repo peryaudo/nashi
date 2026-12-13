@@ -342,6 +342,13 @@ split the text
   after it, or one unit further: `range_regex_lookbehind_split_grapheme`. With every
   tested upper bound and either locale, the match spans 4..<5 in base-relative
   UTF-16 units, excluding the combining mark.
+- Anchored, case-insensitive dot and character classes (`[a-z]`, a negated class, a class of
+  precomposed letters and `\w`) with nil, `en_US` and `tr_TR` locales on a nonzero-origin
+  slice, with no lookaround, in ranges that start on a base letter and end inside its
+  decomposed grapheme, just after it, or one unit further:
+  `range_regex_explicit_locale_grapheme_end`. Open: whether each match covers the base alone,
+  some of its marks or the whole grapheme, and whether the explicit locales differ from nil.
+  No result is recorded yet.
 - Anchored, case-insensitive `a(?=y)` and `a(?!y)` with nil and `en_US` locales in a range
   that covers only `A`, on a slice that holds the following `y` and on one that ends after
   `A`: `range_regex_lookahead_outside_range`. Both locales give nil for the positive
