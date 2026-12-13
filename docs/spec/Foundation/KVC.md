@@ -354,13 +354,14 @@ Probe names below are relative to `Foundation/KVC`.
 
   The same run reports six compile errors in the Point, Size and Rect
   variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
-  these probes with `import Foundation`. The target requires API inventory
-  entries and declarations for `CGPoint`, `CGSize` and `CGRect` that are
-  available through the same import. `docs/spec/Foundation/CGFloat.md`
-  leaves them to areas of their own, and PROMPT.md §9.1 puts them in M5.
-  `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an NSRange
-  setter on the target. The six geometry compile failures leave the Point,
-  Size and Rect setter conversions unjudged on the target.
+  these probes with `import Foundation`. The target compiler reports that
+  `CGPoint`, `CGSize` and `CGRect` are out of scope, before any KVC setter
+  can run. The M5 geometry work (PROMPT.md §9.1, with the module boundary
+  discussed in `docs/spec/Foundation/CGFloat.md`) must supply those types
+  and make them visible through `import Foundation`. The existing probes
+  then check both a conversion accessor returning the structure and an
+  NSValue carrying its bytes. `s8_responder_to_range` and
+  `g6_range_set_roundtrip` exercise an NSRange setter on the target.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
