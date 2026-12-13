@@ -50,3 +50,27 @@ public struct CharacterSet: Sendable {
         }
     }
 }
+
+extension StringProtocol {
+    public func rangeOfCharacter(
+        from aSet: CharacterSet,
+        options mask: String.CompareOptions = [],
+        range aRange: Range<Index>? = nil
+    ) -> Range<Index>? {
+        let bounds = aRange ?? startIndex..<endIndex
+        let scalars = unicodeScalars[bounds]
+        guard !scalars.isEmpty else { return nil }
+
+        let backwards = mask.contains(.backwards)
+        let match: Index?
+        if mask.contains(.anchored) {
+            let edge = backwards ? scalars.index(before: scalars.endIndex) : scalars.startIndex
+            match = aSet.holds(scalars[edge].value) ? edge : nil
+        } else if backwards {
+            match = scalars.indices.reversed().first { aSet.holds(scalars[$0].value) }
+        } else {
+            match = scalars.indices.first { aSet.holds(scalars[$0].value) }
+        }
+        return match.map { $0..<scalars.index(after: $0) }
+    }
+}

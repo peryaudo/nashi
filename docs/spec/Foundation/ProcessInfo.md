@@ -215,19 +215,21 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   (`p8_catalyst_flags`).
 - G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records seven fields.
   The first five are uppercase hexadecimal with widths 8, 4, 4, 4 and 12. The sixth
-  has at least five ASCII digits and parses as the process identifier in decimal
+  is the process identifier in decimal without zero padding
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
   In the recorded pair, all fields except the sixth changed (`g3_changing_field`).
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
-  target uses a fresh UUID, the full decimal PID padded to at least five digits,
+  target uses a fresh UUID, the unpadded decimal PID,
   and a process-local counter.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
   NSOperatingSystemVersion spelling (`o4_version_*`).
-- O6. Three oracle runs disagreed on the hostname relations, so `o6_hostname` is
-  quarantined. The target retains the vendored hostname lookup.
+- O6. The hostname was nonempty, contained no whitespace or newlines, and matched a
+  second read (`o6_hostname_stable`). The target retains the vendored hostname lookup.
+  The Swift character-set search returns nil when no scalar matches, as documented in
+  [String](String.md).
 - M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
   and page-aligned (`m2_memory`), and uptime is positive, nondecreasing, within 0.1 s of
   CLOCK_MONOTONIC_RAW, and advances between 0.1 and 1 s over a 0.1 s sleep (`m3_uptime_*`,
@@ -264,10 +266,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   (K2, K3 and O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. The unique-string suffix requires a probe comparing its
-  numeric change over controlled waits to distinguish a clock from a counter. PID format
-  for short PIDs requires observing one- to four-digit PIDs on the oracle and
-  recording the field width and leading zeros. For single-digit PIDs the decimal
-  and hexadecimal interpretations coincide.
+  numeric change over controlled waits to distinguish a clock from a counter. The PID
+  field can also be checked on the oracle with one- to four-digit PIDs; the current
+  goldens do not record the PID width.
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
   generates independent UUIDs, which can share a field. Whole-string uniqueness can be
   checked without requiring every UUID field to change.

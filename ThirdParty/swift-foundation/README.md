@@ -545,3 +545,10 @@ digits, preserving larger PIDs in full. The public `g2_shape` golden records the
 minimum width and equality with the process identifier after decimal parsing.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
+
+### `process-info-unique-string-decimal-pid`
+
+Remove zero padding from the decimal PID field. The refreshed `g2_contains_pid`
+and `g2_shape` goldens record an exact match with the decimal PID text.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
