@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSIndexSet/compile_typealias_NSRangePointer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54cf63b751d90bb72703d4a7ecd6114c53b75a0ce1e397efc3ebd0c25a3d4961"
+}
