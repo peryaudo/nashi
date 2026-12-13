@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_signs",
+  "records": [
+    {
+      "key": "fraction.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fraction.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "half.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatest.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatest.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatestNeighbor.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatestNeighbor.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "greatestZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "greatestZero.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de5c7b8166c8bb46c3c110703ea33fe9356a40b825f42816e430741fab1d7111"
+}

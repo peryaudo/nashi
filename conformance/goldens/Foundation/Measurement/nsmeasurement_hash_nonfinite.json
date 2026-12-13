@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_nonfinite",
+  "records": [
+    {
+      "key": "infinityZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinityZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinityZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinityZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nanZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nanZero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinities.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinities.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinityNaN.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinityNaN.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57f161ba1a7a7994344da09f034d0cb077655775032355206528d8dccb4c5910"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/Measurement/nsmeasurement_hash_subnormal",
+  "records": [
+    {
+      "key": "zero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "zero.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opposite.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opposite.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "twice.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "twice.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "normal.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "normal.sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "normalOpposite.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "normalOpposite.sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7b1f50753393be097526a284270d3c2b65e7bec81960cb63671b5168b3b004"
+}
