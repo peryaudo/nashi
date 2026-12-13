@@ -146,7 +146,8 @@ Nothing here is a statement about Apple's behavior.
   recorded; if the process ends, the memo keeps only that fact, the precondition and the
   bounding probes.
 - **Availability.** The oracle is iOS 26.2. Its SDK rejects `random(using:)` even inside
-  `#available(iOS 26.4, *)` (K5). The public compile probe exercises that declaration on Linux.
+  `#available(iOS 26.4, *)` (K5). The public compile probe exercises that declaration on Linux,
+  and on Darwin only when built by Swift 6.3 or later.
 
 ## Oracle observations
 
@@ -258,11 +259,12 @@ golden of that text; each is repaired under its id.
 - The iOS signature of `random(using:)` requires a public compile probe that calls it on Darwin
   inside `#available(iOS 26.4, *)`, using the iOS 26.4 SDK or later. The pinned oracle is
   Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0003), whose compiler refuses
-  the call (K5). Use a new probe name when that SDK is available and point the entry's
-  `compileProbe` at it. No such probe is added against the pinned oracle: a Darwin call that
-  its compiler sees does not build (K5), and a compile-time condition that leaves the call out
-  gives a golden that attests nothing about the signature, as `compile_random_using_guarded`
-  does now. The Apple signature therefore stays unconfirmed by the oracle.
+  the call (K5), and no probe can obtain that answer from it. `compile_random_using_guarded`
+  therefore makes the call on Darwin under `compiler(>=6.3)`: Xcode 26.4 is the release with
+  Swift 6.3 and the iOS 26.4 SDK
+  (https://developer.apple.com/documentation/xcode-release-notes/xcode-26_4-release-notes).
+  An oracle pinned to it or later compiles the call when it makes the golden again, with no
+  change of the probe. Until then the Apple signature stays unconfirmed by the oracle.
 
 ## Declarations
 
@@ -282,9 +284,9 @@ golden of that text; each is repaired under its id.
   `make conform FILTER=Foundation/UUID` reported `Foundation/UUID: public 186/186 PASS`
   against the Nashi target build.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
-  not declare the method (K5), so the probe names it only where Darwin cannot be imported: its
-  golden attests nothing about the signature, which rests on D-random and OSS until an oracle of
-  iOS 26.4 or later compiles it, and its Linux build checks that Nashi declares it. The older
+  not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
+  golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
+  an oracle of iOS 26.4 or later compiles it, and its Linux build checks that Nashi declares it. The older
   `compile_random_using` only makes a `UUID()`. `tools/api-coverage` counts the entry as current,
   so a passing guarded probe covers it there without any oracle confirmation of the signature.
 - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` name no compile probe, being
