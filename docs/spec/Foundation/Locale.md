@@ -371,6 +371,17 @@ Bridge
 - U28. `NSLocale` equality and hash: `NSLocale(localeIdentifier: "en_US")` against another of
   the same identifier, against `en-US`, and against the bridged `Locale` (`isEqual(_:)`).
 
+Further questions
+- U29. `available_identifiers_many_reads`: whether 20 reads of each available-identifier API
+  give more than two different orders, which separates a fixed or alternating order from a
+  varying one.
+- U30. `canonical_script_adding_aliases`: both canonicalizers of `Locale` and `NSLocale` for
+  `sh`, `sh_RS`, `sh-RS`, `sh_BA`, `mo`, `mo_MD`, `in_SG`, `jw_ID`, `tl` and `cmn_TW`: which
+  aliases are replaced, and whether and how a script is added.
+- U31. `nslocale_language_identifier_separators`: `languageIdentifier` and `scriptCode` of
+  `zh_Hant_HK`, `zh_Hans_HK`, `zh_Hant_TW` and `uz_Arab_AF` in underscore and hyphen forms:
+  whether the separator or the region's default script decides that the script is left out.
+
 ### Answers used by the implementation
 
 All probe names in this section are under `Foundation/Locale`.
@@ -433,8 +444,8 @@ All probe names in this section are under `Foundation/Locale`.
   canonicalizer's script and restores an explicit script that canonicalization
   removed if that script differs from the inferred default for the language and
   region. The language identifier uses those components for underscore forms
-  and omits the inferred default script for hyphenated forms. The separator
-  comparison below remains unprobed.
+  and omits the inferred default script for hyphenated forms. U31 compares the
+  separators.
 - U11. `components_to_locale` records `en_US@fw=mon;hours=h23` with Monday and a
   zero-to-twenty-three hour cycle, `fr_FR@currency=usd` with currency `usd`, and an
   empty identifier for empty components. The US region override on British English
@@ -500,19 +511,9 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The ordering algorithm used by either available-identifier API. Comparing many
-  consecutive reads across fresh launches could distinguish a repeating sequence
-  of orders from variation across launches.
-- Legacy conversion of other aliases, including aliases that add a script.
-  Inputs such as `in_ID` and `sh_RS` would show which ICU aliases carry over
-  to each legacy API and how any added script is rendered.
-- The effect of separators on `NSLocale.languageIdentifier` when the region
-  implies a different script from the language alone. Comparing `zh_Hant_HK`
-  with `zh-Hant-HK`, and `uz-Arab-AF` with `uz_Arab_AF`, would show whether
-  separators affect script omission in these cases. Comparing `zh_Hans_HK`
-  with `zh_Hant_HK` and `zh-Hans-HK` with `zh-Hant-HK` would show whether
-  `languageIdentifier` preserves an explicit script that differs from the
-  inferred default for the same language and region.
+- The exact order either available-identifier API returns, and how it differs between launches:
+  a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
+  only what one launch can settle.
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
   `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's
