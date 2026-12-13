@@ -517,9 +517,9 @@ fact of the compiler, not of the pages, and the compiler decides what source can
 - A file with a valid archive envelope and an integer in place of the root
   reference under `$top` returns nil (`y1_file_invalid_root`). The target
   uses a top-level read to turn a root decoding error into nil.
-- A file with a valid root reference whose archived array holds a member whose
-  `init(coder:)` returns nil is read by `unarchiveObject(withFile:)`; the result (nil, or an
-  array with fewer elements or a null) is recorded in `y1_file_corrupt_member`.
+- Writing an array with a member whose `init(coder:)` returns nil succeeds.
+  Reading that file through `unarchiveObject(withFile:)` returns nil for the
+  whole array (`y1_file_corrupt_member`).
 
 ### K: what the compiler decides
 
