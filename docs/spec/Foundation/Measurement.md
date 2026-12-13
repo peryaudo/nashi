@@ -962,19 +962,25 @@ For each class three probes, with every unit of the class in one probe; doubles 
   `init(coder:)` (`secure_cluster_array_own_coder`, `secure_cluster_string_own_coder`,
   `secure_cluster_dictionary_own_coder`, `secure_cluster_set_own_coder`).
 
-### Awaiting goldens (review findings)
-
-Public probes whose answers are not recorded yet; each has a holdout twin with other inputs.
-
-- Whether an ordinary finite amount contributes to the `NSMeasurement` hash: pairs of equal and
-  different amounts in one `UnitLength.meters`, recording `isEqual` and whether the hashes match
+- N5 With one shared meters unit, amounts 1 and 1 have equal hashes, as do 3 and −3.
+  The pairs 1 and 2, 1 and 1.5, and 7 and 1000000 have different hashes
   (`nsmeasurement_hash_amounts`).
-- Whether `NS.specifier` alone causes the U7 read errors: a real meters archive with only that
-  field kept, removed, or set to 0.0, 1280.0, the mass value 1536.0 and 9999.0, all class records
-  and other fields preserved (`unit_coder_reread_specifier_only`). The implementation preserves
-  explicitly decoded specifiers.
+- U9 A meters archive rewritten through property-list serialization with the specifier left
+  untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
+  still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
+  0.0, 1280.0, 1536.0 or 9999.0 through the property-list dictionary yields
+  `NSCocoaErrorDomain` 4865. Assigning the original numeric value still changes the outcome
+  (`unit_coder_reread_specifier_only`). The golden records the field's numeric value and keys.
 
 ### Not probed (unit members)
+
+- The finite `NSMeasurement` hash beyond the pairs in N5. The implementation hashes finite
+  magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
+  subnormal amounts, and the largest finite values would test whether those rules extend
+  across the finite range.
+- Whether replacing an archived specifier with the same binary plist scalar type preserves
+  decoding. Compare replacements written as an explicit real and as an integer while holding
+  the numeric value and the rest of the archive fixed.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
