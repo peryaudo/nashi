@@ -1394,7 +1394,7 @@ compile-failure record lock could not be opened. Both TypeIndex entries
 matched main in key order and values, and the target list contained the
 area once.
 
-The target judge at `0bcc7c09c` reported
+The target judges at `0bcc7c09c` and `e99e1102b` each reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
 status 2. All 14 traps named `URLResourceValues.isPackage`. The run
 completed without a shared compile-failure record because its lock could
