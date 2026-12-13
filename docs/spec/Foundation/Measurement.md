@@ -963,6 +963,19 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   `classForCoder` (`secure_replaced_class_custom`), and an `NSData` subclass that names itself
   (`secure_kept_class_cluster`).
 
+- U13 `NSObject.classForCoder`, which the U12 controls override. The documentation says it
+  names the class a coder is to use in place of the receiver's, that `NSObject` answers the
+  receiver's own class, and that private subclasses of a class cluster answer their public
+  superclass
+  (https://developer.apple.com/documentation/objectivec/nsobject-swift.class/classforcoder).
+  Its compile probe is `compile_NSObject_classForCoder`. `classforcoder_default` records it and
+  `classForKeyedArchiver` for `NSObject`, an app's class and its subclass;
+  `classforcoder_cluster` records whether instances of array, dictionary, string, data and set
+  clusters answer the public class; `classforcoder_override_archive` records, for a subclass
+  that overrides it and for a further subclass, the keyed archiver's class and the class and
+  value read back from a non-secure archive. One holdout probe repeats the class queries (not
+  the archive round trip) with other inputs.
+
 #### P: the predefined units
 
 The to-base and from-base probes each exercise every predefined unit in their class. The
@@ -1046,8 +1059,11 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   The app-defined subclass selecting its superclass through `classForCoder` archived
   successfully (`secure_replaced_class_custom`). The `NSData` subclass selecting its
   own class threw the same 4866 error (`secure_kept_class_cluster`). The controls support
-  applying the initializer check to the selected archive class. The Foundation catalog
-  lacks `NSObject.classForCoder` and `NSUUID`, which those probes need on Linux.
+  applying the initializer check to the selected archive class. Those probes call
+  `NSObject.classForCoder` (its own entry, see U13) and `NSUUID`. `NSUUID` is the class of
+  `Foundation/UUID`, which has landed on `main` with its `api-docs` entries and its declaration
+  under `Sources/Foundation/UUID/`; this area adds neither, and gets both when the branch is
+  rebased onto `main`.
 - U9 A meters archive rewritten through property-list serialization with the specifier left
   untouched decodes a separate meters-shaped object and re-encodes 1280.0. Removing the field
   still decodes a separate meters-shaped object and re-encodes 0.0. Assigning the field any of
