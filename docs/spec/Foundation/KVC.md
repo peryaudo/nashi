@@ -371,6 +371,9 @@ Probe names below are relative to `Foundation/KVC`.
   `s8_scalar_value_to_point_y` records y = 0 for a box holding -2.5.
   `s8_number_value_to_point` and `s8_number_value_to_size` record zero for the first
   component and a changed second component when assigned `NSNumber(value: 1.5)`.
+  `s8_scalar_value_to_size_height`, `s8_number_value_to_point_y` and
+  `s8_number_value_to_size_height` assign the same two kinds of box holding -2.5 and
+  record the second component itself, to tell zero from another changed value.
 - S8. `s8_named_pair_value_to_point` and `s8_named_pair_value_to_size` box 1.5 and -2 as
   `{Pair="first"d"second"d}` and record two zeros. `s8_named_point_value_to_point` and
   `s8_named_size_value_to_size` also record two zeros with named fields and the destination's
@@ -687,10 +690,6 @@ tool invocations. The conformance run produced no probe verdicts.
 
 ## Not probed
 
-- S8. Record the numeric height after assigning an NSValue of encoding `d` holding
-  1.5 to a CGSize setter. Do the same for y and height after assigning
-  `NSNumber(value: 1.5)` to CGPoint and CGSize setters. Nashi zeros both components
-  for incompatible point and size boxes.
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
   setter to settle signed text and overflow behavior. Nashi narrows its existing
   signed string conversion to 32 bits.
