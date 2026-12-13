@@ -511,9 +511,14 @@ Format initializers
 - A width on `%@`: `format_object_width`.
 - `%d` given a 64-bit `Int` whose value needs more than 32 bits: `format_int_as_32_bit`.
 - A percent sign at the very end of the format: `format_trailing_percent`.
-- Whether a locale groups the digits of `%d` and changes the digits themselves:
-  `format_locale_integer_grouping`, `format_locale_digits`.
-- Whether a locale reaches the description of a `%@` number: `format_locale_object_number`.
+- `format_locale_integer_grouping` records `1234567` with nil locale, `1,234,567` with
+  en_US, and `1.234.567` with de_DE. `format_locale_digits` records `١٢٣ ٤٫٥` with ar_EG.
+  `format_locale_decimal_separator` records `1234.50` with en_US_POSIX, `1.234,50` with de_DE,
+  and `1 234,50` with fr_FR (U+202F grouping). The localized decimal and scientific
+  conversions follow `__CFStringFormatLocalizedNumber` in Apple's
+  [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
+- `format_locale_object_number` records `1.234,5` with de_DE and `1234.5` with nil locale
+  for the same `NSNumber` argument to `%@`.
 - Rounding of halves, and the text of NaN, the infinities, and negative zero:
   `format_float_rounding`, `format_float_special_values`.
 - A `Float` argument: `format_float_single_precision`.
