@@ -324,12 +324,25 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - U36. Bridging `autoupdatingCurrent` to `NSTimeZone` and back: `==` `autoupdatingCurrent`.
   `NSTimeZone.local as TimeZone == TimeZone.autoupdatingCurrent`.
 
+### Gaps left by the first oracle run
+
+- U37. `NSTimeZone(forSecondsFromGMT:)` outside the range, one probe each for 64801, -64801 and
+  `Int.max`: the initializer is not failable and O2 makes no zone for these, so the probe records
+  whether the reference is missing and, if not, `name` and `secondsFromGMT(for: J)`. An answer
+  may instead end the process (then "Ended the process" takes it). Probes
+  `nstz_seconds_above_limit`, `nstz_seconds_below_limit`, `nstz_seconds_int_max`; one step short:
+  `nstz_seconds_limits`.
+- U38. `NSTimeZone.description` in daylight saving time (D21): the text after
+  `<name> (<abbreviation>) offset <seconds>`. The zone is whichever of `America/New_York` and
+  `Australia/Sydney` is in daylight saving time now; their daylight periods together cover the
+  year, so the recorded text does not depend on the clock. `prefixMatches` false settles that the
+  daylight form has another layout. Probe `nstz_description_daylight`.
+- U39. Decoding a secure keyed archive of `NSTimeZone(name: "Asia/Tokyo")` with the `NS.data` key
+  and its value removed (not merely emptied): name and offset at J, or the error's domain and
+  code. Probe `unarchive_known_name_data_omitted`.
+
 ## Not probed
 
-- C1. `NSTimeZone(forSecondsFromGMT:)` with an offset outside ±64800 (64801, `Int.max`): the
-  initializer is not failable, and O2 makes no zone for it; whether the process ends, or what
-  zone comes back, is open. Inputs that would settle it: 64801, -64801, `Int.max`. Not probed: a
-  probe that may end the process is discarded and gives no golden. Bounding probes: U5 at ±64800.
 - C2. `NSTimeZone(name:)` and `init(name:data:)` with nil: [NTZ.*] says an invalid-argument
   exception is raised, but nil is not expressible from Swift, whose parameter is a `String`.
 - C3. `abbreviation(for:)`, `localizedName` and the abbreviations of U6 and U13 under a default
@@ -337,12 +350,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C4. Behavior after the system zone changes while the process runs (`autoupdatingCurrent`
   following it, the cached `system`, the change notification): the oracle cannot change the
   simulator's zone during a probe.
-- C5. Reference description during daylight saving time. The recorded descriptions use
-  zones at standard time. A virtual clock set to July in `America/New_York` would settle
-  the exact text used for the daylight-saving marker.
-- C6. A keyed archive with a known `NS.name` and an omitted `NS.data` field. The
-  target requires both fields, as written by its encoder. Removing the data field from
-  a secure archive of `Asia/Tokyo` would settle whether it is required by the oracle.
 
 ## Ended the process
 
