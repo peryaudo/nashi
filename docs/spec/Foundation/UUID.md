@@ -303,7 +303,7 @@ golden of that text; each is repaired under its id.
   `Foundation/UUID: public 186/186 PASS` against the Nashi target, including the Linux compile
   check for `random(using:)`. Reruns at commits `b36734844`, `b4d0dabf8`, and
   `8b7337932` ended with `exit=killed` before the judge printed a verdict. The rerun at
-  `8bd6fab05` also ended with `exit=killed` before a verdict.
+  `8bd6fab05` and the rerun from `5cf059590` also ended with `exit=killed` before a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
