@@ -569,7 +569,7 @@ class Blocks(Case):
                 for first in ("retainBlock", "copy", "retain", "release", "global"):
                     with self.subTest(variant=variant, scope=scope, first=first):
                         status, out, err = execute([program, library, scope, first])
-                        self.assertEqual((status, out, err), (0, "done blocks_late: 19 checks\n", ""))
+                        self.assertEqual((status, out, err), (0, "done blocks_late: 20 checks\n", ""))
 
     def host(self, variant):
         program = self.program(variant, "blocks_host", ["blocks_host.c"], link_flags=[], objcrt=0)

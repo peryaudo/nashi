@@ -57,6 +57,8 @@ int main(int argc, char **argv)
 
     Class base = objc_getClass("NSBlock");
     CHECK(object_getClass(heap) == (Class)late_area(1));
+    // Foundation/BlockClasses N3. First use must register the copied block by name.
+    CHECK(objc_getClass("__NSMallocBlock__") == object_getClass(heap));
     CHECK(object_getClass(global) == (Class)late_area(2));
     CHECK(class_getSuperclass((Class)late_area(0)) == base);
     CHECK(class_getSuperclass((Class)late_area(1)) == base);

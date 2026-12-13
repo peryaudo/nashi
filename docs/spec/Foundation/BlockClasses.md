@@ -169,11 +169,16 @@ block (D6).
 ## On the target
 
 `make conform FILTER=Foundation/BlockClasses` reported 17/17 public probes passing
-against the Nashi target. The native collision test in `toolchain/tests/test_objc4.py`
-also checks a distinction the Swift probes do not exercise. It registers each block
-class name in a separate process before loading the Blocks runtime. The port must
-report the occupied class name, which for the heap class is `__NSMallocBlock__`
-even though the loader finds its storage by the symbol `_NSConcreteMallocBlock`.
+against the Nashi target. The native tests in `toolchain/tests/test_objc4.py` also
+check how the port registers classes when the Blocks runtime loads later.
+
+- In `objc4/blocks_late.m`, after first use of a block, looking up
+  `__NSMallocBlock__` must recover the class of the copied block. The test
+  independently identifies that class by the runtime's `_NSConcreteMallocBlock`
+  storage area, with both local and global loader visibility.
+- The collision test reserves each block class name in a separate process before
+  loading the Blocks runtime. The port must report the occupied class name,
+  which for the heap class is `__NSMallocBlock__`.
 
 ## Not probed
 
