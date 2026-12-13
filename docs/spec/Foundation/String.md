@@ -1066,6 +1066,16 @@ assumes least, and the probe that would settle it:
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.
+- X23. For case-insensitive comparison and search without a locale Nashi checks
+  each character in a case expansion, including when the argument expands.
+  The Swift 6.4.3 release of swift-corelibs-foundation on Linux distinguishes
+  `sT` from `ß` and finds no match ([NSString](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSString.swift)).
+  The vendored swift-foundation `String+Comparison.swift` can skip this difference
+  when the receiver also produces a fold buffer. Nashi follows [CmpOpt] and the
+  corelibs result here. The public `folding_sharp_s` records the expansion to
+  `ss`. X16 covers a mismatch with an explicit locale only. Check `sT` against
+  `ß` in both orders without a locale, search for `ß` in `StSSst` forwards and
+  backwards, and search for `ﬃ` in `foo` and `ffi`, with and without `literal`.
 
 Oracle results for the target:
 

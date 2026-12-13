@@ -733,6 +733,22 @@ for (left, right, options) in [("zß", "zst", String.CompareOptions.caseInsensit
     check(b.compare(a, options: options, locale: english) == .orderedAscending, "argument fold in slice \(b)")
 }
 
+// String.md X23: when the argument expands, each character of its fold must match.
+for options: String.CompareOptions in [.caseInsensitive, [.caseInsensitive, .literal]] {
+    check("sT".compare("ß", options: options) == .orderedDescending, "second character differs from the expansion")
+    check("ß".compare("sT", options: options) == .orderedAscending, "reverse expansion difference")
+    check("SS".compare("ß", options: options) == .orderedSame, "both capitals match the expansion")
+    let slice = "😀StSSst!".dropFirst().dropLast()
+    // The three consecutive s letters contain two overlapping matches.
+    let first = slice.index(slice.startIndex, offsetBy: 2)..<slice.index(slice.startIndex, offsetBy: 4)
+    let last = slice.index(slice.startIndex, offsetBy: 3)..<slice.index(slice.startIndex, offsetBy: 5)
+    check(slice.range(of: "ß", options: options) == first, "skip the first partial match")
+    check(slice.range(of: "ß", options: options.union(.backwards)) == last, "skip the last partial match")
+    check(slice.range(of: "ß", options: options.union(.anchored)) == nil, "reject an anchored partial match")
+}
+check("foo".range(of: "ﬃ", options: .caseInsensitive) == nil, "mismatch inside a three-character expansion")
+check("ffi".range(of: "ﬃ", options: .caseInsensitive) == "ffi".startIndex..<"ffi".endIndex, "full three-character expansion")
+
 // X5: a supplementary mark can occupy the first two units of the comparison range.
 let marked = "z\u{1D165}a"
 let markStart = marked.unicodeScalars.index(after: marked.startIndex)
