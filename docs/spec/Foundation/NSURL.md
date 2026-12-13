@@ -893,7 +893,8 @@ the receiver for all three kinds (`q1_*` through `q7_*`).
   and the base are equal).
 - Q4. A `URL` of the same text passed as `Any` compares equal (`q4_url_as_any`).
   An `NSString` made from that text compares unequal (`q4_nsstring`), as do
-  an `NSDate` at the Unix epoch (`q4_components`), nil and a plain object
+  an `NSDate` at the Unix epoch (`q4_components`, whose name is older than its content),
+  an `NSURLComponents` of the same text (`q4_urlcomponents_object`), nil and a plain object
   (`q4_nil`, `q4_nsobject`).
 - Q5. `hash`: equal for every pair of Q1; for each pair of Q2 and Q3 whether the two hashes are
   equal (S3 predicts equal hashes for the pairs of Q3 that share the relative string, equal or
@@ -1106,17 +1107,16 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - N9. Archiving and key-value coding of an `NSURL`: other areas (the head of the memo).
 - N10. `NSURL` as a `CVarArg` beyond `%@` (X5): the area that takes the format members.
 
-- N11. A recording coder could settle the exact keys by encoding a relative
-  URL with a base. Nashi uses `NS.base` and `NS.relative`.
-  To check initializer inheritance beyond B12, pass a keyed reader of those
-  fields to an empty subclass's `init(coder:)` and bridge the result. Nashi
-  initializes the subclass with the same URL storage as the base class.
-- Beyond N12, read `host`, `port` and `path` on the data URL for
-  `http://host:port:99/` and resolve the bytes of `//[invalid/path` against
-  `http://example.com/` with the absolute data creators. Nashi uses the component
-  ranges from [SF] `URL_Parsing.swift` before validation, treats a nonnumeric
-  port as absent and lets the network reference inherit the scheme as in
-  [SF] `URL_Resolution.swift`.
+- N11. The archive keys are read from the archive's property list by `n11_archive_keys` (a
+  relative URL with a base) and `n11_archive_keys_no_base`. Nashi uses `NS.base` and
+  `NS.relative`. To check initializer inheritance beyond B12, pass a keyed reader of those
+  fields to an empty subclass's `init(coder:)` and bridge the result. Nashi initializes the
+  subclass with the same URL storage as the base class.
+- N12 (host, port, path). `n12_data_port_nonnumeric_parts` reads `host`, `port`, `path` and `scheme` of the
+  data URL for `http://host:port:99/`; `n12_data_invalid_network_reference` resolves the bytes of
+  `//[invalid/path` against `http://example.com/` with both absolute data creators. Nashi uses the
+  component ranges from [SF] `URL_Parsing.swift` before validation, treats a nonnumeric port as
+  absent and lets the network reference inherit the scheme as in [SF] `URL_Resolution.swift`.
 - For the embedded NUL file path in F8, only `absoluteString` is observed.
   Read `relativeString` and `path` on the same object to check those fields.
 
