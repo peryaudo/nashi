@@ -309,8 +309,8 @@ golden of that text; each is repaired under its id.
   before a verdict. The run from `4a62f9737` produced no command output.
   The rerun from `a072346d8` printed the invocation of `tools/conform --filter Foundation/UUID`
   and ended with `exit=killed` before a verdict.
-  The rerun from `81220e165` also printed the invocation and ended with `exit=killed`
-  before a verdict.
+  The reruns from `81220e165` and `6876b5a1e` also printed the invocation and ended
+  with `exit=killed` before a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
