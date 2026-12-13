@@ -514,8 +514,8 @@ Format initializers
 - `format_locale_integer_grouping` records `1234567` with nil locale, `1,234,567` with
   en_US, and `1.234.567` with de_DE. `format_locale_digits` records `١٢٣ ٤٫٥` with ar_EG.
   `format_locale_decimal_separator` records `1234.50` with en_US_POSIX, `1.234,50` with de_DE,
-  and `1 234,50` with fr_FR (U+202F grouping). The localized decimal and scientific
-  conversions follow `__CFStringFormatLocalizedNumber` in Apple's
+  and `1 234,50` with fr_FR (U+202F grouping).
+- Localized decimal and scientific conversions use the ICU setup from `__CFStringFormatLocalizedNumber` in Apple's
   [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
 - `format_locale_object_number` records `1.234,5` with de_DE and `1234.5` with nil locale
   for the same `NSNumber` argument to `%@`.
@@ -557,6 +557,13 @@ documentation permits (PROMPT.md §3):
 - Floating-point specifiers in `init(format:_:)` and `init(format:arguments:)`: whether they
   read the current locale is exactly what the two pages disagree about, and the current locale
   is not an input a probe may use. All floating-point probes pass `locale:` explicitly.
+- Separators for Swiss French with Latin digits. Try `String(format: "%.2f", locale:
+  Locale(identifier: "fr_CH@numbers=latn"), 1234.5)` and record the separator scalars.
+  Nashi uses the separators supplied by ICU.
+- Unsigned narrowing for negative signed arguments with an explicit locale. Try
+  `String(format: "%hhu %hu %u", locale: Locale(identifier: "en_US"),
+  Int32(-1), Int32(-1), Int32(-1))`. Nashi uses the same unsigned narrowing with and
+  without a locale.
 - `addingPercentEncoding` returning `nil`: the page allows it, but no valid Swift string is
   known to cause it.
 - `enumerateSubstrings` with `localized`, and mutation of the string during enumeration.

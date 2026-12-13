@@ -37,6 +37,8 @@ Of the row CFString, the string functions behind `NSString`:
 - `CFStringCase.swift`, from `CFString.c` (`CFStringCapitalize`) and `CFUniChar.c`
   (`CFUniCharGetConditionalCaseMappingFlags`): where a word begins when capitalizing, and the
   condition of the final sigma;
+- `CFStringLocalizedFormat.swift`, from `CFString.c` (`__CFStringFormatLocalizedNumber`):
+  the ICU setup for localized numeric format specifiers;
 - `CFStringHash.m`, from `CFString.c` (`__CFStrHashCharacters`, `__CFStrHashEightBit`,
   `CFStringHashNSString`): the hash of a string;
 - `StringHashModel.swift` in `Tests/Strings/`, from `CFString.c` (`__CFStrHashCharacters`,

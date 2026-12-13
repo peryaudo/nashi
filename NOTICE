@@ -92,7 +92,10 @@ THIRD_PARTY_NOTICES.md:
   CFStringComparison.swift, CFStringClusters.swift, CFStringCase.swift
   and CFStringHash.m) and the model of that hash in a test
   (ThirdParty/swift-corelibs-foundation/Tests/Strings/
-  StringHashModel.swift); Sources/CoreFoundation/CFBasicHash.c, for the
+  StringHashModel.swift); Sources/CoreFoundation/CFString.c also supplies
+  the ICU setup for localized numeric format specifiers
+  (ThirdParty/swift-corelibs-foundation/Sources/Foundation/CFStringLocalizedFormat.swift);
+  Sources/CoreFoundation/CFBasicHash.c, for the
   sizes and capacities of the hash table of NSDictionary and the set
   classes and how it grows, shrinks and is made again (CFBasicHash.m of
   the same directory); Sources/CoreFoundation/CFDateFormatter.c, for the
