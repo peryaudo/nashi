@@ -369,16 +369,12 @@ O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemNa
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`.
 
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform FILTER=Foundation/ProcessInfo`
-exited with status 0 and reported `Foundation/ProcessInfo: public 161/161 PASS`
-on the Nashi target, before `g5_suffix_tick_rate` and the two K7 probes were added.
-The subsequent target run exited with status 2 and reported
-`Foundation/ProcessInfo: public 162/164 PASS (2 FAIL)`.
-
-- `o4_version_description` failed on the type name: the requirement under O1–O4 is not yet met.
-- `o6_hostname_stable` failed only its whitespace check, which then searched the string with an
-  API of Foundation/String. The probe now tests each scalar with the standard library, so it
-  judges `hostName` alone; it and `o4_version_description_reported` await their goldens.
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`.
+The public `o4_version_description` and `o4_version_description_reported` goldens
+record the default description of a memberwise-initialized value and of
+`ProcessInfo.processInfo.operatingSystemVersion`, respectively. Both use the
+`NSOperatingSystemVersion` type name. The target declares the structure with
+that name and exposes the Swift spelling as a type alias.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal

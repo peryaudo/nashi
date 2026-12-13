@@ -574,3 +574,11 @@ Remove the version struct's custom description. The simulator's dynamic casts
 to both description protocols return false.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
+
+### `operating-system-version-type-name`
+
+Name the version structure `NSOperatingSystemVersion` and expose
+`OperatingSystemVersion` as its Swift alias. The public version-description
+goldens record the Objective-C spelling in the default Swift description.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
