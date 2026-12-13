@@ -211,7 +211,9 @@ areas by their roles in construction and copying. The simulator records
 the heap name on Swift objects, including the file-scope Swift literal
 before copying in `n8_filescope_literal`. N9 confirms the registered stack
 and global names and ancestry by class lookup. The Linux BlockLiterals test below checks
-which registered classes the original Objective-C literals and their copies use.
+which registered classes the original Objective-C literals and their copies use. The
+native runtime checks also compare each class address with its storage area, verifying
+the symbol-to-class pairing on Linux.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
 reported `Foundation/BlockClasses: public 25/25 PASS`, including both
