@@ -6,7 +6,7 @@
 //
 // Adapted from __CFStringFormatLocalizedNumber in Sources/CoreFoundation/CFString.c
 // of swiftlang/swift-corelibs-foundation at tag swift-6.4.3-RELEASE.
-// Nashi translated the ICU setup to Swift and supplies the parsed arguments separately.
+// Changed by Nashi: the ICU setup was translated to Swift and takes parsed arguments separately.
 
 import Glibc
 import FoundationEssentials
