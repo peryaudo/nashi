@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n10_name_before_after_copy_capture",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": "__NSMallocBlock__"
+    },
+    {
+      "key": "n",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "487387a53be213885a2d925590823673b2682a640404ed29e96b7d3e047ba90f"
+}
