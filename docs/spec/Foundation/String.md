@@ -1197,9 +1197,6 @@ also succeeded with combining marks (`data_ascii_lossy_latin_combining`).
 
 ## Not probed
 
-No open case is listed here; the cases formerly listed have probes under “Unspecified”.
-
-
 A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may not depend on
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
