@@ -1,0 +1,93 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_surrogate_receiver_in_pair_unanchored",
+  "records": [
+    {
+      "key": "receiverStart",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "to5 scalarAndBase forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to5 scalarAndBase backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to5 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to5 inverse backwards",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to5 base forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to5 base backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to5 marks forward",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to5 marks backwards",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "to6 scalarAndBase forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to6 scalarAndBase backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to6 inverse forward",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "to6 inverse backwards",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to6 base forward",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to6 base backwards",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "to6 marks forward",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "to6 marks backwards",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f77c8e111e7dab06d6728a9bab68b251654f0e90ce7b740e19a91a194270aff2"
+}

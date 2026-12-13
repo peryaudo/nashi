@@ -1,0 +1,368 @@
+{
+  "probe": "Foundation/String/range_regex_lookbehind_unanchored",
+  "records": [
+    {
+      "key": "nil ci sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ci sliceHoldsQX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsQX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceHoldsX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceStartsAtA optional",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ci sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ci sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ci sliceStartsAtA intersection",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ci sliceStartsAtA notIntersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsQX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceHoldsX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA optional",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA intersection",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil ciBackwards sliceStartsAtA notIntersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ci sliceHoldsQX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsQX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceHoldsX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceStartsAtA optional",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ci sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ci sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ci sliceStartsAtA intersection",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ci sliceStartsAtA notIntersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX alternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX notAlternation",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsQX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX optional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX notOptional",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX intersection",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceHoldsX notIntersection",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA optional",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA notOptional",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA alternation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA notAlternation",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA intersection",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US ciBackwards sliceStartsAtA notIntersection",
+      "kind": "value",
+      "value": [5, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01dbd88bd34e3490661be658c528164e65a228fd8592f868c11e9e1d8975dd85"
+}
