@@ -992,22 +992,27 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-Before the two R5 zero-field probes, with 13 additions to the first 35 coding probes, `make conform FILTER=Foundation/NSIndexSet`
-first reported **327/331 PASS (4 FAIL)** on the Nashi target. After the
-unkeyed reader began checking for a new error at each field, the same
-command reported **329/331 PASS (2 FAIL)**. Both
-`r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
-now pass. The reader keeps the supplied values in both records and leaves
-the error in place.
+With all 50 coding probes, `make conform FILTER=Foundation/NSIndexSet`
+reported **329/333 PASS (4 FAIL)** on the Nashi target. [Known gaps](../../known-gaps.md)
+lists all four for `Foundation/NSIndexSetCoding`.
 
-The two failures from that run are listed for `Foundation/NSIndexSetCoding`
-in [Known gaps](../../known-gaps.md).
-
-- R8. `r8_negative_length_end_above_64_single` lacks the mutability, count
-  and ranges on the target. The decoder rejects a negative length when the
-  end exceeds 64. The simulator returns a set with a negative count.
+- R5. The target returns nil for `r5_unkeyed_decode_zero_with_new_error`
+  and `r5_unkeyed_decode_zero_length_with_new_error`. Its reader initializes
+  each field to zero and treats zero with a new error as a missing field.
+  Both coders explicitly write zero. The simulator reads all three fields
+  in each case and returns (0, 3) for the zero location and an empty set
+  for the zero length. Both coders still report the error.
+- R8. The target rejects (66, -1) in `r8_negative_length_end_above_64_single`
+  because the end exceeds 64. The simulator returns an immutable set of
+  count -1 and enumerates (66, -1).
 - R10. `r10_negative_add_to_high` enumerates two ranges on the target.
   The simulator enumerates none. Both report count 10.
+
+Before the two R5 zero-field probes, the same command went from
+**327/331 PASS (4 FAIL)** to **329/331 PASS (2 FAIL)** after the reader
+began checking for a new error at each field. Both
+`r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
+then passed. The new error accompanies a nonzero value in both records.
 
 ### First landing repair
 
