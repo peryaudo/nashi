@@ -1612,6 +1612,7 @@ public probe’s `error.localized` field.
 | `y19_c_counted_negative_distinct` | `NS.count = -1` | `cannot decode set with -1 elements in this version` |
 | `y19_c_counted_zero` | `NS.count0 = 0` | `decode failure at index 0 -- itemCount zero` |
 | `y19_c_counted_negative` | `NS.count0 = -1` | `cannot store -1 instances of item 'a' in this version` |
+| `y19_g_counted_2p60` | `NS.count0 = 2⁶⁰` | `cannot store 1152921504606846976 instances of item 'a' in this version` |
 | `y19_g_counted_2p61` | `NS.count0 = 2⁶¹` | `cannot store 2305843009213693952 instances of item 'a' in this version` |
 | `y19_g_counted_2p62` | `NS.count0 = 2⁶²` | `cannot store 4611686018427387904 instances of item 'a' in this version` |
 | `y19_c_counted_int_max` | `NS.count0 = Int.max` | `cannot store 9223372036854775807 instances of item 'a' in this version` |
@@ -1624,14 +1625,10 @@ This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
 The largest observed successful read is 2²⁸. The smallest observed rejection
-among the large positive multiplicities is 2⁶¹. Oracle reads at 2²⁹, 2³⁰,
-2⁴⁸ and 2⁵⁵ timed out and were discarded without goldens. The exact limit
-remains unknown. Public probes `y19_g_counted_2p56`, `y19_g_counted_2p58` and
-`y19_g_counted_2p60` bracket the rejection side: a quick rejection narrows the
-smallest rejected value; a timeout means a read that large is attempted, so
-the limit lies above it. A read this large cannot be settled by probing
-because an accepted run is materialized and times out. See Y19 under
-“Not probed” for the discarded runs and the target's range check.
+among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
+2⁴⁸, 2⁵⁵, 2⁵⁶ and 2⁵⁸ timed out and were discarded without goldens.
+The exact limit remains unknown. See Y19 under “Not probed” for the target's
+range check.
 
 ## Boundaries and interactions of each symbol
 
@@ -1989,14 +1986,16 @@ These cases lack direct observations. The inputs that would settle them are name
   1,073,741,824) both timed out on the oracle and were discarded without
   goldens in `cb03b600e` and again in `7d6ad60d0`. The 2⁴⁸ read also
   timed out and was discarded without a golden in `69dc14b20`. The 2⁵⁵ read
-  timed out and was discarded without a golden in `f23692992`. The public goldens for
-  `y19_g_counted_2p61` and `y19_g_counted_2p62` record rejection at 2⁶¹ and
-  2⁶² with code 4864 and a nil result. The largest accepted multiplicity remains unknown.
+  timed out and was discarded without a golden in `f23692992`. Reads at
+  2⁵⁶ and 2⁵⁸ likewise timed out and were discarded in `c313e07f8`.
+  The public goldens for `y19_g_counted_2p60`, `y19_g_counted_2p61` and
+  `y19_g_counted_2p62` record rejection with code 4864 and a nil result.
+  The largest accepted multiplicity remains unknown.
   Nashi adds duplicate counts with native overflow checking. For a keyed
-  archive it requires the merged multiplicity to be representable as a run
-  of object references, using the byte-size check of `NSSet.m`'s
-  `objectsOf` for `init(array:)` ([NSSet C11](NSSet.md)). The table
-  stores one counter and never allocates the run. This is a target choice.
+  archive it requires the byte size of a run of that many object references
+  to fit in a signed native integer. This target choice is consistent with the
+  rejection at 2⁶⁰ on a 64-bit runtime. The table stores one counter and
+  never allocates the run.
   The same check applies to a single field and a merged count so that
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
@@ -2072,8 +2071,8 @@ collection and value classes in secure binary and XML archives.
   `NS.count = -1` and `NS.count0` set to 0, -1, `Int.max - 1` or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
   `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
-  The oracle rejected 2⁶¹ and 2⁶² with code 4864. Reads at 2²⁹, 2³⁰, 2⁴⁸ and 2⁵⁵
-  timed out, leaving the largest accepted value open (see "Not probed").
+  The oracle rejected 2⁶⁰, 2⁶¹ and 2⁶² with code 4864. Reads at 2²⁹, 2³⁰,
+  2⁴⁸, 2⁵⁵, 2⁵⁶ and 2⁵⁸ timed out, leaving the largest accepted value open (see "Not probed").
 
 ### Target dependencies
 

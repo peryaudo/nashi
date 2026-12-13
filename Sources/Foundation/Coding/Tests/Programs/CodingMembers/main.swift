@@ -242,7 +242,7 @@ do {
 record["NS.count"] = 2
 record["NS.count0"] = 2
 // Y19 (Not probed). The target checks the byte size of the merged run.
-let maxRun = Int(UInt.max / UInt(MemoryLayout<AnyObject>.stride))
+let maxRun = Int.max / MemoryLayout<AnyObject>.stride
 check(try readCounted(maxRun - 2)?.count(for: "member") == maxRun)
 for count in [Int.min, -2, 0, maxRun - 1, maxRun + 1, Int.max - 1, Int.max] {
     do {

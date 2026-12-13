@@ -111,9 +111,8 @@ internal func decodeCountedSet(_ coder: NSCoder, _ set: NSCountedSet) -> Bool {
     guard size >= 0 else {
         return invalid("cannot decode set with \(size) elements in this version")
     }
-    // NSCoding.md Y19 (Not probed). Check the merged run as in NSSet.m's
-    // objectsOf, without allocating a buffer of repeated references.
-    let maxRun = Int(UInt.max / UInt(MemoryLayout<AnyObject>.stride))
+    // NSCoding.md Y19. Require a signed byte size for the merged run.
+    let maxRun = Int.max / MemoryLayout<AnyObject>.stride
     for index in 0..<size {
         let memberKey = "NS.object\(index)", countKey = "NS.count\(index)"
         guard coder.containsValue(forKey: memberKey), coder.containsValue(forKey: countKey),
