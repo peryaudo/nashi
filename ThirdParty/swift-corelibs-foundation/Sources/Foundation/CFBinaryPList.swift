@@ -23,6 +23,9 @@ import FoundationEssentials
 internal final class KeyedArchiverUID: NSObject {
     let value: UInt32
 
+    // URLRequest.md U33. Parsed archive references describe their object-table index.
+    override var description: String { "<KeyedArchiverUID value = \(value)>" }
+
     init(_ value: UInt32) {
         self.value = value
         super.init()

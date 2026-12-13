@@ -218,17 +218,24 @@ Coding, copying and types
   and records NSCocoaErrorDomain code 4864. The secure read with an allowed request
   class returns method `PUT` (`coding_decode_direct_unarchiver`).
   `coding_decode_error_toplevel_secure` confirms that the convenience nonsecure read
-  returns nil without throwing. The target records the writer's mode in its own keyed
-  request representation and accepts older target archives that omit this field.
-- `coding_archive_keys_nonsecure` records a single top key, `root`, and three
-  class names in the archive object table: `NSMutableURLRequest`,
-  `NSMutableDictionary` and `NSURL`. The request has URL `https://example.com/a`,
-  method `PUT` and no explicitly set headers. The union of 62 keys includes
-  `$0` through `$25` and the dictionary coding keys `NS.keys` and `NS.objects`.
-  The probe does not identify which object owns a key, what its value is, or
-  what the mutable dictionary represents. All seven `coding_archive_fields_*`
-  probes record `parsed = false` in both modes. The target judge reports two
-  class names and 22 keys for this probe.
+  returns nil without throwing. The secure convenience read of a nonsecure archive
+  throws NSCocoaErrorDomain code 4865 in both nonsecure archive probes.
+- U33. The refreshed `coding_archive_fields_*` probes resolve the request object
+  in both XML archive modes. The first three numbered fields describe the archive
+  prefix and positional property count. Nonsecure archives continue with numbered
+  fields, while secure archives use `__nsurlrequest_proto_prop_obj_0` onward.
+  The URL, timeout, cache policy and cellular access occupy corresponding
+  positions. Changing the timeout, policy or cellular access also changes a
+  shared numeric field, consistent with flag bits 8, 7 and 3 respectively in
+  the sampled requests. Method, headers and body each cause an HTTP section
+  to appear. That section stores the method, a mutable header dictionary and
+  the optional body. The header dictionary has a `__hhaa__` string containing
+  CRLF twice followed by base64 binary property-list data. The sampled payloads
+  decode to an empty dictionary or a dictionary from the header name to an array
+  of values. `coding_archive_keys_nonsecure` records one top key, 19 table entries,
+  and class records for NSMutableURLRequest, NSMutableDictionary and NSURL.
+  The target applies the sampled layouts and retains decoding for its earlier
+  named-key archives.
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
@@ -238,14 +245,12 @@ Coding, copying and types
 - Assign a relative URL with a base to an existing mutable reference and record its
   relative string and base URL. The reference probes supply this input at initialization.
 - Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- The request archive layout and the reason for the decoding difference remain open.
-  Resolve `$top.root` and the object-table references in the archive field probes.
-  For each secure-coding setting, record each object's class, keys, value types and
-  referenced payloads. Start with a default request and the failing `PUT` request,
-  then vary one archived public property at a time. Compare requests with absent,
-  empty and populated headers to identify the mutable dictionary's contents and
-  when it is emitted. Repeat for immutable requests to identify any class-specific
-  fields. Record the NSError domain and code thrown when a secure reader reads a
-  nonsecure request archive.
-  Cross-decode simulator and target archives to settle wire compatibility once the
-  request layout has been identified.
+- Archive a request with each access flag, attribution, network service type,
+  cookie handling, cookie partition and main document URL changed individually
+  to resolve the corresponding wire fields and scalar types. The target uses
+  its own fields for nondefault service type and cookie handling.
+- Archive explicitly set default timeouts and policies, absent and empty headers,
+  duplicate header values, and a header named `__hhaa__` to distinguish explicit
+  state from default values and settle how header arrays are represented.
+- Cross-decode simulator and target archives for mutable and immutable requests
+  in both coding modes to verify wire compatibility.

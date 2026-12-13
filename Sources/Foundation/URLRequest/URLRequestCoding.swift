@@ -7,6 +7,10 @@ extension NSURLRequest: NSSecureCoding {
     @objc public class var supportsSecureCoding: Bool { true }
 
     @objc open func encode(with coder: NSCoder) {
+        if let archiver = coder as? NSKeyedArchiver {
+            encodeRequestArchive(requestState, with: archiver)
+            return
+        }
         let state = requestState
         coder.encode(coder.requiresSecureCoding, forKey: requestCodingModeKey)
         coder.encode(state.url?.absoluteURL, forKey: "NS.url")
@@ -25,6 +29,130 @@ extension NSURLRequest: NSSecureCoding {
     }
 }
 
+// URLRequest.md U33. URL request archives have separate positional layouts.
+private let securePropertyPrefix = "__nsurlrequest_proto_prop_obj_"
+
+private let zeroArchiveFields = [
+    "allowOnlyPartitionedCookies", "allowPrivateAccessTokensForThirdParty", "allowedProtocolTypes",
+    "blockTrackers", "failInsecureLoadWithHTTPSDNSRecord", "ignoreHSTS", "isWebSearchContent",
+    "knownTracker", "payloadTransmissionTimeout", "preventHSTSStorage", "privacyProxyFailClosed",
+    "privacyProxyFailClosedForUnreachableHosts", "privacyProxyFailClosedForUnreachableNonMainHosts",
+    "privacyProxyStrictFailClosed", "prohibitPrivacyProxy", "requiresShortConnectionTimeout",
+    "schemeWasUpgradedDueToDynamicHSTS", "startTimeoutTime", "unsafeAllowedInEarlyData",
+    "useEnhancedPrivacyMode"
+]
+
+private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool)] = [
+    ("allowsExpensiveNetworkAccess", \.allowsExpensiveNetworkAccess, true),
+    ("allowsConstrainedNetworkAccess", \.allowsConstrainedNetworkAccess, true),
+    ("allowsUCA", \.allowsUltraConstrainedNetworkAccess, false),
+    ("assumesHTTP3Capable", \.assumesHTTP3Capable, false),
+    ("requiresDNSSECValidation", \.requiresDNSSECValidation, false),
+    ("allowsPersistentDNS", \.allowsPersistentDNS, false)
+]
+
+private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArchiver) {
+    let hasHTTPProperties = state.httpMethod != "GET" || state.allHTTPHeaderFields != nil || state.httpBody != nil
+    var numbers: [Int64: NSNumber] = [:]
+    func number(_ value: Int64) -> NSNumber {
+        if let existing = numbers[value] { return existing }
+        let object = NSNumber(value: value)
+        numbers[value] = object
+        return object
+    }
+    coder.encode(number(2))
+    coder.encode(number(9))
+    coder.encode(number(hasHTTPProperties ? 22 : 16))
+    var flags: Int64 = 4
+    if !state.allowsCellularAccess { flags |= 1 << 3 }
+    if state.cachePolicy != .useProtocolCachePolicy { flags |= 1 << 7 }
+    if state.timeoutInterval != RequestState(url: nil).timeoutInterval { flags |= 1 << 8 }
+    var properties: [Any?] = [
+        number(1), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
+        number(1), number(flags), nil, nil, number(state.allowsCellularAccess ? 1 : 0),
+        number(0), number(0), number(0), number(0), number(0), number(-1)
+    ]
+    if hasHTTPProperties {
+        let headers = NSMutableDictionary()
+        let arrays = NSMutableDictionary()
+        for (name, value) in (state.allHTTPHeaderFields ?? [:]).sorted(by: { $0.key < $1.key }) {
+            headers.setObject(value, forKey: name as NSString)
+            arrays.setObject(NSArray(array: [value]), forKey: name as NSString)
+        }
+        let payload = BinaryPropertyListWriter.data(of: arrays)!
+        headers.setObject("\r\n\r\n" + payload.base64EncodedString(), forKey: "__hhaa__" as NSString)
+        properties += [nil, number(2), state.httpMethod, headers, state.httpBody, nil]
+    }
+    if coder.requiresSecureCoding {
+        for (index, property) in properties.enumerated() {
+            coder.encode(property, forKey: securePropertyPrefix + String(index))
+        }
+        if !hasHTTPProperties { coder.encode(nil, forKey: "__nsurlrequest_proto_props") }
+    } else {
+        for property in properties { coder.encode(property) }
+        coder.encode(nil as Any?)
+    }
+    for key in zeroArchiveFields { coder.encode(Int64(0), forKey: key) }
+    for key in ["boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "trackerContext"] {
+        coder.encode(nil, forKey: key)
+    }
+    coder.encode(state.cookiePartitionIdentifier, forKey: "cookiePartitionIdentifier")
+    coder.encode(Int64(bitPattern: UInt64(state.attribution.rawValue)), forKey: "attribution")
+    for (key, property, initial) in archiveFlags {
+        coder.encode(Int64(state[keyPath: property] == initial ? 0 : 1), forKey: key)
+    }
+    // Keep the target representation for properties whose wire positions are unobserved.
+    if state.networkServiceType != .default {
+        coder.encode(Int64(bitPattern: UInt64(state.networkServiceType.rawValue)), forKey: "NS.networkServiceType")
+    }
+    if !state.httpShouldHandleCookies { coder.encode(false, forKey: "NS.httpShouldHandleCookies") }
+}
+
+private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage? {
+    let secureLayout = coder.containsValue(forKey: securePropertyPrefix + "0")
+    guard secureLayout == coder.requiresSecureCoding else {
+        if secureLayout { coder.allowNilDecodedObject() }
+        return nil
+    }
+    func read(_ index: Int, _ classes: [AnyClass]) -> Any? {
+        let key = secureLayout ? securePropertyPrefix + String(index) : "$" + String(index + 3)
+        return coder.decodeObject(of: classes, forKey: key)
+    }
+    func number(_ index: Int) -> NSNumber? { read(index, [NSNumber.self]) as? NSNumber }
+    guard let count = coder.decodeObject(of: NSNumber.self, forKey: "$2")?.intValue,
+          count == 16 || count == 22,
+          let timeout = number(2), let policy = number(3), let cellular = number(9) else {
+        return nil
+    }
+    var state = RequestState(url: read(1, [NSURL.self]) as? URL)
+    state.timeoutInterval = timeout.doubleValue
+    state.cachePolicy = NSURLRequest.CachePolicy(rawValue: UInt(truncatingIfNeeded: policy.int64Value))!
+    state.mainDocumentURL = read(4, [NSURL.self]) as? URL
+    state.allowsCellularAccess = cellular.boolValue
+    if count == 22 {
+        if let method = read(18, [NSString.self]) as? String { state.httpMethod = method }
+        if var headers = read(19, [NSDictionary.self, NSString.self]) as? [String: String] {
+            headers.removeValue(forKey: "__hhaa__")
+            state.mergeHeaders(headers)
+        }
+        state.httpBody = read(20, [NSData.self]) as? Data
+    }
+    state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
+    state.attribution = NSURLRequest.Attribution(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution")))!
+    for (key, property, initial) in archiveFlags {
+        state[keyPath: property] = (coder.decodeInt64(forKey: key) == 0) == initial
+    }
+    if coder.containsValue(forKey: "NS.networkServiceType") {
+        state.networkServiceType = NSURLRequest.NetworkServiceType(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "NS.networkServiceType")))!
+    }
+    if coder.containsValue(forKey: "NS.httpShouldHandleCookies") {
+        state.httpShouldHandleCookies = coder.decodeBool(forKey: "NS.httpShouldHandleCookies")
+    }
+    guard coder.error == nil else { return nil }
+    return RequestStorage(state)
+}
+
 private let requestCodingModeKey = "Nashi.requestRequiresSecureCoding"
 
 private let requestCodingFlags: [(String, WritableKeyPath<RequestState, Bool>)] = [
@@ -40,13 +168,16 @@ private let requestCodingFlags: [(String, WritableKeyPath<RequestState, Bool>)] 
 
 @_cdecl("_NashiDecodeRequestState")
 internal func decodeRequestState(_ coder: NSCoder) -> AnyObject? {
+    if let reader = coder as? NSKeyedUnarchiver, reader.containsValue(forKey: "$0") {
+        return decodeRequestArchive(reader)
+    }
     // URLRequest.md U32. A keyed request archive is read in its writer's coding mode.
     if let reader = coder as? NSKeyedUnarchiver, reader.containsValue(forKey: requestCodingModeKey) {
         let writtenSecurely = reader.decodeBool(forKey: requestCodingModeKey)
         guard reader.error == nil else { return nil }
         if writtenSecurely != reader.requiresSecureCoding {
             if reader.requiresSecureCoding {
-                reader.failWithError(codingError())
+                reader.failWithError(codingError(NSCoderValueNotFoundError))
             } else {
                 reader.allowNilDecodedObject()
             }
