@@ -172,15 +172,40 @@ extension StringProtocol {
 }
 
 extension String {
-    /// The number of a decimal integer or a decimal or scientific floating-point conversion as
-    /// the locale writes it; nil for the other conversions, which the locale does not change.
-    static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
+    private static func formatFields(_ layout: [UInt8]) -> (flags: [UInt8], width: Int32, precision: Int32?) {
         let flags = Array(layout.prefix { "-+ #0'".utf8.contains($0) })
         let rest = layout.dropFirst(flags.count)
         let widthDigits = rest.prefix { $0 != UInt8(ascii: ".") }
         let width = Int32(String(decoding: widthDigits, as: UTF8.self)) ?? 0
         let precisionText = rest.dropFirst(widthDigits.count)
         let precision = precisionText.isEmpty ? nil : Int32(String(decoding: precisionText.dropFirst(), as: UTF8.self)) ?? 0
+        return (flags, width, precision)
+    }
+
+    /// CFFormatUnicharsType in __CFStringAppendFormatCore measures both
+    /// the input limit and the padded field in UTF-16 code units.
+    static func appendUTF16String(_ word: Int, layout: [UInt8], to output: inout [UInt16]) {
+        guard let pointer = UnsafePointer<UInt16>(bitPattern: word) else {
+            output += "(null)".utf16
+            return
+        }
+        let (flags, width, precision) = formatFields(layout)
+        let limit = precision.map(Int.init) ?? Int.max
+        var count = 0
+        while count < limit && pointer[count] != 0 {
+            count += 1
+        }
+        let padding = repeatElement(UInt16(0x20), count: Swift.max(0, Int(width) - count))
+        let left = flags.contains(UInt8(ascii: "-"))
+        if !left { output += padding }
+        output += UnsafeBufferPointer(start: pointer, count: count)
+        if left { output += padding }
+    }
+
+    /// The number of a decimal integer or a decimal or scientific floating-point conversion as
+    /// the locale writes it; nil for the other conversions, which the locale does not change.
+    static func localizedNumber(_ conversion: UInt8, layout: [UInt8], modifier: [UInt8], word: Int, locale: Locale) -> [UInt8]? {
+        let (flags, width, precision) = formatFields(layout)
         let value: ICU.NumberValue
         let style: ICU.NumberStyle
         switch conversion {

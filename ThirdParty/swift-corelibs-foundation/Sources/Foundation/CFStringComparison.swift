@@ -501,7 +501,9 @@ private func matchFolded(_ text1: StringUnits, _ text2: StringUnits, from: Int, 
         }
     }
     wantedEnd = index2
-    guard index2 == wantedLength else {
+    // A trailing mark can be ignored at the limit, but the zero that
+    // StringUnits.at returns there cannot count as a matched unit.
+    guard index2 == wantedLength, index1 <= limit else {
         return false
     }
     var match = true

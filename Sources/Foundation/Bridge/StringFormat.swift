@@ -51,6 +51,13 @@ extension String {
     ) -> String {
         let bytes = Array(format.utf8)
         var result: [UInt8] = []
+        var units: [UInt16] = []
+        // Keep adjacent UTF-16 conversions together until both halves of
+        // a surrogate pair are available.
+        func flushBytes() {
+            units += String(decoding: result, as: UTF8.self).utf16
+            result.removeAll(keepingCapacity: true)
+        }
         var index = 0
         var taken = 0
 
@@ -61,6 +68,19 @@ extension String {
             defer { taken += 1 }
             return taken
         }
+        // n$ can select the conversion's value or either * field.
+        func position(_ cursor: inout Int) -> Int? {
+            var end = cursor
+            while isDigit(end) {
+                end += 1
+            }
+            guard end > cursor, end < bytes.count, bytes[end] == UInt8(ascii: "$"),
+                  let number = Int(String(decoding: bytes[cursor..<end], as: UTF8.self)), number > 0 else {
+                return nil
+            }
+            cursor = end + 1
+            return number - 1
+        }
 
         while index < bytes.count {
             guard bytes[index] == UInt8(ascii: "%") else {
@@ -69,18 +89,7 @@ extension String {
                 continue
             }
             var cursor = index + 1
-            // `n$`: the argument at a position, counted from 1.
-            var position: Int?
-            var digits = cursor
-            var number = 0
-            while isDigit(digits), number < 1_000_000 {
-                number = number * 10 + Int(bytes[digits] - UInt8(ascii: "0"))
-                digits += 1
-            }
-            if digits > cursor, digits < bytes.count, bytes[digits] == UInt8(ascii: "$") {
-                position = number - 1
-                cursor = digits + 1
-            }
+            let valuePosition = position(&cursor)
             // Flags, width and precision, as text; `*` takes each from the arguments.
             var layout: [UInt8] = []
             var negativeDynamicWidth = false
@@ -89,13 +98,13 @@ extension String {
                 cursor += 1
             }
             if cursor < bytes.count, bytes[cursor] == UInt8(ascii: "*") {
-                let width = Int32(truncatingIfNeeded: wordAt(nextPosition(), .integerOrPointer) ?? 0)
+                cursor += 1
+                let width = Int32(truncatingIfNeeded: wordAt(position(&cursor) ?? nextPosition(), .integerOrPointer) ?? 0)
                 negativeDynamicWidth = width < 0
                 if negativeDynamicWidth {
                     layout.append(UInt8(ascii: "-"))
                 }
                 layout.append(contentsOf: String(width.magnitude).utf8)
-                cursor += 1
             } else {
                 while isDigit(cursor) {
                     layout.append(bytes[cursor])
@@ -106,11 +115,11 @@ extension String {
                 cursor += 1
                 if cursor < bytes.count, bytes[cursor] == UInt8(ascii: "*") {
                     // A precision below zero is no precision.
-                    let precision = Int32(truncatingIfNeeded: wordAt(nextPosition(), .integerOrPointer) ?? 0)
+                    cursor += 1
+                    let precision = Int32(truncatingIfNeeded: wordAt(position(&cursor) ?? nextPosition(), .integerOrPointer) ?? 0)
                     if precision >= 0 {
                         layout.append(contentsOf: ".\(precision)".utf8)
                     }
-                    cursor += 1
                 } else {
                     layout.append(UInt8(ascii: "."))
                     while isDigit(cursor) {
@@ -139,21 +148,16 @@ extension String {
                 case _ where "fFeEgGaA".utf8.contains(conversion): kind = .floating
                 default: kind = .integerOrPointer
                 }
-                if let word = wordAt(position ?? nextPosition(), kind) {
+                if let word = wordAt(valuePosition ?? nextPosition(), kind) {
                     switch conversion {
                     case UInt8(ascii: "@"):
                         result.append(contentsOf: describeObject(word).utf8)
                     case UInt8(ascii: "C"):
-                        let unit = UInt16(truncatingIfNeeded: word)
-                        result.append(contentsOf: String(decoding: [unit], as: UTF16.self).utf8)
+                        flushBytes()
+                        units.append(UInt16(truncatingIfNeeded: word))
                     case UInt8(ascii: "S"):
-                        if let units = UnsafePointer<UInt16>(bitPattern: word) {
-                            var count = 0
-                            while units[count] != 0 { count += 1 }
-                            result.append(contentsOf: String(decoding: UnsafeBufferPointer(start: units, count: count), as: UTF16.self).utf8)
-                        } else {
-                            result.append(contentsOf: "(null)".utf8)
-                        }
+                        flushBytes()
+                        appendUTF16String(word, layout: layout, to: &units)
                     default:
                         if let locale, let localized = localizedNumber(
                             conversion, layout: layout, negativeDynamicWidth: negativeDynamicWidth,
@@ -171,7 +175,11 @@ extension String {
             }
             index = cursor
         }
-        return String(decoding: result, as: UTF8.self)
+        if units.isEmpty {
+            return String(decoding: result, as: UTF8.self)
+        }
+        flushBytes()
+        return String(decoding: units, as: UTF16.self)
     }
 
     /// What `%@` prints for the object whose reference is `word`, the word a variable argument

@@ -717,4 +717,24 @@ check(" \t\r\n~\\".lengthOfBytes(using: .nonLossyASCII) == 7, "non-lossy ASCII l
 check("\0\u{1F}\u{7F}\u{FF}".lengthOfBytes(using: .nonLossyASCII) == 16, "non-lossy ASCII octal escapes")
 check("\u{100}\u{1F600}".lengthOfBytes(using: .nonLossyASCII) == 18, "non-lossy ASCII Unicode escapes")
 
+// A search must fit in its range, even when the target ends in NUL.
+let withZero = "ba\0"
+let beforeZero = withZero.startIndex..<withZero.index(before: withZero.endIndex)
+check(withZero.range(of: "a\0", range: beforeZero, locale: english) == nil, "localized match ends outside the search range")
+check(withZero.replacingOccurrences(of: "a\0", with: "x", range: beforeZero) == withZero, "replacement respects the NUL boundary")
+check(withZero.replacingOccurrences(of: "a\0", with: "x") == "bx", "replacement includes an actual NUL")
+check("ß".replacingOccurrences(of: "ss", with: "x", options: .caseInsensitive) == "x", "fold finishes at the end of the range")
+
+// String.md X17: preserve UTF-16 across fields and count the input limit in units.
+let smileUnits = Array("😀".utf16)
+check(String(format: "é%C%C%d", smileUnits[0], smileUnits[1], 7) == "é😀7", "surrogate pair across two Unicode conversions")
+check(String(format: "%C/%C", smileUnits[0], smileUnits[1]) == "\u{FFFD}/\u{FFFD}", "separated surrogate halves")
+let wideFields = (smileUnits + [0x61, 0, 0x62, 0]).withUnsafeBufferPointer { buffer in
+    String(format: "[%4.2S][%-5.6S][%.0S]", buffer.baseAddress!, buffer.baseAddress!, buffer.baseAddress!)
+}
+check(wideFields == "[  😀][😀a  ][]", "UTF-16 precision, padding and termination")
+check(String(format: "[%3$*1$.*2$f]", locale: nil, 7, 2, 3.5) == "[   3.50]", "positional width and precision")
+check(String(format: "[%2$*1$d][%1$d]", arguments: [4, 7]) == "[   7][4]", "reused positional width")
+check(String(format: "[%-05d][%0-5d]", locale: english, 7, 7) == "[7    ][7    ]", "left alignment overrides localized zero padding")
+
 print("checks: \(checks)")

@@ -324,7 +324,9 @@ Each item is followed by the public probes that record it.
   the first CR intact.
 - What `anchored` means for "every occurrence": `replacing_anchored`,
   `replacing_anchored_backwards`.
-- An occurrence cut by the search range, and an empty range: `replacing_range_boundary`.
+- A match must fit entirely inside the range. Searching the first five units of
+  `abcabc` for `abc` replaces only the first occurrence, giving `#abc`. An empty range
+  leaves the receiver unchanged (`replacing_range_boundary`).
 - With `regularExpression`: template references in the replacement, an expression that matches
   the empty string, and a pattern that does not compile: `replacing_regex_template`,
   `replacing_regex_empty_match`, `replacing_regex_invalid_pattern`. The first records
@@ -375,7 +377,8 @@ Each item is followed by the public probes that record it.
   (`range_locale_turkish`, `range_locale_turkish_capital_dot`, E7 and E18).
 - With `caseInsensitive`, a search for U+0131 in `I` finds UTF-16 range `0..<1` for `tr`,
   `trv_TW`, `azb_IR` and `az`, and no match for `tk` or `en_US` (`range_locale_turkic_codes`, E18).
-- A match cut by the search range: `range_search_range_excludes`.
+- In `abcabc`, searching for `abc` in `1..<5` finds neither cut occurrence. Searching
+  for `a` in `3..<3` also gives nil (`range_search_range_excludes`).
 
 `rangeOfCharacter(from:options:range:)`
 - The length of the range for a scalar outside the BMP: `rangeOfCharacter_non_bmp`.
@@ -535,20 +538,25 @@ Normalization
   `transform_to_xml_hex`, `transform_fullwidth_to_halfwidth` and `transform_hiragana_to_katakana`.
 
 Format initializers
-- A width on `%@`: `format_object_width`.
-- `%d` given a 64-bit `Int` whose value needs more than 32 bits: `format_int_as_32_bit`.
-- A percent sign at the very end of the format: `format_trailing_percent`.
-- `format_locale_integer_grouping` records `1234567` with nil locale, `1,234,567` with
-  en_US, and `1.234.567` with de_DE. `format_locale_digits` records `١٢٣ ٤٫٥` with ar_EG.
+- Width 6 on `%@` adds no padding to either two-letter string with or without
+  left alignment (`format_object_width`). A final percent sign disappears
+  (`format_trailing_percent`).
+- `%d` of 0x1_0000_0002 prints 2 (`format_int_as_32_bit`). A positional argument
+  can be reused (`format_positional` records `5 5 6`). Star widths 6 and 4 give
+  `[    42][7   ]` (`format_star_width`).
+- `%d` of 1234567 prints `1234567` with nil, `1,234,567` with en_US and
+  `1.234.567` with de_DE (`format_locale_integer_grouping`). With ar_EG, 123 and
+  4.5 print as `١٢٣ ٤٫٥` (`format_locale_digits`). An NSNumber holding 1234.5
+  prints as `1.234,5` with de_DE and `1234.5` with nil (`format_locale_object_number`).
   `format_locale_decimal_separator` records `1234.50` with en_US_POSIX, `1.234,50` with de_DE,
   and `1 234,50` with fr_FR (U+202F grouping).
 - Localized decimal and scientific conversions use the ICU setup from `__CFStringFormatLocalizedNumber` in Apple's
   [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
-- `format_locale_object_number` records `1.234,5` with de_DE and `1234.5` with nil locale
-  for the same `NSNumber` argument to `%@`.
-- Rounding of halves, and the text of NaN, the infinities, and negative zero:
-  `format_float_rounding`, `format_float_special_values`.
-- A `Float` argument: `format_float_single_precision`.
+- With nil locale, rounding 0.5 through 3.5 in steps of one to zero decimal
+  places gives `0 2 2 4` (`format_float_rounding`). The lowercase forms include
+  `nan inf -inf -0.000000`, the uppercase ones `NAN INF -INF`
+  (`format_float_special_values`). A Float holding 0.1 prints as `0.1000000015`
+  at ten decimal places (`format_float_single_precision`).
 - What the flags, width and precision give together with a locale's separators. Each probe asks
   `de_DE` and `fr_FR`. `+` and space on either sign: `format_locale_sign_flags`; negative values
   without a flag: `format_locale_negative_values`; whether a width counts the grouping
@@ -569,7 +577,9 @@ Format initializers
 - Whether `%u` and the length modifiers group, and whether `h` and `hh` still truncate:
   `format_locale_unsigned`, `format_locale_length_modifiers`; `%x`, `%X`, `%o`, `%c` and `%C`
   under a locale: `format_locale_hex_octal_character`.
-- `%s` with a width and a precision: `format_c_string`.
+- `%s` of `bytes` with width 8 adds three spaces on the requested side and
+  precision 2 gives `by` (`format_c_string`). Two `%C` fields for U+3042 and
+  U+00E9 give `あé` (`format_characters`).
 - The decimal and grouping separators of Swiss French with Latin digits
   (`fr_CH@numbers=latn`), recorded with their scalar values:
   `format_locale_swiss_french_separators`.
@@ -1032,6 +1042,16 @@ assumes least, and the probe that would settle it:
   fold buffers were last empty, as `CFStringCompareWithOptionsAndLocale` in
   `CFString.c` does before X5's backward extension. Check `côté` against `cote` in
   both directions and `fîle2` against `file10` with and without `numeric` in `en_US`.
+- X17. Following the format parser and `__CFStringAppendFormatCore` in
+  swift-corelibs-foundation's `Sources/CoreFoundation/CFString.c` at
+  swift-6.4.3-RELEASE, Nashi assembles UTF-16 fields before decoding them.
+  Precision on `%S` limits the units read up to the first zero, and width counts
+  units. A star can name its argument by position. Left alignment cancels the
+  zero flag even with a locale. Check `%C%C` with D83D DE00, `[%4.2S]` with
+  D83D DE00 0061 0000, `%3$*1$.*2$f` with 7, 2 and 3.5, and `%-05d` with 7 in en_US.
+- X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
+  unit. Check localized search and replacement of `a\0` in `ba\0` both over
+  the whole receiver and over just the first two UTF-16 units.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 

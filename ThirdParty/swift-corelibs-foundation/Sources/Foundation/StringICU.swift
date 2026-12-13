@@ -405,14 +405,15 @@ enum ICU {
         } else if current.first == plus {
             apply(Array(current.dropFirst()))
         }
-        var padZero = flags.contains(UInt8(ascii: "0"))
+        let left = flags.contains(UInt8(ascii: "-"))
+        var padZero = !left && flags.contains(UInt8(ascii: "0"))
         let integerPrecision = isInteger && precision != nil
         let formatWidth = integerPrecision ? digits : width
         swift_unum_setAttribute(formatter, UNUM_FORMAT_WIDTH, formatWidth)
         if integerPrecision {
             padZero = true
         }
-        let position = flags.contains(UInt8(ascii: "-")) ? UNUM_PAD_AFTER_SUFFIX : padZero ? UNUM_PAD_AFTER_PREFIX : UNUM_PAD_BEFORE_PREFIX
+        let position = left ? UNUM_PAD_AFTER_SUFFIX : padZero ? UNUM_PAD_AFTER_PREFIX : UNUM_PAD_BEFORE_PREFIX
         if padZero && formatWidth > 0 && position != UNUM_PAD_BEFORE_PREFIX && isInteger {
             swift_unum_setAttribute(formatter, UNUM_MIN_INTEGER_DIGITS, formatWidth)
         }
