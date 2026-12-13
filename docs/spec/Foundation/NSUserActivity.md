@@ -365,7 +365,8 @@ observed.
 ## Oracle answers
 
 - U-C1–C4: The tested nonempty strings are preserved (`c1_type_*`). An unlisted
-  type can become current (`c2_become_current_unlisted`). Equality is identity-based.
+  type can become current (`c2_become_current_unlisted`). The oracle app has no
+  `NSUserActivityTypes` entry (`c3_info_types_absent`). Equality is identity-based.
   Self hashes stably and the tested same-type pair has distinct hashes (`c4_equality_*`).
   See "Ended the process" for the empty type and deprecated initializer.
 - U-D0–D1: User info and keywords start empty, every other optional starts nil,
@@ -475,9 +476,9 @@ observed.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - The deprecated `init()` in an app whose `NSUserActivityTypes` holds two distinct types
   (expected from [Init0]: `activityType` reads the first), and `init(activityType: "")` in that
-  app. The key is read from the running app's `Info.plist`; the oracle's probe app has none, and
-  a probe has no public API to add one. Settled only by an oracle host app that lists the two
-  types, which is a change of the harness, not of a probe. With the key absent, the answer is
+  app. The key is read from the running app's `Info.plist`, where `c3_info_types_absent`
+  records it missing. A probe has no public API to add the key. Settling those cases requires the
+  harness to use an oracle host app that lists the two types. With the key absent, the answer is
   under "Ended the process"; a further probe of that call would get no golden either.
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
