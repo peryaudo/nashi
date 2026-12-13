@@ -613,6 +613,15 @@ A fresh `make conform FILTER=Foundation/KVC` run through `harness/long-run`
 exited `killed` after invoking `tools/conform --filter Foundation/KVC`.
 It printed no probe results.
 
+### Same-size struct boxes on a CGPoint setter
+
+S8 leaves open what a CGPoint setter does with an NSValue whose encoding differs but whose
+byte count matches. `s8_range_value_to_point` passes an NSRange box whose two words are the
+bit patterns of 1.5 and 2.5. `s8_size_value_to_point` passes a box with the CGSize encoding
+holding (1.5, −2). The property starts at (7, 9), so a byte copy, a numeric conversion, a
+zeroed value and an ignored assignment give different records. Neither probe has a golden
+yet. Nashi traps on this fallback path.
+
 ## Not probed
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
@@ -624,9 +633,6 @@ It printed no probe results.
 - T4. Assign an NSString to Objective-C unsigned int and unsigned long long setters.
   Nashi refuses these conversions based on their matching selectors (`unsignedIntValue`
   and `unsignedLongLongValue`).
-- S8. Assign an `NSValue(range:)` or an NSValue boxed with the CGSize encoding
-  to a CGPoint setter. These same-size assignments would establish how the
-  simulator handles mismatched encodings. Nashi traps on this fallback path.
 - O11. Check `@avg.self` on positive and negative inputs around the decimal division
   underflow boundary, with one member and with multiple members.
 - G12 with `superclass`; bulk accessors alone; identity of proxies across mutations.
