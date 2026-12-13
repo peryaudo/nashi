@@ -1263,25 +1263,47 @@ Bounds, mark runs and dotted I ordering
   platform comparator (`StringProtocol+Stub.swift`). Nashi resumes collation
   within the bounded UTF-16 input as described in X16.
 
-Open mixed sets, starter mark runs, adjacent marks and width folding
-- Does membership of the split lower pair change when the set holds several supplementary
-  scalars or an unrelated BMP scalar, with the upper bound inside a BMP-starting grapheme?
-  `rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end` compares the pair alone
-  with two pairs from one plane or two and with an added BMP scalar that is absent or only
-  after the bound, each with its inverse, in both directions, with and without anchoring.
-- Do lossy Shift JIS and Japanese EUC collapse voicing marks alike after an unencodable BMP
-  starter or a BMP starter that follows a supplementary scalar?
-  `data_japanese_lossy_starter_mark_collapse` converts runs of 0, 1, 2 and 4 marks, strictly
-  and lossily, from a `String`, a slice starting at the starter and a slice also holding
-  what precedes it, with an encodable starter as the control.
-- Do bounded `range(of:)` and regex replacement agree on `\b` and `\B` next to U+0301 or
-  U+200D? `range_regex_replacing_word_boundary_combining_adjacent` puts the scalar just
-  outside and just inside each bound, with nil and `en_US` locales, with and without anchoring.
-- How are dotted I and expansions ordered after equal-value digit runs under `numeric` and
-  `widthInsensitive`? `compare_locale_numeric_width_dotted_fold_slices` compares bounded
-  slices under `tr_TR` and `en_US`, with swapped operands, with and without
-  `forcedOrdering` and `diacriticInsensitive`; some pairs hold a second digit run after the
-  letters, so that a wrong resume position changes the result.
+Mixed sets, starter mark runs, adjacent marks and width folding
+
+- In `rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end`, the set
+  containing the initial supplementary scalar matches it at UTF-16 offsets
+  2..<4 in either direction without anchoring, even with other supplementary
+  scalars in either tested plane. Adding a BMP member outside the search
+  range removes the match. The inverse of that mixed set matches 2..<4
+  going forward, including with anchoring, and the last BMP scalar in the
+  range going backward. Both grapheme endings in the probe give this result.
+- In `data_japanese_lossy_starter_mark_collapse`, Shift JIS and Japanese EUC
+  record the same rules for String and the tested slices. Lossy conversion
+  emits one replacement for the ASCII starter and its voicing mark run,
+  and two for an unencodable Thai letter or snowman and its run. A preceding
+  supplementary scalar adds two replacements when included in the receiver.
+  Katakana KA followed by a combining voiced mark encodes as voiced GA.
+  The tested run beginning with that mark and continuing with a semivoiced
+  mark gives nil even in lossy mode. The tested run beginning with an
+  uncomposable semivoiced mark gives one replacement for the kana and run
+  in lossy mode. Strict conversion gives nil in the samples with an
+  uncomposable pair, a trailing mark after a composed pair, or a
+  supplementary prefix.
+- In `range_regex_replacing_word_boundary_combining_adjacent`, U+0301 and
+  U+200D give the same sampled results. When the lower bound excludes the
+  scalar, search and replacement both find a word boundary at the start
+  of the range. When it includes the scalar, unanchored nil-locale search
+  finds a non-boundary before the letters. Explicit en_US search and
+  both labeled replacements find a boundary there. Anchoring requires
+  a match to start at the lower bound. With the scalar just beyond the
+  upper bound, nil-locale search gives nil for both boundary patterns
+  after the letters. Explicit-locale search and replacement find a boundary
+  there.
+- In `compare_locale_numeric_width_dotted_fold_slices`, the sampled equal-value
+  digit runs allow comparison to continue to dotted I or the following
+  expansion. With case, width and numeric options, İ after that run compares
+  equal to plain i in tr_TR and sorts after it in en_US. Adding
+  diacritic insensitivity makes them equal in both locales, while forced
+  ordering puts dotted I after plain i with or without that option. The
+  sampled sharp S expansion compares equal to its full-width spelling when the rest is
+  equal. The sampled ligature compares equal to its expansion in en_US and
+  sorts before it in tr_TR. The en_US sample with a larger second digit run
+  orders by that run even when the first runs compare equal.
 
 ## Ended the process
 
@@ -1412,6 +1434,10 @@ changes, `make conform FILTER=Foundation/String` exited 0 and reported
 With the extended grapheme bounds and Japanese EUC voicing changes,
 `make conform FILTER=Foundation/String` exited 0 and reported
 **1049/1049 PASS** on the Nashi target.
+
+With the Japanese starter and voicing conversion change and all four new
+combination goldens, `make conform FILTER=Foundation/String` exited 0 and
+reported **1053/1053 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
@@ -1823,6 +1849,14 @@ assumes least, and the probe that would settle it:
   in [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
   The jamo rule starts with a leading consonant. The separate rule that joins a
   composable character of class zero requires a non-base character.
+- Japanese voicing follow-up. For Shift JIS and Japanese EUC, check an
+  encodable hiragana base with a composable voiced mark and a second
+  identical or semivoiced mark. Also check several voicing marks immediately
+  after a supplementary scalar, including a slice that begins at the first
+  mark. Nashi attempts canonical composition of the base and first mark,
+  rejects extra voicing marks after a successful composition, and emits one
+  replacement for a run after an unencodable base in addition to the
+  replacements for its UTF-16 units.
 - E6 and E19 follow-up. The ISO Latin 1 run under “Ended the process”
   did not establish which combining sequences convert successfully. Check
   `e\u{301}` and `q\u{323}` separately and compare with Windows Latin 1 and

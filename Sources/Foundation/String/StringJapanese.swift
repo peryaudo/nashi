@@ -85,11 +85,24 @@ struct JapaneseTable {
             }
         }
         while let unit = remaining.popFirst() {
-            if lossy, !isHighSurrogate(UInt32(unit)), !isLowSurrogate(UInt32(unit)),
-               let next = remaining.first, voicingMarks.contains(next) {
-                // String.md: a BMP base and its combining voicing marks use one replacement byte.
-                remaining = remaining.drop(while: voicingMarks.contains)
-                bytes.append(0x3F)
+            if let mark = remaining.first, voicingMarks.contains(mark), !voicingMarks.contains(unit) {
+                remaining.removeFirst()
+                let afterMarks = remaining.drop(while: voicingMarks.contains)
+                let baseBytes = written[unit]
+                // String.md: a canonical pair can encode, but trailing voicing marks
+                // cause that conversion to fail. An unencodable base has its own replacement.
+                if let composed = ICU.composed(UInt32(unit), UInt32(mark)),
+                   let composedUnit = UInt16(exactly: composed), let composedBytes = written[composedUnit] {
+                    guard afterMarks.startIndex == remaining.startIndex else { return nil }
+                    bytes += composedBytes
+                } else {
+                    guard lossy else { return nil }
+                    if baseBytes == nil {
+                        bytes.append(0x3F)
+                    }
+                    bytes.append(0x3F)
+                }
+                remaining = afterMarks
             } else if let unitBytes = written[unit] {
                 bytes += unitBytes
             } else if lossy {
