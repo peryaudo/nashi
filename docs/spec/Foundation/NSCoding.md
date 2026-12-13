@@ -1586,6 +1586,11 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
+The largest multiplicity a read accepts is still unknown: the probes at 2^31 to 2^40
+timed out and were discarded. The bounded `y19_g_counted_1e6` and `y19_g_counted_2p24`
+(and a holdout probe at another value) record whether a multiplicity of that size
+decodes and what `count(for:)` returns; none is awaiting a golden yet.
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those above.
@@ -1676,6 +1681,10 @@ inputs; the probes named take the place of the one that ended.
   writes in `y15_string_archive` and `y15_error_archive` used a nonsecure
   writer. These comparisons do not isolate a new coder precondition or give
   a result for either class mapping on read.
+- Y15 (replacement). `y15_h_string_subclass_secure` and `y15_h_error_subclass_secure`
+  repeat the two discarded round trips with the subclass coding spelled out
+  (an `NSString` subclass that encodes and decodes its own key, an `NSError`
+  subclass that declares `supportsSecureCoding`). Their results are not yet recorded.
 - Y18(d). The combined `encode(with:)` and `init(coder:)` runs for `NSSet`, `NSMutableSet`
   and `NSCountedSet` with an unkeyed recording coder ended the oracle process
   (`y18_set_unkeyed`, `y18_mutable_set_unkeyed` and `y18_counted_set_unkeyed`,
