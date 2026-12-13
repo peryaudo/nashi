@@ -39,10 +39,11 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from stat import S_ISREG
 
 sys.dont_write_bytecode = True
 
-from flow_common import parse_json
+from flow_common import RESUMABLE_GIT_OPERATIONS, parse_json
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS = os.path.join(ROOT, ".claude", "agents")
@@ -53,7 +54,7 @@ LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overlo
 LIMIT_WAIT_S = int(os.environ.get("NASHI_LIMIT_WAIT_S", "600"))
 LIMIT_TRIES = int(os.environ.get("NASHI_LIMIT_TRIES", "72"))  # twelve hours of ten-minute waits
 STEP_CAP_S = 6 * 3600
-DESCENDANT_GRACE_S = 2
+MAX_CONTINUATIONS = 3
 # What a sandboxed Codex session writes besides the root checkout: git's own directory (the
 # worktrees commit into it) and the caches of the build.
 CODEX_WRITABLE = [os.path.join(ROOT, ".git"), os.path.expanduser("~/.cache")]
@@ -138,21 +139,29 @@ def claude_command(role, front, schema):
     return command
 
 
-def codex_command(role, front, schema_file, answer_file):
+def codex_command(role, front, schema_file, answer_file, session=None):
     hook = 'hooks.PreToolUse=[{matcher="*",hooks=[{type="command",command=%s,timeout=60}]}]' % json.dumps(
         "python3 " + json.dumps(CODEX_HOOK))
-    command = ["codex", "exec", "-m", front["model"], "-C", ROOT, "--json", "-o", answer_file,
-               "--dangerously-bypass-hook-trust", "-c", hook]
-    if codex_sandbox():
-        command += ["-s", "workspace-write", "-c", "sandbox_workspace_write.network_access=true"]
+    command = ["codex", "exec", "-C", ROOT]
+    sandbox = codex_sandbox()
+    if sandbox:
+        command += ["-s", "workspace-write"]
         for writable in CODEX_WRITABLE:
             command += ["--add-dir", writable]
+    if session:
+        command += ["resume"]
+    command += ["-m", front["model"], "--json", "-o", answer_file,
+                "--dangerously-bypass-hook-trust", "-c", hook]
+    if sandbox:
+        command += ["-c", "sandbox_workspace_write.network_access=true"]
     else:
         command += ["--dangerously-bypass-approvals-and-sandbox"]
     if front.get("effort"):
         command += ["-c", "model_reasoning_effort=%s" % json.dumps(front["effort"])]
     if schema_file:
         command += ["--output-schema", schema_file]
+    if session:
+        command += ["--", session, "-"]
     return command
 
 
@@ -184,13 +193,19 @@ class SessionStopped(Exception):
     pass
 
 
-def run_session(command, task, role, cleanup):
+class ContinuationFailed(Exception):
+    pass
+
+
+def run_session(command, task, role, cleanup, deadline):
     # Adopt even descendants that create their own process group (e.g. tool runners).
     PR_SET_CHILD_SUBREAPER = 36
     if ctypes.CDLL(None, use_errno=True).prctl(PR_SET_CHILD_SUBREAPER, 1, 0, 0, 0) == -1:
         error = ctypes.get_errno()
         raise OSError(error, os.strerror(error))
 
+    if time.monotonic() >= deadline:
+        raise subprocess.TimeoutExpired(command, STEP_CAP_S)
     stopped = False
 
     def stop(signum, frame):
@@ -202,13 +217,12 @@ def run_session(command, task, role, cleanup):
     try:
         # Inherited output pipes would keep communicate() waiting after the leader exits.
         with (tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stdin,
-              tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stdout,
-              tempfile.TemporaryFile(mode="w+", encoding="utf-8") as stderr):
+              tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stdout,
+              tempfile.TemporaryFile(mode="w+", encoding="utf-8", errors="replace") as stderr):
             stdin.write(task)
             stdin.seek(0)
             child = subprocess.Popen(command, stdin=stdin, stdout=stdout, stderr=stderr,
                                      cwd=ROOT, env=child_env(role), start_new_session=True)
-            deadline = time.monotonic() + STEP_CAP_S
             try:
                 while child.poll() is None and not stopped:
                     remaining = deadline - time.monotonic()
@@ -220,40 +234,51 @@ def run_session(command, task, role, cleanup):
                     child.kill()
                     child.wait()
                     cleanup["terminated_session"] = True
-                reap_session(cleanup, lambda: stopped or time.monotonic() >= deadline)
+                results, waited = reap_session(cleanup, deadline, lambda: stopped)
+                if waited is not None:
+                    cleanup.setdefault("descendant_waits", []).append(waited)
             if stopped:
                 raise SessionStopped
+            if cleanup.get("terminated_descendants"):
+                raise subprocess.TimeoutExpired(command, STEP_CAP_S)
             stdout.seek(0)
             stderr.seek(0)
-            return subprocess.CompletedProcess(command, child.returncode,
-                                               stdout.read(), stderr.read())
+            done = subprocess.CompletedProcess(command, child.returncode, stdout.read(), stderr.read())
+            return done, results, waited
     finally:
         for sig, handler in previous.items():
             signal.signal(sig, handler)
 
 
-def reap_session(cleanup, stopping):
-    deadline = time.monotonic() + DESCENDANT_GRACE_S
+def reap_session(cleanup, deadline, stopped):
     children = Path("/proc/thread-self/children")
+    started = None
+    results = []
     while True:
         try:
-            pid, _ = os.waitpid(-1, os.WNOHANG)
+            pid, status = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
-            return
+            return results, None if started is None else round(time.monotonic() - started, 3)
         if pid:
+            results.append(os.waitstatus_to_exitcode(status))
             continue
-        if stopping() or time.monotonic() >= deadline:
+        now = time.monotonic()
+        if started is None:
+            started = now
+        if stopped() or now >= deadline:
             # Unreaped children retain their PIDs. Killing a parent may adopt another
             # generation, so repeat until waitpid confirms there are no children.
             for pid in map(int, children.read_text().split()):
                 os.kill(pid, signal.SIGKILL)
                 cleanup["terminated_descendants"] = True
-        time.sleep(0.05)
+        time.sleep(min(0.05, max(0.001, deadline - now)))
 
 
-def run_claude(role, front, schema, task, cleanup):
+def run_claude(role, front, schema, task, cleanup, deadline):
     """(answer or None, reason, record) of one try."""
-    done = run_session(claude_command(role, front, schema), task, role, cleanup)
+    done, _, waited = run_session(claude_command(role, front, schema), task, role, cleanup, deadline)
+    if waited is not None:
+        raise ContinuationFailed("a command was still running when Claude answered and the session cannot be continued")
     try:
         out = parse_json(done.stdout.strip().splitlines()[-1])
         if not isinstance(out, dict):
@@ -274,46 +299,140 @@ def run_claude(role, front, schema, task, cleanup):
     return out.get("result"), "", record
 
 
-def run_codex(role, front, body, schema, task, cleanup):
+def item_worktree():
+    item = os.environ.get("NASHI_ITEM")
+    if not item:
+        return None
+    slug = item.replace("/", "_")
+    if slug in (".", ".."):
+        raise ContinuationFailed("invalid item worktree name")
+    path = Path(ROOT, ".worktrees", slug)
+    try:
+        metadata = (path / ".git").lstat()
+    except FileNotFoundError as error:
+        raise ContinuationFailed(f"missing item worktree: {path}") from error
+    if path.is_symlink() or not S_ISREG(metadata.st_mode):
+        raise ContinuationFailed(f"invalid item worktree: {path}")
+    return path
+
+
+def worktree_git(path, deadline, *args):
+    remaining = deadline - time.monotonic()
+    if remaining <= 0:
+        raise subprocess.TimeoutExpired(args, STEP_CAP_S)
+    done = subprocess.run(["git", "-C", path, *args], capture_output=True, text=True,
+                          errors="replace", timeout=remaining)
+    if done.returncode:
+        raise ContinuationFailed(f"git {' '.join(args)} failed in the item worktree: {done.stderr.strip()[-400:]}")
+    return done.stdout.rstrip("\n")
+
+
+def git_operation(path, deadline):
+    git_dir = Path(worktree_git(path, deadline, "rev-parse", "--absolute-git-dir"))
+    for marker, operation in RESUMABLE_GIT_OPERATIONS.items():
+        try:
+            (git_dir / marker).lstat()
+        except FileNotFoundError:
+            continue
+        return operation
+    return None
+
+
+def worktree_state(path, operation, deadline):
+    if path is None:
+        return "No item worktree was specified."
+    head = worktree_git(path, deadline, "rev-parse", "--short", "HEAD")
+    # Report only paths the worker is allowed to see.
+    status = worktree_git(path, deadline, "--no-optional-locks", "status", "--short", "--branch", "--no-renames",
+                          "--", ":(exclude)conformance/holdout", ":(exclude)conformance/goldens/_holdout",
+                          ":(exclude)oracle/queue")
+    detail = f"A {operation} is in progress.\n" if operation else ""
+    return f"Item worktree {path} at {head}:\n{detail}{status[-4000:]}"
+
+
+def codex_answer(done, answer_file, schema):
+    record, errors, diagnostic = {}, [], ""
+    for line in done.stdout.splitlines():
+        try:
+            event = json.loads(line)
+        except (ValueError, RecursionError):
+            diagnostic = line
+            continue
+        if not isinstance(event, dict):
+            continue
+        if event.get("type") == "thread.started":
+            record["session"] = event.get("thread_id")
+        if event.get("type") == "turn.completed" and isinstance(event.get("usage"), dict):
+            record["usage"] = event["usage"]
+        if event.get("type") in ("error", "turn.failed"):
+            errors.append(json.dumps(event)[-400:])
+    try:
+        with open(answer_file) as f:
+            text = f.read()
+    except OSError:
+        text = ""
+    if done.returncode != 0 or errors or not text.strip():
+        detail = " ".join(errors) or done.stderr.strip()[-400:]
+        if detail:
+            return None, "exit %d: %s" % (done.returncode, detail), record
+        return unreadable("exit %d without an answer" % done.returncode, diagnostic, record)
+    if schema is not None:
+        try:
+            return parse_json(text), "", record
+        except (ValueError, RecursionError):
+            return unreadable("the answer is not of the schema", text, record)
+    return text, "", record
+
+
+def run_codex(role, front, body, schema, task, cleanup, deadline):
     with tempfile.TemporaryDirectory(prefix="nashi-agent-") as tmp:
-        answer_file, schema_file = os.path.join(tmp, "answer"), None
+        schema_file = None
         if schema is not None:
             schema_file = os.path.join(tmp, "schema.json")
             with open(schema_file, "w") as f:
                 json.dump(strict(schema), f)
-        done = run_session(codex_command(role, front, schema_file, answer_file),
-                           codex_task(role, body, task), role, cleanup)
-        record, errors, diagnostic = {}, [], ""
-        for line in done.stdout.splitlines():
-            try:
-                event = json.loads(line)
-            except (ValueError, RecursionError):
-                diagnostic = line
-                continue
-            if not isinstance(event, dict):
-                continue
-            if event.get("type") == "thread.started":
-                record["session"] = event.get("thread_id")
-            if event.get("type") == "turn.completed" and isinstance(event.get("usage"), dict):
-                record["usage"] = event["usage"]
-            if event.get("type") in ("error", "turn.failed"):
-                errors.append(json.dumps(event)[-400:])
-        try:
-            with open(answer_file) as f:
-                text = f.read()
-        except OSError:
-            text = ""
-        if done.returncode != 0 or errors or not text.strip():
-            detail = " ".join(errors) or done.stderr.strip()[-400:]
-            if detail:
-                return None, "exit %d: %s" % (done.returncode, detail), record
-            return unreadable("exit %d without an answer" % done.returncode, diagnostic, record)
-        if schema is not None:
-            try:
-                return parse_json(text), "", record
-            except (ValueError, RecursionError):
-                return unreadable("the answer is not of the schema", text, record)
-        return text, "", record
+        session = None
+        conflict_continued = False
+        continuations = []
+        prompt = codex_task(role, body, task)
+        for turn in range(MAX_CONTINUATIONS + 1):
+            answer_file = os.path.join(tmp, f"answer-{turn}")
+            command = codex_command(role, front, schema_file, answer_file, session)
+            done, results, waited = run_session(command, prompt, role, cleanup, deadline)
+            answer, reason, record = codex_answer(done, answer_file, schema)
+            if session:
+                if record.get("session", session) != session:
+                    raise ContinuationFailed("Codex resumed a different session")
+                if answer is None:
+                    raise ContinuationFailed(f"Codex continuation gave no answer: {reason or 'missing or null answer'}")
+            else:
+                session = record.get("session")
+                if session:
+                    cleanup["session"] = session
+
+            path = item_worktree() if answer is not None or waited is not None else None
+            operation = git_operation(path, deadline) if path else None
+            if waited is not None:
+                cause = "running command"
+                result = ", ".join(f"exit {code}" if code >= 0 else f"signal {-code}" for code in results)
+                prompt = ("A command was still running when you answered. It has now ended. "
+                          f"Reaped process results: {result}.")
+                if operation:
+                    prompt += f" Complete or abort the {operation}."
+            elif operation and not conflict_continued:
+                cause = f"{operation} in progress"
+                conflict_continued = True
+                prompt = f"Your answer left a {operation} in progress. Complete or abort it."
+            else:
+                return answer, reason, record
+
+            if turn == MAX_CONTINUATIONS:
+                raise ContinuationFailed(f"Codex reached the limit of {MAX_CONTINUATIONS} continuations ({cause})")
+            if not isinstance(session, str) or not session.strip():
+                raise ContinuationFailed(f"Codex cannot continue after {cause} without a recorded session id")
+            prompt += f"\n{worktree_state(path, operation, deadline)}\nFinish the task and give your final answer."
+            continuations.append(dict(session=session, reason=cause, seconds_waited=waited or 0))
+            cleanup["continuations"] = continuations
 
 
 def note(role, front, record, seconds, ok):
@@ -360,18 +479,24 @@ def main():
     reason = "not run"
     for attempt in range(1, LIMIT_TRIES + 1):
         started = time.time()
+        deadline = time.monotonic() + STEP_CAP_S
         cleanup = {}
         try:
             if harness == "claude":
-                answer, reason, record = run_claude(role, front, schema, task, cleanup)
+                answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline)
             else:
-                answer, reason, record = run_codex(role, front, body, schema, task, cleanup)
+                answer, reason, record = run_codex(role, front, body, schema, task, cleanup, deadline)
         except SessionStopped:
             note(role, front, cleanup, time.time() - started, False)
             print("agent-run: the session was stopped by a signal", file=sys.stderr)
             return 143
+        except ContinuationFailed as error:
+            reason = str(error)
+            note(role, front, cleanup, time.time() - started, False)
+            break
         except subprocess.TimeoutExpired:
-            answer, reason, record = None, "the session ran past %d hours and was stopped" % (STEP_CAP_S // 3600), {}
+            subject = "a descendant process" if cleanup.get("terminated_descendants") else "the session"
+            answer, reason, record = None, f"{subject} ran past the {STEP_CAP_S:g}-second step cap", {}
         except OSError as error:
             answer, reason, record = None, "the %s session could not be run (%s)" % (harness, error), {}
         if answer is None and not reason:
@@ -380,7 +505,7 @@ def main():
         if answer is not None:
             print(json.dumps(answer))
             return 0
-        if not LIMIT.search(reason):
+        if cleanup.get("continuations") or not LIMIT.search(reason):
             break
         sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
         time.sleep(LIMIT_WAIT_S)

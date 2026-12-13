@@ -20,7 +20,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 sys.dont_write_bytecode = True
-from flow_common import compact, parse_json, utf16_tail
+from flow_common import RESUMABLE_GIT_OPERATIONS, compact, parse_json, utf16_tail
 from holdout_names import HoldoutNames
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -108,11 +108,7 @@ class Driver:
                 raise Stuck(f"git {' '.join(args)} failed in the item worktree: {why}")
             return ran.stdout.decode(errors="surrogateescape")
 
-        operations = {
-            "rebase-merge": "rebase", "rebase-apply": "rebase", "MERGE_HEAD": "merge",
-            "CHERRY_PICK_HEAD": "cherry-pick", "REVERT_HEAD": "revert", "BISECT_START": "bisect",
-            "sequencer": "sequenced cherry-pick or revert", "index.lock": "index.lock",
-        }
+        operations = {**RESUMABLE_GIT_OPERATIONS, "BISECT_START": "bisect", "index.lock": "index.lock"}
         for marker, operation in operations.items():
             path = Path(git("rev-parse", "--path-format=absolute", "--git-path", marker).removesuffix("\n"))
             try:

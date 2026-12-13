@@ -567,7 +567,7 @@ import json, os, subprocess, sys
 from pathlib import Path
 if os.environ["NASHI_ROLE"] == "implementer":
     child = subprocess.Popen([sys.executable, "-c",
-        "import pathlib, time; time.sleep(10); pathlib.Path({str(worktree / probe)!r}).write_text('late')"],
+        "import pathlib, time; time.sleep(1); pathlib.Path({str(worktree / probe)!r}).write_text('late')"],
         start_new_session=True)
     Path(".git/writer-pid").write_text(str(child.pid))
     answer = {{"summary": "done"}}
@@ -580,13 +580,16 @@ print(json.dumps({{"structured_output": answer}}))
         git(root, "commit", "-qm", "install real runner and stand-in session")
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
             result = self.flow("fix", ARGS, timeout=15)
-        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "the implementer changed paths it may not change: " + probe))
         pid = (root / ".git/writer-pid").read_text()
         self.assertFalse(Path("/proc", pid).exists(), pid)
         steps = [json.loads(line) for line in
                  (root / "harness/state/runs/Foundation_Demo/steps.jsonl").read_text().splitlines()]
-        self.assertEqual([(step["role"], step.get("terminated_descendants")) for step in steps],
-                         [("implementer", True), ("reviewer", None)])
+        self.assertEqual([(step["role"], step["ok"]) for step in steps], [("implementer", False)])
+        self.assertGreater(steps[0]["descendant_waits"][0], 0)
+        self.assertNotIn("terminated_descendants", steps[0])
+        self.assertEqual((worktree / probe).read_text(), "late")
         self.assertEqual(git(self.root, "show", "main:" + probe), "// probe\n")
 
     def test_flow_reports_interrupted_rebase_before_comparing_golden_blobs(self):
@@ -605,12 +608,32 @@ print(json.dumps({{"structured_output": answer}}))
         git(wt, "commit", "-qm", "branch golden", "--", golden)
         write(root / other, "main\n")
         git(root, "commit", "-qm", "main conflict", "--", other)
-        write(root / "harness/agent-run", f"""#!/bin/sh
-git -C '{wt}' rebase main >&2
-[ "$?" -eq 1 ] || exit 3
-echo '{{"summary":"rebase paused"}}'
+        shutil.copy2(Path(HARNESS, "agent-run"), root / "harness/agent-run")
+        write(root / "CLAUDE.md", "rules\n")
+        write(root / ".claude/agents/nashi-implementer.md", "---\nmodel: demo\nharness: codex\n---\nWork.\n")
+        write(root / "codex", f"""#!/usr/bin/env python3
+import json, subprocess, sys
+from pathlib import Path
+
+session = "09b6ddfe-e753-4100-834a-54f7dc994582"
+prompt = sys.stdin.read()
+if "resume" in sys.argv:
+    assert sys.argv[-3:] == ["--", session, "-"]
+    assert "Complete or abort it" in prompt
+    assert "UU Sources/conflict.txt" in prompt
+else:
+    result = subprocess.run(["git", "-C", {str(wt)!r}, "rebase", "main"], capture_output=True)
+    assert result.returncode == 1, result.stderr
+print(json.dumps({{"type": "thread.started", "thread_id": session}}))
+Path(sys.argv[sys.argv.index("-o") + 1]).write_text('{{"summary":"rebase paused"}}')
 """, 0o755)
-        result = self.flow("fix", ARGS)
+        with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
+            result = self.flow("fix", ARGS)
+        step = json.loads((root / "harness/state/runs/Foundation_Demo/steps.jsonl").read_text())
+        self.assertEqual(step["continuations"], [
+            {"session": step["session"], "reason": "rebase in progress", "seconds_waited": 0}
+        ])
+        self.assertIs(step["ok"], True)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "the item worktree has a rebase in progress"))
         self.assertEqual(git(wt, "show", "HEAD:" + golden), "base\n")
@@ -3260,7 +3283,9 @@ echo '{"result":"reviewed"}'
         step = json.loads(Path(self.root, "steps.jsonl").read_bytes())
         self.assertEqual((step["role"], step["item"], step["ok"]), ("reviewer", None, True))
 
-    def test_both_harnesses_reap_children_that_outlive_the_answer(self):
+    def test_both_harnesses_fail_and_reap_children_at_the_step_cap(self):
+        runner = Path(self.root, "harness/agent-run")
+        runner.write_text(runner.read_text().replace("STEP_CAP_S = 6 * 3600", "STEP_CAP_S = 1"))
         for program, role in (("claude", "reviewer"), ("codex", "implementer")):
             with self.subTest(program=program):
                 root = Path(self.root)
@@ -3280,11 +3305,161 @@ else:
     print(json.dumps({"result": "done"}))
 """, 0o755)
                 ran = self.run_it(role, stdin="Work.", env={"PATH": self.root + os.pathsep + os.environ["PATH"]})
-                self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, "done"), ran.stderr)
+                self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
+                self.assertIn("a descendant process ran past the 1-second step cap", ran.stderr)
                 for pid in json.loads((root / "child-pids").read_text()):
                     self.assertFalse(Path("/proc", str(pid)).exists(), pid)
                 step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])
                 self.assertIs(step["terminated_descendants"], True)
+                self.assertIs(step["ok"], False)
+
+    def codex_turns(self, script, *, item=None, **settings):
+        root = Path(self.root)
+        write(root / "codex", """#!/usr/bin/env python3
+import json, os, subprocess, sys, time
+from pathlib import Path
+
+session = "09b6ddfe-e753-4100-834a-54f7dc994582"
+prompt = sys.stdin.read()
+log = Path("turns.jsonl")
+turn = len(log.read_text().splitlines()) if log.exists() else 0
+with log.open("a") as stream:
+    print(json.dumps({"prompt": prompt, "argv": sys.argv[1:]}), file=stream)
+if turn:
+    assert sys.argv[-3:] == ["--", session, "-"]
+    assert "resume" in sys.argv
+    assert "--dangerously-bypass-hook-trust" in sys.argv
+    assert "-s" in sys.argv and "--add-dir" in sys.argv
+    assert "--output-schema" in sys.argv
+print(json.dumps({"type": "thread.started", "thread_id": session}))
+answer = Path(sys.argv[sys.argv.index("-o") + 1])
+""" + script + r"""
+answer.write_text(json.dumps({"summary": f"answer from turn {turn}"}))
+""", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], **settings}
+        if item:
+            env["NASHI_ITEM"] = item
+        ran = self.run_it("implementer", "--schema", '{"type":"object"}', stdin="Work.", env=env)
+        turns = [json.loads(line) for line in (root / "turns.jsonl").read_text().splitlines()]
+        steps = [json.loads(line) for line in (root / "steps.jsonl").read_text().splitlines()]
+        self.assertEqual(len(steps), 1)
+        return ran, turns, steps[0]
+
+    def test_codex_waits_for_each_command_and_returns_the_final_continued_answer(self):
+        ran, turns, step = self.codex_turns("""
+if turn:
+    assert Path(f"finished-{turn - 1}").read_text() == "ended"
+if turn < 2:
+    delay = 3 if turn == 0 else 0.25
+    subprocess.Popen([sys.executable, "-c",
+        f"import time; from pathlib import Path; time.sleep({delay}); "
+        f"Path('finished-{turn}').write_text('ended'); raise SystemExit(7)"],
+        start_new_session=True)
+""")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 2"}), ran.stderr)
+        self.assertEqual(len(turns), 3)
+        for turn in turns[1:]:
+            self.assertIn("still running when you answered", turn["prompt"])
+            self.assertIn("exit 7", turn["prompt"])
+            self.assertIn("Finish the task", turn["prompt"])
+        records = step["continuations"]
+        self.assertEqual([r["session"] for r in records], [step["session"]] * 2)
+        self.assertEqual([r["reason"] for r in records], ["running command"] * 2)
+        self.assertGreater(records[0]["seconds_waited"], 2)
+        self.assertGreater(records[1]["seconds_waited"], 0)
+        self.assertNotIn("terminated_descendants", step)
+        self.assertIs(step["ok"], True)
+
+    def make_rebase(self, commits, *, conflict):
+        root = Path(self.root)
+        wt = root / ".worktrees/harness_demo"
+        git(root, "init", "-qb", "main")
+        git(root, "config", "user.name", "Test")
+        git(root, "config", "user.email", "test@example.invalid")
+        write(root / "base.txt", "base\n")
+        git(root, "add", "--", "base.txt")
+        git(root, "commit", "-qm", "base")
+        git(root, "worktree", "add", "-qb", "item/harness_demo", str(wt))
+        for i in range(commits):
+            name = "base.txt" if conflict else "item.txt"
+            write(wt / name, f"item {i}\n")
+            git(wt, "add", "--", name)
+            git(wt, "commit", "-qm", f"item {i}")
+        write(root / "base.txt", "main\n")
+        git(root, "commit", "-qm", "advance main", "--", "base.txt")
+        return wt
+
+    def test_codex_waits_for_a_live_rebase_to_finish(self):
+        wt = self.make_rebase(24, conflict=False)
+        ran, turns, step = self.codex_turns("""
+wt = ".worktrees/harness_demo"
+if turn == 0:
+    marker = Path("executing").resolve()
+    action = 'test -f "$REBASE_MARKER" || { touch "$REBASE_MARKER" && sleep 3; }'
+    child = subprocess.Popen(["git", "-C", wt, "rebase", "--exec", action, "main"],
+                             env=dict(os.environ, REBASE_MARKER=str(marker)))
+    deadline = time.monotonic() + 5
+    while not marker.exists() and child.poll() is None and time.monotonic() < deadline:
+        time.sleep(0.01)
+    assert marker.exists() and child.poll() is None
+else:
+    subprocess.run(["git", "-C", wt, "merge-base", "--is-ancestor", "main", "HEAD"], check=True)
+""", item="harness/demo")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertIn("exit 0", turns[1]["prompt"])
+        self.assertIn("## item/harness_demo", turns[1]["prompt"])
+        self.assertEqual(git(wt, "rev-list", "--count", "main..HEAD").strip(), "24")
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        git_dir = Path(git(wt, "rev-parse", "--absolute-git-dir").strip())
+        self.assertFalse((git_dir / "rebase-merge").exists())
+        self.assertFalse((git_dir / "rebase-apply").exists())
+        self.assertGreater(step["continuations"][0]["seconds_waited"], 2)
+        self.assertIs(step["ok"], True)
+
+    def test_codex_continues_once_to_abort_a_conflicted_rebase(self):
+        wt = self.make_rebase(1, conflict=True)
+        ran, turns, step = self.codex_turns("""
+wt = ".worktrees/harness_demo"
+if turn == 0:
+    result = subprocess.run(["git", "-C", wt, "rebase", "main"], capture_output=True)
+    assert result.returncode == 1, result.stderr
+else:
+    subprocess.run(["git", "-C", wt, "rebase", "--abort"], check=True)
+""", item="harness/demo")
+        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, {"summary": "answer from turn 1"}), ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertIn("Complete or abort it", turns[1]["prompt"])
+        self.assertIn("UU base.txt", turns[1]["prompt"])
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        self.assertEqual(step["continuations"], [
+            {"session": step["session"], "reason": "rebase in progress", "seconds_waited": 0}
+        ])
+
+    def test_a_codex_resume_failure_fails_without_returning_the_earlier_answer(self):
+        ran, turns, step = self.codex_turns("""
+if turn == 0:
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
+else:
+    print("session unavailable", file=sys.stderr)
+    raise SystemExit(1)
+""")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("Codex continuation gave no answer: exit 1: session unavailable", ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertEqual(len(step["continuations"]), 1)
+        self.assertIs(step["ok"], False)
+
+    def test_codex_fails_after_three_continuations_that_keep_leaving_commands_running(self):
+        ran, turns, step = self.codex_turns("""
+subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
+""")
+        self.assertEqual((ran.returncode, ran.stdout), (1, ""))
+        self.assertIn("limit of 3 continuations (running command)", ran.stderr)
+        self.assertEqual(len(turns), 4)
+        self.assertEqual(len(step["continuations"]), 3)
+        self.assertEqual(len(step["descendant_waits"]), 4)
+        self.assertIs(step["ok"], False)
 
     def test_a_duplicate_key_cannot_disappear_when_the_runner_prints_the_answer(self):
         answer = '{"summary":"private text","summary":"s"}'

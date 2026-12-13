@@ -16,11 +16,23 @@ The driver repeats the same invocation and task on 75.
 For a missing or invalid answer the driver gives that step one fresh
 session, adding a sentence identifying the failure just before the
 final `ITEM:` line.
-Each session leads its own process group. The runner waits briefly for
-descendants, then kills and reaps any still running, including descendants
-in separate groups. A stopped session skips the grace period.
-The step record includes `terminated_descendants: true` if cleanup had
-to kill descendants, and `terminated_session: true` if it killed the leader.
+Each session leads its own process group. If its leader exits while
+descendants are still running, the runner waits for them to exit,
+including descendants in separate groups. It then resumes the recorded
+Codex session with the observed process exit statuses and item worktree
+state, and uses the continued answer. The runner also gives Codex one
+continuation for a stopped rebase, merge, cherry-pick or revert that it
+finds after a turn without live descendants. There are at most three
+continuations in all, sharing the original six-hour cap. A required
+continuation that cannot run or supply an answer fails the step.
+
+On a stop signal or cap expiry the runner kills and reaps any remaining
+session processes. In `steps.jsonl`, `continuations` lists the session id,
+`reason`, and `seconds_waited` for each continuation. `descendant_waits`
+lists each wait in seconds, including waits that end without a
+continuation. The record includes `terminated_descendants: true` if
+cleanup had to kill descendants, and `terminated_session: true` if it
+killed the leader.
 
 The driver keeps the worktree and checks protected paths after the runner
 exits. For implementer sessions, it checks for a Git operation in progress
