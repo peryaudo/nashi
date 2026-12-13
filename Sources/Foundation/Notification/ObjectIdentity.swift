@@ -41,7 +41,7 @@ internal enum PointerHeldValue: Hashable {
     }
 
     /// A mutable string is an allocated object whatever it holds.
-    private static func isImmutableString(_ object: AnyObject) -> Bool {
+    fileprivate static func isImmutableString(_ object: AnyObject) -> Bool {
         guard let mutable = objc_lookUpClass("NSMutableString") else {
             return true
         }
@@ -49,15 +49,26 @@ internal enum PointerHeldValue: Hashable {
     }
 }
 
-/// Whether the two are the same object, or objects of one value that iOS holds in the pointer.
+/// P7, P16: repeated bridges of a long literal can wrap the same UTF-8 storage
+/// in distinct objects on this target. Compare the live buffers, never their text.
+internal func sharesStringStorage(_ left: AnyObject, _ right: AnyObject) -> Bool {
+    guard left is NSString, right is NSString,
+          PointerHeldValue.isImmutableString(left), PointerHeldValue.isImmutableString(right),
+          var a = left as? String, var b = right as? String else { return false }
+    return a.withUTF8 { first in
+        b.withUTF8 { second in
+            first.count == second.count && first.baseAddress == second.baseAddress
+        }
+    }
+}
+
+/// Whether the two are one sender, including values that iOS holds in the pointer.
 internal func isSameObject(_ left: AnyObject, _ right: AnyObject) -> Bool {
-    if left === right {
-        return true
+    if left === right { return true }
+    if let value = PointerHeldValue(left) {
+        return value == PointerHeldValue(right)
     }
-    guard let value = PointerHeldValue(left) else {
-        return false
-    }
-    return value == PointerHeldValue(right)
+    return sharesStringStorage(left, right)
 }
 
 /// The same for two objects of which either may be missing.

@@ -90,7 +90,8 @@ internal final class NotificationRegistration {
         if let senderValue {
             return senderValue == PointerHeldValue(object)
         }
-        return sender === object
+        guard let sender else { return false }
+        return sender === object || sharesStringStorage(sender, object)
     }
 
     func receives(name posted: String, sender object: AnyObject?) -> Bool {

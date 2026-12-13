@@ -380,7 +380,9 @@ the probes themselves are the probe author's stage.
   `unarchiveObject(withFile:)` returns `nil` when no file is at the path [KUm].
 - D28. Once secure coding is on for an unarchiver, setting `requiresSecureCoding` to `false`
   raises; with it on, decoding a class that does not adopt `NSSecureCoding` raises (under the
-  policy that raises) [KUm `requiressecurecoding`].
+  policy that raises) [KUm `requiressecurecoding`]. The simulator allows turning off the
+  initial secure default before reading (Foundation/NotificationCenter `c1_archive_keyed`
+  and `c3_archive_no_object` both do so and decode successfully).
 - D29. `finishDecoding()` ends the decoding; after it nothing more can be decoded [KUm]. The guide
   calls it before the unarchiver is released [G-Cr].
 - D30. `unarchivedObject(ofClass:from:)` and both `unarchivedObject(ofClasses:from:)` decode the
@@ -1690,7 +1692,8 @@ These cases lack direct observations. The inputs that would settle them are name
   `unarchiveObject(withFile:)` of a path where no file is (`nil` by D27).
 - Y2. The documented exceptions (D15, D25, D27, D28): `unarchiveObject(with:)` and
   `init(forReadingWith:)` with data that is not an archive, `requiresSecureCoding` set to
-  `false` after `true` on an unarchiver, an archiver requiring secure coding asked with
+  `false` after explicitly setting `true` or after the first secure field lookup on an
+  unarchiver (D28, distinct from changing the initial default), a secure archiver asked with
   `encode(_:forKey:)` to encode an object of a class that does not adopt `NSSecureCoding`, a
   range or coercion failure and `failWithError(_:)` under the policy `raiseException`. Each would
   end the process; the pages say what happens. The same failures under `setErrorAndReturn` are

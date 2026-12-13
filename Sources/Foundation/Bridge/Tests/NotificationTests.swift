@@ -17,13 +17,17 @@ final class NotificationTests: XCTestCase {
     /// removal by name and object, a block released by its removal, two threads, and the weak
     /// references the center loads only outside its lock.
     func testSendersEqualityConversionsRemovalAndThreads() throws {
-        try expectChecks(61, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
+        try expectChecks(63, of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms))
     }
 
-    /// A registration with a queue is unimplemented until OperationQueue can run a block.
-    func testARegistrationWithAQueueIsUnimplemented() throws {
-        try expectUnimplemented("NotificationCenter.addObserver(forName:object:queue:using:)",
-                                of: try FrameworkBuild.made().program("Notifications", in: notificationPrograms), reaching: "queue")
+    /// A queued block can post to the same serial queue and is gone after removal.
+    func testQueuedDeliveryAndNestedPost() throws {
+        let program = try FrameworkBuild.made().program("Notifications", in: notificationPrograms)
+        let ended = try execute([program.path, "queue"], seconds: 120)
+        XCTAssertFalse(ended.signalled)
+        XCTAssertEqual(ended.status, 0)
+        XCTAssertEqual(ended.errors, "")
+        XCTAssertEqual(ended.output, "checks: 3\n")
     }
 
     /// The declarations have the documented types, and what the documentation makes

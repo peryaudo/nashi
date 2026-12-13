@@ -345,6 +345,10 @@ the cited golden records; a question the golden leaves open stays an item below.
   name (0) (G:n4_empty_name). The empty name is a name like any other for these three posts;
   whether it is also the same as "no name" from the side of a block registered with `nil` is
   N6 (review).
+- A-N5. The literal, concatenated, UTF-8 decoded and bridged versions of a name each
+  matched once (G:n5_name_compare). Together with A-N3 this supports matching by code units.
+- A-N6. Both the unrestricted and empty-name blocks received the empty name. Only the
+  unrestricted block received the other name (G:n6_empty_name_vs_nil).
 
 ### Posting and matching (P)
 
@@ -383,6 +387,17 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-P13. A notification renamed from A to B before `post(_:)` reaches the block of B and not
   that of A; posted twice, it reaches B twice (G:p13_changed_notification).
 - A-P14. A block without a queue runs on the posting thread (G:p14_thread).
+- A-P15. Two new centers compared unequal by both tests and had different hashes. Adding
+  matching registrations left them unequal. A center equaled itself (G:p15_center_equality).
+- A-P16. In G:p16_sender_int_{255,2p24,2p40,minus1} the held conversion, constant and rebuilt
+  integer each matched once. In G:p16_sender_int_{2p56,min_plus1} only the held object matched.
+  G:p16_sender_string_len{1,7,8,11} gave three matches for the repeated ASCII letter.
+  G:p16_sender_string_len{12,15} and G:p16_sender_string_nonascii2 matched only the held
+  conversion. In G:p16_sender_string_len16 the held object and the original literal matched,
+  the separately built string did not. As in A-P7, matching can depend on shared storage.
+  The tagged value bounds used for D13 come from the Swift LLVM sources cited in
+  `ThirdParty/llvm-project/Sources/Foundation/TaggedPointerBounds.swift` and the payload
+  width from Apple's objc4 `runtime/objc-internal.h` (see `ObjectIdentity.swift`).
 
 ### Order and multiplicity (O)
 
@@ -421,6 +436,8 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-R10. A token is `isEqual` to itself and not to the token of another registration of the same
   block, and stays usable for removal after three deliveries (1, 1, 1, then 0)
   (G:r10_token_object).
+- A-R11. Removing the token on a different center left zero calls on its own center
+  (G:r11_token_other_center), confirming A-R3.
 
 ### Changes during a delivery (M)
 
@@ -447,6 +464,14 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-Q3. A block without a queue and one with a queue are both called by one post
   (G:q3_queue_and_no_queue). A-Q4. A removed registration with a queue is not called
   (G:q4_remove_with_queue).
+- A-Q5. Both blocks on the concurrent queue had run by the return from posting. The total
+  after waiting was two (G:q5_concurrent_queue).
+- A-Q6. Registering direct, serial queue, direct in that order produced the log 1, 3, 2
+  (G:q6_order_with_queue). A-O1's registration order alone does not describe this mix.
+- A-Q7. Posting from an operation delivered once on that operation's thread to a block
+  without a queue (G:q7_post_from_operation).
+- A-Q8. A queued block removing itself ran once, then zero times on each subsequent post
+  (G:q8_queue_block_removes_itself).
 
 ### The value type (V)
 
@@ -477,6 +502,9 @@ the cited golden records; a question the golden leaves open stays an item below.
   raw value), `object` when present, `userInfo` when present, in that order (G:v10_mirror).
 - A-V11. A set of four notifications of which two are equal has 3 elements; a lookup with an
   equal notification built separately finds the key (G:v11_as_key).
+- A-V12. Among 16 variants per field, varying just the object gave one hash, varying just
+  the dictionary value gave one, and varying the name gave 16 (G:v12_hash_fields).
+  This supports D22.
 
 ### NSNotification and bridging (B)
 
@@ -501,6 +529,10 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-B9. `post(ns as Notification)` calls the block once with the three fields
   (G:b9_post_nsnotification); the two initializers give the same fields
   (G:b9_convenience_init).
+- A-B10. The description included name, object, key and value and equaled the debug
+  description (G:b10_description_fields).
+- A-B11. The matching block ran once and the other never ran (G:b11_post_counts). The
+  received fields included the original name, identical sender and value 7 (G:b11_post_fields).
 
 ### Lifetime (L)
 
@@ -511,6 +543,49 @@ the cited golden records; a question the golden leaves open stays an item below.
 - A-L2. (review) The center does not keep the sender of a registration alive (released), and
   after its release neither a new object nor `nil` reaches the registration (0, 0)
   (G:l2_sender_released).
+- A-L3. The center was released with no registration or after removal
+  (G:l3_center_no_registration, G:l3_center_registration_removed). Discarding the token
+  without removal left both center and capture alive (G:l3_center_token_discarded).
+- A-L4. Removal returned, the post from the capture's deinitializer reached B once and
+  the subsequent A post gave zero calls (G:l4_capture_deinit_posts).
+
+### Selector registrations (S)
+
+- A-S1. One call received the name, identical sender and value 1, with log
+  `before, obs, method, after` (G:s1_selector_delivery).
+- A-S2. The name, sender, combined and unrestricted filters received the same three,
+  two, one and six posts respectively as A-P4 (G:s2_selector_filters).
+- A-S3. The log followed registration order across both kinds of observer, alternating
+  block and method (G:s3_order_between_kinds).
+- A-S4. Registering twice gave two calls. The count remained two after one matching
+  removal and another post (G:s4_registered_twice).
+- A-S5. Both selectors appeared in registration order (G:s5_two_selectors).
+- A-S6. For a registration with A and o1, removal with either criterion omitted, both
+  omitted or both matching gave zero calls. Each mismatched pair left one call
+  (G:s6_remove_pair_observer). D16 applies here, unlike A-R4.
+- A-S7. Removing by A left the unrestricted registration receiving A and B
+  (G:s7_remove_narrow_wildcard).
+- A-S8. Removing the observer left zero calls for all three names and one call to
+  the separate block (G:s8_remove_whole_observer).
+- A-S9. The weak observer was gone and posting returned with an empty log
+  (G:s9_observer_not_kept).
+- A-S10. After the scope with removal in `deinit`, posting returned and the other block
+  ran once (G:s10_deinit_removes).
+- A-S11. With mutual removal one method ran on each of two posts (G:s11_mutual_removal).
+- A-S12. Posting within the method produced `obs, A-begin, B, A-end` (G:s12_method_posts).
+
+### Keyed coding (C)
+
+- A-C1. Nonsecure archiving and decoding returned a distinct, unequal notification with
+  the original name, object text and one dictionary entry `k: v` (G:c1_archive_keyed).
+  The archive keys and encoding order are recorded in Foundation/NSCoding
+  `y10_archive_notification` and `y10a_calls_notification`.
+- A-C2, A-C4. Requiring secure coding for the notification or giving it an uncodable
+  sender with security off made archiving throw `NSCocoaErrorDomain` 4866
+  (G:c2_archive_secure, G:c4_archive_plain_object).
+- A-C3. Decoding preserved both absent fields (G:c3_archive_no_object). Both A-C1 and
+  A-C3 set `requiresSecureCoding = false` immediately after `init(forReadingFrom:)` and
+  succeeded, an exception to the documented rule in Foundation/NSCoding D28.
 
 ## Means of observation
 
@@ -894,6 +969,7 @@ Each item of this group may not return, and is written under the guard it states
 
 ### Items added at the target stage
 
+The answers and their public goldens appear above under the matching A- numbers.
 Items marked "(review)" answer a point of the baseline's review that its probes did not tell
 apart; each names the value that separates the open answers.
 
@@ -964,8 +1040,8 @@ item releases it.
 - S3. Order between kinds: block 1, observer 1, block 2, observer 2 registered in that order for
   A; one post; the log. Registration order overall, or blocks and selectors grouped.
 - S4. One observer registered twice with the same selector, name, and object: the count for one
-  post (1 or 2, D15); then `removeObserver(o, name: A, object: nil)` once and the count of a
-  post (0 or 1: one call removes all matching entries, or one).
+  post (1 or 2, D15), then the cumulative count after `removeObserver(o, name: A, object: nil)`
+  and a second post (unchanged or one more).
 - S5. One observer registered with two selectors for A: the count of each method for one post,
   and the log of their order.
 - S6. (A-R4) `removeObserver(o, name:object:)` on an observer registered with (A, o1), one
@@ -980,7 +1056,7 @@ item releases it.
   reference to it and a post of its name: record the weak reference (`nil`: the center does not
   keep the observer) and that `post` returned. May end the process; alone in its probe.
 - S10. An observer whose `deinit` calls `center.removeObserver(self)`, released while still
-  registered, then a post of its name: record that the post returned and a count of 0. May not
+  registered, then a post of its name: record that the post returned and the count of a separate block. May not
   return; alone in its probe.
 - S11. During a delivery: two observers for A, each of whose methods removes the other
   (`removeObserver(_:)`); one post, then a second. Record the number of methods called by each
@@ -999,7 +1075,7 @@ item releases it.
   `waitUntilAllOperationsAreFinished()`) to a block without a queue: record whether the block
   ran on the operation's thread (`Thread.current ===` the thread the operation records).
 - Q8. A block with the probe's queue that removes its own token: three posts, waiting after
-  each; the counts (1, 1, 1 as M1).
+  each; the counts per post (1, 0, 0).
 
 #### C: archiving an NSNotification (X5 of the baseline)
 
@@ -1083,7 +1159,13 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 - X14. A post made from an operation of a serial queue to a block registered with that same
   queue: if the post waits for the queue (A-Q2), it may wait for itself. It would be settled by
   a probe whose operation records before and after the post, run under the oracle's timeout,
-  recording whether the second record exists; a hang records nothing, so the item is left out.
+  recording whether the second record exists. Nashi delivers directly on the current queue
+  to preserve synchronous handling without waiting for the same operation to finish.
+- X15. For a long literal, A-P16 holds the bridge alive. Register with the raw literal,
+  drain an autorelease pool, then post the literal to settle the lifetime of a temporary
+  bridge. Nashi keeps only a weak reference for allocated senders and compares live string
+  storage for repeated bridges. Compare two notifications carrying that literal and one
+  carrying a separately built copy to settle the same storage distinction in equality.
 - X6. `description` and `debugDescription` of a center, and the whole text of the description
   of an `NSNotification`: they hold addresses. They would be settled by a comparison after the
   addresses are replaced by a fixed text.
@@ -1110,7 +1192,7 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 189 probes of the baseline: 151 public and 38 holdout (20.1%), all with goldens (summarized under
 "Oracle answers"). The target stage adds a public probe for each of N5, N6, P15, P16 (one per
-size), V12, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q8, and C1 to C4.
+size), V12, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q8, and C1 to C4. The area now has 197 public goldens.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,

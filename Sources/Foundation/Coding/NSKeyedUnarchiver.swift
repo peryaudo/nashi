@@ -21,7 +21,10 @@ open class NSKeyedUnarchiver: NSCoder {
     private var scope: DecodingScope
     private var decoded: [Int: Result<AnyObject, any Error>] = [:]
     private var allowed: [AnyClass]?
-    private var secure = true
+    // NotificationCenter C1/C3: the initial secure default can be changed before reading.
+    // Once explicitly enabled or used, secure coding stays on (NSCoding D28).
+    private var securitySetting: Bool?
+    private var secure: Bool { securitySetting ?? true }
     private var finished = false
     private let empty = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
@@ -47,7 +50,7 @@ open class NSKeyedUnarchiver: NSCoder {
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public convenience init(forReadingWith data: Data) {
         try! self.init(forReadingFrom: data)
-        secure = false
+        securitySetting = false
         returningErrors = false
     }
 
@@ -58,8 +61,8 @@ open class NSKeyedUnarchiver: NSCoder {
     open override var requiresSecureCoding: Bool {
         get { secure }
         set {
-            precondition(!secure || newValue)
-            secure = newValue
+            precondition(securitySetting != true || newValue)
+            securitySetting = newValue
         }
     }
 
@@ -97,6 +100,7 @@ open class NSKeyedUnarchiver: NSCoder {
 
     private func field(_ key: String) -> Any? {
         precondition(!finished)
+        securitySetting = secure
         guard error == nil else { return nil }
         return scope.fields.object(forKey: key as NSString)
     }
@@ -363,7 +367,7 @@ extension NSKeyedUnarchiver {
     @available(iOS, introduced: 9.0, deprecated: 12.0)
     @nonobjc public class func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any? {
         guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { return nil }
-        reader.secure = false
+        reader.securitySetting = false
         defer { reader.finishDecoding() }
         return try reader.decodeTopLevelObject(forKey: NSKeyedArchiveRootObjectKey)
     }

@@ -7,8 +7,7 @@
 // threads at once, a block that is released while its registration is removed, and that the
 // center loads no weak reference under its lock. Without an
 // argument it prints one line for every check that fails and, last, the number of checks made,
-// which the test states. With an argument it reaches the call the argument names and must not
-// come back.
+// which the test states. With "queue" it checks a nested post on a serial queue.
 
 import Foundation
 
@@ -31,12 +30,29 @@ final class Receiver: NSObject {
     @objc func take(_ note: NSNotification) { received.append(note) }
 }
 
-if CommandLine.arguments.count > 1 {
-    switch CommandLine.arguments[1] {
-    case "queue": _ = NotificationCenter().addObserver(forName: nil, object: nil, queue: OperationQueue()) { _ in }
-    default: break
+if CommandLine.arguments.dropFirst().first == "queue" {
+    let queue = OperationQueue()
+    queue.maxConcurrentOperationCount = 1
+    let center = NotificationCenter()
+    let outer = Notification.Name("test.outer")
+    let inner = Notification.Name("test.inner")
+    let log = Count()
+    let token = center.addObserver(forName: nil, object: nil, queue: queue) { note in
+        log.names.append(note.name.rawValue)
+        if OperationQueue.current === queue { log.calls += 1 }
+        if note.name == outer {
+            center.post(name: inner, object: nil)
+            log.names.append("returned")
+        }
     }
-    print("returned from", CommandLine.arguments[1])
+    center.post(name: outer, object: nil)
+    check(log.names == [outer.rawValue, inner.rawValue, "returned"], "both deliveries finish in nesting order")
+    check(log.calls == 2, "the queue runs both blocks")
+    center.removeObserver(token)
+    center.post(name: outer, object: nil)
+    queue.waitUntilAllOperationsAreFinished()
+    check(log.names.count == 3, "the queue receives nothing after removal")
+    print("checks: \(checks)")
     exit(0)
 }
 
@@ -60,7 +76,7 @@ func built(_ text: String) -> String {
 
 // Senders that are values: an integer is one sender with an equal one of its type when it fits
 // in 56 bits, a string when it is ASCII of at most 7 characters, or of at most 9 or 11 of the
-// two alphabets; every other converted value is an object of its own.
+// two alphabets. Longer strings may share backing storage.
 let limit = 1 << 55
 check(reached(1000, [1000, Int("1000")!, 1001]) == [1, 1, 0], "an integer sender")
 check(reached(-limit, [-limit, -limit - 1]) == [1, 0], "the least integer held in a pointer")
@@ -77,6 +93,12 @@ check(reached("eilotrm.403", [built("eilotrm.403")]) == [1], "eleven characters 
 check(reached("eilotrm.4031", [built("eilotrm.4031")]) == [0], "twelve characters")
 check(reached("\u{E9}", [built("\u{E9}")]) == [0], "a short string that is not ASCII")
 check(reached("", [built("")]) == [1], "the empty string")
+
+let literal = "a long literal string sender"
+let heldLiteral = literal as AnyObject
+check(reached(heldLiteral, [literal, built(literal)]) == [1, 0], "shared and separate storage for equal senders")
+check(Notification(name: Notification.Name("a"), object: heldLiteral) == Notification(name: Notification.Name("a"), object: literal),
+      "the same literal storage in two notifications")
 
 // The same rule in the equality of two values and of two objects.
 let plain = Notification.Name("test.plain")
