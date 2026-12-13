@@ -1,0 +1,253 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_suffixes_sweep",
+  "records": [
+    {
+      "key": "descends_y0.bundle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y1.mailbundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y2.docset",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y3.nib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y4.storyboardc",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y5.mom",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y6.momd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y7.omo",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y8.xib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y9.lproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y10.app",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y11.prefpane",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y12.colorpicker",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y13.menu",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y14.action",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y15.workflow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y16.recipe",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y17.scptd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y18.wflow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y19.safariextension",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y20.appex",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y21.systemextension",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y22.driver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y23.kext",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y24.ppp",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y25.mdimporter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y26.saver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y27.terminal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y28.nlp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y29.sparsebundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y30.sparseimage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y31.photolibrary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y32.theater",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y33.rtfd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y34.textbundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y35.pages",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y36.numbers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y37.key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y38.template",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y39.tpl",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y40.sketch",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y41.fig",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y42.xcframework",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y43.a",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y44.o",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y45.zip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y46.tar",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_y47.d",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dirs_listed",
+      "kind": "value",
+      "value": 48
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dadd213387d12cd4093c6dff00f76f8d6c928a84bc53cfc6fa67afbf8aaab30c"
+}
