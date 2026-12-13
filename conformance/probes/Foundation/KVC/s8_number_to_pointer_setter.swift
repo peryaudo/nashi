@@ -1,0 +1,33 @@
+// SPDX-License-Identifier: Apache-2.0
+// S8: an NSNumber assigned to an UnsafeMutableRawPointer property through its setter.
+import Foundation
+import ProbeKit
+
+private final class Holder: NSObject {
+    @objc var p: UnsafeMutableRawPointer? = nil
+    var hooks: [String] = []
+
+    override func setNilValueForKey(_ key: String) {
+        hooks.append("nil_value:" + key)
+    }
+
+    override func setValue(_ value: Any?, forUndefinedKey key: String) {
+        hooks.append("undefined_key:" + key)
+    }
+}
+
+func probe_Foundation_KVC_s8_number_to_pointer_setter(_ r: Recorder) {
+    let memory = UnsafeMutableRawPointer.allocate(byteCount: 16, alignment: 8)
+    memory.initializeMemory(as: UInt8.self, repeating: 0, count: 16)
+    defer { memory.deallocate() }
+    let initial = memory
+    let input = NSNumber(value: 4096)
+    let o = Holder()
+    o.p = initial
+    o.setValue(input, forKey: "p")
+    let stored: UnsafeMutableRawPointer? = o.p
+    r.record("hooks", o.hooks)
+    r.record("unchanged", stored == initial)
+    r.record("is_nil", stored == nil)
+    r.record("is_number_bits", stored.map { UInt(bitPattern: $0) } == UInt(input.uintValue))
+}

@@ -361,6 +361,20 @@ Probe names below are relative to `Foundation/KVC`.
   each record a single call to `setValue(_:forUndefinedKey:)` for the property key and
   an unchanged, nonnil property. The selector also differs from the one spelled
   by the string. Nashi routes these assignments to the undefined-key setter.
+- Unspecified: S8, KVC on pointer, selector and C string storage. The sources do not say what
+  `setValue(_:forKey:)` does with nil, an NSNumber or an NSValue for these types, what
+  `value(forKey:)` returns for them, or how an ivar with no accessor differs from a property.
+  The probes use an UnsafeMutableRawPointer, a Selector and an `UnsafeMutablePointer<CChar>`.
+  Setter probes (`s8_<input>_to_<type>_setter`, input nil, number or value) use an `@objc`
+  property. Ivar probes (`s8_<input>_to_<type>_ivar`, also with the input string) add an ivar
+  encoded `^v`, `:` or `*` to a class built at run time, with no accessor. Each records the
+  hooks that ran (nil-value or undefined-key) and whether the stored bits stayed, became nil,
+  became those of the NSValue or became the number. `s8_read_<type>_getter` and
+  `s8_read_<type>_ivar` read an initialized nonnull value and record the class of the result,
+  its encoding and whether it holds the stored bits. `s8_ivar_control` shows that an integer
+  ivar built the same way is read and written. Nashi uses the nil-value hook for nil and the
+  undefined-key hook for every nonnil assignment, and reports the reads as unimplemented.
+  These probes await the oracle.
 - U4. `u4_override_get` answers "u:nope" for the missing key "nope". U5. The setter
   override logs the missing key once for each of a direct set, a one-component path
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
