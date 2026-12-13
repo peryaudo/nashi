@@ -290,6 +290,8 @@ Probe names below are relative to Foundation/DateComponents.
   record nil without a calendar. `date_month_13_normalises` and `date_day_0_and_hour_25`
   record normalized dates. `date_time_zone_overrides_calendar_zone` and
   `ns_date_with_calendar` record date conversion in the component time zone.
+  `date_from_year_and_day_of_year` records 711,417,600 seconds since the reference
+  date for Gregorian year 2023 and day of year 200 in GMT, with month and day unset.
 - U9. `valid_nanosecond_boundary` accepts -1, 0 and 999,999,999 and rejects 1,000,000,000.
   `valid_leap_month_in_gregorian` and `valid_chinese_calendar_leap_month` reject true in
   the recorded cases and accept false. The weekday, quarter, day-of-year and time boundary
@@ -393,8 +395,9 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Target conformance
 
-`make conform FILTER=Foundation/DateComponents` reported `265/265 PASS` on the
-Nashi target. This run includes the named calendar identifier raw values and round trips,
+`make conform FILTER=Foundation/DateComponents` reported `266/266 PASS` on the
+Nashi target. This run includes date construction from year and day of year,
+the named calendar identifier raw values and round trips,
 the raw calendar identifier and time zone name probes,
 the standalone and typed-fields archive probes, the generic flag access and
 autoupdating-zone archive probes, the explicit-null JSON decoding probe,
