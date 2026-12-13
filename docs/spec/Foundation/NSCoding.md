@@ -40,6 +40,8 @@ transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies. A fresh verification attempt ended
 with `exit=killed` for both the conformance command and the build, before
 either produced a verdict.
+ A subsequent conformance run through `harness/long-run` also exited
+with `exit=killed` before reporting a probe verdict.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
