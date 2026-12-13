@@ -338,3 +338,19 @@ The overlay's storage and forwarding details are historical implementation detai
   header payload. A target whose records equal the golden writes the archive content the
   simulator writes, for the shapes sampled, so either system reads it as its own. The order of
   the object table and of the property list bytes inside the header payload is not compared.
+
+  The four wire graphs record a `NSMutableURLRequest` class record with
+  `NSURLRequest` and `NSObject` in its class chain, including for the object
+  obtained through `copy()`. The leading positional value and the cookie and
+  cellular values are XML booleans. The two positions immediately before the
+  network service type are XML reals. The named `assumesHTTP3Capable` and
+  `allowsPersistentDNS` fields are booleans in these samples, while the named
+  `allowsExpensiveNetworkAccess` field is an integer. The `Accept` header
+  appears as one array element containing the comma-joined value in the
+  decoded header payload.
+
+### Not probed
+
+- Cross-system decoding would require supplying a secure and a nonsecure
+  archive of the same request to the other system and comparing the decoded
+  properties or errors. The wire graphs compare the archives as written.

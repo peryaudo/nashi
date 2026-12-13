@@ -29,8 +29,10 @@ extension StringProtocol {
         let range = searchRange ?? startIndex..<endIndex
         let input = String(self[range])
         let replaced: String
-        if options.isEmpty {
-            replaced = (input as NSString).replacingOccurrences(of: String(target), with: String(replacement))
+        if options.isEmpty || options == .literal {
+            replaced = (input as NSString).replacingOccurrences(
+                of: String(target), with: String(replacement), options: options,
+                range: NSRange(location: 0, length: input.utf16.count))
         } else if options == .regularExpression ||
                   options == [.regularExpression, .caseInsensitive] ||
                   options == [.regularExpression, .anchored] {
