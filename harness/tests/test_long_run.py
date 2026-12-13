@@ -26,11 +26,38 @@ LONG_RUN = os.path.join(HARNESS, "long-run")
 AGENTS = os.path.join(os.path.dirname(HARNESS), ".claude", "agents")
 
 FAKE_CODEX = """#!/usr/bin/env python3
+import ctypes
 import json
 import os
 from pathlib import Path
+import signal
 import subprocess
 import sys
+import time
+
+
+def run_with_tree_cleanup(command):
+    # Adopt detached descendants when the starting command exits, even after setsid.
+    if ctypes.CDLL(None, use_errno=True).prctl(36, 1, 0, 0, 0) == -1:
+        error = ctypes.get_errno()
+        raise OSError(error, os.strerror(error))
+    status = subprocess.run(command, check=True, timeout=5).returncode
+    children = Path("/proc/thread-self/children")
+    assert children.read_text().split(), "start left no worker to clean up"
+    deadline = time.monotonic() + 5
+    while time.monotonic() < deadline:
+        for pid in map(int, children.read_text().split()):
+            try:
+                os.kill(pid, signal.SIGKILL)
+            except ProcessLookupError:
+                pass
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            return status
+        if pid == 0:
+            time.sleep(0.01)
+    raise RuntimeError("tool command descendants survived cleanup")
 
 args = sys.argv[1:]
 if args[0] == "sandbox":
@@ -38,12 +65,8 @@ if args[0] == "sandbox":
     if command[1] == "start":
         assert os.environ.get("NASHI_AGENT_SESSION") == "1"
         assert 15 < int(os.environ["NASHI_LONG_RUN_LIMIT_S"]) <= 3600
-    if os.environ["TEST_CASE"] == "preflight-killed":
-        if command[1] == "start":
-            print("start=ok")
-        else:
-            print("state=exited\\nexit=killed")
-        sys.exit(0)
+        if os.environ["TEST_CASE"] == "preflight-killed":
+            sys.exit(run_with_tree_cleanup(command))
     sys.exit(subprocess.run(command).returncode)
 
 mode, case, script, repo = (os.environ[k] for k in
