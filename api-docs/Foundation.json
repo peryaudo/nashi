@@ -69930,6 +69930,16 @@
       "url": "https://developer.apple.com/documentation/swift/range/init(_:in:)-5qfor",
       "area": "Foundation/NSString",
       "compileProbe": "Foundation/NSString/compile_range_init_nsrange_in_substring"
+    },
+    {
+      "name": "String._cVarArgEncoding",
+      "kind": "property",
+      "declaration": "var _cVarArgEncoding: [Int] { get }",
+      "requirementOf": "CVarArg",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/swiftlang/swift/blob/swift-6.4.3-RELEASE/stdlib/public/core/VarArgs.swift",
+      "area": "Foundation/NSString"
     }
   ]
 }
