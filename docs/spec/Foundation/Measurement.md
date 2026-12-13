@@ -942,12 +942,30 @@ For each class three probes, with every unit of the class in one probe; doubles 
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
 
-### Not probed (unit members)
+### Questions from review, awaiting goldens
 
-- Equality and hashes for distinct `NSMeasurement` objects containing signed zeros, NaNs
-  and infinities. Compare each pair with the same unit and equal plain units.
-- A re-archive after reading a dimension whose specifier is missing or contains an unknown
-  number. Compare the resulting archive fields with those of the input.
+The documentation says nothing on these points; no golden answers them yet.
+
+- N4 `isEqual` and whether `hash` matches, for distinct `NSMeasurement` objects whose values are
+  any ordered pair of NaN, negative NaN, a NaN with a payload, +0.0, -0.0, +infinity and
+  -infinity, and `isEqual` of each object to itself: with one unit object
+  (`nsmeasurement_isequal_nonfinite_same_unit`) and with two equal plain units
+  (`nsmeasurement_isequal_nonfinite_plain_units`).
+- U7 Re-archiving a length read from an archive with a chosen `NS.specifier`: whether the read
+  succeeds, the symbol, the coefficient, whether it is `UnitLength.meters`, and the keys and
+  `NS.specifier` of the new archive. The input is written by a stand-in class under the name
+  `NSUnitLength`. No specifier (`unit_coder_reread_missing_specifier`), 9999, which no predefined
+  unit writes (`unit_coder_reread_unknown_specifier`), 1280, which meters writes, with the
+  symbol and coefficient of meters (`unit_coder_reread_known_specifier`) and with others
+  (`unit_coder_reread_known_specifier_mismatch`).
+- U8 Secure archive creation for a subclass of a class cluster that declares its own
+  `init(coder:)` and does not override `supportsSecureCoding`: the inherited property, then
+  whether the archive is created or the error. `NSArray` (`secure_cluster_array_own_coder`),
+  `NSString` (`secure_cluster_string_own_coder`), `NSDictionary`
+  (`secure_cluster_dictionary_own_coder`) and `NSSet` (`secure_cluster_set_own_coder`). The
+  override requirement of U5 was observed only outside the class clusters.
+
+### Not probed (unit members)
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
