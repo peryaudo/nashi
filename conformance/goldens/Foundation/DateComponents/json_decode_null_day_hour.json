@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/DateComponents/json_decode_null_day_hour",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": "nil,nil,nil,nil,7,nil,nil,nil,nil,nil,nil,nil,nil,nil,nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "185481b3db04d5c8e12ce0e9f1bbdc8328751cdbc7df4145e3ed774bdb70b052"
+}
