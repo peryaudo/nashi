@@ -291,13 +291,16 @@ what each asks for:
 | Paired app builds with and without the `Info.plist` declaration | A `harness/` item that gives one oracle build the declaration (B24); this area can then add a public and a holdout probe comparing a declared with an undeclared extension. |
 | A relaunch between writing and reading a creation date | A `harness/` item that relaunches the oracle host between the two (see "Not probed"). |
 
-At `main` `070909bde` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
+At `main` `aadbfaccc` (checked 2026-12-13), `oracle/`, `harness/`, `tools/` and `BACKLOG.md`
 name neither a package type declaration key nor such a relaunch. Both `harness/` items have
 to be planned before another pass over this area can close their findings. Until then, the
 public probes that record the classification of a directory with an extension (the
 `resource_values_package_suffixes*` and `enumerator_url_package_suffixes*` probes among them)
 cannot be expected to pass on a target that answers those directories as unimplemented. Their
-goldens stand as oracle observations.
+goldens stand as oracle observations. The 14 public traps in the latest target run (see "State
+on the target"), the U42 package post-order probe among them, all come from that answer. They
+ask for no probe repair: a U42 package case needs a package directory, so it cannot avoid the
+classification.
 
 `resource_values_is_package_no_extension_or_directory` records `false` for each
 extensionless directory, including the one with `Contents/Info.plist`, and for each
