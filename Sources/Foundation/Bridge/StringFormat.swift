@@ -160,11 +160,8 @@ extension String {
             return "(null)"
         }
         let object = Unmanaged<AnyObject>.fromOpaque(reference).takeUnretainedValue()
-        // NSString memo H18 and H21: array elements use their ordinary descriptions in %@.
-        if let array = object as? NSArray {
-            return array.description
-        }
         if let object = object as? NSObjectProtocol {
+            // NSString memo H19 and H22: send the locale-aware message to the argument itself.
             let selector = Selector("descriptionWithLocale:")
             if let locale, object.responds(to: selector),
                let description = object.perform(selector, with: NSLocale(localeIdentifier: locale.identifier))?

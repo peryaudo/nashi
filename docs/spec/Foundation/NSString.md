@@ -1375,8 +1375,10 @@ locale they are given and only say whether there was one.
   subclass (no elements) whose `description` gives `"plain"`, whose `description(withLocale:)`
   gives `"withLocale"` or `"nilLocale"`, and whose `description(withLocale:indent:)` gives
   `"indentWithLocale"` or `"indentNilLocale"`, under `%@` in
-  `localizedStringWithFormat(_:_:)`. The five texts tell the method, and whether it got a
-  locale, apart (`h22_array_subclass_description_method`).
+  `localizedStringWithFormat(_:_:)`. The oracle records `"withLocale"` in
+  `h22_array_subclass_description_method`, showing that the formatter calls
+  `description(withLocale:)` with a non-nil locale on the array argument itself. H18 and H21
+  record ordinary descriptions for the individual number and custom object inside an array.
 
 ### A: asked after the run
 
