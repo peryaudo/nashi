@@ -243,12 +243,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
-- C6. The `NSIndexPath.hash` rule across inputs remains open. First measure all-zero paths of
-  increasing lengths to isolate length, including lengths beyond the two-node sample. At each
-  length, vary one position at a time over powers of two, then vary two positions together
-  to test how contributions combine. Include negative values and both integer extremes at
-  multiple positions. Compare each plain path with an equal subclass instance and repeat the
-  observations in separate processes to check whether the values depend on the process.
+- C6. The exact hash layout outside the recorded samples remains open. Measure indices around
+  the inferred 13-bit boundary (8191, 8192, 8193) at each position. On a longer path or a path
+  with a negative or large index, vary interior and endpoint indexes independently to check
+  the inferred endpoint contributions. Compare equal base and subclass instances.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
   to determine where sharing stops.
@@ -256,14 +254,15 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
-- C10. Archive `[1, 2]` as a plain path, an empty top-level subclass, and an empty
-  function-local subclass. Record whether each archive names the class of its input
-  in the running executable. Decode each with its own class in the allowed list and
-  record the error domain and code on failure. Record the result of comparing the archive
-  name with the runtime name as a boolean, separately from the decode result. Run the same
-  subclass controls with secure coding required and optional to distinguish a class lookup
-  failure from a secure-coding restriction. U29's module-qualified name varies by executable,
-  and its nil result does not identify the cause of the decoding failure.
+- C10. Repeat the subclass archive cases with secure coding required. Test a subclass that
+  overrides `init(coder:)` and a custom keyed coder to determine where the inherited decode
+  rejection applies.
+- C11. Decode malformed keyed archives with negative counts, missing values, truncated or
+  overflowing variable-length integers, and extra trailing bytes to determine the error
+  for each. Archive a negative singleton to check the signed scalar representation.
+- C12. Subclass initializers that call `super.init(indexes:length:)` require a designated
+  pointer initializer. A compile probe with a subclass-defined designated initializer would
+  settle the exact source compatibility requirement.
 
 ## Oracle answers
 
@@ -319,18 +318,29 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   for `[]`, `[0]`, `[1]`, and `[1, 2]`. Separate initializations of each tested equal
   pair share identity. Probes `ns_equality_same_indexes`, `ns_equality_different_and_foreign`,
   `ns_hash_values_fixed`, and `ns_identity_of_equal_paths`.
+- U21 hash follow-up. For lengths zero through six, all-zero hashes are
+  `[6, 14, 22, 30, 38, 5, 6]`. At length four, moving one 1 across an otherwise zero
+  path adds a contribution of 1 shifted left by 8, 21, 34, or 47 bits, respectively.
+  The signed-extremes probe records distinct contributions when a negative value occupies
+  the first versus last position. Repeated reads agree within the same process. Probes
+  `ns_hash_by_length`, `ns_hash_by_position`, `ns_hash_signed_extremes`, and
+  `ns_hash_repeatable`.
 - U23–U26. Immutable copies preserve identity. Initialized and bridged instances in
   the class-name probe are `NSIndexPath`. A range copy starts writing at the beginning of
   the destination and writes no elements for an empty range. The full copy writes exactly
   the nodes. Secure coding is supported. Probes `ns_copy`, `ns_class_names`,
   `ns_get_indexes_range`, `ns_get_indexes_all`, and `ns_supports_secure_coding`.
-- U27 remains open. The archive-layout probe is quarantined. A stable probe needs to record
-  the keys and data bytes and normalize variable references in the archive.
-- U28–U29. Secure coding round-trips each of the five plain paths as `NSIndexPath`. The
-  subclass archive has entries for `NSMutableData` and the oracle host's local Swift subclass.
-  Its top-level decode produces no object. The golden identifies the host-specific class name
-  and the decode result. It does not establish a general decoding rule for subclasses. Probes
-  `ns_unarchive_roundtrip` and `ns_subclass_archive`.
+- U27. Keyed archives record `NSIndexPathLength` for all tested lengths. The empty path has
+  no other path field. The singleton adds `NSIndexPathValue` with no data object. The tested
+  longer paths add `NSIndexPathData`, with an `NSMutableData` entry carrying `NS.data`.
+  The two-node payload is `01 02` for `[1, 2]`. For `[-1, Int.max]` it is nine `ff` bytes
+  followed by `01`, then eight `ff` bytes followed by `7f`. Probes `ns_archive_structure`
+  and `ns_archive_payload_bytes`.
+- U28–U29. Secure coding round-trips the five plain paths as `NSIndexPath`. The tested
+  top-level and function-local subclasses archive under their runtime class names. Their
+  top-level reads throw `NSCocoaErrorDomain` code 4864 with either the base class alone or
+  both classes allowed, even though those writes did not require secure coding. Probes
+  `ns_unarchive_roundtrip`, `ns_subclass_archive`, and `ns_subclass_archive_decode_scope`.
 - U30–U33. The paths preserve their lengths and indexes in both directions, including casts
   through `Any`, `AnyObject`, and `NSArray`. The reference path supplies the value path as
   its `AnyHashable` base, and a set containing both equivalent forms has one element.
@@ -346,14 +356,18 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
   both sides of the selected range across all four storage forms (D5, U8, and C9).
 - `NSIndexPath` stores an immutable `IndexPath`. Its comparison uses the unsigned bit
-  representation of each index to match U20. Its hash uses the value path's hash, which
-  preserves the equality contract while the exact reference hash rule remains open (C6).
+  representation of each index to match U20. The reference hash models the observed contributions
+  with a compact form using 13-bit index fields and an alternate form combining the length
+  and shifted endpoints with wrapping addition. The boundary and interior effects are inferred
+  and remain open (C6).
 - A weak cache shares live plain paths by value. Subclasses keep their own instances. The
   pointer initializer is a Swift convenience initializer to allow reuse of existing instances,
   so subclass designated initializers cannot delegate to it as they can on iOS. The internal
   storage initializer is visible across modules. It is compiled without optimization to
   preserve superclass initializer dispatch when allocating a subclass on the Nashi target.
 - The required decoder initializer is designated and initializes its own storage.
-- Nashi's keyed round-trip stores signed 64-bit little-endian indexes as a data object under
-  `NS.indexes`. Interchange with simulator archives awaits a stable layout observation (U27).
-  Subclass archives use the class name of the running binary.
+- Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
+  payload, as inferred from U27. Decoding bounds the count by the payload length and rejects
+  incomplete, overflowing, or excess data. It also reads Nashi's earlier `NS.indexes`
+  representation. The inherited keyed decoder rejects subclasses with a corrupt-coder error
+  to match U29. Subclass encoders still use the class name of the running binary.
