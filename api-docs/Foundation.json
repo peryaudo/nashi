@@ -57751,7 +57751,7 @@
       "url": "https://developer.apple.com/documentation/foundation/locale",
       "area": "Foundation/TypeIndex",
       "compileProbe": "Foundation/TypeIndex/compile_Locale",
-      "membersTranscribed": true
+      "membersTranscribed": false
     },
     {
       "name": "NSOrthography",
