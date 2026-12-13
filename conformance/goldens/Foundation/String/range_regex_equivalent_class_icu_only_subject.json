@@ -1,0 +1,168 @@
+{
+  "probe": "Foundation/String/range_regex_equivalent_class_icu_only_subject",
+  "records": [
+    {
+      "key": "sensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "sensitive decomposedFirst control unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "sensitive decomposedFirst control anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive decomposedFirst precomposedFull unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "sensitive decomposedFirst precomposedFull anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive precomposedFirst precomposedFull unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "sensitive precomposedFirst precomposedFull anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive precomposedFirst control unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "sensitive precomposedFirst control anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "insensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "insensitive decomposedFirst control unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "insensitive decomposedFirst control anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst precomposedFull unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "insensitive decomposedFirst precomposedFull anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive precomposedFirst precomposedFull unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "insensitive precomposedFirst precomposedFull anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive precomposedFirst control unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "insensitive precomposedFirst control anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "941ec39a7317e2a649cd12b96200da7a285feb8c38d2bf91f44112c73292e713"
+}

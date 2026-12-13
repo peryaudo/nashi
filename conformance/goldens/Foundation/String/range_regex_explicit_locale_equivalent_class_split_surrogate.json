@@ -1,0 +1,208 @@
+{
+  "probe": "Foundation/String/range_regex_explicit_locale_equivalent_class_split_surrogate",
+  "records": [
+    {
+      "key": "lowerSplit sensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit sensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit sensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "lowerSplit sensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit sensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit sensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit sensitive precomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "lowerSplit sensitive precomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit sensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit sensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit insensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit insensitive precomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [6, 7]
+    },
+    {
+      "key": "lowerSplit insensitive precomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerSplit insensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "lowerSplit insensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit sensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit sensitive precomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "upperSplit sensitive precomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upperSplit sensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit sensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst decomposedAgain unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive decomposedFirst decomposedAgain anchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive precomposedFirst precomposed unanchored",
+      "kind": "value",
+      "value": [5, 6]
+    },
+    {
+      "key": "upperSplit insensitive precomposedFirst precomposed anchored",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "upperSplit insensitive precomposedFirst decomposed unanchored",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "upperSplit insensitive precomposedFirst decomposed anchored",
+      "kind": "value",
+      "value": [4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c910b4c79a323ac0b037766d010a11f22905ca5f320d0bfe3171b988de3903"
+}
