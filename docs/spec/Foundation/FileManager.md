@@ -963,3 +963,8 @@ The `filemanager-codex` and `filemanager-conform` reruns of
 `make conform FILTER=Foundation/FileManager` printed only the `tools/conform`
 invocation. Both ended with `state=exited` and `exit=killed` from
 `harness/long-run wait` before the judge printed a verdict.
+
+On branch head `19c33e6d8`, the `filemanager-check` run of
+`make conform FILTER=Foundation/FileManager` printed only the conform
+invocation. `harness/long-run wait` reported `state=exited` and
+`exit=killed` before the judge returned a verdict.
