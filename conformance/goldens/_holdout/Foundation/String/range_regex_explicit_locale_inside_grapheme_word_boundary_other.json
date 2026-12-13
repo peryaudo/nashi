@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/String/range_regex_explicit_locale_inside_grapheme_word_boundary_other",
+  "records": [
+    {
+      "key": "fromFirstMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [10, 12]
+    },
+    {
+      "key": "fromFirstMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "fromFirstMark composedMarkThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromFirstMark boundaryThenComposedMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromFirstMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromSecondMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [10, 12]
+    },
+    {
+      "key": "fromSecondMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "fromSecondMark composedMarkThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromSecondMark boundaryThenComposedMark",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fromSecondMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1446b8832d29158f6e7dd2523a3cbb73463ac8eb07921cd13c8600dddacbc57"
+}

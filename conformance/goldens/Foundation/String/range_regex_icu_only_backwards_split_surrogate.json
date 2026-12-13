@@ -1,0 +1,383 @@
+{
+  "probe": "Foundation/String/range_regex_icu_only_backwards_split_surrogate",
+  "records": [
+    {
+      "key": "forward beforeFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward beforeFirst deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward beforeFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward beforeFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward beforeFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward insideFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward insideFirst deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "forward insideFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward insideFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward insideFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward afterFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward afterFirst deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "forward afterFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward afterFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward afterFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward insideSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward insideSecond deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "forward insideSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward insideSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward insideSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward afterSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward afterSecond deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "forward afterSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "forward afterSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "forward afterSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards beforeFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards beforeFirst deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards beforeFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards beforeFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards beforeFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards insideFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards insideFirst deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "backwards insideFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards insideFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards insideFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards afterFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards afterFirst deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "backwards afterFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards afterFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards afterFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards insideSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards insideSecond deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "backwards insideSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards insideSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards insideSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards afterSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards afterSecond deseret",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "backwards afterSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "backwards afterSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "backwards afterSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards beforeFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards beforeFirst deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards beforeFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards beforeFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards beforeFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards insideFirst deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards insideFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterFirst basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards afterFirst deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterFirst basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterFirst basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards afterFirst highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards insideSecond deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards insideSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards insideSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterSecond basicLatin",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards afterSecond deseret",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterSecond basicLatinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "anchoredBackwards afterSecond basicLatinBeforeDeseret",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "anchoredBackwards afterSecond highSurrogate",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee68b300db38bbac299646391ce9df97cb1bb9ffbb71517db34030a47293465e"
+}

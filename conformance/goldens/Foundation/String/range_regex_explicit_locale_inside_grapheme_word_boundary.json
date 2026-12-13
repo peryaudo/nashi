@@ -1,0 +1,413 @@
+{
+  "probe": "Foundation/String/range_regex_explicit_locale_inside_grapheme_word_boundary",
+  "records": [
+    {
+      "key": "nil fromBase boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromBase precomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromBase boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromBase decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromBase nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromBase boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromBase reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromBase boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromBase storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromFirstMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromFirstMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromFirstMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromFirstMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromFirstMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromFirstMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromFirstMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil fromFirstMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromFirstMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil fromSecondMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromSecondMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromSecondMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromSecondMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "nil fromSecondMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromSecondMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromSecondMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromSecondMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil fromSecondMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromBase boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromBase precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromBase boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromBase decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromBase nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromBase boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromBase reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromBase boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromBase storedMarksThenBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "en_US fromFirstMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromFirstMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromFirstMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromFirstMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromFirstMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromFirstMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromFirstMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromFirstMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromFirstMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromSecondMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "en_US fromSecondMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromSecondMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "en_US fromSecondMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US fromSecondMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromBase boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromBase precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromBase boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromBase decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromBase nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromBase boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromBase reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromBase boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromBase storedMarksThenBoundary",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "tr_TR fromFirstMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromFirstMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromFirstMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromFirstMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromFirstMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromFirstMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromFirstMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromFirstMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromFirstMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromSecondMark boundaryThenPrecomposed",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromSecondMark precomposedThenBoundary",
+      "kind": "value",
+      "value": [11, 13]
+    },
+    {
+      "key": "tr_TR fromSecondMark boundaryThenDecomposed",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromSecondMark decomposedThenBoundary",
+      "kind": "value",
+      "value": [7, 10]
+    },
+    {
+      "key": "tr_TR fromSecondMark nonBoundaryThenPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromSecondMark boundaryThenReorderedMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromSecondMark reorderedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromSecondMark boundaryThenStoredMarks",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR fromSecondMark storedMarksThenBoundary",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7e5dedaaadc6ff57c92dd9fb495cb86be0ca1e7e72c373bd18dee1ad94be91b"
+}

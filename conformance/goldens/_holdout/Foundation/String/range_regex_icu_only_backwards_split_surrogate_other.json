@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/range_regex_icu_only_backwards_split_surrogate_other",
+  "records": [
+    {
+      "key": "insideFirst latin",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "insideFirst math",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "insideFirst latinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "insideSecond latin",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "insideSecond math",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "insideSecond latinAtEnd",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterSecond latin",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "afterSecond math",
+      "kind": "value",
+      "value": [3, 5]
+    },
+    {
+      "key": "afterSecond latinAtEnd",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a506e74c4a56f35f5c06499195561df761e179bf3af781706d5f5dc8eaadf34d"
+}
