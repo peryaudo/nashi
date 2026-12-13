@@ -766,8 +766,15 @@ Change time across a creation-date read
   Catalyst but not on iOS (https://developer.apple.com/documentation/foundation/process),
   and a write in one probe read back in another would make the record depend on run order
   and on state the host left behind (R67). The oracle's three runs are each a new process, but
-  a probe that writes in one and reads in the next records something else in the first run than
-  in the later ones, so it gets no golden (`oracle/OracleHost/README.md`, steps 5 and 6).
+  a probe that records whether it wrote or found the file records something else in the first
+  run than in the later ones, so it gets no golden (`oracle/OracleHost/README.md`, steps 5
+  and 6). A probe that writes only when its file is missing and records only the date could
+  get one: the host keeps the app's container between runs (the same file, "What is
+  written"), so the later runs would read a file of an earlier process. It is not asked,
+  because its record on the target would be decided by what an earlier run left (R67): the
+  target's temporary directory is `/tmp`, which outlives a run and is shared by the worktrees
+  of one machine. A target that forgets the date between processes would pass where no file
+  was left and fail afterwards, a flaky probe.
   Nor does the host's launch contract give a probe a child process that runs only the read
   (the same file, "Plan" and "Journal"). A birth-time read through `stat` does not stand in
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
