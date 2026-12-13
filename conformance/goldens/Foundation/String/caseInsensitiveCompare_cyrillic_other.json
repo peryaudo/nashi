@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/caseInsensitiveCompare_cyrillic_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "longer",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e66d9ecf60517340399abe276849defe8a5439126e044173f86e8103e8485be"
+}

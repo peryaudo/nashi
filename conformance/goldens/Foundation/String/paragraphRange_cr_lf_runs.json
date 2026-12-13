@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/String/paragraphRange_cr_lf_runs",
+  "records": [
+    {
+      "key": "p0",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "p1",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "p2",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "p3",
+      "kind": "value",
+      "value": [2, 4]
+    },
+    {
+      "key": "p4",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "p5",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "p6",
+      "kind": "value",
+      "value": [5, 7]
+    },
+    {
+      "key": "p7",
+      "kind": "value",
+      "value": [7, 8]
+    },
+    {
+      "key": "p8",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "p9",
+      "kind": "value",
+      "value": [8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13720cbea47733cabbf806031d738bb5144b807797f3b9062446d4d0fe6307c8"
+}

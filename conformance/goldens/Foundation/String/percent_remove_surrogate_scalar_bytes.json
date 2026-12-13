@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/percent_remove_surrogate_scalar_bytes",
+  "records": [
+    {
+      "key": "highSurrogate",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowSurrogate",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6192f449bb1812023d62f14b23f91db0e3708fc98eaec3593856ea0610eb2528"
+}

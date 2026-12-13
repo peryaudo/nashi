@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/lineRange_inside_crlf_pair",
+  "records": [
+    {
+      "key": "beforeLF",
+      "kind": "value",
+      "value": [0, 4]
+    },
+    {
+      "key": "afterCRLF",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "secondCRLFmid",
+      "kind": "value",
+      "value": [4, 8]
+    },
+    {
+      "key": "spanTwo",
+      "kind": "value",
+      "value": [0, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "146cd8a4cd8087d2c65a3f364eff100637f446e9ffa005001b0b7c4d79e33488"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_lossy_latin1_ascii_variant",
+  "records": [
+    {
+      "key": "latin1Mixed",
+      "kind": "value",
+      "value": [63, 57, 32, 63, 233]
+    },
+    {
+      "key": "latin1Strict",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "asciiMarks",
+      "kind": "value",
+      "value": [115, 255, 111, 255, 120]
+    },
+    {
+      "key": "asciiEmojiPair",
+      "kind": "value",
+      "value": [97, 255, 255, 98]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c462f617d890a7134c958bb7ae385a784726b3007913e05ddbaec237311aa5a8"
+}

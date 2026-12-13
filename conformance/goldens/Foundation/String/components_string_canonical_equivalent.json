@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/components_string_canonical_equivalent",
+  "records": [
+    {
+      "key": "precomposedSeparator",
+      "kind": "value",
+      "value": [
+        ["78", "7c"],
+        ["7c", "79", "7c"],
+        ["7c", "7a"]
+      ]
+    },
+    {
+      "key": "decomposedSeparator",
+      "kind": "value",
+      "value": [
+        ["78", "7c"],
+        ["7c", "79", "7c"],
+        ["7c", "7a"]
+      ]
+    },
+    {
+      "key": "markOnly",
+      "kind": "value",
+      "value": [
+        ["61", "62", "301"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ded8995429c3357c83d9a0f11a627ccfd73863cf53c4240c9c04bab4c58b722"
+}

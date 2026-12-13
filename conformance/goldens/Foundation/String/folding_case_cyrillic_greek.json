@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/folding_case_cyrillic_greek",
+  "records": [
+    {
+      "key": "cyrillic",
+      "kind": "value",
+      "value": ["436", "443", "43a"]
+    },
+    {
+      "key": "greekSigma",
+      "kind": "value",
+      "value": ["3c3", "3c3"]
+    },
+    {
+      "key": "german",
+      "kind": "value",
+      "value": ["73", "73"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df2ed76acf99d31508068403661b6643a3b46dff87ce6d69e841f70dcf2f403"
+}

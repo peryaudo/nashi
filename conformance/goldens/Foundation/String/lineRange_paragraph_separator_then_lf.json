@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/lineRange_paragraph_separator_then_lf",
+  "records": [
+    {
+      "key": "line_inCd",
+      "kind": "value",
+      "value": [3, 6]
+    },
+    {
+      "key": "paragraph_inCd",
+      "kind": "value",
+      "value": [3, 9]
+    },
+    {
+      "key": "line_inEf",
+      "kind": "value",
+      "value": [6, 9]
+    },
+    {
+      "key": "paragraph_inEf",
+      "kind": "value",
+      "value": [3, 9]
+    },
+    {
+      "key": "line_inGh",
+      "kind": "value",
+      "value": [9, 12]
+    },
+    {
+      "key": "paragraph_inGh",
+      "kind": "value",
+      "value": [9, 12]
+    },
+    {
+      "key": "line_atEnd",
+      "kind": "value",
+      "value": [12, 12]
+    },
+    {
+      "key": "paragraph_atEnd",
+      "kind": "value",
+      "value": [12, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6de1a63db878625395b4abb85744a6d715cbc30bf3c6aa17964b42adeda8289"
+}

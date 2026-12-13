@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/compare_range_locale_numeric_variant",
+  "records": [
+    {
+      "key": "caseRange",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "forcedBoth",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalMarks",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "numeric",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "swedishO",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "noLocaleO",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da55791bbb777541a0e1324590e6e50dcd6e1aeb7243ccdd457491359e13090"
+}

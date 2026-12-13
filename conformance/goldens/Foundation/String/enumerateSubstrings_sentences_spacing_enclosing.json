@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_sentences_spacing_enclosing",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["Go now!   ", "Why? ", "Because.\n", "Then stop"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 15],
+        [15, 24],
+        [24, 33]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 10],
+        [10, 15],
+        [15, 24],
+        [24, 33]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f53f0870b9771855779f9b8e1fd8f6465a21057bab76318ffd02135b7afeaa5"
+}

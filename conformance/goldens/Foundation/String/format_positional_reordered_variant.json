@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/format_positional_reordered_variant",
+  "records": [
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": "q s p q"
+    },
+    {
+      "key": "mixed",
+      "kind": "value",
+      "value": "14/id"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a90869f6dc724ebc59aa16faec4da87def90317044d590882adb3b4c29de3938"
+}

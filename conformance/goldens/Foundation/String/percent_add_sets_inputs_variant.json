@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/percent_add_sets_inputs_variant",
+  "records": [
+    {
+      "key": "hostCJK",
+      "kind": "value",
+      "value": "%E4%B8%AD%E6%96%87%20a"
+    },
+    {
+      "key": "fragment",
+      "kind": "value",
+      "value": "a%20b%23c?d/e%5Bf%5D%25g"
+    },
+    {
+      "key": "queryPlus",
+      "kind": "value",
+      "value": "x%20+%20y%20&%20z=1"
+    },
+    {
+      "key": "user",
+      "kind": "value",
+      "value": "me%3Ayou%40h%2Fp;q"
+    },
+    {
+      "key": "password",
+      "kind": "value",
+      "value": "a%3Ab%40c%2Fd;e"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "a%20b/c%3Fd"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5167c706a73be1b2d648ba92e0383d960b27ad4a8e75054ceb44d2f304a8b3a0"
+}

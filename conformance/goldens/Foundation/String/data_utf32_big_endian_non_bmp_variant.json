@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/data_utf32_big_endian_non_bmp_variant",
+  "records": [
+    {
+      "key": "big",
+      "kind": "value",
+      "value": [0, 0, 0, 97, 0, 1, 0, 0]
+    },
+    {
+      "key": "little",
+      "kind": "value",
+      "value": [128, 246, 1, 0]
+    },
+    {
+      "key": "utf16Big",
+      "kind": "value",
+      "value": [216, 61, 222, 128]
+    },
+    {
+      "key": "bomUtf16",
+      "kind": "value",
+      "value": [255, 254, 97, 0, 98, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbe8b0cc0ae1831494978f8a205a7ea00c0f8adca81bc20f9a31eef7c0bb45ef"
+}

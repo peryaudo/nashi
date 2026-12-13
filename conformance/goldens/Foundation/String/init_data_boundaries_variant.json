@@ -1,0 +1,43 @@
+{
+  "probe": "Foundation/String/init_data_boundaries_variant",
+  "records": [
+    {
+      "key": "asciiHigh",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "utf8Truncated",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "utf8BadContinuation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "utf16LEPair",
+      "kind": "value",
+      "value": ["1f680", "41"]
+    },
+    {
+      "key": "utf16BOMOnlyBig",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "utf8BOMThenA",
+      "kind": "value",
+      "value": ["41"]
+    },
+    {
+      "key": "latin1Bytes",
+      "kind": "value",
+      "value": ["c0", "20", "ff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4932a11f05a7da669f954fc993855fe6489a6e49d03c9921fb8b94ea0e11669"
+}

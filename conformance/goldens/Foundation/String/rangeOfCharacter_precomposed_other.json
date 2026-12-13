@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/rangeOfCharacter_precomposed_other",
+  "records": [
+    {
+      "key": "baseInPrecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "precomposedInDecomposed",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "markInDecomposed",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "baseInDecomposed",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63a080b05cf35edb27c1111f9679d53bb77f80139d17e408f9fc546bf906844d"
+}

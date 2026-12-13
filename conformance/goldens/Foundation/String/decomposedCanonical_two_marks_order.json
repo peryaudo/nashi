@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/decomposedCanonical_two_marks_order",
+  "records": [
+    {
+      "key": "reorder",
+      "kind": "value",
+      "value": ["6f", "323", "301"]
+    },
+    {
+      "key": "precomposedBelow",
+      "kind": "value",
+      "value": ["61", "323", "302"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35058f3d0b506f0f7480b95bf2086ac2277012a140c12e9470eaea44c13d3047"
+}

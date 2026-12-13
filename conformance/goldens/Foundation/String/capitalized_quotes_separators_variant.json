@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/capitalized_quotes_separators_variant",
+  "records": [
+    {
+      "key": "quotes",
+      "kind": "value",
+      "value": "He Said \"Go\" It's 'Fine'"
+    },
+    {
+      "key": "punct",
+      "kind": "value",
+      "value": "A,B;C.D-E_F/G"
+    },
+    {
+      "key": "spaces",
+      "kind": "value",
+      "value": "   X   Yy   "
+    },
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": "3Rd 4Th A1B"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0c8eff5665259d7b53ff74ba79fd3830158371192f5434464558711aed98c7a"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/canBeConverted_boundaries_variant",
+  "records": [
+    {
+      "key": "asciiControls",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "asciiFirstBeyond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "latinLast",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "latinFirstBeyond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "macRomanAccent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "macRomanHiragana",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eucKanji",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "eucLatinAccent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a73d7028537abe9cb8f8e4dd848839b950819a96f474f5aa276d42677b9632d"
+}

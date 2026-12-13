@@ -1,0 +1,35 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_composed_zwj_flags_enclosing",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["🇺🇸", "🇫🇷", "👩‍💻", "ẹ́", "z"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 8],
+        [8, 13],
+        [13, 16],
+        [16, 17]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [0, 4],
+        [4, 8],
+        [8, 13],
+        [13, 16],
+        [16, 17]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "631840e42be49ff7d808dbcb6eba11f301a250bb6a8593b6c2543b8a0cd1294a"
+}

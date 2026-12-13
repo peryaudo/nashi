@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/format_arguments_nsnumber_negative_variant",
+  "records": [
+    {
+      "key": "negativeInt",
+      "kind": "value",
+      "value": "<-123>"
+    },
+    {
+      "key": "negativeDouble",
+      "kind": "value",
+      "value": "<-0.5>"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "-4|z|6"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13147fab89d76df6013bc078ed8124362d35ea819303ee5d3160a35e9c8cd467"
+}

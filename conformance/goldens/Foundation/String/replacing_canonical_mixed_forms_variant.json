@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacing_canonical_mixed_forms_variant",
+  "records": [
+    {
+      "key": "decomposedReceiver",
+      "kind": "value",
+      "value": ["58", "62"]
+    },
+    {
+      "key": "decomposedReceiverLiteral",
+      "kind": "value",
+      "value": ["61", "30a", "62"]
+    },
+    {
+      "key": "precomposedReceiver",
+      "kind": "value",
+      "value": ["59", "62"]
+    },
+    {
+      "key": "caseInsensitive",
+      "kind": "value",
+      "value": ["2d", "20", "2d", "20", "2d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b548b592dd5f5d1f1ba6c06abbe61c1911824d7506fb412181427128de39d850"
+}

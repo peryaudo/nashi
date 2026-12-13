@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/padding_start_index_wraps",
+  "records": [
+    {
+      "key": "wrapOne",
+      "kind": "value",
+      "value": "zyzxyz"
+    },
+    {
+      "key": "wrapEnd",
+      "kind": "value",
+      "value": "zzxyzx"
+    },
+    {
+      "key": "noPadNeeded",
+      "kind": "value",
+      "value": "zz"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e11ab2023c90e4d5b0d62d911311a8482452031894deaac569455d620c9ecf6"
+}

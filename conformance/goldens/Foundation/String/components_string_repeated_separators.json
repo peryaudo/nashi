@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/components_string_repeated_separators",
+  "records": [
+    {
+      "key": "odd",
+      "kind": "value",
+      "value": ["a", ",b"]
+    },
+    {
+      "key": "only",
+      "kind": "value",
+      "value": ["", "", ""]
+    },
+    {
+      "key": "threeChars",
+      "kind": "value",
+      "value": ["1", "2", "", "3"]
+    },
+    {
+      "key": "overlap",
+      "kind": "value",
+      "value": ["", "a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "164a1f847511564c4f01718a02f3ec27267883df9efb1dd0d5fc669868e1ebf2"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/transform_variety_inputs_variant",
+  "records": [
+    {
+      "key": "strip",
+      "kind": "value",
+      "value": "Łodz swiety Angstrom"
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "lower me"
+    },
+    {
+      "key": "unicodeName",
+      "kind": "value",
+      "value": "\\N{LATIN SMALL LETTER E WITH ACUTE}\\N{HIRAGANA LETTER A}!"
+    },
+    {
+      "key": "xml",
+      "kind": "value",
+      "value": "q&r<s>&#xE9;&#x3042;"
+    },
+    {
+      "key": "kataReverse",
+      "kind": "value",
+      "value": "かkいい"
+    },
+    {
+      "key": "kataForward",
+      "kind": "value",
+      "value": "カkイー"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eeebe00b79448c199af7727b411c4d4e21349702a9c3e5a22c8464b5670d52e"
+}

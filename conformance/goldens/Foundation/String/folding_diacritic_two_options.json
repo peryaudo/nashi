@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/folding_diacritic_two_options",
+  "records": [
+    {
+      "key": "french",
+      "kind": "value",
+      "value": "a la creme ca"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "ecole ete"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f13c99ba12463fba5cf97d6b129a5e2fffd732b9d42798e70d90a0799eba5c86"
+}

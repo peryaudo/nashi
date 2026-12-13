@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/trimming_sets_inputs_variant",
+  "records": [
+    {
+      "key": "punctuation",
+      "kind": "value",
+      "value": "a.b"
+    },
+    {
+      "key": "tabs",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "marksTail",
+      "kind": "value",
+      "value": ["6f", "65"]
+    },
+    {
+      "key": "marksOnly",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a43736b4b30b3f3e5361a517aead77d3d89d5fd481453762f68dd8c4856b4d2"
+}

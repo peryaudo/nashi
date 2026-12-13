@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/commonPrefix_surrogate_and_canonical",
+  "records": [
+    {
+      "key": "sharedHighSurrogate",
+      "kind": "value",
+      "value": ["78", "79"]
+    },
+    {
+      "key": "precomposedFirst",
+      "kind": "value",
+      "value": ["6e", "61", "ef", "76", "65"]
+    },
+    {
+      "key": "decomposedFirst",
+      "kind": "value",
+      "value": ["6e", "61", "69", "308"]
+    },
+    {
+      "key": "insensitiveMixed",
+      "kind": "value",
+      "value": "HELlo wORLD"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16dd69e43f2d708b571a09a991f8a849ddb63d2415317901a569cbda85d652ac"
+}

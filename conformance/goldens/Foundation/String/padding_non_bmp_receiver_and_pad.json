@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/padding_non_bmp_receiver_and_pad",
+  "records": [
+    {
+      "key": "extendPad",
+      "kind": "value",
+      "value": ["61", "1f600", "1f600"]
+    },
+    {
+      "key": "extendReceiver",
+      "kind": "value",
+      "value": ["1f600", "62", "2e", "2e", "2e", "2e"]
+    },
+    {
+      "key": "truncateMid",
+      "kind": "value",
+      "value": ["1f600", "fffd"]
+    },
+    {
+      "key": "truncateFirst",
+      "kind": "value",
+      "value": ["fffd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c83849fedc966de18fcc87777cf58e9834f6b701e0844f5b6313aff57e5db8e"
+}

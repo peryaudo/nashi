@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/String/lengthOfBytes_encodings_non_bmp_variant",
+  "records": [
+    {
+      "key": "utf8",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "utf16BE",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "utf16",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "utf32LE",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "latin1",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "ascii",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "maxUtf16",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "maxUtf16BE",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "maxUtf8",
+      "kind": "value",
+      "value": 36
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e42c36bbd71dca7709bbfd1e76226d19f9f54926600db846c81d118e43b7781"
+}

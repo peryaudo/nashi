@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/replacingCharacters_scalar_index_mid_grapheme",
+  "records": [
+    {
+      "key": "baseOnly",
+      "kind": "value",
+      "value": ["61", "45", "301", "63"]
+    },
+    {
+      "key": "markOnly",
+      "kind": "value",
+      "value": ["61", "65", "63"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e57e4246fe0e04cefd46e00ebff2a8b933ab00c923e2a26455ab25bb98de88e"
+}

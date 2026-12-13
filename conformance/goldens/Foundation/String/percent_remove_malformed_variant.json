@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/percent_remove_malformed_variant",
+  "records": [
+    {
+      "key": "shortTail",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "oneDigitTail",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "badFirst",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "badSecond",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "lowerCase",
+      "kind": "value",
+      "value": "あ"
+    },
+    {
+      "key": "lonelyContinuation",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "truncatedSequence",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "fourByte",
+      "kind": "value",
+      "value": "🚀!"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfbaf6d793fcbdf26df91a4def42eed9de70c8484605d1a3f83cd55e53c0c748"
+}

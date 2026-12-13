@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/String/range_options_turkish_reverse_variant",
+  "records": [
+    {
+      "key": "noLocale",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "turkish",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "backwardsInsensitive",
+      "kind": "value",
+      "value": [7, 9]
+    },
+    {
+      "key": "canonicalDecomposedNeedle",
+      "kind": "value",
+      "value": [3, 4]
+    },
+    {
+      "key": "canonicalLiteral",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tailRange",
+      "kind": "value",
+      "value": [3, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce4a5f444fdca888dacc480b3fc84a08786413ca2cbd1b6202c36f5ccd227895"
+}

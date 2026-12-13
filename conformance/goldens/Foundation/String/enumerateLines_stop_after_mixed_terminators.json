@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/String/enumerateLines_stop_after_mixed_terminators",
+  "records": [
+    {
+      "key": "seen",
+      "kind": "value",
+      "value": ["k1", "k2"]
+    },
+    {
+      "key": "emptyCalls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "372cd86aade83b5c2ea67fde2170b3976331d9d4a319024d16b5dbf52c54d4b6"
+}

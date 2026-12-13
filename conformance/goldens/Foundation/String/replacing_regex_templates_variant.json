@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacing_regex_templates_variant",
+  "records": [
+    {
+      "key": "swap",
+      "kind": "value",
+      "value": "v=k"
+    },
+    {
+      "key": "wholeMatch",
+      "kind": "value",
+      "value": "<cat> <dog>"
+    },
+    {
+      "key": "wordStart",
+      "kind": "value",
+      "value": "#ne #wo #hree"
+    },
+    {
+      "key": "escapedDollar",
+      "kind": "value",
+      "value": "$1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71fe20e13aea857abbc5a964a0bd032adafc63091e337efdb3ec788ebf487470"
+}

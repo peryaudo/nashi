@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/String/normalization_hangul_compat_variant",
+  "records": [
+    {
+      "key": "decomposeLV",
+      "kind": "value",
+      "value": ["1112", "1161", "11ab", "1100", "1173", "11af"]
+    },
+    {
+      "key": "composeLV",
+      "kind": "value",
+      "value": ["d558"]
+    },
+    {
+      "key": "composeLVT",
+      "kind": "value",
+      "value": ["d55c"]
+    },
+    {
+      "key": "trailingOnly",
+      "kind": "value",
+      "value": ["d55c", "11ab"]
+    },
+    {
+      "key": "greek",
+      "kind": "value",
+      "value": ["3b1", "313", "345"]
+    },
+    {
+      "key": "compatKana",
+      "kind": "value",
+      "value": ["30ab", "3099"]
+    },
+    {
+      "key": "compatUnit",
+      "kind": "value",
+      "value": ["6b", "67", "54", "45", "4c"]
+    },
+    {
+      "key": "compatTM",
+      "kind": "value",
+      "value": ["54", "4d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a6f7512282378b74105fd4a5353292324af4001abbeb10a4f467f217bd377d5"
+}

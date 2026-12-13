@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/format_locale_grouping_regions_variant",
+  "records": [
+    {
+      "key": "spanish",
+      "kind": "value",
+      "value": "1.234.567"
+    },
+    {
+      "key": "austrian",
+      "kind": "value",
+      "value": "1.234.567"
+    },
+    {
+      "key": "portuguese",
+      "kind": "value",
+      "value": "1.234,50"
+    },
+    {
+      "key": "russian",
+      "kind": "value",
+      "value": "0,5"
+    },
+    {
+      "key": "enUS",
+      "kind": "value",
+      "value": "1,234,567"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caa441b6543d6f3f88f61456ff4309c2c11d6b30acc6993c2ebf8fc371bfb91b"
+}

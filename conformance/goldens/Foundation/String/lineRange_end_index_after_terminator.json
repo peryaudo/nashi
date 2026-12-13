@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/lineRange_end_index_after_terminator",
+  "records": [
+    {
+      "key": "lf",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "cr",
+      "kind": "value",
+      "value": [4, 4]
+    },
+    {
+      "key": "crlf",
+      "kind": "value",
+      "value": [6, 6]
+    },
+    {
+      "key": "paragraphCrlf",
+      "kind": "value",
+      "value": [6, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "187b2d89050581cf4b0786b82ee9275ca1899e6b443116980c2a0dc728a74c32"
+}

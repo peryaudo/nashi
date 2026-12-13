@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/folding_width_fullwidth_digits",
+  "records": [
+    {
+      "key": "digits",
+      "kind": "value",
+      "value": ["31", "32", "33"]
+    },
+    {
+      "key": "latin",
+      "kind": "value",
+      "value": ["41", "62"]
+    },
+    {
+      "key": "halfwidthKana",
+      "kind": "value",
+      "value": ["30ab", "30ca"]
+    },
+    {
+      "key": "ideographicSpace",
+      "kind": "value",
+      "value": ["3000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "693d6f52322e241a12fa08b0bc0683db78e9e78062e3bf156d9424119aedb345"
+}

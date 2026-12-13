@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_float_rounding_halves_variant",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0 2 2 1.00 0.2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70930bb1581abc7914c10b7cf2bd9b6f1ae8c0c92406d9458130d70965efe875"
+}

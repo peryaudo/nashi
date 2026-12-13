@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/precomposedCanonical_two_marks_order",
+  "records": [
+    {
+      "key": "belowFirst",
+      "kind": "value",
+      "value": ["1eb7"]
+    },
+    {
+      "key": "aboveFirst",
+      "kind": "value",
+      "value": ["1eb7"]
+    },
+    {
+      "key": "uTwoMarks",
+      "kind": "value",
+      "value": ["1ee9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dded22aa32806599091f0bb14daf5aa4d49d9bf2d837bb50e6e506ba5208ea5b"
+}

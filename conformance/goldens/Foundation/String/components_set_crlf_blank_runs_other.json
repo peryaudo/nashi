@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/String/components_set_crlf_blank_runs_other",
+  "records": [
+    {
+      "key": "newlines",
+      "kind": "value",
+      "value": ["a", "", "", "", "", "", "b"]
+    },
+    {
+      "key": "whitespaces",
+      "kind": "value",
+      "value": ["x", "", "", "y", "", "", "z"]
+    },
+    {
+      "key": "leading",
+      "kind": "value",
+      "value": ["", "", "q"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c769b38451f2ed3f6da64ccea149fe2567f72c733b3fc3898d14a8b4c6aff3"
+}

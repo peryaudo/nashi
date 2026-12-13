@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacingCharacters_ranges_variant",
+  "records": [
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": "12:ab:56"
+    },
+    {
+      "key": "fromEnd",
+      "kind": "value",
+      "value": "xyz?"
+    },
+    {
+      "key": "fromStart",
+      "kind": "value",
+      "value": ">xyz"
+    },
+    {
+      "key": "tailOccurrences",
+      "kind": "value",
+      "value": "a.bb.bb.bb"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f623c743eff0d76779849fb83f4408f7e55facfa3209e67cdbb8a04caeb1cfea"
+}

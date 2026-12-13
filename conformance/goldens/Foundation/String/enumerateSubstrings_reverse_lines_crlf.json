@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/enumerateSubstrings_reverse_lines_crlf",
+  "records": [
+    {
+      "key": "substrings",
+      "kind": "value",
+      "value": ["m3", "", "m2", "m1"]
+    },
+    {
+      "key": "ranges",
+      "kind": "value",
+      "value": [
+        [8, 10],
+        [7, 7],
+        [4, 6],
+        [0, 2]
+      ]
+    },
+    {
+      "key": "enclosing",
+      "kind": "value",
+      "value": [
+        [8, 11],
+        [7, 8],
+        [4, 7],
+        [0, 4]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4f864ee2a6983a067009ab8ff544920aac127dc7eded1247a7bc50114436335"
+}

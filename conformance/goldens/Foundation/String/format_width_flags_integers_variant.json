@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/String/format_width_flags_integers_variant",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "[    77][8    ][00042][+3][ 4][ff][010]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda967f1c6682877b5eb4aafc28d0ddcd43b2928b4e9c29cf6a8fa002db2810e"
+}

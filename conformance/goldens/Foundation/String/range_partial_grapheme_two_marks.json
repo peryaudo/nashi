@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/String/range_partial_grapheme_two_marks",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "baseLiteral",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "baseBelow",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "canonicalForm",
+      "kind": "value",
+      "value": [1, 3]
+    },
+    {
+      "key": "canonicalFormBackwards",
+      "kind": "value",
+      "value": [1, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe91f2f0543b0b5bdd09cae05bd40611ddf129a832a31430971236e85cd008d9"
+}
