@@ -480,18 +480,19 @@ def check_pending(run, identifier):
         raise Refused(2, "the outstanding oracle requests cannot be checked")
 
 
-def cached_answer(path, entry):
-    """Return source, time of the cache write and outcome. Cache hits do not rewrite a file."""
+def cached_answer(run, path, entry):
+    """Verify the key before trusting even the id. Cache hits do not rewrite a file."""
     source, env = entry.get("source_sha256"), entry.get("oracle_env_sha256")
     probe = Probe(entry["id"], os.path.dirname(path) == CACHE_HOLDOUT, source)
-    if (type(entry.get("cache")) is not int or entry["cache"] != CACHE_VERSION or entry.get("holdout") is not probe.holdout
+    if (not run.PROBE_ID.match(probe.id) or type(entry.get("cache")) is not int or entry["cache"] != CACHE_VERSION
+            or entry.get("holdout") is not probe.holdout
             or not all(isinstance(d, str) and re.fullmatch("[0-9a-f]{64}", d) for d in (source, env))
             or path != cache_path(probe, env) or not isinstance(entry.get("status"), str)
             or not isinstance(entry.get("detail"), str) or not isinstance(entry.get("screenshots"), list)
             or not all(isinstance(key, str) for key in entry["screenshots"])
             or (entry["status"] in ("crash", "timeout") and entry.get("document", False) is not None)):
         raise ValueError("invalid oracle cache entry")
-    return source, os.lstat(path).st_mtime_ns, entry["status"]
+    return source, entry["status"]
 
 
 def require_ended(found, answers):
@@ -531,12 +532,12 @@ def forget(identifier, digest=None):
                 raise ValueError("%s: %s" % (where, str(error).replace(path + ": ", "")))
             if not isinstance(entry, dict) or not isinstance(entry.get("id"), str):
                 raise ValueError("%s: the cache entry does not say which probe it is of" % where)
+            if digest is not None:
+                source, status = cached_answer(run, path, entry)
+                if entry["id"] == identifier and source == digest:
+                    answers.append((os.lstat(path).st_mtime_ns, status))
             if entry["id"] == identifier:
                 found.append(path)
-                if digest is not None:
-                    source, written, status = cached_answer(path, entry)
-                    if source == digest:
-                        answers.append((written, status))
     if digest is not None:
         require_ended(found, answers)
     for number, path in enumerate(found):

@@ -1052,7 +1052,12 @@ def discard(root, probe_id, forget):
         # A holdout probe can still have a line in a public list from before it moved.
         quarantines = quarantine_lists(root, secret=PUBLIC not in holders)
         listing = next((QUARANTINE_FILES[kind] for kind, ids in quarantines.items() if probe_id in ids), None)
-        listed = passing_lists(root, read_status(root) if listing is None else None, secret=True)
+        try:
+            status = read_status(root) if listing is None else None
+        except ConformError:
+            # A JSON diagnostic can quote an arbitrary key from the input.
+            raise ConformError("conformance/STATUS.json cannot be read to check the passing lists")
+        listed = passing_lists(root, status, secret=True)
         golden = name[:2] + (name[2] + ".json",)
         for kind in (PUBLIC, HOLDOUT):
             if probe_id in listed[kind]:

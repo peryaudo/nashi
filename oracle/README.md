@@ -106,12 +106,16 @@ again. Nothing else that the run reads (ProbeKit, the host, `api-docs/`) is part
 golden in git does not change with them either.
 
 For `tools/conform --discard`, the root daemon's `--forget <id>` removes all entries for the
-id in both sets and returns `{"forgotten": <count>}`. With `--if-ended <source-sha256>`, it
-first checks that no outstanding job names the probe or its area, then considers only entries
-for this id and source across both sets and all environments. The newest file modification
+id in both sets and returns `{"forgotten": <count>}` as its entire reply. With
+`--if-ended <source-sha256>`, the count must be positive. The daemon first checks that no
+outstanding job names the probe or its area. It verifies the key of every entry before
+trusting the id, then considers answers for this id and source across both sets and all
+environments. The newest file modification
 time in nanoseconds marks the last write. A cache hit leaves that time unchanged. At least
 one matching entry must exist and every entry tied for newest must say `crash` or `timeout`.
-Refusal exits 2 with a reason that names no probe and removes nothing.
+Refusal exits 2 and removes nothing. On stderr the daemon writes `oracle-daemon: ` followed
+by a fixed reason. The comparator relays only recognized reasons so unexpected diagnostics
+cannot disclose a probe name.
 
 ## Result
 

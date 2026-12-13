@@ -520,6 +520,17 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
 
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
+# Only these refusals of --if-ended (oracle/README.md, "Cache") are safe to relay.
+FORGET_REFUSALS = {
+    "an oracle request for the probe or its area is outstanding",
+    "the outstanding oracle requests cannot be checked",
+    "the oracle cache cannot be read",
+    "no oracle answer is recorded",
+    "all oracle answers are for another source",
+    "cannot tell which oracle answer was last",
+    "the last oracle answer was a build error",
+    "the last oracle answer was neither a crash nor a timeout",
+}
 
 
 def oracle_daemon():
@@ -550,12 +561,15 @@ def forgetter(daemon):
             raise judge.DiscardFailed("harness/oracle-daemon --forget could not be started (%s); nothing of the tree was changed" % error.strerror)
         if digest is not None and done.returncode == 2:
             reason = done.stderr.decode("utf-8", "replace").strip().removeprefix("oracle-daemon: ")
+            if reason not in FORGET_REFUSALS:
+                raise judge.ConformError("the probe is not discarded: unrecognized refusal from the oracle daemon")
             raise judge.ConformError("the probe is not discarded: %s" % reason)
         if done.returncode != 0:
             raise judge.DiscardFailed("harness/oracle-daemon --forget ended with status %d, so nothing of the tree was changed" % done.returncode)
         try:
-            count = compare.loads(done.stdout.decode("utf-8"))["forgotten"]
-        except (ValueError, KeyError, TypeError, RecursionError):
+            reply = compare.loads(done.stdout.decode("utf-8"))
+            count = reply["forgotten"] if isinstance(reply, dict) and reply.keys() == {"forgotten"} else None
+        except (ValueError, RecursionError):
             count = None
         if type(count) is not int or count < (1 if digest is not None else 0):
             raise judge.DiscardFailed("harness/oracle-daemon --forget did not say how many cache entries it removed, so nothing of the tree was changed")

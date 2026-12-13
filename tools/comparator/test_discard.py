@@ -459,6 +459,39 @@ class Unquarantined(Case):
         self.tree.edit(path, cache=1, oracle_env_sha256="f" * 64)
         self.refused(self.probe, "the oracle cache cannot be read")
 
+    def test_a_damaged_id_cannot_hide_a_newer_answer(self):
+        self.answer()
+        path = os.path.join(self.cache, self.answer("build_error"))
+        self.tree.edit(path, id="M/A/other")
+        self.refused(self.probe, "the oracle cache cannot be read")
+
+    def test_unexpected_daemon_diagnostics_are_private(self):
+        probe = "M/A/" + SECRET
+        self.answer("timeout", probe, HOLDOUT)
+        with open(self.daemon, "w") as f:
+            f.write("import sys\nprint('oracle-daemon: ' + sys.argv[2], file=sys.stderr)\nsys.exit(2)\n")
+        self.refused(probe, "unrecognized refusal from the oracle daemon")
+
+    def test_discard_requires_confirmation_of_at_least_one_cache_removal(self):
+        self.answer()
+        for report in ('{"forgotten": 0}', '{"forgotten": 0, "forgotten": 1}', '{"forgotten": 1, "error": "failed"}'):
+            with self.subTest(report=report):
+                with open(self.daemon, "w") as f:
+                    f.write("print(%r)\n" % report)
+                self.refused(self.probe, "did not say how many cache entries it removed", code=5)
+
+    def test_newer_build_error_in_the_other_set_prevents_discard(self):
+        self.answer()
+        path = self.cached(self.probe, holdout=True, status="build_error", source=self.tree.read(self.tree.source(self.probe)))
+        os.utime(os.path.join(self.cache, path), (self.entries, self.entries))
+        self.refused(self.probe, "the last oracle answer was a build error")
+
+    def test_bad_status_cannot_quote_a_probe_name(self):
+        probe = "M/A/" + SECRET
+        self.answer("timeout", probe, HOLDOUT)
+        self.tree.write(self.tree.path(*judge.STATUS_FILE), '{"%s":1,"%s":2}' % (probe, probe))
+        self.refused(probe, "conformance/STATUS.json cannot be read")
+
     def test_quarantine_does_not_require_the_exception(self):
         self.tree.listing(HOLDOUT, [self.probe])
         self.commit()
