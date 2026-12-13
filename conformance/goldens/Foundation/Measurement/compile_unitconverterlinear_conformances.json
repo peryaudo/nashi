@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitconverterlinear_conformances",
+  "records": [
+    {
+      "key": "secureCoding",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "057a504f04a9bc5925b6e8dab0ce6f406165ef8243efe9f377c3a3639e6b7ecd"
+}
