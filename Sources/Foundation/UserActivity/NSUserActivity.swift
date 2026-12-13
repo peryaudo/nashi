@@ -71,22 +71,31 @@ open class NSUserActivity: NSObject {
 
     @objc open var activityType: String { storedActivityType }
 
+    private func replaceValue<Value>(at keyPath: ReferenceWritableKeyPath<NSUserActivity, Value>, with value: Value) {
+        let previous = Self.lifecycleLock.withLock {
+            let previous = self[keyPath: keyPath]
+            self[keyPath: keyPath] = value
+            return previous
+        }
+        withExtendedLifetime(previous) {}
+    }
+
     private var storedTitle: String?
     @objc open var title: String? {
         get { Self.lifecycleLock.withLock { storedTitle } }
-        set { Self.lifecycleLock.withLock { storedTitle = newValue } }
+        set { replaceValue(at: \.storedTitle, with: newValue) }
     }
 
     private var storedKeywords: Set<String> = []
     @objc open var keywords: Set<String> {
         get { Self.lifecycleLock.withLock { storedKeywords } }
-        set { Self.lifecycleLock.withLock { storedKeywords = newValue } }
+        set { replaceValue(at: \.storedKeywords, with: newValue) }
     }
 
     private var storedPersistentIdentifier: NSUserActivityPersistentIdentifier?
     @objc open var persistentIdentifier: NSUserActivityPersistentIdentifier? {
         get { Self.lifecycleLock.withLock { storedPersistentIdentifier } }
-        set { Self.lifecycleLock.withLock { storedPersistentIdentifier = newValue } }
+        set { replaceValue(at: \.storedPersistentIdentifier, with: newValue) }
     }
 
     private var storedIsEligibleForHandoff: Bool = true
@@ -122,7 +131,7 @@ open class NSUserActivity: NSObject {
     private var storedTargetContentIdentifier: String?
     @objc open var targetContentIdentifier: String? {
         get { Self.lifecycleLock.withLock { storedTargetContentIdentifier } }
-        set { Self.lifecycleLock.withLock { storedTargetContentIdentifier = newValue } }
+        set { replaceValue(at: \.storedTargetContentIdentifier, with: newValue) }
     }
 
     @objc open var webpageURL: URL? {
@@ -132,14 +141,14 @@ open class NSUserActivity: NSObject {
                 let scheme = newValue.scheme?.lowercased()
                 precondition(scheme == "http" || scheme == "https", "NSUserActivity webpageURL requires HTTP or HTTPS")
             }
-            Self.lifecycleLock.withLock { webURL = newValue }
+            replaceValue(at: \.webURL, with: newValue)
         }
     }
 
     private var storedReferrerURL: URL?
     @objc open var referrerURL: URL? {
         get { Self.lifecycleLock.withLock { storedReferrerURL } }
-        set { Self.lifecycleLock.withLock { storedReferrerURL = newValue } }
+        set { replaceValue(at: \.storedReferrerURL, with: newValue) }
     }
 
     @objc open var userInfo: [AnyHashable: Any]? {
@@ -194,17 +203,18 @@ open class NSUserActivity: NSObject {
     private var storedRequiredUserInfoKeys: Set<String>?
     @objc open var requiredUserInfoKeys: Set<String>? {
         get { Self.lifecycleLock.withLock { storedRequiredUserInfoKeys } }
-        set { Self.lifecycleLock.withLock { storedRequiredUserInfoKeys = newValue } }
+        set { replaceValue(at: \.storedRequiredUserInfoKeys, with: newValue) }
     }
 
     @objc open func becomeCurrent() {
-        Self.lifecycleLock.withLock {
-            guard !invalidated else { return }
-            if Self.currentActivity === self {
+        let previous = Self.lifecycleLock.withLock { () -> NSUserActivity? in
+            guard !invalidated else { return nil }
+            let current = Self.currentActivity
+            if current === self {
                 clearPendingSaveFlag()
-                return
+                return current
             }
-            Self.currentActivity?.clearPendingSaveFlag()
+            current?.clearPendingSaveFlag()
             Self.currentActivity = self
             switch saveState {
             case .requested: saveState = .pending
@@ -212,14 +222,18 @@ open class NSUserActivity: NSObject {
             case .clean: break
             }
             scheduleSave()
+            return current
         }
+        withExtendedLifetime(previous) {}
     }
 
     @objc open func resignCurrent() {
-        Self.lifecycleLock.withLock {
-            guard Self.currentActivity === self else { return }
-            Self.currentActivity = nil
+        let previous = Self.lifecycleLock.withLock {
+            let current = Self.currentActivity
+            if current === self { Self.currentActivity = nil }
+            return current
         }
+        withExtendedLifetime(previous) {}
     }
 
     private func clearPendingSaveFlag() {
@@ -229,11 +243,14 @@ open class NSUserActivity: NSObject {
     }
 
     @objc open func invalidate() {
-        Self.lifecycleLock.withLock {
+        let previous = Self.lifecycleLock.withLock {
+            let current = Self.currentActivity
             invalidated = true
             clearPendingSaveFlag()
-            if Self.currentActivity === self { Self.currentActivity = nil }
+            if current === self { Self.currentActivity = nil }
+            return current
         }
+        withExtendedLifetime(previous) {}
     }
 
     @objc open var needsSave: Bool {
