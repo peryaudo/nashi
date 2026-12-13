@@ -77,8 +77,9 @@ The conformances come from `NSObject`. The delegate is weak and its three Object
 requirements are optional. The deprecated zero-argument initializer remains an unimplemented
 declaration until the target has main-bundle metadata lookup.
 
-In the target judge (`make conform FILTER=Foundation/NSUserActivity`), the one failure
-reported so far is `c3_info_types_absent`. The oracle golden for `c3_info_types_absent` records `absent: true`.
+The target judge (`make conform FILTER=Foundation/NSUserActivity`) reports 221 of 222
+public probes passing. The sole failure is `c3_info_types_absent`, whose oracle golden records
+`absent: true`.
 The target judge reports `build_error` with `cannot find 'Bundle' in scope` at
 `Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
@@ -363,7 +364,13 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   See "Ended the process" for the empty type and deprecated initializer.
 - U-D0–D1: User info and keywords start empty, every other optional starts nil,
   Handoff and needsSave start true, and the other flags start false (`d0_defaults_*`).
-  The delegate clears on release (`d1_delegate_weak`).
+  The delegate getter preserves identity, replacement takes effect immediately, and assigning
+  `nil` or releasing the delegate clears the getter (`d1_delegate_identity`,
+  `d1_delegate_replace`, `d1_delegate_set_nil`, `d1_delegate_weak`). Becoming current after
+  the delegate is released returns normally (`d1_delegate_released_then_current`). Direct
+  optional calls through the getter reach all three implemented methods with the original
+  activity. A delegate implementing none exposes none of those methods, including by selector
+  (`d1_call_through_delegate`, `d1_call_through_silent_delegate`, `d1_delegate_selectors`).
 - U-K1–K4: The Swift keywords default is an empty set, where the keyword page
   describes nil. Assignment replaces the set (`d0_defaults_collections`, `k1_keywords_*`).
   Empty titles and identifiers are preserved, nil clears them, and identifiers are independent
