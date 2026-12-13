@@ -33,11 +33,15 @@ A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
     to the planner and wait an hour before retrying. After three consecutive failures also wait
     for main to advance. `release nightly` clears both holds and the count.
  4. Run the planner (harness/agent-run planner) on the next tick for human requests alone.
+    Otherwise, every 24 hours (NASHI_DISPATCH_PLANNER_REVIEW_S), give it the daily review
+    with all waiting results and stuck lines. The interval runs from the last review start,
+    or the first planning tick. A failed review is due again when the planner hold ends.
     When idle, give it all waiting results and stuck lines if results are waiting or BACKLOG.md
     changed since its last backlog pass. Otherwise batch results with the stuck lines when the
     oldest result has waited three hours (NASHI_DISPATCH_PLANNER_BATCH_S). A runnable item waiting
     to retry still counts as work, a cancelled item does not. The failed planner hold still applies.
-    The planner-started event records the cause, and status shows the result count and batch due time.
+    The planner-started event records the cause (review for the daily review). Status shows the
+    result count, batch due time, last review start, next review due time and last review answer line.
 
 State, under harness/state/ (not in git): dispatch/{pid, control.json, memory.json, inbox.jsonl,
 events.jsonl, daemon.log} and runs/<slug>/ of each run (harness/run-flow), moved to history/ once
@@ -73,6 +77,12 @@ try:
         raise ValueError
 except ValueError:
     sys.exit("dispatch: NASHI_DISPATCH_PLANNER_BATCH_S must be a finite, nonnegative number")
+try:
+    PLANNER_REVIEW_S = float(os.environ.get("NASHI_DISPATCH_PLANNER_REVIEW_S", "86400"))
+    if not math.isfinite(PLANNER_REVIEW_S) or PLANNER_REVIEW_S <= 0:
+        raise ValueError
+except ValueError:
+    sys.exit("dispatch: NASHI_DISPATCH_PLANNER_REVIEW_S must be a finite, positive number")
 HISTORY_KEPT = 100
 PLANNER = "_planner"
 NIGHTLY = "nightly"
@@ -240,6 +250,19 @@ class Loop:
         meta, result = run["meta"], run["result"]
         if meta.get("flow") == PLANNER:
             ok = meta.get("exit_file") and read_json(os.path.join(run["dir"], "exit"), 1) == 0
+            with open(os.path.join(run["dir"], "out"), errors="replace") as f:
+                last = f.read().strip().splitlines()[-1:] or [""]
+            answer_line = last[0]
+            is_review = meta.get("cause") == "review"
+            if ok and is_review:
+                try:
+                    answer = json.loads(answer_line)
+                    if not isinstance(answer, str) or not answer.strip():
+                        raise ValueError("expected a nonempty JSON string")
+                    answer_line = answer.strip().splitlines()[-1]
+                except ValueError as error:
+                    ok = False
+                    answer_line = f"invalid planner review answer: {error}"
             if ok:
                 requests_only = meta.get("cause") == "request"
                 try:
@@ -256,9 +279,16 @@ class Loop:
                     self.memory["planned_at"] = backlog_hash(committed_backlog())
             else:
                 self.memory["hold"][PLANNER] = time.time() + PLANNER_HOLD_S
-            with open(os.path.join(run["dir"], "out"), errors="replace") as f:
-                tail = f.read().strip().splitlines()[-1:] or [""]
-            event("planner-ended", ok=bool(ok), answer=tail[0][-600:])
+            if is_review:
+                review = self.memory.setdefault("planner_review", {})
+                review["started"] = meta["review_started"]
+                if ok:
+                    review["answer"] = answer_line
+                    review.pop("retry_since", None)
+                else:
+                    review["retry_since"] = meta["review_since"]
+                self.save()
+            event("planner-ended", ok=bool(ok), answer=answer_line[-600:])
             return True
         item = meta["id"]
         if meta.get("flow") == NIGHTLY:
@@ -354,6 +384,9 @@ class Loop:
 
     # -- 4. the planner
     def plan(self, live, work):
+        now = time.time()
+        review = self.memory.setdefault("planner_review", {})
+        review.setdefault("baseline", now)
         holds = self.memory["hold"]
         if PLANNER in live or PLANNER in holds:
             return
@@ -366,14 +399,26 @@ class Loop:
         if requests:
             cause = "request"
             results = []
+        elif now >= planner_review_due(self.memory):
+            cause = "review"
         elif idle and (results or self.memory.get("planned_at") != work["backlog_hash"]):
             cause = "idle"
-        elif due is not None and time.time() >= due:
+        elif due is not None and now >= due:
             cause = "batch"
         else:
             return
 
         parts = ["Decide what BACKLOG.md needs now, write it, and commit."]
+        if cause == "review":
+            since = review.get("retry_since", review.get("started", review["baseline"]))
+            stamp = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(since))
+            parts.append(
+                f"This is the daily review under PROMPT.md §4.6. The period starts at {stamp}. "
+                "Read these together for the period through this run:\n"
+                "ADRs in DECISIONS.md dated in the period.\n"
+                "Stuck, blocked and failed results in harness/state/dispatch/events.jsonl.\n"
+                f"Commits from git log --since-as-filter={stamp} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md"
+            )
         if requests:
             parts.append("The human asks:\n" + "\n".join("- " + line["request"] for line in requests))
         else:
@@ -387,7 +432,13 @@ class Loop:
         command = 'harness/agent-run planner; echo $? > "$NASHI_RUN_DIR/exit"'
         meta = {"flow": PLANNER, "id": "backlog", "exit_file": True, "cause": cause,
                 "inbox_upto": max((line["n"] for line in requests + results), default=0)}
+        if cause == "review":
+            meta.update(review_started=now, review_since=since)
         pid = start(PLANNER, meta, ["bash", "-c", command], stdin=task)
+        if cause == "review":
+            review["started"] = now
+            review.pop("retry_since", None)
+            self.save()
         event("planner-started", pid=pid, cause=cause, requests=len(requests), results=len(results), idle=idle)
 
     def tick(self):
@@ -534,6 +585,23 @@ def planner_batch_due(results):
         # Results already queued when batching was introduced are due immediately.
         return min(line["arrived"] + PLANNER_BATCH_S if "arrived" in line else 0 for line in results)
     return None
+
+
+def planner_review_due(memory):
+    review = memory.get("planner_review", {})
+    if "retry_since" in review:
+        return memory.get("hold", {}).get(PLANNER, 0)
+    since = review.get("started", review.get("baseline"))
+    return since + PLANNER_REVIEW_S if since is not None else None
+
+
+def status_time(value):
+    if value is None:
+        return "none"
+    try:
+        return time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(value))
+    except (OverflowError, OSError, ValueError):
+        return f"Unix time {value}"
 
 
 def read_inbox(bad_line=None):
@@ -822,6 +890,8 @@ def status(as_json):
         sys.exit("dispatch: %s" % error)
     results = [line for line in inbox if "forPlanner" in line]
     due = planner_batch_due(results)
+    review = memory.get("planner_review", {})
+    review_due = planner_review_due(memory)
     answer = {
         "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),
@@ -833,6 +903,9 @@ def status(as_json):
         "planner_inbox": len(inbox),
         "planner_results": len(results),
         "planner_batch_due": due,
+        "planner_review_started": review.get("started"),
+        "planner_review_due": review_due,
+        "planner_review_answer": review.get("answer"),
         "events": events,
     }
     if as_json:
@@ -849,16 +922,12 @@ def status(as_json):
     if answer["held"]:
         print("held: %s" % ", ".join("%s (%s)" % pair for pair in answer["held"].items()))
     print("stuck: %d   planner inbox: %d" % (len(answer["stuck"]), answer["planner_inbox"]))
-    due_text = "none"
-    if due is not None:
-        if due <= now:
-            due_text = "now"
-        else:
-            try:
-                due_text = time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(due))
-            except (OverflowError, OSError, ValueError):
-                due_text = f"Unix time {due}"
+    due_text = "now" if due is not None and due <= now else status_time(due)
     print("planner results: %d   batch due: %s" % (len(results), due_text))
+    print("planner review: last started %s   next due %s" %
+          (status_time(review.get("started")),
+           "now" if review_due is not None and review_due <= now else status_time(review_due)))
+    print("planner review answer: " + (review.get("answer") or "none"))
     print("last events:")
     for line in answer["events"]:
         print("  " + json.dumps(line))

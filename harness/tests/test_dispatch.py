@@ -2574,7 +2574,9 @@ class CommittedBacklogTest(Scratch):
             "runs": [{"item": "A/Ended", "flow": "fix", "alive": False, "minutes": 0,
                       "phase": "Review", "last": "t done", "ended_unrecorded": True}],
             "runnable": [ITEM], "held": {ITEM: "until released"}, "stuck": [],
-            "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None, "events": [],
+            "planner_inbox": 0, "planner_results": 0, "planner_batch_due": None,
+            "planner_review_started": None, "planner_review_due": None, "planner_review_answer": None,
+            "events": [],
         })
 
     def test_text_status_prints_committed_stuck_count_inbox_and_last_events(self):
@@ -2591,7 +2593,9 @@ class CommittedBacklogTest(Scratch):
                 status = self.dispatch("status")
                 self.assertEqual(status.returncode, 0, status.stderr)
                 self.assertEqual(status.stderr, "")
-                tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none", "last events:"]
+                tail = [f"stuck: {stuck}   planner inbox: {inbox}", "planner results: 0   batch due: none",
+                        "planner review: last started none   next due none", "planner review answer: none",
+                        "last events:"]
                 tail.extend("  " + line for line in events)
                 self.assertEqual(status.stdout.splitlines()[-len(tail):], tail)
 
@@ -2720,10 +2724,12 @@ class PlannerBatchTest(Scratch):
             self.dispatcher.add_inbox(entry)
         return self.loop.inbox()[-1]
 
-    def plan(self, idle=False):
+    def plan(self, idle=False, planner_running=False):
         d = self.dispatcher
         work = dict(self.work, runnable=[]) if idle else self.work
         live = set() if idle else {"worker"}
+        if planner_running:
+            live.add(d.PLANNER)
         with patch.object(d.time, "time", return_value=self.now), patch.object(d, "start", return_value=123) as start:
             self.loop.plan(live, work)
         return start
@@ -2744,10 +2750,10 @@ class PlannerBatchTest(Scratch):
                          ("planner-started", cause, len(requests), len(results)))
         return meta
 
-    def finish(self, meta, code):
+    def finish(self, meta, code, output=None):
         planner = Path(self.dispatcher.RUNS, self.dispatcher.PLANNER)
         write(planner / "exit", str(code))
-        write(planner / "out", "done")
+        write(planner / "out", json.dumps("answer introduction\ndone") + "\n" if output is None else output)
         with patch.object(self.dispatcher.time, "time", return_value=self.now):
             self.assertTrue(self.loop.record(self.dispatcher.PLANNER, {"dir": planner, "meta": meta, "result": None}))
 
@@ -2759,6 +2765,98 @@ class PlannerBatchTest(Scratch):
         self.finish(meta, 0)
         self.assertEqual(self.loop.inbox(), [before, during])
         self.assertIn(self.stuck, self.backlog().splitlines())
+
+    def make_review_due(self):
+        self.plan().assert_not_called()
+        self.now += self.dispatcher.PLANNER_REVIEW_S
+
+    def test_due_review_starts_once_with_period_and_all_waiting_results(self):
+        since = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(self.now))
+        self.make_review_due()
+        first = self.queue({"from": "stuck", "forPlanner": {"status": "stuck"}}, self.batch_age)
+        second = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        start = self.plan()
+        meta = self.assert_plan(start, "review", results=[first, second])
+        task = start.call_args.kwargs["stdin"].splitlines()
+        self.assertIn(
+            f"This is the daily review under PROMPT.md §4.6. The period starts at {since}. "
+            "Read these together for the period through this run:", task)
+        self.assertIn("ADRs in DECISIONS.md dated in the period.", task)
+        self.assertIn("Stuck, blocked and failed results in harness/state/dispatch/events.jsonl.", task)
+        self.assertIn(f"Commits from git log --since-as-filter={since} -- harness/ tools/ .claude/ PROMPT.md CLAUDE.md", task)
+        self.finish(meta, 0)
+        self.assertEqual(self.loop.inbox(), [])
+        self.plan().assert_not_called()
+
+    def test_daily_review_waits_until_the_deadline(self):
+        self.make_review_due()
+        self.now -= 1
+        self.plan().assert_not_called()
+
+    def test_due_review_waits_while_another_planner_runs(self):
+        self.make_review_due()
+        self.plan(planner_running=True).assert_not_called()
+        self.assert_plan(self.plan(), "review")
+
+    def test_failed_review_retries_same_period_after_hold(self):
+        self.make_review_due()
+        result = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        meta = self.assert_plan(self.plan(), "review", results=[result])
+        self.finish(meta, 1)
+        until = self.now + self.dispatcher.PLANNER_HOLD_S
+        self.assertEqual(self.dispatcher.planner_review_due(self.loop.memory), until)
+        self.now = until - 1
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        self.plan().assert_not_called()
+        self.now = until
+        with patch.object(self.dispatcher.time, "time", return_value=self.now):
+            self.loop.prune_holds(self.work)
+        retried = self.assert_plan(self.plan(), "review", results=[result])
+        self.assertEqual(retried["review_since"], meta["review_since"])
+
+    def test_review_start_survives_restart_and_status_reports_answer(self):
+        self.make_review_due()
+        meta = self.assert_plan(self.plan(), "review")
+        started = self.now
+        self.loop = self.dispatcher.Loop()
+        self.assertEqual(self.loop.memory["planner_review"]["started"], started)
+        self.finish(meta, 0)
+        self.loop = self.dispatcher.Loop()
+        self.now += self.dispatcher.PLANNER_REVIEW_S - 1
+        self.plan().assert_not_called()
+        env = dict(scratch_env(), NASHI_DISPATCH_PLANNER_REVIEW_S="25", TZ="UTC")
+        command = ["tools/dispatch", "status"]
+        status = subprocess.run(command + ["--json"], cwd=self.root, env=env, capture_output=True, text=True, check=True)
+        snapshot = json.loads(status.stdout)
+        self.assertEqual(tuple(snapshot[key] for key in
+                               ("planner_review_started", "planner_review_due", "planner_review_answer")),
+                         (started, started + 25, "done"))
+        status = subprocess.run(command, cwd=self.root, env=env, capture_output=True, text=True, check=True)
+        stamp = time.strftime("%Y-%m-%d %H:%M:%S UTC", time.gmtime(started))
+        self.assertIn(f"planner review: last started {stamp}   next due now", status.stdout.splitlines())
+        self.assertIn("planner review answer: done", status.stdout.splitlines())
+        self.now += 1
+        self.assert_plan(self.plan(), "review")
+
+    def test_invalid_review_answer_preserves_waiting_results(self):
+        self.make_review_due()
+        result = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}})
+        meta = self.assert_plan(self.plan(), "review", results=[result])
+        self.finish(meta, 0, output="{}\n")
+        self.assertEqual(self.loop.inbox(), [result])
+        last = self.events()[-1]
+        self.assertEqual((last["event"], last["ok"], last["answer"]),
+                         ("planner-ended", False, "invalid planner review answer: expected a nonempty JSON string"))
+
+    def test_invalid_review_interval_fails_with_a_diagnostic(self):
+        for value in ("nan", "inf", "-inf", "-1", "0", "typo"):
+            with self.subTest(value=value):
+                env = dict(scratch_env(), NASHI_DISPATCH_PLANNER_REVIEW_S=value)
+                status = subprocess.run(["tools/dispatch", "status"], cwd=self.root, env=env,
+                                        capture_output=True, text=True)
+                self.assertEqual(status.returncode, 1)
+                self.assertEqual(status.stderr, "dispatch: NASHI_DISPATCH_PLANNER_REVIEW_S must be a finite, positive number\n")
 
     def test_young_results_wait_while_busy(self):
         result = self.queue({"from": "nightly", "forPlanner": {"status": "failed"}}, self.batch_age - 1)

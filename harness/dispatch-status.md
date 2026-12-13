@@ -23,6 +23,12 @@ without consulting the queue, processes or load itself.
   `planner_inbox` is the integer count of pending entries. `planner_results`
   counts the results in that inbox. `planner_batch_due` is the Unix timestamp
   at which the oldest result reaches the batch age, or null with no results.
+- `planner_review_started` is the Unix timestamp of the last daily review
+  start, or null before the first review. `planner_review_due` is the Unix
+  timestamp of the next review deadline, or null before the first planning
+  tick. A failed review's deadline is the end of the planner hold (zero
+  if the hold has been cleared). `planner_review_answer` is the last line
+  of the latest successful review's answer, or null before one has succeeded.
 - `events` contains up to ten recent event records. An `item-ended` event
   with status `blocked` means the dispatcher parked the branch and
   held the item for one hour, as for `waiting-for-oracle`. The backlog
@@ -40,8 +46,15 @@ the oldest result has waited three hours. Set `NASHI_DISPATCH_PLANNER_BATCH_S`
 to override that age in seconds. Results queued before arrival times were
 recorded are due immediately. Stuck items stay parked with their `[!]` lines
 until the planner decides on them. The failed planner hold applies to every
-cause. The `planner-started` event records `cause` as `request`, `idle` or
-`batch`. Text status shows the waiting result count and the batch due time.
+cause. After requests and before idle or batch work, the dispatcher starts a
+daily review with every waiting result and the stuck lines. It is due 24 hours
+after the last review started, or 24 hours after the first planning tick if
+there has been no review. The times survive dispatcher restarts.
+`NASHI_DISPATCH_PLANNER_REVIEW_S` overrides the interval in seconds. A failed
+review retries the same period when the planner hold ends. The `planner-started`
+event records `cause` as `request`, `review`, `idle` or `batch`. Text status
+shows the waiting result count, batch due time, last review start, next review
+due time and last review answer line.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.
