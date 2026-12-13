@@ -453,4 +453,6 @@ After the AppleDouble path-enumeration and package-descendant probes were added,
 the target build completed with zero errors and the judge reported
 `Foundation/FileManager: public 246/246 PASS`.
 After the package-suffix probe was added and the implementation updated, the target
-judge exited successfully and reported `Foundation/FileManager: public 247/247 PASS`.
+judge reported `Foundation/FileManager: public 247/247 PASS`. The flow reran
+`make conform FILTER=Foundation/FileManager` against the corrected package-suffix golden.
+It exited 0 and again reported `Foundation/FileManager: public 247/247 PASS`.
