@@ -1297,12 +1297,13 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   upper bound of `s.startIndex..<that`. The oracle preserves this UTF-16 boundary and records
   `{0, 2}` in `h5_upper_inside_pair`.
 - H6. Agreement with the round trip: for `s` = `"a😀b"` and the range `r` of H2's `i..<j`,
-  `Range(NSRange(r, in: s), in: s) == r` (a `Bool`; `Range.init?(_:in:)` is the String-area
-  member already on the target), and `(s as NSString).substring(with: NSRange(r, in: s))` is
-  `"😀"`.
+  the oracle records `Range(NSRange(r, in: s), in: s) == r` as true in `h6_round_trip`.
+  The target cannot build this probe because it lacks the reverse conversion from
+  `NSRange` to `Range<String.Index>`. The Foundation API inventory has no entry for that
+  initializer.
 - H7. `NSString.localizedStringWithFormat("%@ and %@", "a", "b")` as a `String`: `"a and b"`.
 - H8. Positional and percent directives: format `"%2$@-%1$@ 100%%"` with `"x"`, `"y"`: `"y-x
-  100%"`.
+  100%"`, recorded in `h8_positional_percent`.
 - H9. Agreement with `String(format:)` on the formats of H7 and H8 and on `"%@"` with an
   `NSString` argument holding `"e\u{301}"` (recorded as UTF-16 units): equal by D79 when no
   locale-dependent directive is used.
@@ -1313,7 +1314,11 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
   argument gives `""` (`h11_empty_format`); `"abc"` with `"x"` gives `"abc"`
   (`h11_extra_argument`).
 - H12. Text beyond ASCII in the format and in an argument: format `"é%@"` with `"😀"` gives the
-  units `[0xE9, 0xD83D, 0xDE00]` (open only if a normalization is applied).
+  units `[0xE9, 0xD83D, 0xDE00]` in `h12_beyond_ascii`.
+
+The public H7–H9 and H12 probes that pass Swift `String` arguments to a variadic
+`CVarArg` parameter fail to build on the target. The Foundation API inventory has no entry
+for the `String: CVarArg` conformance used by those calls.
 
 ### A: asked after the run
 
