@@ -1582,7 +1582,7 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 Each edit probe archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
-Six edited archives decode successfully. The other eight reads throw in
+Six edited archives decode successfully. The other nine reads throw in
 `NSCocoaErrorDomain` and leave the result `nil`.
 
 - `y19_a_set_null_member` replaces the sole reference in `NS.objects` by UID 0.
@@ -1612,6 +1612,7 @@ public probe’s `error.localized` field.
 | `y19_c_counted_negative_distinct` | `NS.count = -1` | `cannot decode set with -1 elements in this version` |
 | `y19_c_counted_zero` | `NS.count0 = 0` | `decode failure at index 0 -- itemCount zero` |
 | `y19_c_counted_negative` | `NS.count0 = -1` | `cannot store -1 instances of item 'a' in this version` |
+| `y19_g_counted_2p61` | `NS.count0 = 2⁶¹` | `cannot store 2305843009213693952 instances of item 'a' in this version` |
 | `y19_g_counted_2p62` | `NS.count0 = 2⁶²` | `cannot store 4611686018427387904 instances of item 'a' in this version` |
 | `y19_c_counted_int_max` | `NS.count0 = Int.max` | `cannot store 9223372036854775807 instances of item 'a' in this version` |
 | `y19_d_counted_int_max_minus_1` | `NS.count0 = Int.max - 1` | `cannot store 9223372036854775806 instances of item 'a' in this version` |
@@ -1622,15 +1623,10 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
-`y19_g_counted_2p61` (2⁶¹) and `y19_g_counted_2p55` (2⁵⁵) are rejection-side
-probes added to narrow the upper bound: a rejection returns at once, whereas
-an accepted read is slow, so a golden for either gives the first rejected
-size below 2⁶², and a timeout would show the limit lies above it. Whether
-the limit lies between 2²⁸ and 2⁴⁸ cannot be settled within one second
-(R19), since an accepted read costs time in proportion to the multiplicity.
-
-The largest accepted multiplicity remains unknown. Oracle reads at 2²⁹, 2³⁰
-and 2⁴⁸ timed out and were discarded without goldens. See Y19 under
+The largest observed successful read is 2²⁸. The smallest observed rejection
+among the large positive multiplicities is 2⁶¹. Oracle reads at 2²⁹, 2³⁰,
+2⁴⁸ and 2⁵⁵ timed out and were discarded without goldens. The exact limit
+remains unknown. See Y19 under
 “Not probed” for the discarded runs and the target's range check.
 
 ## Boundaries and interactions of each symbol
@@ -1988,9 +1984,10 @@ These cases lack direct observations. The inputs that would settle them are name
   `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
   1,073,741,824) both timed out on the oracle and were discarded without
   goldens in `cb03b600e` and again in `7d6ad60d0`. The 2⁴⁸ read also
-  timed out and was discarded without a golden in `69dc14b20`. The public golden for
-  `y19_g_counted_2p62` records rejection at 2⁶² with code 4864 and a nil
-  result. The largest accepted multiplicity remains unknown.
+  timed out and was discarded without a golden in `69dc14b20`. The 2⁵⁵ read
+  timed out and was discarded without a golden in `f23692992`. The public goldens for
+  `y19_g_counted_2p61` and `y19_g_counted_2p62` record rejection at 2⁶¹ and
+  2⁶² with code 4864 and a nil result. The largest accepted multiplicity remains unknown.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
   of object references, using the byte-size check of `NSSet.m`'s
@@ -2071,7 +2068,7 @@ collection and value classes in secure binary and XML archives.
   `NS.count = -1` and `NS.count0` set to 0, -1, `Int.max - 1` or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
   `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
-  The oracle rejected 2⁶² with code 4864. Reads at 2²⁹, 2³⁰ and 2⁴⁸
+  The oracle rejected 2⁶¹ and 2⁶² with code 4864. Reads at 2²⁹, 2³⁰, 2⁴⁸ and 2⁵⁵
   timed out, leaving the largest accepted value open (see "Not probed").
 
 ### Target dependencies
