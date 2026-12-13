@@ -187,13 +187,13 @@ internal enum ErrorText {
         return String(describing: value)
     }
 
-    // Cocoa formatting errors use the spellings observed in NSRegularExpression.md, E6.
-    static func invalidFormattingValue(_ value: Any) -> String {
+    // User-info entries use the spellings observed in NSRegularExpression.md, E6–E7.
+    static func userInfoValue(_ value: Any) -> String {
         if let number = value as? NSNumber {
             if number.isBoolean { return String(number.boolValue) }
             let scalar = number.doubleValue
             if scalar.isInfinite { return scalar.sign == .minus ? "-infinity" : "+infinity" }
-            if type(of: value) == Float.self { return String(scalar) }
+            if case .float = number.contents { return String(scalar) }
         }
         return of(value)
     }

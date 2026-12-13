@@ -238,10 +238,10 @@ do {
     same(log.indexes, [0, 1, 0, 7, 2, 3], "every attempt reached the value")
 }
 
-// description: the choices recorded as unobserved.
+// Description uses the user-info spellings observed in NSRegularExpression.md, E7.
 do {
-    same(made(["b": 1, "a": true, "c": "x y", "d": 1.5]).description, "Error Domain=tests.Errors Code=3 \"(null)\" UserInfo={a=1, b=1, c=x y, d=1.5}",
-         "the entries in the order of their keys, a number by its digits")
+    same(made(["b": 1, "a": true, "c": "x y", "d": 1.5]).description, "Error Domain=tests.Errors Code=3 \"(null)\" UserInfo={a=true, b=1, c=x y, d=1.5}",
+         "the entries in key order with a distinct Boolean spelling")
     let inner = made([NSLocalizedDescriptionKey: "IN"], code: 2, domain: "tests.Errors.inner")
     let outer = made([NSUnderlyingErrorKey: inner])
     let address = "0x" + String(UInt(bitPattern: Unmanaged.passUnretained(inner).toOpaque()), radix: 16)

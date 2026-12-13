@@ -274,8 +274,8 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   `e6_native_value_nan`), `true` (`e6_native_value_boolean`), `Int.min`
   (`e6_native_value_integer_min`) and `Float(0.1)` (`e6_native_value_float`: `0.1` or the
   digits of the widened `Double`).
-- E7. Where the user-info spellings of E6 stop (the follow-up run showed them for `NSInvalidValue`
-  of Cocoa code 2048 only, and Nashi applies them there only): what `description` reads for a
+- E7. Whether the user-info spellings of E6 apply across keys, codes and domains.
+  What `description` reads for a
   Boolean, an infinite `Double` and a fractional `Float`, each native and as an `NSNumber` box,
   under another key at code 2048 (`e7_other_key_boolean`, `e7_other_key_infinity`,
   `e7_other_key_float`), under `NSInvalidValue` at code 2049 (`e7_other_code_boolean`,
@@ -588,6 +588,13 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   The native minimum integer keeps all its signed digits (`e6_native_value_integer_min`).
   The native Float reads as `0.1` in the localized text and as `0.10000000149011612`
   in user info (`e6_native_value_float`).
+- E7. Each tested key, code and domain renders the native and boxed values as
+  `true`, `+infinity` and `0.10000000149011612` in the user-info portion of
+  `description` (the `e7_other_key_`, `e7_other_code_` and `e7_custom_domain_`
+  goldens). Cocoa code 2048 with the other key gives “The value is invalid.”
+  as both localized description and failure reason. Cocoa code 2049 and the
+  custom domain give the generic localized description with their domain
+  and code, a nil failure reason, and `"(null)"` in `description`.
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
   `NSPattern` as a reference to a string (`c4_archive_xml`). The result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
