@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_appledouble",
+  "records": [
+    {
+      "key": "no_options",
+      "kind": "value",
+      "value": ["._dir", "._dir/in", ".plain", "d", "d/w", "v"]
+    },
+    {
+      "key": "skips_hidden",
+      "kind": "value",
+      "value": ["d", "d/w", "v"]
+    },
+    {
+      "key": "shallow",
+      "kind": "value",
+      "value": ["._dir", ".plain", "d", "v"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be477065919890d6423f5c86ae03c8f85d8cc1f1f615f7eb47b20b999bcd1a96"
+}

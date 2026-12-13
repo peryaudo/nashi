@@ -1,0 +1,173 @@
+{
+  "probe": "Foundation/FileManager/enumerator_url_package_suffixes_more",
+  "records": [
+    {
+      "key": "descends_a.app",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_b.App",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_c.BUNDLE",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_d.framework",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_e.xcodeproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_f.xcworkspace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_g.rtfd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_h.pages",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_i.numbers",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_j.key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_k.playground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_l.xpc",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_m.kext",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_n.prefPane",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_o.saver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_p.dSYM",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_q.xcassets",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_r.lproj",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_s.photoslibrary",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_t.docx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_u.d",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_v.appx",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_w.app.bak",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_x.APPEX",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_y.testbundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_z.xctest",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_aa.ipa",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_ab.dylib",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_ac.component",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descends_ad.mdimporter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_ae.qlgenerator",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "descends_af.wdgt",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dirs_listed",
+      "kind": "value",
+      "value": 32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b560499fa6aa3771331c09bad9d8547c542e9d252bf5d7083938aaac09bb2455"
+}
