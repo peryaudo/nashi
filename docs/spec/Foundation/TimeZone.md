@@ -472,6 +472,15 @@ Only what the cited goldens record (R70); everything else is open above.
 - The nonfailable Swift reference initializer traps on an out-of-range offset. Swift
   requires a valid object for this signature, while U37 observes a zero reference
   bit pattern at the Objective-C boundary.
+- No probe change closes that gap. The goldens of `nstz_seconds_above_limit`,
+  `nstz_seconds_below_limit` and `nstz_seconds_int_max` already hold the nullable result, as the
+  boolean `missing`; what cannot carry it is the documented nonfailable declaration, which
+  `compile_NSTimeZone_init_forSecondsFromGMT` asks for. `api-docs` lists no other initializer or
+  factory of the class that takes an offset in seconds. The failable
+  `TimeZone(secondsFromGMT:)` answers nil for the same three inputs (`init_seconds_limits`,
+  `init_seconds_int_max`). The three probes stay: each has a golden, so none can be discarded
+  (PROMPT.md §2.3 item 3), and removing the out-of-range input would assert less. While the
+  initializer traps they are `TRAP` on the target and stay out of `PASSING.txt`.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
 - The target's default locale is `en_001`. For this default, time-zone abbreviations use
