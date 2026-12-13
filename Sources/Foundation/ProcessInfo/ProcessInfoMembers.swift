@@ -71,6 +71,7 @@ extension ProcessInfo {
 }
 
 extension ProcessInfo {
+    @frozen
     public struct ActivityOptions: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt64
 
