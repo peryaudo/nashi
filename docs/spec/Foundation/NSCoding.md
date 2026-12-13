@@ -2174,3 +2174,8 @@ Eight Y10 probes use [Measurement](Measurement.md) properties
 `UnitSpeed.metersPerSecond` and `UnitVolume.liters`. Their declarations are in
 `api-docs/Foundation.json`: the property entries with compile probes in
 Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
+
+Under ADR-0140 these ten entries (`JSONSerialization`,
+`NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
+verbatim: compared with `api-docs/Foundation.json` at main `5eb3e398f`, the text
+of each entry is the same, key order and values included.
