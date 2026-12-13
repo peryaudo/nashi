@@ -17,7 +17,8 @@ oracle's goldens of the public probes were recorded in commit c0e84b787, those o
 probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12 and the supporting
 compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream probes
 were answered in c193122e0. The four additional compile probes and three direct stream
-probes for property keys and available space were answered in 8dc153b77. All these goldens are under
+probes for property keys and available space were answered in 8dc153b77. The S18 negative
+fraction probe was answered in 321bc87e1. All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -899,6 +900,8 @@ the raw values recorded by the simulator.
   `s18_decimal_string_38_digits` preserves all 38 nines in the description and reports
   1e38 as the double. In `s18_decimal_string_40_digits_fraction` the description keeps
   the first 39 digits and drops the final zero. All three have a non-NaN decimal value.
+  For the input `"-0.125"`, `s18_decimal_string_negative_fraction` records the description
+  `"-0.125"`, the double -0.125 and `false` for `decimalValue.isNaN`.
   Empty text, `abc` and nil give a NaN decimal described as `NaN` (`s18_decimal_string_empty`,
   `s18_decimal_string_invalid`, `s18_decimal_string_nil`). In an array, decimal 0.1 writes
   as `<real>0.10000000000000001</real>` (`s18_decimal_in_array_xml`). The binary read
