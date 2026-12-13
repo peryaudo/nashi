@@ -301,8 +301,8 @@ golden of that text; each is repaired under its id.
   documentation links against the probe IDs and source hashes in their public goldens,
   and confirmed that the area appears exactly once in the target list. The metadata
   check was repeated on the current branch with the same result. The latest conformance
-  rerun printed `tools/conform --filter Foundation/UUID`, then `harness/long-run wait`
-  reported `state=exited` and `exit=killed` without a judge verdict.
+  rerun (`uuid-implementer-verify`) printed `tools/conform --filter Foundation/UUID`, then
+  `harness/long-run wait` reported `state=exited` and `exit=killed` without a judge verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
