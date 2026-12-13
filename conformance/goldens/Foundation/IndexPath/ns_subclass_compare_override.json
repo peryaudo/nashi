@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/IndexPath/ns_subclass_compare_override",
+  "records": [
+    {
+      "key": "viaBase",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "direct",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "callsAfterDirect",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "plainBase",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "354fe70d064639dd4677c2485b3efd063ed7e979c178fe4a7767f0dc4becb6ad"
+}
