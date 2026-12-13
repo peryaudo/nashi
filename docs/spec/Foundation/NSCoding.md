@@ -3,7 +3,7 @@
 
 **Ten-entry replacement (ADR-0140): done.** The `Foundation/NSCodingListing` goal
 asks the implementer to report, before other work, that ten `api-docs` entries
-are to be made main's. They equal main `b4e43bf85`'s in keys, key order and
+are to be made main's. They equal main `092113d47`'s in keys, key order and
 values, so there is nothing left to report: an implementer session goes on to
 the rest of its work. The entry names, and why their position in the branch's
 file is left alone, are at the paragraph beginning "Under ADR-0140" below.
