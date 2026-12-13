@@ -189,10 +189,17 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
     }
 
     func abbreviation(for date: Date) -> String? {
-        let dst = daylightSavingTimeOffset(for: date) != 0.0
+        let dst = isDaylightSavingTime(for: date)
+        let locale = Locale.current
+        // The target's unlocalized default has no regional abbreviations.
+        if ["en_001", "en_US", "en_US_POSIX"].contains(locale.identifier),
+           let names = NashiTimeZoneNames.englishUS[identifier] {
+            let style: TimeZone.NameStyle = dst ? .shortDaylightSaving : .shortStandard
+            return names[style.rawValue]
+        }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
-            return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: Locale.current.identifier, isShort: true, isGeneric: false, isDaylight: dst)
+            return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locale.identifier, isShort: true, isGeneric: false, isDaylight: dst)
         }
     }
 
@@ -301,13 +308,11 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
     func localizedName(for style: TimeZone.NameStyle, locale: Locale?) -> String? {
         let locID = locale?.identifier ?? ""
         if locID == "en_US", let names = NashiTimeZoneNames.englishUS[identifier] {
-            return names[style.rawValue]
+            return names[names.indices.contains(style.rawValue) ? style.rawValue : TimeZone.NameStyle.standard.rawValue]
         }
         return lock.withLock {
             guard let c = $0.calendar(identifier) else { return nil }
             switch style {
-            case .standard:
-                return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: false, isGeneric: false, isDaylight: false)
             case .shortStandard:
                 return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: false, isDaylight: false)
             case .daylightSaving:
@@ -318,12 +323,16 @@ final class _TimeZoneICU: _TimeZoneProtocol, Sendable {
                 return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: false, isGeneric: true, isDaylight: false)
             case .shortGeneric:
                 return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: true, isDaylight: false)
-#if FOUNDATION_FRAMEWORK
-                // We only need this when building in ObjC mode, when the enum comes from a .h
-            @unknown default:
-                // Use standard style
-                return Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: false, isGeneric: false, isDaylight: false)
-#endif
+            default:
+                let standard = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: false, isGeneric: false, isDaylight: false)
+                // A seasonal zone whose standard name is Greenwich Mean Time uses the short GMT form.
+                let gmt = _TimeZoneGMTICU(identifier: "GMT")!
+                if standard == gmt.localizedName(for: .standard, locale: locale) {
+                    let short = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: false, isDaylight: false)
+                    let daylight = Self.timeZoneDisplayName(for: c, timeZoneName: identifier, localeName: locID, isShort: true, isGeneric: false, isDaylight: true)
+                    if short != daylight { return short }
+                }
+                return standard
             }
         }
     }

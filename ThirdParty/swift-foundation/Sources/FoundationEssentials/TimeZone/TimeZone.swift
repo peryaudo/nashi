@@ -275,19 +275,20 @@ public struct TimeZone : Hashable, Equatable, Sendable {
 extension TimeZone {
 #if !FOUNDATION_FRAMEWORK
 /// Enum you use to specify different name style of a time zone.
-    @frozen public enum NameStyle : Int, Sendable, BitwiseCopyable {
-        /// Specifies a standard name style. For example, “Central Standard Time” for Central Time.
-        case standard
-        /// Specifies a short name style. For example, “CST” for Central Time.
-        case shortStandard
-        /// Specifies a daylight saving name style. For example, “Central Daylight Time” for Central Time.
-        case daylightSaving
-        /// Specifies a short daylight saving name style. For example, “CDT” for Central Time.
-        case shortDaylightSaving
-        /// Specifies a generic name style. For example, “Central Time” for Central Time.
-        case generic
-        /// Specifies a generic time zone name. For example, “CT” for Central Time.
-        case shortGeneric
+    @frozen public struct NameStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+
+        // The imported Objective-C enum accepts unrecognized raw values.
+        public init?(rawValue: Int) {
+            self.rawValue = rawValue
+        }
+
+        public static let standard = NameStyle(rawValue: 0)!
+        public static let shortStandard = NameStyle(rawValue: 1)!
+        public static let daylightSaving = NameStyle(rawValue: 2)!
+        public static let shortDaylightSaving = NameStyle(rawValue: 3)!
+        public static let generic = NameStyle(rawValue: 4)!
+        public static let shortGeneric = NameStyle(rawValue: 5)!
     }
 #else
     public typealias NameStyle = NSTimeZone.NameStyle

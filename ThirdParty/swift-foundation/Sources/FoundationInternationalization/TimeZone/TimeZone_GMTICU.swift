@@ -99,7 +99,7 @@ internal final class _TimeZoneGMTICU : _TimeZoneProtocol, @unchecked Sendable {
             UTIMEZONE_LONG
         case .daylightSaving:
             offset == 0 && !madeFromIdentifier ? UTIMEZONE_LONG : UTIMEZONE_LONG_DST
-        case .generic:
+        default:
             UTIMEZONE_LONG
         }
         

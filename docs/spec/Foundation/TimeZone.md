@@ -441,6 +441,7 @@ Only what the cited goldens record (R70); everything else is open above.
   Named zone data starts with TZif and the nonzero fixed offset data is empty
   (`nstz_data_header`, `nstz_data_zero_zones`, `nstz_data_offset_zone`).
   The six raw style values are 0 through 5 in D22 order (`name_style_raw_values`).
+  Raw values -1, 6 and 7 are preserved by the initializer (`name_style_init_raw_value`).
   Copying an immutable named zone returns the same instance (`nstz_copy_named`).
 - U29–U36. The autoupdating value encodes the flag and identifier, and decodes with
   the flag alone. Invalid identifiers throw data corruption at the current coding
@@ -460,4 +461,9 @@ Only what the cited goldens record (R70); everything else is open above.
   from the target zoneinfo files, and its secure coding preserves the local-zone
   archive representation.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
-  reach the same type.
+  reach the same type. It uses a raw-value representation to preserve unknown cases.
+- The target's default locale is `en_001`. For this default, time-zone abbreviations use
+  the American English short names matching the oracle's pinned locale. In the named-zone
+  standard style, a seasonal zone whose ICU long standard name is Greenwich Mean Time
+  uses the short localized name. The London goldens show this in `names_ar_eg_posix`,
+  `names_en_gb_ja_jp`, and `names_fr_fr_de_de`.
