@@ -94,10 +94,12 @@ to `AnyObject` and class lookup compile for a parameterless block.
 
 ## Unspecified by the sources
 
-The sources leave open which class Swift exposes for each block and whether it inherits
-directly from `NSBlock`. A change of identity on copying would distinguish a stack block
-from a heap or global block under D6. An unchanged identity alone cannot distinguish
-heap from global. The class names and chains below settle what Swift exposes.
+The sources leave open which class Swift exposes and whether it inherits directly
+from `NSBlock`. The N1–N5 chain probes and `n8_chain_global_function` all show
+`__NSMallocBlock__` directly below `NSBlock`. The N3 and N4 identity probes and
+`n8_chain_global_function` all record the same object after copying. This is consistent
+with D6 for a heap block. Identity alone cannot distinguish a heap block from a
+global one.
 
 ## Boundaries and interactions
 
@@ -142,6 +144,11 @@ area and the distinct copy uses the malloc area. The test checks the heap class 
 against `n3_name_copy_capture` and the hierarchy through the root against
 `n3_chain_copy_capture`. The storage symbols identify the classes in that test
 independently of their registered names.
+
+The same native test inspects a file-scope Objective-C literal before sending
+`copy`. It checks that the original and result both use `_NSConcreteGlobalBlock`
+and are the same object (D4, D6). This exercises a different input from the Swift
+function reference in N8.
 
 ### N7. Block with an argument
 

@@ -27,6 +27,8 @@ static atomic_int deallocated;
 
 typedef int (^IntBlock)(int);
 
+static IntBlock const fileScope = ^(int x) { return -x; };
+
 @interface Keeper : NSObject {
     IntBlock kept;
     int base;
@@ -96,6 +98,13 @@ int main(void)
     CHECK(objc_retain(global) == global);
     for (int i = 0; i < 10; i++) { [global release]; objc_release(global); Block_release(global); }
     CHECK(global(41) == 42);
+
+    // Foundation/BlockClasses D4 and D6. Inspect the literal before sending copy.
+    CHECK(object_getClass(fileScope) == (Class)_NSConcreteGlobalBlock);
+    IntBlock globalCopy = [fileScope copy];
+    CHECK(globalCopy == fileScope);
+    CHECK(object_getClass(globalCopy) == (Class)_NSConcreteGlobalBlock);
+    [globalCopy release];
 
     // A block on the stack; the object it captures is not retained.
     Counted *object = [[Counted alloc] init];
