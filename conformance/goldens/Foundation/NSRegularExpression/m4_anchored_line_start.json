@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_line_start",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["{0, 1}"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b7676acf3d4377a83f8c51f56a9594634e958a891282f2c81c6cc72b8d3a307"
+}

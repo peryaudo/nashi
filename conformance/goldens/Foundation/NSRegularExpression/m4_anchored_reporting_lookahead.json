@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSRegularExpression/m4_anchored_reporting_lookahead",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        ["{0, 0}", "0"],
+        ["nil", "2"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92425e888c688d99576e5a3fcc41bd5211b6b28a2e91e12586a9dfd6fbf7230e"
+}
