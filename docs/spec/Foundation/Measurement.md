@@ -929,17 +929,20 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   `isEqual` and `hash` against `init(coefficient: x, constant: 0)` and against
   `init(coefficient: x, constant: -0.0)` (`linear_init_coefficient_equal`); a `UnitMass` made
   with it converts 4 units of coefficient 0.25 to 1 kg (`linear_init_coefficient_convert`).
-- C6 `init(coefficient:constant:)`: two calls give distinct objects that are `isEqual`
-  (`linear_init_distinct`); two converters with a `.nan` coefficient: `isEqual` or not (an
-  implementation comparing with `==` says no) (`linear_init_nan_equal`); coefficient 0 with
-  constant 5: `value(fromBaseUnitValue: 5)` is `nan` (0/0) and of 6 is `inf`
+- C6 `init(coefficient:constant:)`: two calls with identical finite arguments give distinct
+  objects that compare equal and have matching hashes (`linear_init_distinct`). Two distinct
+  converters initialized with a NaN coefficient compare unequal. The probe's self-comparison
+  returns true (`linear_init_nan_equal`). With coefficient 0 and constant 5,
+  `value(fromBaseUnitValue:)` returns NaN for 5 and positive infinity for 6
   (`linear_init_zero_coefficient`).
 - C7 `UnitConverterLinear : NSSecureCoding`: `supportsSecureCoding` (`linear_supports_secure_coding`);
   a secure archive of `UnitConverterLinear(coefficient: 2, constant: 3)` alone read with
   `[UnitConverterLinear.self]`: coefficient, constant, the archive's keys
   (`linear_coder_round_trip`); with a `.nan` coefficient: bits after reading
   (`linear_coder_nan`).
-- C8 `Sendable`: see U6.
+- C8 The oracle rejects the documented `Sendable` conformance. See "Conformances" for the
+  compiler diagnostic and `unitconverterlinear_sendable_overload` result, and U6 for the
+  detached-task observations through unchecked holders.
 
 #### N: `NSMeasurement`
 
