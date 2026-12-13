@@ -19,4 +19,4 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
-- **Stack and global block classes still need simulator observations.** Every chain in `Foundation/BlockClasses` starts at `__NSMallocBlock__`, which the port now registers directly under `NSBlock`. To resolve the other two placeholders, record the names and chains of a capturing Objective-C literal before copying and a file-scope literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#stack-and-global-classes).
+- **Objective-C block literal storage still needs simulator observations.** The public N9 probes confirm that `__NSStackBlock__` and `__NSGlobalBlock__` are registered directly under `NSBlock`. The remaining coverage gap is the dynamic class and chain of an uncopied capturing Objective-C literal and a file-scope Objective-C literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
