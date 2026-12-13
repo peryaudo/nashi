@@ -1979,11 +1979,8 @@ These cases lack direct observations. The inputs that would settle them are name
   `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
   1,073,741,824) both timed out on the oracle and were discarded without
   goldens in `cb03b600e`. The largest accepted multiplicity remains unknown.
-  No probe can settle it: the read cost grows with the multiplicity, so every
-  value above 2²⁸ that could be tried lands in the timeout, which establishes
-  neither acceptance nor rejection. The finding is therefore answered in the
-  memo, not by a new probe. Implementations match only the observed 2²⁸
-  success and the rejections recorded above.
+  The timed-out reads give no upper bound. The recorded successes and
+  rejections establish behavior only at the measured inputs.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
   of object references, using the byte-size check of `NSSet.m`'s
