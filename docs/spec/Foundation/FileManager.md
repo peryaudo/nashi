@@ -1171,3 +1171,7 @@ At `fa88c2984`, the `filemanager-verify` run of
 `make conform FILTER=Foundation/FileManager` printed its invocation, then
 `harness/long-run wait filemanager-verify` reported `state=exited` and
 `exit=killed`. The judge returned no verdict.
+
+At `c6f62dd0a`, `filemanager-baseline` printed only
+`tools/conform --filter Foundation/FileManager` before `harness/long-run wait`
+reported `state=exited` and `exit=killed`. The judge returned no verdict.
