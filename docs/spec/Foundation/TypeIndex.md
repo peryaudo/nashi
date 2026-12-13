@@ -55,6 +55,588 @@ Counts: 333 entries (166 classes, 51 structures, 16 enumerations, 42 protocols, 
 (macOS-only names such as `NSAppleScript`, `Host`, `NSUserNotification`, `NSPoint`), and those
 have `compileProbe: null`.
 
+## Topic pages read
+
+- Foundation <https://developer.apple.com/documentation/foundation>
+- Numbers, Data, and Basic Values <https://developer.apple.com/documentation/foundation/numbers-data-and-basic-values>
+- Strings and Text <https://developer.apple.com/documentation/foundation/strings-and-text>
+- Collections <https://developer.apple.com/documentation/foundation/collections>
+- Dates and Times <https://developer.apple.com/documentation/foundation/dates-and-times>
+- Units and Measurement <https://developer.apple.com/documentation/foundation/units-and-measurement>
+- Data Formatting <https://developer.apple.com/documentation/foundation/data-formatting>
+- Filters and Sorting <https://developer.apple.com/documentation/foundation/filters-and-sorting>
+- Task Management <https://developer.apple.com/documentation/foundation/task-management>
+- Resources <https://developer.apple.com/documentation/foundation/resources>
+- Notifications <https://developer.apple.com/documentation/foundation/notifications>
+- App Extension Support <https://developer.apple.com/documentation/foundation/app-extension-support>
+- Errors and Exceptions <https://developer.apple.com/documentation/foundation/errors-and-exceptions>
+- Scripting Support <https://developer.apple.com/documentation/foundation/scripting-support>
+- File System <https://developer.apple.com/documentation/foundation/file-system>
+- Archives and Serialization <https://developer.apple.com/documentation/foundation/archives-and-serialization>
+- Settings <https://developer.apple.com/documentation/foundation/settings>
+- Spotlight <https://developer.apple.com/documentation/foundation/spotlight>
+- iCloud <https://developer.apple.com/documentation/foundation/icloud>
+- Optimizing Your App’s Data for iCloud Backup <https://developer.apple.com/documentation/foundation/optimizing-your-app-s-data-for-icloud-backup>
+- URL Loading System <https://developer.apple.com/documentation/foundation/url-loading-system>
+- Bonjour <https://developer.apple.com/documentation/foundation/bonjour>
+- XPC <https://developer.apple.com/documentation/foundation/xpc>
+- Object Runtime <https://developer.apple.com/documentation/foundation/object-runtime>
+- Processes and Threads <https://developer.apple.com/documentation/foundation/processes-and-threads>
+- Streams, Sockets, and Ports <https://developer.apple.com/documentation/foundation/streams-sockets-and-ports>
+- Foundation Enumerations <https://developer.apple.com/documentation/foundation/foundation-enumerations>
+- Foundation Data Types <https://developer.apple.com/documentation/foundation/foundation-data-types>
+- String Encodings <https://developer.apple.com/documentation/foundation/1497293-string-encodings>
+- Attributed String Supporting Types <https://developer.apple.com/documentation/foundation/attributed-string-supporting-types>
+- Deprecated String Encodings <https://developer.apple.com/documentation/foundation/1497268-deprecated-string-encodings>
+- Format Style Configurations <https://developer.apple.com/documentation/foundation/format-style-configurations>
+- Creating a user activity object <https://developer.apple.com/documentation/foundation/creating-a-user-activity-object>
+- Implementing Handoff in Your App <https://developer.apple.com/documentation/foundation/implementing-handoff-in-your-app>
+- Supporting the creation of Quick Notes <https://developer.apple.com/documentation/foundation/supporting-the-creation-of-quick-notes>
+- Supporting suggestions in your app’s share extension <https://developer.apple.com/documentation/foundation/supporting-suggestions-in-your-app-s-share-extension>
+- NSComparisonMethods <https://developer.apple.com/documentation/foundation/nscomparisonmethods>
+- NSScriptObjectSpecifiers <https://developer.apple.com/documentation/foundation/nsscriptobjectspecifiers>
+- Improving performance and stability when accessing the file system <https://developer.apple.com/documentation/foundation/improving-performance-and-stability-when-accessing-the-file-system>
+- Using the file system effectively <https://developer.apple.com/documentation/foundation/using-the-file-system-effectively>
+- About Apple File System <https://developer.apple.com/documentation/foundation/about-apple-file-system>
+- File System Error Codes <https://developer.apple.com/documentation/foundation/file-system-error-codes>
+- Encoding and Decoding Custom Types <https://developer.apple.com/documentation/foundation/encoding-and-decoding-custom-types>
+- XML Processing and Modeling <https://developer.apple.com/documentation/foundation/xml-processing-and-modeling>
+- Accessing settings from your code <https://developer.apple.com/documentation/foundation/accessing-settings-from-your-code>
+- Adding a settings interface to your app <https://developer.apple.com/documentation/foundation/adding-a-settings-interface-to-your-app>
+- Building a Settings bundle for your app <https://developer.apple.com/documentation/foundation/building-a-settings-bundle-for-your-app>
+- iCloud Error Codes <https://developer.apple.com/documentation/foundation/icloud-error-codes>
+- Fetching website data into memory <https://developer.apple.com/documentation/foundation/fetching-website-data-into-memory>
+- Analyzing HTTP traffic with Instruments <https://developer.apple.com/documentation/foundation/analyzing-http-traffic-with-instruments>
+- Uploading data to a website <https://developer.apple.com/documentation/foundation/uploading-data-to-a-website>
+- Uploading streams of data <https://developer.apple.com/documentation/foundation/uploading-streams-of-data>
+- Pausing and resuming uploads <https://developer.apple.com/documentation/foundation/pausing-and-resuming-uploads>
+- Downloading files from websites <https://developer.apple.com/documentation/foundation/downloading-files-from-websites>
+- Pausing and resuming downloads <https://developer.apple.com/documentation/foundation/pausing-and-resuming-downloads>
+- Downloading files in the background <https://developer.apple.com/documentation/foundation/downloading-files-in-the-background>
+- Accessing cached data <https://developer.apple.com/documentation/foundation/accessing-cached-data>
+- Handling an authentication challenge <https://developer.apple.com/documentation/foundation/handling-an-authentication-challenge>
+- URL Loading System error info keys <https://developer.apple.com/documentation/foundation/url-loading-system-error-info-keys>
+- Legacy URL Loading Systems <https://developer.apple.com/documentation/foundation/legacy-url-loading-systems>
+- Classes Bridged to Swift Standard Library Value Types <https://developer.apple.com/documentation/foundation/classes-bridged-to-swift-standard-library-value-types>
+- Memory Management Functions <https://developer.apple.com/documentation/foundation/memory-management-functions>
+- Objective-C Runtime Utilities <https://developer.apple.com/documentation/foundation/objective-c-runtime-utilities>
+- Foundation Framework Version Numbers <https://developer.apple.com/documentation/foundation/foundation-framework-version-numbers>
+- Distributed Objects Support <https://developer.apple.com/documentation/foundation/distributed-objects-support>
+- Objective-C Garbage Collection <https://developer.apple.com/documentation/foundation/objective-c-garbage-collection>
+- Byte Order Utilities <https://developer.apple.com/documentation/foundation/byte-order-utilities>
+- Performing manual server trust authentication <https://developer.apple.com/documentation/foundation/performing-manual-server-trust-authentication>
+- URL Session Background Task Cancellation Reasons <https://developer.apple.com/documentation/foundation/url-session-background-task-cancellation-reasons>
+- Memory Allocation Options <https://developer.apple.com/documentation/foundation/1539826-memory-allocation-options>
+- Byte Order <https://developer.apple.com/documentation/foundation/byte-order-constants>
+
+## Names by topic page
+
+Each name is listed under the first topic page that lists it, with its kind and its iOS
+version. Its URL is in `api-docs/Foundation.json`.
+
+### Numbers, Data, and Basic Values
+
+<https://developer.apple.com/documentation/foundation/numbers-data-and-basic-values>
+
+- `AffineTransform` (struct, no iOS version listed)
+- `ContiguousBytes` (protocol, iOS 8.0)
+- `DataProtocol` (protocol, iOS 8.0)
+- `Decimal` (struct, iOS 2.0)
+- `MutableDataProtocol` (protocol, iOS 8.0)
+- `NSEdgeInsets` (struct, no iOS version listed)
+- `NSPoint` (typealias, no iOS version listed)
+- `NSRect` (typealias, no iOS version listed)
+- `NSSize` (typealias, no iOS version listed)
+- `UUID` (struct, iOS 6.0)
+
+### Strings and Text
+
+<https://developer.apple.com/documentation/foundation/strings-and-text>
+
+- `AttributedString` (struct, iOS 15.0)
+- `AttributedSubstring` (struct, iOS 15.0)
+- `CustomLocalizedStringResourceConvertible` (protocol, iOS 16.0)
+- `Locale` (struct, iOS 8.0, also on Data Formatting, Dates and Times)
+- `LocalizedStringResource` (struct, iOS 16.0)
+- `NSDataDetector` (class, iOS 4.0)
+- `NSLinguisticTagger` (class, iOS 5.0, deprecated)
+- `NSLocalizedString(_:tableName:bundle:value:comment:)` (function, iOS 8.0)
+- `NSOrthography` (class, iOS 4.0)
+- `NSRegularExpression` (class, iOS 4.0)
+- `NSSpellServer` (class, no iOS version listed)
+- `NSSpellServerDelegate` (protocol, no iOS version listed)
+- `NSTextCheckingResult` (class, iOS 4.0)
+- `Scanner` (class, iOS 2.0)
+- `URLResource` (struct, iOS 16.0)
+
+### Collections
+
+<https://developer.apple.com/documentation/foundation/collections>
+
+- `IndexPath` (struct, iOS 8.0)
+- `NSCache` (class, iOS 4.0)
+- `NSHashTable` (class, iOS 6.0)
+- `NSMapTable` (class, iOS 6.0)
+- `NSPointerArray` (class, iOS 6.0)
+- `NSPurgeableData` (class, iOS 4.0)
+
+### Dates and Times
+
+<https://developer.apple.com/documentation/foundation/dates-and-times>
+
+- `DateComponents` (struct, iOS 8.0)
+- `DateComponentsFormatter` (class, iOS 8.0, also on Data Formatting)
+- `DateInterval` (struct, iOS 10.0)
+- `DateIntervalFormatter` (class, iOS 8.0, also on Data Formatting)
+- `TimeZone` (struct, iOS 8.0)
+
+### Units and Measurement
+
+<https://developer.apple.com/documentation/foundation/units-and-measurement>
+
+- `MeasurementFormatUnitUsage` (struct, iOS 15.0)
+- `UnitAcceleration` (class, iOS 10.0)
+- `UnitAngle` (class, iOS 10.0)
+- `UnitArea` (class, iOS 10.0)
+- `UnitConcentrationMass` (class, iOS 10.0)
+- `UnitDispersion` (class, iOS 10.0)
+- `UnitElectricCharge` (class, iOS 10.0)
+- `UnitElectricCurrent` (class, iOS 10.0)
+- `UnitElectricPotentialDifference` (class, iOS 10.0)
+- `UnitElectricResistance` (class, iOS 10.0)
+- `UnitEnergy` (class, iOS 10.0)
+- `UnitFrequency` (class, iOS 10.0)
+- `UnitFuelEfficiency` (class, iOS 10.0)
+- `UnitIlluminance` (class, iOS 10.0)
+- `UnitInformationStorage` (class, iOS 13.0)
+- `UnitPower` (class, iOS 10.0)
+- `UnitPressure` (class, iOS 10.0)
+- `UnitSpeed` (class, iOS 10.0)
+- `UnitVolume` (class, iOS 10.0)
+
+### Data Formatting
+
+<https://developer.apple.com/documentation/foundation/data-formatting>
+
+- `ByteCountFormatter` (class, iOS 6.0)
+- `Decimal.FormatStyle` (struct, iOS 15.0)
+- `Decimal.ParseStrategy` (struct, iOS 15.0)
+- `EnergyFormatter` (class, iOS 8.0)
+- `FloatingPointFormatStyle` (struct, iOS 15.0)
+- `FloatingPointParseStrategy` (struct, iOS 15.0)
+- `FormatStyle` (protocol, iOS 15.0)
+- `FormatStyleCapitalizationContext` (struct, iOS 15.0)
+- `InflectionConcept` (enum, iOS 17.0)
+- `InflectionRule` (enum, iOS 15.0)
+- `IntegerFormatStyle` (struct, iOS 15.0)
+- `IntegerParseStrategy` (struct, iOS 15.0)
+- `LengthFormatter` (class, iOS 8.0)
+- `ListFormatStyle` (struct, iOS 15.0)
+- `ListFormatter` (class, iOS 13.0)
+- `MassFormatter` (class, iOS 8.0)
+- `MeasurementFormatter` (class, iOS 10.0)
+- `Morphology` (struct, iOS 15.0)
+- `Morphology.Pronoun` (struct, iOS 17.0)
+- `ParseableFormatStyle` (protocol, iOS 15.0)
+- `ParseStrategy` (protocol, iOS 15.0)
+- `PersonNameComponents` (struct, iOS 9.0)
+- `PersonNameComponentsFormatter` (class, iOS 9.0)
+- `RelativeDateTimeFormatter` (class, iOS 13.0)
+- `StringStyle` (struct, iOS 15.0)
+- `TermOfAddress` (struct, iOS 17.0)
+- `URL.FormatStyle` (struct, iOS 16.0)
+
+### Filters and Sorting
+
+<https://developer.apple.com/documentation/foundation/filters-and-sorting>
+
+- `ComparableComparator` (struct, iOS 15.0)
+- `ComparisonResult` (enum, iOS 2.0)
+- `KeyPathComparator` (struct, iOS 15.0)
+- `NSComparisonPredicate` (class, iOS 3.0)
+- `NSCompoundPredicate` (class, iOS 3.0)
+- `NSExpression` (class, iOS 3.0)
+- `NSPredicate` (class, iOS 3.0)
+- `NSSortDescriptor` (class, iOS 2.0)
+- `Predicate` (struct, iOS 17.0)
+- `PredicateBindings` (struct, iOS 17.0)
+- `PredicateCodableConfiguration` (struct, iOS 17.0)
+- `PredicateCodableKeyPathProviding` (protocol, iOS 17.0)
+- `PredicateError` (struct, iOS 17.0)
+- `PredicateExpression` (protocol, iOS 17.0)
+- `PredicateExpressions` (enum, iOS 17.0)
+- `SortComparator` (protocol, iOS 15.0)
+- `SortDescriptor` (struct, iOS 15.0)
+- `SortOrder` (enum, iOS 15.0)
+- `StandardPredicateExpression` (protocol, iOS 17.0)
+
+### Task Management
+
+<https://developer.apple.com/documentation/foundation/task-management>
+
+- `NSBackgroundActivityScheduler` (class, no iOS version listed)
+- `NSUserActivity` (class, iOS 8.0, also on App Extension Support)
+- `NSUserActivityDelegate` (protocol, iOS 8.0, also on App Extension Support)
+- `NSUserNotification` (class, no iOS version listed, deprecated)
+- `NSUserNotificationAction` (class, no iOS version listed, deprecated)
+- `NSUserNotificationCenter` (class, no iOS version listed, deprecated)
+- `NSUserNotificationCenterDelegate` (protocol, no iOS version listed)
+- `ObservableObject` (typealias, iOS 13.0)
+- `ProcessInfo` (class, iOS 2.0, also on Processes and Threads)
+- `Progress` (class, iOS 7.0)
+- `ProgressManager` (class, iOS 27.0)
+- `ProgressReporter` (class, iOS 27.0)
+- `ProgressReporting` (protocol, iOS 2.0)
+- `Published` (typealias, iOS 13.0)
+- `Subprogress` (struct, iOS 27.0)
+- `UndoManager` (class, iOS 3.0)
+
+### Resources
+
+<https://developer.apple.com/documentation/foundation/resources>
+
+- `Bundle` (class, iOS 2.0)
+- `NSBundleResourceRequest` (class, iOS 9.0, deprecated)
+
+### Notifications
+
+<https://developer.apple.com/documentation/foundation/notifications>
+
+- `DistributedNotificationCenter` (class, no iOS version listed)
+- `NotificationQueue` (class, iOS 2.0)
+
+### App Extension Support
+
+<https://developer.apple.com/documentation/foundation/app-extension-support>
+
+- `NSExtensionContext` (class, iOS 8.0)
+- `NSExtensionItem` (class, iOS 8.0)
+- `NSExtensionRequestHandling` (protocol, iOS 2.0)
+- `NSItemProvider` (class, iOS 8.0)
+
+### Errors and Exceptions
+
+<https://developer.apple.com/documentation/foundation/errors-and-exceptions>
+
+- `NSAssertionHandler` (class, iOS 2.0)
+- `NSException` (class, iOS 2.0)
+- `NSLog(_:_:)` (function, iOS 8.0)
+- `NSLogv(_:_:)` (function, iOS 2.0)
+
+### Scripting Support
+
+<https://developer.apple.com/documentation/foundation/scripting-support>
+
+- `NSAppleEventDescriptor` (class, no iOS version listed)
+- `NSAppleEventManager` (class, no iOS version listed)
+- `NSAppleScript` (class, no iOS version listed)
+- `NSClassDescription` (class, no iOS version listed)
+- `NSCloneCommand` (class, no iOS version listed)
+- `NSCloseCommand` (class, no iOS version listed)
+- `NSCountCommand` (class, no iOS version listed)
+- `NSCreateCommand` (class, no iOS version listed)
+- `NSDeleteCommand` (class, no iOS version listed)
+- `NSExistsCommand` (class, no iOS version listed)
+- `NSGetCommand` (class, no iOS version listed)
+- `NSIndexSpecifier` (class, no iOS version listed)
+- `NSLogicalTest` (class, no iOS version listed)
+- `NSMiddleSpecifier` (class, no iOS version listed)
+- `NSMoveCommand` (class, no iOS version listed)
+- `NSNameSpecifier` (class, no iOS version listed)
+- `NSPositionalSpecifier` (class, no iOS version listed)
+- `NSPropertySpecifier` (class, no iOS version listed)
+- `NSQuitCommand` (class, no iOS version listed)
+- `NSRandomSpecifier` (class, no iOS version listed)
+- `NSRangeSpecifier` (class, no iOS version listed)
+- `NSRelativeSpecifier` (class, no iOS version listed)
+- `NSScriptClassDescription` (class, no iOS version listed)
+- `NSScriptCoercionHandler` (class, no iOS version listed)
+- `NSScriptCommand` (class, no iOS version listed)
+- `NSScriptCommandDescription` (class, no iOS version listed)
+- `NSScriptExecutionContext` (class, no iOS version listed)
+- `NSScriptObjectSpecifier` (class, no iOS version listed)
+- `NSScriptSuiteRegistry` (class, no iOS version listed)
+- `NSScriptWhoseTest` (class, no iOS version listed)
+- `NSSetCommand` (class, no iOS version listed)
+- `NSSpecifierTest` (class, no iOS version listed)
+- `NSUniqueIDSpecifier` (class, no iOS version listed)
+- `NSWhoseSpecifier` (class, no iOS version listed)
+
+### File System
+
+<https://developer.apple.com/documentation/foundation/file-system>
+
+- `FileHandle` (class, iOS 2.0)
+- `FileManager` (class, iOS 2.0, also on iCloud)
+- `FileManagerDelegate` (protocol, iOS 2.0, also on iCloud)
+- `FileWrapper` (class, iOS 4.0)
+- `NSFileAccessIntent` (class, iOS 8.0)
+- `NSFileCoordinator` (class, iOS 5.0)
+- `NSFilePresenter` (protocol, iOS 2.0)
+- `NSFileSecurity` (class, iOS 5.0)
+- `NSFileVersion` (class, iOS 5.0)
+
+### Archives and Serialization
+
+<https://developer.apple.com/documentation/foundation/archives-and-serialization>
+
+- `CodableConfiguration` (struct, iOS 15.0)
+- `CodableWithConfiguration` (typealias, iOS 15.0)
+- `DecodableWithConfiguration` (protocol, iOS 15.0)
+- `DecodingConfigurationProviding` (protocol, iOS 15.0)
+- `EncodableWithConfiguration` (protocol, iOS 15.0)
+- `EncodingConfigurationProviding` (protocol, iOS 15.0)
+- `JSONSerialization` (class, iOS 5.0)
+- `NSArchiver` (class, iOS 2.0, deprecated)
+- `NSKeyedArchiverDelegate` (protocol, iOS 2.0)
+- `NSKeyedUnarchiverDelegate` (protocol, iOS 2.0)
+- `NSSecureUnarchiveFromDataTransformer` (class, iOS 12.0)
+- `NSUnarchiver` (class, iOS 2.0, deprecated)
+- `PropertyListDecoder` (class, iOS 8.0)
+
+### Settings
+
+<https://developer.apple.com/documentation/foundation/settings>
+
+- `NSUbiquitousKeyValueStore` (class, iOS 5.0, also on iCloud)
+- `UserDefaults` (class, iOS 2.0)
+
+### Spotlight
+
+<https://developer.apple.com/documentation/foundation/spotlight>
+
+- `NSMetadataItem` (class, iOS 5.0, also on iCloud)
+- `NSMetadataQuery` (class, iOS 5.0, also on iCloud)
+- `NSMetadataQueryDelegate` (protocol, iOS 2.0, also on iCloud)
+
+### URL Loading System
+
+<https://developer.apple.com/documentation/foundation/url-loading-system>
+
+- `CachedURLResponse` (class, iOS 2.0)
+- `HTTPCookie` (class, iOS 2.0)
+- `HTTPCookieStorage` (class, iOS 2.0)
+- `HTTPURLResponse` (class, iOS 2.0)
+- `NSMutableURLRequest` (class, iOS 2.0)
+- `NSURLRequest` (class, iOS 2.0)
+- `URLAuthenticationChallenge` (class, iOS 2.0)
+- `URLCache` (class, iOS 2.0)
+- `URLCredential` (class, iOS 2.0)
+- `URLCredentialStorage` (class, iOS 2.0)
+- `URLError` (struct, iOS 8.0)
+- `URLProtectionSpace` (class, iOS 2.0)
+- `URLRequest` (struct, iOS 8.0)
+- `URLResponse` (class, iOS 2.0)
+- `URLSession` (class, iOS 7.0)
+- `URLSessionTask` (class, iOS 7.0)
+
+### Bonjour
+
+<https://developer.apple.com/documentation/foundation/bonjour>
+
+- `NetService` (class, iOS 2.0, deprecated)
+- `NetServiceBrowser` (class, iOS 2.0, deprecated)
+- `NetServiceBrowserDelegate` (protocol, iOS 2.0)
+- `NetServiceDelegate` (protocol, iOS 2.0)
+
+### XPC
+
+<https://developer.apple.com/documentation/foundation/xpc>
+
+- `NSXPCCoder` (class, iOS 6.0)
+- `NSXPCConnection` (class, iOS 6.0)
+- `NSXPCInterface` (class, iOS 6.0)
+- `NSXPCListener` (class, iOS 6.0)
+- `NSXPCListenerDelegate` (protocol, iOS 2.0)
+- `NSXPCListenerEndpoint` (class, iOS 6.0)
+- `NSXPCProxyCreating` (protocol, iOS 2.0)
+
+### Object Runtime
+
+<https://developer.apple.com/documentation/foundation/object-runtime>
+
+- `NSProxy` (class, iOS 2.0)
+- `ValueTransformer` (class, iOS 3.0)
+
+### Processes and Threads
+
+<https://developer.apple.com/documentation/foundation/processes-and-threads>
+
+- `NSConditionLock` (class, iOS 2.0)
+- `NSDistributedLock` (class, no iOS version listed)
+- `NSUserAppleScriptTask` (class, no iOS version listed)
+- `NSUserAutomatorTask` (class, no iOS version listed)
+- `NSUserScriptTask` (class, no iOS version listed)
+- `NSUserUnixTask` (class, no iOS version listed)
+- `Process` (class, no iOS version listed, also on Streams, Sockets, and Ports)
+
+### Streams, Sockets, and Ports
+
+<https://developer.apple.com/documentation/foundation/streams-sockets-and-ports>
+
+- `Host` (class, no iOS version listed, deprecated)
+- `InputStream` (class, iOS 2.0)
+- `OutputStream` (class, iOS 2.0)
+- `Pipe` (class, iOS 2.0)
+- `SocketPort` (class, no iOS version listed)
+- `Stream` (class, iOS 2.0)
+- `StreamDelegate` (protocol, iOS 2.0)
+
+### Foundation Enumerations
+
+<https://developer.apple.com/documentation/foundation/foundation-enumerations>
+
+- `NSGrammaticalCase` (enum, iOS 17.0)
+- `NSGrammaticalDefiniteness` (enum, iOS 17.0)
+- `NSGrammaticalDetermination` (enum, iOS 17.0)
+- `NSGrammaticalPerson` (enum, iOS 17.0)
+- `NSGrammaticalPronounType` (enum, iOS 17.0)
+- `NSKeyValueChange` (enum, iOS 2.0)
+- `NSKeyValueObservingOptions` (struct, iOS 2.0)
+- `NSKeyValueSetMutationKind` (enum, iOS 2.0)
+
+### Foundation Data Types
+
+<https://developer.apple.com/documentation/foundation/foundation-data-types>
+
+- `AsyncCharacterSequence` (struct, iOS 15.0)
+- `AsyncLineSequence` (struct, iOS 15.0)
+- `AsyncUnicodeScalarSequence` (struct, iOS 15.0)
+- `DiscreteFormatStyle` (protocol, iOS 18.0)
+- `Expression` (struct, iOS 18.0)
+- `NSAttributedStringFormattingContextKey` (struct, iOS 2.0)
+- `NSKeyValueChangeKey` (struct, iOS 2.0)
+- `NSKeyValueObservation` (class, iOS 8.0)
+- `NSKeyValueObservedChange` (struct, iOS 8.0)
+- `NSKeyValueObservingCustomization` (protocol, iOS 8.0)
+- `NSKeyValueOperator` (struct, iOS 2.0)
+- `NSKeyValueSharedObservers` (class, iOS 18.0)
+- `NSKeyValueSharedObserversSnapshot` (class, iOS 18.0)
+- `PresentationIntent` (struct, iOS 15.0)
+- `uuid_string_t` (typealias, iOS 2.0)
+- `uuid_t` (typealias, iOS 2.0)
+
+### Attributed String Supporting Types
+
+<https://developer.apple.com/documentation/foundation/attributed-string-supporting-types>
+
+- `AttributedStringProtocol` (protocol, iOS 15.0)
+- `AttributeScope` (protocol, iOS 15.0)
+
+### Format Style Configurations
+
+<https://developer.apple.com/documentation/foundation/format-style-configurations>
+
+- `CurrencyFormatStyleConfiguration` (enum, iOS 15.0)
+- `DescriptiveNumberFormatConfiguration` (enum, iOS 15.0)
+- `NumberFormatStyleConfiguration` (enum, iOS 15.0)
+
+### XML Processing and Modeling
+
+<https://developer.apple.com/documentation/foundation/xml-processing-and-modeling>
+
+- `XMLDocument` (class, no iOS version listed)
+- `XMLDTD` (class, no iOS version listed)
+- `XMLDTDNode` (class, no iOS version listed)
+- `XMLElement` (class, no iOS version listed)
+- `XMLNode` (class, no iOS version listed)
+- `XMLParser` (class, iOS 2.0)
+- `XMLParserDelegate` (protocol, iOS 2.0)
+
+### URL Loading System error info keys
+
+<https://developer.apple.com/documentation/foundation/url-loading-system-error-info-keys>
+
+- `URLError.NetworkUnavailableReason` (enum, iOS 13.0)
+
+### Legacy URL Loading Systems
+
+<https://developer.apple.com/documentation/foundation/legacy-url-loading-systems>
+
+- `NSURLConnection` (class, iOS 2.0)
+- `NSURLConnectionDataDelegate` (protocol, iOS 2.0)
+- `NSURLConnectionDelegate` (protocol, iOS 2.0)
+- `NSURLConnectionDownloadDelegate` (protocol, iOS 2.0)
+- `NSURLDownload` (class, no iOS version listed)
+- `NSURLDownloadDelegate` (protocol, no iOS version listed)
+- `NSURLHandle` (class, no iOS version listed)
+- `URLAuthenticationChallengeSender` (protocol, iOS 2.0)
+
+### Memory Management Functions
+
+<https://developer.apple.com/documentation/foundation/memory-management-functions>
+
+- `CFBridgingRetain(_:)` (function, iOS 2.0)
+- `NSAllocateMemoryPages(_:)` (function, iOS 2.0)
+- `NSCopyMemoryPages(_:_:_:)` (function, iOS 2.0)
+- `NSDeallocateMemoryPages(_:_:)` (function, iOS 2.0)
+- `NSLogPageSize()` (function, iOS 2.0)
+- `NSPageSize()` (function, iOS 2.0)
+- `NSRealMemoryAvailable()` (function, iOS 2.0, deprecated)
+- `NSRoundDownToMultipleOfPageSize(_:)` (function, iOS 2.0)
+- `NSRoundUpToMultipleOfPageSize(_:)` (function, iOS 2.0)
+
+### Objective-C Runtime Utilities
+
+<https://developer.apple.com/documentation/foundation/objective-c-runtime-utilities>
+
+- `NSGetSizeAndAlignment(_:_:_:)` (function, iOS 2.0)
+- `NSProtocolFromString(_:)` (function, iOS 2.0)
+- `NSStringFromProtocol(_:)` (function, iOS 2.0)
+
+### Distributed Objects Support
+
+<https://developer.apple.com/documentation/foundation/distributed-objects-support>
+
+- `MessagePort` (class, iOS 2.0)
+- `NSMachPort` (class, iOS 2.0)
+- `NSMachPortDelegate` (protocol, iOS 2.0)
+- `NSProtocolChecker` (class, no iOS version listed)
+- `PortDelegate` (protocol, iOS 2.0)
+- `PortMessage` (class, no iOS version listed)
+
+### Byte Order Utilities
+
+<https://developer.apple.com/documentation/foundation/byte-order-utilities>
+
+- `NSConvertHostDoubleToSwapped(_:)` (function, iOS 2.0)
+- `NSConvertHostFloatToSwapped(_:)` (function, iOS 2.0)
+- `NSConvertSwappedDoubleToHost(_:)` (function, iOS 2.0)
+- `NSConvertSwappedFloatToHost(_:)` (function, iOS 2.0)
+- `NSHostByteOrder()` (function, iOS 2.0)
+- `NSSwapBigDoubleToHost(_:)` (function, iOS 2.0)
+- `NSSwapBigFloatToHost(_:)` (function, iOS 2.0)
+- `NSSwapBigIntToHost(_:)` (function, iOS 2.0)
+- `NSSwapBigLongLongToHost(_:)` (function, iOS 2.0)
+- `NSSwapBigLongToHost(_:)` (function, iOS 2.0)
+- `NSSwapBigShortToHost(_:)` (function, iOS 2.0)
+- `NSSwapDouble(_:)` (function, iOS 2.0)
+- `NSSwapFloat(_:)` (function, iOS 2.0)
+- `NSSwapHostDoubleToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostDoubleToLittle(_:)` (function, iOS 2.0)
+- `NSSwapHostFloatToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostFloatToLittle(_:)` (function, iOS 2.0)
+- `NSSwapHostIntToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostIntToLittle(_:)` (function, iOS 2.0)
+- `NSSwapHostLongLongToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostLongLongToLittle(_:)` (function, iOS 2.0)
+- `NSSwapHostLongToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostLongToLittle(_:)` (function, iOS 2.0)
+- `NSSwapHostShortToBig(_:)` (function, iOS 2.0)
+- `NSSwapHostShortToLittle(_:)` (function, iOS 2.0)
+- `NSSwapInt(_:)` (function, iOS 2.0)
+- `NSSwapLittleDoubleToHost(_:)` (function, iOS 2.0)
+- `NSSwapLittleFloatToHost(_:)` (function, iOS 2.0)
+- `NSSwapLittleIntToHost(_:)` (function, iOS 2.0)
+- `NSSwapLittleLongLongToHost(_:)` (function, iOS 2.0)
+- `NSSwapLittleLongToHost(_:)` (function, iOS 2.0)
+- `NSSwapLittleShortToHost(_:)` (function, iOS 2.0)
+- `NSSwapLong(_:)` (function, iOS 2.0)
+- `NSSwapLongLong(_:)` (function, iOS 2.0)
+- `NSSwappedDouble` (struct, iOS 2.0)
+- `NSSwappedFloat` (struct, iOS 2.0)
+- `NSSwapShort(_:)` (function, iOS 2.0)
+
 ## Probes
 
 One compile probe per entry with an iOS version, at the path that the entry's `compileProbe`
