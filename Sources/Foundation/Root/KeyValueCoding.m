@@ -123,14 +123,16 @@ static BOOL unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInte
         [value getValue:bytes size:size];
         return YES;
     }
-    if (strcmp(type, "{CGPoint=dd}") != 0) return NO;
+    BOOL point = strcmp(type, "{CGPoint=dd}") == 0;
+    if (!point && strcmp(type, "{CGSize=dd}") != 0) return NO;
 
-    // S8. A size supplies its two components. A range yields a zero point.
-    if (strcmp(source, "{CGSize=dd}") == 0) {
+    // S8. Point and size can use the components of a two-double structure.
+    const char *fields = *source == '{' ? strchr(source, '=') : NULL;
+    if (fields && strcmp(fields, "=dd}") == 0) {
         [value getValue:bytes size:size];
         return YES;
     }
-    if (isRangeEncoding(source)) {
+    if (point && (isRangeEncoding(source) || (fields && strcmp(fields, "=d}") == 0))) {
         *(Pair *)bytes = (Pair){0, 0};
         return YES;
     }

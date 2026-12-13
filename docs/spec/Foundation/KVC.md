@@ -627,20 +627,22 @@ results are oracle records.
 
 ### Other struct boxes on a geometry setter
 
-S8. The sources do not say what these assignments do. Each has a public probe whose golden
-the oracle has yet to record.
+S8. `s8_pair_value_to_point` records (1.5, −2) when a CGPoint setter receives a
+box of another struct with two double fields. `s8_single_value_to_point` records
+x = 0 and that y changed from 9 when the box holds a struct with one double field.
+`s8_point_value_to_size` records (1.5, −2) and confirms a different box encoding
+from the CGSize getter's box. Nashi copies the two double components for a point
+or size and uses a zero point for a box with one double field.
 
-- `s8_pair_value_to_point` assigns a box of another struct of two doubles (encoding
-  `{Pair=dd}`, components 1.5 and −2) to a CGPoint property holding (7, 9). A byte copy
-  gives (1.5, −2), the answer of the NSRange box gives (0, 0), and no write gives (7, 9).
-- `s8_single_value_to_point` assigns a box of one double (`{Single=d}`, 1.5) to the same
-  property. It records x, which tells a partial copy (1.5), a zero (0) and no write (7)
-  apart, and whether y is still 9. It does not record y, since the box holds no bytes for it.
-- `s8_point_value_to_size` assigns a box with the CGPoint getter's encoding (1.5, −2) to a
-  CGSize property holding (11, 13). A conversion by size gives (1.5, −2), a refusal that
-  zeroes gives (0, 0), and no write gives (11, 13).
+Before this change, the `kvc-current` target run exited `killed` without probe
+results. After the change, the `kvc-build-geometry` build exited `killed` after
+printing `tools/build`.
 
 ## Not probed
+
+- S8. Record both coordinates after assigning a one-double box to a point initially
+  at (7, 9). Assign a one-double box to a size and a box with two integer fields
+  to a point and a size to settle those conversions.
 
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
