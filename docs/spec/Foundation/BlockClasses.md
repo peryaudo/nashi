@@ -99,7 +99,7 @@ between a concrete block class and `NSBlock`.
 
 | Registered class | Immediate superclass | Public probe |
 |---|---|---|
-| `__NSMallocBlock__` | `NSBlock` | `n3_chain_copy_capture` |
+| `__NSMallocBlock__` | `NSBlock` | `n1_chain_nocapture`, `n2_chain_capture`, `n3_chain_copy_capture`, `n4_chain_copy_nocapture` |
 | `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` |
 | `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` |
 | `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` |
