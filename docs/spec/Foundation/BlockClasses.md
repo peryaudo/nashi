@@ -153,8 +153,8 @@ not walk the superclass chain.
 `@convention(block) () -> Void` variable, casts the block to `AnyObject` and calls
 `copy()`. It walks both chains **after** the copy. Both `chain` and `copyChain` record
 `__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The two walks
-therefore inspect the same heap object. N8 gives no separate observation of the
-class before copying. Copy identity alone would also be consistent with a global
+therefore inspect the same heap object. This function-reference probe does
+not inspect the class before copying. Copy identity alone would also be consistent with a global
 block (D6).
 
 `n8_filescope_literal` inspects a noncapturing `@convention(block)` literal
@@ -199,7 +199,7 @@ and ancestry by class lookup. The Linux BlockLiterals test below checks
 which registered classes the original Objective-C literals and their copies use.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
-reported `Foundation/BlockClasses: public 20/20 PASS`.
+reported `Foundation/BlockClasses: public 21/21 PASS`.
 
 ### Objective-C literals and copies
 
