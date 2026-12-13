@@ -414,3 +414,12 @@ Declarations of this unit:
 The bridge also supplies the custom AnyHashable representation exercised by U13.
 `NSDateComponents` inherits its description from `NSObject`. Deprecated NS...CalendarUnit
 members and format styles are outside the implemented surface.
+
+## Unspecified: raw identifier spellings and zone names
+
+Unspecified: confirm with a probe. How `NSCalendar(identifier:)` treats legacy
+raw spellings ("gregorian"), Swift spellings ("gregory"), unknown or differently
+cased raw values; and how `TimeZone(identifier:)` / `NSTimeZone(name:)` treat
+unknown names, zoneinfo aliases (US/Pacific, Asia/Calcutta), case variants and
+abbreviations. Public probes `calendar_identifier_raw_*` and `timezone_*` record
+the resolved identifier (or nil) per input; holdout holds two further mixes.
