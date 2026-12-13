@@ -889,10 +889,15 @@ prefix. Map NaN to the Unix epoch and clamp other values to the inferred signed
 64-bit nanosecond bounds. Read older unprefixed values as seconds since 1970
 (FileManager U36, U38).
 
-For creation-date writes denied on an owned regular file or directory, retry
-with temporary owner write permission on the pinned inode and restore the
-original mode. Attribute reads use readable xattrs and keep stat-derived
-metadata when the xattr is unavailable. Attribute reads leave inode permissions
-untouched.
-
 Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-permissions`
+
+Keep successful creation-date writes in a process-wide inode metadata table.
+Writes denied by the file mode on an owned item use that table alone. Key dates
+by device, inode and birth timestamp to distinguish reused inodes. Neither the
+read nor the write changes the item's permissions (FileManager U34, U35, U40,
+U41). Accessible user xattrs still provide persistent storage.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
+`Sources/_FoundationCShims/include/filemanager_shims.h`.

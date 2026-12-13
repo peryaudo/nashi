@@ -247,7 +247,23 @@ extension FileAttributeKey {
 private let creationDateAttribute = "user.nashi.creation-date"
 private let extensionHiddenAttribute = "user.nashi.extension-hidden"
 
-private let creationDatePermissions = Mutex(())
+private struct CreationDateIdentity: Hashable, Sendable {
+    let device: dev_t
+    let inode: ino_t
+    let birthSeconds: Int64
+    let birthNanoseconds: UInt32
+
+    init?(_ item: stat, _ metadata: _FileManagerMetadata) {
+        guard metadata.has_birth_time, metadata.device == UInt64(item.st_dev),
+              metadata.inode == UInt64(item.st_ino) else { return nil }
+        device = item.st_dev
+        inode = item.st_ino
+        birthSeconds = metadata.birth_seconds
+        birthNanoseconds = metadata.birth_nanoseconds
+    }
+}
+
+private let creationDates = Mutex<[CreationDateIdentity: Date]>([:])
 
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
     // Split the signed nanosecond bounds before converting to Date (U38).
@@ -256,48 +272,35 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
     let normalized = date.timeIntervalSinceReferenceDate.isNaN
         ? Date(timeIntervalSince1970: 0)
         : min(max(date, minimum), maximum)
-    let value = Data("ref:\(normalized.timeIntervalSinceReferenceDate)".utf8)
-    try withCreationDateWriteAccess(at: representation, path: path) { pinnedPath in
-        try creationDateAttribute.withCString { key in
-            try value.withUnsafeBytes { bytes in
-                guard setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) == 0 else {
-                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-                }
-            }
-        }
-    }
-}
-
-private func withCreationDateWriteAccess<Value: Sendable>(
-    at representation: UnsafePointer<CChar>, path: String,
-    perform operation: (UnsafePointer<CChar>) throws -> Value
-) throws -> Value {
     let fd = open(representation, O_PATH | Glibc.O_CLOEXEC)
     guard fd >= 0 else {
         throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
     }
     defer { close(fd) }
-    return try creationDatePermissions.withLock { _ in
-        try "/proc/self/fd/\(fd)".withCString { pinnedPath in
-            do {
-                return try operation(pinnedPath)
-            } catch let error as CocoaError where (error.underlying as? POSIXError)?.code.rawValue == EACCES {
-                var item = stat()
-                guard fstat(fd, &item) == 0 else {
-                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+
+    var item = stat()
+    guard fstat(fd, &item) == 0 else {
+        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+    }
+    let value = Data("ref:\(normalized.timeIntervalSinceReferenceDate)".utf8)
+
+    try "/proc/self/fd/\(fd)".withCString { pinnedPath in
+        let metadata = _filemanager_shims_metadata(pinnedPath, true)
+        let identity = CreationDateIdentity(item, metadata)
+        try creationDates.withLock { dates in
+            let failure = creationDateAttribute.withCString { key in
+                value.withUnsafeBytes { bytes in
+                    setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) == 0 ? 0 : errno
                 }
-                let mode = item.st_mode & 0o7777
-                let permission = mode_t(Glibc.S_IWUSR)
-                guard item.st_uid == geteuid(), item.isRegular || item.isDirectory,
-                      mode & permission == 0 else { throw error }
-                guard chmod(pinnedPath, mode | permission) == 0 else {
-                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
+            }
+            if failure != 0 {
+                guard failure == EACCES, identity != nil, item.st_uid == geteuid(),
+                      item.isRegular || item.isDirectory, !metadata.immutable, !metadata.append_only else {
+                    throw CocoaError.errorWithFilePath(path, errno: failure, reading: false)
                 }
-                let result = Result { try operation(pinnedPath) }
-                guard chmod(pinnedPath, mode) == 0 else {
-                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-                }
-                return try result.get()
+            }
+            if let identity {
+                dates[identity] = normalized
             }
         }
     }
@@ -737,11 +740,7 @@ extension _FileManagerImpl {
             }
             
             var statAtPath = stat()
-            #if os(iOS) && canImport(Glibc)
-            let statResult = creationDatePermissions.withLock { _ in lstat(fsRep, &statAtPath) }
-            #else
             let statResult = lstat(fsRep, &statAtPath)
-            #endif
             guard statResult == 0 else {
                 throw CocoaError.errorWithFilePath(path, errno: errno, reading: true)
             }
@@ -750,7 +749,7 @@ extension _FileManagerImpl {
             #if os(iOS) && canImport(Glibc)
             attributes[.type] = mode_t(statAtPath.st_mode).fileType.rawValue
             attributes[.ownerAccountName] = nil
-            let metadata = _filemanager_shims_metadata(fsRep)
+            let metadata = _filemanager_shims_metadata(fsRep, false)
             attributes[.immutable] = _writeFileAttributePrimitive(metadata.immutable)
             attributes[.appendOnly] = _writeFileAttributePrimitive(metadata.append_only)
             if metadata.has_birth_time {
@@ -761,7 +760,10 @@ extension _FileManagerImpl {
             }
             attributes[.extensionHidden] = _writeFileAttributePrimitive(hidden?.first == 1)
             if statAtPath.isRegular || statAtPath.isDirectory,
-               let date = storedCreationDate(at: fsRep) {
+               let date = creationDates.withLock({ dates in
+                   CreationDateIdentity(statAtPath, metadata).flatMap { dates[$0] }
+                       ?? storedCreationDate(at: fsRep)
+               }) {
                 attributes[.creationDate] = date
             }
             #endif
@@ -1048,11 +1050,7 @@ extension _FileManagerImpl {
                 throw CocoaError.errorWithFilePath(.featureUnsupported, path)
                 #else
                 setMode = {
-                    #if os(iOS) && canImport(Glibc)
-                    let result = creationDatePermissions.withLock { _ in chmod(fileSystemRepresentation, mode_t(mode)) }
-                    #else
                     let result = chmod(fileSystemRepresentation, mode_t(mode))
-                    #endif
                     if result != 0 {
                         throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
                     }

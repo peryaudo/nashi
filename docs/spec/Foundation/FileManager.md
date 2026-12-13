@@ -698,12 +698,11 @@ Change time across a creation-date read
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
-  The Linux target stores the date in a user xattr. On write access denial for
-  an owned item, it pins the inode, temporarily grants owner write permission,
-  and restores the mode. A failed write or restoration throws. An attribute
-  read with no xattr read access returns the stat-derived creation date when
-  available. This differs from the U35 and U40 oracle readbacks when Linux
-  denies access to the stored xattr.
+  On Linux, a process-wide inode metadata table serves readbacks of successful
+  writes independently of file mode. Writes denied by the mode on an owned
+  regular file or directory use the table when the filesystem supplies a birth
+  timestamp. Successful xattr writes also persist on disk. The creation-date
+  path leaves the file mode alone.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -750,7 +749,8 @@ Change time across a creation-date read
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Creation-date persistence across processes. The U34 and U35 probes read
+- Creation-date persistence across processes. The target retains writes denied
+  by file mode for the lifetime of the writing process. The U34 and U35 probes read
   back in the writing process. Settled by: set a date on a mode-`0o444`
   or mode-`0o000` file, then have a fresh process read it in the same
   container. No probe of this area can do that: `Process` exists on macOS and Mac
@@ -1046,3 +1046,7 @@ At branch head `2ac35f9a6`, the `fm-public` run of
 `make conform FILTER=Foundation/FileManager` ended with `state=exited`
 and `exit=killed` after printing only the conform invocation. The judge
 printed no verdict for the current suite.
+
+Both the build and FileManager conformance commands ended with
+`state=exited` and `exit=killed` after the creation-date permissions review.
+The judge produced no target verdict.

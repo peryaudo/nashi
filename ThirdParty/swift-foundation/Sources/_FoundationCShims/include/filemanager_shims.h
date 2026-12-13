@@ -57,24 +57,30 @@ static inline unsigned long _filemanager_shims_FICLONE(void) { return FICLONE; }
 #include <stdint.h>
 #include <linux/stat.h>
 #include <sys/syscall.h>
+#include <sys/sysmacros.h>
 #include <unistd.h>
 
 typedef struct {
     bool immutable;
     bool append_only;
     bool has_birth_time;
+    uint64_t device;
+    uint64_t inode;
     int64_t birth_seconds;
     uint32_t birth_nanoseconds;
 } _FileManagerMetadata;
 
-static inline _FileManagerMetadata _filemanager_shims_metadata(const char *path) {
+static inline _FileManagerMetadata _filemanager_shims_metadata(const char *path, bool follow_symlinks) {
     _FileManagerMetadata result = {0};
 #if defined(SYS_statx)
     struct statx info = {0};
-    if (syscall(SYS_statx, AT_FDCWD, path, AT_SYMLINK_NOFOLLOW, STATX_BTIME, &info) == 0) {
+    if (syscall(SYS_statx, AT_FDCWD, path, follow_symlinks ? 0 : AT_SYMLINK_NOFOLLOW,
+                STATX_INO | STATX_BTIME, &info) == 0) {
         result.immutable = (info.stx_attributes & STATX_ATTR_IMMUTABLE) != 0;
         result.append_only = (info.stx_attributes & STATX_ATTR_APPEND) != 0;
         result.has_birth_time = (info.stx_mask & STATX_BTIME) != 0;
+        result.device = makedev(info.stx_dev_major, info.stx_dev_minor);
+        result.inode = info.stx_ino;
         result.birth_seconds = info.stx_btime.tv_sec;
         result.birth_nanoseconds = info.stx_btime.tv_nsec;
     }
