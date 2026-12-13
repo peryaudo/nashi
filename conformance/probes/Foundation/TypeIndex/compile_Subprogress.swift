@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// Subprogress is not in the oracle's SDK; this probe now records the printed type name of Progress, the type it belongs to.
+// Probe of Subprogress: the name is not writable with the SDK the oracle builds with; records whether the runtime is at the documented introduction version (iOS 27.0).
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_Subprogress(_ r: Recorder) {
-    r.record("name", String(describing: Progress.self))
+    var atLeast27 = false
+    if #available(iOS 27.0, macOS 27.0, *) { atLeast27 = true }
+    r.record("introducedVersionReached", atLeast27)
 }

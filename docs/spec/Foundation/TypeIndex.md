@@ -9,9 +9,9 @@ name an app writes can be attributed to an entry. Members are not transcribed: e
 class, structure, enumeration or protocol carries `"membersTranscribed": false`. The later item
 that implements a name moves its entry to its own area and transcribes the members there.
 
-This memo states no behavior. Its single claim about Apple is that each name below is
-declared, with the kind, declaration, availability and deprecation that the name's reference page
-gives. A compile probe per name tests that claim (section "Probes").
+Its claim about Apple is that each name below is declared, with the kind, declaration,
+availability and deprecation that the name's reference page gives (a compile probe per name tests
+it), and that a sample of names prints as the "Printed type names" section records.
 
 ## Sources
 
@@ -98,15 +98,15 @@ letters and digits becomes `_`, with none at the ends. Examples:
   and `Subprogress` (iOS 27.0 names, above the oracle's iOS version, U4). Their `compileProbe` in
   `api-docs` is null. The oracle records no compiler diagnostic in a golden, so U1 and U2 are
   settled for these six only by the build failure, which is the evidence that they are not
-  writable. The files `compile_NSArchiver`, `compile_NSUnarchiver`, `compile_ProgressManager`,
-  `compile_ProgressReporter`, `compile_Subprogress` and `compile_NSRealMemoryAvailable` (public) are runtime-presence probes of the name, not compile
-  probes. They look the class up by name (`NSClassFromString`), or the symbol (`dlsym`) for the
-  function. `Subprogress` is a struct, so a lookup by name tells nothing; its probe file was
-  rewritten (the discard tool refuses a probe with a golden) to record the printed type name of
-  `Progress` and awaits a new golden.
-  Oracle observation, from the goldens: `NSClassFromString` finds `NSArchiver` and `NSUnarchiver`
-  (`present` true) and does not find `ProgressManager` or `ProgressReporter` (`present` false). The
-  `NSRealMemoryAvailable` probe was rewritten after that and awaits a new golden.
+  writable. `compile_NSArchiver`, `compile_NSUnarchiver` and `compile_NSRealMemoryAvailable` are
+  runtime-presence probes (`NSClassFromString`, `dlsym`). `NSClassFromString` finds only
+  Objective-C-visible classes, so it cannot tell a Swift-only type apart; `compile_ProgressManager`,
+  `compile_ProgressReporter` and `compile_Subprogress` therefore record
+  `#available(iOS 27.0, macOS 27.0, *)` (key `introducedVersionReached`), which does differ with the
+  runtime version. An earlier `NSClassFromString` golden for the first two (`present` false) is
+  uninformative and is no observation about the runtime. The goldens of these three probes and of
+  `compile_NSRealMemoryAvailable` await the oracle. `compile_Subprogress` once recorded the printed
+  name of `Progress`; that moved to `compile_Progress_name`.
 
 - The 65 names without an iOS version. No probe can build them for the simulator, and the oracle
   could record only that the build failed. Inputs that would settle the question: a probe that
@@ -697,7 +697,23 @@ version. Its URL is in `api-docs/Foundation.json`.
 
 ## Probe files
 
-- Public: 268 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`, one per
-  entry with an iOS version, each recording `compiled` = true.
+## Printed type names
+
+Domain: `String(describing: T.self)` for a type `T` of Foundation. Rules the goldens show (oracle
+observation): an NS-bridged class or structure prints its Objective-C name (`Bundle` prints
+`NSBundle`, `Progress` prints `NSProgress`); a nested type prints without its parent (the holdout
+holds `Morphology.Pronoun`, `URL.FormatStyle`); a Swift-only type and an enumeration print the
+bare Swift name. Public probes (`compile_<Name>_name`, key `name`): `Bundle`, `FileManager`,
+`Locale`, `IndexPath`, `DateInterval`, `Decimal`, `AttributedString`, `ByteCountFormatter`,
+`DateComponentsFormatter`, `Progress`; nested type `Decimal.FormatStyle`; enumerations
+`NSGrammaticalCase` (NS-bridged) and `FormatStyleCapitalizationContext` (Swift-only). Their
+goldens are written by the oracle; the whole domain (every Foundation type) is not recorded.
+The holdout covers the same three rules over other types.
+
+## Probe files
+
+- Public: 281 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 14 record a printed type name, 6 record
+  runtime presence or version reached.
 - Holdout: a sample of the classes, structures and enumerations has a second probe over the same
-  name through its printed type name; the files are under the protected holdout path. The public set covers every name and, over a disjoint sample (`Bundle`, `FileManager`, `Locale`, `IndexPath`, `DateInterval`, `Decimal`, `AttributedString`, `ByteCountFormatter`, `DateComponentsFormatter`, `Progress`), the printed type name too (`compile_<Name>_name`, `name`).
+  name; the files are under the protected holdout path.
