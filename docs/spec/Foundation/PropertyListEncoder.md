@@ -506,6 +506,10 @@ The goldens of the probes the reviews added, read 2026-12-07. Each line names it
 says no more than that golden records (`nashi-spec-author.md` R70).
 
 - U1: `init_default_output_format` records the case `binary` and the raw value 200.
+- U2: `init_default_user_info` records an empty dictionary with count zero.
+- U5: `top_level_data` and `top_level_data_binary` record successful encoding of
+  top-level `Data` in XML and binary respectively. The XML output and the XML
+  serialization of the decoded binary output both contain a single `data` element.
 - U3: `format_openstep_error_underlying_array` records that the underlying error of the
   `invalidValue` is a `CocoaError` with the code 3852. [OSS-E] throws the code
   `propertyListWriteInvalid` there, and `Sources/FoundationEssentials/Error/ErrorCodes.swift`
@@ -600,3 +604,8 @@ format spellings on the encoder property.
 - [OSS-E] is Apple's code under `ThirdParty/swift-foundation/`. If a golden disagrees with it,
   the change is made there and recorded in that directory's README, as its three earlier
   changes are; nothing of the encoder is copied into `Sources/Foundation/`.
+
+## Target verification
+
+`make conform FILTER=Foundation/PropertyListEncoder` reported `public 282/282 PASS`
+against the Nashi target build, including `compile_outputFormat`.
