@@ -243,9 +243,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   PID fields matched the process's unpadded decimal PID, and the whole strings differed.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID and the unpadded decimal PID.
-- G5. The suffix increased by fewer than 1,000 ticks on consecutive reads and
-  by more than 100,000 ticks across the driven wait in
-  `g5_suffix_counter_or_clock`. The three rates measured by `g5_suffix_tick_rate`
+- G5. The `g5_suffix_counter_or_clock` golden records an increase of fewer than
+  1,000 ticks across consecutive samples and more than 100,000 across the driven
+  wait. The consecutive interval includes splitting the first string and parsing
+  its suffix, so the upper bound also depends on parsing time and scheduling.
+  The three rates measured by `g5_suffix_tick_rate`
   all classified within 2% of 24 MHz over driven intervals of 0.1, 0.2, and
   0.3 s. Apple's OSS reads `mach_absolute_time()`. Nashi converts raw monotonic
   uptime using the nominal 24 MHz rate supported by the pinned simulator's
@@ -369,7 +371,14 @@ O5 is probed by `o5_*` and `compile_operatingSystem`, `compile_operatingSystemNa
 dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `compile_ActivityOptions_case_iterable`, `_comparable`.
 
-`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`.
+`conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. The latest target
+judge exited with status 2 and reported `Foundation/ProcessInfo: public 164/165
+PASS (1 FAIL)`. Only `g5_suffix_counter_or_clock` failed, on
+`back_to_back_step_small`. At the nominal rate, that check requires the
+interval between suffix timestamps to be under approximately 42 microseconds.
+`g5_suffix_tick_rate` passed. A run-independent clock check needs to account for
+measured elapsed time, as the tick-rate probe does.
+
 The public `o4_version_description` and `o4_version_description_reported` goldens
 record the default description of a memberwise-initialized value and of
 `ProcessInfo.processInfo.operatingSystemVersion`, respectively. Both use the
