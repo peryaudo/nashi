@@ -149,7 +149,8 @@ given: one made from a calendar date has no weekday unless the weekday was set.
   `isValidDate` says that without a calendar the answer is `nil`, which a `Bool` cannot be (U9).
 - [Nvf] `value(forComponent:)` and `setValue(_:forComponent:)` (8.0) take an `NSCalendar.Unit`;
   the pages say not to pass `.calendar` or `.timeZone`.
-- [Nweek] `week()` and `setWeek(_:)`, deprecated since iOS 7.0: a count of week units.
+- [Nweek] `week()` and `setWeek(_:)`, deprecated since iOS 7.0: a count of week units. A Swift
+  program for iOS cannot call either one (U14 under "Oracle results").
 - [Ncoder] `init?(coder:)` (2.0); the class conforms to `NSCoding`, `NSSecureCoding`, `NSCopying`.
 - [Und] `NSDateComponentUndefined: Int` (iOS 2.0): the value of a field without a value, for
   example `weekOfYear` of the difference of two dates when not asked for. `NSUndefinedDateComponent`
@@ -277,9 +278,9 @@ Probe names below are relative to Foundation/DateComponents.
   records 1 for true. The generic repeated-day getter returns the undefined sentinel
   for unset, false and true. `ns_set_value_for_component_flag_units` records that assigning
   -1, 0, 1, 2 or Int.max through either generic flag setter leaves a fresh flag unset.
-  `unit_raw_values` records all nineteen values, and
-  `unit_week_raw_value_after_set_week` returns the undefined sentinel for bit 8 even after
-  assigning a week through the deprecated method.
+  `unit_raw_values` records all nineteen values.
+  `unit_week_raw_value_after_set_week`, despite its name, assigns `weekOfYear = 5` and calls
+  no `setWeek(_:)`; the generic getter with bit 8 then returns the undefined sentinel.
 - U6 and U7. `equality_leap_month_false_vs_nil` and `ns_is_equal_pairs` record equality
   for an unset and an explicitly false leap-month flag. `hash_leap_month_false_vs_nil`
   records distinct value hashes and a set count of two for that pair.
@@ -366,11 +367,21 @@ Probe names below are relative to Foundation/DateComponents.
 - U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
   bridges as nil and explicitly set false and true retain their values. The bridge array,
   type and AnyHashable probes record the object representation and value equivalence.
-  `bridge_week_is_dropped` actually records the week in weekOfYear.
-  `week_default_and_set` and `unit_week_raw_value_after_set_week` record the undefined
-  initial week and the setter's aliasing to weekOfYear. The flag and day-of-year probes
-  record round trips through their properties, and both copy-on-write probes record
-  independence after mutation.
+  The flag and day-of-year probes record round trips through their properties, and both
+  copy-on-write probes record independence after mutation.
+- U14. No value of `week()` or `setWeek(_:)` was observed. The oracle run recorded in commit
+  635dd662d gave no golden to the probes that called them; commit 081c1faa2, which replaced
+  the calls, records both as unavailable on iOS, and the replaced probes then got goldens.
+  The compiler's message text was not retained. A probe that does not build records nothing,
+  so no probe states the refusal itself, and `api-docs` names no compile probe for either
+  method.
+- Some probe names mention a week method that their source does not call. They keep their
+  names because they hold goldens. `week_default_and_set` records `weekOfYear` on a fresh
+  object (the sentinel), 3 after assigning 3, and an unset `weekOfMonth`.
+  `bridge_week_is_dropped` records that `weekOfYear = 4` survives the bridge to the value and
+  back (nothing is dropped) while `weekOfMonth` stays unset. `week_with_year_date` records the
+  date of year 2024 with `weekOfYear = 10`. `compile_NSDateComponents_week` only reads
+  `weekOfYear`, and `compile_NSDateComponents_setWeek` only assigns `weekOfMonth`.
 
 - `calendar_identifier_raw_legacy_spellings` and `calendar_identifier_raw_swift_spellings`
   record that the sampled CF spellings round-trip, including `gregorian`, `roc`,
@@ -415,6 +426,15 @@ as `NSCalendar.calendarIdentifier`. The compile probes exercise the declarations
 
 ## Not probed
 
+These cannot be asked from Swift on iOS, since the calls do not build (U14):
+
+- U14: the value of `week()` on a fresh object and after `setWeek(3)`, whether `setWeek(_:)`
+  changes `weekOfYear` or `weekOfMonth`, and `date` with only the deprecated week and `year` set.
+- U13: whether a week given by `setWeek(4)` survives the bridge to the value and back.
+- U5: the generic getter with bit 8 after `setWeek(5)`.
+
+Other remaining questions:
+
 - Unsupported raw units for the generic class access, with one and several bits set.
 - Decode a named zone whose supplied TZif data differs from the installed zoneinfo to
   determine whether decoding honors the supplied rules.
@@ -447,8 +467,10 @@ Declarations of this unit:
   `NSSecureCoding`, with `init()`, `init?(coder:)`, `encode(with:)`, `supportsSecureCoding`,
   `copy(with:)`, the overrides `isEqual(_:)` and `hash`, `calendar`, `timeZone`, the fifteen
   `Int` fields, `isLeapMonth`, `isRepeatedDay`, `date`, `isValidDate`, `isValidDate(in:)`,
-  `value(forComponent:)`, `setValue(_:forComponent:)`, `week()`, `setWeek(_:)`; and the globals
-  `NSDateComponentUndefined` and `NSUndefinedDateComponent`.
+  `value(forComponent:)`, `setValue(_:forComponent:)`; and the globals
+  `NSDateComponentUndefined` and `NSUndefinedDateComponent`. `week()` and `setWeek(_:)` are
+  not part of the surface: a program that calls them does not build on iOS (U14), so the
+  target must offer no callable declaration of them.
 - `Sources/Foundation/DateComponents/CalendarUnit.swift`: `NSCalendar.Unit`, an `OptionSet` and
   `Sendable` structure with `rawValue`, `init(rawValue:)` and its nineteen current members.
 

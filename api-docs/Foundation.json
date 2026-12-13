@@ -65691,7 +65691,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/week()",
       "area": "Foundation/DateComponents",
-      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_week"
+      "compileProbe": null
     },
     {
       "name": "NSDateComponents.setWeek(_:)",
@@ -65716,7 +65716,7 @@
       },
       "url": "https://developer.apple.com/documentation/foundation/nsdatecomponents/setweek(_:)",
       "area": "Foundation/DateComponents",
-      "compileProbe": "Foundation/DateComponents/compile_NSDateComponents_setWeek"
+      "compileProbe": null
     },
     {
       "name": "NSDateComponents.hour",
