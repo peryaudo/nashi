@@ -62,11 +62,15 @@ for the page `https://developer.apple.com/documentation/<path>`).
 ## What a probe can read
 
 The line itself is not a stable datum: its time stamp and process id differ from run to run, and
-the goal of this item forbids recording it. What a probe can read through public API is:
+the goal of this item forbids recording it. A probe can still point descriptor 2 at a temporary
+file (`tmpfile`, `dup2`), which [Logv] counts as redirected, and record facts that do not change
+between runs (U7). What a probe can read through public API is:
 
 - that the call returns (the probe records a value after it);
 - the effect on the arguments: how often the object behind `%@` is asked for its description;
-- the probe's own state around the call (values written to stdout buffers, other threads).
+- the probe's own state around the call (values written to stdout buffers, other threads);
+- from a redirected standard error: whether anything arrived, how the text ends, how many line
+  feeds and lines it has, and whether its beginning has a given shape.
 
 ## Unspecified: confirm with a probe
 
@@ -100,6 +104,14 @@ the goal of this item forbids recording it. What a probe can read through public
   made fully buffered, call `NSLog("y")` and record whether the subsequent `fflush(stdout)`
   returns 0. Separate probes read a fully buffered stream through its pipe after logging
   and after flushing it.
+- U7. The text on a redirected standard error. Each probe records booleans and counts only.
+  `NSLog("captured %d", Int32(7))` and `NSLogv("%@ %d", ...)`: anything written, and whether the
+  text ends with the message and one line feed. `NSLog("")`, `NSLog("tail\n")`,
+  `NSLog("tail\n\n")`: the number of line feeds. `NSLog("%@", "from argument\n")`: one line feed
+  or two, which tells whether the rule of [Logv] looks at the format or at the filled-in text.
+  Two calls: two lines in call order. Four iterations of 20 calls: whether all 80 messages end a
+  line of their own. One call: whether the text starts with `dddd-dd-dd dd:dd:dd` and whether
+  it holds `[` followed by the process id ([Logv] names a time stamp and the id, not their form).
 
 ## Oracle results
 
@@ -138,9 +150,9 @@ the goal of this item forbids recording it. What a probe can read through public
   type (`NSLog("%@", 5)`, `NSLog("%s", "swift")`, `NSLog("100%")`): C variadic rules make these
   undefined, so a probe may end the process. If one is probed it is bounded by the cases of U1 that
   return, and only "returned" or "the process ended" is recorded.
-- The text of the line, its time stamp format, its process-id format, and whether it reaches the
-  simulator's standard error: not readable through public API in a probe, and excluded by the
-  goal. Nashi's choice below is not an oracle answer.
+- The values of the time stamp and the process id, the fraction of a second and time zone of the
+  stamp, and the rest of the prefix: they differ between runs or hosts, and the goal excludes the
+  line. U7 asks only for the shape named there. Nashi's choice below is not an oracle answer.
 
 - The value passed to `description(withLocale:)`. A class that records whether it received
   `nil` when logged with `%@` would distinguish it from a locale object.
