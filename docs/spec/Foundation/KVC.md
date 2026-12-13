@@ -242,8 +242,9 @@ the constants. See the oracle answers below for the cases exercised.
 ## Means of observation
 
 - Test classes are Swift `NSObject` subclasses written in the probe, with `@objc` properties
-  and methods named as G1–G4 and T1–T2 describe. Their own members record which accessor ran
-  (a counter or a log array), so G1's order shows up as data.
+  and methods named as G1–G4 and T1–T2 describe. In `g9_accessor_order` the getters return
+  different integers to identify the selected method. In `s1_setter_order` each setter
+  appends its own name to a log.
 - Results are recorded through the Swift type of the answer: `is NSNumber`, `as? Int`,
   `as? String`, `is NSNull`, `is NSArray`, `is NSSet`, `(x as? NSNumber)?.objCType` read
   through `String(cString:)`, `type(of:)` only as `is` tests against public classes.
@@ -280,12 +281,13 @@ Probe names below are relative to `Foundation/KVC`.
   `objCType` as `{_NSRange=QQ}` and reads location 1 and length 3 from `rangeValue`.
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
   `getK`, `k`, `isK`, `_k`, confirming G1. G10. `g10_get_prefix` finds `getK` for `k` and
-  `g10_uppercase_key` reads the property spelled `URL` for `URL`.
+  `g10_uppercase_key` returns "u" for the key and property spelled `URL`.
 - G12. In `g12_nsobject_keys`, description casts to String, hash as an NSNumber has the
   receiver's hash as its intValue, self preserves identity and isProxy gives false.
 - G14. `g14_array_proxy` gets an NSArray of count 3 with elements 10, 20, 30 from count and
   indexed accessors. `g14_set_proxy` gets an NSSet of count 2 from count, enumerator and
-  member accessors. G15. `g15_access_ivars` records true for NSObject and its plain subclass,
+  member accessors. The NSArray test is false.
+- G15. `g15_access_ivars` records true for NSObject and its plain subclass,
   false for the override.
 
 ### Setters, undefined keys and batch operations
@@ -305,8 +307,10 @@ Probe names below are relative to `Foundation/KVC`.
   and a batch (`u5_set_undefined`, `u5_set_key_path_undefined`, `u5_set_values_undefined`).
 - D3. `d3_dictionary_values` gets two entries, "x" and NSNull. `d1_empty_keys` gets zero.
   D4. `d4_set_values` sets the string to "v" and clears the optional for NSNull.
-  `d4_set_values_null_int` delivers `i` once to the nil override, leaving −1. D5. These
-  results constrain the final state only.
+  `d4_set_values_null_int` delivers `i` once to the nil override, leaving −1.
+- D5. The two-key batch in `d4_set_values` records the resulting values. The single-key batches
+  `d4_set_values_null_int` and `u5_set_values_undefined` also record the hook calls.
+  None records the order of two writes.
 
 ### Key paths and collection operators
 
@@ -323,9 +327,12 @@ Probe names below are relative to `Foundation/KVC`.
   divisor. Empty input gives zero sum and nil average (`o11_sum_empty`, `o11_avg_empty`).
 - O12. `o12_max` and `o12_min` give 3 and 1 with a nil among the numbers. An empty array has
   nil maximum (`o12_max_empty`). `o12_max_string` gives "zebra" and "apple" as extrema.
-- O13. `o13_union_objects` preserves "b", "a", "b", "c". `o13_distinct_union_objects` records
-  only count and sorted contents (order is unspecified). O14. Despite O7, `o14_union_nil` returns
-  an array of count 2 for "a", nil, "c". Its contents were not recorded.
+- O13. `o13_union_objects` returns an NSArray with strings "b", "a", "b", "c" in that
+  order. For the same input, `o13_distinct_union_objects` also returns an NSArray.
+  Its three strings sort to "a", "b", "c". The probe sorts before recording, leaving
+  the original order open.
+- O14. Despite O7, `o14_union_nil` returns an array of count 2 for "a", nil, "c".
+  Its contents were not recorded.
 - O15. `o15_union_arrays` flattens to "a", "b", "b", "c". `o15_distinct_union_arrays` gives
   an array and `o15_distinct_union_sets` a set, both with sorted strings "a", "b", "c".
   In `o15_union_sets_array` and `o15_union_sets_orderedset` the receiver is an **NSArray**
@@ -334,7 +341,9 @@ Probe names below are relative to `Foundation/KVC`.
   Neither golden establishes enumeration order.
 - O16. After `items`, count gives 3 and sum gives 7 (`o16_left_path_count`,
   `o16_left_path_sum`). O19. `o19_set_count`, `o19_set_sum`, `o19_set_max` give 3, 6, 3.
-  `o19_set_distinct_union` gives an NSSet with sorted strings "a", "b".
+  For `@distinctUnionOfObjects.name` on an NSSet with names "a", "a", "b",
+  `o19_set_distinct_union` passes the NSSet test, fails the NSArray test and
+  records sorted strings "a", "b".
 - O20. For an ordered set containing items with numbers 1, 2 and 4,
   `o20_ordered_set_sum` records count 3, sum 7 and maximum 4. See "Ended the process"
   for the other O20 calls and O21–O22.
@@ -350,14 +359,17 @@ Probe names below are relative to `Foundation/KVC`.
   validator once and reads "inner".
 - M1. `m1_array_proxy` grows from one to two and the property becomes ["a", "x"].
   M2. `m2_indexed_methods` logs one insertion and the store becomes [1, 7].
-  M3. `m3_set_proxy` and `m3_ordered_set_proxy` grow from one to two with "a" and "b"
-  (set contents sorted for recording). `m5_key_path_proxy` appends "x" to the inner array.
+  M3. In both `m3_set_proxy` and `m3_ordered_set_proxy` the count grows from one to
+  two after adding "b". The first probe sorts the strings before recording ["a", "b"].
+  The second reads ["a", "b"] directly from the ordered set's array.
 - M4. `m4_unknown_key_proxy` reads counts 0 then 1 around an append, records ["x"]
   in the backing store and sees both undefined-key hooks. It does not record their order.
   In `m4_unknown_key_proxy_setter_only` the receiver overrides **both** hooks. Creating
   the array proxy leaves the log empty. Appending "x" logs one undefined-key read
   followed by one undefined-key write for the same key. The setter records ["x"].
   With only indexed getters, `m4_indexed_getters_only` reads count 3, first 0 and last 20.
+- M5. In `m5_key_path_proxy`, appending "x" through the array proxy for `inner.items`
+  leaves the initially empty inner array holding ["x"].
 
 ## Boundaries and interactions of each symbol
 
@@ -371,10 +383,10 @@ Probe names below are relative to `Foundation/KVC`.
 | `setValue(_:forUndefinedKey:)` | U5 | — | U6 analog |
 | `setNilValueForKey(_:)` | S4 (override) | — | S4 (default) |
 | `dictionaryWithValues(forKeys:)` | D3 | empty key list | U6 analog |
-| `setValuesForKeys(_:)` | D4 | `[:]` | U5 |
+| `setValuesForKeys(_:)` | D4 | D4 (NSNull for optional and scalar) | U5 |
 | `accessInstanceVariablesDirectly` | G15 | — | G11 |
 | `validateValue` (both) | V1, V2, V3 | — | V2 (throwing) |
-| proxies (six) | M1–M3 | empty relationship | M4 |
+| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (overrides) |
 | constants | C1–C3 | — | — |
 
 ## Observed
@@ -397,7 +409,10 @@ Earlier areas’ goldens send keys to the root class's getter:
   `_hidden` and `plain`, with direct access both enabled and disabled. The implementation
   uses G4 and T2 for ivars with a runtime encoding. Also test G12 with `superclass`.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
-  the string's length. D5. The batch setter uses the dictionary's enumeration order.
+  the string's length.
+- D5. Log both setters for a two-key batch and compare their order with the input
+  dictionary's enumeration order, which Nashi uses. Repeat with an empty dictionary
+  to check that neither setter runs.
 - S3. Compare `@objc` Bool and Int8 setters with strings "YES" and "42" and the number
   256. On the x86_64 Nashi target both setters have argument encoding `c`. For strings
   the implementation uses `boolValue` for that encoding per T4 and S3. For numbers it
@@ -426,6 +441,9 @@ Earlier areas’ goldens send keys to the root class's getter:
   Test bulk accessors alone and check identity before and after mutation with only a writable
   collection ivar. Repeat with a setter and retain each successive value to check
   that later edits leave earlier values unchanged. The searches follow G2–G4 and M0.
+- M5. The set and ordered-set key-path methods have compile coverage. Repeat M5
+  with an empty set and ordered set at `inner.tags`. Nashi resolves `inner` first
+  and edits its relationship as in M3.
 
 ## Ended the process
 
