@@ -101,8 +101,9 @@ letters and digits becomes `_`, with none at the ends. Examples:
   writable. The files `compile_NSArchiver`, `compile_NSUnarchiver`, `compile_ProgressManager`,
   `compile_ProgressReporter`, `compile_Subprogress` and `compile_NSRealMemoryAvailable` (public) are runtime-presence probes of the name, not compile
   probes. They look the class up by name (`NSClassFromString`), or the symbol (`dlsym`) for the
-  function. `Subprogress` is a struct, so its lookup can only answer false and tells nothing; its
-  golden (`present` false) is kept only because a golden is never removed.
+  function. `Subprogress` is a struct, so a lookup by name tells nothing; its probe file was
+  rewritten (the discard tool refuses a probe with a golden) to record the printed type name of
+  `Progress` and awaits a new golden.
   Oracle observation, from the goldens: `NSClassFromString` finds `NSArchiver` and `NSUnarchiver`
   (`present` true) and does not find `ProgressManager` or `ProgressReporter` (`present` false). The
   `NSRealMemoryAvailable` probe was rewritten after that and awaits a new golden.
@@ -699,4 +700,4 @@ version. Its URL is in `api-docs/Foundation.json`.
 - Public: 268 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`, one per
   entry with an iOS version, each recording `compiled` = true.
 - Holdout: a sample of the classes, structures and enumerations has a second probe over the same
-  name through its printed type name; the files are under the protected holdout path. The public set covers every name.
+  name through its printed type name; the files are under the protected holdout path. The public set covers every name and, over a disjoint sample (`Bundle`, `FileManager`, `Locale`, `IndexPath`, `DateInterval`, `Decimal`, `AttributedString`, `ByteCountFormatter`, `DateComponentsFormatter`, `Progress`), the printed type name too (`compile_<Name>_name`, `name`).

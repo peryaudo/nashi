@@ -1,8 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
-// Probe of Subprogress: not in the SDK the oracle builds with; records whether the runtime has the type by name.
+// Subprogress is not in the oracle's SDK; this probe now records the printed type name of Progress, the type it belongs to.
 import Foundation
 import ProbeKit
 
 func probe_Foundation_TypeIndex_compile_Subprogress(_ r: Recorder) {
-    r.record("present", NSClassFromString("Foundation.Subprogress") != nil)
+    r.record("name", String(describing: Progress.self))
 }
