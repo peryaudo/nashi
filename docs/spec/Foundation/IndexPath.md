@@ -278,6 +278,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
+- C10. Compare separately constructed equal paths of five through nine small indexes to
+  locate the identity cutoff between the four- and ten-node samples of U35.
+- C11. Archive a subclass that inherits an override of `supportsSecureCoding` from an
+  intermediate subclass. Try both secure and nonsecure writes and read the resulting archives.
 
 ## Oracle answers
 
@@ -386,8 +390,30 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Probes `bridge_to_ns_values`, `bridge_any_casts`, `bridge_any_hashable`, and
   `bridge_arrays`.
 
-- U39. The archive that omits `NSIndexPathLength` fails to decode with
-  `NSCocoaErrorDomain` code 4864. Probe `ns_decode_missing_value`.
+- U35. Separate initializers share the three- and four-node samples and the singleton
+  `[8191]`. The ten- and hundred-node samples and all tested paths with negative
+  indexes or indexes of at least 8192 produce distinct objects. Probes
+  `ns_identity_long_paths`, `ns_identity_large_indexes`, and `ns_identity_signed_extremes`.
+- U36. Decoding returns the live original for the tested empty, singleton, two-node,
+  and three-node paths with small indexes. The large and negative samples decode to
+  distinct equal objects. Probe `ns_identity_decoded_against_live`.
+- U37. Equal base instances share identity. Instances of the tested subclass are
+  distinct from each other and from the equal base instance, and retain their class.
+  Probe `ns_identity_base_and_subclass`.
+- U38. The subclass that overrides both `supportsSecureCoding` and `init(coder:)`
+  archives securely. Both allowed-class lists recover the subclass with its two
+  indexes. The decoder override runs twice across the two reads. Probe
+  `ns_subclass_archive_secure_coding_declared`.
+- U39. The negative length, missing fields, insufficient indexes, unfinished required
+  index, and extra completed index samples fail with `NSCocoaErrorDomain` code 4864.
+  The tested overflow encodings decode to `[-1, 2]`. The unfinished suffix after two
+  complete indexes decodes to `[1, 2]`. Probes `ns_decode_negative_count`,
+  `ns_decode_missing_value`, `ns_decode_truncated_varint`, `ns_decode_overflowing_varint`,
+  and `ns_decode_trailing_bytes`.
+- U40. The singleton archive uses signed XML integers for -1, `Int.min`, and
+  `Int.max`, and decoding recovers all three. Probe `ns_archive_negative_singleton`.
+- U41. Description and debug description render the indexes as unsigned decimals
+  for `[-1]` and `[Int.min, Int.max]`. Probe `ns_description_signed_indexes`.
 
 ## Probes
 
@@ -405,16 +431,15 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   with a compact form using 13-bit index fields and an alternate form combining the length
   and shifted endpoints with wrapping addition. Both forms agree with the public boundary
   and interior samples (U21).
-- The Objective-C pointer initializer can return a shared base-class instance (U22) while
-  remaining designated for subclass calls to `super.init(indexes:length:)` (D12, U29).
-  It uses a locked weak cache keyed by the copied path. The empty initializer, singleton
-  initializer, and value bridge all use this entry point.
+- The pointer initializer and keyed decoder share a locked weak cache of base-class
+  instances keyed by the compact hash, which encodes the full path (U22, U35–U37).
+  The empty initializer, singleton initializer, and value bridge use the pointer
+  initializer. Both initializers remain designated for subclass calls.
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
-  The inherited encoder rejects subclass instances when an `NSKeyedArchiver` requires
-  secure coding (U29).
-- The required decoder initializer is designated and initializes its own storage.
+  Inherited encoding for secure archives and inherited decoding require a subclass
+  implementation of that class property returning true (U29, U38).
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding requires `NSIndexPathLength`, bounds the count
-  by the payload length for multi-index paths, and rejects incomplete, overflowing, or
-  excess data. The inherited keyed decoder rejects subclasses with a corrupt-coder error
-  to match U29. Subclass encoders still use the class name of the running binary.
+  by the payload length for multi-index paths, and requires exactly that many
+  terminated groups. Bits beyond the index width and an unterminated suffix after
+  the required groups are discarded (U39). Subclass encoders use the runtime class name.

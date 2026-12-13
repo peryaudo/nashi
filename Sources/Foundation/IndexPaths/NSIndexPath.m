@@ -11,8 +11,8 @@
 extern NSIndexPath *_NashiShareIndexPath(NSIndexPath *, const NSInteger *, NSInteger);
 extern NSInteger _NashiIndexPathHash(const NSInteger *, NSInteger);
 extern NSString *_NashiIndexPathDescription(NSString *, const NSInteger *, NSInteger);
-extern void _NashiEncodeIndexPath(NSIndexPath *, NSCoder *, const NSInteger *, NSInteger);
-extern _Bool _NashiDecodeIndexPath(NSIndexPath *, NSCoder *,
+extern void _NashiEncodeIndexPath(NSCoder *, _Bool, const NSInteger *, NSInteger);
+extern _Bool _NashiDecodeIndexPath(NSIndexPath *, NSCoder *, _Bool,
                                      void (*store)(NSIndexPath *, const NSInteger *, NSInteger));
 
 @implementation NSIndexPath {
@@ -42,30 +42,43 @@ static void storeIndexes(NSIndexPath *path, const NSInteger *indexes, NSInteger 
     path->_length = length;
 }
 
+static NSIndexPath *shareBasePath(NSIndexPath *path) {
+    if (object_getClass(path) != [NSIndexPath class]) return path;
+    NSIndexPath *shared = _NashiShareIndexPath(path, path->_indexes, path->_length);
+    if (shared != path) {
+        [shared retain];
+        [path release];
+    }
+    return shared;
+}
+
+static BOOL permitsCoding(NSIndexPath *path) {
+    Class cls = object_getClass(path);
+    Class base = [NSIndexPath class];
+    SEL selector = @selector(supportsSecureCoding);
+    return cls == base ||
+        (class_getClassMethod(cls, selector) != class_getClassMethod(base, selector) &&
+         [cls supportsSecureCoding]);
+}
+
 - (instancetype)initWithIndexes:(const NSInteger *)indexes length:(NSInteger)length {
     self = [super init];
     if (!self) return nil;
     storeIndexes(self, indexes, length);
-    if (object_getClass(self) == [NSIndexPath class]) {
-        NSIndexPath *shared = _NashiShareIndexPath(self, _indexes, _length);
-        if (shared != self) {
-            [shared retain];
-            [self release];
-            return shared;
-        }
-    }
-    return self;
+    return shareBasePath(self);
 }
 
 - (instancetype)initWithCoder:(NSCoder *)coder {
     self = [super init];
-    if (self && _NashiDecodeIndexPath(self, coder, storeIndexes)) return self;
+    if (self && _NashiDecodeIndexPath(self, coder, permitsCoding(self), storeIndexes)) {
+        return shareBasePath(self);
+    }
     [self release];
     return nil;
 }
 
 - (void)encodeWithCoder:(NSCoder *)coder {
-    _NashiEncodeIndexPath(self, coder, _indexes, _length);
+    _NashiEncodeIndexPath(coder, permitsCoding(self), _indexes, _length);
 }
 
 + (BOOL)supportsSecureCoding {

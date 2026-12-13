@@ -14,17 +14,18 @@ private final class WeakIndexPath {
     }
 }
 
-private let sharedIndexPaths = Mutex<[IndexPath: WeakIndexPath]>([:])
+private let sharedIndexPaths = Mutex<[Int: WeakIndexPath]>([:])
 
 @_cdecl("_NashiShareIndexPath")
 internal func shareIndexPath(_ object: NSIndexPath, _ indexes: UnsafePointer<Int>?, _ length: Int) -> NSIndexPath {
-    let path = IndexPath(indexes: UnsafeBufferPointer(start: indexes, count: length))
+    let path = UnsafeBufferPointer(start: indexes, count: length)
+    guard let key = compactIndexPathHash(path) else { return object }
     return sharedIndexPaths.withLock { paths in
-        if let existing = paths[path]?.object { return existing }
+        if let existing = paths[key]?.object { return existing }
         if paths.count == paths.capacity {
             paths = paths.filter { $0.value.object != nil }
         }
-        paths[path] = WeakIndexPath(object)
+        paths[key] = WeakIndexPath(object)
         return object
     }
 }
@@ -33,9 +34,10 @@ internal func shareIndexPath(_ object: NSIndexPath, _ indexes: UnsafePointer<Int
 internal func decodeIndexPath(
     _ object: NSIndexPath,
     _ coder: NSCoder,
+    _ permitsCoding: Bool,
     _ store: @convention(c) (NSIndexPath, UnsafePointer<Int>?, Int) -> Void
 ) -> Bool {
-    guard type(of: object) == NSIndexPath.self, coder.allowsKeyedCoding,
+    guard permitsCoding, coder.allowsKeyedCoding,
           let decoded = decodePath(with: coder), coder.error == nil else {
         if coder.error == nil { coder.failWithError(codingError()) }
         return false
@@ -61,24 +63,20 @@ private func decodePath(with coder: NSCoder) -> IndexPath? {
               count <= data.length else { return nil }
         let bytes = UnsafeRawBufferPointer(start: data.bytes, count: data.length)
         var indexes = [Int]()
-        var offset = 0
-        for _ in 0..<count {
-            var value: UInt = 0
-            for shift in stride(from: 0, to: UInt.bitWidth, by: 7) {
-                guard offset < bytes.count else { return nil }
-                let byte = bytes[offset]
-                offset += 1
-                let payload = UInt(byte & 0x7f)
-                guard payload <= UInt.max >> shift else { return nil }
-                value |= payload << shift
-                if byte & 0x80 == 0 {
-                    indexes.append(Int(bitPattern: value))
-                    break
-                }
-                guard shift + 7 < UInt.bitWidth else { return nil }
+        var value: UInt = 0
+        var shift = 0
+        for byte in bytes {
+            value |= UInt(byte & 0x7f) << shift
+            if byte & 0x80 == 0 {
+                guard indexes.count < count else { return nil }
+                indexes.append(Int(bitPattern: value))
+                value = 0
+                shift = 0
+            } else {
+                shift = min(shift + 7, UInt.bitWidth)
             }
         }
-        guard offset == bytes.count else { return nil }
+        guard indexes.count == count else { return nil }
         return IndexPath(indexes: indexes)
     }
 }
@@ -90,7 +88,7 @@ internal func indexPathDescription(
     _ prefix: NSString, _ indexes: UnsafePointer<Int>?, _ length: Int
 ) -> NSString {
     let path = UnsafeBufferPointer(start: indexes, count: length)
-    let nodes = path.lazy.map { String($0) }.joined(separator: " - ")
+    let nodes = path.lazy.map { String(UInt(bitPattern: $0)) }.joined(separator: " - ")
     return "\(prefix as String) {length = \(length), path = \(nodes)}"._bridgeToObjectiveC()
 }
 
@@ -121,30 +119,32 @@ extension NSIndexPath {
 @_cdecl("_NashiIndexPathHash")
 internal func indexPathHash(_ indexes: UnsafePointer<Int>?, _ length: Int) -> Int {
     let path = UnsafeBufferPointer(start: indexes, count: length)
+    return compactIndexPathHash(path) ?? (path.count &+ ((path.first ?? 0) << 8) &+ ((path.last ?? 0) << 36))
+}
+
+private func compactIndexPathHash(_ path: UnsafeBufferPointer<Int>) -> Int? {
     // The compact hash packs the length tag and consecutive 13-bit indexes.
     let lengthBits = 8
     let indexBits = 13
     let indexLimit = 1 << indexBits
-    if path.count <= (Int.bitWidth - lengthBits) / indexBits,
-       path.allSatisfy({ (0..<indexLimit).contains($0) }) {
-        var result = (path.count << 3) | 6
-        for (position, index) in path.enumerated() {
-            result |= index << (lengthBits + position * indexBits)
-        }
-        return result
+    guard path.count <= (Int.bitWidth - lengthBits) / indexBits,
+          path.allSatisfy({ (0..<indexLimit).contains($0) }) else { return nil }
+    var result = (path.count << 3) | 6
+    for (position, index) in path.enumerated() {
+        result |= index << (lengthBits + position * indexBits)
     }
-
-    return path.count &+ ((path.first ?? 0) << 8) &+ ((path.last ?? 0) << 36)
+    return result
 }
 
 extension NSIndexPath: NSSecureCoding {}
 
 @_cdecl("_NashiEncodeIndexPath")
-internal func encodeIndexPath(_ object: NSIndexPath, _ coder: NSCoder, _ indexes: UnsafePointer<Int>?, _ length: Int) {
+internal func encodeIndexPath(
+    _ coder: NSCoder, _ permitsCoding: Bool, _ indexes: UnsafePointer<Int>?, _ length: Int
+) {
     guard coder.allowsKeyedCoding else { nashiUnimplemented("NSIndexPath.encode(with:)") }
-    // U29: inherited encoding rejects secure keyed archives of subclasses.
-    if let archiver = coder as? NSKeyedArchiver, archiver.requiresSecureCoding,
-       type(of: object) != NSIndexPath.self {
+    // U29 and U38 distinguish inherited support from an explicit override.
+    if let archiver = coder as? NSKeyedArchiver, archiver.requiresSecureCoding, !permitsCoding {
         archiver.rejectInvalidCodingValue()
         return
     }
