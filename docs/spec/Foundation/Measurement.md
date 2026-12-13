@@ -974,7 +974,20 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   clusters answer the public class; `classforcoder_override_archive` records, for a subclass
   that overrides it and for a further subclass, the keyed archiver's class and the class and
   value read back from a non-secure archive. One holdout probe repeats the class queries (not
-  the archive round trip) with other inputs.
+  the archive round trip) with other inputs. The archive checks depend on the answers for app
+  subclasses as well: `classforcoder_app_string_subclass`, `classforcoder_app_data_subclass`,
+  `classforcoder_app_set_subclass` and `classforcoder_app_number_subclass` record, for a runtime
+  subclass with no added method of `NSString`, `NSMutableString`, `NSData`, `NSMutableData`,
+  `NSSet`, `NSMutableSet`, `NSCountedSet` and `NSNumber`, whether `classForCoder` and
+  `classForKeyedArchiver` are the subclass, that Foundation class, or another named class. A
+  holdout probe asks the same of subclasses one level deeper, for some of these classes.
+- U14 Whether the secure-coding checks apply to the class selected for archiving when the
+  object's own class would pass them. `secure_replaced_class_unsupported`: the object's class
+  overrides `supportsSecureCoding` to true and names a superclass that reports false.
+  `secure_replaced_class_own_decoder`: the object's class passes the override requirement and
+  names a superclass that has its own `init(coder:)` and only inherits a true value. Each records
+  the archiver class, both `supportsSecureCoding` values, and whether the secure archive is
+  created or the error. A holdout probe repeats the first with other inputs.
 
 #### P: the predefined units
 
@@ -1079,12 +1092,6 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
-
-- Secure archiving when a secure object selects a replacement class that reports false
-  for `supportsSecureCoding`, or a replacement subclass that inherits true but implements
-  its own decoder. Extend the U12 app-defined control with one replacement of each kind
-  and record the archive result. The implementation applies the secure-coding checks
-  to the class that will be decoded.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
