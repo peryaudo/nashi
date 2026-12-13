@@ -1975,10 +1975,10 @@ These cases lack direct observations. The inputs that would settle them are name
   For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
   applies only to unkeyed writes. Neither observation establishes a limit
   on an individual field in a keyed archive. Of the successful reads,
-  `y19_g_counted_2p28` has the largest observed multiplicity. The public
-  probes `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
-  1,073,741,824) narrow the range up to the first timed-out input (2³¹ − 1);
-  the largest accepted multiplicity stays open until the oracle answers them.
+  `y19_g_counted_2p28` has the largest observed multiplicity. The probes
+  `y19_g_counted_2p29` and `y19_g_counted_2p30` (536,870,912 and
+  1,073,741,824) both timed out on the oracle and were discarded without
+  goldens in `cb03b600e`. The largest accepted multiplicity remains unknown.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the merged multiplicity to be representable as a run
   of object references, using the byte-size check of `NSSet.m`'s
