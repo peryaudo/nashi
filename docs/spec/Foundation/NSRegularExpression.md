@@ -10,8 +10,9 @@ and by name, the replace methods and the template syntax, `escapedPattern(for:)`
 "Documented behavior" is an own-words summary of the cited page; nothing is quoted. Statements
 marked [CL] come from Apple's official OSS (swift-corelibs-foundation) and say what that
 implementation does, which is not necessarily what iOS does; each such point is also an item
-under "Unspecified". No golden of the area exists yet, so nothing here is an oracle answer:
-everything not documented stays under "Unspecified" until the oracle run.
+under "Unspecified". The items under
+"Unspecified" are the questions as they were put before the oracle run; "Answers of the oracle
+run" and "Ended the process" hold what it showed where a probe could not record it.
 
 ## Sources
 
@@ -387,6 +388,42 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   archive round trip of a result (whether it succeeds and keeps ranges and expression).
 - R7. Whether `type(of: result) == NSTextCheckingResult.self` (or a subclass), printed as a
   Boolean only.
+
+## Answers of the oracle run
+
+Only the answers that ended or repaired a probe are written here; the other items are answered by
+the goldens under `conformance/goldens/Foundation/NSRegularExpression/`.
+
+- K3: `NSTextCheckingResult` is not `Sendable`. The oracle's compiler (first run of the area)
+  refused it as the type argument of a `Sendable` requirement: `conformance of
+  'NSTextCheckingResult' to 'Sendable' is unavailable in iOS`, with a note that the conformance
+  is explicitly marked unavailable there. So the class has an unavailable conformance rather
+  than none. The probe now observes only that a result held as `nonisolated(unsafe)` crosses
+  into a `@Sendable` closure.
+
+## Ended the process
+
+Each call below raised an Objective-C exception on the oracle, which ended the process, so the
+probe has no golden and was discarded (R64). Nashi must end the process there too.
+
+- M3, `numberOfMatches(in:options:range:)` and `rangeOfFirstMatch(in:options:range:)` of the
+  pattern `a` on `"aaaa"`, with range `{0, 5}` and with range `{NSNotFound, 0}`:
+  `NSRangeException`, "Range or index out of bounds", for all four. The throw stacks show both
+  methods raising inside `enumerateMatches(in:options:range:using:)`; that method, `matches` and
+  `firstMatch` were not called with such a range directly. Precondition: the search range lies
+  within the string (location not `NSNotFound`, location plus length at most the UTF-16 length).
+  One step short and nearest: `m3_range_whole`, `m3_range_last_unit`, `m3_range_empty_at_end`,
+  `m3_range_inner`.
+- M7, `range(at:)` on the result of `(a)` matching `"a"`, with index -1 and with index
+  `numberOfRanges` (2): `NSInvalidArgumentException`, "index ... out of range". Precondition:
+  `0 <= index < numberOfRanges`. One step short: `m7_range_at_index_last`.
+- R4, `regularExpressionCheckingResult(ranges:count:regularExpression:)` with `count` 0 and the
+  expression `(a)`: `NSInvalidArgumentException`, "must have at least one range".
+  Precondition: `count >= 1`. One step short: `r4_factory_one_range`.
+- R5, `adjustingRanges(offset:)` with offset -3 on a made result whose only range is `{2, 1}`:
+  `NSInvalidArgumentException`, "-3 invalid offset for range {2, 1}". Precondition: the offset
+  moves no present range's location below 0. That an absent range (`NSNotFound`) is exempt is
+  observed by `r5_adjust_to_zero` and `r5_adjust_minus`. One step short: `r5_adjust_to_zero`.
 
 ## Not probed
 
