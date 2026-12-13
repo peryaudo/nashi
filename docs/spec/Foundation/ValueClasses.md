@@ -17,7 +17,7 @@ area refused some spellings at build time ("What the oracle's build refused") an
 process on some calls ("Ended the process"); every other probe of that run has a golden, and the
 goldens are the answers of the items whose probes they are. The statements that rest on an
 observation are those two sections, and every sentence that says "the oracle answered",
-"Answer" or names a golden (in K1 to K5, K12, C4, C8, C10, G5, G12, G13, M3, E2, E3, E8, F1 to F11,
+"Answer" or names a golden (in K1 to K5, K12, C4, C8, C10, G5, G12, G13, M3, E1 to E8, F1 to F11,
 T4, T13, S3, S7, S8, S9, B7, R1, R2 and X3). Everything else rests on the cited pages. Where the memo names what the oracle found for another area
 (`Foundation/NSArray`), that is a fact about that area's classes only and a reason to keep a
 case apart, not an answer. Where a documented statement and a golden disagree, the golden
@@ -347,7 +347,9 @@ The removal of `"membersTranscribed": false` from `NSData`, `NSMutableData` and 
   UTF-8 bytes) insert no line ending by default. With `lineLength64Characters` or
   `lineLength76Characters` a line ending follows each line of that length; it is carriage
   return plus line feed unless the options name one: `endLineWithCarriageReturn`,
-  `endLineWithLineFeed`, or both [NDm], [BE].
+  `endLineWithLineFeed`, or both [NDm], [BE]. The oracle makes an exception for text that
+  fills exactly one line. Neither `e3_exact_line_64` nor `e3_exact_line_76` has a trailing
+  line ending (E3).
 - D27. The decoding initializers answer `nil` when the input cannot be decoded. By default a
   character outside the alphabet, a line break included, makes the input undecodable;
   `ignoreUnknownCharacters` skips such characters [NDm], [BD].
@@ -797,9 +799,10 @@ said.
 
 ### E: Base64
 
-- E1. `base64EncodedString()` of the empty object (`""`, or not), of 1, 2 and 3 bytes (the
-  padding), of the 256 bytes 0 to 255 (the alphabet, in one string), of 48 and of 57 bytes
-  (no line ending without an option, D26).
+- E1. Without options, `e1_encode_empty` gives the empty string. For the first one, two
+  and three bytes starting at zero, `e1_encode_1`, `e1_encode_2` and `e1_encode_3` give
+  `AA==`, `AAE=` and `AAEC`. The texts in `e1_encode_48`, `e1_encode_57` and
+  `e1_encode_256` have no line breaks. The last uses both `+` and `/`.
 - E2. Line options on 100 bytes: `lineLength64Characters` alone and `lineLength76Characters`
   alone (the ending is CR LF, D26); each with `endLineWithLineFeed`, with
   `endLineWithCarriageReturn`, with both. The text is recorded with CR and LF replaced by
@@ -816,19 +819,37 @@ said.
   Answer: `e3_exact_line_64` and `e3_exact_line_76` have no trailing break.
   `e3_both_lengths`, `e3_ending_without_length_cr` and `e3_ending_without_length_lf`
   have no breaks.
-- E4. `base64EncodedData(options:)`: its bytes are the UTF-8 bytes of the string of the same
-  options, for no option and for `lineLength64Characters`.
-- E5. Decoding with no option, by both `init(base64Encoded:options:)` forms: the texts of E1
-  come back to their bytes; `""` (open: an empty object, or `nil`); text with a line break
-  inside (`nil`, D27); with a space; with `-` and `_` in place of `+` and `/`; with the
-  padding missing (`QQ`, `QUI`); with one `=` too many; with `=` in the middle; of a length
-  not a multiple of 4 (`QUJDR`); with unused bits set in the last character (`QR==`): open
-  for each: `nil`, or the bytes recorded.
-- E6. The same texts with `ignoreUnknownCharacters`: the line break and the space are skipped
-  (D27); for the others open as in E5; a text of unknown characters only (`"\n \n"`): empty,
-  or `nil`.
-- E7. The `Data` forms: `init(base64Encoded:)` of the UTF-8 bytes of a valid text; of bytes
-  that are not UTF-8 (0xff 0xfe): `nil`, or not.
+- E4. Both goldens record that `base64EncodedData(options:)` equals the UTF-8 bytes of
+  the corresponding string. In `e4_data_no_option`, 40 input bytes produce 56 bytes.
+  In `e4_data_line_64`, 100 input bytes produce 140 bytes, consistent with the two
+  CR LF pairs in `e2_line_64`.
+- E5. With default options, both the string and data initializers recover the original
+  bytes in `e5_round_trip_1`, `e5_round_trip_2`, `e5_round_trip_3` and `e5_round_trip_256`.
+  Both return an object of length zero in `e5_round_trip_empty`. The data initializer
+  returns `nil` for the UTF-8 bytes of `QUJD\nREVG` and `QQ` in `e5_decode_data_line_break`
+  and `e5_decode_data_no_padding_2`.
+- E6. The table compares the string initializer with and without `ignoreUnknownCharacters`.
+  Each suffix names the corresponding probe in each column. An empty array means the
+  initializer succeeded with zero bytes. N16 covers padding patterns beyond these inputs.
+
+  | Probe suffix | Input | `e5_decode_` | `e6_ignore_` |
+  |---|---|---|---|
+  | `empty` | `""` | `[]` | `[]` |
+  | `line_break` | `QUJD\nREVG` | `nil` | `[65, 66, 67, 68, 69, 70]` |
+  | `space` | `QUJD REVG` | `nil` | `[65, 66, 67, 68, 69, 70]` |
+  | `url_alphabet` | `-_-_` | `nil` | `[]` |
+  | `no_padding_2` | `QQ` | `nil` | `nil` |
+  | `no_padding_3` | `QUI` | `nil` | `nil` |
+  | `extra_padding` | `QQ===` | `[65]` | `nil` |
+  | `padding_middle` | `QQ==QUJD` | `nil` | `[65, 0, 0, 65, 66, 67]` |
+  | `length_5` | `QUJDR` | `nil` | `nil` |
+  | `unused_bits` | `QR==` | `[65]` | `[65]` |
+
+  In addition, `e6_ignore_unknown_only` gives zero bytes for `"\n \n"`.
+- E7. With `Data` input, `e7_data_form_valid` decodes the UTF-8 bytes of `AQID` to
+  `[1, 2, 3]` and `e7_data_form_not_utf8` returns `nil` for `[0xff, 0xfe]`.
+  In `e7_data_form_not_utf8_ignore`, `ignoreUnknownCharacters` skips a leading
+  `0xff` before `AQID` and the result is `[1, 2, 3]`.
 - E8. The deprecated pair (K5): `base64Encoding()` equals `base64EncodedString()`;
   `init(base64Encoding:)` of a text with a line break decodes (D28).
   Answer: neither member builds for iOS ("What the oracle's build refused"); E8 has no probe.
