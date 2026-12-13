@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// NSDecimalRound at scale Int.min into a nonzero destination (U5).
+// NSDecimalRound of zero and NaN at scale Int.min into a nonzero destination (U5).
 import Foundation
 import ProbeKit
 
@@ -7,10 +7,9 @@ private let posix = Locale(identifier: "en_US_POSIX")
 private func dec(_ s: String) -> Decimal { Decimal(string: s, locale: posix)! }
 private let modes: [(String, NSDecimalNumber.RoundingMode)] = [("plain", .plain), ("down", .down), ("up", .up), ("bankers", .bankers)]
 
-func probe_Foundation_Decimal_nsdecimalround_scale_int_min(_ r: Recorder) {
+func probe_Foundation_Decimal_nsdecimalround_scale_int_min_zero_nan(_ r: Recorder) {
     let inputs: [(String, Decimal)] = [
-        ("one", Decimal(1)), ("minus_one", Decimal(-1)), ("large", dec("6e127")),
-        ("greatest", Decimal.greatestFiniteMagnitude), ("least", -Decimal.greatestFiniteMagnitude),
+        ("zero", Decimal(0)), ("nan", Decimal.nan),
     ]
     for (input, value) in inputs {
         for (label, mode) in modes {
