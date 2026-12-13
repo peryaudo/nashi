@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_missing_parent",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "file_exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parent_exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dir_listing",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0efda50c328a162c82c9f5217cb0f77426d4cdd0687e7e89acf64cc73d9e3f6"
+}

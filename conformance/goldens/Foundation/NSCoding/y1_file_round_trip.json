@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_round_trip",
+  "records": [
+    {
+      "key": "written",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "file_is_plist",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nsstring",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b40789dad2fbc5fc42782e52f0cec0de0b90f3119dbf40698929c136b2cd93"
+}

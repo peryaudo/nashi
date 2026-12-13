@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_missing_input",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46ee0880fcb0daff08564cde1356e89ba75e34d38f5c93d5e420291e7668dcc2"
+}

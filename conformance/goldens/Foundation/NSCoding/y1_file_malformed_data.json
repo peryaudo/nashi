@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y1_file_malformed_data",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62013b10131a3351a3793be8c25acaa08193fb5db800f5de31fc5567ce9b3011"
+}
