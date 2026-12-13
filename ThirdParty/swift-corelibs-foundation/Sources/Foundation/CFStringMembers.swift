@@ -228,7 +228,7 @@ extension String {
         default:
             return nil
         }
-        return ICU.localizedNumber(value, style: style, locale: locale.identifier, flags: flags, width: width, precision: precision)
+        return ICU.localizedNumber(value, style: style, locale: locale, flags: flags, width: width, precision: precision)
             .map { Array(String(decoding: $0, as: UTF16.self).utf8) }
     }
 }

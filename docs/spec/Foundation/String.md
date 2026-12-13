@@ -1187,6 +1187,11 @@ assumes least, and the probe that would settle it:
   the slice `StSSst` in `😀StSSst!` with `ß`, compare `sTx` to `ßy`, and search
   for `foo` in `ﬃ` with `caseInsensitive`, with and without `literal`.
 
+- X4 follow-up. Nashi applies the Swiss French grouping symbol to the locale's
+  numeric fields. Check `fr-CH` with `%u`, `%012.2f`, and `%.7g` at 12345,
+  and `fr-CH-u-nu-arab` with `%ld` at 12345 to distinguish the grouping
+  convention from numbering-system-specific behavior.
+
 Oracle results for the target:
 
 - X4. The locale formatting probes confirm the reading of `__CFStringFormatLocalizedNumber`.
@@ -1196,6 +1201,9 @@ Oracle results for the target:
   `%e` gives `1,234500E+03` and `%g` gives `1.234,5` (`format_locale_exponent_general`).
   For `fr_FR`, `%05d` groups `00` and `007` with U+202F, while nil locale gives `00007`
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
+  For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
+  (`format_locale_integer_grouping_swiss`). The target ICU gave U+202F for
+  `fr_CH` before Nashi supplied the Swiss French grouping symbol.
 - X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
   to include the preceding character and back up over marks and punctuation.
   It applies `__CompareSpecials` with `literal`. The probes record the resulting

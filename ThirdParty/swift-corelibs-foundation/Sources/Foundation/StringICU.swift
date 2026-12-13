@@ -342,12 +342,17 @@ enum ICU {
     /// One number of a format string written as the locale writes it, with the flags, width
     /// and precision of its specifier, as __CFStringFormatLocalizedNumber sets up the number
     /// formatter of the locale; nil where ICU cannot.
-    static func localizedNumber(_ value: NumberValue, style: NumberStyle, locale: String, flags: [UInt8], width: Int32, precision: Int32?) -> [UInt16]? {
+    static func localizedNumber(_ value: NumberValue, style: NumberStyle, locale: Locale, flags: [UInt8], width: Int32, precision: Int32?) -> [UInt16]? {
         var status = U_ZERO_ERROR
-        guard let formatter = swift_unum_open(style == .scientific ? UNUM_SCIENTIFIC : UNUM_DECIMAL, nil, 0, locale, nil, &status), succeeded(status) else {
+        guard let formatter = swift_unum_open(style == .scientific ? UNUM_SCIENTIFIC : UNUM_DECIMAL, nil, 0, locale.identifier, nil, &status), succeeded(status) else {
             return nil
         }
         defer { swift_unum_close(formatter) }
+        // The Swiss French integer format uses U+2019 (String.md, X4).
+        if locale.language.languageCode?.identifier == "fr", locale.region?.identifier == "CH" {
+            swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, [0x2019], 1, &status)
+            guard succeeded(status) else { return nil }
+        }
         func pattern() -> [UInt16] {
             filled { buffer, capacity, status in swift_unum_toPattern(formatter, 0, buffer, capacity, &status) } ?? []
         }
