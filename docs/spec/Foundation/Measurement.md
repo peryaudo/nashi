@@ -937,6 +937,11 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   feet, meters and kilograms, meters and a same-symbol length unit of another converter, two
   plain symbols, a plain unit and meters of one symbol, and two equal plain units; also 1 km
   against 1000 m (`nsmeasurement_hash_units`).
+- N9 Where the raw `hash`'s whole-number contribution changes near a half. With one shared
+  meters unit, the raw hash of 0.5, 1.5 and 1000000.5 and of the `Double` immediately below
+  and above each (`nsmeasurement_hash_half_boundary`). The value just below 0.5 tells apart
+  rounding that value to the nearest integer (0) from taking the floor of its `Double` sum
+  with 0.5 (1).
 - U11 The U8 question for two more class clusters, a secure archive with
   `archivedData(withRootObject:requiringSecureCoding:)` and the inherited
   `supportsSecureCoding`: an `NSData` subclass that declares `init(coder:)`
@@ -1035,9 +1040,6 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
-
-- Raw hashes immediately above and below 0.5 and 1.5 with a shared meters unit
-  would distinguish where the whole-number contribution changes.
 
 A process that ends gets no golden (PROMPT.md §7.2):
 - `Dimension.baseUnit()` called on `Dimension` itself, and the two methods of `UnitConverter`
