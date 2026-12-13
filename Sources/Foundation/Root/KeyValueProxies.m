@@ -100,11 +100,13 @@ static id mutationTarget(id owner, NSString *key, SEL *setter, Ivar *storage, NS
     *storage = NULL;
     Class cls = object_getClass(owner);
     if (!*setter && [cls accessInstanceVariablesDirectly]) {
-        Ivar ivar = class_getInstanceVariable(cls, sel_getName(_NashiKeySelector(key, "_", NO, "")));
-        if (!ivar) ivar = class_getInstanceVariable(cls, sel_getName(_NashiKeySelector(key, "", NO, "")));
-        if (ivar) {
-            const char *type = ivar_getTypeEncoding(ivar);
-            if (!type || *type != '@') NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
+        const char *prefixes[] = { "_", "" };
+        for (NSUInteger i = 0; i < sizeof(prefixes) / sizeof(prefixes[0]); i++) {
+            SEL name = _NashiKeySelector(key, prefixes[i], NO, "");
+            Ivar ivar = class_getInstanceVariable(cls, sel_getName(name));
+            const char *type = ivar ? ivar_getTypeEncoding(ivar) : NULL;
+            if (!type || !*type) continue;
+            if (*type != '@') NASHI_UNIMPLEMENTED(api);
             *storage = ivar;
             return [object_getIvar(owner, ivar) retain];
         }
