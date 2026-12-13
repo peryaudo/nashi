@@ -30,14 +30,18 @@ open class NSUserActivity: NSObject {
     private var info: [AnyHashable: Any] = [:]
     private var webURL: URL?
 
-    // Currentness and pending saves share a lock with the worker delivering willSave.
+    // Protect lifecycle state and delegate access across the caller and save queue.
     private static let lifecycleLock = NSLock()
     nonisolated(unsafe) private static weak var currentActivity: NSUserActivity?
     private static let saveQueue = DispatchQueue(label: "org.nashi.NSUserActivity.save")
     private var invalidated = false
-    private var dirty = true
-    private var activation: UInt64 = 0
-    private var pendingSaves: Set<UInt64> = []
+    private enum SaveState {
+        case initial
+        case clean
+        case requested
+    }
+
+    private var saveState = SaveState.initial
     private weak var storedDelegate: (any NSUserActivityDelegate)?
 
     @objc(initWithActivityType:)
@@ -119,7 +123,9 @@ open class NSUserActivity: NSObject {
         Self.lifecycleLock.withLock {
             guard !invalidated, Self.currentActivity !== self else { return }
             Self.currentActivity = self
-            activation &+= 1
+            if saveState == .initial, storedDelegate != nil {
+                saveState = .clean
+            }
             scheduleSave()
         }
     }
@@ -138,39 +144,31 @@ open class NSUserActivity: NSObject {
     }
 
     @objc open var needsSave: Bool {
-        get { Self.lifecycleLock.withLock { dirty } }
-        set {
-            Self.lifecycleLock.withLock {
-                dirty = newValue
-                if newValue, Self.currentActivity === self { scheduleSave() }
-            }
-        }
+        get { Self.lifecycleLock.withLock { saveState != .clean } }
+        set { Self.lifecycleLock.withLock { saveState = newValue ? .requested : .clean } }
     }
 
     @objc open var supportsContinuationStreams = false
 
     private struct Save: @unchecked Sendable {
         weak var activity: NSUserActivity?
-        let activation: UInt64
 
         func deliver() {
-            activity?.deliverSave(for: activation)
+            activity?.deliverSave()
         }
     }
 
-    // Called with lifecycleLock held. A queued save survives changes to currentness and needsSave.
+    // Each transition to current queues a save that survives resignation and invalidation.
     private func scheduleSave() {
-        guard pendingSaves.insert(activation).inserted else { return }
-        let save = Save(activity: self, activation: activation)
+        let save = Save(activity: self)
         RunLoop.main.perform {
             NSUserActivity.saveQueue.async { save.deliver() }
         }
     }
 
-    private func deliverSave(for activation: UInt64) {
+    private func deliverSave() {
         let delegate = Self.lifecycleLock.withLock {
-            guard pendingSaves.remove(activation) != nil else { return nil as (any NSUserActivityDelegate)? }
-            dirty = false
+            saveState = .clean
             return storedDelegate
         }
         delegate?.userActivityWillSave?(self)

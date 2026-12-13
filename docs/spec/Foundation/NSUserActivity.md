@@ -78,7 +78,7 @@ requirements are optional. The deprecated zero-argument initializer remains an u
 declaration until the target has main-bundle metadata lookup.
 
 The current target judge run (`make conform FILTER=Foundation/NSUserActivity`) reported
-`public 202/203 PASS (1 FAIL)`. The oracle golden for
+`public 211/212 PASS (1 FAIL)`. The oracle golden for
 `c3_info_types_absent` records `absent: true`. The target judge reports `build_error`
 with `cannot find 'Bundle' in scope` at `Bundle.main.object(forInfoDictionaryKey:)`.
 The probe checks the app bundle used for the deprecated initializer's precondition.
@@ -87,16 +87,7 @@ the initializer itself.
 The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
-The probe stays as it is: it has a golden and did not crash or time out, so it is neither
-rewritten around the missing API (PROMPT.md §2.3.3) nor discarded, and it has no line in
-`PASSING.txt` to protect. It can pass once `Foundation/Bundle` provides the lookup; no oracle
-request is needed for that.
-
-No replacement probe is added: the question is about the app bundle, and asking it some other
-way only so that it builds would fit the probe to the implementation. Until then the item's goal
-of public probes passing on the target is unmet for this one probe.
-A later check of `main`'s `Sources/` found no `Bundle` declaration and no
-`object(forInfoDictionaryKey:)`, and `Foundation/Bundle` is still open in `BACKLOG.md`.
+The existing golden can judge the probe once the target provides the bundle lookup.
 
 ### Not in this area
 
@@ -411,12 +402,31 @@ app's `Info.plist` has no `NSUserActivityTypes` array.
   flag false (`g4_current_again_after_resign`, `g4_current_again_after_other`).
   Calling `becomeCurrent()` while still current leaves the call count at one and the
   flag false (`g4_current_again_without_resign`).
+- U-G5: Activating an activity with `needsSave = false` queues one save and leaves the
+  immediate flag false on first activation and on reactivation after resignation
+  (`g4_first_activation_clean`, `g4_reactivate_clean_immediate_read`). After a save,
+  writing `needsSave = true` leaves it true through the spin with no additional callback,
+  whether the activity is current, resigned, invalidated, or replaced
+  (`g4_needs_save_after_save_*`). These local observations concern the save callback in
+  the probe app. [Save] describes the callback before sending an activity to another device.
+  Writing true while resigned and then becoming current leaves the immediate flag true,
+  delivers one additional callback, and clears the flag (`g4_needs_save_resigned_then_current`). Before the first spin,
+  calling `becomeCurrent()` twice delivers one callback, and resigning between the calls
+  delivers two (`g4_pending_current_twice`, `g4_pending_current_after_resign`). Both sequences
+  read the flag as false before the spin.
 - U-S1: The class name is `NSUserActivity`. The tested descriptions omit the
   activity type, title and user-info contents (`s1_*`). The instance reports the
   expected class membership and answers the tested selectors (`s2_object_protocol`).
 
 ## Not probed
 
+- Read `needsSave` immediately after a single first activation of an activity with a
+  delegate and the default save state. Nashi clears the initial flag as it queues the delegate save. The immediate read after
+  a single first activation in `e3_needs_save_after_become_current` has no delegate.
+
+- Set `needsSave = true` explicitly before first activation with a delegate and read it
+  immediately afterward. Nashi preserves the explicit request until save delivery, as
+  on reactivation in `g4_needs_save_resigned_then_current`.
 - Set an expiration date with NaN or infinite reference intervals to test readback.
 - Supply NSUserActivityTypes in the app bundle to observe the deprecated initializer and
   to check the explicit empty type when the key is present.
