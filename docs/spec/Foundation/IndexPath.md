@@ -247,7 +247,9 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   combine when their shifted fields overlap. Compare equal base and subclass instances.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
-  to determine where sharing stops.
+  to determine where sharing stops. For `[1, 2]`, also compare two base-class constructions
+  through `withUnsafeBufferPointer` with constructions that pass a Swift array directly.
+  The current probe records only the array-to-pointer call form.
 - C8. Construct a custom unkeyed coder that records the type encodings and values passed by
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
@@ -366,7 +368,8 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   and interior samples (U21).
 - The pointer initializer is designated so subclasses can override it and call
   `super.init(indexes:length:)` (D12, U29). Swift designated initialization allocates a
-  distinct reference, so separate pointer initializations differ from the identity in U22.
+  distinct reference. In `ns_identity_of_equal_paths`, the target records `two = false`
+  for the two `[1, 2]` constructions where the simulator golden records `two = true`.
   A weak cache shares live plain paths for the empty and single-index initializers and the
   value bridge. The storage initializer is visible across modules and is compiled without
   optimization to preserve superclass initializer dispatch.
