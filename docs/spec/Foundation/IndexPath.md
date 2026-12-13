@@ -263,11 +263,12 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `[8192, -1]`, in both directions. Probe `ns_subclass_equality_and_hash`.
 - U44. A coder without keyed coding: the type encodings and values `encode(with:)` passes to it
   for `[]`, `[5]`, `[1, 2]` and `[-1, 8192, 3]`, and what `init(coder:)` returns from a matching
-  reader. Probes `ns_coder_unkeyed_encode`, `ns_coder_unkeyed_decode`.
+  reader. Also the keys and values it passes to a coder that allows keyed coding, for the same
+  paths. Probes `ns_coder_unkeyed_before_encode`, `ns_coder_keyed_calls`.
 - U45. Range subscript set on paths of fewer than three nodes: inserting two or three nodes at
   `1..<1` and replacing `1..<2` with two or three on `[1, 2]`; other length changes on `[]`,
-  `[5]` and `[1, 2]`. Probes `range_set_pair_insert`, `range_set_pair_replace_tail`,
-  `range_set_short_paths`.
+  `[5]` and `[1, 2]`; reading `1..<1` of `[1, 2]`. Probes `range_set_pair_replace_tail`,
+  `range_set_short_paths`, `range_set_around_pair`, `range_get_pair_middle`.
 - U46. `===` between separate initializations of equal paths of five through nine small indexes,
   which locates the identity cutoff between the four- and ten-node samples of U35. Probe
   `ns_identity_middle_lengths`.
@@ -281,8 +282,8 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `[][0]`, `[1][-1]`): the process ends per O7. Precondition: `0 <= position < count`. Bounding
   probes: U9 and U11 read and write the last valid position.
 - C2. Range subscript get or set with a range outside `0...count` (for example `[1, 2][1..<3]`):
-  the process ends per O7. Precondition: `0 <= lower <= upper <= count`. Bounding probes: U7 and
-  U8 use `count..<count` and `0..<count`.
+  the process ends per O7. Precondition: `0 <= lower <= upper <= count` (a set has one more, see
+  "Ended the process"). Bounding probes: U7 and U8 use `count..<count` and `0..<count`.
 - C3. `getIndexes(_:range:)` with `location + length > self.length`: [NIP.*] says it raises a range
   exception, which ends a Swift process. Precondition: the range lies inside the path. Bounding
   probe: U25 with `(length, 0)` and `(0, length)`.
@@ -291,6 +292,24 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
+
+## Ended the process
+
+Calls that ended the oracle's process through no fault of the probe's own code (R64).
+
+- E1. Range subscript set. Receiver: an `IndexPath` of two nodes, `[1, 2]`. Inputs: range `1..<1`,
+  new value `[7, 8]`. The system's `Foundation/IndexPath.swift` stopped with "Range 1..<1 is out of
+  bounds of count 2". Precondition: for a set, the range is inside `0...count` and is not `1..<1`
+  on a two-node path (O7; [OSS] has no case for that range in its two-index storage). Bounding
+  probes: `range_get_pair_middle` (the same receiver and range, read only),
+  `range_set_around_pair` (the neighboring ranges and path lengths),
+  `range_set_pair_replace_tail`, `range_set_short_paths`.
+- E2. `encode(with:)`. Receiver: an `NSIndexPath`, observed for the empty path. Input: an `NSCoder`
+  subclass whose `allowsKeyedCoding` is false. `NSInvalidArgumentException`: the path cannot be
+  serialized with a coder without keyed archiving. Precondition: the coder allows keyed coding.
+  Bounding probes: `ns_coder_unkeyed_before_encode` (the same coder property and receiver, without
+  the call), `ns_coder_keyed_calls` (the same call with a coder that allows keyed coding).
+  `init(coder:)` on such a coder is not probed: nothing can be written for it to read.
 
 ## Oracle answers
 
@@ -432,7 +451,7 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 
 - `IndexPath` uses the vendored swift-foundation implementation. Range replacement preserves
   both sides of the selected range in the three-node oracle sample (U8). The setter
-  retains the vendored behavior for the two-node cases that await the oracle (U45).
+  retains the vendored behavior on two-node paths, including the trap of E1 (U45).
 - `NSIndexPath` owns an immutable copy of its indexes. Its comparison uses the unsigned bit
   representation of each index to match U20. The open comparison method uses Objective-C
   dispatch with the vendored `ComparisonResult` enum so base-typed calls reach subclass
