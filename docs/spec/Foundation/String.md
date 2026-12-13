@@ -1263,6 +1263,26 @@ Bounds, mark runs and dotted I ordering
   platform comparator (`StringProtocol+Stub.swift`). Nashi resumes collation
   within the bounded UTF-16 input as described in X16.
 
+Open mixed sets, starter mark runs, adjacent marks and width folding
+- Does membership of the split lower pair change when the set holds several supplementary
+  scalars or an unrelated BMP scalar, with the upper bound inside a BMP-starting grapheme?
+  `rangeOfCharacter_surrogate_start_plane_mixed_sets_grapheme_end` compares the pair alone
+  with two pairs from one plane or two and with an added BMP scalar that is absent or only
+  after the bound, each with its inverse, in both directions, with and without anchoring.
+- Do lossy Shift JIS and Japanese EUC collapse voicing marks alike after an unencodable BMP
+  starter or a BMP starter that follows a supplementary scalar?
+  `data_japanese_lossy_starter_mark_collapse` converts runs of 0, 1, 2 and 4 marks, strictly
+  and lossily, from a `String`, a slice starting at the starter and a slice also holding
+  what precedes it, with an encodable starter as the control.
+- Do bounded `range(of:)` and regex replacement agree on `\b` and `\B` next to U+0301 or
+  U+200D? `range_regex_replacing_word_boundary_combining_adjacent` puts the scalar just
+  outside and just inside each bound, with nil and `en_US` locales, with and without anchoring.
+- How are dotted I and expansions ordered after equal-value digit runs under `numeric` and
+  `widthInsensitive`? `compare_locale_numeric_width_dotted_fold_slices` compares bounded
+  slices under `tr_TR` and `en_US`, with swapped operands, with and without
+  `forcedOrdering` and `diacriticInsensitive`; some pairs hold a second digit run after the
+  letters, so that a wrong resume position changes the result.
+
 ## Ended the process
 
 The oracle ended the process with an `NSInternalInconsistencyException`
@@ -2137,23 +2157,6 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   (`init_data_non_lossy_ascii_raw_bytes`).
 
 ### Not probed
-
-- Does a supplementary-only set with multiple members, or a mixed set with an
-  unrelated BMP member, match the whole lower pair when a range ends inside a
-  BMP-starting grapheme? Test both directions and anchoring, with the set and
-  its inverse. The public golden samples the pair alone and the pair with the
-  actual starter. The implementation generalizes by the set's scalar planes.
-- Do lossy Shift JIS and Japanese EUC collapse voicing marks in the same way
-  when a BMP starter is unencodable or follows a supplementary scalar? Test
-  both concrete and sliced receivers alongside the strict conversions.
-- Does bounded, anchored regex search agree with replacement for Unicode
-  word boundaries at a combining mark or joiner under a non-nil locale?
-  Compare the same receiver with a nil locale and vary the position of the
-  adjacent scalar inside and outside the bounds.
-- Does localized numeric comparison resume at the same position after
-  equal-value digit runs when width-insensitive folding meets dotted I or
-  an expansion? Compare bounded Turkish and English slices with and without
-  forced ordering.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
