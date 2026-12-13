@@ -454,6 +454,14 @@ Creation dates
   microseconds, unrounded to the second. Holdout probes observe the same behavior with
   other inputs.
 
+Creation dates without read permission
+- U34, U35. A creation date is written to a file whose mode already withholds read access: does
+  the write succeed, and what date and mode read back? `setAttributes_creation_date_read_only`
+  asks at mode `0o444`, `setAttributes_creation_date_mode_000` at `0o000` and
+  `setAttributes_creation_date_write_only` at the write-only mode `0o200`, where the owner may
+  still write the file but not read it. Holdout probes observe the same behavior with other
+  inputs.
+
 URL resource keys as strings
 - U39. Do stored strings cast to `URLResourceKey` values and back, as the newtype wrapper of
   Apple's Swift standard library bridges a string-backed `RawRepresentable` to `NSString`
@@ -466,15 +474,17 @@ URL resource keys as strings
 Creation-date readback without read permission
 - U40. A creation date is set on a writable file, which then loses its read permission: does
   `attributesOfItem(atPath:)` still return that date, another date or none, or fail, and does
-  the read leave the new mode in place? See `setAttributes_creation_date_then_mode_000`. A
-  holdout probe observes the same behavior with other inputs.
+  the read leave the new mode in place? See `setAttributes_creation_date_then_mode_000` and,
+  for the write-only mode `0o200`, `setAttributes_creation_date_then_write_only`. A holdout
+  probe observes the same behavior with other inputs.
 
 Change time across a creation-date read
 - U41. A file with a set creation date has no read permission: does
   `attributesOfItem(atPath:)` leave the inode change time (`st_ctime`, seconds and nanoseconds
   from `stat`) as it was? U35 and U40 record the date and the mode, which a read that changes
   the mode and puts it back would also give. See
-  `setAttributes_creation_date_read_change_time_mode_000`, whose `controlSeen` records that a
+  `setAttributes_creation_date_read_change_time_mode_000` and, at mode `0o200`,
+  `setAttributes_creation_date_read_change_time_write_only`, whose `controlSeen` records that a
   later mode change shows in the same comparison. A holdout probe observes the same behavior
   with other inputs.
 
@@ -488,6 +498,23 @@ Post-order combined with skipping
   `enumerator_url_post_order_skip_on_post_visit` and `enumerator_url_post_order_package_skip`,
   which record the names, the post-order flag and the level of each visit. Holdout probes
   observe the skip on a first visit and the package case with other inputs.
+
+Post-order in a shallow walk
+- U43. With both `.includesDirectoriesPostOrder` and `.skipsSubdirectoryDescendants`, does a
+  directory directly below the root, which the walk does not enter, get a post-order visit?
+  See `enumerator_url_post_order_shallow`, which records the name, level and post-order flag of
+  each visit for a directory with contents, an empty directory and a root holding only a file.
+  A holdout probe observes the same behavior with another tree.
+
+Links as the root of an enumerator
+- U44. What do `enumerator(atPath:)` and `enumerator(at:)` give when the root is a symbolic
+  link: to a directory, to a file, or to nothing? Are they `nil`, empty, or a walk of the
+  target; under which paths and levels; what are `directoryAttributes` and `fileAttributes` in
+  the path form; and is the URL form's error handler called, with which URL and code? See
+  `enumerator_path_root_directory_link`, `enumerator_path_root_dangling_and_file_link`,
+  `enumerator_url_root_directory_link` (with the root URL made as a file and as a directory) and
+  `enumerator_url_root_dangling_and_file_link`. Holdout probes observe links with absolute
+  destinations.
 
 ## Observed
 
@@ -765,10 +792,6 @@ Post-order combined with skipping
 
 ## Not probed
 
-- Combining `.includesDirectoriesPostOrder` and `.skipsSubdirectoryDescendants`.
-  Enumerate a root with a nested directory and record the names, levels and
-  post-order flags for the visits to the top-level directory.
-
 - `isExecutableFile` and `isDeletableFile` on items of other owners, `setAttributes` of owner and
   group, `.immutable` and `.appendOnly`: the simulator's process owns every item it makes; items
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
@@ -856,7 +879,7 @@ Post-order combined with skipping
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
-for U1–U42. Every behavior probe works only below a directory it makes under
+for U1–U44. Every behavior probe works only below a directory it makes under
 `FileManager.default.temporaryDirectory` and masks that prefix in what it records.
 
 ## State on the target
