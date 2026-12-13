@@ -167,11 +167,11 @@ extension URL {
 
     // The iOS 26.2 package declarations observed in the FileManager memo.
     private static let systemPackageExtensions: Set<String> = [
-        "app", "appex", "band", "bundle", "dsym", "imovielibrary", "kext", "key",
-        "key-tef", "lpdf", "mdimporter", "menu", "mpkg", "numbers", "numbers-tef",
-        "pages", "pages-tef", "photoslibrary", "pkg", "pkpass", "plugin", "ppp",
-        "prefpane", "qlgenerator", "rtfd", "saver", "scptd", "service",
-        "slidesaver", "systemextension", "template",
-        "theater", "wdgt", "xpc",
+        "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs",
+        "imovielibrary", "kext", "key", "key-tef", "kth", "lpdf", "mdimporter", "menu",
+        "mlpackage", "mpkg", "nmbtemplate", "numbers", "numbers-tef", "pages", "pages-tef", "photoslibrary",
+        "pkg", "pkpass", "plugin", "ppp", "prefpane", "qlgenerator", "rtfd", "saver",
+        "scptd", "service", "slidesaver", "systemextension", "template", "theater", "wdgt", "webplugin",
+        "xpc",
     ]
 }

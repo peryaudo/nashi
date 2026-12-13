@@ -264,11 +264,13 @@ The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
 4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
    a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
    extensions observed as packages in the enumeration and resource value goldens (U20 and U27):
-   `app`, `appex`, `band`, `bundle`, `dsym`, `imovielibrary`, `kext`, `key`, `key-tef`,
-   `lpdf`, `mdimporter`, `menu`, `mpkg`, `numbers`, `numbers-tef`, `pages`, `pages-tef`,
-   `photoslibrary`, `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`,
-   `saver`, `scptd`, `service`, `slidesaver`, `systemextension`, `template`, `theater`, `wdgt`,
-   `xpc`. The target checks membership in
+   `app`, `appex`, `band`, `bundle`, `dext`, `dist`, `dsym`, `fs`,
+   `imovielibrary`, `kext`, `key`, `key-tef`, `kth`, `lpdf`, `mdimporter`, `menu`,
+   `mlpackage`, `mpkg`, `nmbtemplate`, `numbers`, `numbers-tef`, `pages`, `pages-tef`, `photoslibrary`,
+   `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `qlgenerator`, `rtfd`, `saver`,
+   `scptd`, `service`, `slidesaver`, `systemextension`, `template`, `theater`, `wdgt`, `webplugin`,
+   `xpc`.
+   The target checks membership in
    this registry. The oracle may declare additional packages, so matching its full registry
    still requires the evidence described under "Not probed".
 
@@ -533,6 +535,9 @@ Packages
   `app.bak`. These classifications agree with the enumeration goldens for the shared inputs.
   `resource_values_package_suffixes_further` records true for `key-tef`, `numbers-tef`, `pkpass`
   and `slidesaver`, and false for every other extension it tests.
+  `resource_values_package_suffixes_other` records true for `dext`, `dist`, `fs`,
+  `kth`, `mlpackage`, `nmbtemplate` and `webplugin`, and false for the remaining
+  extensions it tests.
 - U28. `resource_values_empty_key_set` records nil for both a directory with a package
   extension and a plain directory. `resource_values_missing_item` records Cocoa 260 with
   POSIX 2 underneath, both with and without a package extension. `resource_values_symlink`
