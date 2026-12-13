@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/canonical_sweep_three_letter_i_p",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": 10816
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": ["ibo>ig|ig", "ibo_US>ig_US|ig-US", "ice>is|is", "ice_US>is_US|is-US", "ido>io|io", "ido_US>io_US|io-US", "iii>ii|ii", "iii_US>ii_US|ii-US", "ike>iu|iu", "ike_US>iu_US|iu-US", "iku>iu|iu", "iku_US>iu_US|iu-US", "ile>ie|ie", "ile_US>ie_US|ie-US", "ina>ia|ia", "ina_US>ia_US|ia-US", "ind>id|id", "ind_US>id_US|id-US", "ipk>ik|ik", "ipk_US>ik_US|ik-US", "isl>is|is", "isl_US>is_US|is-US", "ita>it|it", "ita_US>it_US|it-US", "jav>jv|jv", "jav_US>jv_US|jv-US", "jaw>jv|jv", "jaw_US>jv_US|jv-US", "jpn>ja|ja", "jpn_US>ja_US|ja-US", "kal>kl|kl", "kal_US>kl_US|kl-US", "kan>kn|kn", "kan_US>kn_US|kn-US", "kas>ks|ks", "kas_US>ks_US|ks-US", "kat>ka|ka", "kat_US>ka_US|ka-US", "kau>kr|kr", "kau_US>kr_US|kr-US", "kaz>kk|kk", "kaz_US>kk_US|kk-US", "khk>mn|mn", "khk_US>mn_US|mn-US", "khm>km|km", "khm_US>km_US|km-US", "kik>ki|ki", "kik_US>ki_US|ki-US", "kin>rw|rw", "kin_US>rw_US|rw-US", "kir>ky|ky", "kir_US>ky_US|ky-US", "kmr>ku|ku", "kmr_US>ku_US|ku-US", "knc>kr|kr", "knc_US>kr_US|kr-US", "kng>kg|kg", "kng_US>kg_US|kg-US", "knn>kok|kok", "knn_US>kok_US|kok-US", "kom>kv|kv", "kom_US>kv_US|kv-US", "kon>kg|kg", "kon_US>kg_US|kg-US", "kor>ko|ko", "kor_US>ko_US|ko-US", "kpv>kv|kv", "kpv_US>kv_US|kv-US", "kua>kj|kj", "kua_US>kj_US|kj-US", "kur>ku|ku", "kur_US>ku_US|ku-US", "lao>lo|lo", "lao_US>lo_US|lo-US", "lat>la|la", "lat_US>la_US|la-US", "lav>lv|lv", "lav_US>lv_US|lv-US", "lbk>bnc|bnc", "lbk_US>bnc_US|bnc-US", "lim>li|li", "lim_US>li_US|li-US", "lin>ln|ln", "lin_US>ln_US|ln-US", "lit>lt|lt", "lit_US>lt_US|lt-US", "ltz>lb|lb", "ltz_US>lb_US|lb-US", "lub>lu|lu", "lub_US>lu_US|lu-US", "lug>lg|lg", "lug_US>lg_US|lg-US", "lvs>lv|lv", "lvs_US>lv_US|lv-US", "mac>mk|mk", "mac_US>mk_US|mk-US", "mal>ml|ml", "mal_US>ml_US|ml-US", "mar>mr|mr", "mar_US>mr_US|mr-US", "may>ms|ms", "may_US>ms_US|ms-US", "mhr>chm|chm", "mhr_US>chm_US|chm-US", "mkd>mk|mk", "mkd_US>mk_US|mk-US", "mlg>mg|mg", "mlg_US>mg_US|mg-US", "mlt>mt|mt", "mlt_US>mt_US|mt-US", "mol>mo|mo", "mol_US>mo_US|mo-US", "mon>mn|mn", "mon_US>mn_US|mn-US", "msa>ms|ms", "msa_US>ms_US|ms-US", "mup>raj|raj", "mup_US>raj_US|raj-US", "mya>my|my", "mya_US>my_US|my-US", "nau>na|na", "nau_US>na_US|na-US", "nav>nv|nv", "nav_US>nv_US|nv-US", "nbl>nr|nr", "nbl_US>nr_US|nr-US", "nde>nd|nd", "nde_US>nd_US|nd-US", "ndo>ng|ng", "ndo_US>ng_US|ng-US", "nep>ne|ne", "nep_US>ne_US|ne-US", "nld>nl|nl", "nld_US>nl_US|nl-US", "nno>nn|nn", "nno_US>nn_US|nn-US", "nob>nb|nb", "nob_US>nb_US|nb-US", "nor>nb|nb", "nor_US>nb_US|nb-US", "nya>ny|ny", "nya_US>ny_US|ny-US", "oci>oc|oc", "oci_US>oc_US|oc-US", "ojg>oj|oj", "ojg_US>oj_US|oj-US", "oji>oj|oj", "oji_US>oj_US|oj-US", "ori>or|or", "ori_US>or_US|or-US", "orm>om|om", "orm_US>om_US|om-US", "oss>os|os", "oss_US>os_US|os-US", "pan>pa|pa", "pan_US>pa_US|pa-US", "pbu>ps|ps", "pbu_US>ps_US|ps-US", "per>fa|fa", "per_US>fa_US|fa-US", "pes>fa|fa", "pes_US>fa_US|fa-US", "pli>pi|pi", "pli_US>pi_US|pi-US", "plt>mg|mg", "plt_US>mg_US|mg-US", "pnb>lah|lah", "pnb_US>lah_US|lah-US", "pol>pl|pl", "pol_US>pl_US|pl-US", "por>pt|pt", "por_US>pt_US|pt-US", "pus>ps|ps", "pus_US>ps_US|ps-US"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c1ebaf21c4aeb455ce0a6904d9f163139eba4157bae09baa23e33b58444de63"
+}
