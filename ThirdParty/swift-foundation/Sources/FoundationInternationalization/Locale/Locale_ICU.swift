@@ -94,6 +94,18 @@ internal final class _LocaleICU: _LocaleProtocol, Sendable {
                 unum_setAttribute(nf, UNUM_LENIENT_PARSE, 0)
                 unum_setContext(nf, UDISPCTX_CAPITALIZATION_NONE, &status)
 
+                // Nashi: match the Swiss French Latin-number separators recorded by the oracle.
+                if style == UNUM_DECIMAL {
+                    let components = Locale.Components(identifier: identifier)
+                    if components.languageComponents.languageCode?.identifier == "fr",
+                       components.languageComponents.region?.identifier == "CH",
+                       Locale.NumberingSystem(localeIdentifier: identifier) == .latn {
+                        var symbolStatus = U_ZERO_ERROR
+                        unum_setSymbol(nf, UNUM_DECIMAL_SEPARATOR_SYMBOL, [0x002E], 1, &symbolStatus)
+                        unum_setSymbol(nf, UNUM_GROUPING_SEPARATOR_SYMBOL, [0x2019], 1, &symbolStatus)
+                    }
+                }
+
                 if let numberSymbols {
                     for (sym, str) in numberSymbols {
                         let utf16 = Array(str.utf16)

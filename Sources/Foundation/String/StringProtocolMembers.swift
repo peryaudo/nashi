@@ -124,15 +124,30 @@ extension StringProtocol {
            isHighSurrogate(UInt32(units[units.index(before: end)])) {
             range.length -= 1
         }
+        var splitStart: Int?
         if range.location > 0 {
             let start = nashiIndex(range.location)
             if isLowSurrogate(UInt32(units[start])),
                isHighSurrogate(UInt32(units[units.index(before: start)])) {
-                range.location -= 1
-                range.length += 1
+                // A bound inside a following grapheme leaves the initial low surrogate
+                // alone for membership, but a match still starts at the scalar boundary.
+                let base = Substring(self).base
+                let pairEnd = units.index(after: start)
+                if pairEnd.samePosition(in: base) != nil,
+                   end.samePosition(in: base.unicodeScalars) != nil,
+                   end.samePosition(in: base) == nil {
+                    splitStart = range.location
+                } else {
+                    range.location -= 1
+                    range.length += 1
+                }
             }
         }
-        return nashiIndexes(nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range))
+        let found = nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range)
+        if let splitStart, found.location == splitStart {
+            return nashiIndexes((splitStart - 1)..<(splitStart + found.length))
+        }
+        return nashiIndexes(found)
     }
 
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
@@ -288,7 +303,12 @@ extension StringProtocol {
                 return text.firstMatch(of: expression)?.range
             }
             // ICU can compile lookbehind and search the range with context from the receiver.
-            let matches = expressionMatches(wanted, in: units, range: range, mask, first: true)
+            var end = range.upperBound
+            if !range.isEmpty, end < units.count, isHighSurrogate(UInt32(units[end - 1])),
+               isLowSurrogate(UInt32(units[end])) {
+                end += 1
+            }
+            let matches = expressionMatches(wanted, in: units, range: range.lowerBound..<end, mask, first: true)
             guard let match = matches.first, let bounds = match[0] else { return nil }
             return nashiIndexes(bounds)
         }

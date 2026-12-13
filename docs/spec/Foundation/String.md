@@ -300,12 +300,12 @@ Lossy `data(using:allowLossyConversion:)` after a successful composition
   `data_lossy_composed_then_sheva_isoLatin1`,
   `data_lossy_composed_then_sheva_windows1252` and
   `data_lossy_composed_then_sheva_macRoman`.
-- When a Latin combining mark (circumflex U+0302) follows the overline or sheva,
-  its effect on the bytes is open: it may be dropped, take a question mark of its
-  own, or make the result `nil`. Ask with the four receiver forms in
+- When circumflex U+0302 follows the overline or sheva, the same bytes are
+  recorded for both sequences and all four receiver forms in
   `data_lossy_composed_outside_latin_isoLatin1`,
   `data_lossy_composed_outside_latin_windows1252` and
-  `data_lossy_composed_outside_latin_macRoman`.
+  `data_lossy_composed_outside_latin_macRoman`. The two marks after the
+  composed letter contribute one question mark together.
 
 `range(of:options:range:locale:)` with `regularExpression` on a slice
 - The precomposed pattern matches the decomposed text at base-relative UTF-16
@@ -382,10 +382,12 @@ split the text
   reads at or past the upper bound, where the lower bound splits a grapheme, with nil
   and `en_US` locales, on a nonzero-origin slice that holds the whole prefix and on
   one that starts after its first character:
-  `range_regex_lookbehind_multiunit_lookahead`. The positive and negative pairs give
-  opposite results according to whether the assertions see text outside the search
-  range and outside the slice. The fixed-width and variable-length forms show
-  whether patterns that Swift Regex accepts and rejects see the same context.
+  `range_regex_lookbehind_multiunit_lookahead`. In both locales, the
+  positive-lookahead searches give nil. The negative-lookahead searches
+  match at base-relative UTF-16 offsets 4..<5 with the two-unit prefix
+  and 5..<6 with the three-unit prefix, provided the slice includes the
+  leading hyphen. All searches on the slice that omits the hyphen give
+  nil. The fixed-width and variable-length forms record identical results.
 - Anchored, case-insensitive dot and character classes (`[a-z]`, a negated class, a class of
   precomposed letters and `\w`) with nil, `en_US` and `tr_TR` locales on a nonzero-origin
   slice, with no lookaround, in ranges that start on a base letter and end inside its
@@ -504,6 +506,8 @@ split the text
   matches 3..<4 in every range. With `$` it matches only before the first pair,
   and with the Deseret lookahead it matches in each of the later ranges.
   Anchoring preserves the Basic Latin results and removes the Deseret matches.
+  The target extends the ICU search region to the scalar boundary at such an
+  upper bound.
 - Unanchored, case-insensitive search for a literal spelled canonically differently from the
   text, combined with `\b` or `\B`, with nil, `en_US` and `tr_TR` locales on a
   nonzero-origin slice, in ranges that start on the base letter or on the first or second
@@ -1143,6 +1147,10 @@ regex search change in `ef6c616fd`, the same command exited 0 and reported
 With the later regex bounds and set-intersection goldens, the same command
 exited 0 and reported **956/956 PASS** on the Nashi target.
 
+With the Swiss French symbols, split-surrogate range changes, and later
+public combination goldens, `make conform FILTER=Foundation/String` exited 0
+and reported **1002/1002 PASS** on the Nashi target.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
@@ -1603,19 +1611,17 @@ Oracle results for the target:
   (`format_locale_flags_mixed`). See E8 for `%@` with an `NSNumber`.
   For `fr_CH` and `de_CH`, `%ld|%ld` groups both signs with U+2019
   (`format_locale_integer_grouping_swiss`). Nashi takes separators from
-  `Locale`. On Linux, `Locale` provides U+202F and a comma for `fr_CH`,
-  differing from the simulator formatting in X4 and Y7. Compare the
-  simulator's two `Locale` separator properties with formatting
-  `%ld|%.1f` for 12345 and 12345.5 in `fr_CH`, `de_CH`, `it_CH`
-  and their alternate numbering systems. The probes
+  `Locale`. The toolchain's ICU data supplies U+202F and a comma for default
+  `fr_CH`. The target uses the simulator's separators for Swiss French with
+  Latin numbering. The probes
   `format_locale_swiss_separators_french`, `format_locale_swiss_separators_german`
   and `format_locale_swiss_separators_italian` record both properties and the
   formatted text for each language's default, `arab` and `arabext` numbering.
   In all three locales both properties match the separators in the formatted
   text. Default numbering uses U+2019 and a period. Both alternate numbering
   systems use U+066C for grouping and U+066B for the radix, with their
-  respective digits. The French Swiss discrepancy described above is also
-  present in the separator properties.
+  respective digits. Formatting reads the same symbols as the separator
+  properties.
 - X5. Nashi follows `__extendLocationBackward` in Core Foundation's `CFString.c`
   to include the preceding character and back up over marks and punctuation.
   It applies `__CompareSpecials` with `literal`. The probes record the resulting
@@ -1803,6 +1809,14 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   base-relative UTF-16 offsets 2..<4, for both the inverted set of `b`
   and the set containing the pair's scalar. Nashi includes the preceding
   high surrogate for such a lower bound before searching through `NSString`.
+  If the pair ends at a grapheme boundary and the upper bound lands between
+  scalars of a later grapheme, Nashi tests the split initial unit separately.
+  A match there maps to the whole scalar's range
+  (`rangeOfCharacter_surrogate_start_base_end` and
+  `rangeOfCharacter_surrogate_receiver_in_pair_unanchored`). When the range ends
+  just after the pair and before its combining marks, the whole pair is still
+  selectable in a backwards anchored search
+  (`rangeOfCharacter_surrogate_start_grapheme_end`).
   The swift-foundation framework path slices first and searches the
   Unicode scalar view (`StringProtocol+Essentials.swift`, `String+Comparison.swift`).
 - Y9. In `data_ascii_lossy_receivers`, concrete `String` gives
@@ -1875,6 +1889,25 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   surrogates (`init_data_non_lossy_ascii_lone_surrogate`). The recorded raw
   controls are preserved and both samples containing high bytes give nil
   (`init_data_non_lossy_ascii_raw_bytes`).
+
+### Not probed
+
+- Check decomposed é followed by U+1D185 and U+0302 in ISO Latin 1,
+  Windows-1252 and Mac Roman. Record strict and lossy bytes for concrete
+  and sliced receivers. The target's fallback substitutes per unencodable UTF-16 unit
+  and consumes the Latin combining run in the same step as its preceding unit.
+- For `rangeOfCharacter(from:options:range:)`, start at the trailing surrogate
+  of 😀 and end before the ZWJ in the following 👩‍🔬 grapheme. Check the set
+  containing 😀 and its inverse with forward and backward anchoring as well
+  as unanchored search. The target applies the same split-bound rule as Y8.
+- For `range(of:options:range:locale:)`, check a case-insensitive ICU set
+  intersection with a supplementary-scalar lookahead and an upper bound
+  between surrogates with explicit `en_US` and `tr_TR`. The target extends
+  the ICU region to the scalar boundary as it does with nil locale.
+- For explicit Latin numbering in Swiss French, compare the separator
+  properties and signed, unsigned and scientific format fields under
+  `fr-CH-u-nu-latn` and `fr-FR-u-rg-chzzzz`. The target applies the Swiss
+  French rule to the language component's region.
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
