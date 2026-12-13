@@ -19,6 +19,9 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
+- **`harness/long-run-codex` is stuck under ADR-0146.** Keep the item out of landing. The focused `AgentLongRunTest.test_codex_session_runs_survive_tool_cleanup` reported six failures. The stand-in's cleanup killed the worker in the wait, early-answer, and deadline cases under both sandbox settings. The next call printed `state=exited` and `exit=killed` in all six cases.
+- The earlier managed Codex trial with the sandbox off printed `start=ok`, then `state=exited` and `exit=killed` in a separate call. With the sandbox on, `codex sandbox` exited 1 before launching the command and printed `app-server socket directory must be a user-owned directory with mode 0700`. The worker hook refused a fresh direct preflight, and automatic approval review rejected unrestricted execution.
+- Prior trials used `setsid`, a subreaper, a PTY, and an inherited worker lock. The systemd user scope had no available user manager. Explicit workspace-write and network settings, a private runtime directory, and disabling daemon autostart reproduced the socket error. Legacy Landlock refused filesystem-restricted execution because socket isolation requires bubblewrap.
 
 - **Objective-C block literal storage still needs simulator observations.** The public N9 probes confirm that `__NSStackBlock__` and `__NSGlobalBlock__` are registered directly under `NSBlock`. The remaining coverage gap is the dynamic class and chain of an uncopied capturing Objective-C literal and a file-scope Objective-C literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
