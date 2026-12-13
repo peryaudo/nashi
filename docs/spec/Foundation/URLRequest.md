@@ -414,6 +414,13 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ### Not probed
 
+- U39 covers a set after one append. U41–U44 cover the spelling after further
+  appends. To distinguish whether a later set reuses the most recent spelling
+  or supplies its own, set `X-Key` to `a`, append `b` as `x-key` and `c` as
+  `X-KEY`, then set `x-Key` to `d`. Record the public dictionary, the outer
+  archive dictionary and the decoded header payload in both coding modes. The
+  target uses the final set's spelling once the earlier appends no longer
+  preserve the original set's spelling.
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator
   bytes reach a source file only through a golden, and a probe recording them
