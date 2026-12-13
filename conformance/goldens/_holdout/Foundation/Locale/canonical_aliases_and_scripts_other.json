@@ -1,0 +1,148 @@
+{
+  "probe": "Foundation/Locale/canonical_aliases_and_scripts_other",
+  "records": [
+    {
+      "key": "c:in",
+      "kind": "value",
+      "value": "id"
+    },
+    {
+      "key": "l:in",
+      "kind": "value",
+      "value": "id"
+    },
+    {
+      "key": "c:in_ID",
+      "kind": "value",
+      "value": "id_ID"
+    },
+    {
+      "key": "l:in_ID",
+      "kind": "value",
+      "value": "id-ID"
+    },
+    {
+      "key": "c:ji_US",
+      "kind": "value",
+      "value": "yi_US"
+    },
+    {
+      "key": "l:ji_US",
+      "kind": "value",
+      "value": "yi-US"
+    },
+    {
+      "key": "c:he_IL",
+      "kind": "value",
+      "value": "he_IL"
+    },
+    {
+      "key": "l:he_IL",
+      "kind": "value",
+      "value": "he-IL"
+    },
+    {
+      "key": "c:nb_NO",
+      "kind": "value",
+      "value": "nb_NO"
+    },
+    {
+      "key": "l:nb_NO",
+      "kind": "value",
+      "value": "nb-NO"
+    },
+    {
+      "key": "c:tl_PH",
+      "kind": "value",
+      "value": "fil_PH"
+    },
+    {
+      "key": "l:tl_PH",
+      "kind": "value",
+      "value": "fil-PH"
+    },
+    {
+      "key": "c:zh_Hans_CN",
+      "kind": "value",
+      "value": "zh_CN"
+    },
+    {
+      "key": "l:zh_Hans_CN",
+      "kind": "value",
+      "value": "zh-Hans-CN"
+    },
+    {
+      "key": "c:ru_Cyrl_RU",
+      "kind": "value",
+      "value": "ru_RU"
+    },
+    {
+      "key": "l:ru_Cyrl_RU",
+      "kind": "value",
+      "value": "ru-RU"
+    },
+    {
+      "key": "c:ja_Jpan_JP",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "l:ja_Jpan_JP",
+      "kind": "value",
+      "value": "ja-JP"
+    },
+    {
+      "key": "c:sr_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn_RS"
+    },
+    {
+      "key": "l:sr_Latn_RS",
+      "kind": "value",
+      "value": "sr-Latn-RS"
+    },
+    {
+      "key": "c:de_Latn_DE",
+      "kind": "value",
+      "value": "de_DE"
+    },
+    {
+      "key": "l:de_Latn_DE",
+      "kind": "value",
+      "value": "de-DE"
+    },
+    {
+      "key": "c:uz_Arab_AF",
+      "kind": "value",
+      "value": "uz-Arab_AF"
+    },
+    {
+      "key": "l:uz_Arab_AF",
+      "kind": "value",
+      "value": "uz-Arab-AF"
+    },
+    {
+      "key": "k:ja/Jpan/JP",
+      "kind": "value",
+      "value": "ja_JP"
+    },
+    {
+      "key": "k:sr/Latn/RS",
+      "kind": "value",
+      "value": "sr-Latn_RS"
+    },
+    {
+      "key": "k:in/-/ID",
+      "kind": "value",
+      "value": "id_ID"
+    },
+    {
+      "key": "k:ru/Cyrl/RU",
+      "kind": "value",
+      "value": "ru_RU"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33c6aff691637538ba4d11d7a6bdb77a4610283bb8be5c878b9968d2722fc89e"
+}

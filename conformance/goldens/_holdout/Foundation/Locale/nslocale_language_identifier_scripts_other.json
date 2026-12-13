@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/Locale/nslocale_language_identifier_scripts_other",
+  "records": [
+    {
+      "key": "i:sr_Cyrl_RS",
+      "kind": "value",
+      "value": ["sr-RS", "sr", "nil", "RS"]
+    },
+    {
+      "key": "i:pa_Arab_PK",
+      "kind": "value",
+      "value": ["pa-Arab-PK", "pa", "Arab", "PK"]
+    },
+    {
+      "key": "i:az_Cyrl_AZ",
+      "kind": "value",
+      "value": ["az-Cyrl-AZ", "az", "Cyrl", "AZ"]
+    },
+    {
+      "key": "i:zh_Hans_SG",
+      "kind": "value",
+      "value": ["zh-SG", "zh", "nil", "SG"]
+    },
+    {
+      "key": "i:ja_Jpan_JP",
+      "kind": "value",
+      "value": ["ja-JP", "ja", "nil", "JP"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf326a50bcdda151ed2bb064d0f3ae25f31fd39505b1a3c7c58d2a98d8ee6f9"
+}

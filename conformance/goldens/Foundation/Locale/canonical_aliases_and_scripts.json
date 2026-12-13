@@ -1,0 +1,98 @@
+{
+  "probe": "Foundation/Locale/canonical_aliases_and_scripts",
+  "records": [
+    {
+      "key": "c:no",
+      "kind": "value",
+      "value": "nb"
+    },
+    {
+      "key": "l:no",
+      "kind": "value",
+      "value": "nb"
+    },
+    {
+      "key": "c:no_SE",
+      "kind": "value",
+      "value": "nb_SE"
+    },
+    {
+      "key": "l:no_SE",
+      "kind": "value",
+      "value": "nb-SE"
+    },
+    {
+      "key": "c:iw_US",
+      "kind": "value",
+      "value": "he_US"
+    },
+    {
+      "key": "l:iw_US",
+      "kind": "value",
+      "value": "he-US"
+    },
+    {
+      "key": "c:en_Latn_GB",
+      "kind": "value",
+      "value": "en_GB"
+    },
+    {
+      "key": "l:en_Latn_GB",
+      "kind": "value",
+      "value": "en-GB"
+    },
+    {
+      "key": "c:sr_Cyrl_RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "l:sr_Cyrl_RS",
+      "kind": "value",
+      "value": "sr-RS"
+    },
+    {
+      "key": "c:iw",
+      "kind": "value",
+      "value": "he"
+    },
+    {
+      "key": "l:iw",
+      "kind": "value",
+      "value": "he"
+    },
+    {
+      "key": "c:no_NO_NY",
+      "kind": "value",
+      "value": "nb_NO_NY"
+    },
+    {
+      "key": "l:no_NO_NY",
+      "kind": "value",
+      "value": "nb-NO"
+    },
+    {
+      "key": "k:en/Latn/GB",
+      "kind": "value",
+      "value": "en_GB"
+    },
+    {
+      "key": "k:sr/Cyrl/RS",
+      "kind": "value",
+      "value": "sr_RS"
+    },
+    {
+      "key": "k:iw/-/US",
+      "kind": "value",
+      "value": "he_US"
+    },
+    {
+      "key": "k:no/-/SE",
+      "kind": "value",
+      "value": "nb_SE"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de67f8f3720b37bdb73264ef5fafc536012139794a5daae2c3bf18e4f56356ba"
+}
