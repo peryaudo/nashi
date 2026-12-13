@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/mutableCopy_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "POST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1da0f70de1fb6aff2ff4d5959ea134a349be32abd90bd482bf3a777c0f691cbe"
+}

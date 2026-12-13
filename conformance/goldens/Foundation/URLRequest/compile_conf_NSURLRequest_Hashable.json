@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_NSURLRequest_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fd3e233ab262db4dcc5df67096398ce543346d05e65ce450a14465a66a6872f"
+}

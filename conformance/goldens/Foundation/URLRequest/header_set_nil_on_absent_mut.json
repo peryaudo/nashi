@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_set_nil_on_absent_mut",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "fields_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a66590cc78770aba1017d96ef70849cebd39a64d55e740cceae933b1651ca8a"
+}

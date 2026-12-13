@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_networkServiceType_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e31ebe29142153abd1747f55b93fa09d99eda02639b989d2361d1ced3e67a0"
+}

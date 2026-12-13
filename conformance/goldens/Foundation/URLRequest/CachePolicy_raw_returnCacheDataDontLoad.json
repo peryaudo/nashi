@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_raw_returnCacheDataDontLoad",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02a83bcdd2f3ea5364565c5f7c255cf64467a4f702024010060beff1aa2c611a"
+}

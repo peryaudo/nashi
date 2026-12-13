@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_fraction_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cf8aa7e461b5c3b29524a6589ea95c8c574b4b1f4db967218b8b2efe9e13a06"
+}

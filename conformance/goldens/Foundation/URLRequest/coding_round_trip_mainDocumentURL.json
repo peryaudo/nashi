@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_mainDocumentURL",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "main",
+      "kind": "value",
+      "value": "https://example.com/main"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa3364cd014c6e6fbea897f9939e37df5463298064ffb8aba8c4f2ea288b7521"
+}

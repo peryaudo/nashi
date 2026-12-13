@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/partition_set_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "part"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec5e2b43b3e50caa3d2756102da4d31b337c50bf20c1931d4083ca32bea5adb5"
+}

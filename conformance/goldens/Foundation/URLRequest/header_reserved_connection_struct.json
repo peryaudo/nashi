@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_connection_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "close"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0dbe57979fb56459d69e420af97c0ff5bc768b101ad16af7113ff1adf142f0a"
+}

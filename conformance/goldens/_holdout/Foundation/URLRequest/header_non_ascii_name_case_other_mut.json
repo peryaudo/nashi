@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_non_ascii_name_case_other_mut",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16010460dc094f7cf921b58a3de6361ebbf4727cc8b0ef2f8f278a445da78eeb"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/URLRequest/coding_default_round_trip",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d06d3be0452a02856514d5165ec5c7ee0a842c98fc9700a834345ecf26e5c7d"
+}

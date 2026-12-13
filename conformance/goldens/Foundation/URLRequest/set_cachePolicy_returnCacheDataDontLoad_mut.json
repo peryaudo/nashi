@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_cachePolicy_returnCacheDataDontLoad_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53d86779dfd4f393f4580a1fbc13eeb8abffa855c6e45d15d0b00e75cfb0646c"
+}

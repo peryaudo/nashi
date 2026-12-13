@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_allowsExpensiveNetworkAccess",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c76095ad9cb06495f8fc72b05f70d5962d2ebf3c4ba9bf1980c6474788440f08"
+}

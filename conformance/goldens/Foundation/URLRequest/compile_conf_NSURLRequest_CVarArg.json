@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_NSURLRequest_CVarArg",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25bcf545f0d8912e432e70e3cabfbb56609e7868841b0eb7b0aa3dc418b21e01"
+}

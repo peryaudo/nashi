@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bridge_anyhashable_equal",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c85aef5eabbaeae2fdc99277f35bed6549492a9038dc0e010a0c239fde9fe966"
+}

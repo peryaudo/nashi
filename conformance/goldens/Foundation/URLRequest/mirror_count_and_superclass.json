@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/mirror_count_and_superclass",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 11
+    },
+    {
+      "key": "has_super",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84aab70ccd81bb7fbe0ad358aeca97f05bd71e33d69633aded84cf2df3472809"
+}

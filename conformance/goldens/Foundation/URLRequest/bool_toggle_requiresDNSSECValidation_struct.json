@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_requiresDNSSECValidation_struct",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "730380329bba7bbc9116aa3bce558fb4faebe7de7563ffba8c9fc0aa3615f9e1"
+}

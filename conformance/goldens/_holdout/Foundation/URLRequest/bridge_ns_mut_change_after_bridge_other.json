@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bridge_ns_mut_change_after_bridge_other",
+  "records": [
+    {
+      "key": "struct",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b8cf78554a6cf3e9acc3f886e74f8cc5cf20324cbcf0ee053fbe3ff28d1cf84"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_struct_to_ns_keeps_values",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43986c3d897add63b92c2feda50ca385231f1b153f111cf55251291c1909145c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_cachePolicy_ns",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_protocol_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "584aa38aaf0c5d356323efd8ca05c747414267cef806682f9948404a2539d8b2"
+}

@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/URLRequest/header_set_nil_removes_other_struct",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-2": "2"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4037049dbb7268b99690b40978bcc738f68fe9c9b038f05593dbdb70f49f0e70"
+}

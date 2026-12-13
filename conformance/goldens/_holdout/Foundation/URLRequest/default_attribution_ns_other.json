@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_attribution_ns_other",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_developer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dec66b0a2085f9b937913802a984f93d2a07bd64fe44fc2d202628525e6905c8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSURLRequest_mutableCopy_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cffbf77f3ecc478b98566e72b6978895de1be62ee0e028d32d67120fbde73a32"
+}

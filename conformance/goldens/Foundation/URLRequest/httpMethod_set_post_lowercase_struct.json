@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_post_lowercase_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "POST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73735f57e1c0154c8183611d5d9050badadfa607b9152bacf9063048d57f9e3d"
+}

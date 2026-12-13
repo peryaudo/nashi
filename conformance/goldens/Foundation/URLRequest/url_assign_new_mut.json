@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/url_assign_new_mut",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "ftp://example.org/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f201a0edc62d3016c90c9be12e859d03dcfa3766fda8ae48852b1e54625fd1c3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_struct_change_after_bridge_other",
+  "records": [
+    {
+      "key": "bridged",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "struct",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfcf9bfb5eeda18b570869fdca6d0ac4cde57836e5eeaf070d06967db073683a"
+}

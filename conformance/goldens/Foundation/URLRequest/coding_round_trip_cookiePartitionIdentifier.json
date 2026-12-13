@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_cookiePartitionIdentifier",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "part"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9bc47a1e4fa5fecd39da9cdf9fad80ee7d0680addd400a23fda2b3aab2a094b"
+}

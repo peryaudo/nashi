@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_assumesHTTP3Capable",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c40f864c2682e3e96ed23842ecc53cb3e21725efe0361cae22ffb327a2a06e4b"
+}

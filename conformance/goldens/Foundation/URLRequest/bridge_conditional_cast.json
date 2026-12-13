@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/bridge_conditional_cast",
+  "records": [
+    {
+      "key": "as_struct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mut_as_struct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "struct_as_ns",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa86e3eb7e00506493eb7466bb0ff504c94a895d3ebd73334e4ced7139b832c8"
+}

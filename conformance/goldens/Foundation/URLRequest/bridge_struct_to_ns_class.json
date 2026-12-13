@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_struct_to_ns_class",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "NSMutableURLRequest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bf399f68cd961b6e58b32854064063d4e8d74e612eddca7506886403e2b946"
+}

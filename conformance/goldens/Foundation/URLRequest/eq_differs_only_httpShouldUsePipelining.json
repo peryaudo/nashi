@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/eq_differs_only_httpShouldUsePipelining",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ns_isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7889507e47e7334853ff30866c5fb27fc1e1109f40a0bd42db04d86d90b2d912"
+}

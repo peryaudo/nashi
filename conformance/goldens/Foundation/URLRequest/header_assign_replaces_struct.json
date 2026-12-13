@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_replaces_struct",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "z",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03665b9e04091d03fa9f59c304264df79d052e978b7b4625ace0217d4ed08540"
+}

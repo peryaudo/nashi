@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_empty_body",
+  "records": [
+    {
+      "key": "body_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d085c9cc61aa608d649218aef422d8b58464576c94f9947a57d174104b1746c"
+}

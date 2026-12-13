@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/subclass_super_init_designated",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55c51aedc0b0568ba4d0c299ac5c3a0f07e97816126894da374a2a895ac6fda3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_url_host_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a40a48c6d160a649e03f272c09a3a1abfc1a9edf6fa401abdb61f9ed5ab3c9b4"
+}

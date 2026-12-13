@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_root_is_string_other",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd69a12389d8e216557a48a9dc192f1a0b8c6433702a3622d1b7ae86a04d241"
+}

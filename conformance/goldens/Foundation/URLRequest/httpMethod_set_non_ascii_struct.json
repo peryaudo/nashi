@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_non_ascii_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GÉT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81313bb12ed560a21403abfbcab81cf7d4ca378c4adaa1f1e2cf7586c5953451"
+}

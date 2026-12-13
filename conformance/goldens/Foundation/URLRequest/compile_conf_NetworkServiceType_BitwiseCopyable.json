@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_NetworkServiceType_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd04ae830187a22fa936bcbdfcacfda548a07e85527432fdc52489c50ab8ef54"
+}

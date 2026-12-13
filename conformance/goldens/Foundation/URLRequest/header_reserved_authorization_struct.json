@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_authorization_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Basic abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5bebf4fe1468f13bc167f4af8618884f4f347809cf692ee91303d896823c1b3"
+}

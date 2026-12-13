@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_single_then_read_case_struct",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["X-Only"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac967c336e47a837afa23a1756099015a5fb01fc681375d68c9e32f50f7206cb"
+}

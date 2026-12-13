@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_struct_relative_url",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://example.com/d/x/y"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "340bfcc6fb2829a64e1b879205b4ef54a03a3f77058bfd47b713c5f3740f7529"
+}

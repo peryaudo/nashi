@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_host_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "h.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7195fb0887d67c4b7c310e4e0639910057ca6fbd40ed1370d65064cea0abc724"
+}

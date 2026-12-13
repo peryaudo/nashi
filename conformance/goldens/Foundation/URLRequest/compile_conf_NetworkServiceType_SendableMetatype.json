@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_NetworkServiceType_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e4c177b0ab84bcc26dc2b03cc64559de9753f0a05c0e56adb2eeeaee555c879"
+}

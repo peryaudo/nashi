@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_allowsPersistentDNS_other_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22a50f6cb29674875d7b55464380235e7864ec9718761e395baa6e3b49e4fcd1"
+}

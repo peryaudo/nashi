@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_set_replaces_other_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "two"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e063d1398f1fd039652125903d17481b467767be1e508fdcf8995d4cd38e4d"
+}

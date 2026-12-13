@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NetworkServiceType_voip",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad933c952edb495cbc2f9dcf6988a6185eb4fe3f5b09e64e113c3664793d60e7"
+}

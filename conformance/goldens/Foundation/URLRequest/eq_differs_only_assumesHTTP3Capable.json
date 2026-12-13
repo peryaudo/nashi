@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/eq_differs_only_assumesHTTP3Capable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ns_isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2952ccfc07922fc0b11caeb740d64ce5dec6174ff6a4aaeab39cea18c6b0c6b9"
+}

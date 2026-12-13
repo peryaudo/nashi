@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_timeout",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 17.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d7a1d30762c04cee83cf6f0179172ffe23847ac5423eddaff82e86e29c30c2"
+}

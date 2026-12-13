@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSMutableURLRequest_allHTTPHeaderFields",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7689d1640d509c8185528c3ace37df9cc16ca8ab4ea94192daf67d45f9b43ae"
+}

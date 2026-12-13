@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/coding_decoded_class_of_immutable",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d6ca6a6d7d34f75217435d5a8ea580a14c5be2fd59e5561a4501f420f929cc"
+}

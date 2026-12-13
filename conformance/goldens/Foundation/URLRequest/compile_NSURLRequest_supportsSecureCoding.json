@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSURLRequest_supportsSecureCoding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e042760c53dc299087c44a62322e38c9c75283eee4f18370f3f9bb6a80d15e"
+}

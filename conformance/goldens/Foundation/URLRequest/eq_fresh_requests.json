@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_fresh_requests",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1792f14d2d5010bc2be24c6ad9f6414e4580117d8e4db774be568d4025cbd9"
+}

@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_content_length_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "Content-Length": "123"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "583642224bb744a0fa533baf07fc5ef59d0e2686ca77f042421cb9dac58bbff0"
+}

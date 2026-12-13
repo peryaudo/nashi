@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/eq_differs_only_url",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ns_isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c56b76d9e1ba0cf4c825476dcc35ed571b4b486058139b69e05cf2743e7c5d5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_relative_url",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "https://example.com/dir/a/b?x=1"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "052d0764bff57d1c1afa222b5f8188542d754c4ac728c54c2710b8c532f8eecb"
+}

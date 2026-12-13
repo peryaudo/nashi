@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_tiny_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1e-09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "012cac4b2231e55bdb9fc52e2f70dc8846a965a3b0ee4cb2044deb6a06c37fd7"
+}

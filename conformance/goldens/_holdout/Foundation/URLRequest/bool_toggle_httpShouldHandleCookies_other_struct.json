@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_httpShouldHandleCookies_other_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9801f000d96d499cdef9371bab86d6a00a73c6effbe54c25a0bd0e5822ee014a"
+}

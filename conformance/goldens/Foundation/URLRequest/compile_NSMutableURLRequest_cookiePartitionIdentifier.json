@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSMutableURLRequest_cookiePartitionIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2427994f34392427ea7bfddee99dd7a5f47627955e24eb1d354dad6962b74940"
+}

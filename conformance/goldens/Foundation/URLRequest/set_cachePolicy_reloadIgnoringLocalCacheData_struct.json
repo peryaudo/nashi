@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_cachePolicy_reloadIgnoringLocalCacheData_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976686285cf57ad68b4d1af9886e3c7e93770c73b2229d1b002be5699c50916f"
+}

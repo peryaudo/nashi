@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NetworkServiceType_video",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4988e1e0ecbf6a4237ebf67daed2ca80a7890270ac2132af47e6ed81cb150334"
+}

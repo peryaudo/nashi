@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_body",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f805e1226237036e54ff45a6967ae2c75e00a85b091a533e9578908c93596b4"
+}

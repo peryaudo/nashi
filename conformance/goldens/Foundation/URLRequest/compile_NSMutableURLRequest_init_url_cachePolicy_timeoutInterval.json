@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSMutableURLRequest_init_url_cachePolicy_timeoutInterval",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cbd681f8bc036a8d96cec608a38f3a502b8f23ca153ec098a8fd79ba81fb7ef"
+}

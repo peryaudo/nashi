@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_url_ns",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c38ded0e6822819e14b850f20717cfee7cfd472bd070c1550066a76700d4484"
+}

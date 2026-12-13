@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/init_mut_explicit",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1c538adb364ced229b56836d28fb9cebc4fe9f9d734a4623700bf8131e32756c"
+}

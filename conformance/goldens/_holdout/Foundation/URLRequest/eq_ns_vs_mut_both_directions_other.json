@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_ns_vs_mut_both_directions_other",
+  "records": [
+    {
+      "key": "ns_isEqual_mut",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mut_isEqual_ns",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84b4c55d19f22fd70fd92290e14aeaeb4b31b6fe51815fc27c423f9e98fa5a62"
+}

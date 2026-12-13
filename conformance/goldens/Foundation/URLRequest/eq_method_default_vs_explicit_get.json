@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/eq_method_default_vs_explicit_get",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "408a381535ca76f6dd3cbc3eb4dc7449d8afcb27d94844a52bfa584790ce7313"
+}

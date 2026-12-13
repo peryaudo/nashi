@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_httpShouldUsePipelining_struct",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56661fa7d5ba0debc2a960224d7de96442480303d18da10ac1eeb0eb3b1ca534"
+}

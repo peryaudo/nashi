@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_set_then_add_key_spelling_mut",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["x-key"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a,b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5f47462d64c4c87b99637b0116c30023a7feb76f7df714093eddfa210fbbd0"
+}

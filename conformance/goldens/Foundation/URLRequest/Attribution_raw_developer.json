@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/Attribution_raw_developer",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "202d4668b79be1c89356f5823756d381722e300e4da6c95836e45e3ab662e567"
+}

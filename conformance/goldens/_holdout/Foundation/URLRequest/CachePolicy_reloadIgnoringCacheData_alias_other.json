@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_reloadIgnoringCacheData_alias_other",
+  "records": [
+    {
+      "key": "same_raw",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf58af1c36c610921e2e1c2f88ff90d56fd2ac320cf50f3f06c6967d03de551"
+}

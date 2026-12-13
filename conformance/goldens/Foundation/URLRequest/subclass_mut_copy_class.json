@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/subclass_mut_copy_class",
+  "records": [
+    {
+      "key": "copy_is_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "copy_is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy_is_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableCopy_is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8b37dbe155dd106c1dde7f0a36abad871f6442519447c8eb5c7e80046b6f00b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/mirror_labels_other",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["url", "cachePolicy", "timeoutInterval", "mainDocumentURL", "networkServiceType", "allowsCellularAccess", "httpMethod", "allHTTPHeaderFields", "httpBody", "httpBodyStream", "httpShouldHandleCookies"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b3ba8fc8fd6933bd64532b4d81c58c3efdbc356dedf93fe196425c78dbe370"
+}

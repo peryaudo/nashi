@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_URLRequest_httpShouldUsePipelining",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff8c7f0ae4671c690760aab75b7a87b0e2f0eb1ce1ef18262918f14f43756d7d"
+}

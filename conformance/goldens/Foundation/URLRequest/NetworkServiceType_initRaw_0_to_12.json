@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_initRaw_0_to_12",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08eb07a57a8e2edc7f12d2428912fd51802f238f1d58b2b571017c54de3ffb09"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_URLRequest_allowsConstrainedNetworkAccess",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5022d0727c13ce3faebf142b49663e2a556f600f68af1c442dbd5aab51d5897"
+}

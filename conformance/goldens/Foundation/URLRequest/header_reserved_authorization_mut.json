@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_authorization_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Basic abc"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef03c9a45b45b295ed81ba2951601aec0870a29705d3ff562e1ef398f6192732"
+}

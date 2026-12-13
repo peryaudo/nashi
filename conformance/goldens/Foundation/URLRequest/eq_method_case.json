@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/eq_method_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee5a1edb95fd66522dfca9e4968e96e64e52823cff3a06b75e5e8b51df2b521"
+}

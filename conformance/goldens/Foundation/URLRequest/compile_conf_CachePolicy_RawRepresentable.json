@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_CachePolicy_RawRepresentable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0541b813a4e8df5b9c064e6f010113f9a61c96a4393a492d3512784f4ba92782"
+}

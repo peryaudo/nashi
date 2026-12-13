@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_empty_value_other_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e55400a3b871d0bcac49f416c4b2c37922845f6625d6737b0b4b20d51c61cb5"
+}

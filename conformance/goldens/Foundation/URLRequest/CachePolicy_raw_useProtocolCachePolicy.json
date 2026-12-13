@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_raw_useProtocolCachePolicy",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a5ad5d79510183189575b0e86d788360f2646d98567457f000a1999ee2a2745"
+}

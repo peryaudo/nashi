@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_connection_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "close"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43bed10d0beef0acdb893585263f9c5bc0b88a1170edb05c375797457faa7278"
+}

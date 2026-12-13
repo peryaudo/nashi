@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mirror_display_style",
+  "records": [
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4c0c90f2a42d15fc0d1e6a03a9d13c48059522f9c5b7cf9651dbfc7b195f63a"
+}

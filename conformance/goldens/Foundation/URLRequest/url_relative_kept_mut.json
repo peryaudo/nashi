@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/url_relative_kept_mut",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "https://example.com/dir/a/b?x=1"
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "https://example.com/dir/a/b?x=1"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef1cc425da38acd6720b415298122476ce6e45751013094531cb6718edf78db2"
+}

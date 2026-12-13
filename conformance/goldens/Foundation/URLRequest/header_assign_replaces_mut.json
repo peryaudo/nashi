@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_replaces_mut",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "z",
+      "kind": "value",
+      "value": "z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e4b2531097f090d4e3f893ed6b4e8c9b82d9611dacf7e4aee7964da14db9c72"
+}

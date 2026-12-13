@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_add_twice_key_spelling_struct",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["Content-Type"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a,b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c8b3acb2bd887872452272add1ea55fe7ddcc9d0045b6cd6b11629dc58d046"
+}

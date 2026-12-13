@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/url_relative_kept_ns",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "https://example.com/dir/a/b?x=1"
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b96302acc4ae8e3b24c7ed31e0241c91ceffeac2d05ba8560ac9bf527b1c1448"
+}

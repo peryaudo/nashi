@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/mutableCopy_mut_class",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "353b91fdf9a7baadb4dec24e9cbc61172ea4dec52afa723cf7833f49985cae41"
+}

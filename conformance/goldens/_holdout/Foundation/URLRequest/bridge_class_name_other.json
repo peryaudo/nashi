@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_class_name_other",
+  "records": [
+    {
+      "key": "is_ns",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "immutable_class_name_has_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383443f7d26e7d32010fb78f9b19c1e51d72657ae7d6547e4406e4456711dd3b"
+}

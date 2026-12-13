@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_struct_nil_from_default",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "355d022c21e166ff31ee7df098d2cec8745a1bef9a00116b32f737cb5c52c5b4"
+}

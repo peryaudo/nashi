@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_responsiveAV",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8634b0b27a0cea133b856e8fe5f55b8dedab9ad56a3a795b111421ab3e00bff2"
+}

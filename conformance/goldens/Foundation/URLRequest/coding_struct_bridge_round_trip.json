@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_struct_bridge_round_trip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ce4042a749e61626733f3511a157735e637b75141d823d79030267c82c356c"
+}

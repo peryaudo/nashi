@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSURLRequest_assumesHTTP3Capable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e7663bbe9b6dacd0a6ee54c2d93ab6556611f5564a0636cc58328e6d69963f"
+}

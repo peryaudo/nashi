@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/url_relative_kept_other_struct",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "http://example.org/z#f"
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "http://example.org/z#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ebc1de79760b2c67743d2a016dae47d0869f4eaf5f2a1157fdb98fc444ec34e"
+}

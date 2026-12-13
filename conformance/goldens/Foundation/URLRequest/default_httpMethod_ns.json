@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_httpMethod_ns",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f2817b60fb0e88bdfa693e7c47d45d6d695ae4ac15bd523b3a1b82ae7439b6e"
+}

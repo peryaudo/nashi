@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_add_three_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a,b,c"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d98dc6beaffd6cd9b561a44b72862f424a79648006a16e224c137206503edf2"
+}

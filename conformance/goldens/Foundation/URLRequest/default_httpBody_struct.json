@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_httpBody_struct",
+  "records": [
+    {
+      "key": "body_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb7449d5e44d5c34643454e52de3d2ef0a1e95129fcbda25b7de9425ab5957d"
+}

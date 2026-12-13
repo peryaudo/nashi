@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_reloadIgnoringCacheData_alias",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equals_local",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equals_local_and_remote",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d864410ea6be83fb37b50e386a5d0cfeca09fbbe0c691671b293b35b684bcf0e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/partition_set_empty_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab1d1f6f5d73d3dc70571f69b0088285d573a230934f3f513de647567fc8d6ab"
+}

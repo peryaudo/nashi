@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_allowsUltraConstrainedNetworkAccess_mut",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef2d3842a3b22d9f6cb6cc232d0da9544fccd4b76e65b1971fc7b7ae7a905ed9"
+}

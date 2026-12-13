@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_www_authenticate_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "Basic"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c32d7fe2a5c42f785f74ee2e7dd280b988d49e903b62d8cf9302b188c2df4a8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/Attribution_initRaw_max",
+  "records": [
+    {
+      "key": "max_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "addf44e4b0a1ec6d66bedebede17dd506784aabaa4d19bc63833210f474dc933"
+}

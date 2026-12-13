@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_type_NetworkServiceType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344a2eedaa8e6e8ffddaccaf7a862eae2cbb4cb4a663f915e2ab16ccc56f9b76"
+}

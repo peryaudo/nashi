@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_URLRequest_CustomStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b30bfd4aa48b5666ea258e949e74e6c6ed8436f7121d419279df8a8a22c59f"
+}

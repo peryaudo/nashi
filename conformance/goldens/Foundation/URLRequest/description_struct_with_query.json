@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_struct_with_query",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://example.com/p?a=1#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2010a8508dbb886c2afbe336e8fe9d207c70e487816bfffa8079880f3ae5f6aa"
+}

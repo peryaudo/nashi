@@ -1,0 +1,15 @@
+{
+  "probe": "Foundation/URLRequest/header_set_nil_removes_other_mut",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-2": "2"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f8821be6686e07bdb33b49912e0e7609e4c97f937021653148ebb3a63fab116"
+}

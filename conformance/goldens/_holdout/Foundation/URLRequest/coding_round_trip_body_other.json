@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_body_other",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09a13e153da7ed419842216ec64015445ac604155ca951835fbafc920f41cfcf"
+}

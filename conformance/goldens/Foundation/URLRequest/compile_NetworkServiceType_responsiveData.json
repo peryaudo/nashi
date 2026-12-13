@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NetworkServiceType_responsiveData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7803cb9e65290a7fca30c9fbaefdcd142b77242e96b41a3ce5946985e9dcc1d1"
+}

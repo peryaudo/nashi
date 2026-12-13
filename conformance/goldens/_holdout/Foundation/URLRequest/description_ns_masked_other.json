@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_ns_masked_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSURLRequest: <addr>> { URL: http://example.org/x/y?q=1 }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238f825365737d446d21785d491f40788cf5dfc30157306c286d45f7c69772cd"
+}

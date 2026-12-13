@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_fraction_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd65bc90930a141f44218cae15adccf5ce2206736a2586914e2d4a1b9875f2be"
+}

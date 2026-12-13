@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_value_with_crlf_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0db5cd2f27bf141f3928a3921301009c13696e9e22c0d4e66352eeea991fb156"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_video",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09102437809d27e2927a5e56f24c7725c99388adf984a6fe2c9360e324298262"
+}

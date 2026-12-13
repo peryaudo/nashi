@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_custom_token_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PROPFIND"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bc47b3831db3ac7bb3b90aa62a49d8217b3a107cdbe53040b410356ad49e55a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_nan_struct",
+  "records": [
+    {
+      "key": "is_nan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e792b477036524d7a46c0bcdd8f6eaf8299743895447cd9dd3d82425489292e5"
+}

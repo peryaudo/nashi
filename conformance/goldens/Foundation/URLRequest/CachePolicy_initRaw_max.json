@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_initRaw_max",
+  "records": [
+    {
+      "key": "max_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hundred_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79650780ecc9cdf00288546cef6832441aafce70f1f68b2210f333e8be4d1931"
+}

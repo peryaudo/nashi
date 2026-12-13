@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mirror_labels",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["url", "cachePolicy", "timeoutInterval", "mainDocumentURL", "networkServiceType", "allowsCellularAccess", "httpMethod", "allHTTPHeaderFields", "httpBody", "httpBodyStream", "httpShouldHandleCookies"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cdd4c8d6032023d4986b3490bae1df14c68857d3fe8dbf6735247fb057b5f03"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_host_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "h.example"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50363c60e82c5071d710d7249b659253afb522458a65a0312db9e9256f2032e7"
+}

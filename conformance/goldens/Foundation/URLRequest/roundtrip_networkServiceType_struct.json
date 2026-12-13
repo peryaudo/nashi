@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/roundtrip_networkServiceType_struct",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d3b4c399678133df0744a7bc7d4e302279630904daca4afc4edf780eddc152d"
+}

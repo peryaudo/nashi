@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/subclass_ns_copy_class_other",
+  "records": [
+    {
+      "key": "mutable_class_is_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51130db191c52b667d877d0a68e1d9ca21d7e60e20fce9ba8a3a56f96598a0b0"
+}

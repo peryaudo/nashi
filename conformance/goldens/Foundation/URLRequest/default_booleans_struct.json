@@ -1,0 +1,53 @@
+{
+  "probe": "Foundation/URLRequest/default_booleans_struct",
+  "records": [
+    {
+      "key": "httpShouldHandleCookies",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allowsCellularAccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "httpShouldUsePipelining",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsExpensiveNetworkAccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allowsConstrainedNetworkAccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "allowsUltraConstrainedNetworkAccess",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assumesHTTP3Capable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "requiresDNSSECValidation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsPersistentDNS",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6ef617f5732a0126c7cea54cd325f7df455168f08c1497fd3e5d037c8a89e7"
+}

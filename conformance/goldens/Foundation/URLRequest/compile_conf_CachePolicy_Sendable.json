@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_CachePolicy_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cee7eef6ae53502b3699f28f2a7b95dff8c319f8a3ab6e523e3efdfeb0551514"
+}

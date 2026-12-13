@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_allowsConstrainedNetworkAccess",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "567f43044e3fab3cd23a5f3fdafaf7ab50aef3e5549d71ad827f936ce3376ac4"
+}

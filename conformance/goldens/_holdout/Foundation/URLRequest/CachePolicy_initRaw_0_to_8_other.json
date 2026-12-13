@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/CachePolicy_initRaw_0_to_8_other",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4336f6843e5e19a9feaea9f54315baebf09dbf4adb64cef269c090f8407fbbb"
+}

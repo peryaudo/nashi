@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_value_surrounding_spaces_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "  v  "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2535a26da59eec19914fb767f9507bc6cfefe1030865344720bfa988a1f49e47"
+}

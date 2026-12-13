@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/description_struct_other",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "http://example.org:8080/z"
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "http://example.org:8080/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ac36138be05e8509297875450c5b2cf0f37d52c06579e38decad3205ccef89a"
+}

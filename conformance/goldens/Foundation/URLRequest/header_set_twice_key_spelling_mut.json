@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_set_twice_key_spelling_mut",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["Content-Type"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1baf6d25e06b9ceb587b88591b45d07de0edfb452be90e3b3aea5b71bbb27298"
+}

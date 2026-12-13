@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_allHTTPHeaderFields_struct",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8998b41bfe0fc0e4f1526a2e766ceb24261a2f5788fe937aebce2e248e3968"
+}

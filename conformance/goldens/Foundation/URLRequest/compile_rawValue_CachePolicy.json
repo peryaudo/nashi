@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_rawValue_CachePolicy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82865454c8c044e929558642ccdbbd6b5b3a397404d848994160db2f37c56fcf"
+}

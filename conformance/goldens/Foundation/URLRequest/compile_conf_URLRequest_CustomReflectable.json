@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_URLRequest_CustomReflectable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f09f3a2797cbac2dce333fa1a0e8ee71c6cbd8685d34a1857b9be6013271dfa1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_allowsPersistentDNS",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6c080d8ceed0feeff6fb563e86e2ff216204ab8831845de61fddbbad1eac22c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/url_assign_nil_other_struct",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "089f73ba53fdc50df959dd85ee967075addee5625a18ba8ff193224a1703c5b2"
+}

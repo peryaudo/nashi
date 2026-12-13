@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_voip_vs_voice",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "voip_raw",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "voice_raw",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4259a66ef065710b278cf32468cf5aeaf6242cdd8b23c8a93ec140de80bbcdc5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/header_set_then_read_other_case_struct",
+  "records": [
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "text/plain"
+    },
+    {
+      "key": "upper",
+      "kind": "value",
+      "value": "text/plain"
+    },
+    {
+      "key": "exact",
+      "kind": "value",
+      "value": "text/plain"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3ff6c81bfeeb5639d7cbdf070524c19f50c9b08ec6a096cae87579f8e868a97"
+}

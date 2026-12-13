@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_timeoutInterval_ns_other",
+  "records": [
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4a29f3c583d6ed9d57305f46099e283781aa4161010a31b3421b99199f1b402"
+}

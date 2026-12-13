@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/roundtrip_cachePolicy_mut",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7072e37387604f8d4876e996ff4844e9dc5cfc0818277b9e45ef19cc7f6803"
+}

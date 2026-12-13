@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/init_struct_explicit",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e74aa9d777817394b8221d804ea0529bb67a10df450a58334ac866739ded2503"
+}

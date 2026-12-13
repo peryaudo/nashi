@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_httpMethod_mut",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26045990ad32538e9a26833d584744beb985dcf545b700ef3a2139ae1ca2f55b"
+}

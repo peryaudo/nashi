@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_attribution_user_other_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64fac1a92fe0427a2ee5893282a61961d3541fea15a3f94d5f47e7b8e757c78d"
+}

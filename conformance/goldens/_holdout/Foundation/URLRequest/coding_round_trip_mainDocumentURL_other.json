@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_mainDocumentURL_other",
+  "records": [
+    {
+      "key": "main",
+      "kind": "value",
+      "value": "http://example.net/"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c4cbd78e0c966e368b819b7b62884f387840e43bc0ab7d3ce8b8c3817dd5ada"
+}

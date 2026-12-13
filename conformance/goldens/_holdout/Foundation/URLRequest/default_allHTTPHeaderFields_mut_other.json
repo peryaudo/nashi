@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_allHTTPHeaderFields_mut_other",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1740f4dbce1ad74397bb17ad9b68dec5fd40c0a8e7b18f7267578d167f9e6b5d"
+}

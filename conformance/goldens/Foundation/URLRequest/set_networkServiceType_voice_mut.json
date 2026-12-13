@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_networkServiceType_voice_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4860c80054a8b446b4705b3ff6ef993a8a97a731d940cfc2140714b82db8bae6"
+}

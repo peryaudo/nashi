@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/subclass_mut_equal_to_base",
+  "records": [
+    {
+      "key": "sub_isEqual_base",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base_isEqual_sub",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1715270d2b90ce8abff93461e1e436874e35dab0c76d0d2ac91e84fac4c3af0"
+}

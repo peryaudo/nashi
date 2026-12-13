@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_proxy_authorization_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c6a7a5299ed97b29ba1f0dd1d02ca83fc67cc17be5e7dd5e13e8b6a0f9e6405"
+}

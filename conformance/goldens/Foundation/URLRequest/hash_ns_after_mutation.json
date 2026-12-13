@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/hash_ns_after_mutation",
+  "records": [
+    {
+      "key": "stable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b03556aceaa6cc2b91c96147fc3b061c30ff83d7927523b7f3984f7bd965c3f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_assumesHTTP3Capable_other_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "319b9f9787cbf36d4e2ce1d5654bfd3377e3baf871d8ac4ac7f29a92267963f8"
+}

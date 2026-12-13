@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_timeoutInterval_mut",
+  "records": [
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0001dc54601f583137aaafbec009062de6ccbacfeb3c461a1f5a408389fe85f"
+}

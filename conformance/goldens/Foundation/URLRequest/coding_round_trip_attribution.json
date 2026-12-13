@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_attribution",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e2e4e69f2d073775f2f051b4c611ca4789b02b50eb375b47029ed2e45e5e407"
+}

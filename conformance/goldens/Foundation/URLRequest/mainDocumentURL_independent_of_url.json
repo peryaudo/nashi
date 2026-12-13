@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mainDocumentURL_independent_of_url",
+  "records": [
+    {
+      "key": "main_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39aaa8c839be45d359cb9fde4530e7a1f7fe2656beb9039fcf07810336979b90"
+}

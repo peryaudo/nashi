@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/URLRequest/copy_keeps_all_properties",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 11.0
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "service",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "cellular",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "main",
+      "kind": "value",
+      "value": "https://example.com/main"
+    },
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0d5af70415ce8d7303f39f6116ee5e7075532bd9fc47a3891d4967dccaa60f7"
+}

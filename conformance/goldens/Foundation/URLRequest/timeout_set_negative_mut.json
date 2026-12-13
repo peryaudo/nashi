@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_negative_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b174c0344239e8ad2d48f70df4b46b5db6a4aa49bf6cc8753ab278196e478f37"
+}

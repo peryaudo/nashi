@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_initRaw_max",
+  "records": [
+    {
+      "key": "max_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hundred_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c0b50a74659c84b2bb3ce873284b4a20f2c98f985986e74d8df6c6d4c118990"
+}

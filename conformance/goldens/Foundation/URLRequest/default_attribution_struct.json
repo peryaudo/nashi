@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_attribution_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_developer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c949c1ff50b1bc030b2a926a81cded4b50154ba9509e4020e7e1a1c86f52c6"
+}

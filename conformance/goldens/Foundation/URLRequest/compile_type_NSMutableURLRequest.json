@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_type_NSMutableURLRequest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79422710c966d5f88bbe65b1614a084e2700e0b4dc98713f2a035c2b424e4fb7"
+}

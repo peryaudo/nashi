@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_add_to_absent_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "only"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-New": "only"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99c517615d09f3f8bfb1d3f84d94ad997073f757c0691e658b0ab7e1252c5ca9"
+}

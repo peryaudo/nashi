@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/bridge_copy_keeps_all_properties_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": "p"
+    },
+    {
+      "key": "attribution",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d9da2adc324703338331b262cf13756b59e22059d115cff5353717d7d96a02"
+}

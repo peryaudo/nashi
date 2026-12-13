@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_dictionary_struct",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6feb402082babc81a3d7518923a6f46c8a420100e5bc7aeaa07b54eb7c04ccb2"
+}

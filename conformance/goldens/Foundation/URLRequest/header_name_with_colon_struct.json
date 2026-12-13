@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_name_with_colon_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X:A": "v"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d45d21c37e23abe9e5a1f0c61a896612de19dd0d1f12cbc71e485112754be2c"
+}

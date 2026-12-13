@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_add_after_set_empty_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ",x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3afe5729cfb79b676c36eb71ab4c34d7697372621cf63ef8e97811d3f0bc0e4a"
+}

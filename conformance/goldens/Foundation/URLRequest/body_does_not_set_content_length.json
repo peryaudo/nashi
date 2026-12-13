@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_does_not_set_content_length",
+  "records": [
+    {
+      "key": "fields_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "length_header",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46cb503a3e7583ebaa6fc58c8ad6a079e27853e8e680e175720dc8ec4ed75f1f"
+}

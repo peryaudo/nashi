@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/url_relative_without_base",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "a/b"
+    },
+    {
+      "key": "base_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8163c736a5e08d56b1eb722f7008b0b2d303e60b59226e5e46b1246b63a0071e"
+}

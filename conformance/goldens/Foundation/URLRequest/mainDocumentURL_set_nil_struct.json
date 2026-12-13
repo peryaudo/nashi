@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mainDocumentURL_set_nil_struct",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7205a5ec6aa53a7a96b1106b8da0bca65ba50929f609f39edb4f32ca5b0b609"
+}

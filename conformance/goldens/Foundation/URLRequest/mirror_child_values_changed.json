@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mirror_child_values_changed",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": ["url=Optional(https://example.com/a)", "cachePolicy=0", "timeoutInterval=9.0", "mainDocumentURL=nil", "networkServiceType=NSURLRequestNetworkServiceType(rawValue: 0)", "allowsCellularAccess=true", "httpMethod=Optional(\"POST\")", "allHTTPHeaderFields=Optional([:])", "httpBody=Optional(2 bytes)", "httpBodyStream=nil", "httpShouldHandleCookies=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d60bfe66b661c2acf9fea3dfb14b8882110d0ddadeddeea4870a1de8497adf9"
+}

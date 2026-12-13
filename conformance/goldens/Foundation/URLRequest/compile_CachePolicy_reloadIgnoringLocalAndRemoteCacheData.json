@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_CachePolicy_reloadIgnoringLocalAndRemoteCacheData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2669326ae0b47b53b265ac4b53427aee45d85031658b598dc6866daf2a639a4a"
+}

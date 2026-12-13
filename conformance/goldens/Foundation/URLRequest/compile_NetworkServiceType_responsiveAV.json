@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NetworkServiceType_responsiveAV",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f1fce2f61da5769f3d4bcded39e7ebd0fddc24a77c741f740c79372cee57b1"
+}

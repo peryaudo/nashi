@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/init_ns_explicit",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 12.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dcfa86ecf97a3f4d800d94e3e35f03e6690c6e01faef50a0e8409b86e83537a"
+}

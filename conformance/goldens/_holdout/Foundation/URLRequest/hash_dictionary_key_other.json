@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/hash_dictionary_key_other",
+  "records": [
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "found",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42d68f812b56160f63c1ec913d839be27b7360a55d80e7c1327916934220c3e7"
+}

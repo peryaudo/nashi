@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_url_struct",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cd454aa5651bcaf763a9907db183c8bb8e82fc1ab727abedb01d8da2e5da8d4"
+}

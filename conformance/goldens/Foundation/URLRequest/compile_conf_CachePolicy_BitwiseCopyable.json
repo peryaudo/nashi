@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_CachePolicy_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed72630b7590e95b0a21d72c3e65da7d16cc11745d8178a55074e5225339c026"
+}

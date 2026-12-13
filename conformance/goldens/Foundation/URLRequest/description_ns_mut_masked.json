@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_ns_mut_masked",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "<NSMutableURLRequest: <addr>> { URL: https://example.com/a }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a278b9fa34e4d337c1e8c1e6f3388ff0b216069fc2384d2d50d4ddd34dfe976"
+}

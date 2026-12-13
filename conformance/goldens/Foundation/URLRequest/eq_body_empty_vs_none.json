@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/eq_body_empty_vs_none",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cacc1644166735fcebefd99bfa9a0a6c394fabd3d396d86313ef88864add12cc"
+}

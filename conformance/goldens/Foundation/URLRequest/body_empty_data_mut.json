@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_empty_data_mut",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2288f66d3e53b39d7e665ebb73f9c2c42c7c735cdf865a603a26771fb7215b6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_networkServiceType_background_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7557ad921b4d4e08f345879406e140862d1d022606cdc2708aadb1dad66bf49a"
+}

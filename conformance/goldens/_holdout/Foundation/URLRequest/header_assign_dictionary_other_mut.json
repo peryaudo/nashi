@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_dictionary_other_mut",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": "1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "943c187f8fb5a13aecbcecac2746b16708c12151d85f1c9c6833dcdb289b557f"
+}

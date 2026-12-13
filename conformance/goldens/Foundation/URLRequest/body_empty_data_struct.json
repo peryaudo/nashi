@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/body_empty_data_struct",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bd3c60496e230c058702ced72cb506f45ec160bcaa6b2112a661b92146d2532"
+}

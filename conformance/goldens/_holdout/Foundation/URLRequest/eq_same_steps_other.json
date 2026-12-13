@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_same_steps_other",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89b2c65b419a10fd2c1a7cf479b7fcb82ff7aaaab7969e08407f9fba36d18e67"
+}

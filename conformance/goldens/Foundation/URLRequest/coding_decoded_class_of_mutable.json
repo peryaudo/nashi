@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_decoded_class_of_mutable",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96840a867b6863bf3f237c540ba32917123e1aca9cb1318e10a5d8c29c10989c"
+}

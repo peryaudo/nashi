@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_struct_ignores_other_properties",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df4ece8b43760d9e0a9747d4aad86dbe9770aa7d832a3a2985c0515d196a6249"
+}

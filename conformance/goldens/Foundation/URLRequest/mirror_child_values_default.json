@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mirror_child_values_default",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": ["url=Optional(https://example.com/a)", "cachePolicy=0", "timeoutInterval=60.0", "mainDocumentURL=nil", "networkServiceType=NSURLRequestNetworkServiceType(rawValue: 0)", "allowsCellularAccess=true", "httpMethod=Optional(\"GET\")", "allHTTPHeaderFields=nil", "httpBody=nil", "httpBodyStream=nil", "httpShouldHandleCookies=true"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded0adecaf2b1b82789e185169258e5f10d4a0cd39fe703857b5b9d4f24a6e73"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_cachePolicy_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_protocol_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b33ad424de680ee8e041ae49b542f32641ee388929c25b59db45048c46a8454c"
+}

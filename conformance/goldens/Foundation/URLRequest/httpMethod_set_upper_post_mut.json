@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_upper_post_mut",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "POST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638ce30ed2b6f201257c3d6bfe42e5c5535e0f6c428a7b4701022b34808b73f0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/bool_toggle_allowsCellularAccess_other_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee585e903786320b4abe1e10e6e0eb43068980d8ae374abe5a5b39510e4c6ce"
+}

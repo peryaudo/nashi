@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/eq_isEqual_non_request",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "968c0e73e2bc8e6831d5fd93eb97d656e5d5e2185c9d90c162400deeeaea67d1"
+}

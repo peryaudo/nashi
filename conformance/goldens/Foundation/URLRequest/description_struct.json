@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/description_struct",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "https://example.com/a"
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "https://example.com/a"
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1b03f8f9547f233d9602f5e90ab5d0d5266eaaae974c4f7aea71334ab081df"
+}

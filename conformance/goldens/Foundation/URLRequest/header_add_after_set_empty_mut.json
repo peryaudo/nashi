@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_add_after_set_empty_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ",x"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4598432f63fc19325a84d4f7462d2a3e7dabe7e707e11fc2f5237964149674"
+}

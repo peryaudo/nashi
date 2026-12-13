@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_init_negative_ns",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-5.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da1ee7c75951c4c5a525923bee419b04603fad8a85440099687edc164e068143"
+}

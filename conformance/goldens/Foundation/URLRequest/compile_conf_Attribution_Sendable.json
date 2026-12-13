@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_Attribution_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492ebc68fe7635fdedecd285ef1571b9b32532b9f42c73e82a0048a7be9e0a3f"
+}

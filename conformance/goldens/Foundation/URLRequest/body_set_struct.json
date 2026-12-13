@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_set_struct",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [1, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a825bd5a964100a35aa005aa562d81469acae72f5db599bffec42bfbf70adb5"
+}

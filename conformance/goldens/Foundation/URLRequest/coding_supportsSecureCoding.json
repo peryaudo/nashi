@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_supportsSecureCoding",
+  "records": [
+    {
+      "key": "ns",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mut",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c66cef307caf73bfe82bc0e393d011ce849aa457925331f7c78d522823661eb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/Attribution_raw_user",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da509a0e46f007bf4d08b8e88a840e97bd4530c6732feb64c3446d05d71dfdbe"
+}

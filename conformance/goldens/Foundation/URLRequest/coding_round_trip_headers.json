@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_headers",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-A": "1",
+        "X-B": "2"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b312a0260024107d4e2c11a1f11dfe6021878afc05d548cc2d095b886ad7fe"
+}

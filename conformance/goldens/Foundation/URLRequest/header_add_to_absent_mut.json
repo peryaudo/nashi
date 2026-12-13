@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_add_to_absent_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "only"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-New": "only"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91a65a3e0644117b3ff152d46e94050238c869e0d2bd30f2e17e670907709a9d"
+}

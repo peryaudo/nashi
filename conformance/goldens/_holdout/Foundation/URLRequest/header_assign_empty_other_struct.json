@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_empty_other_struct",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4f4002b2ff5e831da04e3a1956b22a5a19d376e4f3a320092c7d669a9debe74"
+}

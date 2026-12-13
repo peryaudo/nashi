@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/description_ns_debug_masked",
+  "records": [
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "<NSURLRequest: <addr>> { URL: https://example.com/a }"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7268dac63b7c01f5f48f95ff5de0367cb7dded691ca41f0ee6f740d0bbe5e2c5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_ns_mut_change_struct_after_bridge",
+  "records": [
+    {
+      "key": "struct_method",
+      "kind": "value",
+      "value": "POST"
+    },
+    {
+      "key": "mut_method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a64d85cbc1f87bc19fed27460b5bfa71a24ae992bc1855979e95ebbf9bc1b3c5"
+}

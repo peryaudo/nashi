@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_alias_MutableURLRequest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c00eba775d167740e7e23b6c2a564d8d429fa21a9b0cbe9b997db1a25ec55c91"
+}

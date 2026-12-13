@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_requiresDNSSECValidation",
+  "records": [
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e875457e7dedd538e6898528d1ccd239d1eadb35ca6a9bb57e3b3cdd25b65be8"
+}

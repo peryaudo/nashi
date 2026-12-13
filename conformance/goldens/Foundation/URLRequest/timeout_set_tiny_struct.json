@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_tiny_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "1e-09"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65d9e1b5c1c9b7eaf92ef35193168e0764844dbf544a9a66dc0b3598d702a302"
+}

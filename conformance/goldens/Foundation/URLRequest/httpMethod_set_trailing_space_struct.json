@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_trailing_space_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PATCH "
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d5e292aef173fd579e4786132bc28ef1b678c73070e37b762e5e88d2ff971ac"
+}

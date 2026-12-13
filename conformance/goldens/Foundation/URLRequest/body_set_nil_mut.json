@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_set_nil_mut",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6f47488f1b5a5191e3be5515b4b559023d62f76c8ef74f4d9762dd81d17a4be"
+}

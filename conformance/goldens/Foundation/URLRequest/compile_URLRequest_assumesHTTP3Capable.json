@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_URLRequest_assumesHTTP3Capable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d0529be65fe6bba9cf0be45eccc86c5339afcd3dcde1e1fd32a9a266bc177d"
+}

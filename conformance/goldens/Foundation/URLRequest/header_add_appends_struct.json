@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_add_appends_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a,b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98a1ee8c42d4fad56a9997be0c0717fe09f15e8ed99fadb804ff5110b86ad03"
+}

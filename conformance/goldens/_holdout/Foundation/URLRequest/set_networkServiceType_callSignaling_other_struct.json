@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_networkServiceType_callSignaling_other_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6110a0aba9aa147a546cc12f562aff80a60e1cfb325083a797efab1342d21496"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_background",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cc1c72e470ee05657b9525d0e066b0db0e190c9e788881cfbba08451f97dff0"
+}

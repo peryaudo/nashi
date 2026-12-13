@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_other_struct",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38b257dc02f3b302293b990b74b0016e9a7e793d3bace85d54717b72f16e9489"
+}

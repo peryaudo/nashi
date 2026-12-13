@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/Attribution_initRaw_0_to_3_other",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a545e70b67adbed08299d7d18c9cbfd0e6e039f3095f09c717f517297a1a9e2c"
+}

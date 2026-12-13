@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/httpMethod_set_empty_mut",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "073b703f4bb689cb3c4d2304fa2a7e9c3119bd84201e630286edca590945c13c"
+}

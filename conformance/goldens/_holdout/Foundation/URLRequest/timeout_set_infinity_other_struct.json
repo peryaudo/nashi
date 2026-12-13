@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_infinity_other_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc94f492f3fef9c50a49a717fc5d9d9efe61fbdeb9face98370c4b61d3606728"
+}

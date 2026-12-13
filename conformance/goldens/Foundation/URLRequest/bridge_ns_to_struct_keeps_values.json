@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/bridge_ns_to_struct_keeps_values",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "PUT"
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 4.0
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a041d7b8ae144a32705168796b790c40a8c6283d8f790460584cd111cea1e0b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_value_with_lf_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b7ab66b6495f6bf2e7cb27267b9da7ad00b358530d0cd5b0d2aaf9eef4d483c"
+}

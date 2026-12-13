@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/description_ns_contains_url",
+  "records": [
+    {
+      "key": "contains_url",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "starts_with_lt",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20129e32bfe73c64ebb38ca093533b90d1b2bc23e1082d9acb2fb35a44f84415"
+}

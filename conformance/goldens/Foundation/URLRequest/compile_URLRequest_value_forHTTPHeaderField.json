@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_URLRequest_value_forHTTPHeaderField",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5136521a7de2b33ce4e08ade230e8736b36d68e9dd26ba5c4f128220e8b300a3"
+}

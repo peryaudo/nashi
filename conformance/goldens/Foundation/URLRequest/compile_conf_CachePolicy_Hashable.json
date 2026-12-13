@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_CachePolicy_Hashable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d17974598b0d2d31c49b127578c6114fae0a06270a7637c23bbf215cbaf77a"
+}

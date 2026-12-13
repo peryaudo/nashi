@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_initRaw_0_to_12_other",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccf2c46ce2df9b199e283e57d246c1aba72988e701ce36d33fa19529215a7d1d"
+}

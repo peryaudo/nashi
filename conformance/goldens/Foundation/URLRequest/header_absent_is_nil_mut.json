@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_absent_is_nil_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d246df0a5a27944e0cfb82cccc95593e0643e02e8918450efadca22d02b1a0"
+}

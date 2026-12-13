@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/copy_ns_identity_other",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "726e5c8bb9e747801431b0e7b07de521e47bcb87c5174ec133d6231ab91294ff"
+}

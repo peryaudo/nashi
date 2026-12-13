@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/init_struct_keeps_query_and_fragment",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?a=1&b=2#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e69860c2cf7e75d905d81d6337ef49fac5c6ca306534192c38d75e4e7100913"
+}

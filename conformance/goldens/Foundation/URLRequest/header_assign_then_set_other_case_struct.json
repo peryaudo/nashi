@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_then_set_other_case_struct",
+  "records": [
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["x-only"]
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a111844e991578e818da631cc49aaa7159017cfed517c1900ae4bfb1506f0822"
+}

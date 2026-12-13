@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/eq_nil_url_both",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa3974d306be9af10709be247715b5e34053edb4d8ef7a2065e4948c922fac21"
+}

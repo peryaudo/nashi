@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_struct_change_after_bridge",
+  "records": [
+    {
+      "key": "bridged_method",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "struct_method",
+      "kind": "value",
+      "value": "POST"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e638efc473c84098d1a0c6ad27851a15cd2f71ef413b82c145d950acde6dc79c"
+}

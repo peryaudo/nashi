@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_empty_mut",
+  "records": [
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d326e662fdec9c7ad4ebe00f54dc00b8527851c22614ccc80b5cf51262fc391"
+}

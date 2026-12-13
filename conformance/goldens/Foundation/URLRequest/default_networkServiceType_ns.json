@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_networkServiceType_ns",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a2c349822b74b2f4e446f59cbabfaceb33da4ed2f44b09ffcffa42358a69f3a"
+}

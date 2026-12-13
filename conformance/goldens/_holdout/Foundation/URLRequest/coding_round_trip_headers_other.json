@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_headers_other",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "Accept": "v"
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb0be949db5ab479a877018d7260473470dc8c140057322da2c8b82562d9cc2"
+}

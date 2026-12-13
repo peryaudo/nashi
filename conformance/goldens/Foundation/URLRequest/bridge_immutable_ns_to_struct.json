@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_immutable_ns_to_struct",
+  "records": [
+    {
+      "key": "policy",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "timeout",
+      "kind": "value",
+      "value": 8.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "165dd5712ba53dbf591d5b979738da91967307514e407af28afa90d27ec7ad63"
+}

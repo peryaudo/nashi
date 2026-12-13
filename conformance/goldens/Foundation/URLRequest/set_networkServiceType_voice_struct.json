@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_networkServiceType_voice_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0134587dedc52f22de38f7a4670cbba9282f96de60e8c492dfd662575b9b56d8"
+}

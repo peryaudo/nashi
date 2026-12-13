@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_empty_value_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-E": ""
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "959b3a779969c59c6cd53eb06cb20227995f27bb7e76c63c31dea764a0533a9f"
+}

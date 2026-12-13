@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_attribution_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_developer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d77c31fd045730890f4a70b0fc469f8fceec1c5ca364f8e3fc23f59137d56510"
+}

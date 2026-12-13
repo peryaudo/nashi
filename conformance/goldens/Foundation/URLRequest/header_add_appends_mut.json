@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_add_appends_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a,b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e666a9d3b62e510af651ecaba3561aadde80fd728f76217cb387005aa2f450"
+}

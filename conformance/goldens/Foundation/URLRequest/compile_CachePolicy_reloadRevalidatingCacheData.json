@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_CachePolicy_reloadRevalidatingCacheData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddf2c09f9ee6a1dd5413537d6fe0d79ae654971673a9e50dda9a58c8b902e8fd"
+}

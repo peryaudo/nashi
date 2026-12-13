@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/mutableCopy_ns_class",
+  "records": [
+    {
+      "key": "is_mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c6fd7631c7ccf9fe13d515e1675a94f701d423c06b235fa763b12fae020ec31"
+}

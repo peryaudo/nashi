@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_empty_value_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-E": ""
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd1a16be5d00b9953ba3702e5f1a6bc4e765d01e03d07d2c3f15a15d013886f3"
+}

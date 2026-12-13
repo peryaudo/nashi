@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_ns_copy_of_mut_keeps_headers",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "a"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X-A": "a"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4970d171365bb0e63a4beb0c691e0e13ce3e2c381160f1bd149597d1abe82159"
+}

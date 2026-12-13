@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/coding_round_trip_url_with_query",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/p?a=1&b=2#f"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6923c76efdd15f69de04f2ac8622747ebaa08e46c129aa35835b56346d10ece8"
+}

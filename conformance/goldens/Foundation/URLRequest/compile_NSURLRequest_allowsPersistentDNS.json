@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_NSURLRequest_allowsPersistentDNS",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8462bfdf39067aa83a29ab4cc297121c0cb7f0e9e8c727c6b374343cb4ff1030"
+}

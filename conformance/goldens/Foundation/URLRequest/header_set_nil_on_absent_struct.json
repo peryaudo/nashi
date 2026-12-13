@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_set_nil_on_absent_struct",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "fields_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1427e2eb8ca1aadf7f351bcc82410d140f01dfcbf3bc363ca592a22a458ec258"
+}

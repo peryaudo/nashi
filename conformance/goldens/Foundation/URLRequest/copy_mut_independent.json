@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/copy_mut_independent",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": "POST"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92adf3c4f8ed8c4356f2a29d844977c9cd575b3768ba60a448d521bad02ae843"
+}

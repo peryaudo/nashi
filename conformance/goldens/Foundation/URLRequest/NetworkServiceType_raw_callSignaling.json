@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_callSignaling",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ed7ff42fae4e89e4769697d5a8178317d56d0af73dcb805e6a4f1bb035e538"
+}

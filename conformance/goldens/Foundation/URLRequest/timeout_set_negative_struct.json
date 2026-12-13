@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_negative_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "-1.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4ca752efce5534241d106856972ff63253b067b3259c83cba51dbe490392a73"
+}

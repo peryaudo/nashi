@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_URLRequest_httpShouldHandleCookies",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13466b100fb0e64c520e16459c7bed4385cd962dbabdbef9c5c7ee3dd77dc300"
+}

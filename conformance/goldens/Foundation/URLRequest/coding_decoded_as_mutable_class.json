@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/coding_decoded_as_mutable_class",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "as_mutable_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7bd3257f64a77b28500401a0f9c71da4506e3f4f45d2267349a16dfe229a6c7"
+}

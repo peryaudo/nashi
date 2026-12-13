@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/header_ns_value_absent",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11f1ca8d58e1a956a6f93fb5732cefe0c4c8bf9e81385ac11b4429122ee73de8"
+}

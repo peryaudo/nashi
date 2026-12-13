@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_does_not_change_method",
+  "records": [
+    {
+      "key": "method",
+      "kind": "value",
+      "value": "GET"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efa0793d8c442c419f813ed35c3c585be814ce87d3057adec04b3da7779e2cef"
+}

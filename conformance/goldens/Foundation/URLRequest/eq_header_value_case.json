@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/eq_header_value_case",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b7f3412fff7bd314d1f2b86b49ebd16bb3c2bdfd936f3edd3bbaadbb3d22ebb"
+}

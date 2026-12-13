@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/mainDocumentURL_set_other_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "http://example.net/m?x=1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a1da43f438a26fe588faf538eeaeece09e555226f373c37d372f61a57b4a3f0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_ns_copy_keeps_body",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [9, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f701f03dcaada65031223cbd8ebcd250d93b986f05a9bae219876300f099e7f3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_voip",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f64c9e505b4b1d3b1e3a4efdd12facf89b46b3ea8fdddb2eda1a05ae3e0e87"
+}

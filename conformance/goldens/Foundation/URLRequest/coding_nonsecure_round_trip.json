@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/coding_nonsecure_round_trip",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "method",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdd8fc3ec6ca685e25b197f02491a5ce74988c9cde8da030a5ea306f125681f2"
+}

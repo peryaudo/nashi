@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/description_struct_nil_url",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "url: nil"
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "url: nil"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f420de1629bb046e7402f10a182a59d631633e6e364cadc25125762188c848e"
+}

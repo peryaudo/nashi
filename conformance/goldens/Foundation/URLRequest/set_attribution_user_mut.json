@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/set_attribution_user_mut",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54704ae51a8ad782102deea07a9c8334b5e4bfdd68d938265a1c024e646b0e73"
+}

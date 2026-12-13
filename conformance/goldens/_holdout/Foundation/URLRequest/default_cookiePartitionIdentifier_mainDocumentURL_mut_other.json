@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_cookiePartitionIdentifier_mainDocumentURL_mut_other",
+  "records": [
+    {
+      "key": "partition",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "main_document",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dc55b4ad08b8d716ce40a497588188737467030a6cd76a83d9ab54706a7127c"
+}

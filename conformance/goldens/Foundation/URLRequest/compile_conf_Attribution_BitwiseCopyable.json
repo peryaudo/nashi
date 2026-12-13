@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/compile_conf_Attribution_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32356b2d0882f4a0b3a052c90390dc284ddde8eed712a34fb05d8df0fc9557e0"
+}

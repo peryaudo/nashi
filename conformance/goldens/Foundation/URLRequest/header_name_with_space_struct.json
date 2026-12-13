@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_name_with_space_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "X A": "v"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3827b7da73213c1bae5382b7c1674b9261a1aabce5ed7ec231d67cdc51e4352"
+}

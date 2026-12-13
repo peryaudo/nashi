@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/URLRequest/subclass_ns_copy_class",
+  "records": [
+    {
+      "key": "copy_is_sub",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mutableCopy_is_sub",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mutableCopy_is_mutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8190dd7b45936eda3ca15a17cb1e97dcd79e73ee37ce2a232c60c6a5b0f898e0"
+}

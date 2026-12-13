@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/eq_isEqual_self",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hash_self",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf284a17c283c1bee9f0f97bcaafe885eb7d6128d4552836b0601669628df95c"
+}

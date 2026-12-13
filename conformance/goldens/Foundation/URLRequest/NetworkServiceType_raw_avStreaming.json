@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/NetworkServiceType_raw_avStreaming",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a4e989f85e56979600cc71ba3bef23c8c50b0795a0c8bff4b543947eb0a55ce"
+}

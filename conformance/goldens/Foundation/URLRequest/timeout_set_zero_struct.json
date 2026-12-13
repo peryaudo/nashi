@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_zero_struct",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0.0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda6090a96484b05c57e35610d3eb678a9832866b4504debb373c568f110a74e"
+}

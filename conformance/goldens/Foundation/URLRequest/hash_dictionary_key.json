@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/hash_dictionary_key",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd9f14cb754a2faf62a5774c1e7ac423a0438e6ced6c8789277546344d8f4770"
+}

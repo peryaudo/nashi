@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/body_set_mut",
+  "records": [
+    {
+      "key": "body",
+      "kind": "value",
+      "value": [0, 255, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2835331b604d3fa9f8e05e2551a6eae817939c3673d8c2b9a20c9c45007602fd"
+}

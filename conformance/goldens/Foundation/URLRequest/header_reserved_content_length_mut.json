@@ -1,0 +1,20 @@
+{
+  "probe": "Foundation/URLRequest/header_reserved_content_length_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "123"
+    },
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": {
+        "Content-Length": "123"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ae2975dd2fd3e7480a4d474a7e6159c5fd8bc26a9b03d447d6b1f4092152eca"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/header_assign_dictionary_mut",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": "2"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953f7cde8bf9216fef37dafcfa8cbd84ffef51dea8ac8905dfaf877043afea6a"
+}

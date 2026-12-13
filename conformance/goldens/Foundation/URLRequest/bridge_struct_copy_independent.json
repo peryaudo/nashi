@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/bridge_struct_copy_independent",
+  "records": [
+    {
+      "key": "a_method",
+      "kind": "value",
+      "value": "GET"
+    },
+    {
+      "key": "a_header",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "b_timeout",
+      "kind": "value",
+      "value": 60.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f55b2ea30a686854b18cc8be341bbd1af38221c5ecfc5b59926faba9e6ad2c"
+}

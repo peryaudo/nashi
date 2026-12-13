@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/default_url_mut",
+  "records": [
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.com/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9423d19557b1dec5c7309ee60695860f186aeebafb697c1b47bc422baa2e8c82"
+}

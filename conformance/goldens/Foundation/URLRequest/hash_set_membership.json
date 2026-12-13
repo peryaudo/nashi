@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLRequest/hash_set_membership",
+  "records": [
+    {
+      "key": "contains_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contains_changed",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a716a2a37d6562bae8370696e53e2f6cd837287ee66c6396020e7f5dfe4fff8"
+}

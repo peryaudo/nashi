@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLRequest/timeout_set_infinity_mut",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "inf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7084f2803f607683e773fedc6ab05e0d2e902c97b091b45b943e498cfff2eb1"
+}

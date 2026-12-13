@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/header_non_ascii_name_case_struct",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "lower",
+      "kind": "value",
+      "value": "v"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e089f02d80cf27505c62adeaf7e7c84042a0c018ba0a01914d419a1757890fb7"
+}

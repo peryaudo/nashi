@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/bridge_anyhashable_base",
+  "records": [
+    {
+      "key": "is_struct",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_ns",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ff421daec9a508b47b7d53ec6883dd4fc80563028bdfc1dc109c3363253926c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLRequest/default_networkServiceType_struct",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "is_default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae6b0599a671cf10581f4fc6047026f25be93f1e7d69e5f21ab80892ccee8cd4"
+}
