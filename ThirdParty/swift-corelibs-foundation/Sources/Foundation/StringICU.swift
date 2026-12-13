@@ -348,9 +348,11 @@ enum ICU {
             return nil
         }
         defer { swift_unum_close(formatter) }
-        // The Swiss French integer format uses U+2019 (String.md, X4).
-        if locale.language.languageCode?.identifier == "fr", locale.region?.identifier == "CH" {
+        // Swiss French with Latin digits uses apostrophe grouping and a decimal point (String.md, Y7).
+        if locale.language.languageCode?.identifier == "fr", locale.region?.identifier == "CH",
+           locale.numberingSystem.identifier == "latn" {
             swift_unum_setSymbol(formatter, UNUM_GROUPING_SEPARATOR_SYMBOL, [0x2019], 1, &status)
+            swift_unum_setSymbol(formatter, UNUM_DECIMAL_SEPARATOR_SYMBOL, [0x2E], 1, &status)
             guard succeeded(status) else { return nil }
         }
         func pattern() -> [UInt16] {

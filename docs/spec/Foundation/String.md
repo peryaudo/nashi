@@ -1360,35 +1360,41 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   all sampled punctuation scalars are members and all sampled symbols and separators
   are absent.
 
-- Y7. Whether the Swiss French grouping symbol of X4 also reaches other numeric
-  fields, and a locale that names the Arabic numbering system. Nashi applies it to
-  the locale's numeric fields. Probes, all in `fr_CH`:
-  `format_locale_grouping_swiss_unsigned` (`%u`, `%lu`, `%llu`),
-  `format_locale_grouping_swiss_zero_fixed` (`%012.2f`, `%014.1f`),
-  `format_locale_grouping_swiss_general` (`%.7g`, `%.10g`, `%g`) and
-  `format_locale_grouping_swiss_arabic_numbering` (`%ld` with
-  `fr-CH-u-nu-arab`). Each records the whole string, so U+2019, U+202F, another
-  symbol and no grouping differ.
-- Y8. What `rangeOfCharacter(from:options:range:)` returns on a `Substring` when the
-  explicit range starts at the trailing surrogate of a pair. Nashi searches the
-  sliced code units through `NSString`. The framework branch of swift-foundation's
-  `StringProtocol+Essentials.swift` slices first and searches the Unicode scalar view
-  in `String+Comparison.swift`. `rangeOfCharacter_surrogate_start_anchored` and
-  `rangeOfCharacter_surrogate_start_anchored_backwards` search `qx\u{1F9ED}by` less
-  its first character, over UTF-16 offsets 3..<5 and 3..<4 of the base. Each asks
-  with the inverted set of `b` and with the set of U+1F9ED, and records base-relative
-  offsets or nil, which separates a match of the lone unit, of the whole pair and none.
-- Y9. Whether lossy `data(using: .ascii)` gives the same bytes on a `String`, a
-  `Substring` and through a generic `StringProtocol` function. In
-  `StringProtocol+Essentials.swift`, swift-foundation's framework branch sends the
-  protocol call through `NSString`, while its concrete `String` path substitutes per
-  scalar. Nashi's protocol path forwards to the concrete `String` implementation.
-  `data_ascii_lossy_receivers` records the bytes of all of these for ASCII,
-  precomposed and decomposed é and U+1F600.
+- Y7. The Swiss French grouping symbol of X4 is also U+2019 for the unsigned
+  fields `%u`, `%lu`, `%llu` (`format_locale_grouping_swiss_unsigned`).
+  In `fr_CH`, the zero-padded fixed fields `%012.2f` and `%014.1f` and the
+  general fields `%.7g`, `%.10g` and `%g` use U+2019 for grouping and a
+  period for the decimal separator in the recorded fractions
+  (`format_locale_grouping_swiss_zero_fixed`, `format_locale_grouping_swiss_general`).
+  With `fr-CH-u-nu-arab`, the signed integer field uses Arabic digits and
+  the Arabic thousands separator U+066C
+  (`format_locale_grouping_swiss_arabic_numbering`).
+- Y8. In `rangeOfCharacter_surrogate_start_anchored` and
+  `rangeOfCharacter_surrogate_start_anchored_backwards`, a nonempty
+  `Substring` search range starts at a trailing surrogate and extends to
+  or past the end of its pair. Both searches return the whole pair at
+  base-relative UTF-16 offsets 2..<4, for both the inverted set of `b`
+  and the set containing the pair's scalar. Nashi includes the preceding
+  high surrogate for such a lower bound before searching through `NSString`.
+  The swift-foundation framework path slices first and searches the
+  Unicode scalar view (`StringProtocol+Essentials.swift`, `String+Comparison.swift`).
+- Y9. In `data_ascii_lossy_receivers`, concrete `String` gives
+  [97, 255, 101, 255, 255, 122] for ASCII surrounding precomposed and
+  decomposed é and a supplementary scalar. The `Substring` and both
+  generic `StringProtocol` calls give [97, 101, 101, 63, 63, 122].
+  Nashi keeps the concrete scalar substitution and uses the existing
+  Core Foundation encoding bridge for lossy ASCII on the protocol,
+  consistent with the framework path's use of `NSString` for this encoding.
 
 Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
 in Y5 (Nashi uses the documented letter category there). For X16, check the same
 comparisons on slices after dropping one leading character from each string.
+For Y8, check an upper bound inside a surrogate pair, and an empty range
+inside a pair, with forward, backward and anchored searches. For Y9, compare
+concrete, sliced and generic receivers for lossy non-lossy ASCII and for
+lossy ISO Latin 1 and Mac Roman with decomposed letters and supplementary
+scalars. For Y7, record the fractional separators of Swiss French scientific
+formats and Swiss French fixed formats with Arabic digits.
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the

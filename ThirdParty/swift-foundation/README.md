@@ -978,3 +978,11 @@ Files changed: none.
 
 Files added: `Sources/Foundation/StringUnlocalizedComparison.swift`,
 `Sources/Foundation/StringPercentEncoding.swift`.
+
+### `string-protocol-lossy-ascii`
+
+The protocol's lossy ASCII conversion uses the existing Core Foundation
+conversion bridge when available. The concrete `String` overload replaces
+non-ASCII scalars with 0xFF (String.md, Y9).
+
+Files changed: `Sources/FoundationEssentials/String/StringProtocol+Essentials.swift`.

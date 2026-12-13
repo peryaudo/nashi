@@ -97,7 +97,17 @@ extension StringProtocol {
 
     public func rangeOfCharacter(from aSet: CharacterSet, options mask: String.CompareOptions = [],
                                  range aRange: Range<Self.Index>? = nil) -> Range<Self.Index>? {
-        nashiIndexes(nashiObject.rangeOfCharacter(from: aSet, options: mask, range: nashiNSRange(aRange)))
+        var range = nashiNSRange(aRange)
+        if range.length > 0 && range.location > 0 {
+            let start = nashiIndex(range.location)
+            let units = utf16
+            if isLowSurrogate(UInt32(units[start])),
+               isHighSurrogate(UInt32(units[units.index(before: start)])) {
+                range.location -= 1
+                range.length += 1
+            }
+        }
+        return nashiIndexes(nashiObject.rangeOfCharacter(from: aSet, options: mask, range: range))
     }
 
     public func caseInsensitiveCompare<T>(_ aString: T) -> ComparisonResult where T: StringProtocol {
