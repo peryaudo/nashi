@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_setter_valid_host",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "[::1]"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00481bf69702450d64f18b60b7f76ee173346932fbf42f2b9709e359c0ee0a41"
+}

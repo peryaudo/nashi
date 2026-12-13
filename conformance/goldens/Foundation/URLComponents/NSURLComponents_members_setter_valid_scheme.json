@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_setter_valid_scheme",
+  "records": [
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "a1"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00ef89f9a110e829fad17f562689202fc60509aef4c817f35b00b8e56af28c20"
+}

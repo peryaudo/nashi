@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/compile_NSURLComponents_initWithUppercaseURLBase",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5a641ed66c80c67e4f8ea410d0476fb85b7f28c1f48bcaed4c9332f54a96d22"
+}

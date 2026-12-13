@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_zero_step",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e1e35a2af934f0a1a970a76768850bbdacc30f5637157d1637b11b77a2424e3"
+}
