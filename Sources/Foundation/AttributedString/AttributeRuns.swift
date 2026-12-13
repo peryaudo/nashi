@@ -6,9 +6,15 @@ import ObjectiveC
 // Swift keys compare canonically. Attribute lookup compares the actual spelling (U38).
 internal typealias Attributes = [NSString: Any]
 
+// Keep one identity for values without equality across copies and run splits (P1, Q1).
+private func storedValue(_ value: Any) -> Any {
+    if value is any Equatable || value is NSObject { return value }
+    return value as AnyObject
+}
+
 extension Attributes {
     init(keys: [NSAttributedString.Key: Any]) {
-        self.init(uniqueKeysWithValues: keys.map { ($0.key.rawValue as NSString, $0.value) })
+        self.init(uniqueKeysWithValues: keys.map { ($0.key.rawValue as NSString, storedValue($0.value)) })
     }
 
     var keyed: [NSAttributedString.Key: Any] {

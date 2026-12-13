@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Reentrant reads during run coalescing and reverse enumeration (E4, M9).
+// Reentrant reads, reverse enumeration and stored attribute identity (E4, M9, Q1, P1).
 import Foundation
 
 nonisolated(unsafe) var checks = 0
@@ -43,4 +43,29 @@ text.enumerateAttributes(in: NSMakeRange(0, text.length), options: .reverse) { _
 }
 check(seen == [NSMakeRange(3, 1), NSMakeRange(0, 3)])
 check(text.length == 0 && view.length == 0)
+
+struct Mark { let number: Int }
+
+let original = NSAttributedString(string: "abc", attributes: [key: Mark(number: 7)])
+let edited = original.mutableCopy() as! NSMutableAttributedString
+check(edited.isEqual(to: original))
+check(original.isEqual(to: NSAttributedString(attributedString: original)))
+check((edited.copy() as! NSAttributedString).isEqual(to: edited))
+check(!original.isEqual(to: NSAttributedString(string: "abc", attributes: [key: Mark(number: 8)])))
+
+let extra = NSAttributedString.Key("extra")
+let middle = NSMakeRange(1, 1)
+let whole = NSMakeRange(0, 3)
+edited.addAttribute(extra, value: 1, range: middle)
+var span = NSMakeRange(-1, -1)
+let value = edited.attribute(key, at: 1, longestEffectiveRange: &span, in: whole)
+check((value as? Mark)?.number == 7 && span == whole)
+seen = []
+edited.enumerateAttribute(key, in: whole) { _, part, _ in seen.append(part) }
+check(seen == [whole])
+edited.removeAttribute(extra, range: middle)
+span = NSMakeRange(-1, -1)
+let attributes = edited.attributes(at: 1, effectiveRange: &span)
+check((attributes[key] as? Mark)?.number == 7 && span == whole)
+check(edited.isEqual(to: original))
 print("checks: \(checks)")

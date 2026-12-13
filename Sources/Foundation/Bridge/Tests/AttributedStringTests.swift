@@ -8,8 +8,8 @@ final class AttributedStringTests: XCTestCase {
         try expectChecks(24, of: try FrameworkBuild.made().program("AttributedStringPrimitives", in: programs))
     }
 
-    func testReentrantReadsAndReverseDeletionThroughMutableString() throws {
+    func testReentrantReadsReverseDeletionAndStoredValueIdentity() throws {
         let programs = repository.appendingPathComponent("Sources/Foundation/AttributedString/Tests/Programs")
-        try expectChecks(7, of: try FrameworkBuild.made().program("AttributedStrings", in: programs))
+        try expectChecks(15, of: try FrameworkBuild.made().program("AttributedStrings", in: programs))
     }
 }
