@@ -239,16 +239,25 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
+    // Measurement.md U5. A secure Unit subclass must declare its own support.
+    private static func supportsSecureArchive(_ object: AnyObject) -> Bool {
+        let cls: AnyClass = type(of: object)
+        guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
+        guard cls is Unit.Type, cls != Unit.self, let parent = class_getSuperclass(cls) else { return true }
+        let selector = #selector(getter: NSSecureCoding.supportsSecureCoding)
+        return class_getClassMethod(cls, selector) != class_getClassMethod(parent, selector)
+    }
+
     private func reference(to object: AnyObject) -> KeyedArchiverUID? {
         let id = ObjectIdentifier(object)
         if let known = identities[id] { return known }
-        held.append(object)
         guard let coding = object as? NSCoding,
-              !secure || (type(of: object) as? NSSecureCoding.Type)?.supportsSecureCoding == true else {
+              !secure || Self.supportsSecureArchive(object) else {
             rejectInvalidCodingValue()
             return nil
         }
 
+        held.append(object)
         let reference = KeyedArchiverUID(UInt32(objects.count))
         identities[id] = reference
         for (owner, key, placeholder) in pending.removeValue(forKey: id) ?? [] {
@@ -271,14 +280,6 @@ open class NSKeyedArchiver: NSCoder {
         objects.append(scope.fields)
         let recordedClass: AnyClass = (object as? NSObject)?.classForKeyedArchiver ?? cls
         defer { scope = parent }
-        // Measurement.md U5. A private Swift class needs a stable archive name.
-        if secure, className(for: recordedClass) == nil, Self.className(for: recordedClass) == nil,
-           NSStringFromClass(recordedClass).hasPrefix("_Tt"),
-           String(reflecting: recordedClass).contains("(unknown context at ") {
-            guard throwsOnFailure else { fatalError("Private Swift class has no archive name") }
-            encodingFailure = codingError(NSCoderInvalidValueError)
-            return nil
-        }
         coding.encode(with: self)
         scope.fields.setObject(classReference(recordedClass), forKey: "$class" as NSString)
         return reference

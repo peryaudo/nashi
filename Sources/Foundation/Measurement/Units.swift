@@ -95,6 +95,8 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
 @objc(NSDimension)
 open class Dimension: Unit, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     private let storedConverter: UnitConverter
     private let archiveSpecifier: Double
 
@@ -251,6 +253,8 @@ open class UnitConverterLinear: UnitConverter, NSSecureCoding {
 // UnitLength: tables of the class page.
 @objc(NSUnitLength)
 open class UnitLength: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     open override class func baseUnit() -> Self {
         baseOfOwnClass()
     }
@@ -311,6 +315,8 @@ open class UnitLength: Dimension, @unchecked Sendable {
 // UnitMass: tables of the class page.
 @objc(NSUnitMass)
 open class UnitMass: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     open override class func baseUnit() -> Self {
         baseOfOwnClass()
     }
@@ -359,6 +365,8 @@ open class UnitMass: Dimension, @unchecked Sendable {
 // UnitDuration: tables of the class page.
 @objc(NSUnitDuration)
 open class UnitDuration: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     open override class func baseUnit() -> Self {
         baseOfOwnClass()
     }
@@ -389,6 +397,8 @@ open class UnitDuration: Dimension, @unchecked Sendable {
 // UnitTemperature: table of the class page; the converters have a constant.
 @objc(NSUnitTemperature)
 open class UnitTemperature: Dimension, @unchecked Sendable {
+    open override class var supportsSecureCoding: Bool { true }
+
     open override class func baseUnit() -> Self {
         baseOfOwnClass()
     }
@@ -411,21 +421,25 @@ open class UnitTemperature: Dimension, @unchecked Sendable {
 
 // A predefined unit archives under its public unit class (units_coder_class_*).
 private final class PredefinedLength: UnitLength, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitLength.self }
     override var classForKeyedArchiver: AnyClass? { UnitLength.self }
 }
 
 private final class PredefinedMass: UnitMass, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitMass.self }
     override var classForKeyedArchiver: AnyClass? { UnitMass.self }
 }
 
 private final class PredefinedDuration: UnitDuration, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitDuration.self }
     override var classForKeyedArchiver: AnyClass? { UnitDuration.self }
 }
 
 private final class PredefinedTemperature: UnitTemperature, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
     fileprivate override var equalityClass: Unit.Type { UnitTemperature.self }
     override var classForKeyedArchiver: AnyClass? { UnitTemperature.self }
 }
