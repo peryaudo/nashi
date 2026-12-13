@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/ProcessInfo/a5_expiring_entry_gate",
+  "records": [
+    {
+      "key": "entered_within_wait",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "block_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gate_opened_after_entry",
+      "kind": "value",
+      "value": "yes"
+    },
+    {
+      "key": "entry_count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4253f45c8fae13b4cb7e3fe3659de0bb8018d5a0226264805964ab7ce260707a"
+}
