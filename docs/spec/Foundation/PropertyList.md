@@ -1238,6 +1238,11 @@ The holdout column retains the earlier counts.
   Nashi target and reported `Foundation/PropertyList: public 911/911 PASS`.
   The 79 N22 probes cover 58 successful XML reads and 21 errors. The target
   rejects all six inputs that the simulator rejects and the pinned Linux reader accepts.
+- After `6ae3e353a` routed DOS and Windows aliases through the same decoder as
+  their numeric code pages, the flow reran `make conform FILTER=Foundation/PropertyList`
+  on the Nashi target and reported `Foundation/PropertyList: public 911/911 PASS`.
+  N22 includes both rejection of byte 81 on Windows-1250 and its decoding
+  to U+0081 on Windows-1257.
 
 ## For the implementer
 
