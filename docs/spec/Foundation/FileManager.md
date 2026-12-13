@@ -384,6 +384,8 @@ Errors
 Packages
 - U27. Does `isPackage` of a directory agree with the enumerator's skipping, extension by
   extension? See `resource_values_package_suffixes` and `resource_values_is_package_key`.
+  `resource_values_package_suffixes_further` asks `isPackage` for further candidate extensions;
+  each `true` it records belongs in the registry of "Package classification".
 - U28. `resourceValues(forKeys:)` of a missing item: error (domain, code, underlying) or `nil`?
   With an empty key set: is `isPackage` `nil`? Of a symbolic link: does the name of the link or of
   the target decide? See `resource_values_missing_item`, `resource_values_empty_key_set` and
@@ -562,10 +564,14 @@ Packages
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
 - System package extensions outside the registry of "Package classification": no public list and
-  no enumerating lookup is known. Settled by: an observation of each further extension.
+  no enumerating lookup is known. Probes can only sample extensions
+  (`resource_values_package_suffixes_further` adds a further sample), so the full registry stays
+  unverified whatever they record. Settled by: an observation of each further extension.
 - App-declared packages (B24, documentation only). The oracle host's `Info.plist` is fixed, so a
-  probe source cannot declare a type. A paired oracle app build could compare a directory with the
-  same novel extension before and after declaring it.
+  probe source cannot declare a type: both forms of B24 are `Info.plist` entries of the app
+  [D-pkg, D-uttype]. Settled by: a paired oracle app build that compares a directory with the same
+  novel extension with and without the declaration, which needs a change of the oracle host that
+  this area's probes cannot make.
 - Resource values for non-file URLs and for an empty key set on a missing item. Compare a
   non-file URL and a missing file URL with `[]` and `[.isPackageKey]`.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
