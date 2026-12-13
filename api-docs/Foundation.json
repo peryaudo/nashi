@@ -66513,6 +66513,174 @@
       "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/buddhist",
       "area": "Foundation/DateComponents",
       "compileProbe": "Foundation/DateComponents/archive_typed_fields_in_other_archive"
+    },
+    {
+      "name": "NSCalendar.Identifier.chinese",
+      "kind": "property",
+      "declaration": "static let chinese: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/chinese",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_chinese"
+    },
+    {
+      "name": "NSCalendar.Identifier.coptic",
+      "kind": "property",
+      "declaration": "static let coptic: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/coptic",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_coptic"
+    },
+    {
+      "name": "NSCalendar.Identifier.ethiopicAmeteMihret",
+      "kind": "property",
+      "declaration": "static let ethiopicAmeteMihret: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/ethiopicametemihret",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_ethiopicAmeteMihret"
+    },
+    {
+      "name": "NSCalendar.Identifier.ethiopicAmeteAlem",
+      "kind": "property",
+      "declaration": "static let ethiopicAmeteAlem: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/ethiopicametealem",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_ethiopicAmeteAlem"
+    },
+    {
+      "name": "NSCalendar.Identifier.hebrew",
+      "kind": "property",
+      "declaration": "static let hebrew: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/hebrew",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_hebrew"
+    },
+    {
+      "name": "NSCalendar.Identifier.ISO8601",
+      "kind": "property",
+      "declaration": "static let ISO8601: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/iso8601",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_ISO8601"
+    },
+    {
+      "name": "NSCalendar.Identifier.indian",
+      "kind": "property",
+      "declaration": "static let indian: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/indian",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_indian"
+    },
+    {
+      "name": "NSCalendar.Identifier.islamic",
+      "kind": "property",
+      "declaration": "static let islamic: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/islamic",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamic"
+    },
+    {
+      "name": "NSCalendar.Identifier.islamicCivil",
+      "kind": "property",
+      "declaration": "static let islamicCivil: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/islamiccivil",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamicCivil"
+    },
+    {
+      "name": "NSCalendar.Identifier.japanese",
+      "kind": "property",
+      "declaration": "static let japanese: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/japanese",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_japanese"
+    },
+    {
+      "name": "NSCalendar.Identifier.persian",
+      "kind": "property",
+      "declaration": "static let persian: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/persian",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_persian"
+    },
+    {
+      "name": "NSCalendar.Identifier.republicOfChina",
+      "kind": "property",
+      "declaration": "static let republicOfChina: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/republicofchina",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_republicOfChina"
+    },
+    {
+      "name": "NSCalendar.Identifier.islamicTabular",
+      "kind": "property",
+      "declaration": "static let islamicTabular: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/islamictabular",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamicTabular"
+    },
+    {
+      "name": "NSCalendar.Identifier.islamicUmmAlQura",
+      "kind": "property",
+      "declaration": "static let islamicUmmAlQura: NSCalendar.Identifier",
+      "availability": {
+        "iOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscalendar/identifier/islamicummalqura",
+      "area": "Foundation/DateComponents",
+      "compileProbe": "Foundation/DateComponents/compile_NSCalendar_Identifier_islamicUmmAlQura"
     }
   ]
 }

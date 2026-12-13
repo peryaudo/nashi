@@ -409,10 +409,10 @@ including the explicit-null JSON decoding probe.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 - Try `ethioaa` as a raw calendar identifier.
-- Compile references to the remaining named `NSCalendar.Identifier` constants and
-  record their raw values and initializer round trips. The existing raw-string probes
-  exercise sampled CF spellings directly. The API inventory currently records the
-  `gregorian` and `buddhist` constants.
+- Record the raw values of the named `NSCalendar.Identifier` constants and their
+  initializer round trips. Every documented constant has an inventory entry and a
+  compile probe (`compile_NSCalendar_Identifier_<name>`); the existing raw-string probes
+  exercise sampled CF spellings directly.
 
 ## Domains recorded whole
 
