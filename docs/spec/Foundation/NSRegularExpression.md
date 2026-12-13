@@ -554,6 +554,12 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `k1_no_argument_result_count`. Nearest other inputs: `r1_result_type_of_match` (`resultType`
   of a matched result), `r4_factory_two_ranges` (`range` of a factory-made one).
 
+- R10, `encode(with:)` on the result `NSTextCheckingResult()` makes, with a secure-coding
+  keyed archiver: `NSInvalidArgumentException`, the message saying `-encodeWithCoder:` "cannot
+  be sent to an abstract object of class NSTextCheckingResult". Precondition: the receiver is a
+  concrete result. One step short: `k1_no_argument_result` (construction alone). Nearest other
+  inputs: the same call on a matched result (`r10_match_result_encode`).
+
 ## Answers from the follow-up oracle run
 
 - E5–E6. For the malformed patterns in `e5_error_description_open_paren` and
@@ -618,13 +624,9 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   (`m4_anchored_reporting_partial`).
 - R10. On the result `NSTextCheckingResult()` makes, `range(withName: "group")` returns
   `{NSNotFound, 0}` (`r10_bare_result_range_withName`). Its `encode(with:)` raises; see
-  "Ended the process".
-
-- R10, `encode(with:)` on the result `NSTextCheckingResult()` makes, with a secure-coding
-  keyed archiver: `NSInvalidArgumentException`, the message saying `-encodeWithCoder:` "cannot
-  be sent to an abstract object of class NSTextCheckingResult". Precondition: the receiver is a
-  concrete result. One step short: `k1_no_argument_result` (construction alone). Nearest other
-  inputs: the same call on a matched result (`r10_match_result_encode`).
+  "Ended the process". The direct keyed encode of a matched result writes
+  `NSRegularExpression`, `NSRangeLocation`, `NSRangeLength` and `NSRangeArray`
+  at archive top level (`r10_match_result_encode`).
 
 ## Not probed
 

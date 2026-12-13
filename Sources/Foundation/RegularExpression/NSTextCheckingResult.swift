@@ -83,10 +83,7 @@ open class NSTextCheckingResult: NSObject, NSCopying, NSSecureCoding {
 
     @available(iOS 11.0, *)
     open func range(withName name: String) -> NSRange {
-        guard let expression else {
-            nashiUnimplemented("NSTextCheckingResult.range(withName:)")
-        }
-        guard let index = expression.groupIndex(named: name), index < numberOfRanges else {
+        guard let index = expression?.groupIndex(named: name), index < numberOfRanges else {
             return regexNotFound
         }
         return range(at: index)
