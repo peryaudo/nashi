@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSString/h17_range_zero_both",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56a97f30ce31c4fb7524b2e7a89d58015e91cf811999d4e3868d0f6ff6f1f66e"
+}
