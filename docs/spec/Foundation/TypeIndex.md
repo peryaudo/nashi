@@ -102,8 +102,9 @@ letters and digits becomes `_`, with none at the ends. Examples:
   runtime-presence probes (`NSClassFromString`, `dlsym`). `NSClassFromString` finds only
   Objective-C-visible classes, so it cannot tell a Swift-only type apart; `compile_ProgressManager`,
   `compile_ProgressReporter` and `compile_Subprogress` therefore record
-  `#available(iOS 27.0, macOS 27.0, *)` (key `introducedVersionReached`), which does differ with the
-  runtime version. An earlier `NSClassFromString` golden for the first two (`present` false) is
+  `#available(iOS 27.0, macOS 27.0, *)` (key `introducedVersionReached`). This observes the
+  runtime version the oracle reports, not Foundation behavior of these names; their goldens change
+  when the oracle's runtime moves. An earlier `NSClassFromString` golden for the first two (`present` false) is
   uninformative and is no observation about the runtime. The goldens of these three probes and of
   `compile_NSRealMemoryAvailable` await the oracle. `compile_Subprogress` once recorded the printed
   name of `Progress`; that moved to `compile_Progress_name`.
@@ -700,20 +701,21 @@ version. Its URL is in `api-docs/Foundation.json`.
 ## Printed type names
 
 Domain: `String(describing: T.self)` for a type `T` of Foundation. Rules the goldens show (oracle
-observation): an NS-bridged class or structure prints its Objective-C name (`Bundle` prints
-`NSBundle`, `Progress` prints `NSProgress`); a nested type prints without its parent (the holdout
-holds `Morphology.Pronoun`, `URL.FormatStyle`); a Swift-only type and an enumeration print the
-bare Swift name. Public probes (`compile_<Name>_name`, key `name`): `Bundle`, `FileManager`,
-`Locale`, `IndexPath`, `DateInterval`, `Decimal`, `AttributedString`, `ByteCountFormatter`,
+observation): a class bridged to an Objective-C class prints its Objective-C name (`Bundle` prints
+`NSBundle`, `Progress` prints `NSProgress`, `FileManager` prints `NSFileManager`); of the bridged
+structures only `Decimal` prints an NS name (`NSDecimal`), while `Locale`, `IndexPath`,
+`DateInterval` and `AttributedString` print their Swift names; a nested type prints without its
+parent (`Decimal.FormatStyle`); a Swift-only type and an enumeration print the bare Swift name.
+Public probes (`compile_<Name>_name`, key `name`): `Bundle`, `FileManager`, `Locale`,
+`IndexPath`, `DateInterval`, `Decimal`, `AttributedString`, `ByteCountFormatter`,
 `DateComponentsFormatter`, `Progress`; nested type `Decimal.FormatStyle`; enumerations
 `NSGrammaticalCase` (NS-bridged) and `FormatStyleCapitalizationContext` (Swift-only). Their
-goldens are written by the oracle; the whole domain (every Foundation type) is not recorded.
-The holdout covers the same three rules over other types.
+goldens are written by the oracle. The claim is limited to these 13 recorded names; the rest of
+the domain is not recorded, and the memo states no rule for it beyond what these show.
 
 ## Probe files
 
 - Public: 281 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 14 record a printed type name, 6 record
   runtime presence or version reached.
-- Holdout: a sample of the classes, structures and enumerations has a second probe over the same
-  name; the files are under the protected holdout path.
+- Holdout: files under the protected holdout path.
