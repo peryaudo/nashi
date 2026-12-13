@@ -1107,3 +1107,8 @@ At branch head `838c403ea`, `harness/long-run wait fm-conform` reported
 `state=exited` and `exit=killed` for `make conform FILTER=Foundation/FileManager`.
 The command printed only the conform invocation. The current public suite
 still lacks a target verdict.
+
+After the three shared-delegate goldens were recorded at `1b64333b4`,
+`harness/long-run wait file-manager` reported `state=exited` and `exit=killed`
+for `make conform FILTER=Foundation/FileManager`. The refreshed suite has no
+target verdict.
