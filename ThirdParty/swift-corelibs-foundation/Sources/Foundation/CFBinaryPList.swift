@@ -29,7 +29,14 @@ internal final class KeyedArchiverUID: NSObject {
     }
 
     // NSCoding.md Y16 and NSAttributedString.md W1–W9 observe the reference payload.
-    override var description: String { "<CFKeyedArchiverUID>{value = \(value)}" }
+    // URLRequest.md U46 observes the addresses in both descriptions.
+    override var description: String {
+        let address = UInt(bitPattern: Unmanaged.passUnretained(self).toOpaque())
+        let typeAddress = UInt(bitPattern: ObjectIdentifier(KeyedArchiverUID.self))
+        return "<CFKeyedArchiverUID 0x\(String(address, radix: 16)) [0x\(String(typeAddress, radix: 16))]>{value = \(value)}"
+    }
+
+    override var debugDescription: String { description }
 }
 
 /// The high four bits of the byte an object begins with.

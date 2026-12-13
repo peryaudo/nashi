@@ -419,27 +419,44 @@ The overlay's storage and forwarding details are historical implementation detai
 
 ### UID descriptions and other coders
 
-The oracle has not yet answered the probes of this section.
-
-- U46. The XML archive field probes resolve a reference through a dictionary or
-  through its description. `coding_uid_description_parsed` parses a hand-written
-  XML property list of `CF$UID` entries with the values 0, 1, 7, 255 and 65536.
-  `coding_uid_description_archive_root` parses the archive of a request and takes
-  the reference to its root. Both record whether each parsed value casts to a
-  dictionary, and its describing and reflecting texts with the digits after every
-  `0x` replaced by one mark, since an address differs between runs.
-- U47. The `coding_coder_keyed_*` probes pass a request to a custom `NSCoder`
-  that allows keyed coding. The encode probes record the method, key and value of
-  each call for a fresh request, one with many properties set, the same one with
-  a coder that requires secure coding, and one with a body stream. The two
-  round-trip probes hand the recorded values to `init(coder:)` of the immutable
-  and the mutable class, and `…_decode_no_keys` hands it a coder with no values.
-  The calls are recorded sorted, so their order is not compared.
-- U48. The `coding_coder_unkeyed_*` probes use a coder that does not allow keyed
-  coding. They record the encode calls in order for a fresh request and one with
-  many properties set, and replay the latter's values to `init(coder:)`.
+- U46. The parsed XML values for 0, 1, 7, 255 and 65536 and the parsed archive
+  root reference for 1 do not cast to dictionaries. Describing and reflecting
+  produce the same text in the form `<CFKeyedArchiverUID 0x# [0x#]>{value = n}`,
+  with address digits masked by the probes
+  (`coding_uid_description_parsed`, `coding_uid_description_archive_root`).
+- U47. A custom keyed coder receives three positional Objective-C `i` integers
+  and the named fields. A nonsecure coder receives the properties and trailing
+  nil as positional objects. A secure coder receives them under the named
+  property keys and terminal key from U33. The named fields use the Bool,
+  CInt, Double, Int and object methods. The fresh immutable request encodes
+  false at position 0 and zero flags. The sampled mutable requests encode true
+  at position 0 and include bit 2 in their flags. The body stream adds the HTTP
+  section with a nil data slot. See `coding_coder_keyed_encode_default`,
+  `coding_coder_keyed_encode_configured`, `coding_coder_keyed_encode_secure`
+  and `coding_coder_keyed_encode_body_stream`.
+  Replaying the nonsecure calls reconstructs the recorded request properties
+  on either class and resets pipelining to false
+  (`coding_coder_keyed_decode_round_trip`,
+  `coding_coder_keyed_decode_mutable_round_trip`). An empty coder returns nil
+  after the first integer read without calling `failWithError`
+  (`coding_coder_keyed_decode_no_keys`).
+- U48. The unkeyed coder receives the three Objective-C `i` integers followed
+  by the positional properties and a trailing nil. The configured request
+  round trip consumes all 26 values. The recorded properties carried by named
+  fields stay at their defaults. See `coding_coder_unkeyed_encode_default`,
+  `coding_coder_unkeyed_encode_configured` and
+  `coding_coder_unkeyed_decode_round_trip`.
 
 ### Not probed
+
+- Secure custom decoding uses the keyed property names and class-restricted
+  object reads. A secure replay of the configured request would establish the
+  allowed classes and which reads the simulator performs.
+- Encoding a configured immutable copy and a fresh mutable request to custom
+  coders would isolate how mutability and configuration affect position 0 and
+  flag bit 2. The target uses request mutability for both.
+- The UID probes mask both addresses. The target uses the UID object address
+  and a shared type address for the two positions.
 
 - No probe decodes bytes actually emitted by the other system, and none can
   under the current probe model. A probe runs on one system at a time. Simulator

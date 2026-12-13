@@ -1,17 +1,21 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import FoundationEssentials
-internal import NashiRuntime
 
 // URLRequest.md U28-U30 describe the observed round trips.
 extension NSURLRequest: NSSecureCoding {
     @objc public class var supportsSecureCoding: Bool { true }
 
     @objc open func encode(with coder: NSCoder) {
-        guard let archiver = coder as? NSKeyedArchiver else {
-            nashiUnimplemented("NSURLRequest.encode(with:)")
+        let state = requestState
+        let isMutable = self is NSMutableURLRequest
+        if let archiver = coder as? NSKeyedArchiver {
+            archiver.withSharedStrings {
+                encodeRequestArchive(state, isMutable: isMutable, with: archiver)
+            }
+        } else {
+            encodeRequestArchive(state, isMutable: isMutable, with: coder)
         }
-        archiver.withSharedStrings { encodeRequestArchive(requestState, with: archiver) }
     }
 }
 
@@ -28,7 +32,7 @@ private let falseArchiveFields = [
     "useEnhancedPrivacyMode"
 ]
 
-private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool, Int64)] = [
+private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool, Int32)] = [
     ("allowsExpensiveNetworkAccess", \.allowsExpensiveNetworkAccess, true, 2),
     ("allowsConstrainedNetworkAccess", \.allowsConstrainedNetworkAccess, true, 2),
     ("allowsUCA", \.allowsUltraConstrainedNetworkAccess, false, 1),
@@ -38,6 +42,11 @@ private let archiveFlags: [(String, WritableKeyPath<RequestState, Bool>, Bool, I
 private let archiveBooleanFlags: [(String, WritableKeyPath<RequestState, Bool>)] = [
     ("assumesHTTP3Capable", \.assumesHTTP3Capable),
     ("allowsPersistentDNS", \.allowsPersistentDNS)
+]
+
+private let archiveTimeFields = ["payloadTransmissionTimeout", "startTimeoutTime"]
+private let archiveOptionalObjectFields = [
+    "boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "trackerContext"
 ]
 
 private let archiveHeaderPayloadKey = "__hhaa__"
@@ -52,7 +61,10 @@ private enum RequestArchiveFlag {
     static let explicitTimeout: Int64 = 1 << 8
 }
 
-private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArchiver) {
+private func encodeRequestArchive(_ state: RequestState, isMutable: Bool, with coder: NSCoder) {
+    let archiver = coder as? NSKeyedArchiver
+    let keyed = coder.allowsKeyedCoding
+    let secure = keyed && coder.requiresSecureCoding
     let hasHTTPProperties = state.explicitHTTPMethod != nil || state.allHTTPHeaderFields != nil ||
         state.httpBody != nil || state.hasExplicitHTTPBody || state.explicitPipelining != nil
     var numbers: [Int64: NSNumber] = [:]
@@ -65,10 +77,15 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     let trueValue = NSNumber(value: true)
     let falseValue = NSNumber(value: false)
     func boolean(_ value: Bool) -> NSNumber { value ? trueValue : falseValue }
-    coder.encodePositionalInteger(2)
-    coder.encodePositionalInteger(9)
-    coder.encodePositionalInteger(hasHTTPProperties ? 22 : 16)
-    var flags = RequestArchiveFlag.base
+    let prefix: [Int32] = [2, 9, hasHTTPProperties ? 22 : 16]
+    for var value in prefix {
+        if let archiver {
+            archiver.encodePositionalInteger(Int64(value))
+        } else {
+            coder.encodeValue(ofObjCType: "i", at: &value)
+        }
+    }
+    var flags = isMutable ? RequestArchiveFlag.base : 0
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
@@ -76,7 +93,7 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
     let zeroTime = NSNumber(value: 0.0)
     var properties: [Any?] = [
-        boolean(true), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
+        boolean(isMutable), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
         boolean(state.httpShouldHandleCookies), number(flags), nil, nil, boolean(state.allowsCellularAccess),
         boolean(false), number(0), zeroTime, zeroTime,
@@ -92,35 +109,36 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         let payload = BinaryPropertyListWriter.data(of: arrays)!
         headers.setObject(archiveHeaderPayloadPrefix + payload.base64EncodedString(),
                           forKey: archiveHeaderPayloadKey as NSString)
-        properties += [nil, NSNumber(value: Int64(2)), state.httpMethod, headers, state.httpBody, nil]
+        properties += [nil, NSNumber(value: Int32(2)), state.httpMethod, headers, state.httpBody, nil]
     }
     for (index, property) in properties.enumerated() {
-        let key = coder.requiresSecureCoding ? securePropertyPrefix + String(index) : nil
+        let key = secure ? securePropertyPrefix + String(index) : nil
         // URLRequest.md U38. The HTTP method has a separate reference from shared strings.
-        if index == 18, let method = property as? String {
-            coder.encodeUnsharedString(method, forKey: key)
+        if index == 18, let archiver, let method = property as? String {
+            archiver.encodeUnsharedString(method, forKey: key)
         } else if let key {
             coder.encode(property, forKey: key)
         } else {
             coder.encode(property)
         }
     }
-    if coder.requiresSecureCoding {
+    if secure {
         coder.encode(nil, forKey: "__nsurlrequest_proto_props")
     } else {
         coder.encode(nil as Any?)
     }
+    guard keyed else { return }
     for key in falseArchiveFields { coder.encode(false, forKey: key) }
-    for key in ["payloadTransmissionTimeout", "startTimeoutTime"] { coder.encode(0.0, forKey: key) }
-    coder.encode(Int64(0), forKey: "allowedProtocolTypes")
+    for key in archiveTimeFields { coder.encode(0.0, forKey: key) }
+    coder.encodeCInt(0, forKey: "allowedProtocolTypes")
     for (key, property) in archiveBooleanFlags { coder.encode(state[keyPath: property], forKey: key) }
-    for key in ["boundInterfaceIdentifier", "contentDispositionEncodingFallbackArray", "trackerContext"] {
+    for key in archiveOptionalObjectFields {
         coder.encode(nil, forKey: key)
     }
     coder.encode(state.cookiePartitionIdentifier, forKey: "cookiePartitionIdentifier")
-    coder.encode(Int64(bitPattern: UInt64(state.attribution.rawValue)), forKey: "attribution")
+    coder.encode(Int(bitPattern: state.attribution.rawValue), forKey: "attribution")
     for (key, property, initial, nondefault) in archiveFlags {
-        coder.encode(Int64(state[keyPath: property] == initial ? 0 : nondefault), forKey: key)
+        coder.encodeCInt(state[keyPath: property] == initial ? 0 : nondefault, forKey: key)
     }
 }
 
@@ -135,12 +153,23 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
         let key = secureLayout ? securePropertyPrefix + String(index) : "$" + String(index + 3)
         return coder.decodeObject(of: classes, forKey: key)
     }
-    func number(_ index: Int) -> NSNumber? { read(index, [NSNumber.self]) as? NSNumber }
     guard coder.decodePositionalInteger(at: 0) == 2,
           coder.decodePositionalInteger(at: 1) == 9,
           let count = coder.decodePositionalInteger(at: 2),
           count == 16 || count == 22,
-          let timeout = number(2), let policy = number(3), let cookies = number(5),
+          var state = decodeRequestProperties(count: Int(count), read: read) else { return nil }
+    state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
+    let attribution = UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution"))
+    decodeNamedRequestProperties(
+        attribution: attribution, int: coder.decodeInt64(forKey:), bool: coder.decodeBool(forKey:), into: &state
+    )
+    guard coder.error == nil else { return nil }
+    return RequestStorage(state)
+}
+
+private func decodeRequestProperties(count: Int, read: (Int, [AnyClass]) -> Any?) -> RequestState? {
+    func number(_ index: Int) -> NSNumber? { read(index, [NSNumber.self]) as? NSNumber }
+    guard let timeout = number(2), let policy = number(3), let cookies = number(5),
           let flags = number(6), let cellular = number(9), let service = number(14) else {
         return nil
     }
@@ -172,13 +201,59 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
         }
         state.httpBody = read(20, [NSData.self]) as? Data
     }
-    state.cookiePartitionIdentifier = coder.decodeObject(of: NSString.self, forKey: "cookiePartitionIdentifier") as String?
-    state.attribution = NSURLRequest.Attribution(rawValue: UInt(truncatingIfNeeded: coder.decodeInt64(forKey: "attribution")))!
+    return state
+}
+
+private func decodeNamedRequestProperties(
+    attribution: UInt, int: (String) -> Int64, bool: (String) -> Bool, into state: inout RequestState
+) {
+    state.attribution = NSURLRequest.Attribution(rawValue: attribution)!
     for (key, property, initial, _) in archiveFlags {
-        state[keyPath: property] = (coder.decodeInt64(forKey: key) == 0) == initial
+        state[keyPath: property] = (int(key) == 0) == initial
     }
     for (key, property) in archiveBooleanFlags {
-        state[keyPath: property] = coder.decodeBool(forKey: key)
+        state[keyPath: property] = bool(key)
+    }
+}
+
+private func decodeCustomRequestArchive(_ coder: NSCoder) -> RequestStorage? {
+    func readInteger() -> Int32 {
+        var value: Int32 = 0
+        coder.decodeValue(ofObjCType: "i", at: &value)
+        return value
+    }
+    guard readInteger() == 2, readInteger() == 9 else { return nil }
+    let count = Int(readInteger())
+    guard count == 16 || count == 22 else { return nil }
+
+    let keyed = coder.allowsKeyedCoding
+    let secure = keyed && coder.requiresSecureCoding
+    let properties: [Any?]
+    if secure {
+        let classes: [AnyClass] = [NSNumber.self, NSURL.self, NSString.self, NSDictionary.self, NSData.self]
+        properties = (0..<count).map { coder.decodeObject(of: classes, forKey: securePropertyPrefix + String($0)) }
+        _ = coder.decodeObject(of: classes, forKey: "__nsurlrequest_proto_props")
+    } else {
+        properties = (0..<count).map { _ in coder.decodeObject() }
+        _ = coder.decodeObject()
+    }
+    guard var state = decodeRequestProperties(count: count, read: { index, _ in properties[index] }) else {
+        return nil
+    }
+    if keyed {
+        func object(_ key: String, classes: [AnyClass]) -> Any? {
+            secure ? coder.decodeObject(of: classes, forKey: key) : coder.decodeObject(forKey: key)
+        }
+        state.cookiePartitionIdentifier = object("cookiePartitionIdentifier", classes: [NSString.self]) as? String
+        for key in archiveOptionalObjectFields { _ = object(key, classes: [NSString.self, NSArray.self]) }
+        for key in falseArchiveFields { _ = coder.decodeBool(forKey: key) }
+        for key in archiveTimeFields { _ = coder.decodeDouble(forKey: key) }
+        _ = coder.decodeCInt(forKey: "allowedProtocolTypes")
+        decodeNamedRequestProperties(
+            attribution: UInt(bitPattern: coder.decodeInteger(forKey: "attribution")),
+            int: { Int64(coder.decodeCInt(forKey: $0)) },
+            bool: coder.decodeBool(forKey:), into: &state
+        )
     }
     guard coder.error == nil else { return nil }
     return RequestStorage(state)
@@ -186,8 +261,8 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
 
 @_cdecl("_NashiDecodeRequestState")
 internal func decodeRequestState(_ coder: NSCoder) -> AnyObject? {
-    guard let unarchiver = coder as? NSKeyedUnarchiver else {
-        nashiUnimplemented("NSURLRequest.init(coder:)")
+    if let unarchiver = coder as? NSKeyedUnarchiver {
+        return decodeRequestArchive(unarchiver)
     }
-    return decodeRequestArchive(unarchiver)
+    return decodeCustomRequestArchive(coder)
 }
