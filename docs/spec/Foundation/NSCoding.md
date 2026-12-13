@@ -2056,6 +2056,9 @@ collection and value classes in secure binary and XML archives.
   set member. The reader throws with code 4864 for both dictionary length mismatches,
   `NS.count = -1` and `NS.count0` set to 0, -1, `Int.max - 1` or `Int.max`. The duplicate reference
   decodes without error to one distinct member with multiplicity 2.
+  `y19_g_counted_2p28` records a successful read at multiplicity 2²⁸.
+  The larger attempts at 2²⁹ and 2³⁰ timed out, leaving the upper limit
+  open (see "Not probed").
 
 ### Target dependencies
 
