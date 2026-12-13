@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h19_object_positional_locale_description_h",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "present/z"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c1bcd2881308076ab4bc0d5ab9a16b4cbd6555175b520d11a538f7e1d368452"
+}

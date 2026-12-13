@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h19_object_with_locale_description",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "withLocale"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af63bbf903ceb1d48f8dd9417f1768a03ecc3259e8724b34c40ef8577254d930"
+}

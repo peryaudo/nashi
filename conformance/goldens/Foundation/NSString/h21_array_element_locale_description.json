@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h21_array_element_locale_description",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "(\n    plain\n)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bd39523c92d897c83681a5a866f91199cf98f1b3080fae333c63cb47a93426"
+}

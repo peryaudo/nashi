@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSString/h20_object_without_locale_description",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "<plain>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d86e78d782cba10098e4df11a570a185790631c21fdb9cc62abd87f5107a6ca"
+}
