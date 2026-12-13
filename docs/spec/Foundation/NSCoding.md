@@ -2184,3 +2184,11 @@ compile probe and golden under NSCoding, retained as coverage that no API
 listing entry names: `compile_class_JSONSerialization` and
 `compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no
 NSCoding compile probe.
+
+Where the ten sit in the `symbols` array differs between this branch and main,
+both in position and in their order among themselves. They are left that way:
+`tools/api-docs-merge`, run on the merge base, main `eda61e1a1` and this branch,
+takes identical entries once, and its result holds the ten exactly as main
+does, in main's order. Reordering them in a later commit of this branch would
+move entries its parent commit holds, which the driver reports as a conflict
+when that commit is replayed onto main's order.
