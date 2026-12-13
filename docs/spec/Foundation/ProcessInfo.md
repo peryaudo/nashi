@@ -188,10 +188,6 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ### K: what the compiler decides (compile probes)
 
-- K2. Whether `ProcessInfo()` compiles: the page lists no initializer, `NSObject` has `init()`.
-  Answers: compiles (and then whether the object is `processInfo`, P2), or refused.
-- K3. Whether `OperatingSystemVersion` is `Equatable`, `Hashable`, `Codable` on the simulator:
-  three probes, each using one (`==`, a `Set`, `JSONEncoder`), compile or are refused.
 - K5. Whether `ProcessInfo.processInfo.userName` compiles for iOS: refused as unavailable is what
   the pages lead to.
 - K6. Whether `ThermalState` and `ActivityOptions` are `CaseIterable` / `Comparable`: the pages do
@@ -202,6 +198,12 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 - K1. Assigning the shared instance to an `NSObject` compiles
   (`compile_superclass_NSObject`).
+- K2. Direct construction returns an object distinct from the shared agent
+  (`compile_ProcessInfo_init`).
+- K3. The tested versions compare equal or different by their components
+  (`compile_OperatingSystemVersion_equatable`), duplicate versions occupy one set
+  entry (`compile_OperatingSystemVersion_hashable`), and the tested version round-trips
+  through JSON (`compile_OperatingSystemVersion_codable`).
 - K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
   All three components can be reassigned and read back
   (`compile_OperatingSystemVersion_mutable`).
@@ -240,9 +242,11 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   would need to share the clock used by POSIX calls in the same process.
 - T1–T3. The named thermal values are 0 through 3 and the simulator reports nominal. The
   failable initializer preserves all tested inputs, including -1, 4 and Int.max
-  (`t1_thermal_init_raw`). Both public switch probes select the four named branches
-  (`compile_enum_ThermalState_switch_exhaustive` and
-  `compile_enum_ThermalState_switch_unknown_default`). The target imports an open
+  (`t1_thermal_init_raw`). All three public switch forms select the four named branches
+  (`compile_enum_ThermalState_switch_exhaustive`,
+  `compile_enum_ThermalState_switch_unknown_default`, and
+  `compile_enum_ThermalState_switch_no_default`). Raw value 4 reached the
+  `@unknown default` branch (`t1_thermal_unnamed_unknown_default`). The target imports an open
   integer enum and exposes it as `ProcessInfo.ThermalState`.
   Low Power Mode is false (`t2_low_power`). Both notification names are implemented
   from `t3_notification_names`.
@@ -270,9 +274,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 ## Not probed
 
-- The compile probes establish the member types and Sendable conformances. Separate construction
-  of the process agent, version conformance checks, availability and the deprecated OS
-  diagnostic remain open (K2, K3, K5–K7). The deprecated OS return values
+- The compile probes establish the member types and Sendable conformances. The remaining availability, conformance and
+  deprecated OS diagnostic questions are K5–K7. The deprecated OS return values
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. The unique-string suffix requires a probe comparing its
@@ -288,11 +291,6 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ
   between runs or hosts; only the relations above are probed.
-- A thermal-state switch listing the four named cases without a default has no public
-  compiler-diagnostic probe. Both existing switch probes include `@unknown default`.
-  A compile probe omitting the default would settle the diagnostic. Switching over
-  a value constructed from raw value 4 with `@unknown default` would settle the
-  fallback branch for unnamed values.
 - The two notifications being posted: the simulator's thermal state and Low Power Mode cannot be
   changed by a probe through public API. Settled only by an input that changes them, which no
   probe has.
@@ -305,7 +303,7 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
 
 Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (members as key paths
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
-conformance. K1 and K4 have successful compile goldens. The other K cases remain open.
+conformance. K1–K4 have successful compile goldens. K5–K7 remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g4`, `o1` to `o6`,
 `m1` to `m4`, `t1` to `t3`, `a1` to `a5`). The target judge reported 103/103 public probes
 passing against the refreshed goldens. `A3` (`endActivity` twice or of
