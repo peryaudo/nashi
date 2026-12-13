@@ -1469,9 +1469,10 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
   `NSDate` results preserve the exact reference-date interval.
 - With `allowsKeyedCoding` false, `y18_set_unkeyed_short_precondition` records a
   one-member set conforming to `NSCoding` and an empty log before coding.
-  `y18_set_unkeyed_short_array` records `encodeValue i` then `encode(_:) NSString a` (the logged object is an `NSString` with value `a`)
-  for an array containing the same string. See Y18(d) under “Ended the process” for
-  the unkeyed set runs that ended before returning a log.
+  For an array containing the same string, `y18_set_unkeyed_short_array` records
+  `encodeValue i` then `encode(_:) NSString a`. The first entry gives only the type
+  code. The second records that the object passes `is NSString` and its description
+  is `"a"`. See Y18(d) under “Ended the process” for the unkeyed set runs.
 
 #### Y19. Reading edited XML archives
 
@@ -1592,9 +1593,9 @@ inputs; the probes named take the place of the one that ended.
   The observed boundary is the set coding sequence with `allowsKeyedCoding` false.
   `y18_set_unkeyed_short_precondition` records that flag, a one-member set conforming
   to `NSCoding` and an empty log before coding. With the flag also false,
-  `y18_set_unkeyed_short_array` encodes an array containing the same string and logs
-  `encodeValue i` followed by `encode(_:) NSString a` (the logged object is an `NSString` with value `a`). Neither shorter
-  probe establishes a precondition on a particular set method.
+  `y18_set_unkeyed_short_array` completes the array encode and returns the two calls
+  in [Y18](#y18-calls-to-a-recording-coder). Neither shorter probe establishes a
+  precondition on a particular set method.
 - F8. `NSKeyedUnarchiver()` (the deprecated `init()`), before any property was read.
   Precondition: none can be given beyond that the initializer is never called; every call ended
   the process. `f8_policies` now reads the policies of `init(forReadingFrom:)` and
