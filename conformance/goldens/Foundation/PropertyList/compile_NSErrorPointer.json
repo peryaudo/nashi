@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/PropertyList/compile_NSErrorPointer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "534a7ce59403939e4cd33a156d42b82705004f66ff054dec5d148d8bd42fd24f"
+}
