@@ -755,14 +755,15 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   subclass and the symbol `goal`. Both use the runtime class name.
   These results distinguish the override requirement from Swift class visibility and explicit
   archive naming.
-- U5 Whether the override requirement holds outside `Unit`. Each probe records the subclass's
-  `supportsSecureCoding` and what a secure `archivedData(withRootObject:requiringSecureCoding:)`
-  gives, success or error domain and code. A user `NSSecureCoding` class under `NSObject` with a
-  subclass that declares `init(coder:)` and inherits the property
-  (`secure_inherited_support_own_coder`), one that also overrides it
-  (`secure_overridden_support_own_coder`) and one that declares no members
-  (`secure_inherited_support_memberless`); a `UnitConverterLinear` subclass that declares
-  `init(coder:)` and inherits the property (`linear_secure_inherited_support_own_coder`).
+- U5 The override requirement also applies to the tested user subclasses of an
+  `NSObject` class that adopts `NSSecureCoding` and to the tested subclass of
+  `UnitConverterLinear`. The inherited property returns true, but secure archive creation
+  throws `NSCocoaErrorDomain` 4866 for the memberless subclass
+  (`secure_inherited_support_memberless`) and for the subclasses declaring their own
+  `init(coder:)` (`secure_inherited_support_own_coder`,
+  `linear_secure_inherited_support_own_coder`). The user subclass that also overrides
+  `supportsSecureCoding` to return true archives successfully
+  (`secure_overridden_support_own_coder`).
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two

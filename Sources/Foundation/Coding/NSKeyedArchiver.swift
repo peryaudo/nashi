@@ -239,13 +239,13 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // Measurement.md U5. A secure Unit subclass must declare its own support.
+    // Measurement.md U5. A subclass must declare its own support for secure archiving.
     private static func supportsSecureArchive(_ object: AnyObject) -> Bool {
         let cls: AnyClass = type(of: object)
         guard (cls as? NSSecureCoding.Type)?.supportsSecureCoding == true else { return false }
-        guard cls is Unit.Type, cls != Unit.self, let parent = class_getSuperclass(cls) else { return true }
         let selector = #selector(getter: Unit.supportsSecureCoding)
-        return class_getClassMethod(cls, selector) != class_getClassMethod(parent, selector)
+        guard let inherited = class_getClassMethod(class_getSuperclass(cls), selector) else { return true }
+        return class_getClassMethod(cls, selector) != inherited
     }
 
     private func reference(to object: AnyObject) -> KeyedArchiverUID? {
