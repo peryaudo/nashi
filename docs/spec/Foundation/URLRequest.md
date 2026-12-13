@@ -242,13 +242,17 @@ The overlay's storage and forwarding details are historical implementation detai
   disabled and pipelining is explicitly assigned, respectively. In both coding
   modes, explicitly assigning either pipelining value sets bit 6 and adds an HTTP
   section (`coding_archive_fields_pipelining`, `coding_archive_fields_pipelining_off`).
+  After secure decoding, the property reads false for either original assignment.
+  Re-archiving in either coding mode retains bit 6 and the HTTP section
+  (`coding_rearchive_decoded_pipelining_false`, `coding_rearchive_decoded_pipelining_true`).
   Bits 7 and 8 distinguish
   an explicitly assigned cache policy or timeout even when the assigned value
   is the default (`coding_archive_fields_cachePolicy_explicit_default` and
   `coding_archive_fields_timeout_explicit_default`).
   Setting a method explicitly, including GET, or adding headers, setting a
-  body also makes an HTTP section appear. Assigning GET after PUT keeps the
-  section and stores GET (`coding_archive_fields_method_reset_get`). See
+  a body also makes an HTTP section appear. After assigning PUT, assigning GET
+  explicitly or assigning nil keeps the section and stores GET in both coding modes
+  (`coding_archive_fields_method_reset_get`, `coding_archive_fields_method_nil_after_put`). See
   `coding_archive_fields_method_explicit_get`, `coding_archive_fields_headers_empty_assign`,
   `coding_archive_fields_body_empty`.
   The section stores the method, a mutable header dictionary and the optional
