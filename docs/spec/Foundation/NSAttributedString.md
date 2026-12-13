@@ -502,8 +502,8 @@ A trailing star denotes every public probe with that prefix.
 | U10 | The missing name gives nil over (0, 1) for the effective range and (0, 4) for the longest. | `u10_absent_*` |
 | U11 | Both halves join for equal mutable strings, equal Swift structures and numerically equal integer and floating-point objects. | `u11_equal_*`, `u11_number_int_double` |
 | U12 | The name spans (0, 4) and the dictionary spans (0, 1). | `u12_attribute_vs_attributes` |
-| U13 | The outside limit yields (2, 2), the empty limit at the index (2, 0) and the empty limit at the end (0, 0). | `u13_limit_*`, `x2_limit_empty_at_end` |
-| U14 | The pointer receives (0, 3) for the missing value and (0, 6) at the last index. | `u14_range_*` |
+| U13 | The outside limit yields (2, 2), the empty limit at the index (2, 0) and the empty limit at the end (0, 0). | `u13_limit_*` (incl. `beyond_short_run*`), `x2_limit_empty_at_end` |
+| U14 | The pointer receives (0, 3) for the missing value and (0, 6) at the last index. | `u14_range_*`, `u14_empty_text_pointer_*` |
 | U15 | Both absent stretches trigger calls with nil, as does the entire plain range. | `u15_enumerate_absent_*` |
 | U16 | Empty ranges make no calls. | `u16_empty_*` |
 | U17 | Whole range gives one call, empty ranges at and beyond the end none. Nonempty overrun ended the process as recorded below. | `u17_enumerate_*` |
@@ -513,12 +513,12 @@ A trailing star denotes every public probe with that prefix.
 | U21 | The next location after deletion is 0, after lengthening 4. Both walks make three calls. Deletion leaves cdef. | `u21_*` |
 | U22 | Equality holds across edit histories, mutability, equal mutable string values and equal integer and floating-point numbers. | `u22_*` |
 | U23 | Both equality operations accept equal attributed strings. Plain strings, a number and nil compare unequal. | `u23_*` |
-| U24 | Hashes agree for equal strings and for the same text with and without an attribute. | `u24_hash_*` |
+| U24 | Hashes agree for equal strings and for the same text with and without an attribute. | `u24_hash_*` (incl. `different_texts`, `different_length`) |
 | U25 | The immutable copy of immutable text is identical. A mutable receiver gives an independent immutable copy. Mutable copies tested are mutable, equal at creation and independent. | `u25_copy_*`, `u25_mutable_copy_*` |
-| U26 | Empty text prints nothing. Each stretch prints its text, an opening brace and newline, four spaces and `key = value;` plus newline per entry, then a closing brace. Keys print j then k. The next stretch follows immediately. Plain and single-key debug texts match descriptions. | `u26_description_*`, `u26_debug_description_*` |
+| U26 | Empty text prints nothing. Each stretch prints its text, an opening brace and newline, four spaces and `key = value;` plus newline per entry, then a closing brace. Keys print j then k. The next stretch follows immediately. Plain and single-key debug texts match descriptions. | `u26_description_*` (incl. `three_keys`, `value_with_spaces`, `nested_values`), `u26_debug_description_*` |
 | U27 | At the start insertion takes the first attributes, between runs and at the end the preceding ones, into empty text none. Replacement across runs inherits the first. Empty replacement leaves the outside cells. | `u27_*` |
 | U28 | A plain attributed argument carries no attributes. Insertion at length appends. Empty append preserves equality and setting empty gives length zero. | `u28_*` |
-| U29 | Self-append gives abab with k on offsets 0 and 2. Self-insertion at 1 gives aabb with k on all four units. | `u29_append_self`, `u29_insert_self` |
+| U29 | Self-append gives abab with k on offsets 0 and 2. Self-insertion at 1 gives aabb with k on all four units. | `u29_append_self`, `u29_insert_self`, `u29_insert_self_three_runs` |
 | U30 | Reverse is 2, the longest-range option is 1048576, empty is 0 and raw 5 survives unchanged. | `u30_raw_*` |
 | U31 | Setting nil clears the range and compares equal to setting an empty dictionary. | `u31_set_nil*` |
 | U32 | All four attribute edits leave cells unchanged on both empty ranges. | `u32_*` |
@@ -543,19 +543,13 @@ A trailing star denotes every public probe with that prefix.
   Read the actual unit of the split substring to check preservation of an unpaired surrogate.
 - Repeat `u7_swift_int` and `u7_swift_string` with casts to `NSNumber` and `NSString`.
   The target stores the Swift values and lets the bridge handle those casts.
-- At index zero of empty text, try a non-nil effective range pointer with both
-  lookups. The target returns an empty dictionary or a missing value and writes (0, 0).
-  For the other empty-range edits at length plus one listed under X4, it uses the
-  documented bounds. Test a negative location with an empty range separately.
-- The target intersects the maximal run with the limit. Try a limit entirely beyond
-  a short first run to distinguish an empty intersection from a range at the limit.
-- Compare equal-length different texts for hash equality. The target hashes UTF-16
-  content. Compare composed and decomposed text directly for literal equality.
-  Try three unsorted keys and a string value containing spaces to check the target's
-  ascending order and plain value formatting.
-- For self-insertion, the target reads the source runs after plain insertion and
-  copies each effective run starting within the original length. Insert a string
-  with three distinct runs into itself at the second boundary to test this order.
+- Test a negative location with an empty range separately. Other empty-range edits at
+  length plus one (X4) use the documented bounds.
+- The oracle answers for the empty-text pointer lookups (`u14_empty_text_pointer_*`),
+  the limit beyond a short run (`u13_limit_beyond_short_run*`), three-key and spaced
+  or collection value descriptions (`u26_description_*`), different-text hashes
+  (`u24_hash_different_*`) and three-run self-insertion (`u29_insert_self_three_runs`)
+  are recorded in their goldens; the code follows them once they exist.
 - Compare two different non-Equatable Swift values and two references to one Swift
   class instance. The target uses identity where neither object nor Swift value
   equality is available.
