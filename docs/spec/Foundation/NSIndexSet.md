@@ -9,14 +9,10 @@ descriptions), for the struct `NSIndexSetIterator`, and for the bridge between S
 key-value coding is named: `init(coder:)` and the two coding conformances are entries, and their
 behaviour is `Foundation/NSCoding`'s.
 
-Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
-is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs that
-make the open answers differ and the value that tells them apart. The oracle has run the area
-twice; the goldens of `conformance/goldens/Foundation/NSIndexSet/` answer the items, and the
-answers this memo states are under "What the goldens answered", each with its probe. Where
-the memo names what the oracle found for `Foundation/NSSet` or `Foundation/IndexSet`, it says so,
-and that is a fact about that area only; here it is a reason to keep a case apart, not an
-answer.
+The documented behavior below summarizes the cited sources. "Unspecified" lists the
+inputs that distinguish possible answers. "What the goldens answered" cites the public
+probes recorded in `conformance/goldens/Foundation/NSIndexSet/`. Observations from
+`Foundation/NSSet` and `Foundation/IndexSet` explain why some cases have separate probes.
 
 The area was written as a baseline area (PROMPT.md §7.6, "Baseline areas"). The classes, the
 iterator and the bridge are now implemented under `Sources/Foundation/IndexSets/` and in
@@ -92,12 +88,12 @@ pages were not fetched again.
 
 ### The declarations
 
-82 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSIndexSet"`:
+After the oracle build corrections in K3 and K5, 79 entries of `api-docs/Foundation.json`
+carry `"area": "Foundation/NSIndexSet"`.
 
-- `NSIndexSet`, kind `class` [IS]; 35 members: the initializers `init()` (see the decisions),
-  `init(index:)`, `init(indexesIn:)`, `init(indexSet:)`, `init(coder:)`, and two
-  `init(indexesInRange:)` (one designated, one `convenience`, both without text);
-  `contains(_:)` (two: one taking `Int`, one taking `IndexSet`), `contains(in:)`,
+- The class `NSIndexSet` [IS] has 33 members apart from the bridge. The five initializers
+  are `init()`, `init(index:)`, `init(indexesIn:)`, `init(indexSet:)` and `init(coder:)`.
+  The other members include `contains(_:)` (taking `Int` or `IndexSet`), `contains(in:)`,
   `intersects(in:)`, `count`, `countOfIndexes(in:)`; the six block searches
   `index(passingTest:)`, `indexes(passingTest:)`, `index(options:passingTest:)`,
   `indexes(options:passingTest:)`, `index(in:options:passingTest:)`,
@@ -111,8 +107,8 @@ pages were not fetched again.
   `NSSecureCoding`, `Sequence`.
 - `NSMutableIndexSet`, kind `class` [MIS]; 9 members: `init()` (see the decisions),
   `add(_:)` (two: `Int` and `IndexSet`), `add(in:)`, `remove(_:)` (two: `Int` and `IndexSet`),
-  `removeAllIndexes()`, `remove(in:)`, `shiftIndexesStarting(at:by:)`; and 13 conformances: the
-  11 of `NSIndexSet` and `Sendable`, `SendableMetatype`.
+  `removeAllIndexes()`, `remove(in:)`, `shiftIndexesStarting(at:by:)`; and 12 conformances
+  (the 11 of `NSIndexSet` and `SendableMetatype`).
 - `NSIndexSetIterator`, kind `struct` [It]; `next()` and `Element`, recorded as requirements of
   `IteratorProtocol` (no page of their own; [OvN] declares `next()` with the result `Int?` and
   the alias `Element = Int`); and the conformance `IteratorProtocol`.
@@ -137,7 +133,7 @@ they do; no entry moves.
 
 ### Decisions taken from the pages
 
-- Availability is as each page gives it. From iOS 2.0: both classes and most members, the six
+- Availability is as each page gives it. From iOS 2.0: both classes and most members, the
   initializers and `countOfIndexes(in:)` among them (that page gives macOS 10.5 and Mac Catalyst
   13.1). From 4.0: the six block searches and the three `enumerate`. From 5.0: the three
   `enumerateRanges`. From 8.0: `makeIterator()`, `underestimatedCount` and
@@ -153,8 +149,8 @@ they do; no entry moves.
   and what class they answer is K2 and C6.
 - `init(indexesInRange:)`. [IS] lists two pages under that name, with no text and the
   availability of iOS 2.0; they look like the selector spelling next to the Swift name
-  `init(indexesIn:)`. Both are entries as the pages give them; whether a call with that label
-  builds, is ambiguous, or is refused is K3, and the compiler's answer corrects the entries.
+  `init(indexesIn:)`. The oracle build refused the calls with the longer label (K3).
+  Only `init(indexesIn:)` remains in the catalog.
 - The parameters of type `IndexSet` (`init(indexSet:)`, `contains(_:)`, `isEqual(to:)`,
   `add(_:)`, `remove(_:)`) and the results of type `IndexSet` (`indexes(...passingTest:)`) are
   kept as the pages spell them. A probe passes an `NSIndexSet` there only through `as IndexSet`
@@ -162,9 +158,9 @@ they do; no entry moves.
 - `Sendable` and `SendableMetatype` are listed for `NSMutableIndexSet` and not for
   `NSIndexSet`. For `NSMutableSet`, `NSMutableDictionary` and `NSMutableArray` the oracle's build
   refused the `Sendable` conformance that their pages list
-  (`docs/spec/Foundation/NSSet.md`, "What the oracle's build refused"); for index sets that is
-  item K5, and the compile probe of `NSMutableIndexSet:Sendable` stands alone so that a refusal
-  costs one probe and corrects one entry.
+  (`docs/spec/Foundation/NSSet.md`, "What the oracle's build refused"). The build also
+  refused `Sendable` for both index set classes (K5). The `NSMutableIndexSet` entry for
+  `SendableMetatype` remains.
 - [IS] lists `Copyable` and `Escapable`; neither is an entry, as in the earlier areas.
 - `NSEnumerationOptions`, `NSRange`, `NSRangePointer`, `NSNotFound`, `ObjCBool`, `NSCoder` and
   `IndexSet` are used as the types of parameters and results and are not entries of this area.
@@ -720,13 +716,21 @@ build.
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-Every public probe has a golden except `s6_concurrent_indexes`, which is quarantined ("Not
-stable").
+The source digests of all 282 public goldens match the current probes. Only
+`s6_concurrent_indexes` lacks a golden ("Not stable").
 
 ## What the goldens answered
 
 Each answer below is what the named golden records, for those inputs only.
 
+- K1. Both empty initializers compile (`compile_NSIndexSet_init`, `compile_NSMutableIndexSet_init`).
+- Coding. `compile_NSIndexSet_init_coder` records that a closure calling `NSIndexSet(coder:)`
+  compiles as `(NSCoder) -> NSIndexSet?`. Both classes satisfy `NSCoding` and `NSSecureCoding`
+  (`compile_NSIndexSet_conforms_nscoding`, `compile_NSIndexSet_conforms_nssecurecoding`,
+  `compile_NSMutableIndexSet_conforms_nscoding`, `compile_NSMutableIndexSet_conforms_nssecurecoding`).
+- G1. `compile_NSIndexSet_getIndexes_maxCount_inIndexRange` records that the call compiles
+  with an `NSRangePointer?` argument. With a pointer to the range (1, 100) and capacity 20,
+  `g1_page_example` records 20 copied indexes, 1 through 20, and the remaining range (21, 80).
 - S2. On `{1, 4, 6, 9}`, `.reverse` has the block see 9, 6, 4, 1 (`s2_order_reverse`).
 - S5. With `.reverse` and a range, the search starts at the top of the range and answers the first
   passing index it meets, calling the block no further: on `{1, 4, 6, 9}` with (0, 10) and the test
@@ -839,21 +843,18 @@ while reading its buffer (NSCoding D26). The rebuilt target's IndexSets program
 printed 4,875 checks, including that round trip and rejection of short records,
 adjacent or unordered ranges and coder errors.
 
-The public source of `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`
-still matches the source digest in its golden. This probe checks the spelling
-`NSRangePointer?` as well as the call to `getIndexes`. The signature in
-`api-docs/Foundation.json` also uses that spelling. The missing entry is for
-the type alias itself, which needs its own declaration and compile coverage.
+The coding compile probes, `Foundation/NSCoding/r9_indexset` and the G1–G6 buffer
+probes type-check against the rebuilt target. Type-checking all 283 public files together
+reported one error in `compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. The target
+cannot find `NSRangePointer`. The trial listing failed the ratchet because this probe
+is in `conformance/PASSING.txt`.
 
-The trial listing produced a build failure and ratchet violation for
-`compile_NSIndexSet_getIndexes_maxCount_inIndexRange`. Its golden records
-`compiled = true` for a function taking `NSRangePointer?` as its last parameter.
-Type-checking all 283 public probe files together on the rebuilt target reported
-one error, the missing type `NSRangePointer` in that probe.
-`api-docs/Foundation.json` uses the name in the signature but lacks the
-alias entry required by §7.5 before the target may expose it. Until that entry
-and declaration are added, the unlisted area still tests the toolchain's
-Foundation (255 of 283 PASS, 27 FAIL and 1 QUARANTINED on 2026-12-12).
+The subsequent filtered run printed 1/1 PASS with the area unlisted, so it tested the
+toolchain's Foundation. The probe still names the alias, as does the `getIndexes`
+signature in `api-docs/Foundation.json`. The catalog has no entry for the alias itself.
+It needs an entry and compile coverage under §7.5 before the target can declare it and
+the area can be listed. The unlisted full run on 2026-12-12 printed 255 of 283 PASS,
+27 FAIL and 1 QUARANTINED.
 
 ### Earlier target trials (2026-12-08)
 
