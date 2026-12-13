@@ -336,10 +336,20 @@ Errors
 ## Observed
 
 - U1. The shared instance has stable identity and a separately initialized manager is distinct.
-  See `default_same_object` and `init_distinct_object`.
+  See `default_same_object` and `init_distinct_object`. The
+  `delegate_initially_nil` golden records nil delegates for both the shared and new managers.
+  `delegate_set_and_clear` records the identity of the assigned delegate and nil after clearing.
 - U2–U4. The delegate logs in `delegate_copy_both`, `delegate_link_both`,
   `delegate_move_both` and `delegate_remove_both` show URL callbacks when both forms are
-  implemented. Copy, link and remove visit each recorded entry. Move visits only its root.
+  implemented. Copy, link and remove visit the root, nested directory and nested file in
+  that order in those goldens. Move visits only its root.
+  `delegate_copy_url_only` records the same copy visits for a delegate implementing only
+  the URL method. The path-only and URL-only probes for link, move and remove record the
+  same visits as their both-method counterparts. `delegate_url_forms_call_delegate`
+  records the URL callbacks for all four URL operation forms with both methods present.
+  `delegate_remove_error_proceed` records the should-remove callback and the Cocoa 4
+  error callback for each attempt on a missing path. Returning true suppresses the error,
+  and returning false propagates it.
   `delegate_remove_denied_child` shows Cocoa 513 on the parent left nonempty.
   The denied-root probes for copy, move and remove record success with no operation.
   `delegate_copy_error_proceed_true` and `delegate_copy_error_proceed_false` record error 516
@@ -552,3 +562,7 @@ R68 requires a complete authoritative suffix domain or a general classification 
 The flow's latest `make conform FILTER=Foundation/FileManager` exited 2 and reported
 `Foundation/FileManager: public 246/254 PASS (8 TRAP)`. The sweep probe and the seven
 preceding package probes all reached the unimplemented package-classification check.
+
+The implementer's target run of `make conform FILTER=Foundation/FileManager` also exited 2
+and reported `Foundation/FileManager: public 246/254 PASS (8 TRAP)`. All eight traps
+reported `FileManager.DirectoryEnumerationOptions.skipsPackageDescendants` as unimplemented.
