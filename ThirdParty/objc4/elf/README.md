@@ -270,12 +270,13 @@ capturing Swift blocks (N1–N3). The stack and global chains come from
 [spec memo](../../../docs/spec/Foundation/BlockClasses.md#observed).
 N10 records the heap name before and after copying local and file-scope Swift
 block literals. N12 records malloc storage for the local Swift blocks with and
-without captures before an explicit copy. The ELF mapping for the stack and
-global areas is inferred from the N9 class names. The storage symbols retain
-their `_NSConcrete…Block` names.
+without captures before an explicit copy. N13 records the global chain for
+both Dispatch destructor constants and confirms that copying the FREE constant
+preserves its identity. The stack area mapping is inferred from the N9 class
+name. The storage symbols retain their `_NSConcrete…Block` names.
 The Linux BlockLiterals test checks the dynamic classes and chains of stack
-and global Objective-C literals and their copies. Direct simulator coverage
-of those Objective-C literals is tracked in the [spec memo](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
+and global Objective-C literals and their copies. The remaining simulator
+coverage for Objective-C literals is tracked in the [spec memo](../../../docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
 - **The other areas** (`_NSConcreteAutoBlock`, `_NSConcreteFinalizingBlock`,
   `_NSConcreteWeakBlockVariable`) are for garbage collection, which the Blocks runtime never

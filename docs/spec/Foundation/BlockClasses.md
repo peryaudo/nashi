@@ -255,6 +255,15 @@ Both `n12_heap_storage_nocapture` and `n12_heap_storage_capture` record
 copy. Both record `classObjectAllocated = false` for the `NSObject`
 class object. The capturing probe also records `n = 1`.
 
+### N13. Dispatch destructor constants
+
+`n13_chain_dispatch_destructor_free` and `n13_chain_dispatch_destructor_munmap`
+both record `found = true` and the chain
+`__NSGlobalBlock__` → `NSBlock` → `NSObject` before copying.
+`n13_copy_dispatch_destructor_free` records `found = true`, the same chain
+for the copy, and `same = true`. These observations agree with the global
+literal construction in D4 and D9 and the copy identity in D6.
+
 ## On the target
 
 The ELF registration in `ThirdParty/objc4/elf/objc-blocks-elf.mm` pairs each
@@ -286,7 +295,7 @@ native runtime checks also compare each class address with its storage area. The
 verify that Linux does what the table says, not that the simulator does.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target
-and reported `Foundation/BlockClasses: public 31/31 PASS`, including N12.
+and reported `Foundation/BlockClasses: public 31/31 PASS` through N12.
 On Linux, N12 checks whether each address belongs to a loaded image.
 
 ### Objective-C literals and copies
