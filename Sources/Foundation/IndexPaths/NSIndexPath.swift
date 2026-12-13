@@ -7,7 +7,7 @@ internal import Synchronization
 internal import NashiRuntime
 
 @objc(NSIndexPath)
-open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceInitializable {
+open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceInitializable, @unchecked Sendable {
     private let path: IndexPath
 
     private final class WeakPath {
@@ -30,13 +30,14 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
     }
 
     public override convenience init() {
-        self.init(indexes: nil, length: 0)
+        self.init(path: IndexPath())
     }
 
     @objc(initWithIndexes:length:)
-    public convenience init(indexes: UnsafePointer<Int>?, length: Int) {
+    public init(indexes: UnsafePointer<Int>?, length: Int) {
         precondition(length >= 0 && (length == 0 || indexes != nil), "Invalid index buffer")
-        self.init(path: IndexPath(indexes: UnsafeBufferPointer(start: indexes, count: length)))
+        path = IndexPath(indexes: UnsafeBufferPointer(start: indexes, count: length))
+        super.init()
     }
 
     fileprivate convenience init(path: IndexPath) {
@@ -211,7 +212,8 @@ open class NSIndexPath: NSObject, NSCopying, NSSecureCoding, SharedInstanceIniti
         }
     }
 
-    open class var supportsSecureCoding: Bool { true }
+    // The inherited coding implementation supports secure archives of the base class.
+    open class var supportsSecureCoding: Bool { self == NSIndexPath.self }
 }
 
 extension NSIndexPath: _HasCustomAnyHashableRepresentation {

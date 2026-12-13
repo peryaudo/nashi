@@ -243,14 +243,8 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   Not probed, because a probe that may crash would be discarded and gives no golden.
 - C5. Decoding an `IndexPath` from JSON whose indexes overflow `Int` (`{"indexes":[1e30]}`): the
   decoder's own error, belonging to `Foundation/JSONDecoder`; not probed here.
-- C6. The exact hash layout outside the recorded samples remains open. Measure indices around
-  the inferred 13-bit boundary (8191, 8192, 8193) at each position. On a longer path or a path
-  with a negative or large index, vary interior and endpoint indexes independently to check
-  the inferred endpoint contributions. Compare equal base and subclass instances.
-  Probes added: `ns_hash_boundary_13_bit`, `ns_hash_interior_long_paths` (answers pending the
-  oracle); a holdout probe covers other positions. Still open: reference descriptions,
-  identity sharing beyond U22, unkeyed coding (C8), malformed archives (C11), two-node range
-  replacement (C9) and subclass delegation to the pointer initializer (C12).
+- C6. Vary large first and last indexes together to distinguish how their contributions
+  combine when their shifted fields overlap. Compare equal base and subclass instances.
 - C7. The three identity pairs in U22 establish sharing for those inputs. Compare separate
   constructions of longer paths, signed extremes, and plain paths against subclass instances
   to determine where sharing stops.
@@ -258,16 +252,12 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   `encode(with:)`. Decode through a matching reader to determine whether unkeyed archives work.
 - C9. For a two-node path, insert at `1..<1` and replace `1..<2` with a path of two or more nodes.
   These cases extend the range replacement coverage of U8.
-- C10. Repeat the subclass archive cases with secure coding required. Test a subclass that
-  overrides `init(coder:)` and a custom keyed coder to determine where the inherited decode
-  rejection applies. Probe added: `ns_subclass_archive_secure_coding` (plain subclass and
-  one overriding `init(coder:)`, secure coding required; answers pending the oracle).
+- C10. Read the inherited secure-coding property on subclasses and try secure archiving
+  of a subclass that explicitly returns true. Use a custom keyed coder to determine
+  where inherited coding rejects the subclass.
 - C11. Decode malformed keyed archives with negative counts, missing values, truncated or
   overflowing variable-length integers, and extra trailing bytes to determine the error
   for each. Archive a negative singleton to check the signed scalar representation.
-- C12. Subclass initializers that call `super.init(indexes:length:)` require a designated
-  pointer initializer. A compile probe with a subclass-defined designated initializer would
-  settle the exact source compatibility requirement.
 
 ## Oracle answers
 
@@ -330,6 +320,11 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   the first versus last position. Repeated reads agree within the same process. Probes
   `ns_hash_by_length`, `ns_hash_by_position`, `ns_hash_signed_extremes`, and
   `ns_hash_repeatable`.
+- U21 hash follow-up. At the tested singleton, pair, and three-node positions, 8191
+  retains the compact length tag and 8192 switches to the alternate form. On seven-node
+  paths the tested interior changes leave the hash at 7. The tested endpoint changes
+  contribute the first index shifted by 8 and the last shifted by 36.
+  Probes `ns_hash_boundary_13_bit` and `ns_hash_interior_long_paths`.
 - U23–U26. Immutable copies preserve identity. Initialized and bridged instances in
   the class-name probe are `NSIndexPath`. A range copy starts writing at the beginning of
   the destination and writes no elements for an empty range. The full copy writes exactly
@@ -346,6 +341,10 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   top-level reads throw `NSCocoaErrorDomain` code 4864 with either the base class alone or
   both classes allowed, even though those writes did not require secure coding. Probes
   `ns_unarchive_roundtrip`, `ns_subclass_archive`, and `ns_subclass_archive_decode_scope`.
+- U29 secure-coding follow-up. The subclass probe overrides the designated pointer
+  initializer and delegates to the superclass. Secure archive creation rejects both the
+  plain subclass and the subclass with an overridden decoder with error code 4866.
+  The overridden decoder is never called. Probe `ns_subclass_archive_secure_coding`.
 - U30–U33. The paths preserve their lengths and indexes in both directions, including casts
   through `Any`, `AnyObject`, and `NSArray`. The reference path supplies the value path as
   its `AnyHashable` base, and a set containing both equivalent forms has one element.
@@ -363,13 +362,16 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
 - `NSIndexPath` stores an immutable `IndexPath`. Its comparison uses the unsigned bit
   representation of each index to match U20. The reference hash models the observed contributions
   with a compact form using 13-bit index fields and an alternate form combining the length
-  and shifted endpoints with wrapping addition. The boundary and interior effects are inferred
-  and remain open (C6).
-- A weak cache shares live plain paths by value. Subclasses keep their own instances. The
-  pointer initializer is a Swift convenience initializer to allow reuse of existing instances,
-  so subclass designated initializers cannot delegate to it as they can on iOS. The internal
-  storage initializer is visible across modules. It is compiled without optimization to
-  preserve superclass initializer dispatch when allocating a subclass on the Nashi target.
+  and shifted endpoints with wrapping addition. Both forms agree with the public boundary
+  and interior samples (U21).
+- The pointer initializer is designated so subclasses can override it and call
+  `super.init(indexes:length:)` (D12, U29). Swift designated initialization allocates a
+  distinct reference, so separate pointer initializations differ from the identity in U22.
+  A weak cache shares live plain paths for the empty and single-index initializers and the
+  value bridge. The storage initializer is visible across modules and is compiled without
+  optimization to preserve superclass initializer dispatch.
+- The inherited secure-coding capability is restricted to the base class to match the
+  archive rejection in U29. Reading the property on subclasses remains unmeasured (C10).
 - The required decoder initializer is designated and initializes its own storage.
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding bounds the count by the payload length and rejects
