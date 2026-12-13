@@ -1,9 +1,11 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # Foundation/BlockClasses
 
-The Swift block probes N1–N5 record
-`__NSMallocBlock__` → `NSBlock` → `NSObject`. N8 records the same chain
-for both references after copying. The N9 class lookups record
+For the noncapturing, capturing and copied capturing Swift blocks, N1–N3
+record `__NSMallocBlock__` from `NSStringFromClass(type(of:))` and walk
+`__NSMallocBlock__` → `NSBlock` → `NSObject`. N4–N5 record the same name
+and chain, and N8 records the same chain for both references after copying.
+The N9 class lookups record
 `__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
 confirm the base chain `NSBlock` → `NSObject`.
 
