@@ -43,8 +43,8 @@ The iOS 26.2 observations below cite public goldens in
 - `httpBodyStream`: all three types declare it with type `InputStream?`. It is recorded in
   `api-docs` but not declared on the target, because the target has no `InputStream` yet. The
   same holds for the stream members of `PropertyListSerialization`. See `docs/known-gaps.md`.
-  Probes of this area must not use `httpBodyStream` until a stream area exists. The documentation
-  states facts about it (B3) for that later area.
+  The stream probes run on the oracle. On the target they require declarations for
+  `InputStream` and `InputStream.init(data:)`, which are absent from `api-docs/Foundation.json`.
 - `NSMutableURLRequest.bind(to:)` takes an `NEHotspotHelperCommand`, a NetworkExtension type. It
   is out of this area and is not recorded in `api-docs`.
 - The `init(URL:)` and `init(URL:cachePolicy:timeoutInterval:)` pages under `NSURLRequest` list
@@ -97,8 +97,8 @@ Body (D-member `…/httpbody`, `…/httpbodystream`)
 - B1. `httpBody` is the message body as `Data`.
 - B2. A body and a body stream exclude each other. Setting one clears the other
   (D-member `nsmutableurlrequest/httpbody`, `…/httpbodystream`).
-- B3. Copying keeps a body stream. Archiving with `NSCoding` loses it. This is not testable on
-  the target yet (Scope).
+- B3. Copying keeps a body stream. Archiving with `NSCoding` loses it. See U34 for the
+  oracle observations and Scope for the target dependency.
 
 Cache, timeout and the other properties
 
@@ -251,6 +251,9 @@ The overlay's storage and forwarding details are historical implementation detai
   an explicitly assigned cache policy or timeout even when the assigned value
   is the default (`coding_archive_fields_cachePolicy_explicit_default` and
   `coding_archive_fields_timeout_explicit_default`).
+  Passing the default policy and timeout explicitly to the mutable request initializer
+  yields the same secure archive field summary as omitting them
+  (`coding_archive_init_explicit_defaults`).
   Assigning a method, adding headers, or setting a body also makes an HTTP section
   appear. Assigning nil on a fresh structure creates the section and stores GET in
   both coding modes (`coding_archive_fields_method_nil_fresh`). After assigning PUT,
@@ -280,15 +283,18 @@ The overlay's storage and forwarding details are historical implementation detai
 - U31. Immutable subclass copies preserve identity. Copies of mutable subclasses
   and mutable copies of either subclass produce base mutable references
   (`subclass_ns_copy_class`, `subclass_mut_copy_class`).
+- U34. A fresh structure has no body stream, and assigning nil clears an assigned
+  stream (`body_stream_nil_struct`). Assigning a stream leaves the data body nil,
+  including when data was already present (`body_stream_set_struct`,
+  `body_stream_after_body_struct`). Assigning data clears the stream and keeps the
+  assigned bytes (`body_after_stream_struct`). Copying a mutable reference preserves
+  stream presence and a nil data body. Bridging that mutable request to the structure
+  also preserves stream presence (`body_stream_copy_ns`).
 
 ## Not probed
 
-- Stream behavior and the old `URL:` initializer spellings remain open (Scope).
-- Archive fields for omitted versus explicit default initializer arguments are compared in
-  `coding_archive_init_explicit_defaults` (cache policy and timeout; records both key lists and equality).
 - Cross-decode simulator and target archives for mutable and immutable requests
   in both coding modes to verify wire compatibility.
-- Body streams are probed (`body_stream_*`, `body_after_stream_struct`): assignment order, nil reset, copy
-  and bridging. They need `InputStream` on the target, which does not exist yet, so they fail to build
-  there until it is implemented; the oracle goldens are unaffected. Archiving of a stream stays unprobed.
+- Archive a request with an `InputStream(data:)` in each coding mode, then decode it
+  and check stream presence.
 - The legacy `URL:` initializer diagnostic cannot be recorded by a runtime probe; left open.
