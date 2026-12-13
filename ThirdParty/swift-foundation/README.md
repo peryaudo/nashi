@@ -823,3 +823,12 @@ subtags in the recorded maximal identifiers. FoundationEssentials builds without
 the ICU-backed identifier initializer (Foundation/Locale memo, U6).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale+Language.swift`.
+
+### `locale-available-identifiers`
+
+Use the full available-identifier membership recorded by the simulator for
+Foundation/Locale (memo U17). Keep the Swift API’s set iteration, while Nashi’s
+NSLocale presents the same membership in ascending order.
+
+Files changed: `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`
+and `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.

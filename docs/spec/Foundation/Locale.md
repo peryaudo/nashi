@@ -417,9 +417,11 @@ All probe names in this section are under `Foundation/Locale`.
   record complete lists of 257, 620 and 124 identifiers. `list_relations` records that
   the deprecated region list differs from the modern list even after sorting. The deprecated
   currency and language lists match their modern counterparts mapped to identifiers.
-  `nslocale_lists` records 1,040 available identifiers for `NSLocale` and reports that
-  its array differs from the Swift array. The comparison is order-sensitive, and the
-  golden records no count for the Swift array.
+  `available_identifiers_sorted` and `nslocale_available_identifiers_sorted` record
+  the complete membership of both arrays. `available_identifiers_pair_counts` records
+  1,040 unique identifiers in each, identical sorted arrays, and different returned
+  orders. The target uses this shared membership, retaining swift-foundation’s set
+  iteration for `Locale` and choosing ascending order for `NSLocale`.
 - `nslocale_language_direction_values` records the named raw values 0 through 4,
   successful initialization from unnamed raw values 5 and 6, and interpolation
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
@@ -439,19 +441,10 @@ All probe names in this section are under `Foundation/Locale`.
 
 ## Not probed
 
-- The complete stable membership of `Locale.availableIdentifiers` and
-  `NSLocale.availableLocaleIdentifiers`. The full-list probes
-  `available_identifiers_full` and `nslocale_available_identifiers_full` recorded
-  returned order and were quarantined after three oracle runs disagreed; both were discarded.
-  `available_identifiers_sorted`, `nslocale_available_identifiers_sorted` and
-  `available_identifiers_pair_counts` replace them: sorted copies with duplicates kept,
-  counts, unique counts, and ordered and sorted equality from one invocation.
-  Capture both arrays in the same oracle invocation. Record the two counts and
-  ordered equality, then sort each array while preserving duplicates. Compare
-  the sorted arrays across repeated oracle runs to establish stable membership
-  and multiplicity. On the target, both APIs currently share the ICU list, and
-  `nslocale_lists` reports 1,034 entries and equal arrays. The count difference
-  alone leaves the relationship between the lists' memberships undetermined.
+- The exact returned order of either available-identifier list. The earlier probes
+  recorded order and were discarded after three oracle runs disagreed. A probe
+  comparing ordered arrays from repeated calls within one launch could establish
+  whether each API keeps its order within that launch.
 - Legacy alias conversion outside the observed regions and redundant scripts in
   other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
   `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the

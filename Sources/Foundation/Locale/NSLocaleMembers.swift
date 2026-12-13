@@ -74,7 +74,7 @@ extension NSLocale {
     }
 
     // Known identifiers and codes.
-    public class var availableLocaleIdentifiers: [String] { Locale.availableIdentifiers }
+    public class var availableLocaleIdentifiers: [String] { Locale.availableIdentifiers.sorted() }
     public class var isoCountryCodes: [String] { Locale._legacyISORegionCodes }
     public class var isoLanguageCodes: [String] { Locale.LanguageCode.isoLanguageCodes.map(\.identifier) }
     public class var isoCurrencyCodes: [String] { Locale.Currency.isoCurrencies.map(\.identifier) }
