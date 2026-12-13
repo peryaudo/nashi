@@ -271,9 +271,28 @@ for (;;) {
     if (ended) return ended
   }
   phase('Land')
-  const ran = await run('.', `harness/land ${id}`, 'Land')
-  const land = ran && parsed(ran)
-  if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
+  // harness/preland-lints.md, version 1. Only a clean lint run opens a landing.
+  let ran = await run('.', `harness/preland-lints ${id}`, 'Land', true)
+  let land = ran && parsed(ran)
+  if (!land || ran.output !== ran.json) {
+    return result('stuck', `harness/preland-lints gave no valid result: ${ran ? 'exit ' + ran.exit + ': ' + ran.tail.slice(-300) : 'no answer'}`)
+  }
+  const output = typeof land.output === 'string' && land.output.trim()
+  if (land.status === 'error' && ran.exit === 2 && typeof land.reason === 'string' && land.reason.trim()) {
+    return result('stuck', `harness/preland-lints: ${land.reason}${output ? ': ' + output : ''}`)
+  }
+  if (land.status === 'failed' && ran.exit === 1 && output) {
+    const ended = await implement(`Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n${output}`, 'Land')
+    if (ended) return ended
+    continue
+  }
+  if (land.status === 'passed' && ran.exit === 0 && output) {
+    ran = await run('.', `harness/land ${id}`, 'Land')
+    land = ran && parsed(ran)
+    if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
+  } else if (ran.exit !== 1 || land.item !== id || !['dirty', 'conflict'].includes(land.status)) {
+    return result('stuck', `invalid report from harness/preland-lints (exit ${ran.exit})`)
+  }
   if (land.status === 'merged') return result('landed', land.commit)
   let task
   if (land.status === 'dirty') {

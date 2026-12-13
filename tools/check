@@ -21,9 +21,11 @@ import time
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
                "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests").split()
-LINT = ["tools/claudemd-check", "tools/lint-integrity", "tools/license-check", "tools/hook-test", "tools/gen-registry --check",
+# harness/preland-lints uses these commands and phase() from the rebased worktree.
+INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
+LINT = ["tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
         "tools/conform --target-areas", "tools/conform --goldens", "tools/clone-apps --check", "tools/readme-check",
-        "harness/holdout-names-check", "tools/thirdparty-similarity"]
+        "harness/holdout-names-check", SIMILARITY]
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
 TOOL_TESTS = ["tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",

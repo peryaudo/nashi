@@ -89,6 +89,10 @@ async function agent(prompt, opts) {
       return { exit: 0, json: JSON.stringify({ count: 1, digest: command.split(' ')[1], holdout: [] }) }
     }
     if (command === '../../harness/carrier-areas') return { exit: 0, json: '{"sources":false,"listed":[]}' }
+    if (command.startsWith('harness/preland-lints ')) {
+      const json = '{"status":"passed","output":"lints.out"}'
+      return { exit: 0, json, output: json, tail: json }
+    }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }
@@ -211,7 +215,7 @@ class MissingGoldensTest(unittest.TestCase):
     area = ARGS["id"]
     author = "nashi-probe-author"
     work = "nashi-implementer"
-    finish = [work, "nashi-reviewer", "harness/land " + area]
+    finish = [work, "nashi-reviewer", "harness/preland-lints " + area, "harness/land " + area]
     request = [ORACLE + area, COMMIT + "4 " + area, CHECK]
 
     def run_item(self, kind, missing, **options):
@@ -283,7 +287,7 @@ class MissingGoldensTest(unittest.TestCase):
                 routing = reviews + (["../../harness/carrier-areas"] if parked else [])
                 self.assertEqual(steps, start + repair * 2 + [self.work] + batch + repair +
                                  [self.work, "nashi-reviewer"] + routing + batch + repair +
-                                 [self.work, "harness/land " + self.area])
+                                 [self.work, "harness/preland-lints " + self.area, "harness/land " + self.area])
                 self.assertEqual((result["status"], result["reason"]), ("landed", "abc"))
                 offset = 0 if parked else 1
                 self.assertIn("a probe is wrong", prompts[offset + 2])

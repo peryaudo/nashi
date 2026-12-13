@@ -31,8 +31,9 @@ from unittest.mock import patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "tools/next-work", "harness/run-flow", "harness/item", "harness/land", "harness/commit-main",
-          "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
+COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/item", "harness/land", "harness/commit-main",
+          "harness/preland-lints", "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
+LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
 # The path of a file in the holdout that does not exist, put together here so that this file names none.
 HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
@@ -204,13 +205,16 @@ class Scratch(ScratchDirectory):
             shutil.copy2(os.path.join(ROOT, name), os.path.join(self.root, name))
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
+        write(Path(self.root, "harness/limited"), '#!/bin/sh\necho "limited $*"\nexec "$@"\n', 0o755)
+        for name in LINTS:
+            write(Path(self.root, name), '#!/bin/sh\ngit rev-parse HEAD\n', 0o755)
         write(os.path.join(self.root, "tools/load"), "#!/bin/sh\necho '{\"room\": true}'\n", 0o755)
         write(os.path.join(self.root, "tools/nightly"), "#!/bin/sh\necho 'not due'\n", 0o755)
         write(os.path.join(self.root, "tools/conform"), '#!/bin/sh\n[ "$*" = "--goldens" ]\n', 0o755)
         write(os.path.join(self.root, "Makefile"), "build:\n\ttrue\ncheck:\n\ttrue\n")
         write(os.path.join(self.root, "conformance/probes/Foundation/Demo/p.swift"), "// probe\n")
         write(os.path.join(self.root, "BACKLOG.md"), "# Backlog\n\n%s\n" % LINE)
-        write(os.path.join(self.root, ".gitignore"), "harness/state/\n.worktrees/\nscenario.json\n")
+        write(os.path.join(self.root, ".gitignore"), ".build/\nharness/state/\n.worktrees/\nscenario.json\n")
         git(self.root, "add", "-A")
         git(self.root, "commit", "-q", "-m", "first")
         self.scenario({})
@@ -656,6 +660,59 @@ sys.exit(1)
             self.dispatcher.Loop().tick()
         return [call.args[2] for call in start.call_args_list]
 
+    # harness/preland-lints.md, version 1. Exercise the real command, runner and
+    # review loop. Each implementer appends one line in its own commit.
+    def lint_rounds(self, failures, landings):
+        write(Path(self.root, "tools/license-check"), f"""#!/bin/sh
+git rev-parse HEAD || exit 2
+lines=$(wc -l < Sources/demo.txt) || exit 2
+echo "license round $lines" >&2
+if [ "$lines" -le {failures} ]; then exit 1; fi
+""", 0o755)
+        git(self.root, "commit", "-qm", "script lint failures", "--", "tools/license-check")
+        self.scenario({"reviewer": {"recordHead": True}})
+        result = self.run_item(landings)
+        review = ["agent implementer start", "agent reviewer start", f"shell start [.] harness/preland-lints {ITEM}"]
+        land = [f"shell start [.] harness/land {ITEM}"]
+        steps = [line.split(" ", 1)[1] for line in (self.run_dir / "log").read_text().splitlines()]
+        attempts = len(landings) or 1
+        self.assertEqual([s for s in steps if s in review + land],
+                         review * failures + (review + land) * attempts)
+        tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        heads = Path(self.root, ".git/reviewed").read_text().splitlines()
+        count = failures + attempts
+        self.assertEqual((len(tasks), len(heads), len(set(heads))), (count, count, count))
+        reports = sorted(self.run_dir.glob("*.judge.out"), key=lambda p: int(p.name.split("-")[-1].split(".")[0]))
+        self.assertEqual(len(reports), count)
+        for i, (head, report) in enumerate(zip(heads, reports, strict=True)):
+            line, = report.with_name(report.name.replace(".judge.out", ".out")).read_text().splitlines()
+            answer = json.loads(line)
+            self.assertEqual(answer["status"], "failed" if i < failures else "passed")
+            lines = report.read_text().splitlines()
+            self.assertEqual(lines.count(head), len(LINTS))
+            for name in LINTS:
+                self.assertEqual(lines.count("limited bash -c " + name), 1)
+            self.assertIn(f"license round {i + 1}", lines)
+            if i < failures:
+                self.assertIn(answer["output"], tasks[i + 1].splitlines())
+        return result, tasks
+
+    def test_a_failed_lint_precedes_both_failed_landings(self):
+        result, tasks = self.lint_rounds(1, [self.check, self.check])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "two review and land attempts failed, the last with check-failed"))
+        self.assertIn("Its output is failed-check.out;", tasks[2])
+
+    def test_five_consecutive_lint_repairs_each_get_reviewed_then_land(self):
+        result, _ = self.lint_rounds(5, [])
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(git(self.root, "show", "main:Sources/demo.txt"), "x\n" * 6)
+
+    def test_passing_lints_go_straight_to_land(self):
+        result, _ = self.lint_rounds(0, [])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("landed", git(self.root, "rev-parse", "--short", "main").strip()))
+
     def test_check_failure_then_conflict_is_reviewed_again_and_lands(self):
         result = self.run_item([self.check, self.conflict])
         self.assertEqual(result["status"], "landed", result)
@@ -1032,7 +1089,7 @@ exec harness/real-item "$@"
         self.assertEqual(git(root, "show", "main:Sources/demo.txt"), "x\n")
         self.assertEqual((result["status"], result["reason"]), ("landed", commit))
         self.assertEqual((root / ".git/pushed").read_text().splitlines(), [commit])
-        output = max(self.run_dir.glob(self.run_dir.name + "-*.out"), key=lambda p: int(p.stem.rsplit("-", 1)[1]))
+        output = max(self.run_dir.glob(self.run_dir.name + "-*.out"), key=lambda p: int(p.stem.rsplit("-", 1)[1].removesuffix(".judge")))
         line, = output.read_text().splitlines()
         land = json.loads(line)
         self.assertEqual((land["status"], land["item"], land["commit"]), ("merged", ITEM, commit))

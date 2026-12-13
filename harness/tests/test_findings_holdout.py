@@ -73,6 +73,10 @@ async function agent(prompt, opts) {
       return { exit: ran.status, json, tail: (ran.stdout + ran.stderr).trim().split('\n').slice(-20).join('\n') }
     }
     if (command.startsWith('harness/oracle-request')) return { exit: 0, tail: 'oracle' }
+    if (command.startsWith('harness/preland-lints ')) {
+      const json = '{"status":"passed","output":"lints.out"}'
+      return { exit: 0, json, output: json, tail: json }
+    }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }

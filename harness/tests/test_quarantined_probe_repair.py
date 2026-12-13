@@ -52,6 +52,10 @@ async function agent(prompt, opts) {
   const type = (opts && opts.agentType) || 'default'
   if (type === 'nashi-runner') {
     const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
+    if (command.startsWith('harness/preland-lints ')) {
+      const json = '{"status":"passed","output":"lints.out"}'
+      return { exit: 0, json, output: json, tail: json }
+    }
     if (command.startsWith('harness/land')) return { exit: 0, json: '{"status":"merged","commit":"abc"}', tail: '' }
     return { exit: 0, json: '', tail: '' }
   }
