@@ -1002,3 +1002,7 @@ The runs at `a62c66165`, `0008f97a2`, and `568ff1f39` of
 and `exit=killed` from `harness/long-run wait`. Each printed only the conform
 invocation. The rerun at `96d0426e7`, tracked as `filemanager`, ended the same
 way. The judge printed no verdict for these runs.
+
+At `ef9485f5e`, `fm-verify` printed only `tools/conform --filter
+Foundation/FileManager` before the harness reported `state=exited` and
+`exit=killed`. The current suite has no target verdict.
