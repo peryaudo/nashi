@@ -4,9 +4,9 @@
 For the noncapturing, capturing and copied capturing Swift blocks, N1–N3
 record `__NSMallocBlock__` from `NSStringFromClass(type(of:))` and walk
 `__NSMallocBlock__` → `NSBlock` → `NSObject`. N4–N5 record the same name
-and chain. N8 records the same chain for both references after copying a
-Swift global function reference, and for a Swift file-scope block literal
-before copying. N10 records `__NSMallocBlock__` before and after copying
+and chain. N8 records the chain before copying, and for the global function
+reference also the chain of the copy, which is the same. It does so for a
+Swift global function reference and for a Swift file-scope block literal. N10 records `__NSMallocBlock__` before and after copying
 capturing, noncapturing and file-scope Swift blocks.
 The N9 class lookups record
 `__NSStackBlock__` and `__NSGlobalBlock__` directly below `NSBlock` and
@@ -151,12 +151,12 @@ not walk the superclass chain.
 ### N8. Global function reference and file-scope block literal
 
 `n8_chain_global_function` assigns a file-scope Swift function to a
-`@convention(block) () -> Void` variable, casts the block to `AnyObject` and calls
-`copy()`. It walks both chains **after** the copy. Both `chain` and `copyChain` record
-`__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The two walks
-therefore inspect the same heap object. This function-reference probe does
-not inspect the class before copying. Copy identity alone would also be consistent with a global
-block (D6).
+`@convention(block)` variable and casts the block to `AnyObject`. It walks the
+chain **before** calling `copy()` and records it as `chain`, then walks the
+copy and records `copyChain`. Both record
+`__NSMallocBlock__` → `NSBlock` → `NSObject`, and `same` is true. The
+uncopied reference is therefore already a heap block and the copy is the same
+object, as D6 allows for a global block.
 
 `n8_filescope_literal` inspects a noncapturing `@convention(block)` literal
 stored in a Swift file-scope constant. Before calling `copy()`, the chain is
@@ -265,12 +265,6 @@ name in a separate process before loading the Blocks runtime. The diagnostic
 must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
-
-### Swift global function reference before copying
-
-Repeat the `n8_chain_global_function` construction and walk the chain
-after converting the block to `AnyObject` and before calling `copy()`.
-`n8_filescope_literal` covers that order for a Swift literal.
 
 ### Dynamic classes of Objective-C literals
 
