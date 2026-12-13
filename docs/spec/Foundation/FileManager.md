@@ -465,10 +465,11 @@ Errors
   skipping enabled. That needs a probe app build with the declaration, which the probe
   files cannot supply. Recording `isPackageKey` requires URL resource values in the
   API inventory. The existing probes cover `Contents/Info.plist` and package roots.
-  Classification still needs a general rule or a complete source for the suffix domain (R68).
-  Settled by: nothing a probe can make; a probe is a function run inside the oracle's fixed app build,
-  so it cannot add or remove a document-type declaration. The public goldens (`.zzqpkg` visited,
-  the listed suffixes skipped) are the observation of descent in the fixed build only.
+  The public goldens record descent in the fixed app build. In particular, the
+  `.zzqpkg` cases test the presence of `Contents/Info.plist`, while no case varies the app's
+  document-type declarations. A paired app-build probe could settle the effect of a declaration
+  on that suffix. It would still take a general rule or a complete authoritative source for
+  the default suffix domain to implement package classification under R68.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
