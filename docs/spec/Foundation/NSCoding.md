@@ -2196,7 +2196,9 @@ main `4ad6576f1`: each has the same keys, key order and values. A request that
 writes the function as `NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)`
 entry: the listing has three parameters and no entry under the four-label name.
 The entries name `Foundation/TypeIndex` compile probes from main. Those probe
-and golden files, which main added (`7cac2a199`), are in the branch's tree. Two
+and golden files are not in the branch's own tree: main added them
+(`7cac2a199`) after the branch's merge base, so they arrive with main when the
+branch is rebased to land. Two
 of the ten also have a compile probe and golden under NSCoding, retained as
 coverage that no API listing entry names: `compile_class_JSONSerialization` and
 `compile_func_NSGetSizeAndAlignment`. The eight `Unit` classes have no NSCoding
