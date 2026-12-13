@@ -879,6 +879,22 @@ The names below use the abbreviations in the public probe index above.
 
 ## Combined settings
 
+- In `combo_numberStyle_back_to_none_from_percent_fr_FR` the formatter
+  switches from percent to none before its first conversion. It writes
+  "12346" for 12345.678, reports grouping off and has a maximum of zero
+  fraction digits. In `combo_numberStyle_digits_set_after_style` the
+  formatter starts in en_US percent with a maximum of three fraction
+  digits. After a switch to decimal the maximum reads three and 0.123456
+  gives "0.123". Switching back to percent gives "12.346%".
+  `combo_usesGroupingSeparator_style_change` disables grouping in decimal
+  style. In currency style the flag still reads false and 7654321 gives
+  "$7654321.00".
+- With percent selected before the locale in
+  `combo_locale_change_style_percent_es_ES`, 0.5 gives "50%" in en_US
+  and "50 %" in es_ES with U+00A0. In fr_FR,
+  `combo_number_from_fr_FR_percent_currency` reads 0.125 from "12,5 %"
+  with U+00A0 and rejects the same input with U+202F. After a switch
+  to currency it reads "9,99 €" as 9.99 and rejects "9,99".
 - `combo_currencyCode_set_then_style_changed` sets SEK before selecting
   plural currency. In en_US, 2 gives "2.00 US dollars". Switching the
   same formatter to accounting gives "(SEK 3.50)" for -3.5.
@@ -902,6 +918,9 @@ The names below use the abbreviations in the public probe index above.
   survives the change from en_US to fr_FR and 12345.67 gives "12 345,7".
   `combo_positiveFormat_indian_grouping_pattern` reports group sizes
   three and two with `#,##,##0.00` and prints "9,87,65,432.10".
+  In `combo_positiveFormat_percent_currency_style` the style is currency
+  throughout. Applying `#,##0.0 ¤¤` in ja_JP gives "1,234.6 JPY" for
+  1234.56 and the currency code reads "JPY".
 - `combo_string_from_decimal_number_currency` writes
   "$12,345,678,901,234,567,890.13" for the decimal input
   12345678901234567890.126, "-$0.00" for -0.005 and "$0.99" for 0.994.
@@ -909,6 +928,11 @@ The names below use the abbreviations in the public probe index above.
   values for percent and currency, returning "12%" and "$1,234.50".
   `combo_notANumberSymbol_currency_percent` returns the custom NaN
   text alone in both styles.
+  In `combo_infinitySymbols_percent_style`, the strings for positive
+  and negative infinity are "+big" and "-big" after assigning those
+  symbols in percent style. In `combo_string_from_decimal_number_percent_de_DE`,
+  a maximum of twelve fraction digits gives "12,345678901234 %" for
+  the decimal input 0.123456789012345.
 - `combo_coding_round_trip_padding_currency` sets width twelve, then
   the padding character and its position. After decoding, the currency
   string for 42.5 is "$******42.50".
