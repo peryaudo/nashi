@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/NSCoding/y15_error_empty_user_info",
+  "records": [
+    {
+      "key": "nil_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil_info_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil_domain",
+      "kind": "value",
+      "value": "probe.y15"
+    },
+    {
+      "key": "nil_code",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty_info_count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "empty_domain",
+      "kind": "value",
+      "value": "probe.y15"
+    },
+    {
+      "key": "empty_code",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "one_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one_info_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "one_domain",
+      "kind": "value",
+      "value": "probe.y15"
+    },
+    {
+      "key": "one_code",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "541338d03e3c9d8d4c3d7b92ce22c954c1cd7871399659808e178fa8e7dc6888"
+}

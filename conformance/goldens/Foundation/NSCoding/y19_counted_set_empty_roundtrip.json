@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y19_counted_set_empty_roundtrip",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5043bb94c0ebee512f63bcbd20185fb724838a5a68363fe82c86364b0f483805"
+}

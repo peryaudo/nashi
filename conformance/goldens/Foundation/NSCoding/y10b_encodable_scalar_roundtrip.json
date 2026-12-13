@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/y10b_encodable_scalar_roundtrip",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bool",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "double",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "pair_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fe3e6ebf48ffe2c50428b363b0912e8ea9272f164fc48d76c58d970bbc29c9b"
+}

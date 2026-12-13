@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/y19_counted_set_unequal_counts",
+  "records": [
+    {
+      "key": "archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "a",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "b",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da98927041b5bf1c7d032d49e1d6381600ae64da3ea96f8d639fef9759fb1200"
+}

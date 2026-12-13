@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/NSCoding/y10_custom_unit_roundtrip",
+  "records": [
+    {
+      "key": "custom_archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom_symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "custom_equal_meters",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "custom_km",
+      "kind": "value",
+      "value": 1000.0
+    },
+    {
+      "key": "meters_archived",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "meters_decoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "meters_symbol",
+      "kind": "value",
+      "value": "m"
+    },
+    {
+      "key": "meters_equal_meters",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "meters_km",
+      "kind": "value",
+      "value": 1000.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de1a32933e3b4440969c7cf09981428f7d0d3b6303579457540e52b0e8557ec0"
+}
