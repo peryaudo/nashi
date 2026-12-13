@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/BlockClasses/n8_chain_global_function",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "copyChain",
+      "kind": "value",
+      "value": ["__NSMallocBlock__", "NSBlock", "NSObject"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4015e2b791e2797a7060c45d82cfa74465534c978495b2c8276f2e3e3877d7e6"
+}
