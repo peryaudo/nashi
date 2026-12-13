@@ -301,6 +301,9 @@ process ended. Patterns that may backtrack heavily run on bounded input under
   location `NSNotFound` ends the process or answers 0, and the same for `rangeOfFirstMatch`.
 - M4. `anchored`: `numberOfMatches` of `"a"` in `"aab"` and in `"aba"` (2 and 1 if contiguous
   matches count, 1 and 1 if only the first); `firstMatch` of `"b"` in `"ab"` with range `{1, 1}`.
+  Also the successive attempts after a match: whether `^a` matches once or twice on `"aa"`
+  (`m4_anchored_line_start`), and which completion flags follow the zero-length `(?=b)`
+  match on `"ba"` with `reportCompletion` (`m4_anchored_reporting_lookahead`).
 - M5. Bounds: `"\bb"` on `"ab"` with range `{1, 1}` with and without `withTransparentBounds`;
   `"(?<=a)b"` likewise; `"^b$"` on `"abc"` with range `{1, 1}` with and without
   `withoutAnchoringBounds`; and the same three on a range that is the whole string (documented:
@@ -530,10 +533,6 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   `m4_anchored_reporting_empty_after`).
 
 ## Not probed
-
-- Anchoring over successive attempts: enumerate `^a` on `"aa"` with `anchored`, and
-  enumerate `(?=b)` on `"ba"` with `anchored` and `reportCompletion` to distinguish
-  the bounds and end flags used after a match.
 
 - Thread safety and long matches: `reportProgress` frequency and `internalError` need inputs
   whose cost cannot be bounded on the oracle; they stay unspecified. What would settle the flag:
