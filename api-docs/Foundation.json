@@ -18650,7 +18650,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_class_NSString"
     },
     {
       "name": "NSString.length",
@@ -18769,7 +18770,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsrange-swift.typealias",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_typealias_NSRange"
     },
     {
       "name": "_NSRange",
@@ -18786,7 +18788,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsrange-c.struct",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_struct__NSRange"
     },
     {
       "name": "_NSRange.location",
@@ -69859,7 +69862,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsstring/localizedstringwithformat(_:_:)",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_localizedStringWithFormat"
     },
     {
       "name": "NSRange.init(_:in:)",
@@ -69868,7 +69872,8 @@
       "availability": {},
       "deprecated": false,
       "url": "https://github.com/swiftlang/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/NSRange.swift",
-      "area": "Foundation/NSString"
+      "area": "Foundation/NSString",
+      "compileProbe": "Foundation/NSString/compile_range_init_region_in"
     }
   ]
 }
