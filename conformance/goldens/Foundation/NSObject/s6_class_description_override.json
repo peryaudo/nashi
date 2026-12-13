@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSObject/s6_class_description_override",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "S6-custom-class-text"
+    },
+    {
+      "key": "debug_follows_override",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": "S6-custom-class-text"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1769bf67f8806c7cc2a144d9e5a54ba2bb889dcf903f3aa782baca761293f22"
+}
