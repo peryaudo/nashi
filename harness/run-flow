@@ -21,6 +21,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 from flow_common import compact, parse_json, utf16_tail
+from holdout_names import HoldoutNames
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOWS = Path(os.environ.get("NASHI_FLOWS_DIR") or ROOT / "harness/flows")
@@ -196,8 +197,11 @@ class Driver:
         self.check_protected(before)
         return ran
 
+    def step_output(self, name):
+        return self.run_dir / (re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".out")
+
     def command(self, name, directory, command, capture, capped):
-        path = self.run_dir / (re.sub(r"[^A-Za-z0-9._-]", "_", name) + ".out")
+        path = self.step_output(name)
         argv = (["python3", "-I", ROOT / "harness/capped-command", command] if capped
                 else ["bash", "-c", command])
         result = {}
@@ -249,10 +253,38 @@ class Driver:
                 self.log("land " + compact(said["phases"]))
             # Preserve the judge's output across removal of the worktree.
             source = said.get("output")
-            if isinstance(source, str) and os.path.isfile(source):
-                shutil.copyfile(source, path.with_suffix(".judge.out"))
+            if isinstance(source, str):
+                target = path.with_suffix(".judge.out")
+                if said.get("status") in ("failed", "check-failed") and self.name != "nightly":
+                    self.copy_failure(source, target)
+                elif os.path.isfile(source):
+                    shutil.copyfile(source, target)
             return line
         return ""
+
+    def copy_failure(self, source, target):
+        """A rebased judge may predate the current holdout rules."""
+        wt = ROOT / ".worktrees" / self.slug
+        report = wt / source
+        if not regular(report) or any(p.is_symlink() for p in report.parents):
+            raise Stuck("missing or invalid judge output")
+        try:
+            held = HoldoutNames(wt)
+        except SystemExit as error:
+            raise Stuck("could not check judge output for holdout names") from error
+        with report.open(encoding="utf-8", newline="") as src, target.open("x", encoding="utf-8") as dst:
+            for line in src:
+                text = line.rstrip("\r\n")
+                dst.write(held.safe(text) + line[len(text):])
+
+    def keep_signature(self, judge, signature):
+        """Pair the validated check-signature.md v1 answer with the report that produced it."""
+        report = self.step_output(judge).with_suffix(".judge.out")
+        answer = self.step_output(signature)
+        if not regular(report) or not regular(answer):
+            raise Stuck("missing judge report or signature")
+        with report.with_suffix(".units.json").open("xb") as kept:
+            kept.write(answer.read_bytes())
 
     def parallel(self, *tasks):
         with ThreadPoolExecutor(max_workers=len(tasks)) as pool:

@@ -11,6 +11,7 @@ names are public and name nothing.
 
 No message of fail() holds a name: it goes to stderr, after the name of the script, with status 2.
 """
+import hashlib
 import os
 import re
 import stat
@@ -65,6 +66,10 @@ class HoldoutNames:
         # A name that is no identifier is not one token of a text, so it has a pattern of its own.
         self.patterns = {name: re.compile(r"(?<![A-Za-z0-9_])%s(?![A-Za-z0-9_])" % re.escape(name), re.I)
                          for name in self.names if not IDENTIFIER.fullmatch(name)}
+
+    def safe(self, text):
+        """The public representation of one field in check-signature.md, version 1."""
+        return "sha256:" + hashlib.sha256(text.encode()).hexdigest() if self.named(text) else text
 
     def named(self, text):
         """{what the text holds that names a holdout probe: the areas of the holdout it belongs to}.

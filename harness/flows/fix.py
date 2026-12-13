@@ -182,9 +182,12 @@ class Item:
         self.phase = phase
         self.steps.phase(phase)
 
+    def step_name(self):
+        return f"{self.slug}-{self.step}"
+
     def run(self, directory, command, capture=False, *, as_implementer=False):
         self.step += 1
-        return self.steps.shell(f"{self.slug}-{self.step}", directory, command, self.phase,
+        return self.steps.shell(self.step_name(), directory, command, self.phase,
                                 capture=capture, as_implementer=as_implementer)
 
     def prompt(self, task):
@@ -444,6 +447,7 @@ class Item:
         """harness/check-signature.md, version 1."""
         if not text(path) or "\0" in path:
             return None
+        judge = self.step_name()
         answer = self.land_answer(self.wt, f"../../harness/check-signature {quote(path)}")
         units = answer and answer.get("units")
         if not isinstance(units, list) or not units:
@@ -455,7 +459,10 @@ class Item:
                     or widths.setdefault(unit[0], len(unit)) != len(unit)):
                 return None
         signature = set(map(tuple, units))
-        return signature if len(signature) == len(units) else None
+        if len(signature) != len(units):
+            return None
+        self.steps.keep_signature(judge, self.step_name())
+        return signature
 
     def failure_origin(self, path, signature):
         """harness/failure-origin.md, version 1. Require an exact partition."""

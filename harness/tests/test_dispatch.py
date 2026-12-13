@@ -33,7 +33,8 @@ from unittest.mock import patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py", "harness/capped-command",
-          "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/failure-origin", "harness/holdout_names.py",
+          "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/check_details.py",
+          "harness/failure-origin", "harness/holdout_names.py",
           "harness/preland-lints", "harness/flows/area.py", "harness/flows/fix.py", "harness/flows/nightly.py", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
@@ -374,6 +375,37 @@ class RunFlowTest(Scratch):
         self.assertIsInstance(json.loads(measured[0]), dict)
         self.assertLess(lines.index([line for line in lines if " land {" in line][0]),
                         max(i for i, line in enumerate(lines) if " shell end " in line))
+
+    def test_kept_units_are_exclusive_to_their_step_and_byte_exact(self):
+        with patch.object(sys, "path", [os.path.join(self.root, "harness"), *sys.path]):
+            module = self.load_script("harness/run-flow")
+        with patch.dict(os.environ, scratch_env(), clear=True):
+            driver = module.Driver("fix", ITEM)
+        run = driver.run_dir
+        run.mkdir(parents=True)
+        answer = b'{"units": [ [ "command", "detail" ] ]}\n'
+        (run / "signature.out").write_bytes(answer)
+        (run / "step.judge.out").write_text("report\n")
+        kept = run / "step.judge.units.json"
+        for create in (kept.mkdir, lambda: os.mkfifo(kept), lambda: kept.symlink_to(run / "elsewhere")):
+            create()
+            with self.assertRaises(FileExistsError):
+                driver.keep_signature("step", "signature")
+            self.assertFalse((run / "elsewhere").exists())
+            if kept.is_dir():
+                kept.rmdir()
+            else:
+                kept.unlink()
+        (run / ".step.judge.units.json").write_text("hidden\n")
+        (run / "STEP.judge.units.json").write_text("other\n")
+        driver.keep_signature("step", "signature")
+        self.assertEqual(kept.read_bytes(), answer)
+        self.assertEqual((run / ".step.judge.units.json").read_text(), "hidden\n")
+        self.assertEqual((run / "STEP.judge.units.json").read_text(), "other\n")
+        (run / "signature.out").write_bytes(b'{"units":[["another"]]}\n')
+        with self.assertRaises(FileExistsError):
+            driver.keep_signature("step", "signature")
+        self.assertEqual(kept.read_bytes(), answer)
 
     def test_the_schema_of_the_flow_reaches_the_agent(self):
         self.flow("fix", ARGS)
@@ -1000,6 +1032,42 @@ class CheckSignatureTest(unittest.TestCase):
         self.report.write_text(self.check([(LINTS[1], body), (LINTS[2], "")]))
         self.assert_units(expected)
 
+    def test_cut_keeps_all_kinds_of_diagnostic_and_no_partial_units(self):
+        with patch.object(sys, "path", sys.path.copy()), patch.object(sys, "dont_write_bytecode", True):
+            loader = SourceFileLoader("check", os.path.join(ROOT, "tools/check"))
+            check = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+            loader.exec_module(check)
+        held = check.HoldoutNames(self.root)
+        conform = "tools/conform --smoke conformance/SMOKE.txt"
+        targets = "tools/conform --target-areas"
+        cases = [
+            (conform, ["FAIL Demo/One/p", "conform: Demo/One: summary; FAILED",
+                       "conform: Demo/Two: summary; FAILED", "FAIL regression Demo/3-a"],
+             ["Demo/One/p", "Demo/Two", "Demo/3-a"]),
+            (targets, ["conform: conformance/TARGET_AREAS.txt dropped Demo/First and Demo/Last"],
+             ["Demo/First", "Demo/Last"]),
+            (check.SUITES, ["Test Case 'S.testA' failed (0.2 seconds)", "X: error: S.testB : reason",
+                            "check-suites: failed test case S.testC", "check-suites: the suite S did not pass"],
+             ["S.testA", "S.testB", "S.testC", "S"]),
+            ("python3 tests", ["FAIL: test_x (Tests)", "ERROR: test_y (Tests)"], ["test_x (Tests)", "test_y (Tests)"]),
+            (LINTS[0], ["lint: one", "lint: two", "$ command"], ["lint: one", "lint: two", "$ command"]),
+        ]
+        records, expected = [], []
+        marker = "make check: ... earlier output omitted ..."
+        for command, lines, names in cases:
+            # A cut through ignored output must not turn its suffix into a failure.
+            tail = "FAIL Demo/False/p\nharness/limited: ".ljust(20000, "x")
+            body = check.failed_output(command, "\n".join(lines) + "\nharness/limited: ignored " + tail, held)
+            self.assertEqual(body, "\n".join((" " if s.startswith("$ ") else "") + s for s in lines)
+                             + "\n" + marker + " " + tail)
+            records.append((command, body))
+            expected.extend([command, name] for name in names)
+        self.report.write_text(self.check(records))
+        self.assert_units(expected)
+        boundary = "FAIL Demo/One/whole: " + "é" * 19995
+        self.assertEqual(check.failed_output(conform, "ignored\n" + boundary, held), marker + "\n" + boundary)
+        self.assertEqual(check.failed_output(conform, "é" * 20000 + "\n", held), "é" * 20000)
+
     def test_sensitive_fields_are_stable_digests_and_malformed_input_is_never_echoed(self):
         write(self.root / HELD, "")
         name = Path(HELD).stem.upper()
@@ -1140,9 +1208,85 @@ for name in $names; do echo "FAIL Foundation/Demo/$name"; done
             self.assertEqual(len(d.Loop().inbox()), attempt)
             self.assertNotIn(name, json.dumps(d.Loop().inbox()))
             self.assertEqual(git(self.root, "show", f"item/{self.wt.name}:Sources/demo.txt"), "x\n" * attempt)
+        records = list(Path(d.HISTORY).glob(self.wt.name + ".*/*.judge.units.json"))
+        self.assertEqual(len(records), 3)
+        for record in records:
+            self.assertEqual(json.loads(record.read_bytes()), {"units": [[self.lint, "missing notice"], [self.command, digest]]})
+            self.assertNotIn(name, record.with_name(record.name.replace(".units.json", ".out")).read_text())
         self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"] * 3)
         self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
                          [self.command, self.lint, self.build, self.command, self.lint] * 3)
+
+    def test_early_case_and_probe_reach_the_archived_landing_and_signature(self):
+        # Run the real reporting paths with just the two failing commands in the scratch repository.
+        suites = "conformance/ProbeKit/check-suites"
+        (self.path / suites).parent.mkdir()
+        shutil.copy2(Path(ROOT, suites), self.path / suites)
+        write(self.path / "harness/git-hooks/.keep", "")
+        write(self.path / "Makefile", "build:\n\t@true\ncheck:\n\t@FULL= tools/check\n")
+        lints = [self.lint, "tools/hook-test", "tools/gen-registry", "tools/clone-apps",
+                 "tools/readme-check", "harness/holdout-names-check"]
+        for lint in lints:
+            write(self.path / lint, "#!/bin/sh\n# SPDX-License-Identifier: Apache-2.0\nexit 0\n", 0o755)
+        write(self.path / "tools/build", r'''#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import json, runpy, sys
+from pathlib import Path
+if sys.argv[1:] == ["--build-tests"]:
+    sys.exit(0)
+if sys.argv[1:] != ["--test", "--json"]:
+    sys.exit(2)
+text = "Test Case 'Extra.testEarly' failed (0.1 seconds)\nTest Suite 'Extra' failed at 12:00\n"
+text += "\t Executed 1 test, with 1 failure (0 unexpected) in 0.1 seconds\n"
+for suite in runpy.run_path("tools/check")["TEST_SUITES"]:
+    text += f"Test Suite '{suite}' passed at 12:01\n\t Executed 1 test, with 0 failures (0 unexpected) in 0.1 seconds\n"
+text += ("x" * 600 + "\n") * 45 + "$ swift test\n"
+log = Path(".build/tests.log")
+log.parent.mkdir(exist_ok=True)
+log.write_text(text)
+print(json.dumps(dict(ok=False, build_ok=True, tests_ok=False, diagnostics=[], log=str(log),
+                      tail="".join(text.splitlines(keepends=True)[-40:]))))
+sys.exit(1)
+''', 0o755)
+        write(self.path / "tools/conform", r'''#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+import os, sys
+if sys.argv[1:] in (["--goldens"], ["--target-areas"]):
+    sys.exit(0)
+print("FAIL Foundation/Demo/early")
+print("FAIL Foundation/Demo/" + os.environ["SYNTHETIC_NAME"])
+print("discarded context")
+print(("x" * 600 + "\n") * 45 + "last line")
+sys.exit(1)
+''', 0o755)
+        git(self.root, "add", "--", suites, "Makefile", "harness/git-hooks/.keep", "tools/build", "tools/conform", *lints)
+        git(self.root, "commit", "-qm", "fail early in both logs")
+        self.tip = git(self.root, "rev-parse", "main").strip()
+        self.scenario({"implementer": {"write": "Sources/Foundation/demo.txt"}})
+        name = Path(HELD).stem
+        with patch.dict(os.environ, SYNTHETIC_NAME=name):
+            result = self.run_reports([])
+        self.assertEqual(result["status"], "blocked", result)
+        signature, = self.run_dir.glob("*.judge.units.json")
+        step = signature.name.removesuffix(".judge.units.json")
+        report = self.run_dir / (step + ".judge.out")
+        lines = report.read_text().splitlines()
+        command, = [line[2:] for line in lines if line.startswith("$ " + suites + " ")]
+        conform = self.command + " --area " + ITEM
+        digest = "sha256:" + hashlib.sha256((ITEM + "/" + name).encode()).hexdigest()
+        expected = [[command, "Extra"], [command, "Extra.testEarly"], [conform, ITEM + "/early"], [conform, digest]]
+        self.assertNotIn(name, report.read_text())
+        self.assertEqual(lines.count("FAIL: " + digest), 1)
+        self.assertEqual(lines.count("check-suites: failed test case Extra.testEarly"), 1)
+        self.assertEqual(lines.count("FAIL Foundation/Demo/early"), 1)
+        self.assertNotIn("discarded context", lines)
+        self.assertEqual(sum(line.startswith("make check: ... earlier output omitted ...") for line in lines), 2)
+        self.assertEqual(report.read_bytes(), (self.wt / ".build/check.out").read_bytes())
+        self.assertEqual(signature.read_text(), json.dumps({"units": expected}) + "\n")
+        self.record_blocked(result, 1000, expected, [])
+        archived, = Path(self.dispatcher.HISTORY).glob(self.wt.name + ".*")
+        self.assertEqual((archived / signature.name).read_text(), json.dumps({"units": expected}) + "\n")
+        self.assertEqual((archived / report.name).read_text().splitlines(), lines)
 
     def test_two_varying_landings_block_without_an_intervening_worker(self):
         result = self.run_reports([self.report(["flaky"])] * 2)
@@ -1496,6 +1640,9 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         count = failures + attempts
         self.assertEqual((len(tasks), len(heads), len(set(heads))), (count, count, count))
         reports = sorted(self.run_dir.glob("*.judge.out"), key=lambda p: int(p.name.split("-")[-1].split(".")[0]))
+        checks = [p for p in reports if p.read_text().startswith("$ tools/conform ")]
+        self.assertEqual(len(checks), len(landings))
+        reports = [p for p in reports if p not in checks]
         self.assertEqual(len(reports), count)
         for i, (head, report) in enumerate(zip(heads, reports, strict=True)):
             line, = report.with_name(report.name.replace(".judge.out", ".out")).read_text().splitlines()
@@ -1506,8 +1653,14 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
             for name in LINTS:
                 self.assertEqual(lines.count("limited bash -c " + name), 1)
             self.assertIn(f"license round {i + 1}", lines)
+            record = report.with_suffix(".units.json")
             if i < failures:
                 self.assertIn(answer["output"], tasks[i + 1].splitlines())
+                expected = sorted([[LINTS[1], detail] for detail in
+                                   [head, "limited bash -c " + LINTS[1], f"license round {i + 1}"]])
+                self.assertEqual(record.read_text(), json.dumps({"units": expected}) + "\n")
+            else:
+                self.assertFalse(record.exists())
         return result, tasks
 
     def test_a_failed_lint_precedes_three_failed_landings(self):
@@ -1517,9 +1670,11 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertIn(self.repeat, tasks[3])
 
     def test_same_lint_three_times_stops_before_landing(self):
-        write(Path(self.root, LINTS[1]), "#!/bin/sh\necho 'license-check: missing notice'\nexit 1\n", 0o755)
+        write(Path(self.root, LINTS[1]), "#!/bin/sh\necho 'license-check: missing notice'\n"
+              "echo \"$SYNTHETIC_PATH\"\nexit 1\n", 0o755)
         git(self.root, "commit", "-qm", "repeat lint", "--", LINTS[1])
-        result = self.run_item([])
+        with patch.dict(os.environ, SYNTHETIC_PATH=HELD):
+            result = self.run_item([])
         _, first, second = self.assert_rounds(3, preland_stops=range(3))
         self.assertNotIn(self.repeat, first)
         self.assertIn(self.repeat, second)
@@ -1531,6 +1686,16 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertIn(outputs[1], second.splitlines())
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "pre-landing lints repeated three times in a row: " + outputs[2]))
+        digest = "sha256:" + hashlib.sha256(HELD.encode()).hexdigest()
+        expected = {"units": [[LINTS[1], s] for s in
+                              ("license-check: missing notice", "limited bash -c " + LINTS[1], digest)]}
+        for output, report in zip(outputs, reports, strict=True):
+            self.assertNotIn(HELD, Path(output).read_text())
+            self.assertEqual(Path(output).read_bytes(), report.read_bytes())
+        self.tick(1000)
+        archived, = Path(self.dispatcher.HISTORY).glob(self.run_dir.name + ".*")
+        for report in reports:
+            self.assertEqual((archived / report.with_suffix(".units.json").name).read_text(), json.dumps(expected) + "\n")
 
     def test_five_consecutive_lint_repairs_each_get_reviewed_then_land(self):
         result, _ = self.lint_rounds(5, [])
@@ -1660,6 +1825,7 @@ echo '{"units":[["command"],["command"]]}'
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "harness/check-signature gave no valid result for the failed landing"))
         self.assert_rounds(1)
+        self.assertEqual(list(self.run_dir.glob("*.judge.units.json")), [])
 
     def test_a_command_cannot_count_both_alone_and_with_a_detail(self):
         write(Path(self.root, "harness/check-signature"), """#!/bin/sh
@@ -1681,6 +1847,7 @@ exit 2
         report, = self.run_dir.glob("*.judge.out")
         output = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())["output"]
         self.assertEqual(reason, "harness/check-signature gave no valid result for " + output)
+        self.assertEqual(list(self.run_dir.glob("*.judge.units.json")), [])
 
     def test_resolving_conflicts_does_not_erase_the_first_failed_check(self):
         result = self.run_item([self.check] + [self.conflict] * 3 + [self.check] * 2)

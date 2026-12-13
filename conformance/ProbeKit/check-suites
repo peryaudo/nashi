@@ -19,6 +19,8 @@ skipped test did not run: a suite counts only when every such pair of lines for 
 `passed`, no failure, and more tests executed than skipped. A suite all of whose tests were removed
 still prints `passed`, with a count of zero, and does not count; neither does one all of whose
 tests were skipped. The tests skipped in the named suites are counted on the OK line as skipped.
+On a test failure report the cases and suites from the entire log, including suites outside
+the required list (harness/check-signature.md, version 1).
 
 `--gateway <file>` runs another command in place of tools/build; the self-test uses it.
 
@@ -51,9 +53,14 @@ import unittest
 import unittest.mock
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(ROOT, "harness"))
+from check_details import XCTEST
+
 GATEWAY = os.path.join(ROOT, "tools", "build")
 MAX_LOG_BYTES = 64 * 1024 * 1024
 SUITE_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_]*\Z")
+START_LINE = re.compile(r"Test Suite '([A-Za-z_][A-Za-z0-9_]*)' started at ")
 RESULT_LINE = re.compile(r"Test Suite '([^']*)' (passed|failed) at [^\n]*\Z")
 COUNT_LINE = re.compile(r"\t Executed ([0-9]+) tests?, with (?:([0-9]+) tests? skipped and )?([0-9]+) failures? \(([0-9]+) unexpected\) in [^\n]*\Z")
 OK, FAILED, USAGE, BUILD_FAILED, NO_ANSWER, CANNOT_CHECK = 0, 1, 2, 3, 4, 5
@@ -111,9 +118,8 @@ def suite_results(lines):
     return results
 
 
-def missing_suites(lines, suites):
+def missing_suites(results, suites):
     """What keeps each named suite from counting, one message for each; the tests they ran and skipped."""
-    results = suite_results(lines)
     problems = []
     executed = 0
     skips = 0
@@ -185,17 +191,34 @@ def check(gateway, suites):
     if status == NO_ANSWER:
         say("tools/build did not answer; nothing was built or tested")
         return NO_ANSWER
+    if status == FAILED:
+        say("the tests failed (log %s)" % result["log"])
+        try:
+            return check_log(result, suites, status)
+        finally:
+            show(result)
     show(result)
     if status == BUILD_FAILED:
         say("the build failed (log %s)" % result["log"])
         return BUILD_FAILED
-    if status == FAILED:
-        say("the tests failed (log %s)" % result["log"])
-        return FAILED
-    problems, executed, skips = missing_suites(read_log(result["log"]), suites)
+    return check_log(result, suites, status)
+
+
+def check_log(result, suites, status):
+    lines = read_log(result["log"])
+    cases = dict.fromkeys(match[1] for line in lines if line.startswith("Test Case ") or ": error: " in line
+                          for pattern in XCTEST if (match := pattern.match(line)))
+    for case in cases:
+        say("failed test case " + case)
+    results = suite_results(lines)
+    if status == FAILED or cases:
+        # The gateway runs more XCTestCase classes than the required list.
+        started = [m[1] for line in lines if (m := START_LINE.match(line))]
+        suites = list(dict.fromkeys([*suites, *started, *filter(SUITE_NAME.match, results)]))
+    problems, executed, skips = missing_suites(results, suites)
     for problem in problems:
         say("%s (log %s)" % (problem, result["log"]))
-    if problems:
+    if status == FAILED or cases or problems:
         return FAILED
     skipped = ", %d skipped" % skips if skips else ""
     sys.stdout.write("check-suites: OK %d suites, %d tests%s (log %s)\n"
@@ -470,7 +493,7 @@ class SelfTest(unittest.TestCase):
 
     # The gateway.
 
-    def test_the_statuses_of_the_gateway_are_passed_on_without_reading_the_log(self):
+    def test_only_a_test_run_requires_the_log_even_when_it_failed(self):
         os.unlink(self.log)
         diagnostics = [{"file": "a.swift", "line": 3, "column": 5, "severity": "error", "message": "no such module"},
                        {"file": "b.swift", "line": 1, "column": 1, "severity": "warning", "message": "unused"}]
@@ -479,9 +502,31 @@ class SelfTest(unittest.TestCase):
         self.expect(BUILD_FAILED, "a.swift:3:5: error: no such module\nb.swift:1:1: warning: unused\n"
                     "error: fatalError\n", "check-suites: the build failed (log %s)\n" % self.log)
         self.answer(FAILED, self.result(tests_ok=False, ok=False, tail="XCTAssertEqual failed"))
-        self.expect(FAILED, "XCTAssertEqual failed\n", "check-suites: the tests failed (log %s)\n" % self.log)
+        self.expect(CANNOT_CHECK, "XCTAssertEqual failed\n", "check-suites: the tests failed (log %s)\n"
+                    "check-suites: cannot check: the build log %s cannot be opened (FileNotFoundError)\n"
+                    % (self.log, self.log))
         self.answer(NO_ANSWER, "")
         self.expect(NO_ANSWER, "", "check-suites: tools/build did not answer; nothing was built or tested\n")
+
+    def test_failed_gateway_names_cases_and_suites_before_the_tail_once(self):
+        text = ("Tests.swift:4: error: Extra.testEarly : assertion failed\n"
+                "Test Case 'Extra.testEarly' failed (0.1 seconds)\n"
+                "Test Case 'Extra.testNext' failed (0.2 seconds)\n"
+                "Test Suite 'Extra' failed at 12:34\n"
+                "\t Executed 2 tests, with 2 failures (0 unexpected) in 0.3 seconds\n"
+                "Test Suite 'Interrupted' started at 12:35\n"
+                "Tests.swift:8: error: Interrupted.testBeforeExit : failed\n"
+                + self.LOG + ("x" * 500 + "\n") * 42)
+        self.write_log(text)
+        tail = "".join(text.splitlines(keepends=True)[-40:])
+        self.answer(FAILED, self.result(tests_ok=False, ok=False, tail=tail))
+        self.expect(FAILED, tail, f"check-suites: the tests failed (log {self.log})\n"
+                    "check-suites: failed test case Extra.testEarly\n"
+                    "check-suites: failed test case Extra.testNext\n"
+                    "check-suites: failed test case Interrupted.testBeforeExit\n"
+                    f"check-suites: the build log shows no result for the suite Absent; is its test target still in Package.swift? (log {self.log})\n"
+                    f"check-suites: the build log shows no result for the suite Interrupted; is its test target still in Package.swift? (log {self.log})\n"
+                    f"check-suites: the suite Extra did not pass (log {self.log})\n", "RegistryTests", "Absent")
 
     def test_a_gateway_that_cannot_be_run_or_ends_otherwise_cannot_be_checked(self):
         missing = os.path.join(self.directory, "none")

@@ -30,6 +30,49 @@ before naming units in a repair prompt or planner result.
   headers, each followed by that command's output. Only exit 1
   contributes units. All other commands must have exited 0.
 
+## Failure lines
+
+`conformance/ProbeKit/check-suites` reads the full build log even when
+the tests exit unsuccessfully. It reports each distinct failed XCTest
+case once, using both case results and assertion diagnostics. A suite
+diagnostic identifies the class immediately after `the suite`.
+
+```text
+check-suites: failed test case ExampleTests.testFirst
+check-suites: the suite ExampleTests did not pass (log /path/to/build.log)
+check-suites: the build log shows no result for the suite OtherTests; is its test target still in Package.swift? (log /path/to/build.log)
+```
+
+The cases above give the names `ExampleTests.testFirst`, `ExampleTests`
+and `OtherTests`. A required suite also fails if it ran zero tests or
+skipped them all. On a failed test run the check includes other XCTest
+classes seen starting or reporting results. The gateway's diagnostics
+and 40-line tail can repeat a name without adding a unit.
+
+For a failed command, `tools/check` keeps the last 20000 characters
+after stripping trailing newlines. Before that tail it prints every
+earlier failure line in order, then one line starting with
+`make check: ... earlier output omitted ...`. A failure straddling the
+cut stays whole at the start of the tail. A fragment of ordinary output
+continues on the marker line. The reader ignores that line, even for
+lints. Output within the limit has no marker.
+
+Both judges indent command output beginning with `$ ` or `make check:`
+by one space so nested command traces stay inside their block. A line
+naming a holdout contributes only its redacted failure fields, one per
+line, prefixed with `FAIL: ` outside lints. The judges and the reader
+share the rules in `harness/check_details.py`.
+
+## Run record
+
+After validating the signature, the flow copies its JSON line verbatim
+to `<step>.judge.units.json` beside `<step>.judge.out` in
+`harness/state/runs/<slug>/`. Both use the step of the failed landing
+or lint run. The copy precedes replay, repeat detection and repair, so
+it includes every unit even when no repair follows. The driver also
+hashes any line in the report copy that still names a holdout. The
+dispatcher moves the whole run into `harness/state/history/`.
+
 Missing, unreadable, incomplete or conflicting reports, duplicate
 commands, reports without failures and unreadable probe trees give
 exit 2 with a diagnostic on stderr and no units. The flow stops on
