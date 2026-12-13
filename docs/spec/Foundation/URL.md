@@ -9,9 +9,9 @@ the pages are cited by URL and not quoted. The pinned oracle is iOS 26.2
 The area was first written as a baseline area: this memo, the `api-docs` entries, the probes and
 their goldens, judged against the toolchain's Foundation. On the Nashi target, `Foundation` exports
 the `URL` structure from swift-foundation (ADR-0041). See "State on the target" for probe coverage.
-"What Nashi declares" states what that leaves to declare and where the exported type is read to
-differ from the oracle; "Observed" states what the goldens record for the 41 public probes that
-`conformance/PASSING.txt` does not list; "Settled by the second run" states what the goldens of
+"What Nashi declares" describes the declarations and changes to the exported type.
+"Observed" summarizes the goldens of the 41 public probes missing from the original baseline's
+`conformance/PASSING.txt`. "Settled by the second run" states what the goldens of
 the 72 probes written for the inputs around them record, and names the twelve probes of the one
 domain recorded whole, whose goldens now answer it; "Not probed" keeps the one member left unasked. An answer is given only where a golden is named, and the simulator decides
 against any page and against any source (CLAUDE.md).
@@ -126,10 +126,9 @@ other scalar is kept, and combining marks are put in canonical order. The bitmap
 agree on every scalar of the twelve goldens, where form D alone also changes U+105C9 and U+105E4
 (`init_filePath_decomposition_10000_13FFF`, whose `nfdChanged` lists neither).
 
-Where the exported type is read to differ from the oracle. [SF-U] fixes the implementation class
-outside the framework build to the one of [SF-I]. For each group of "Observed" this is what the
-sources say; it is a reading, not a run, and the first `make conform FILTER=Foundation/URL` on
-the target decides which of the 41 probes fail there and whether others do.
+Outside the framework build, [SF-U] selects the implementation class of [SF-I].
+The table describes the upstream sources before the changes of ADR-0090.
+See "State on the target" for the results of running the probes.
 
 | Group | What [SF] is read to do outside the framework build |
 |---|---|
@@ -513,8 +512,8 @@ stands for every public probe with that prefix.
 
 ## Observed
 
-What the goldens of the 41 public probes that `PASSING.txt` does not list record, with the
-passing probes that bound each answer. Every `append…`/`delete…`/`standardize()` probe named
+These are the goldens of the 41 public probes missing from the original passing list, with the
+baseline probes that bound each answer. Every `append…`/`delete…`/`standardize()` probe named
 with its non-mutating twin records the same text as the twin. All inputs are those of the named
 probes; nothing here is a rule the oracle was seen to follow beyond them.
 
@@ -613,7 +612,7 @@ probes; nothing here is a rule the oracle was seen to follow beyond them.
 The open inputs of the first run (N-A to N-I) were probed in this unit with 72 public probes
 (R59), and the oracle answered every one: the goldens are in `conformance/goldens/Foundation/URL/`
 (commit `29a96a28a`). Each line below names its goldens and states their answer; an implementer
-takes these answers as oracle facts. None of the 72 is in `conformance/PASSING.txt` yet. The
+takes these answers as oracle facts. The
 holdout tree gains 18 probes for these lines, each running the statements of one of the public
 probes below on other input text.
 
@@ -796,15 +795,16 @@ probes below on other input text.
 ## State on the target
 
 `conformance/TARGET_AREAS.txt` lists both `Foundation/URL` and `Foundation/NSURL`.
-The 2026-12-08
-target run of `make conform FILTER=Foundation/URL` passed 1432 of 1438 public
+On 2026-12-13, `make conform FILTER=Foundation/URL` reported 1456/1456 PASS
+for the public probes on the Nashi target, including `compile_URL_reference_type`.
+Its golden records `compiled: true` for the conformance and metatype checks.
+
+The 2026-12-08 target run passed 1432 of 1438 public
 probes after ADR-0090, including the 41 under "Observed" and the 72 under
 "Settled by the second run". Of the six failures, five `codable_plist_shape_*` probes needed
 `PropertyListSerialization`, since supplied by `Foundation/PropertyListSources`.
 The sixth, `compile_URL_reference_type`, needed the class and bridge described
-above. That run predates both changes. With the bridge in place, the target
-judge reported 1/1 PASS for `Foundation/URL/compile_URL_reference_type`. Its
-golden records `compiled: true` for the conformance and metatype checks.
+above. That run predates both changes.
 
 `URLTests.testTheChangedRulesHold` in `Sources/Foundation/Bridge/Tests/URLTests.swift`
 runs `Sources/Foundation/URL/Tests/Programs/URLs` on the target. Its checks cover
