@@ -91,15 +91,20 @@ to `AnyObject` and class lookup compile for a parameterless block.
 
 ## Unspecified by the sources
 
-The sources leave the concrete names and immediate superclasses open. The
-[observations below](#observed) establish all three registered names and chains. D6 explains
-why the copy probes distinguish the storage cases only in part.
+The public goldens settle the three registered names and their immediate
+superclasses.
 
-| Storage | What happens on copy (D6) | Simulator evidence |
+| Registered class | Immediate superclass | Public probe |
 |---|---|---|
-| Heap | Same object | In N3 and N4 each copy is identical to its original. Both chain probes give `__NSMallocBlock__` → `NSBlock` → `NSObject`. |
-| Stack | Distinct heap object | `n3_identity_copy_capture` and `n4_identity_copy_nocapture` both record `same = true`. A walk starting at a copy cannot reveal the stack class. |
-| Global | Same object | Identity alone cannot distinguish this from the heap. Both `n1_chain_nocapture` and `n8_chain_global_function` give the heap name. |
+| `__NSMallocBlock__` | `NSBlock` | `n3_chain_copy_capture` |
+| `__NSStackBlock__` | `NSBlock` | `n9_stack_class_lookup` |
+| `__NSGlobalBlock__` | `NSBlock` | `n9_global_class_lookup` |
+| `NSBlock` | `NSObject` | `n9_nsblock_class_lookup` |
+
+The copy identity recorded in N3 and N4 is consistent with either heap or
+global storage under D6. The name and chain probes identify the inspected
+Swift objects as `__NSMallocBlock__`. N9 establishes the ancestry of the
+stack and global classes by name lookup.
 
 ## Observed
 
@@ -156,8 +161,8 @@ pass `"__NSStackBlock__"`, `"__NSGlobalBlock__"` and `"NSBlock"` to
 
 ## On the target
 
-The item flow ran `make conform FILTER=Foundation/BlockClasses` against the
-Nashi target and reported `Foundation/BlockClasses: public 20/20 PASS`.
+`make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
+reported `Foundation/BlockClasses: public 20/20 PASS`.
 
 ### Objective-C literals and copies
 
