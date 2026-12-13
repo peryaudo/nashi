@@ -299,7 +299,7 @@ inputs, and no probe or golden of this area supplies either:
 The first input is a source to be found, not a probe to be written. The second starts with
 a `harness/` item that gives the oracle host's `Info.plist` the declaration; only then can
 this area add a public and a holdout probe that compare a declared with an undeclared
-extension. No line of `BACKLOG.md` on `main` at `e09e2f54a` asks for that `harness/` item
+extension. No line of `BACKLOG.md` on `main` at `2643d77b9` asks for that `harness/` item
 (checked again 2026-12-13 on the latest review of the three findings), so another pass over this area
 alone cannot close either finding: the item has to be planned first.
 
@@ -780,7 +780,7 @@ Change time across a creation-date read
   for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
   build of the same probe source does not have. It therefore needs an oracle host that
   relaunches between the write and the read, which is a change of the harness (`oracle/`) and
-  not of this area's probes. No line of `BACKLOG.md` on `main` at `e09e2f54a` asks for that
+  not of this area's probes. No line of `BACKLOG.md` on `main` at `2643d77b9` asks for that
   change (checked 2026-12-13). Until then, persistence on iOS is unverified.
 - System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. The list of system-declared types
