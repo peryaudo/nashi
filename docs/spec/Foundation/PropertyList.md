@@ -1271,3 +1271,14 @@ Not a statement about Apple's behavior.
   agrees with it; where they differ the golden decides (PROMPT.md §3).
 - A call that ended the oracle's process becomes a trap on its stated precondition, never on a
   probe's inputs (`nashi-implementer.md` R64).
+
+### N25. Whole single-byte tables (R68)
+
+N22 and N24 record single bytes per page; N25 records each page whole. Each public
+`n25_sweep_<page>` probe declares one of cp437, cp850, cp851, cp852, cp864, cp866, cp869 and
+windows-1250, 1251, 1253 to 1258 in an XML header and reads the string `<string>B</string>`
+for every byte B from 0x00 to 0xFF, one input each. It records under `b_<hex>` the scalar
+values read or the pair of error domain and code. A complete decode table, including bytes the
+page leaves undefined, can be derived from these 15 probes. Matching holdout repeats exist
+for a subset of the pages, with the byte between `a` and `b`; their files are under
+`conformance/holdout/`.
