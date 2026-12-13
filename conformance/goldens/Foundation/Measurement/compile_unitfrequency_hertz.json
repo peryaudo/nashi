@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitfrequency_hertz",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c19af2985a8e9d1579edb98a6d85cd132c8c7a4a37c056b74864f83176d7c2c"
+}

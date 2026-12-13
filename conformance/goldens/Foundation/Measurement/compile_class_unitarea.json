@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitarea",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "001506897ed717e07f669efc8c58fe1001d1a137e755af36a1f93f01acff197a"
+}

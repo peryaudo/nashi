@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitpower",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a486a9c57472fd19bb640370cbf165ad62e0b074cb7a1c0425164e7af38687"
+}

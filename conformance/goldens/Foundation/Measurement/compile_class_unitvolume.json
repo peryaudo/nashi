@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitvolume",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ba8b244a6a117a00ffe19c3273373131a8df211774c0faf4b7f8d7110f466f8"
+}

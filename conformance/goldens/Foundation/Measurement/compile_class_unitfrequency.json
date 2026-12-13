@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitfrequency",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a223d2a51332239fb986ad49f73ec0fe9dafe6e3850ff036424b07985c78c734"
+}

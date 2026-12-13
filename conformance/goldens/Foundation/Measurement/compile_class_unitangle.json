@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitangle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005948b1ba2ef6338be7564b5d62e5d93d118a1825757c1e58af7b8785e17236"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitenergy",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a92cb568b526131ccd9c992b0620bf593dca7c5ec3227e857128f9b3881c14b"
+}

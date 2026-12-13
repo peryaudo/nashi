@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitarea_squaremeters",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e95ba3682cb27169f00a24aa35bd65a32efb9505f61b8ab7cd4c785e8aff068e"
+}

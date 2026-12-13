@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitspeed_meterspersecond",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b9e5fd223af9bf63d90526d75a9574216d4d4d7f131c8ee6773f29f25edf48d"
+}

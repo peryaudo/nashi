@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_class_unitspeed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84198265c7599eeec8c2bc41909695c7c03d032723016ba4d9d57d7f2365c9ed"
+}

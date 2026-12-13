@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitangle_degrees",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41a49b07e53702c749267f5fdbe0be3e3acb915a2b57426a3f3852ce6a9f2593"
+}

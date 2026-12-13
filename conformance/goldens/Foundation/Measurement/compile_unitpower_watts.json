@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Measurement/compile_unitpower_watts",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "156756aa97546bb79b3458648f9ea060ddb54c6a099dcc118cf5a4affbaf9be1"
+}
