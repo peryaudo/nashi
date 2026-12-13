@@ -17791,7 +17791,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.alloc",
@@ -17859,7 +17859,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/conforms(to:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.copy()",
@@ -17876,7 +17876,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/copy()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.copyWithZone:",
@@ -17927,7 +17927,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/debugdescription()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.description()",
@@ -17944,7 +17944,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/description()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.doesNotRecognizeSelector(_:)",
@@ -18012,7 +18012,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.init()",
@@ -18029,7 +18029,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.initialize()",
@@ -18097,7 +18097,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/instancesrespond(to:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.isSubclass(of:)",
@@ -18114,7 +18114,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/issubclass(of:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.load()",
@@ -18182,7 +18182,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/mutablecopy()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObject.mutableCopyWithZone:",
@@ -18267,7 +18267,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/superclass()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol",
@@ -18276,7 +18276,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.conforms(to:)",
@@ -18285,7 +18285,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/conforms(to:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.debugDescription",
@@ -18294,7 +18294,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/debugdescription",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.description",
@@ -18303,7 +18303,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/description",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.hash",
@@ -18312,7 +18312,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.isEqual(_:)",
@@ -18321,7 +18321,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.isKind(of:)",
@@ -18330,7 +18330,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/iskind(of:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.isMember(of:)",
@@ -18339,7 +18339,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/ismember(of:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.isProxy()",
@@ -18348,7 +18348,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isproxy()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.perform(_:)",
@@ -18365,7 +18365,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/perform(_:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.perform(_:with:)",
@@ -18382,7 +18382,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/perform(_:with:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.perform(_:with:with:)",
@@ -18399,7 +18399,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/perform(_:with:with:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.responds(to:)",
@@ -18416,7 +18416,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/responds(to:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.self()",
@@ -18425,7 +18425,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/self()",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.superclass",
@@ -18434,7 +18434,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/superclass",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSObjectProtocol.autorelease",
@@ -18505,7 +18505,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSCopying.copy(with:)",
@@ -18522,7 +18522,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSMutableCopying",
@@ -18539,7 +18539,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablecopying",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSMutableCopying.mutableCopy(with:)",
@@ -18556,7 +18556,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsmutablecopying/mutablecopy(with:)",
-      "area": "Foundation/Root"
+      "area": "Foundation/NSObject"
     },
     {
       "name": "NSAutoreleasePool",
@@ -56334,6 +56334,207 @@
       "url": "https://developer.apple.com/documentation/foundation/nstemporarydirectory()",
       "area": "Foundation/ValueClasses",
       "compileProbe": "Foundation/ValueClasses/compile_func_NSTemporaryDirectory"
+    },
+    {
+      "name": "NSObject:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSObject : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSObject : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSObject : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSObject : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSObject : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSObject : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: NSObject, rhs: NSObject) -> Bool",
+      "availability": {
+        "iOS": "1.0",
+        "iPadOS": "1.0",
+        "macCatalyst": "1.0",
+        "macOS": "10.0",
+        "tvOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/==(_:_:)",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject.hashValue",
+      "kind": "property",
+      "declaration": "@nonobjc var hashValue: Int { get }",
+      "availability": {
+        "iOS": "1.0",
+        "iPadOS": "1.0",
+        "macCatalyst": "1.0",
+        "macOS": "10.0",
+        "tvOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hashvalue",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSObject.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "availability": {
+        "iOS": "1.0",
+        "iPadOS": "1.0",
+        "macCatalyst": "1.0",
+        "macOS": "10.0",
+        "tvOS": "1.0",
+        "watchOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/hash(into:)",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSClassFromString(_:)",
+      "kind": "function",
+      "declaration": "func NSClassFromString(_ aClassName: String) -> AnyClass?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsclassfromstring(_:)",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSStringFromSelector(_:)",
+      "kind": "function",
+      "declaration": "func NSStringFromSelector(_ aSelector: Selector) -> String",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsstringfromselector(_:)",
+      "area": "Foundation/NSObject"
+    },
+    {
+      "name": "NSSelectorFromString(_:)",
+      "kind": "function",
+      "declaration": "func NSSelectorFromString(_ aSelectorName: String) -> Selector",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.0",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsselectorfromstring(_:)",
+      "area": "Foundation/NSObject"
     }
   ]
 }
