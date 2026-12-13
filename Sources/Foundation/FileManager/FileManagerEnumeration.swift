@@ -63,6 +63,7 @@ extension FileManager {
             guard let current else { return nil }
             shouldDescend = current.hint == .isDirectory && !current.postOrder
                 && !options.contains(.skipsSubdirectoryDescendants)
+                && !(options.contains(.skipsPackageDescendants) && current.path.hasSuffix(".app"))
             guard returnsURLs else { return current.path }
             if options.contains(.producesRelativePathURLs) {
                 return URL(filePath: current.path, directoryHint: current.hint, relativeTo: root)

@@ -394,6 +394,7 @@ Errors
   and `enumerator_path_skip_descendents`. With an existing root,
   `enumerator_path_symlink_not_followed` records the directory, its child and a symbolic link
   to the directory, with no descendants under the link.
+  `enumerator_path_appledouble` records both `._v` and `.plain` alongside `v`.
 - U20. Post-order adds a second visit to each directory after its descendants, with the
   post-order flag set on that visit. Relative URLs use the root URL as their base. Skipping
   hidden files suppresses dot files and their subtrees. The shallow option yields only root
@@ -402,6 +403,9 @@ Errors
   with the root URL and Cocoa error 260. See `enumerator_url_post_order`,
   `enumerator_url_produces_relative_paths`, `enumerator_url_skips_hidden`,
   `enumerator_url_skips_subdirectory_descendants` and `enumerator_url_missing_directory_handler`.
+  `enumerator_url_skips_package_descendants` records that a directory with an `.app` suffix
+  is yielded in both modes, while its child is yielded only without the package-skipping option.
+  A plain directory and its child are yielded in both modes.
 
 - U21–U23. `attributes_file_keys`, `attributes_directory_keys` and
   `attributes_symlink_keys` record the same key set, including extension hidden and both file
@@ -420,8 +424,9 @@ Errors
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- Whether a directory named `x.app` is a package is observed by `enumerator_url_skips_package_descendants`,
-  and the AppleDouble name in the path enumerator by `enumerator_path_appledouble`.
+- The package check recognizes the observed `.app` suffix. Enumerating directories with
+  `.APP`, `.bundle`, or other package suffixes and a child in each would settle additional
+  classifications.
 
 ## Probes
 
