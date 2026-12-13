@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_currencyPlural",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "12,345,678,901,234,567.12 US dollars"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-12,345,678,901,234,567.12 US dollars"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7757b05cf7ff14c54fe06fe016ec9b159dd08974b34427838694cf2cb968580"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_integer_beyond_double_exact",
+  "records": [
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "9007199254740993"
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5030c868ac2c4acaf5908e4ed638b17f66862042671390f8731500b9b8e8c93"
+}

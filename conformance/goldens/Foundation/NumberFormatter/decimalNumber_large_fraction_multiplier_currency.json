@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_multiplier_currency",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "USD 24,691,357,802,469,134.246912"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eff345b7f69fff78d0855fc09ae9659663ace6a87a679585084910f041dff17b"
+}

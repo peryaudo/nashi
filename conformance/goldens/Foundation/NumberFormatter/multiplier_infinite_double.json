@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_infinite_double",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "∞"
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "-∞"
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "text3",
+      "kind": "value",
+      "value": "∞"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5b8bcb852b2749252f3418bf5ce81e65be00a8276d393a7873043f3a0619494"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_infinite_uint64_small",
+  "records": [
+    {
+      "key": "one",
+      "kind": "value",
+      "value": "9,223,372,036,854,775,807"
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5377f14e26be6cc8061008cb961abf1dd38b1997eae4c7b4c56b2dd4900f82a"
+}

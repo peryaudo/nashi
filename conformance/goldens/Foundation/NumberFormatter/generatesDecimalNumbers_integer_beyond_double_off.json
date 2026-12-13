@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/generatesDecimalNumbers_integer_beyond_double_off",
+  "records": [
+    {
+      "key": "isDecimal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "9007199254740993"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d2d2c1f808507826592631c2a15edc0c714197215fd6d026e0dd3036c8105df"
+}

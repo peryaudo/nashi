@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_infinite_int64",
+  "records": [
+    {
+      "key": "text0",
+      "kind": "value",
+      "value": "9,223,372,036,854,775,807"
+    },
+    {
+      "key": "text1",
+      "kind": "value",
+      "value": "-9,223,372,036,854,775,808"
+    },
+    {
+      "key": "text2",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "text3",
+      "kind": "value",
+      "value": "9,223,372,036,854,775,807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b63ae47f542823d6c00b3351d50fedff6f816907e6b5d5dfb828d710f49fffa"
+}

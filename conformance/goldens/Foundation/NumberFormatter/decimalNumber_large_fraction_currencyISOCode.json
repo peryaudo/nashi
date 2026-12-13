@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_currencyISOCode",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "USD 12,345,678,901,234,567.123456"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-USD 12,345,678,901,234,567.123456"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7de3418bb36d7ad6fb6e372392092636107f15df1e690698e2909fcbf8d068e9"
+}

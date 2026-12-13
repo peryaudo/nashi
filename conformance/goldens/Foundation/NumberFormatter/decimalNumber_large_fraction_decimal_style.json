@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalNumber_large_fraction_decimal_style",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "12,345,678,901,234,567.123456"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8da39fa7e327b464732d58a5cf77a0fa46a60ef766525c5d5d0d885df4ad3de5"
+}

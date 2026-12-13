@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NumberFormatter/multiplier_infinite_uint64_max",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "170,141,183,460,469,231,731,687,303,715,884,105,727"
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": "-170,141,183,460,469,231,731,687,303,715,884,105,728"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11ced56414050fa3f1c3bd06a22a8e8eea4dd6e6ebca647a4c8e900bc3f75c74"
+}
