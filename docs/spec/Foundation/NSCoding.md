@@ -813,9 +813,10 @@ fact of the compiler, not of the pages, and the compiler decides what source can
   S6) with `setErrorAndReturn` set before the first decode, and `error` afterwards, so that a
   secure-coding failure of the first decode does not hide what the forwarders wrote (D11). And a
   sequential conditional object not encoded elsewhere: `nil` or the object.
-  Observed in `u5_conditional_absent`, `u5_forwarders_identity`, `u5_object_encoders`. All five
-  sequential reads preserve the strings in order. The three forwarders preserve identity. An
-  unresolved conditional consumes a position and reads as nil.
+  In `u5_object_encoders` all five sequential reads preserve the strings in order. In
+  `u5_forwarders_identity` the root, by-copy and by-reference calls on the same mutable string
+  produce three references to one decoded object with no error. In `u5_conditional_absent` an
+  unresolved conditional reads as nil and the next read returns the following string.
 - U6. `decodeObject()` past the last sequential value (one value encoded, two decoded): the
   second result (`nil` or not) and `error` (`nil`, or domain and code). May end the process.
   Observed in `u6_data_past_end`, `u6_past_end`. Past the end both object and data return nil
@@ -898,12 +899,13 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   relativeTo: URL(string: "https://example.com/a/")!)!` (`NSURL`, `absoluteString`,
   `relativeString`, `baseURL` `nil` or not: whether the base is kept), `IndexSet([1, 2, 5])`
   (`NSIndexSet` through `unarchivedObject(ofClasses: [NSIndexSet.self], ...)`: the indexes),
-  `Locale(identifier: "fr_FR")` as `NSLocale` (its `localeIdentifier`), and `NSCalendar(calendar
+  `NSLocale(localeIdentifier: "fr_FR")` (its `localeIdentifier`), and `NSCalendar(calendar
   Identifier: .gregorian)!` with `firstWeekday = 2` (`calendarIdentifier` and `firstWeekday` of
   the result).
-  Observed in `r9_calendar`, `r9_data`, `r9_date`, `r9_date_negative`, `r9_indexset`, `r9_locale`,
-  `r9_url_relative`. The recorded intervals and byte arrays survive. The other reads give indexes 1,
-  2 and 5, locale fr_FR, Gregorian calendar with first weekday 2 and a relative URL with its base.
+  In `r9_date` and `r9_date_negative` the intervals 12345.5 and −0.25 survive exactly. Both byte
+  arrays survive in `r9_data`. In `r9_indexset`, `r9_locale`, `r9_calendar` and
+  `r9_url_relative` the reads give indexes 1, 2 and 5, locale fr_FR, a Gregorian calendar with
+  first weekday 2 and a relative URL with its base.
 - R10. `NSMeasurement(doubleValue: 2.5, unit: UnitLength.meters)` round-tripped with
   `ofClasses: [NSMeasurement.self, UnitLength.self]`: `doubleValue`, `unit.symbol`, and whether
   `unit === UnitLength.meters` (identity of the unit after decoding). With `ofClass:
@@ -1381,8 +1383,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   throwing a recorded failure and restoring the earlier error.
 - Y12. Try reading a class-bearing custom object without an allowed class list on a secure
   reader, and a class rejected on a second read after an allowed first read. Nashi checks
-  the list on every read and requires an allowed class for these objects. Try nested
-  dictionaries as array elements to distinguish them from R12. Nashi limits the typed array
+  the list on every read and requires an allowed class for these objects. Change the class
+  mapping between reads of a shared reference and try both classes. Nashi checks the actual
+  cached class, preserving identity (D8, D19). Repeat a throwing top-level read of an object
+  whose initializer reports an error and then returns an instance as in F6. Nashi remembers
+  the failure for the reference and throws it again without a second initialization (D1).
+  Try nested dictionaries as array elements to distinguish them from R12. Nashi limits the typed array
   readers to one level of containers. Try replacing the object table, null marker or a
   reference with a malformed value and record the error text as well as its code. Nashi
   reports corrupt input for malformed references and supplies a diagnostic of its own.
@@ -1393,6 +1399,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   `invalidArgumentException` and `rangeException`. Read both directly to check the use of
   the Objective-C exception names `NSInvalidArgumentException` and `NSRangeException`
   from [KUm] and [KU].
+- Y14. Inspect the object table for the bridged dates and data of R9 in both formats,
+  then decode a fractional date from XML and dates with extreme or nonfinite intervals
+  from binary data. Nashi stores these immutable values as native property-list leaves
+  (Foundation/PropertyList D2). Binary dates preserve the interval's bits.
+  XML date elements have whole-second precision (Foundation/PropertyList A4). R9 does
+  not establish the simulator's XML representation.
 
 ## For the implementer
 

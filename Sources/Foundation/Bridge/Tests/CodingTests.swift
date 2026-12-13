@@ -8,11 +8,11 @@ private let codingPrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class CodingTests: XCTestCase {
     func testPrimitivesSequentialCodingAndFailures() throws {
-        try expectChecks(51, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
+        try expectChecks(60, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
-        try expectChecks(43, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+        try expectChecks(59, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
     }
 
     func testInvalidOperationsEndTheProcess() throws {

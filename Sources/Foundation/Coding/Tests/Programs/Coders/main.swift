@@ -150,6 +150,34 @@ check(array == bytes)
 let sequential = reader.decodeBytes(withReturnedLength: &count)
 check(count == 3 && Array(UnsafeRawBufferPointer(start: sequential, count: count)) == bytes)
 check(reader.decodeObject() == nil && reader.error == nil)
+check(reader.decodeData() == nil && reader.error == nil)
+
+// U4-U6. Each conditional consumes a position, even when the reference stays nil.
+let stream = NSKeyedArchiver(requiringSecureCoding: false)
+let shared = NSMutableString(string: "shared")
+stream.encodeConditionalObject(NSMutableString(string: "unresolved"))
+stream.encodeConditionalObject(shared)
+stream.encodeRootObject(shared)
+stream.encodeBycopyObject(shared)
+stream.encodeByrefObject(shared)
+stream.encodeBytes(bytes, length: bytes.count)
+protocol LegacyReading: NSKeyedUnarchiver {
+    init(forReadingWith data: Data)
+}
+final class LegacyReader: NSKeyedUnarchiver, LegacyReading {}
+let legacyType: any LegacyReading.Type = LegacyReader.self
+let sequentialReader = legacyType.init(forReadingWith: stream.encodedData)
+sequentialReader.decodingFailurePolicy = .setErrorAndReturn
+check(sequentialReader.decodeObject() == nil)
+let resolved = sequentialReader.decodeObject() as? NSMutableString
+check(resolved as String? == "shared")
+for _ in 0..<3 {
+    check(sequentialReader.decodeObject() as AnyObject? === resolved)
+}
+check(sequentialReader.error == nil)
+check(sequentialReader.decodeBytes(withMinimumLength: bytes.count + 1) == nil)
+check(code(sequentialReader.error) == 4864)
+
 check(!reader.containsValue(forKey: "absent") && reader.decodeDecodable(Pair.self, forKey: "pair") == pair)
 check(try reader.decodeTopLevelDecodable(Int.self, forKey: "int") == 13)
 do {

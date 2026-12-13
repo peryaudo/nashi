@@ -77,6 +77,21 @@ final class Failure: NSObject, NSSecureCoding {
     func encode(with coder: NSCoder) { coder.encode(reports, forKey: "reports") }
 }
 
+// F6. A decoding failure can leave a nonnil instance.
+final class Partial: NSObject, NSSecureCoding {
+    static var supportsSecureCoding: Bool { true }
+    nonisolated(unsafe) static var reads = 0
+    let value: Int
+    override init() { value = 9; super.init() }
+    init?(coder: NSCoder) {
+        Partial.reads += 1
+        coder.failWithError(NSError(domain: NSCocoaErrorDomain, code: NSCoderInvalidValueError))
+        value = coder.decodeInteger(forKey: "value")
+        super.init()
+    }
+    func encode(with coder: NSCoder) { coder.encode(value, forKey: "value") }
+}
+
 struct Problem: CustomNSError {
     static var errorDomain: String { "problem" }
     var errorCode: Int { -4 }
@@ -110,6 +125,16 @@ expectError(4865) { try roundTrip(Failure(false)) }
 let failure = try NSKeyedUnarchiver(forReadingFrom: archive(Failure(true)))
 check(failure.decodeObject(of: Failure.self, forKey: "root") == nil)
 check((failure.error as NSError?)?.domain == "test" && (failure.error as NSError?)?.code == 2)
+let incomplete = try archive(Partial())
+let ordinary = try NSKeyedUnarchiver(forReadingFrom: incomplete)
+check(ordinary.decodeObject(of: Partial.self, forKey: "root")?.value == 0)
+check((ordinary.error as NSError?)?.code == NSCoderInvalidValueError)
+let throwing = try NSKeyedUnarchiver(forReadingFrom: incomplete)
+for _ in 0..<2 {
+    expectError(NSCoderInvalidValueError) { try throwing.decodeTopLevelObject(of: Partial.self, forKey: "root") }
+    check(throwing.error == nil)
+}
+check(Partial.reads == 2)
 expectError(4866) { try archive(NSObject()) }
 let note = NSNotification(name: .init("event"), object: nil, userInfo: ["count": 3])
 expectError(4866) { try archive(note) }
@@ -142,6 +167,10 @@ NSKeyedUnarchiver.setClass(Failure.self, forClassName: "local")
 known.setClass(Node.self, forClassName: "local")
 let node = known.decodeObject(of: Node.self, forKey: "one")
 check(node?.name == "a" && known.decodeObject(of: Node.self, forKey: "two") === node)
+// D8, D19, Y12. A new name mapping cannot change the class of a shared object.
+known.setClass(Failure.self, forClassName: "local")
+expectError(4864) { try known.decodeTopLevelObject(of: [Failure.self], forKey: "two") }
+check(known.error == nil && known.decodeObject(of: Node.self, forKey: "two") === node)
 NSKeyedUnarchiver.setClass(nil, forClassName: "local")
 
 let units: [UInt16] = [97, 0xd800, 98]
@@ -160,6 +189,11 @@ let root = try archive("string")
 check(try root == archive("string"))
 check(try NSKeyedUnarchiver.unarchivedObject(ofClass: NSNumber.self, from: root) == nil)
 check(try roundTrip(NSNumber(value: true)) === NSNumber(value: true))
+for interval in [-1.125, 17.75, -0.0, Double.greatestFiniteMagnitude, .infinity, -.infinity, .nan] {
+    let instant = Date(timeIntervalSinceReferenceDate: interval)
+    let decoded = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSDate.self, from: archive(instant))
+    check(decoded?.timeIntervalSinceReferenceDate.bitPattern == interval.bitPattern)
+}
 for (number, encoding) in [(NSNumber(value: Int8(-5)), "q"), (NSNumber(value: UInt64.max), "Q"),
                            (NSNumber(value: Float(1.5)), "f"), (NSNumber(value: Double.nan), "d")] {
     let value = try roundTrip(number)

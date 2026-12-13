@@ -19,7 +19,7 @@ private struct DecodingScope {
 open class NSKeyedUnarchiver: NSCoder {
     private let objects: NSArray
     private var scope: DecodingScope
-    private var decoded: [Int: AnyObject] = [:]
+    private var decoded: [Int: Result<AnyObject, any Error>] = [:]
     private var allowed: [AnyClass]?
     private var secure = true
     private var finished = false
@@ -220,23 +220,32 @@ open class NSKeyedUnarchiver: NSCoder {
         if index == 0 { return nil }
         guard index < objects.count else { return corrupt(nil) }
         let entry = objects.object(at: index)
+        if let known = decoded[index] {
+            switch known {
+            case .failure(let error):
+                failWithError(error)
+                return nil
+            case .success(let object):
+                // D8, D19. Remapping a name cannot change the class of a cached instance.
+                if entry is NSDictionary && !accepts(type(of: object)) { return corrupt(nil) }
+                return object
+            }
+        }
         if let fields = entry as? NSDictionary {
             guard let cls: AnyClass = classForObject(fields), cls is NSCoding.Type, accepts(cls) else { return corrupt(nil) }
-            if let known = decoded[index] { return known }
             return initialize(cls, index: index, fields: fields)
         }
         // S1-S2. Direct property-list leaves are read even on a class mismatch. The
         // single-class overload still casts the returned object to its requested type.
-        if let known = decoded[index] { return known }
         let result: AnyObject
         if let string = entry as? NSString {
             result = NSString(string: string)
-        } else if entry is NSNumber || entry is NSData {
+        } else if entry is NSNumber || entry is NSData || entry is NSDate {
             result = entry as AnyObject
         } else {
             return corrupt(nil)
         }
-        decoded[index] = result
+        decoded[index] = .success(result)
         return result
     }
 
@@ -249,17 +258,20 @@ open class NSKeyedUnarchiver: NSCoder {
         guard let allocator = class_getMethodImplementation(object_getClass(cls), alloc),
               let initializer = class_getMethodImplementation(cls, initialize) else { return corrupt(nil) }
         let raw = unsafeBitCast(allocator, to: Allocate.self)(cls, alloc)
-        decoded[index] = Unmanaged<AnyObject>.fromOpaque(raw).takeUnretainedValue()
+        decoded[index] = .success(Unmanaged<AnyObject>.fromOpaque(raw).takeUnretainedValue())
         let previous = scope
         scope = DecodingScope(fields: fields)
         defer { scope = previous }
         guard let made = unsafeBitCast(initializer, to: Initialize.self)(raw, initialize, self) else {
-            decoded[index] = nil
-            if error == nil { failWithError(codingError(NSCoderValueNotFoundError)) }
+            let failure = error ?? codingError(NSCoderValueNotFoundError)
+            decoded[index] = .failure(failure)
+            if error == nil { failWithError(failure) }
             return nil
         }
         let object = Unmanaged<AnyObject>.fromOpaque(made).takeRetainedValue()
-        decoded[index] = object
+        // F6 returns the object on this call. A throwing top-level read can clear
+        // the reader's error, so remember a failed initialization on its reference.
+        decoded[index] = error.map { .failure($0) } ?? .success(object)
         return object
     }
 

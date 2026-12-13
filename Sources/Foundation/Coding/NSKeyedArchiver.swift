@@ -193,7 +193,9 @@ open class NSKeyedArchiver: NSCoder {
             objects.append(string)
             return
         }
-        if object is NSNumber || type(of: object) == NSData.self {
+        // R4, R9 and PropertyList.md D2. Keep immutable property-list leaves
+        // in the object table, preserving their native scalar representations.
+        if object is NSNumber || type(of: object) == NSData.self || type(of: object) == NSDate.self {
             objects.append(object)
             return
         }
