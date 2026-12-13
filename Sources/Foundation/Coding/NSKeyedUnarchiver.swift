@@ -217,7 +217,11 @@ open class NSKeyedUnarchiver: NSCoder {
               let info = objects.object(at: Int(uid.value)) as? NSDictionary,
               let name = info.object(forKey: "$classname") as? String,
               !name.utf8.contains(0) else { return nil }
-        return self.class(forClassName: name) ?? Self.class(forClassName: name) ?? objc_lookUpClass(name)
+        if let mapped: AnyClass = self.class(forClassName: name) ?? Self.class(forClassName: name) {
+            return mapped
+        }
+        guard let cls: AnyClass = objc_lookUpClass(name) else { return nil }
+        return ComponentArchiveObjects.codingClass(for: cls) ?? cls
     }
 
     open override func decodeObject(forKey key: String) -> Any? {

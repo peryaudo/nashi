@@ -43,10 +43,20 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         }
         do {
             if coder.containsValue(forKey: "NS.calendar") {
-                guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.calendar") else { return nil }
-                components.calendar = try PropertyListDecoder().decode(Calendar.self, from: data as Data)
+                switch coder.decodeObject(of: [ComponentArchiveCalendar.self, NSData.self], forKey: "NS.calendar") {
+                case let archive as ComponentArchiveCalendar:
+                    components.calendar = archive.value
+                case let data as NSData:
+                    components.calendar = try PropertyListDecoder().decode(Calendar.self, from: data as Data)
+                default:
+                    return nil
+                }
             }
-            if coder.containsValue(forKey: "NS.timeZone") {
+            if coder.containsValue(forKey: "NS.timezone") {
+                guard let archive = coder.decodeObject(of: ComponentArchiveTimeZone.self, forKey: "NS.timezone")
+                else { return nil }
+                components.timeZone = archive.value
+            } else if coder.containsValue(forKey: "NS.timeZone") {
                 guard let data = coder.decodeObject(of: NSData.self, forKey: "NS.timeZone") else { return nil }
                 components.timeZone = try PropertyListDecoder().decode(TimeZone.self, from: data as Data)
             }
@@ -64,25 +74,12 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
         }
         coder.encode(isLeapMonth ? 1 : 0, forKey: "NS.leapMonth")
         coder.encode(isRepeatedDay, forKey: "NS.repeatedDay")
-        do {
-            if let calendar {
-                try Self.encodeArchiveValue(calendar, forKey: "NS.calendar", with: coder)
-            }
-            if let timeZone {
-                try Self.encodeArchiveValue(timeZone, forKey: "NS.timeZone", with: coder)
-            }
-        } catch {
-            coder.failWithError(error)
+        if let calendar {
+            coder.encode(ComponentArchiveCalendar(calendar), forKey: "NS.calendar")
         }
-    }
-
-    private static func encodeArchiveValue<Value: Encodable>(
-        _ value: Value, forKey key: String, with coder: NSCoder
-    ) throws {
-        let data = try PropertyListEncoder().encode(value)
-        // A plain NSData is archived as a property-list leaf.
-        let object = data.withUnsafeBytes { NSData(bytes: $0.baseAddress, length: $0.count) }
-        coder.encode(object, forKey: key)
+        if let timeZone {
+            coder.encode(ComponentArchiveTimeZone(timeZone), forKey: "NS.timezone")
+        }
     }
 
     open class var supportsSecureCoding: Bool { true }
@@ -102,7 +99,6 @@ open class NSDateComponents: NSObject, NSCopying, NSSecureCoding {
     private var comparisonComponents: DateComponents {
         var result = components
         result.isLeapMonth = isLeapMonth
-        result.isRepeatedDay = isRepeatedDay
         return result
     }
 

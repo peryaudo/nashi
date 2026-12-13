@@ -152,6 +152,7 @@ open class NSKeyedArchiver: NSCoder {
     // private bases in swiftlang/swift stdlib/public/stubs/SwiftNativeNSXXXBase.mm.gyb.
     fileprivate static func archiveClass(_ object: AnyObject) -> AnyClass {
         let cls: AnyClass = type(of: object)
+        if let substitute: AnyClass = ComponentArchiveObjects.archiveClass(for: cls) { return substitute }
         // Y15: inherited collection coding describes the cluster, even for an app subclass.
         if object is NSArray { return object is NSMutableArray ? NSMutableArray.self : NSArray.self }
         if object is NSDictionary { return object is NSMutableDictionary ? NSMutableDictionary.self : NSDictionary.self }

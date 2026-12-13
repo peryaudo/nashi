@@ -45,6 +45,7 @@ Fetched 2026-12-13 from developer.apple.com, one page at a time. `B` stands for
 | [Unit] | U, U/init(rawvalue:), and the pages of its nineteen current members U/`<member>` |
 | [SF] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/DateComponents.swift (the tag the toolchain is pinned to; `ThirdParty/swift-foundation/VERSION`) |
 | [SFC] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift |
+| [SFT] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/TimeZone/TimeZone_ObjC.swift |
 | [SFO] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ObjC.swift |
 
 Not fetched, outside this area: the format styles of `DateComponents` (`HTTPFormatStyle`,
@@ -272,8 +273,9 @@ Probe names below are relative to Foundation/DateComponents.
   assigning a week through the deprecated method.
 - U6 and U7. `equality_leap_month_false_vs_nil` and `ns_is_equal_pairs` record equality
   for an unset and an explicitly false leap-month flag. `hash_leap_month_false_vs_nil`
-  records distinct value hashes and a set count of two for that pair. The repeated-day
-  value probe distinguishes false from nil. `ns_is_equal_non_object` records equality to
+  records distinct value hashes and a set count of two for that pair.
+  `repeated_day_unset_vs_false_equality` distinguishes false from nil for both the value
+  and the object. `ns_is_equal_non_object` records equality to
   the corresponding Swift value and inequality to nil and a string.
 - U8. `date_without_calendar_is_nil` and `ns_date_without_calendar_and_weekday_only`
   record nil without a calendar. `date_month_13_normalises` and `date_day_0_and_hour_25`
@@ -312,9 +314,13 @@ Probe names below are relative to Foundation/DateComponents.
   `NS.timezone` for the component zone. The nested `NSTimeZone` carries a name
   under `NS.name` and TZif bytes under `NS.data`. The nested `NSCalendar` contains
   `NS.identifier`, `NS.firstwkdy`, `NS.mindays`, `NS.locale`, and its own
-  `NS.timezone`. The nested `NSLocale` carries `NS.identifier`. The target
-  currently archives the calendar and zone as property-list data. The recorded
-  object graph requires keyed coding support for the nested reference types.
+  `NS.timezone`. The nested `NSLocale` carries `NS.identifier`. When both the
+  calendar and the components have a zone, the golden records distinct references
+  for the two zone objects and their associated name and data.
+  The target uses the installed zoneinfo file for the named zone, following [SFT].
+  The recorded GMT and Asia/Tokyo bytes match the target's installed files.
+  Decoding resolves zones by identifier and also accepts the target's earlier
+  property-list representation.
 - U13 through U16. `bridge_from_object_flags` records that an unset leap-month flag
   bridges as nil and explicitly set false and true retain their values. The bridge array,
   type and AnyHashable probes record the object representation and value equivalence.
@@ -326,18 +332,24 @@ Probe names below are relative to Foundation/DateComponents.
 
 ## Not probed
 
-- For settings-independent coverage, change the first weekday of a copy of
-  `Calendar.current` and record equality and the standalone and nested `current`
-  markers for both calendars.
+- For settings-independent coverage, build the fixed fixture from the identifier,
+  time zone, locale identifier and week settings of `Calendar.current`. Compare it
+  and a copy with a different first weekday to `Calendar.current`, and record the
+  standalone and nested calendar markers separately from the encoded locale.
+  The target run uses `en_001` with first weekday 2 and includes locale preferences
+  in the JSON. The oracle run uses `en_US_POSIX` with first weekday 1 and its golden
+  omits locale preferences.
 - Record the component description and mirror child for a nonzero fixed offset and a
   named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
   -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
   and bridged flags. Also try unsupported raw units with one and several bits set.
-- Class equality and keyed coding for flags: compare an unset repeated-day flag to false,
-  and inspect bridged flags before and after decoding an archive with absent and false flag
+- Inspect bridged flags before and after decoding an archive with absent and false flag
   keys. Inspect an archive with all fifteen numeric fields populated to settle the
   keys for fields absent from the existing XML samples.
+- Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
+  keyed name and data. Decode a named zone whose supplied TZif data differs from
+  the installed zoneinfo to determine whether decoding honors the supplied rules.
 - Check class description with empty and populated components and class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute and an explicitly false
   leap-month flag in an actual leap month.
