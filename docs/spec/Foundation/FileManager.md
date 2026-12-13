@@ -677,9 +677,12 @@ Creation-date readback without read permission
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
-  The Linux target stores the date in a user xattr. On access denial for an
-  owned item, it pins the inode, temporarily grants the needed owner permission
-  for the retry, and restores the mode. A failed write or restoration throws.
+  The Linux target stores the date in a user xattr. On write access denial for
+  an owned item, it pins the inode, temporarily grants owner write permission,
+  and restores the mode. A failed write or restoration throws. An attribute
+  read with no xattr read access returns the stat-derived creation date when
+  available. This differs from the U35 and U40 oracle readbacks when Linux
+  denies access to the stored xattr.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -919,3 +922,7 @@ reruns each printed only
 and `exit=killed`. These runs produced no target verdict.
 Both type entries still match main in key order and values, and the area is
 still listed in `conformance/TARGET_AREAS.txt`.
+
+After the attribute-read review fix, the worker ran `make build` through
+`harness/long-run`. The harness reported `state=exited` and `exit=killed`
+before producing a build result or a public probe verdict.

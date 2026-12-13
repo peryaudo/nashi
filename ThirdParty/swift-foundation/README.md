@@ -867,49 +867,6 @@ Give the target's URL resource key identity and expose the documented package ke
 
 Files changed: `Sources/FoundationEssentials/URL/URL.swift`.
 
-### `file-manager-metadata-write-errors`
-
-Keep the vendored catalog attribute handling for keys other than the creation date
-and extension visibility. Report extended attribute write failures through the
-existing file-write error conversion.
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
-
-### `file-manager-read-only-metadata`
-
-Match the iOS metadata observations in FileManager memo U32–U34. HFS catalog
-writes complete without exposing catalog values. On a read-only file owned
-by the caller, retry a creation-date xattr write with owner write permission
-and restore the original mode on the same descriptor. Extension visibility
-continues to require write permission and reports the unset resource key on error.
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
-
-### `file-manager-creation-date-edge-values`
-
-Match FileManager memo U35–U36. Pin the item while temporarily granting owner
-write permission, even when the owner lacks read access. Normalize nonfinite
-creation dates to the observed timestamp values.
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
-
-### `file-manager-creation-date-readback`
-
-Match FileManager memo U35 when Linux denies xattr reads on an item with no
-read permission. Reuse the pinned-item permission retry for creation-date
-reads and restore the original mode afterward.
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
-
-### `file-manager-creation-date-saturation`
-
-Clamp finite and infinite creation dates to the inferred signed nanosecond
-range, matching FileManager memo U36 and U38. Store seconds relative to the
-Foundation epoch with a `ref:` prefix to preserve fractional readbacks at the
-bounds. Continue to read unprefixed values as seconds since 1970.
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
-
 ### `url-resource-key-raw-representation`
 
 Make URL resource keys string-backed RawRepresentable values and carry typed
@@ -919,21 +876,23 @@ bridges them to NSString objects when forming the NSError payload (U37, U39).
 Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
 `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
 
-### `file-manager-creation-date-permission-fallback`
-
-Replace the permission retries above with a synchronized, process-local
-creation-date override for owned files and directories with a birth time.
-Keep successful xattr writes persistent and clear any older local override
-on those writes. Neither path changes the item's mode (FileManager U34–U35).
-
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
-`Sources/_FoundationCShims/include/filemanager_shims.h`.
-
 ### `file-manager-persistent-creation-date`
 
-Supersedes the process-local override. Store the creation date in the inode's
-xattr and retry denied access for owned items with temporary owner permissions
-on the pinned inode (FileManager U34–U35). Restore the original mode after the retry.
+On the Linux-backed iOS target, skip the vendored catalog setter. Store creation
+dates and extension visibility in separate user xattrs, and report failures
+through the existing file-write error conversion. Extension visibility writes
+require ordinary write access and include the unset resource key on failure
+(FileManager U32–U34, U37).
 
-Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
-`Sources/_FoundationCShims/include/filemanager_shims.h`.
+Store creation dates in seconds relative to the Foundation epoch with a `ref:`
+prefix. Map NaN to the Unix epoch and clamp other values to the inferred signed
+64-bit nanosecond bounds. Read older unprefixed values as seconds since 1970
+(FileManager U36, U38).
+
+For creation-date writes denied on an owned regular file or directory, retry
+with temporary owner write permission on the pinned inode and restore the
+original mode. Attribute reads use readable xattrs and keep stat-derived
+metadata when the xattr is unavailable. Attribute reads leave inode permissions
+untouched.
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
