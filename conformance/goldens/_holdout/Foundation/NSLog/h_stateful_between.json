@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/h_stateful_between",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b18764b462cbf35106f3ebd1c6d3584255eaa59a38b61039c7caa971ebac59"
+}

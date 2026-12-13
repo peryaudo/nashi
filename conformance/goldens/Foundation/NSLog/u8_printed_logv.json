@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u8_printed_logv",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73417e0b036cad84775ead52f213783f5453e63e881a2ca6fa931b24bd92ca6a"
+}

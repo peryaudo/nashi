@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSLog/u8_locale_argument_logv",
+  "records": [
+    {
+      "key": "locale_calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "nil_locales",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "locale_objects",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344d5053e1e7ff13c84ecaf6bf5b1cb0f84dc69174fec3637922bfb8fda22477"
+}

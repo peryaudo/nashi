@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSLog/h_prefix_logv",
+  "records": [
+    {
+      "key": "fraction_digits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "name_before_bracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "colon_follows_id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends_with_bracket_message",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f6379fce11f851afcd1ab889b5cf8d9838204242eada79ed78c4402506bf4c2"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSLog/h_locale_positional",
+  "records": [
+    {
+      "key": "locale_calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nil_locales",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "locale_objects",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd97a045b87ef271581c78b03d4edd1fbb9a954f65139f1a78ab35c4392fe39"
+}

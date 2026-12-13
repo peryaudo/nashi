@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSLog/u9_prefix_fraction",
+  "records": [
+    {
+      "key": "fraction_digits",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "offset_sign_follows",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space_follows",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4ca100aac1e8ec454535087e2491678fb2e1bcd31b111d27e5817c8c445812a"
+}

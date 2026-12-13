@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u8_printed_twice",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "printed",
+      "kind": "value",
+      "value": [3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac9e7c42ed9e08b79d49bf57d47c582c2824d4e5ba927123150208ef07bc8712"
+}

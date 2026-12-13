@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSLog/u9_prefix_thread_id",
+  "records": [
+    {
+      "key": "colon_and_digits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "then_bracket_space_message",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec8028dae6b66c1eebf1b9c0489849548b7b6a81ba25a843429b70fe4ce0cb8d"
+}

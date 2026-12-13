@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSLog/u9_prefix_two_threads",
+  "records": [
+    {
+      "key": "lines_with_field",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "same_on_one_thread",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differs_on_other_thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4fc335c6aed2c5dbbbeffc9d29719280ea4532d49e91b96c5b8bb308a7fa82b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSLog/u9_prefix_logv",
+  "records": [
+    {
+      "key": "point_follows_seconds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name_before_bracket",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "colon_follows_id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ends_with_bracket_message",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "660a1ec91f9917b6ded698021dcade6097091a78c2d6aaff6791bff5967ff7e8"
+}
