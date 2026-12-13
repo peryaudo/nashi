@@ -150,9 +150,11 @@ Nothing here is a statement about Apple's behavior.
 
 ## Oracle observations
 
-- The `compile_*` probes confirm the signatures and conformances they exercise, including
-  the `ReferenceType` alias. `compile_less` compiles `<` without an availability guard for
-  the probe app’s deployment target (K2).
+- The public compile goldens confirm the signatures and conformances exercised on iOS 26.2,
+  including the `ReferenceType` alias. The golden of `compile_random_using_guarded` covers
+  only the code that remains when the call to `random(using:)` is omitted on Darwin (K5).
+  `compile_less` compiles `<` without an availability guard for the probe app’s deployment
+  target (K2).
 - P1–P20, N1. The `parse_*` probes show that both initializers accept ASCII hexadecimal in
   either case in the 8-4-4-4-12 layout, including all zeros, all ones, and the version and
   variant in `parse_version_1_variant_c`. `parse_nul_then_x` shows that both stop at NUL.
