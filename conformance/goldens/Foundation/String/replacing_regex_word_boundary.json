@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/String/replacing_regex_word_boundary",
+  "records": [
+    {
+      "key": "start",
+      "kind": "value",
+      "value": "*b, *d-*f"
+    },
+    {
+      "key": "end",
+      "kind": "value",
+      "value": "a*, c*-e*"
+    },
+    {
+      "key": "nonASCII",
+      "kind": "value",
+      "value": "|été| |x|"
+    },
+    {
+      "key": "apostrophe",
+      "kind": "value",
+      "value": "|it|'|s|"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9024bec9d7f745d31d70246ed60189c41079fa3ee549cfc11b45b733c01b3702"
+}
