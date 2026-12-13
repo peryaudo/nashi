@@ -460,6 +460,14 @@ repaired in `c641e38d3` have no golden for the failing call.
   `@unionOfObjects`, `@distinctUnionOfObjects` or `@unionOfSets` (original
   `o15_union_sets_orderedset` in `c641e38d3`); `NSSet` with `@unionOfObjects` or
   `@unionOfArrays`; `NSArray` with `@distinctUnionOfSets` over an array-valued key).
+- S3. An Int8 setter given an NSString ended the process (`-[NSTaggedPointerString charValue]`
+  unrecognized selector); a precondition is that the property's scalar type has a conversion
+  selector NSString lacks (`charValue`, `shortValue`). Probe `s3_int8_string` was discarded and
+  has no golden; `s3_int32_string` is one step short (`intValue` exists on NSString).
+- O11. `@sum` or `@avg` over doubles that include nonfinite or extreme values (NaN, infinity,
+  greatest finite magnitude plus 1) ended the process with `NSDecimalNumberOverflowException`
+  from `decimalValue`; no precondition narrower than that is known. Probe `o11_sum_nonfinite`
+  was discarded and has no golden; `o11_sum_fractions` and `o11_sum_large` stay short of it.
 - M4. A read or mutation through a mutable array proxy requires a readable relationship
   when there are no accessors or accessible ivars. With only the undefined-key setter
   overridden, reading `count` and calling `add` separately each ended the process with
