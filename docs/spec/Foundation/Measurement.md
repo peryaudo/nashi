@@ -398,8 +398,9 @@ The goldens of the public probes (`conformance/goldens/Foundation/Measurement/`)
 - Converting to an `isEqual` unit keeps the amount exactly (`converted_same_unit`,
   `convert_same_unit`); 26.2 mi to km and back is exact (`converted_round_trip`); 100 °C is
   373.15 K (`converted_temperature`); infinity stays infinite and NaN stays NaN
-  (`converted_nonfinite`); 2 km converted to `UnitMass.grams` as a `Measurement<Dimension>` gives
-  2000000 g, through the base amount 2000 (`converted_other_dimension`). Converting a copy
+  (`converted_nonfinite`). The simulator allows a cross-dimension conversion through
+  `Measurement<Dimension>` despite the same-dimension requirement in [converted]. The golden
+  records 2000000 g for 2 km converted to `UnitMass.grams` (`converted_other_dimension`). Converting a copy
   from 3 km to 3000 m leaves the original at 3 km (`convert_copy_independent`).
 - The plain `+` and `-` keep the left unit, and two plain units of one symbol are equal
   (`add_unit_basic`, `add_unit_equal_symbols`, `subtract_unit_equal_symbols`); the dimension `+`
@@ -698,8 +699,9 @@ Conformances
 - The kilometers converter is linear with coefficient 1000 and constant +0.0
   (`dimension_converter_predefined`, `units_table_length`).
 - `dimension_init_converter_identity` records that a dimension stores the converter instance
-  passed to its initializer. `dimension_base_unit_identity` records that all four unit
-  classes return their predefined base unit instance from `baseUnit()`.
+  passed to its initializer. `dimension_base_unit_identity` records that `baseUnit()` returns
+  the predefined meters, kilograms, seconds and kelvin instances for length, mass, duration
+  and temperature, respectively.
 - The kilometers converter returns 1500 for a forward input of 1.5 and 1.5 for a reverse
   input of 1500. The Fahrenheit converter returns bits `0x407112666666668d` for 32 to base
   and `0x403ffffffffffb99` for 273.15 from base
