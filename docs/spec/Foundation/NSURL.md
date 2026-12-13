@@ -511,8 +511,9 @@ Oracle answers for C2–C7:
 - C8. `NSURL()`, if K6 builds: `relativeString`, `absoluteString` ("is nil" first), `path`,
   `isEqual` to `NSURL(string: "")` when C1 gives an object. May end the process; each reading
   alone in its probe.
-  Answer: no reading ends the process (`c8_init_` probes): `relativeString` and `absoluteString`
-  are `""` (not `nil`), `path` is `nil`, and it `isEqual` the object of C1.
+  Answer: `NSURL()` returns an object. Its relative and absolute strings are both `""`
+  (`c8_init_relativeString`, `c8_init_absoluteString`). Its path is `nil` (`c8_init_path`).
+  It compares equal to `NSURL(string: "")!` (`c8_init_isEqual_empty`).
 
 ### F: file URLs
 
@@ -998,8 +999,9 @@ Oracle answers for B1–B12:
   `NSURL(string: "")! as URL`: its `relativeString`, `absoluteString`, and `== (NSURL(string:
   "")! as URL)`. May end the process; alone in its probe. The same for the object of C8 and for
   an object made from the bytes of E3 that `URL(dataRepresentation:relativeTo:)` rejects.
-  Answer: none ends the process (`b9_` probes); the objects of C1 and C8 bridge to a `URL` whose
-  `relativeString` and `absoluteString` are `""`, and two such bridges are `==`.
+  Answer: both `NSURL(string: "")!` and `NSURL()` bridge to a `URL` whose relative and absolute
+  strings are `""` (`b9_empty_object_as_url`, `b9_init_object_as_url`). Only
+  `b9_empty_object_as_url` compares two conversions of the same object. They are equal.
   The object of empty `Data` (third run): without a base its bridge has `relativeString` and
   `absoluteString` `""` (`b9_empty_data_no_base_as_url`); with the base
   `http://example.com/a/` its `relativeString` is `""` and its `absoluteString` the base's text

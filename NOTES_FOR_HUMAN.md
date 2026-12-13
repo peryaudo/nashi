@@ -19,4 +19,12 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
+- **Foundation/NSURLImplementation (ADR-0128).** The flow's `make test` run failed only in
+  `URLComponentsTests.testURLObjectInitializerIsUnimplemented`. The `url-init` program
+  called `NSURL()`, printed `returned` and exited normally. The test expects main's
+  placeholder to trap. The branch had changed neither this test nor its program, and the
+  item allows test repairs for stale counts in tests the branch changed. A replacement
+  needs to keep the same `url-init` entry point and check normal exit, empty stderr and
+  the exact results in `docs/spec/Foundation/NSURL.md` C8 and B9. Restoring the trap would
+  break those public probes.
 - **Block class names are placeholders.** No documentation page gives them; they are to be observed on the simulator (`Foundation/BlockClasses`).
