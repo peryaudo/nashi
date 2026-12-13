@@ -327,6 +327,11 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
   a zero reference bit pattern as for the U37 inputs, a zone (its name and offset at J), or, for
   `Int.min`, the end of the process as for the value initializer (`nstz_seconds_int_min`,
   `nstz_seconds_int_min_neighbor`).
+- U41. `NSTimeZone(forSecondsFromGMT: 3600)` through a subclass of `NSTimeZone` that adds no
+  member and inherits the initializer: whether the object's dynamic type is the subclass,
+  `NSTimeZone` itself, a further subclass of the caller's class, or the class that the same call
+  on `NSTimeZone` makes (`nstz_seconds_subclass_type`). [NTZ.*] does not say; O12 describes only
+  the calls on `NSTimeZone`.
 
 ## Not probed
 
@@ -344,10 +349,6 @@ explicitly; no probe depends on the default locale (PROMPT.md §7.1). The oracle
 - C6. A secure keyed archive of `Asia/Tokyo` with `NS.data` replaced by a string.
   The target validates the type of a present field. The decoded name and offset,
   or the error domain and code, would settle this case.
-- C7. The dynamic type returned by an `NSTimeZone` subclass that inherits
-  `init(forSecondsFromGMT:)`. The target uses the subclass metatype for a valid offset.
-  Constructing such a subclass with 3600 seconds and recording its dynamic type would
-  settle the case.
 
 ## Ended the process
 
@@ -493,6 +494,9 @@ Only what the cited goldens record (R70); everything else is open above.
 - `NSTimeZone(forSecondsFromGMT:)` keeps the nonfailable Swift declaration. Its allocating
   entry point returns a zero reference for offsets outside ±64800 seconds, including
   `Int.min` (U37, U40). Valid offsets use the value initializer and the receiver's metatype.
+  A subclass of `NSTimeZone` that adds no member cannot name this initializer on the target:
+  the build of `nstz_seconds_subclass_type` rejects the call, accepting only `init(coder:)`,
+  so no subclass metatype reaches that path from Swift source (U41).
   `TimeZone(secondsFromGMT:)` has its own precondition for `Int.min` as recorded above.
 - Nashi declares `NSTimeZone.NameStyle` as an alias of the vendored enum, so both names
   reach the same type. It uses a raw-value representation to preserve unknown cases.
