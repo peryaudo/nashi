@@ -419,6 +419,8 @@ Errors
   owned by others are outside its sandbox. Settled by: nothing a probe of the sandbox can make.
 - The path enumerator's treatment of AppleDouble entries needs a probe that creates an
   AppleDouble name and a regular dot name in the root and records the entries returned.
+- Moving across volumes (B7) would need a source and destination on different volumes
+  within the probe's temporary workspace, with a delegate recording both sets of callbacks.
 - `skipsPackageDescendants`: needs a package type, which the file system of a probe cannot mark
   without other frameworks; a directory named `x.app` with one entry would settle whether a
   name alone makes a package.
@@ -439,3 +441,5 @@ The subsequent target judge reported 241 of 244 public probes passing. The three
 failures were the two default-permission cases and the shallow URL enumerator sibling order
 recorded before the probes set and restored the umask and normalized sibling order. The
 current goldens include those probe repairs and the corrected path enumerator symlink setup.
+The target judge reported `Foundation/FileManager: public 244/244 PASS` against the
+refreshed goldens.
