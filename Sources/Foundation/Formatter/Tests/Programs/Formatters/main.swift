@@ -106,6 +106,28 @@ do {
           "secure coding accepted a NumberFormatter")
 }
 
+// NumberFormatter.md, Combined settings and Not probed on the target.
+// A copy and a decoded formatter need both sides of the pattern assignment.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .decimal
+    f.minimumFractionDigits = 4
+    f.positiveFormat = "0.#"
+    f.maximumFractionDigits = 5
+    let data = try NSKeyedArchiver.archivedData(withRootObject: f, requiringSecureCoding: false)
+    let reader = try NSKeyedUnarchiver(forReadingFrom: data)
+    reader.requiresSecureCoding = false
+    let decoded = reader.decodeObject(forKey: NSKeyedArchiveRootObjectKey) as? NumberFormatter
+    for copy in [f.copy() as? NumberFormatter, decoded] {
+        check(copy?.minimumFractionDigits == 4 && copy?.maximumFractionDigits == 5, "digit overrides lost")
+        check(copy?.string(from: 8.125) == "8.125", "pattern and later maximum")
+        copy?.positiveFormat = nil
+        check(copy?.string(from: 8.125) == "8.1250", "earlier minimum after clearing pattern")
+    }
+    check(f.string(from: 8.125) == "8.125", "clearing a copy changed the original pattern")
+}
+
 // Releasing a text attribute can call back into the same formatter.
 do {
     final class Attribute {

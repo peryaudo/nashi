@@ -601,7 +601,8 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-712 public probes.
+872 public probes, including 160 `combo_*` probes that vary settings together,
+the order of assignment, the locale and the conversion being requested.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   class, member, case, initializer, and class conformance, and one per enumeration for its six
@@ -873,6 +874,17 @@ The names below use the abbreviations in the public probe index above.
 
 ## Combined settings
 
+- `combo_currencyCode_set_then_style_changed` sets SEK before selecting
+  plural currency. In en_US, 2 gives "2.00 US dollars". Switching the
+  same formatter to accounting gives "(SEK 3.50)" for -3.5.
+- `combo_numberStyle_significant_flag_survives` enables significant
+  digits with a maximum of two before switching to percent. The flag
+  remains true and 0.12345 gives "12%". In decimal style,
+  `combo_usesSignificantDigits_off_restores_fraction` writes 1234.5678
+  as "1,200" with the same limit and "1,234.568" after disabling the flag.
+  `combo_roundingIncrement_significant_digits` sets an increment of five
+  after a maximum of three significant digits. The strings for 12, 13
+  and 1234 are "10", "15" and "1,240".
 - In `combo_positiveFormat_digits_then_set`, setting a minimum of four
   fraction digits before the pattern `0.#` leaves the minimum getter at
   four and the maximum at one. The text for 2.55 in fr_FR is "2,6".
@@ -881,6 +893,10 @@ The names below use the abbreviations in the public probe index above.
   pattern visible but writes "1234.5679". In
   `combo_negativeFormat_set_then_digits_changed` a later minimum of
   three produces "<4.500>" without changing the negative pattern getter.
+  In `combo_positiveFormat_locale_change_fr_FR` the pattern `#,##0.0`
+  survives the change from en_US to fr_FR and 12345.67 gives "12 345,7".
+  `combo_positiveFormat_indian_grouping_pattern` reports group sizes
+  three and two with `#,##,##0.00` and prints "9,87,65,432.10".
 - `combo_string_from_decimal_number_currency` writes
   "$12,345,678,901,234,567,890.13" for the decimal input
   12345678901234567890.126, "-$0.00" for -0.005 and "$0.99" for 0.994.
@@ -888,6 +904,9 @@ The names below use the abbreviations in the public probe index above.
   values for percent and currency, returning "12%" and "$1,234.50".
   `combo_notANumberSymbol_currency_percent` returns the custom NaN
   text alone in both styles.
+- `combo_coding_round_trip_padding_currency` sets width twelve, then
+  the padding character and its position. After decoding, the currency
+  string for 42.5 is "$******42.50".
 
 ## Core Foundation scaling and decimal parsing
 
@@ -996,6 +1015,12 @@ process. An empty range at the end is within bounds
 (`getObjectValue_range_at_end`).
 
 ## Oracle runs that gave no value
+
+The discarded `combo_negativeFormat_percent_parse` crashed without a
+golden. It set a negative pattern in en_US percent style, formatted a
+negative fraction and requested two parses with different signs. The
+discard record does not identify which operation failed. Separate
+formatting and parsing probes would isolate the cause.
 
 Request 001797112611925-c9def8c5 timed out after ten seconds on each of the following
 original probes (en_US decimal). No step returned a recorded value.
