@@ -265,7 +265,7 @@ golden of that text; each is repaired under its id.
   `compile_NSUUID_init_capital_string` compile the spellings they are renamed to.
 - Review finding, left open: confirming the Apple signature of `random(using:)` takes a public
   compile probe that calls it on Darwin, built with an iOS 26.4 or later SDK. None is added here.
-  The oracle is Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0001), where such a call
+  The oracle is Xcode 26.3 with iOS 26.2 (`oracle/ORACLE_ENV.json`, ADR-0003), where such a call
   does not build (K5), and a probe guarded so that it calls only under a newer compiler would
   record a golden that attests nothing, as `compile_random_using_guarded` does. When the oracle
   moves to 26.4 or later, add a probe under a new name that calls it unconditionally inside
