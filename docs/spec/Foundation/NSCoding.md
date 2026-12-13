@@ -3,7 +3,7 @@
 
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement. All ten entries equal those in main
-`13b4daa42` in keys, key order and values, `area`, `compileProbe` and
+`a2bb7a4e9`, byte for byte, in keys, key order and values, `area`, `compileProbe` and
 `membersTranscribed` included. The entry names and their placement
 in the branch's file are described under [Target dependencies](#target-dependencies).
 
