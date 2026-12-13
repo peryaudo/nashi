@@ -94,11 +94,9 @@ the constants. See the oracle answers below for the cases exercised.
 - NSArray, NSSet and NSDictionary already declare their own `valueForKey:` and
   `setValue:forKey:` (their areas). Those now override the category's members. Code in those
   classes that passes a key on to the root class reaches this area's members.
-- G8's `g6_rect` needs `import Foundation` to supply an Objective-C-representable
-  `CGRect` and `CGRect(x:y:width:height:)`. The oracle compiled the property and initializer.
-  The target cannot compile the property until the geometry declarations are available.
-  The API inventory lacks them, and [the CGFloat memo](CGFloat.md) assigns them to
-  separate areas. The KVC getter already handles the nested structure encoding.
+- G8's `g6_rect` uses an `NSRange` property (`NSRange(location:length:)`), a struct the API
+  inventory declares, so the probe needs no geometry type. The KVC getter handles the struct
+  encoding and boxes it in an NSValue; the oracle re-records the golden for this source.
 
 ### Not in this area
 

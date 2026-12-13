@@ -1,10 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
-// G8: value(forKey:) of a CGRect property is an NSValue.
+// G8: value(forKey:) of an NSRange property is an NSValue.
 import Foundation
 import ProbeKit
 
 private final class RectHolder: NSObject {
-    @objc var r: CGRect = CGRect(x: 1, y: 2, width: 3, height: 4)
+    @objc var r: NSRange = NSRange(location: 1, length: 3)
 }
 
 func probe_Foundation_KVC_g6_rect(_ r: Recorder) {
