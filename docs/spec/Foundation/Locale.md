@@ -531,6 +531,9 @@ All probe names in this section are under `Foundation/Locale`.
   in the form `NSLocaleLanguageDirection(rawValue: 0)`.
   The target imports an open C enum for `Locale.LanguageDirection`, which
   `NSLocale.LanguageDirection` also exposes.
+- `compile_switch_NSLocale_LanguageDirection` asks whether a `switch` over the five
+  named cases with no `default` builds in the Swift 6 mode. It has no oracle answer
+  yet: a golden means it builds; otherwise the oracle's build diagnostic answers it.
 - U19. `component_identifier_storage` records the input spelling for all nine
   component types, including the empty string. `component_case_equality` records
   equality across case changes for each type and equal hashes for the four types
@@ -640,8 +643,12 @@ All probe names in this section are under `Foundation/Locale`.
 - The legacy canonicalizers' input limits follow the CoreFoundation ASCII
   buffer. A string containing an embedded NUL, a non-ASCII locale name, and
   ASCII identifiers at 155 and 156 bytes would settle those boundaries.
-- The exhaustive switch diagnostic for the five direction cases in Swift 5 and
-  Swift 6 language modes, and interpolation of unnamed raw values outside 5 and 6.
+- The exhaustive switch diagnostic for the five direction cases in the Swift 5
+  language mode: the oracle builds every probe in the Swift 6 mode only, and a golden
+  holds no warning. Building the source of
+  `compile_switch_NSLocale_LanguageDirection` in the Swift 5 mode on the oracle host
+  would settle it.
+- Interpolation of unnamed raw values outside 5 and 6.
 - The exact order either available-identifier API returns, and how it differs between launches:
   a probe runs in one launch, and a returned order is not a repeatable value (R20). U29 asks
   only what one launch can settle.
