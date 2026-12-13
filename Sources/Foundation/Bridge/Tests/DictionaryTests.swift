@@ -18,13 +18,13 @@ final class DictionaryTests: XCTestCase {
     /// equality, the descriptions, the bridging in both directions, the hash of a bridged
     /// String, the file attributes, the property lists in files, and the Objective-C side.
     func testDictionariesAnswerAsTheOracleDoes() throws {
-        try expectChecks(161, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
+        try expectChecks(162, of: try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms))
     }
 
-    /// The members that wait for the key-value coding of the root class and the exceptions the pages document are unimplemented and say so.
+    /// Unimplemented members and documented exceptions end the process with a diagnostic.
     func testWhatWaitsForAnotherAreaIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Dictionaries", in: dictionaryPrograms)
-        for (argument, api) in [("value-at", "NSObject.value(forKey:)"), ("enumerator", "NSEnumerator.nextObject()"),
+        for (argument, api) in [("enumerator", "NSEnumerator.nextObject()"),
                                 ("capacity", "NSMutableDictionary.init(capacity:)"), ("objects-keys-lengths", "NSDictionary.init(objects:forKeys:)"),
                                 ("shared-key-set", "NSMutableDictionary.init(sharedKeySet:)"), ("bare-count", "NSDictionary.count"),
                                 ("bare-object", "NSDictionary.object(forKey:)"), ("bare-keys", "NSDictionary.keyEnumerator()"),

@@ -20,11 +20,10 @@ final class ArrayTests: XCTestCase {
         try expectChecks(91, of: try FrameworkBuild.made().program("Arrays", in: arrayPrograms))
     }
 
-    /// The oracle recorded no text of debugDescription, the root class's key-value coding is Foundation/KVC's, and the preconditions the
-    /// memo states under "Ended the process" end the process with the member's name.
+    /// Unimplemented members and the preconditions in the memo end the process with a diagnostic.
     func testWhatWaitsOrEndsTheProcessIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Arrays", in: arrayPrograms)
-        for (argument, api) in [("debug-description", "NSArray.debugDescription"), ("value-for-key", "NSObject.value(forKey:)"),
+        for (argument, api) in [("debug-description", "NSArray.debugDescription"), ("value-for-key", "NSObject.value(forUndefinedKey:)"),
                                 ("index-at-count", "NSArray.object(at:)"), ("capacity-negative", "NSMutableArray.init(capacity:)"),
                                 ("enumerate-beyond", "NSArray.enumerateObjects(at:options:using:)"),
                                 ("insert-mismatch", "NSMutableArray.insert(_:at:)"), ("remove-beyond", "NSMutableArray.removeObjects(at:)"),

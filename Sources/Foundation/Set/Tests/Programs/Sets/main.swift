@@ -104,8 +104,6 @@ if CommandLine.arguments.count > 1 {
     case "capacity": _ = NSMutableSet(capacity: -1)
     case "counted-capacity": _ = NSCountedSet(capacity: -1)
     case "nil-member": STNilMember()
-    case "value-at": _ = set(["a"]).value(forKey: "@count")
-    case "value-of-string": _ = set(["a"]).value(forKey: "length")
     case "set-value-of-string": set(["a"]).setValue(num(1), forKey: "length")
     case "init-coder": _ = NSSet(coder: NSCoder())
     case "mutable-init-coder": _ = NSMutableSet(coder: NSCoder())
@@ -481,7 +479,12 @@ do {
     check(mirror.displayStyle == .set && mirror.children.count == 2 && NSSet().customMirror.children.count == 0 && NSMutableSet(array: [str("a"), str("b")]).customMirror.children.count == 2, "the mirror is that of a Swift set")
 }
 
-// V1 to V5: the key-value members, with dictionaries as members.
+// V1 to V5: the key-value members.
+check((set(["a"]).value(forKey: "@count") as? NSNumber)?.intValue == 1,
+      "value(forKey:) with @count reads the set count")
+let lengths = set(["a"]).value(forKey: "length") as? NSSet
+check(lengths?.count == 1 && lengths?.contains(num(1)) == true,
+      "value(forKey:) returns a set containing the string length")
 do {
     func dict(_ key: String, _ value: Int) -> NSMutableDictionary { NSMutableDictionary(object: num(value), forKey: str(key)) }
     let values = NSSet(array: [dict("k", 1), dict("k", 2), dict("other", 3)]).value(forKey: "k")

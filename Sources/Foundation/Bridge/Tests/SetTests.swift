@@ -18,18 +18,17 @@ final class SetTests: XCTestCase {
     /// the descriptions, the key-value members, changing, counting, the bridging in both
     /// directions, the null object, and the Objective-C side.
     func testSetsAnswerAsTheOracleDoes() throws {
-        try expectChecks(247, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
+        try expectChecks(249, of: try FrameworkBuild.made().program("Sets", in: setPrograms))
     }
 
-    /// The primitive members no subclass overrides, a negative capacity, a nil member and the
-    /// key-value coding of the root class are unimplemented and say so.
+    /// Unimplemented primitives, invalid initializers and an undefined setter end the process with a diagnostic.
     func testWhatWaitsForAnotherAreaIsUnimplemented() throws {
         let program = try FrameworkBuild.made().program("Sets", in: setPrograms)
         for (argument, api) in [("bare-count", "NSSet.count"), ("bare-member", "NSSet.member(_:)"), ("bare-enumerator", "NSSet.objectEnumerator()"),
                                 ("bare-init", "NSSet.init(objects:count:)"), ("bare-add", "NSMutableSet.add(_:)"), ("bare-remove", "NSMutableSet.remove(_:)"),
                                 ("capacity", "NSMutableSet.init(capacity:)"), ("counted-capacity", "NSCountedSet.init(capacity:)"),
-                                ("nil-member", "NSSet.init(objects:count:)"), ("value-at", "NSObject.value(forKey:)"),
-                                ("value-of-string", "NSObject.value(forKey:)"), ("set-value-of-string", "NSObject.setValue(_:forKey:)")] {
+                                ("nil-member", "NSSet.init(objects:count:)"),
+                                ("set-value-of-string", "NSObject.setValue(_:forUndefinedKey:)")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
         let ended = try execute([program.path, "nothing"], seconds: 120)

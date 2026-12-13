@@ -69,9 +69,7 @@ struct Plain {
 }
 
 if CommandLine.arguments.count > 1 {
-    let d = native([("a", num(1))])
     switch CommandLine.arguments[1] {
-    case "value-at": _ = d.value(forKey: "@count")
     case "enumerator": _ = NSEnumerator().nextObject()
     case "capacity": _ = NSMutableDictionary(capacity: -1)
     case "objects-keys-lengths": _ = NSDictionary(objects: [num(1), num(2)], forKeys: [str("a")])
@@ -210,6 +208,8 @@ do {
 }
 
 // L4, M2: value(forKey:) and setValue(_:forKey:).
+check((native([("a", num(1))]).value(forKey: "@count") as? NSNumber)?.intValue == 1,
+      "value(forKey:) with @count reads the dictionary count")
 do {
     let d = native([("a", num(1)), ("b", num(2)), ("count", num(9))])
     check((d.value(forKey: "a") as? NSNumber)?.intValue == 1 && (d.value(forKey: "count") as? NSNumber)?.intValue == 9 && d.value(forKey: "") == nil, "value(forKey:) looks a key without @ up")
