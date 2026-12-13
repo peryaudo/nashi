@@ -457,13 +457,14 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-179 probes: 148 public and 31 holdout (17.3%). Every member and operator of `Measurement` has
+291 probes: 236 public and 55 holdout (18.9%). Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
 `Sendable` and `ReferenceConvertible` conformances have only their compile probe; the members of
 those classes get compile and behavior probes of their own, listed under "Members of the unit
-classes". The holdout repeats the main groups with other units and amounts. A
+classes". The holdout repeats the main behavior groups with other units and amounts; for the unit
+members it has no compile twins. A
 compile probe records one value because a probe that records nothing stops the run;
 `compile_unit` records that the key path to `unit` is not writable, which is how
 a probe can tell `let` from `var`. `compile_less` and `compile_equal` bind the operators to a
@@ -510,8 +511,8 @@ no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConv
 `UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`.
 It extends "The units" above and does not repeat it. Every statement is an own-words summary of
 the cited page or golden; nothing is quoted. The probes named here are public probes of this
-area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat them
-with other units and amounts.
+area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twins repeat the
+behavior groups, not the compile probes, with other units and amounts.
 
 ### Sources of this section
 Fetched 2026-12-13 from developer.apple.com, one page at a time, more than one second apart.
@@ -696,7 +697,10 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
-  concurrent tasks: both reads `===` (`units_sendable_first_read`).
+  concurrent tasks: both reads `===` (`units_sendable_first_read`). Also a custom dimension used
+  inside a task (`unit_sendable_dimension_task`), and a converter converting inside one task and
+  shared by two (`unitconverterlinear_sendable_convert`,
+  `unitconverterlinear_sendable_two_tasks`).
 
 #### D: `Dimension`
 
@@ -715,7 +719,7 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
 - D3 `baseUnit()`: `UnitLength.baseUnit() === UnitLength.meters` and the same for the other
   three classes (`dimension_base_unit_identity`); two calls `===` (`dimension_base_unit_repeated`);
   a user subclass of `Dimension` that overrides `baseUnit()` with a unit of symbol `b`: whether
-  `Measurement` addition of two different units of it gives a result of symbol `b`
+  `Measurement` addition and subtraction of two different units of it give a result of symbol `b`
   (`dimension_base_unit_override`).
 
 #### C: `UnitConverter` and `UnitConverterLinear`
@@ -736,8 +740,8 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
   in the same order (`converter_from_base_division`).
 - C3 A user subclass of `UnitConverter` that logs its calls, as the converter of two
   `UnitLength`s `a`, `b`: the calls (method and argument) made by `Measurement(value: 2, unit:
-  a).converted(to: b)`, by `converted(to: .meters)` and by `==` between them
-  (`converter_subclass_calls`). Counted for both methods.
+  a).converted(to: b)`, by `converted(to: .meters)`, by a conversion from meters to `b`, and by
+  `<` and `==` between them (`converter_subclass_calls`). Counted for both methods.
 - C4 `coefficient` and `constant` store what they are given: `0`, `-0.0`, `-2.5`, `.infinity`,
   `.nan`, `.leastNonzeroMagnitude`, bits (`linear_properties_stored`); two reads give the same
   bits (`linear_properties_repeated`); a unit built from them reports the same through
@@ -768,13 +772,14 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
   (`nsmeasurement_unit_copying`).
 - N2 `NSCopying`: `copy(with: nil)` `===` (`nsmeasurement_copy_zone`); a copy's `doubleValue`
   and `unit` (`nsmeasurement_copy_fields`); `isEqual` of two distinct measurements with one value
-  and unit (`nsmeasurement_isequal`).
+  and unit, and of two whose plain units are distinct objects of one symbol
+  (`nsmeasurement_isequal`).
 - N3 `NSSecureCoding`: `supportsSecureCoding` (`nsmeasurement_supports_secure_coding`); a secure
   archive of 7.25 `UnitTemperature.celsius` read with `[NSMeasurement.self,
   UnitTemperature.self, UnitConverterLinear.self]`: value, symbol, constant bits
   (`nsmeasurement_coder_round_trip`); a measurement of a plain `Unit` read with
-  `[NSMeasurement.self]` only: throws (domain, code), nil or reads
-  (`nsmeasurement_coder_classes`).
+  `[NSMeasurement.self]` only, and one of `UnitLength.feet` read the same way: throws (domain,
+  code), nil or reads (`nsmeasurement_coder_classes`).
 
 #### P: the predefined units
 
