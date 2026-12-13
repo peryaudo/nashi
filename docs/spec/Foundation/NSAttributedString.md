@@ -544,35 +544,22 @@ A trailing star denotes every public probe with that prefix.
 | U40 | The object is an equal NSString and the reverse cast recovers the raw value. | `u40_key_as_anyobject`, `u40_nsstring_as_key` |
 | U41 | One dictionary entry remains and the attributes contain the later value. | `u41_dictionary_one_entry`, `u41_attributes_one_entry` |
 
-## Not probed
+## Asked of the oracle, golden pending
 
-- Give a subclass separate storage and have `attributes(at:effectiveRange:)` report
-  one unit at a time. Compare the two enumeration options, copies and equality
-  with a string whose equal adjacent attributes share a range. The target uses
-  `string` and the reported effective ranges for reads and the M1 primitives for
-  edits. Also replace a surrogate pair with a second subclass instance carrying
-  two attribute runs (M7), and copy the `mutableString` view before editing it.
-  The target keeps the copied text unchanged. The target program
-  `AttributedStringPrimitives` exercises these cases.
-- Give adjacent runs distinct objects whose equality method reads the receiver's
-  effective range during an edit. The target lets the read see the pre-edit runs.
-  Try deleting each range during reverse enumeration through a second live
-  `mutableString` view. The target continues through the unvisited prefix.
-  The target test program `AttributedStrings` checks these choices.
-- Repeat U6 with an immutable receiver to check preservation of mutability.
-  Read the actual unit of the split substring to check preservation of an unpaired surrogate.
-- Repeat `u7_swift_int` and `u7_swift_string` with casts to `NSNumber` and `NSString`.
-  The target stores the Swift values and lets the bridge handle those casts.
-- Test a negative location with an empty range separately. Other empty-range edits at
-  length plus one (X4) use the documented bounds.
-- Compare composed and decomposed spellings of é as text for equality and
-  hash equality. The target compares and hashes the UTF-16 units.
-- Try an attribute name containing spaces and a nested dictionary value.
-  The target uses `NSDictionary.description` for each run (see
-  [NSDictionary](NSDictionary.md), D36–D37).
-- Compare two different non-Equatable Swift values and two references to one Swift
-  class instance. The target uses identity where neither object nor Swift value
-  equality is available.
+These public probes ask what the target relies on; no result is claimed until the oracle writes goldens.
+
+| Question | Public probes |
+|---|---|
+| Class of `attributedSubstring` of an immutable receiver; the unit kept when a surrogate pair is split | `n1_*` |
+| `NSNumber` and `NSString` casts of stored Swift values | `n2_*` |
+| Composed and decomposed é as text: equality and hash | `n3_*` |
+| Description of a key with spaces; of a dictionary value (see D36-D37 in [NSDictionary](NSDictionary.md)) | `n4_*`, `u26_description_nested_values` |
+| Identity equality of non-Equatable Swift class values | `n5_*` |
+| Subclass with one-unit effective ranges: enumeration and longest range | `n6_*` |
+| Negative location with an empty range for `addAttribute` | `x4_add_negative_empty` (may end the process) |
+
+Still without a probe: equality callbacks that read the receiver during an edit, deletion during
+reverse enumeration through a second `mutableString` view, and a subclass whose edits go through the M1 primitives.
 
 ## What the oracle's build refused
 
