@@ -668,14 +668,15 @@ Nashi target on 2026-12-12. Later that day,
 reported **667/667 PASS** for public probes run by ProbeHost on the Nashi target. On
 2026-12-13, `tools/conform --filter Foundation/String --results .build/StringX23/results --no-write`
 reported **672/672 PASS** for public probes run by ProbeHost on the Nashi target. Later on
-2026-12-13, `tools/conform --filter Foundation/String --results .build/StringY4/results --no-write`
+2026-12-13, `tools/conform --filter Foundation/String --results .build/StringRebaseY4/results --no-write`
 reported **684/684 PASS** for public probes run by ProbeHost on the Nashi target.
-The run used a fresh build of Foundation with the value type modules from the
-worktree's target build. The twelve additions since the 672-probe run check the
+After rebasing onto `27161b9b6`, the run rebuilt Foundation, ProbeKit, the public
+probes and ProbeHost with the worktree's existing target value type modules.
+The twelve additions since the 672-probe run check the
 six URL sets directly (Y4). The previous five additions cover CR LF
 replacement and case expansions without a locale (X23). The preceding 30 additions
-cover supplementary
-alphanumeric membership (Y5), Japanese EUC decoding (X13), emoji modifiers (X14),
+cover supplementary alphanumeric membership (Y5), Japanese EUC decoding (X13),
+emoji modifiers (X14),
 localized comparison (X16), Japanese conversions and Turkic folding on slices (X21),
 and format fields (X17, X19, X20 and X22). All four runs came before the localized format probes
 from `main` joined the set; the full set has not been judged together since.
