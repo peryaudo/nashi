@@ -668,6 +668,23 @@ check("[a:b]/c:d]".trimmingCharacters(in: hostSet) == "/", "host delimiters in a
 check("a[b:c]".addingPercentEncoding(withAllowedCharacters: hostSet) == "a%5Bb%3Ac%5D", "delimiters in a host name")
 check("[a[b:c]]".addingPercentEncoding(withAllowedCharacters: hostSet) == "[a%5Bb:c%5D]", "delimiters in an IP literal")
 
+// String.md E16: composition of jamo starts with a leading consonant.
+let mixedHangul = "\u{1100}\u{1161}\u{11A8}\u{AC00}\u{11A8}\u{AC01}\u{11A8}"
+let hangulUnits: [UInt16] = [0xAC01, 0xAC00, 0x11A8, 0xAC01, 0x11A8]
+check(Array(mixedHangul.precomposedStringWithCanonicalMapping.utf16) == hangulUnits, "canonical composition of jamo and syllables")
+check(Array(mixedHangul.precomposedStringWithCompatibilityMapping.utf16) == hangulUnits, "compatibility composition of jamo and syllables")
+check(Array("\u{9C7}\u{9BE}".precomposedStringWithCanonicalMapping.utf16) == [0x9CB], "class zero combining vowel")
+
+// String.md E6 and E19: substitution of a Latin combining run.
+for encoding: String.Encoding in [.isoLatin1, .windowsCP1252, .macOSRoman] {
+    let text = "Xq\u{301}Z"
+    check(text.data(using: encoding) == nil, "strict conversion of a failed composition in \(encoding)")
+    check(text.data(using: encoding, allowLossyConversion: true) == Data([0x58, 0x3F, 0x5A]), "lossy composition in \(encoding)")
+    check("q\u{323}".data(using: encoding, allowLossyConversion: true) == Data([0x71, 0x3F]), "mark outside the Latin set in \(encoding)")
+    let composed: UInt8 = encoding == .macOSRoman ? 0x8E : 0xE9
+    check("e\u{301}".data(using: encoding, allowLossyConversion: true) == Data([composed]), "encodable composition in \(encoding)")
+}
+
 // Japanese EUC writes JIS X 0201 kana and JIS X 0208, never code set 3 (JIS X 0212, byte 0x8F).
 let euc = "a\u{3042}\u{FF71}\u{3B1}"
 check(euc.data(using: .japaneseEUC).map { [UInt8]($0) } == [0x61, 0xA4, 0xA2, 0x8E, 0xB1, 0xA6, 0xC1], "Japanese EUC bytes")

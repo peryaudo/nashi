@@ -681,6 +681,13 @@ localized comparison (X16), Japanese conversions and Turkic folding on slices (X
 and format fields (X17, X19, X20 and X22). All four runs came before the localized format probes
 from `main` joined the set; the full set has not been judged together since.
 
+After the E6, E16 and E19 follow-ups on 2026-12-13, the same public ProbeHost
+and stage ran against a rebuilt Foundation with the worktree's target value types.
+`tools/conform --filter Foundation/String --results .build/StringComposition/results --no-write`
+reported **684/684 PASS**. The Strings unit program now checks mixed Hangul
+syllables and jamo and successful and failed Latin compositions. The follow-up
+inputs under “Not probed” still need simulator observations.
+
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
@@ -1011,8 +1018,10 @@ Answered by the oracle run (public goldens), as the implementation uses them:
 - E16. `precomposedStringWithCanonicalMapping` composes two characters of combining class zero
   that compose canonically: U+09C7 U+09BE gives U+09CB, U+0B47 U+0B3E gives U+0B4B, U+0BC6
   U+0BBE gives U+0BCA (`precomposedCanonical_starter_pair`). A Hangul syllable with a trailing
-  consonant takes no second one (`precomposedCanonical_hangul_syllable_trailing`). Nashi joins
-  a character of class zero to the run before it where the two compose.
+  consonant takes no second one (`precomposedCanonical_hangul_syllable_trailing`).
+  Both syllable inputs in that probe start with U+D55C, which already has a final
+  consonant. The sequence U+1112 U+1161 U+11AB composes to U+D55C
+  (`precomposedCanonical_hangul`).
 - E17. `compare` with a locale and `forcedOrdering` (X5): Oracle answers: with `en_US`, `"a"` and
   `"A"` under `caseInsensitive` are the same without `forcedOrdering` and -1 (the reverse 1)
   with it; `"e"` against `"e\u{301}"` under `diacriticInsensitive` and `forcedOrdering` is -1
@@ -1075,6 +1084,19 @@ assumes least, and the probe that would settle it:
   group number sets the digit count, an absent group contributes nothing and a trailing
   backslash disappears. Check `$02`, `$3` and a final backslash with two groups and
   `$10$01$11` with ten.
+- E16 follow-up. Check U+AC00 U+11A8 under both canonical and compatibility
+  composition. Nashi leaves the two scalars separate following `CFStringNormalize`
+  in [CFString.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFString.c).
+  The jamo rule starts with a leading consonant. The separate rule that joins a
+  composable character of class zero requires a non-base character.
+- E6 and E19 follow-up. Check lossy ISO Latin 1, Windows Latin 1 and Mac Roman
+  on `q\u{301}`, `q\u{323}`, `I\u{307}` and `e\u{301}\u{301}`. Nashi uses the
+  Latin combining set of [CFBuiltinConverters.c](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFBuiltinConverters.c)
+  and the conversion rule of [CFStringEncodingUnicodeToBytes](https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/CoreFoundation/CFStringEncodingConverter.c).
+  An unsuccessful composition with a mark in that set substitutes one question
+  mark for the base and its run of such marks. An unrelated mark gets its own
+  substitution. A successful composition leaving a further Latin combining mark
+  unconsumed reports a conversion failure, which Nashi maps to nil.
 - X18. Nashi applies [range] and [replOcc] to embedded U+0000 like any other
   unit. Check localized search and replacement of `a\0` in `ba\0` both over
   the whole receiver and over just the first two UTF-16 units.

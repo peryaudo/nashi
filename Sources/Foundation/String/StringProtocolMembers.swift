@@ -447,25 +447,15 @@ enum StringConversion {
         switch self {
         case .standard(let encoding):
             switch encoding {
-            case .latin1, .macRoman:
-                return encodeText(precomposed(units) { $0 <= 0xFFFF && encodeText([UInt16($0)], encoding, lossy: false, external: false) != nil }, encoding,
-                                  lossy: lossy, external: external)
+            case .latin1:
+                return latinBytes(units, lossy: lossy) { UInt8(exactly: $0) }
+            case .macRoman:
+                return latinBytes(units, lossy: lossy) { $0 < 0x80 ? UInt8($0) : macOSRomanBytes[$0] }
             default:
                 return encodeText(units, encoding, lossy: lossy, external: external)
             }
         case .windows1252:
-            var bytes: [UInt8] = []
-            for unit in precomposed(units, { $0 <= 0xFFFF && windows1252Byte(UInt16($0)) != nil }) {
-                guard let byte = windows1252Byte(unit) else {
-                    guard lossy else {
-                        return nil
-                    }
-                    bytes.append(0x3F)
-                    continue
-                }
-                bytes.append(byte)
-            }
-            return bytes
+            return latinBytes(units, lossy: lossy, encode: windows1252Byte)
         case .shiftJIS:
             return JapaneseTable.shiftJIS.encode(units, lossy: lossy)
         case .japaneseEUC:

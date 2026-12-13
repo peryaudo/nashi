@@ -32,7 +32,8 @@ Of the row CFString, the string functions behind `NSString` and `StringProtocol`
   `CFStringTransform.c` for ICU identifiers, `CFUniChar.c` for newlines, `CFString.c` for padding,
   folding, normalization and formatting, `CFStringEncodings.c` for non-lossy ASCII length,
   `CFStringUtilities.c` for localized comparison and
-  `CFBuiltinConverters.c` for Windows Latin 1.
+  `CFBuiltinConverters.c` for Windows Latin 1 and the Latin combining set, with
+  `CFStringEncodingConverter.c` for composition and lossy conversion of those marks.
 - `StringICU.swift` uses `CFStringTransform.c`, `CFStringUtilities.c` and `CFString.c` for
   transliteration, collation, normalization and localized number formatting.
 

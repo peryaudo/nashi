@@ -11,7 +11,8 @@
 // `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
 // `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII length),
 // `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison) and
-// `Sources/CoreFoundation/CFBuiltinConverters.c` (Windows Latin 1).
+// `Sources/CoreFoundation/CFBuiltinConverters.c` (Windows Latin 1 and combining characters),
+// `Sources/CoreFoundation/CFStringEncodingConverter.c` (Latin precomposition and substitution).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
 // and the ICU services of StringICU.swift.
 
@@ -287,7 +288,7 @@ func foldText(_ units: [UInt16], _ flags: ComparisonFlags) -> [UInt16] {
 
 /// The runs of code units CFStringNormalize treats one at a time: a character of combining
 /// class zero with the characters of other classes after it, and with each character of class
-/// zero that canonically composes with the one before it (memo, E16), and the conjoining jamo
+/// zero that is a composable non-base character (memo, E16), and the conjoining jamo
 /// of one Hangul syllable, a leading consonant with its vowel and trailing consonant.
 private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
     var result: [Range<Int>] = []
@@ -299,7 +300,7 @@ private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
         let joins = ICU.combiningClass(current.value) != 0
             || (current.value >= 0x1161 && current.value <= 0x1175 && previous >= 0x1100 && previous <= 0x1112)
             || (current.value >= 0x11A8 && current.value <= 0x11C2 && previous >= 0x1161 && previous <= 0x1175 && index - start == 2)
-            || (index > start && ICU.composed(previous, current.value) != nil)
+            || (index > start && isMark(current.value) && ICU.composed(previous, current.value) != nil)
         if index > start && !joins {
             result.append(start..<index)
             start = index
@@ -313,35 +314,54 @@ private func normalizationClusters(_ units: [UInt16]) -> [Range<Int>] {
     return result
 }
 
-/// The text with each character composed with the marks after it where that gives one
-/// character `encodable` accepts.
-func precomposed(_ units: [UInt16], _ encodable: (UInt32) -> Bool) -> [UInt16] {
-    var result: [UInt16] = []
+/// CFStringEncodingIsValidCombiningCharacterForLatin1, shared by ISO Latin 1,
+/// Windows Latin 1 and Mac Roman. Only these marks trigger precomposition.
+private let latinCombiningBitmap: [UInt32] = [0xFBB94010, 0x01800000, 0]
+
+private func isLatinCombiningMark(_ unit: UInt16) -> Bool {
+    guard unit >= 0x300 && unit < 0x360 else { return false }
+    let bit = Int(unit - 0x300)
+    return latinCombiningBitmap[bit / 32] & (1 << (31 - bit % 32)) != 0
+}
+
+/// CFStringEncodingUnicodeToBytes backs up over the preceding unit when it
+/// encounters a Latin combining mark. A failed composition takes one loss
+/// byte for the entire run. Other unencodable units each take their own.
+func latinBytes(_ units: [UInt16], lossy: Bool, encode: (UInt16) -> UInt8?) -> [UInt8]? {
+    var bytes: [UInt8] = []
+    bytes.reserveCapacity(units.count)
     var index = 0
     while index < units.count {
-        let current = scalar(in: units, at: index)
-        var character = current.value
-        var end = index + current.count
-        do {
-            var next = end
-            while next < units.count {
-                let mark = scalar(in: units, at: next)
-                guard ICU.combiningClass(mark.value) != 0, let combined = ICU.composed(character, mark.value) else {
-                    break
-                }
-                character = combined
-                next += mark.count
+        var character = units[index]
+        index += 1
+        if index < units.count && isLatinCombiningMark(units[index]) {
+            var end = index
+            while end < units.count, isMark(UInt32(units[end])),
+                  let composed = ICU.composed(UInt32(character), UInt32(units[end])),
+                  let unit = UInt16(exactly: composed) {
+                character = unit
+                end += 1
             }
-            if encodable(character) {
-                end = next
-            } else {
-                character = current.value
+            if end > index, let byte = encode(character) {
+                guard end == units.count || !isLatinCombiningMark(units[end]) else { return nil }
+                bytes.append(byte)
+                index = end
+                continue
             }
+            guard lossy else { return nil }
+            while index < units.count && isLatinCombiningMark(units[index]) {
+                index += 1
+            }
+            bytes.append(0x3F)
+        } else if let byte = encode(character) {
+            bytes.append(byte)
+        } else if lossy {
+            bytes.append(0x3F)
+        } else {
+            return nil
         }
-        appendUnits(of: character, to: &result)
-        index = end
     }
-    return result
+    return bytes
 }
 
 /// Bytes 0x80 to 0x9F of Windows Latin 1 as code units; U+FFFD marks a byte with no character.

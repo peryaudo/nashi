@@ -37,7 +37,7 @@ enum StringEncoding {
     }
 }
 
-private let macOSRomanBytes: [UInt16: UInt8] = {
+let macOSRomanBytes: [UInt16: UInt8] = {
     var table: [UInt16: UInt8] = [0x2126: 0xBD]
     for (offset, unit) in macOSRomanHighUnits.enumerated() {
         table[unit] = UInt8(0x80 + offset)
