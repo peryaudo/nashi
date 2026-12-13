@@ -37,6 +37,10 @@ internal import _FoundationCShims
 @preconcurrency import WASILibc
 #endif
 
+#if os(iOS) && canImport(Glibc)
+internal import Synchronization
+#endif
+
 extension Date {
     fileprivate init(seconds: TimeInterval, nanoSeconds: TimeInterval) {
         self.init(timeIntervalSinceReferenceDate: seconds - Self.timeIntervalBetween1970AndReferenceDate + nanoSeconds / 1_000_000_000.0 )
@@ -243,6 +247,23 @@ extension FileAttributeKey {
 private let creationDateAttribute = "user.nashi.creation-date"
 private let extensionHiddenAttribute = "user.nashi.extension-hidden"
 
+private struct CreationDateIdentity: Hashable {
+    let device: dev_t
+    let inode: ino_t
+    let birthSeconds: Int64
+    let birthNanoseconds: UInt32
+
+    init?(_ item: stat, _ metadata: _FileManagerMetadata) {
+        guard metadata.has_birth_time else { return nil }
+        device = item.st_dev
+        inode = item.st_ino
+        birthSeconds = metadata.birth_seconds
+        birthNanoseconds = metadata.birth_nanoseconds
+    }
+}
+
+private let creationDateOverrides = Mutex<[CreationDateIdentity: Date]>([:])
+
 private func setCreationDateAttribute(_ date: Date, at representation: UnsafePointer<CChar>, path: String) throws {
     // Split the signed nanosecond bounds before converting to Date (U38).
     let minimum = Date(seconds: -9_223_372_037, nanoSeconds: 145_224_192)
@@ -250,56 +271,56 @@ private func setCreationDateAttribute(_ date: Date, at representation: UnsafePoi
     let normalized = date.timeIntervalSinceReferenceDate.isNaN
         ? Date(timeIntervalSince1970: 0)
         : min(max(date, minimum), maximum)
-    let value = Data("ref:\(normalized.timeIntervalSinceReferenceDate)".utf8)
-    try creationDateAttribute.withCString { key in
-        try value.withUnsafeBytes { bytes in
-            if setxattr(representation, key, bytes.baseAddress, bytes.count, 0) == 0 {
-                return
-            }
-            let writeError = errno
-            guard writeError == EACCES else {
-                throw CocoaError.errorWithFilePath(path, errno: writeError, reading: false)
-            }
-
-            try withCreationDatePermission(at: representation, path: path, reading: false) { pinnedPath in
-                if setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) != 0 {
-                    throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
-                }
-            }
-        }
-    }
-}
-
-private func withCreationDatePermission<Value>(
-    at representation: UnsafePointer<CChar>, path: String, reading: Bool,
-    perform operation: (UnsafePointer<CChar>) throws -> Value
-) throws -> Value {
-    let permission = mode_t(reading ? Glibc.S_IRUSR : Glibc.S_IWUSR)
-    let fd = open(representation, O_PATH | Glibc.O_CLOEXEC | (reading ? Glibc.O_NOFOLLOW : 0))
+    let fd = open(representation, O_PATH | Glibc.O_CLOEXEC)
     guard fd >= 0 else {
-        throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
     }
     defer { close(fd) }
     var item = stat()
     guard fstat(fd, &item) == 0 else {
-        throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
-    }
-    let mode = item.st_mode & 0o7777
-    guard item.st_uid == geteuid(), (item.st_mode & mode_t(Glibc.S_IFMT)) != mode_t(Glibc.S_IFLNK) else {
-        throw CocoaError.errorWithFilePath(path, errno: EACCES, reading: reading)
+        throw CocoaError.errorWithFilePath(path, errno: errno, reading: false)
     }
 
-    // Pin the item while granting and restoring the permission required by Linux user xattrs.
-    return try "/proc/self/fd/\(fd)".withCString { pinnedPath in
-        guard mode & permission == 0 else { return try operation(pinnedPath) }
-        guard chmod(pinnedPath, mode | permission) == 0 else {
-            throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+    let pinnedPath = "/proc/self/fd/\(fd)"
+    let metadata = pinnedPath.withCString { _filemanager_shims_followed_metadata($0) }
+    let identity = CreationDateIdentity(item, metadata)
+    let value = Data("ref:\(normalized.timeIntervalSinceReferenceDate)".utf8)
+    try creationDateOverrides.withLock { overrides in
+        let failure = pinnedPath.withCString { pinnedPath in
+            creationDateAttribute.withCString { key in
+                value.withUnsafeBytes { bytes in
+                    setxattr(pinnedPath, key, bytes.baseAddress, bytes.count, 0) == 0 ? 0 : errno
+                }
+            }
         }
-        let result = Result { try operation(pinnedPath) }
-        guard chmod(pinnedPath, mode) == 0 else {
-            throw CocoaError.errorWithFilePath(path, errno: errno, reading: reading)
+        if failure == 0 {
+            if let identity { overrides.removeValue(forKey: identity) }
+            return
         }
-        return try result.get()
+        guard failure == EACCES, let identity, item.st_uid == geteuid(),
+              item.isRegular || item.isDirectory, !metadata.immutable, !metadata.append_only else {
+            throw CocoaError.errorWithFilePath(path, errno: failure, reading: false)
+        }
+        overrides[identity] = normalized
+    }
+}
+
+private func creationDateOverride(at path: UnsafePointer<CChar>, item: stat, metadata: _FileManagerMetadata) -> Date? {
+    creationDateOverrides.withLock { overrides in
+        if let identity = CreationDateIdentity(item, metadata), let date = overrides[identity] {
+            return date
+        }
+        guard let storedDate = try? creationDateAttribute.withCString({
+            try _extendedAttribute($0, at: path, followSymlinks: false)
+        }) else { return nil }
+
+        let text = String(decoding: storedDate, as: UTF8.self)
+        if text.hasPrefix("ref:") {
+            guard let seconds = Double(text.dropFirst(4)), seconds.isFinite else { return nil }
+            return Date(timeIntervalSinceReferenceDate: seconds)
+        }
+        guard let seconds = Double(text), seconds.isFinite else { return nil }
+        return Date(timeIntervalSince1970: seconds)
     }
 }
 
@@ -735,24 +756,8 @@ extension _FileManagerImpl {
                 try _extendedAttribute($0, at: fsRep, followSymlinks: false)
             }
             attributes[.extensionHidden] = _writeFileAttributePrimitive(hidden?.first == 1)
-            let storedDate = try? creationDateAttribute.withCString { key in
-                do {
-                    return try _extendedAttribute(key, at: fsRep, followSymlinks: false)
-                } catch let error as CocoaError where error.code == .fileReadNoPermission {
-                    return try withCreationDatePermission(at: fsRep, path: path, reading: true) {
-                        try _extendedAttribute(key, at: $0, followSymlinks: true)
-                    }
-                }
-            }
-            if let storedDate {
-                let text = String(decoding: storedDate, as: UTF8.self)
-                if text.hasPrefix("ref:") {
-                    if let seconds = Double(text.dropFirst(4)), seconds.isFinite {
-                        attributes[.creationDate] = Date(timeIntervalSinceReferenceDate: seconds)
-                    }
-                } else if let seconds = Double(text), seconds.isFinite {
-                    attributes[.creationDate] = Date(timeIntervalSince1970: seconds)
-                }
+            if let date = creationDateOverride(at: fsRep, item: statAtPath, metadata: metadata) {
+                attributes[.creationDate] = date
             }
             #endif
             try? Self._catInfo(for: URL(filePath: path, directoryHint: .isDirectory), statInfo: statAtPath, into: &attributes)

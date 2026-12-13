@@ -918,3 +918,13 @@ bridges them to NSString objects when forming the NSError payload (U37, U39).
 
 Files changed: `Sources/FoundationEssentials/URL/URL.swift`,
 `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`.
+
+### `file-manager-creation-date-permission-fallback`
+
+Replace the permission retries above with a synchronized, process-local
+creation-date override for owned files and directories with a birth time.
+Keep successful xattr writes persistent and clear any older local override
+on those writes. Neither path changes the item's mode (FileManager U34–U35).
+
+Files changed: `Sources/FoundationEssentials/FileManager/FileManager+Files.swift`,
+`Sources/_FoundationCShims/include/filemanager_shims.h`.

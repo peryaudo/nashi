@@ -251,30 +251,19 @@ Packages and resource values
 
 ## Package classification
 
-The rule Nashi implements, for `skipsPackageDescendants` and `isPackage` alike:
+The documented rule for `skipsPackageDescendants` and `isPackage` is based on
+package declarations (B23, B24). Only directories qualify. A directory's
+last extension is compared without regard to case, as observed in
+`resource_values_is_package_key` and the U27 probes. The running app can
+add declarations through its `Info.plist` in either form of B24.
+`enumerator_url_package_metadata` records that adding `Contents/Info.plist`
+does not make a directory with an unknown extension a package.
 
-1. Only a directory can be a package (B23, B24; `file.app` in
-   `resource_values_is_package_key` is `false`).
-2. A directory is a package when the last extension of its name, compared without regard to case
-   (`.APP`, `.App`, `.BUNDLE` and `.APPEX` were observed as packages), is declared as a package by
-   the system or by the running app (B24). The app's declarations are those of its `Info.plist`
-   in either form of B24; they add to the system's.
-3. Every other directory is not a package, whether its extension is unknown to everyone
-   (`.zzqpkg`) or absent. What is inside the directory, such as `Contents/Info.plist`, does not
-   matter (`enumerator_url_package_metadata`). The target uses the observed system declarations
-   for both APIs. App-declared types still lack target bundle metadata and oracle coverage.
-4. The system's declarations: no page this memo read lists them all, and the lookups it knows take
-   a type identifier or a tag, so no probe can ask for the whole set. Nashi's registry is the
-   extensions observed as packages in the enumeration and resource value goldens (U20 and U27):
-   `app`, `appex`, `band`, `bundle`, `dext`, `dist`, `dsym`, `fs`, `gbproj`,
-   `imovielibrary`, `kext`, `key`, `key-tef`, `kth`, `lpdf`, `mdimporter`, `menu`,
-   `mlpackage`, `mpkg`, `nmbtemplate`, `numbers`, `numbers-tef`, `pages`, `pages-tef`, `photoslibrary`,
-   `pkg`, `pkpass`, `plugin`, `ppp`, `prefpane`, `pvt`, `qlgenerator`, `rtfd`, `saver`,
-   `scptd`, `service`, `slidesaver`, `systemextension`, `template`, `theater`, `wdgt`, `webplugin`,
-   `xpc`.
-   The target checks membership in
-   this registry. The oracle may declare additional packages, so matching its full registry
-   still requires the evidence described under "Not probed".
+System package classification is incomplete. The target currently retains
+the sampled classification from U20 and U27 for conformance with the
+existing public probes. Those observations do not establish an exhaustive
+registry. App declarations still lack target bundle metadata and oracle
+coverage.
 
 ## Unspecified: confirm with a probe
 
@@ -645,6 +634,10 @@ URL resource keys as strings
 - U35. `setAttributes_creation_date_mode_000` records a successful creation date write,
   a readback of 1,000,000,000 seconds since 1970 through `attributesOfItem(atPath:)`,
   and a mode of `0o000` before and after the write and readback.
+  The Linux target keeps permission-denied writes on owned items in a
+  process-local store keyed by filesystem identity and birth time. Reads
+  consult this store without changing permissions. Filesystems without birth
+  time cannot use this fallback.
 - U36. After seeding an earlier date on a writable file, the creation date write succeeds
   and reads back as 0 seconds since 1970 for NaN, 9,223,372,037 for positive infinity and
   −9,223,372,037 for negative infinity. See `setAttributes_creation_date_nan`,
@@ -683,7 +676,12 @@ URL resource keys as strings
 - Moving across volumes (B7) needs a source and destination on different volumes; the simulator
   sandbox offers one volume under the temporary directory, so no probe can make the case.
   Settled by: nothing a probe of the sandbox can make.
-- System package extensions outside the registry of "Package classification": no public list and
+- Creation-date persistence after a permission-denied xattr write. The U34
+  and U35 probes read back in the writing process. Settled by: set a date
+  on a mode-`0o444` or mode-`0o000` file, then have a fresh process read
+  it in the same container. The target's fallback lasts for the writing
+  process only.
+- System package extensions beyond the U20 and U27 samples: no public list and
   no enumerating lookup is known. Probes can only sample extensions
   (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain

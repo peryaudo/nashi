@@ -161,7 +161,7 @@ extension URL {
         Self.systemPackageExtensions.contains(pathExtension.lowercased())
     }
 
-    // The iOS 26.2 package declarations observed in the FileManager memo.
+    // Sampled iOS 26.2 package extensions. The system registry remains incomplete.
     private static let systemPackageExtensions: Set<String> = [
         "app", "appex", "band", "bundle", "dext", "dist", "dsym", "fs", "gbproj",
         "imovielibrary", "kext", "key", "key-tef", "kth", "lpdf", "mdimporter", "menu",
