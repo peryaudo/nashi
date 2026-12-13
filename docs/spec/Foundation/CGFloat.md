@@ -207,8 +207,8 @@ Where Nashi differs from these answers:
 
 ## Probes
 
-258 probes: 209 public and 49 holdout (19.0%). `compile_Double_init_CGFloat` has no golden until the
-oracle runs it.
+258 probes: 209 public and 49 holdout (19.0%). The oracle golden for
+`compile_Double_init_CGFloat` records `compiles` as true.
 
 | Group | Public | Holdout | What |
 |---|---|---|---|
