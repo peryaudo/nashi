@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s11_m_true_then_read",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bcde1ea6d8bca64325ec0360287860b79ce4a24e1cb696f5d50b509e76732b3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/s11_k_with_read_flag_other",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "s"
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6241b3d34372bd015397e6dc0b0484c3b98590e46312a5a471132c41e8c6e4a"
+}
