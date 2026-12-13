@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/o15_union_sets_orderedset",
+  "records": [
+    {
+      "key": "is_set",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_array",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["a", "b", "b", "c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16d5b109fd5318b404c4839cd235b80d51198fa6e67e41f4a407bdea7ce3cf54"
+}
