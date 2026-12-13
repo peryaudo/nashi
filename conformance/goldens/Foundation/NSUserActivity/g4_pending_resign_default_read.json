@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_pending_resign_default_read",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08e0ab2e51403edeabe88dd1e499b2278f6aaae327b8fa19cff3fbdd9c75994"
+}

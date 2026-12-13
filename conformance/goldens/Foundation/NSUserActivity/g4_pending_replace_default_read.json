@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_pending_replace_default_read",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e16bfeda8f0401d26cc96b308eaed365e3cee4a64f309596280fa92496ff7e6"
+}

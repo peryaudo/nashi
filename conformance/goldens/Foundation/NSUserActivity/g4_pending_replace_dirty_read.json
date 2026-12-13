@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_pending_replace_dirty_read",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6cb5c64d9cc09bc2f3cc12cb1e620c9d7dc2a2c6f277bd982b4a803ef706d6c"
+}
