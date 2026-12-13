@@ -8,6 +8,9 @@ func probe_Foundation_ProcessInfo_g2_contains_pid(_ r: Recorder) {
     let pid = Int(ProcessInfo.processInfo.processIdentifier)
     let f = s.split(separator: "-", omittingEmptySubsequences: false).map(String.init)
     let field = f.count > 5 ? f[5] : ""
-    r.record("decimal", Int(field, radix: 10) == pid)
-    r.record("hex", Int(field, radix: 16) == pid)
+    let dec = String(pid)
+    let hex = String(pid, radix: 16, uppercase: true)
+    r.record("decimal_text", field == dec)
+    r.record("hex_text_if_distinguishable", dec != hex && field == hex)
+    r.record("no_padding", field.count == dec.count)
 }
