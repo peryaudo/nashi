@@ -9,12 +9,17 @@ structure `Notification`, the class `NSNotification`, the bridging between the t
 structure `NSNotification.Name` with its alias `Notification.Name` (PROMPT.md §7.6 step 2).
 Every statement under "Documented behavior" is an own-words summary of the cited source; nothing
 is quoted. "Unspecified" marks what the sources do not say; each such item states the inputs
-that make the open answers differ and the value that tells them apart. No statement of this memo
+that make the open answers differ and the value that tells them apart. What the oracle answered
+is under "Oracle answers", each statement with the golden it rests on; nothing else in this memo
 rests on an observation.
 
-This is a baseline area (PROMPT.md §7.6): `Foundation` has no target in
-`Package.swift`, so the unit is this memo, the `api-docs` entries, the probes, and their goldens,
-and nothing under `Sources/`.
+The area began as a baseline (PROMPT.md §7.6), when `Foundation` had no target. Foundation now
+has its target, and the area is implemented under `Sources/Foundation/` and listed in
+`conformance/TARGET_AREAS.txt` (BACKLOG.md, `## M4`). That brings into the area what the
+baseline left out: the selector-based registration (group S), delivery through an
+`OperationQueue` (group Q), and archiving an `NSNotification` with a real coder (group C). The
+open points of the baseline's review (`docs/known-gaps.md`, 2026-12-01) are answered under
+"Oracle answers" and by the items marked "(review)".
 
 The reference pages are short. They give the parameters of each method, that a `nil` name or a
 `nil` object places no restriction on matching, that a block registered without a queue runs on the posting
@@ -72,7 +77,17 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
 
 ### The declarations
 
-59 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NotificationCenter"`:
+70 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NotificationCenter"`: the
+59 of the baseline listed below; the protocol `ReferenceConvertible` with its associated type
+`ReferenceType` [RC], which the target declares because `Notification` is its first conformer in
+this module; the conformance of `Notification` to `_ObjectiveCBridgeable` with its four members
+and the conformance of `NSNotification` to `_HasCustomAnyHashableRepresentation` with
+`_toCustomAnyHashable()`, which carry the bridging of D27 and D28 and are known only from [Ovl];
+and the two requirements `NSNotification.encode(with:)` (of `NSCoding`) and
+`NSNotification.copy(with:)` (of `NSCopying`), which the class declares as the conformances of
+[NS] require (pages of the protocols: https://developer.apple.com/documentation/foundation/nscoding/encode(with:)
+and https://developer.apple.com/documentation/foundation/nscopying/copy(with:)).
+The 59:
 
 - `NotificationCenter`, kind `class` [C]; 8 members: `default`,
   `addObserver(forName:object:queue:using:)`, `addObserver(_:selector:name:object:)`,
@@ -132,9 +147,8 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
 
 ### Not in this area
 
-- The selector-based registration as behavior: `addObserver(_:selector:name:object:)` is an
-  entry here and its page is summarized (D17, D18), but what it does is under "Not probed" (X1):
-  BACKLOG.md leaves it for the stage in which the module has its target.
+- The selector-based registration is in the area since the module has its target (group S);
+  only its interplay with several threads stays under "Not probed" (X1).
 - `notifications(named:object:)` and `NotificationCenter.Notifications` (the asynchronous
   sequence), and `publisher(for:object:)` and `NotificationCenter.Publisher`
   (`Combine/FoundationIntegration`).
@@ -145,8 +159,9 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
 - The constants of `NSNotification.Name` that [Name] lists (several hundred, 32 of them under
   "Foundation"): each belongs to the area of the class that posts it. This area uses only names
   it makes itself.
-- `init(coder:)` as behavior and the members of `NSCoding`: `Foundation/NSCoding`. Here the
-  conformance and the initializer are entries and nothing is archived.
+- The coders themselves (`NSKeyedArchiver`, `NSKeyedUnarchiver`, `NSCoder`):
+  `Foundation/NSCoding`. This area archives and unarchives an `NSNotification` with them
+  (group C) and specifies nothing of the coders beyond that.
 - `OperationQueue` and `Thread`: areas of their own. This area uses `OperationQueue.main`, a
   queue made with `OperationQueue()`, `waitUntilAllOperationsAreFinished()`,
   `Thread.isMainThread`, and `Thread.current` only as tools (group Q).
@@ -222,6 +237,8 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
   [Crm]. The pages recommend removing with the same name and object the registration was made
   with. What "an entry with this name" means for an entry registered with `nil` is not said
   (R5, R6).
+  For the token of a block the oracle removes the registration whatever the name and object
+  (A-R4 to A-R6).
 
 ### NotificationCenter: the selector-based registration
 
@@ -282,6 +299,219 @@ The pages `description`, `debugdescription`, `custommirror`, `hash(into:)`, `has
 - D32. A name can be any string; a prefix of one's own avoids collisions [NS]. Code is advised
   to use the constant a framework declares and not the string behind it [G-N].
 
+## Oracle answers
+
+What the oracle's goldens record, in own words. `G:<probe>` names
+`conformance/goldens/Foundation/NotificationCenter/<probe>.json`; counts the probes record are
+cumulative where the probe reads one counter after several posts. Nothing here goes beyond what
+the cited golden records; a question the golden leaves open stays an item below.
+
+### Compiler (K)
+
+- A-K1. `NotificationCenter()` builds and gives a center that is neither the default one nor
+  identical to a second new one (G:k1_init_not_default).
+- A-K2. `post(name:object:)` written with two arguments builds; the block is called once and
+  receives `userInfo == nil` (G:k2_post_two_arguments).
+- A-K3. Both defaults of `Notification.init` and both `NSNotification` initializers build and
+  give `nil` for what was not given (G:k3_notification_defaults, G:k3_nsnotification_inits).
+- A-K4. `Notification.Name` and `NSNotification.Name` are one type; `rawValue` reads as the
+  string given; `init(rawValue:)` builds without unwrapping and equals `init(_:)`
+  (G:k4_name_alias).
+- A-K5. The three properties of a `Notification` in a `var` can be assigned and read back
+  (G:k5_assign_fields).
+- A-K6. A static constant of an extension of the name works as `.constant` in
+  `addObserver(forName:…)`, `post(name:object:)` and `Notification(name:)`: 1 call, then 2
+  (G:k6_static_constant).
+- A-K7. The bare call of `addObserver(forName:object:queue:using:)` builds, and its registration
+  is live (1 call); the token's type is accepted by both `removeObserver` methods, each of which
+  ends the registration (G:k7_discard_and_remove, G:k7_remove_token,
+  G:k7_remove_token_name_object).
+- A-K8. `ns as Notification` and `n as NSNotification` build; `Notification.ReferenceType` is
+  `NSNotification` (G:k8_bridge_casts).
+
+### Names (N)
+
+- A-N1. `rawValue` gives back each string of N1 unchanged, the 1,000-character one included
+  (G:n1_rawValue_roundtrip).
+- A-N2. `Name("x") == Name(rawValue: "x")` with equal hashes; names compare case-sensitively;
+  a set of `"x"`, `"x"`, `"y"` has 2 elements (G:n2_equality_hash).
+- A-N3. Two names in the two canonically equivalent forms of `"é"` are `==` and hash equal, yet
+  a block registered for one form is not called by a post of the other (0), and is called by a
+  post of its own form (1) (G:n3_canonical_equivalence). The center therefore matches names by
+  a comparison finer than Swift's `String` equality; which one (code units, or the object
+  comparison of the two strings) is N5.
+- A-N4. A block registered for the empty name is called by a post of the empty name (1) and not
+  by a post of another name (0); a block for another name is not called by a post of the empty
+  name (0) (G:n4_empty_name). The empty name is a name like any other for these three posts;
+  whether it is also the same as "no name" from the side of a block registered with `nil` is
+  N6 (review).
+
+### Posting and matching (P)
+
+- A-P1, A-P2. The plain case delivers once with the name, the identical object, and the
+  dictionary; the log is `before`, `block`, `after` (G:p1_plain, G:p2_synchronous).
+- A-P3. Each of the nine ways of posting of P3 calls the block once. The object arrives `nil`
+  when none was given and non-`nil` when one was. A `nil` dictionary arrives `nil`, an empty
+  one arrives as an empty dictionary (not `nil`), one entry as one entry. `post(_:)` gives the
+  same as the other two methods for the same fields (G:p3_post_variants).
+- A-P4. The filter: (A, `nil`) receives the three posts of A; (`nil`, o1) the two posts with
+  o1; (A, o1) only (A, o1); (`nil`, `nil`) all six (G:p4_filter).
+- A-P5. A post to a center with no registration, and of a name no block is registered for,
+  returns and calls nothing (G:p5_no_observer).
+- A-P6. The sender is compared by identity: an equal but distinct `NSMutableString` and an
+  unrelated object do not match (calls 1, 0, 0) (G:p6_identity_not_equality).
+- A-P7. Senders that are Swift values, as converted by the bridge (G:p7_sender_*): `Int` 7
+  registered and posted directly matches the same constant and an equal value (1, 1) and not a
+  different one (0); `String` `"sender"` likewise (1, 1, 0). With the registration made on the
+  held conversion: `Int.max` matches only that held object (1, then 0 for the constant, an equal
+  value, and a different one); the 40-character non-ASCII string matches the held object and
+  the same constant (1, 1) but not a separately built equal string or a different one (0, 0);
+  the structure and the enumeration case match only the held object (1, 0, 0, 0). In every case
+  the received object casts back to the Swift type with the value posted.
+- A-P8. Without an object filter, the received object is the one posted, and a structure casts
+  back with its field (G:p8_object_without_filter).
+- A-P9. `userInfo` with a `String` key and an `Int` key, a structure, and an array arrives with
+  4 entries and every value casts back (G:p9_userInfo_delivered).
+- A-P10. A post reaches only the blocks of the center it was posted to (G:p10_centers_separate).
+- A-P11. `default` read twice is one object; `==` and `isEqual(_:)` give `false` between the
+  default center and a new one and `true` for a center and itself; `hash` is stable, `hashValue`
+  equals `hash`, and a set of the default center twice and a new one has 2 elements
+  (G:p11_default_identity, G:p11_default_hash). Whether two new centers compare equal (which
+  tells identity from any other rule) is P15 (review).
+- A-P12. A `Notification` kept by a block after it returned can still be read
+  (G:p12_keep_notification).
+- A-P13. A notification renamed from A to B before `post(_:)` reaches the block of B and not
+  that of A; posted twice, it reaches B twice (G:p13_changed_notification).
+- A-P14. A block without a queue runs on the posting thread (G:p14_thread).
+
+### Order and multiplicity (O)
+
+- A-O1, A-O5. Blocks of one name and object are called in the order of registration, the same on
+  a second post, and for 200 blocks too (G:o1_order_five, G:o5_many).
+- A-O2. Across kinds of registration the order is that of registration overall, not grouped by
+  kind (G:o2_order_kinds).
+- A-O3. The same block registered twice gives two distinct tokens and is called twice; after the
+  first token is removed, once (G:o3_same_block_twice).
+- A-O4. After removing the third of five and adding a sixth, the order is 1, 2, 4, 5, 6
+  (G:o4_order_after_removal).
+
+### Removing (R)
+
+- A-R1. `removeObserver(_:)` with the token ends the registration (G:r1_remove_token).
+- A-R2. Removing a token twice, removing an object never registered, and removing a token of
+  another center all return, and the blocks still registered on the center keep being called
+  (G:r2_remove_twice, G:r2_remove_unregistered_object, G:r2_remove_foreign_token).
+- A-R3. A token of center `c1` handed to `c2.removeObserver(_:)` ends the registration on `c1`:
+  a later post to `c1` calls nothing (G:r3_token_other_center). The token belongs to its
+  registration, not to the center it is handed to.
+- A-R4. (review; D16) `removeObserver(token, name:object:)` ends a block's registration made
+  with (A, o) for every one of the seven pairs of R4, also (B, o), (A, o2) and (B, `nil`),
+  which name another name or another object (G:r4_remove_specific_registration). D16 reads the
+  page as removing only matching entries; for the token of a block the oracle disagrees, and
+  the oracle decides (PROMPT.md §3): given such a token, the name and object do not narrow the
+  removal. What the two arguments do for an observer of the selector-based registration is S6.
+- A-R5, A-R6. Likewise a registration with (`nil`, `nil`), with (A, `nil`), or with (`nil`, o)
+  is ended whole by every pair tried; it is neither kept nor narrowed (G:r5_remove_from_wildcard,
+  G:r6_remove_more_specific).
+- A-R7. A token stands for its one registration: removing one of three tokens of one block
+  stops only that name (calls 1, 0, 1) (G:r7_one_token_many_names).
+- A-R8. A registration whose token was discarded at once is live (1 call) (G:r8_discarded_token).
+- A-R9. The block's captures are alive while the registration exists and released after
+  `removeObserver` (G:r9_center_keeps_block).
+- A-R10. A token is `isEqual` to itself and not to the token of another registration of the same
+  block, and stays usable for removal after three deliveries (1, 1, 1, then 0)
+  (G:r10_token_object).
+
+### Changes during a delivery (M)
+
+- A-M1. A block that removes its own token is called once over three posts (G:m1_one_time_block).
+- A-M2, A-M8. A removal made during a delivery takes effect within it: of two blocks that each
+  remove the other, one is called per post; of five blocks of which the first called removes
+  all, only one is called, and none by the next post (G:m2_mutual_removal,
+  G:m8_remove_all_during_delivery).
+- A-M3. A block added during a delivery is not part of it (0) and is called by the next post (1)
+  (G:m3_add_during_delivery).
+- A-M4, A-M5. A post made inside a block is delivered at once, properly nested, also for the
+  same name to depth 3 (G:m4_nested_other_name, G:m5_nested_same_name).
+- A-M6. The inner delivery runs before the outer one goes on to its second block (1)
+  (G:m6_nested_while_waiting).
+- A-M7. A block that removes itself and posts its own name again is called once
+  (G:m7_remove_self_and_repost).
+
+### Queues (Q)
+
+- A-Q1. From the main thread, a block registered with `OperationQueue.main` had run, on the main
+  thread, when `post` returned (G:q1_main_queue).
+- A-Q2. With a serial queue of the probe's own, the block had run when `post` returned, on a
+  thread other than the poster's, once (G:q2_own_queue): the post waits for the queued block.
+- A-Q3. A block without a queue and one with a queue are both called by one post
+  (G:q3_queue_and_no_queue). A-Q4. A removed registration with a queue is not called
+  (G:q4_remove_with_queue).
+
+### The value type (V)
+
+- A-V1, A-V2. The initializer stores the three fields; a copy is independent
+  (G:v1_init_fields, G:v2_copy_independent).
+- A-V3. Equal names and no other fields: equal; different names: unequal; names from the two
+  initializers: equal (G:v3_equal_by_name).
+- A-V4. Objects that are class instances compare by identity: an equal but distinct
+  `NSMutableString` gives unequal notifications, as does an object against `nil`
+  (G:v4_equal_by_object_instance).
+- A-V5. Objects that are Swift values (G:v5_equal_by_object_*): `Int` 7 and `String` `"obj"`:
+  equal to itself, to a copy, and to one built equal, not to a different value. `Int.max` and
+  the structure: a notification is not even equal to itself (all four `false`). The
+  40-character non-ASCII string: equal to itself and to a copy, not to one built equal.
+- A-V6, A-V7. `userInfo`: `nil` against `nil` and `[:]` against `[:]` equal, `nil` against
+  `[:]` unequal, equal one-entry dictionaries equal, any other difference unequal; a value that
+  is a class instance compares by identity (G:v6_equal_by_userInfo, G:v7_userInfo_class_value).
+- A-V8. Hashes are equal for notifications that differ only in the object, or only in the value
+  of a key, or only in the order of insertion of eight keys into dictionaries of very different
+  capacities, and unequal for different names and different keys; every pair found equal has
+  equal hashes, and `nil` against `[:]` is unequal with equal hashes (G:v8_hash). One pair per
+  case cannot tell "does not enter the hash" from a collision: V12 (review).
+- A-V9. `description` and `debugDescription` are the same string, of the form recorded in
+  G:v9_description: the label `name = ` and the raw value, then `object = ` and the text of the
+  optional (`nil` or `Optional(…)`), then `userInfo = ` likewise, joined by a comma and a space;
+  interpolation and `String(reflecting:)` give the same text.
+- A-V10. The mirror has the display style of a class and the children `name` (a `String`, the
+  raw value), `object` when present, `userInfo` when present, in that order (G:v10_mirror).
+- A-V11. A set of four notifications of which two are equal has 3 elements; a lookup with an
+  equal notification built separately finds the key (G:v11_as_key).
+
+### NSNotification and bridging (B)
+
+- A-B1, A-B2. Both directions of the bridge carry the three fields, `nil` included
+  (G:b1_value_to_object, G:b2_object_to_value).
+- A-B3. Bridging a value twice gives two distinct objects; an object bridged to the value and
+  back is not the original object; a block given `post(ns as Notification)` receives a value
+  whose bridge is not `ns` (G:b3_bridge_identity).
+- A-B4. `isEqual(_:)` and `==` of two `NSNotification` agree and compare field by field: equal
+  for itself, for equal names with the identical object, and with equal dictionaries; unequal
+  for different names, objects, or values, and for `nil` against `[:]`
+  (G:b4_nsnotification_equality).
+- A-B5. Equal pairs have equal `hash` and `hashValue`; `nil` against `[:]`, unequal, has equal
+  hashes (G:b5_nsnotification_hash).
+- A-B6. `copy()` returns the object itself (`===`) (G:b6_copy). The description contains the
+  name's raw value, and a `userInfo` key only when the dictionary holds it
+  (G:b6_description_contains); B10 (review) tells apart what else it holds.
+- A-B7. `AnyHashable(ns)` equals `AnyHashable(ns as Notification)`, its base is a
+  `Notification`, and a set of both has 1 element (G:b7_anyhashable).
+- A-B8. An `NSNotification` keeps `nil` for a `nil` dictionary and an empty dictionary for
+  `[:]`; Swift values as object cast back (G:b8_nsnotification_fields).
+- A-B9. `post(ns as Notification)` calls the block once with the three fields
+  (G:b9_post_nsnotification); the two initializers give the same fields
+  (G:b9_convenience_init).
+
+### Lifetime (L)
+
+- A-L1. (review) A center made in an `autoreleasepool` with a registration whose token was
+  discarded is still alive after the pool drained, and so are the block's captures
+  (G:l1_center_released). This does not tell whether the registration keeps the center alive or
+  a center is never released: L3.
+- A-L2. (review) The center does not keep the sender of a registration alive (released), and
+  after its release neither a new object nor `nil` reaches the registration (0, 0)
+  (G:l2_sender_released).
+
 ## Means of observation
 
 What a probe needs in order to record these behaviors on both platforms; nothing here is a
@@ -335,10 +565,9 @@ statement about Apple's behavior.
   holding the object only in a scope (`do { }`) that has ended. Whether an object is released
   at once can depend on an autorelease pool the probe cannot drain on both platforms; an item
   that reads a weak reference after a release says which answer that makes unreliable.
-- Statements that may not build on Linux against the toolchain's Foundation, which is what a
-  baseline probe sees there: `@Sendable` in the block's type, a member the toolchain's module
-  lacks, the bridging casts of group B. Whether each builds is found with
-  `harness/build-request`, not from this memo.
+- On the target the probes build against Nashi's Foundation; the oracle's build decides the
+  names and types. Group S needs `@objc` methods and `#selector` on a class that derives from
+  `NSObject`; group C needs `NSKeyedArchiver` and `NSKeyedUnarchiver` (`Foundation/NSCoding`).
 - Items marked "may end the process" can raise an Objective-C exception or trap on iOS: each is
   alone in its probe, records every other value before the call in question, and is handled by
   `nashi-probe-author.md` R64 if it does end the process.
@@ -663,6 +892,134 @@ Each item of this group may not return, and is written under the guard it states
   never share an address and the count for it is not an effect of address reuse; record it
   under a key of its own.
 
+### Items added at the target stage
+
+Items marked "(review)" answer a point of the baseline's review that its probes did not tell
+apart; each names the value that separates the open answers.
+
+- N5. (A-N3) Which comparison the center applies to names. Register a block for a name made from
+  the literal `"probe…N5.ab"`; post with a name whose string is built at run time with the same
+  code units (`"probe…N5.a" + "b"`, and `String(decoding:as:)` of its UTF-8 bytes), so that it
+  is not the same string object; and with an `NSString` bridged to `String`. Record one count
+  per post: 1 for all means the strings are compared by content code unit by code unit (N3's 0
+  then comes from the differing code units); 0 for the built ones means a comparison of the
+  string objects' identity.
+- N6. (review; A-N4) The empty name against "no name": a block registered with `name: nil` and a
+  block registered for `Name("")`, one post of `Name("")` and one of another name. Record the
+  count of each block per post. The `nil` block's count for the empty post (1 or 0) tells
+  whether the empty name is posted as a name; the `Name("")` block's count for the other post
+  (0 or 1) whether registering the empty name means "any name".
+- P15. (review; A-P11) Two new centers `c1`, `c2`, both without registrations: `c1 == c2`,
+  `c1.isEqual(c2)`, `c1.hash == c2.hash`, and after registering one block on each for the same
+  name, `c1 == c2` again. `true` for an empty pair means equality is not identity; `false` for
+  all means identity (the answer A-P11 cannot separate, since the default center and a new one
+  differ in their registrations).
+- P16. (review; A-P7) Senders that are `Int` and `String` values of several sizes, each in its
+  own probe key. For `Int` 255, 2^24, 2^40, 2^56, −1, `Int.min + 1`, and for ASCII strings of
+  lengths 1, 7, 8, 11, 12, 15, 16 and a 2-character non-ASCII string: hold `h = v as AnyObject`
+  for the whole probe, register with `object: h`, post with `h`, with the constant `v`, and
+  with an equal value built at run time (arithmetic, or concatenation). Record the three counts
+  per value. A count of 1 for the built value means the conversion of equal values yields the
+  identical object at that size; 0 means a new object. The held conversion stays alive, so no
+  match comes from a reused address.
+- V12. (review; A-V8) Whether the object and the values of `userInfo` enter the hash: 16
+  notifications of one name that differ only in the object (16 `NSObject`s held for the whole
+  probe); 16 that differ only in the value of the key `"k"` (`Int` 0 to 15); and, as the
+  control, 16 that differ only in the name. Record the count of distinct `hashValue`s of each
+  group. 1 means the field does not enter the hash; a count near 16 means it does.
+- B10. (review; A-B6) What the description of an `NSNotification` holds besides the name: made
+  with the name `"probeNameZ9"`, the object `"probeObjectW5" as NSString`, and `userInfo`
+  `["probeKeyQ7": "probeValueV3"]`. Record whether `description` contains each of the four
+  strings, and `description == debugDescription`. The object's and the value's `Bool`s tell
+  "lists the fields" from "lists the name and the dictionary's keys only".
+- B11. (review; A-B9) `post(_:)` of a bridged `NSNotification` in two probes: one records only
+  the count of the block for its name (1) and of a block for another name (0); the other
+  records only the fields received (name, `object ===`, the `userInfo` value).
+- R11. (A-R3) A token of center `other` handed to `center.removeObserver(_:)`: post to `other`
+  afterwards and record the count of its block (0: the token ends its registration whichever
+  center is called; 1: only its own center removes it).
+- L3. (review; A-L1) Whether a registration keeps its center alive. In three probes, a center
+  made inside `autoreleasepool`: without any registration; with one registration removed
+  before the pool ends; with one registration whose token is discarded. Record the weak
+  reference to the center (`nil` or not) after the pool drained, and in the third the weak
+  reference to an object the block captures. `true`, `true`, `false` means the registration
+  keeps the center; `false` for all means a center made so is never released.
+- L4. A capture whose release runs code against the center: the block captures an object of a
+  probe class whose `deinit` posts name B on the same center; a block for B counts. Remove the
+  registration (the only owner of the captured object). Record that `removeObserver` returned,
+  the count of the block for B (1: the nested post ran, 0: not), and a post of A afterwards (0).
+  May not return; alone in its probe.
+
+#### S: the selector-based registration (D17, D18)
+
+The observer is an instance of a final class of the probe that derives from `NSObject` and has
+`@objc` methods taking a `Notification`; it is held in a constant for the whole probe unless the
+item releases it.
+
+- S1. One observer, `addObserver(o, selector: #selector(Observer.received(_:)), name: A,
+  object: nil)`, then `post(name: A, object: s, userInfo: ["k": 1])`: the count, the received
+  name, `object === s`, the value of `"k"`; and the log `before`, `method`, `after` around the
+  post (synchrony, D10).
+- S2. The four kinds of P4 as four observers, and the six posts of P4: one log per observer.
+- S3. Order between kinds: block 1, observer 1, block 2, observer 2 registered in that order for
+  A; one post; the log. Registration order overall, or blocks and selectors grouped.
+- S4. One observer registered twice with the same selector, name, and object: the count for one
+  post (1 or 2, D15); then `removeObserver(o, name: A, object: nil)` once and the count of a
+  post (0 or 1: one call removes all matching entries, or one).
+- S5. One observer registered with two selectors for A: the count of each method for one post,
+  and the log of their order.
+- S6. (A-R4) `removeObserver(o, name:object:)` on an observer registered with (A, o1), one
+  observer per case, the seven pairs of R4; post (A, o1) and record the count. D16 predicts 0
+  for the first four and 1 for (B, o1), (A, o2), (B, `nil`); A-R4 shows the block's token
+  ignores the pair, and this item tells whether an observer object does too.
+- S7. (D16) The same on an observer registered with (`nil`, `nil`), removed with (A, `nil`): post
+  A and B and record both counts (1, 1: kept; 0, 1: narrowed; 0, 0: removed whole).
+- S8. `removeObserver(o)` on an observer registered for three names and one object: the counts
+  of three posts (0, 0, 0), and that a block on the same center is still called.
+- S9. (D18) An observer held only inside a scope and never removed; after the scope a weak
+  reference to it and a post of its name: record the weak reference (`nil`: the center does not
+  keep the observer) and that `post` returned. May end the process; alone in its probe.
+- S10. An observer whose `deinit` calls `center.removeObserver(self)`, released while still
+  registered, then a post of its name: record that the post returned and a count of 0. May not
+  return; alone in its probe.
+- S11. During a delivery: two observers for A, each of whose methods removes the other
+  (`removeObserver(_:)`); one post, then a second. Record the number of methods called by each
+  post (as M2).
+- S12. A method that posts B, observed by a block: the log `A-begin`, `B`, `A-end` (as M4).
+
+#### Q: more queues
+
+- Q5. (A-Q2) Whether the post waits for a queue that runs several operations: `OperationQueue()`
+  with the default `maxConcurrentOperationCount`, two blocks for A on it. Record under the lock
+  whether both had run when `post` returned, then wait and record both counts.
+- Q6. Order with a queue: on a serial queue of the probe's own, three blocks registered in turn
+  for A (`nil` queue, the queue, `nil` queue) append tags under the lock; one post, wait; record
+  the log (registration order means each queued block is waited for before the next).
+- Q7. A post made from an operation of the probe's queue (`addOperation`, then
+  `waitUntilAllOperationsAreFinished()`) to a block without a queue: record whether the block
+  ran on the operation's thread (`Thread.current ===` the thread the operation records).
+- Q8. A block with the probe's queue that removes its own token: three posts, waiting after
+  each; the counts (1, 1, 1 as M1).
+
+#### C: archiving an NSNotification (X5 of the baseline)
+
+Each item is alone in its probe and may end the process: [NS] lists `NSCoding` but not
+`NSSecureCoding`, and no page says whether a keyed archiver is accepted. The coders' calls are
+those of `Foundation/NSCoding`.
+
+- C1. `NSKeyedArchiver.archivedData(withRootObject: ns, requiringSecureCoding: false)` of a
+  notification with name A, the object `"probeObject" as NSString`, and `userInfo` `["k":
+  "v"]`: whether it threw (and the `NSError` domain and code if so); if not, unarchive with an
+  `NSKeyedUnarchiver(forReadingFrom:)` whose `requiresSecureCoding` is `false` and
+  `decodeObject(forKey: NSKeyedArchiveRootObjectKey)`, and record whether the result is an
+  `NSNotification`, its name's raw value, its object cast to `String`, its `userInfo` count and
+  value, `isEqual` to the original, and `===` to the original.
+- C2. The same with `requiringSecureCoding: true`: whether it throws, and the domain and code.
+- C3. C1 with `object: nil` and no `userInfo`: whether the decoded object and `userInfo` are
+  `nil`.
+- C4. C1 with an object that does not adopt `NSCoding` (an instance of a Swift class of the
+  probe that derives from `NSObject`): whether archiving throws, and the domain and code.
+
 ## Boundaries and interactions of each symbol
 
 Where the three kinds of case of §7.6 step 4 lie for each symbol; the item names are those
@@ -670,12 +1027,12 @@ above.
 
 | Symbols | Normal | Boundary | Interaction |
 |---|---|---|---|
-| `NotificationCenter` (the class, `NSObject.init()`) | K1, P1 | P5, L1 | P10, P11 |
+| `NotificationCenter` (the class, `NSObject.init()`) | K1, P1 | P5, L1, L3 | P10, P11, P15 |
 | `NotificationCenter.default` | D1, P11 | P11 (read twice) | P10, K1 |
 | `addObserver(forName:object:queue:using:)` | D4, P1, P4 | P4 (`nil`, `nil`), N4, O3, O5, P7 | O1, O2, M3, Q1 to Q3, R8, R9 |
-| `addObserver(_:selector:name:object:)` | D17 | none probed (X1) | none probed (X1) |
-| `removeObserver(_:)` | D16, R1 | R2, R3, R7 | M1, M2, M7, M8, O4, Q4 |
-| `removeObserver(_:name:object:)` | D16, R4 | R4 (`nil`, `nil`), R5, R6 | K7, R10 |
+| `addObserver(_:selector:name:object:)` | D17, S1, S2 | S4, S5, S9, S10 | S3, S6 to S8, S11, S12 |
+| `removeObserver(_:)` | D16, R1, S8 | R2, R3, R7, R11 | M1, M2, M7, M8, O4, Q4, Q8, L4, S10 |
+| `removeObserver(_:name:object:)` | D16, R4, S6 | R4 (`nil`, `nil`), R5, R6, S7 | K7, R10, S4 |
 | `post(_:)` | D9, P3 | P13 (changed, posted twice) | B3, B9, P12 |
 | `post(name:object:userInfo:)` | D9, P1 | P3 (`nil`, `[:]`), P5, P9 | P4, M4 to M6, Q2 |
 | `post(name:object:)` | D9, K2 | P3 (`nil` object) | P4, P8, M4 |
@@ -691,9 +1048,9 @@ above.
 | `Notification.Name` (alias) | K4 | none (an alias) | K6 |
 | `NSNotification`, `init(name:object:userInfo:)`, `init(name:object:)` | D26, K3, B8 | B8 (`nil`, `[:]`) | B2, B9 |
 | `NSNotification.name`, `object`, `userInfo` | B1, B8 | B8 (Swift values) | B2, B3 |
-| `NSNotification.init(coder:)`, conformance `NSCoding` | the declaration builds | none | none (X5) |
+| `NSNotification.init(coder:)`, `encode(with:)`, conformance `NSCoding` | C1 | C2, C3 | C4 |
 | conformances `Equatable`, `Hashable`, `NSObjectProtocol` of `NSNotification` | B4 | B4 (itself, `nil` against `[:]`) | B5, B7, V6 |
-| conformance `NSCopying` of `NSNotification` | B6 | none | B6 (`isEqual` of the copy) |
+| conformance `NSCopying` of `NSNotification`, `copy(with:)` | B6 | none | B6 (`isEqual` of the copy) |
 | conformances `CustomStringConvertible`, `CustomDebugStringConvertible`, `CVarArg` of `NSNotification` | B6 | none | none (X6, X7) |
 | `NSNotification.Name`, `init(_:)`, `init(rawValue:)`, `rawValue` | D31, N1, N2 | N1 (empty, long), N3, N4 | K4, K6, P4 |
 | conformances `Equatable`, `Hashable`, `RawRepresentable`, `Sendable`, `SendableMetatype` of the name | N2 | N3 | N2 (set), K6 |
@@ -703,15 +1060,10 @@ above.
 Each case is left unobserved on purpose; the inputs that would settle it are named
 (`nashi-implementer.md` R62).
 
-- X1. Everything `addObserver(_:selector:name:object:)` does (D17, D18): BACKLOG.md leaves it
-  for the stage in which Foundation has its target, since a probe needs an `@objc` method and
-  `#selector`, which the toolchain's Foundation on Linux cannot build. It would be settled by a
-  class of the probe that derives from `NSObject` with an `@objc` method taking a
-  `Notification`, registered with each of the four kinds of P4; by the items P1 to P6, O1 to
-  O4, R1 to R7, and M1 to M8 repeated with it; by the order between selector and block
-  registrations for one post; by the observer registered twice with two selectors (D15); and,
-  for D18, by an observer released without removal followed by a post (no call, no crash) and
-  a weak reference showing the center did not keep it.
+- X1. The selector-based registration beyond group S: an observer released on one thread while
+  a post on another is about to call it (D18's cleanup racing a delivery). It would be settled
+  by many repetitions of a release on a secondary thread during posts on the probe's thread,
+  recording only that every post returned; probes may not depend on timing.
 - X2. More than one thread: posts from two threads at once, a registration or removal on one
   thread during a delivery on another, and the concurrency D6 allows between blocks on a queue
   that runs several operations at a time. It would be settled by a queue with
@@ -726,8 +1078,12 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   be settled by a subclass that overrides the three properties, posted through `post(_:)`
   after `as Notification`, recording what the block receives and whether the extra state
   survives the bridge.
-- X5. Archiving an `NSNotification` (`init(coder:)`, `NSCoding`): `Foundation/NSCoding`, with a
-  keyed archiver and a round trip of a notification with and without `userInfo`.
+- X5. Archiving with a non-keyed coder (`NSArchiver` is not in iOS) or with a coder subclass of
+  the probe: no public coder other than the keyed ones exists on iOS; group C covers those.
+- X14. A post made from an operation of a serial queue to a block registered with that same
+  queue: if the post waits for the queue (A-Q2), it may wait for itself. It would be settled by
+  a probe whose operation records before and after the post, run under the oracle's timeout,
+  recording whether the second record exists; a hang records nothing, so the item is left out.
 - X6. `description` and `debugDescription` of a center, and the whole text of the description
   of an `NSNotification`: they hold addresses. They would be settled by a comparison after the
   addresses are replaced by a fixed text.
@@ -752,8 +1108,9 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Probes
 
-189 probes: 151 public and 38 holdout (20.1%). The oracle ran the first 181; the eight added
-after the review and the probes changed then wait for its next run.
+189 probes of the baseline: 151 public and 38 holdout (20.1%), all with goldens (summarized under
+"Oracle answers"). The target stage adds a public probe for each of N5, N6, P15, P16 (one per
+size), V12, B10, B11 (two), R11, L3 (three), L4, S1 to S12, Q5 to Q8, and C1 to C4.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   entry of the area, 59 in all, named `compile_class_<type>`, `compile_struct_<type>`,
@@ -806,6 +1163,12 @@ after the review and the probes changed then wait for its next run.
   was checked against the public probe of its item: it observes the same behavior with other
   inputs and records nothing that no public probe records (R60). No compile probe is in the
   holdout.
-- Nothing is written under `Sources/` (R61). Whether a probe builds on Linux against the
-  toolchain's Foundation was not checked and did not shape any probe; the oracle's build decides
-  the names and types.
+- The holdout of the target stage (review: it had no probe of the queue, lifetime, order and
+  change-during-delivery items) repeats with other names, counts, and orders of registration:
+  O1 (seven blocks), O2 (another order of the four kinds), O4 (removing the first and the last),
+  M2, M3, M6 and M8 (three to six blocks), Q2 and Q3 (other counts of blocks on the queue), Q6,
+  L2 (another sender class), L3 (the first case), S2, S6, S11, and C1 (other fields); and P7 and
+  P16 for `Int` and `String` senders of other sizes than the public ones (review: they were
+  probed with small values only).
+- The probes run against Nashi's Foundation on the target; a probe that does not build there is
+  a failure of the implementation, not a reason to change the probe.
