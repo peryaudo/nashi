@@ -65,7 +65,7 @@ private enum RequestArchiveFlag {
 
 private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArchiver) {
     let hasHTTPProperties = state.explicitHTTPMethod != nil || state.allHTTPHeaderFields != nil ||
-        state.httpBody != nil || state.hasExplicitBodyStream || state.explicitPipelining != nil
+        state.httpBody != nil || state.hasExplicitHTTPBody || state.explicitPipelining != nil
     var numbers: [Int64: NSNumber] = [:]
     func number(_ value: Int64) -> NSNumber {
         if let existing = numbers[value] { return existing }

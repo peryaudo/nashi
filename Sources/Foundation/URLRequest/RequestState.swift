@@ -29,7 +29,7 @@ internal struct RequestState: Sendable {
     var httpBody: Data? = nil
     // Request copies retain the stream reference. Request state never operates it.
     nonisolated(unsafe) private(set) var httpBodyStream: InputStream? = nil
-    private(set) var hasExplicitBodyStream = false
+    private(set) var hasExplicitHTTPBody = false
     var httpShouldHandleCookies: Bool = true
     private(set) var explicitPipelining: Bool?
     var httpShouldUsePipelining: Bool {
@@ -73,13 +73,14 @@ internal struct RequestState: Sendable {
     }
 
     mutating func setBody(_ data: Data?) {
+        hasExplicitHTTPBody = true
         httpBody = data
         httpBodyStream = nil
         if data != nil && allHTTPHeaderFields == nil { allHTTPHeaderFields = [:] }
     }
 
     mutating func setBodyStream(_ stream: InputStream?) {
-        hasExplicitBodyStream = true
+        hasExplicitHTTPBody = true
         httpBodyStream = stream
         httpBody = nil
     }

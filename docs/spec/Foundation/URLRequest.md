@@ -319,12 +319,11 @@ The overlay's storage and forwarding details are historical implementation detai
   (`coding_archive_fields_body_stream_nil_fresh`,
   `coding_archive_fields_body_stream_nil_after_set`). The untouched request
   has no HTTP section (`coding_archive_fields_default`).
-  Whether an HTTP section remains after `httpBody` is set to nil is open until
-  the oracle answers `coding_archive_fields_body_nil_after_stream`. It is to be
-  compared with `coding_archive_fields_body_nil_fresh` (the data setter alone) and
-  `coding_archive_fields_body_nil_after_data` (assigned data, then nil). The
-  target currently retains the section after an explicit stream assignment and
-  adds none for a nil data body alone.
+  Assigning nil to `httpBody` also produces that HTTP section and null body
+  slot in both modes, whether the request is fresh or previously held data
+  or a stream (`coding_archive_fields_body_nil_fresh`,
+  `coding_archive_fields_body_nil_after_data`,
+  `coding_archive_fields_body_nil_after_stream`).
 
 ## Not probed
 
