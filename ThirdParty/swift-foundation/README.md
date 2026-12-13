@@ -533,7 +533,7 @@ Files changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`,
 Expose the process agent as an NSObject and report the pinned iOS runtime identity.
 Use the original argument vector and its executable name, report online processor
 counts and raw monotonic uptime, and generate a fresh UUID with a decimal PID and
-process-local counter. See the oracle results in `docs/spec/Foundation/ProcessInfo.md`.
+a monotonic clock suffix. See the oracle results in `docs/spec/Foundation/ProcessInfo.md`.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`,
 `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
@@ -562,9 +562,9 @@ Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`.
 
 ### `process-info-unique-string-elapsed-time`
 
-Convert raw monotonic uptime to the pinned simulator's 24 MHz timebase, as
-measured by the public suffix tick-rate probe. The UUID supplies uniqueness
-independently of the clock reading.
+Convert raw monotonic uptime using a nominal 24 MHz rate. The pinned simulator's
+public suffix tick-rate golden classifies all three samples within 2% of that
+rate. The UUID supplies uniqueness independently of the clock reading.
 
 Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.
 

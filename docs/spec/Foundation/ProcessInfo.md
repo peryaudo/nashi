@@ -241,7 +241,8 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   `g5_suffix_counter_or_clock`. The three rates measured by `g5_suffix_tick_rate`
   all classified within 2% of 24 MHz over driven intervals of 0.1, 0.2, and
   0.3 s. Apple's OSS reads `mach_absolute_time()`. Nashi converts raw monotonic
-  uptime to the 24 MHz timebase observed on the pinned simulator.
+  uptime using the nominal 24 MHz rate supported by the pinned simulator's
+  classification. The probe leaves the exact tick duration and rounding unmeasured.
 - G6. The PID field matched the decimal process identifier, had no leading zero,
   and was at least as wide as the decimal identifier (`g6_pid_field_width`).
   The field had zero extra digits over the decimal PID. The short-PID check also
@@ -365,10 +366,16 @@ dynamic casts in `compile_ThermalState_case_iterable`, `_comparable` and
 `conformance/TARGET_AREAS.txt` lists `Foundation/ProcessInfo`. `make conform FILTER=Foundation/ProcessInfo`
 exited with status 0 and reported `Foundation/ProcessInfo: public 161/161 PASS`
 on the Nashi target, before `g5_suffix_tick_rate` and the two K7 probes were added.
-The hostname whitespace probe depends on the String area's
-`StringProtocol.rangeOfCharacter(from:options:range:)`. Its check requires
-that item on the target or a probe using public entry points already present
-in the ProcessInfo tree.
+The subsequent target run exited with status 2 and reported
+`Foundation/ProcessInfo: public 162/164 PASS (2 FAIL)`.
+
+- `o4_version_description` checks the reflected type name. Matching the oracle
+  spelling while preserving both K7 results requires API inventory coverage
+  for the underlying type name and its Swift spelling.
+- `o6_hostname_stable` failed only its whitespace check. That assertion uses
+  `StringProtocol.rangeOfCharacter(from:options:range:)` from Foundation/String.
+  It can be judged with that item present or with a probe that checks the
+  hostname's characters directly.
 
 Holdout: `conformance/holdout/Foundation/ProcessInfo/` holds probes of the shared agent, the
 identifier, the environment, `globallyUniqueString`, the version boundaries, the counts, the thermal
