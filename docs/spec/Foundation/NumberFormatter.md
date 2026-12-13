@@ -1090,7 +1090,10 @@ formatted text and a parse of that text.
   applies digit and grouping overrides in order relative to that pattern.
   Repeat after copying and after an archive round trip.
 
-- No public probe records a direct Swift assignment of an unnamed style
+- Public probes `style_direct_unnamed_7_after_percent`, `..._99_...` and
+  `..._4096_...` record a direct Swift assignment of an unnamed style after
+  percent. The earlier note follows.
+- (Earlier note) No public probe recorded a direct Swift assignment of an unnamed style
   after percent. `style_init_raw_value_unknown` checks construction of 7
   and 4096. `style_unnamed_after_percent` sets 99 through key-value coding.
   To isolate the Swift setter, start with a fresh en_US formatter for each
@@ -1151,7 +1154,10 @@ The discarded `combo_negativeFormat_percent_parse` crashed without a
 golden. It set a negative pattern in en_US percent style, formatted a
 negative fraction and requested two parses with different signs. The
 discard record does not identify which operation failed. Separate
-formatting and parsing probes would isolate the cause.
+formatting and parsing probes isolate the cause:
+`negativeFormat_percent_format_only`, `negativeFormat_percent_positive_only`,
+`negativeFormat_percent_parse_positive_only` and
+`negativeFormat_percent_parse_negative_only`, one operation each.
 
 Request 001797112611925-c9def8c5 timed out after ten seconds on each of the following
 original probes (en_US decimal). No step returned a recorded value.
