@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Selector spelling, collection operators and constants (docs/spec/Foundation/KVC.md).
 
-@_spi(Reflection) import Swift
 import ObjectiveC
 @_spi(SwiftCorelibsFoundation) import FoundationEssentials
 internal import NashiRuntime
@@ -13,17 +12,6 @@ internal func keySelector(_ key: NSString, _ prefix: UnsafePointer<CChar>, _ cap
     let name = key as String
     let stem = capitalize ? name.prefix(1).uppercased() + name.dropFirst() : name
     return Selector(String(cString: prefix) + stem + String(cString: suffix))
-}
-
-@_cdecl("_NashiKeyIsStoredBool")
-internal func keyIsStoredBool(_ object: NSObject, _ offset: Int) -> Bool {
-    var isBool = false
-    _ = _forEachField(of: type(of: object), options: [.classType, .ignoreUnknown]) { _, fieldOffset, type, _ in
-        guard fieldOffset == offset else { return true }
-        isBool = type == Bool.self
-        return false
-    }
-    return isBool
 }
 
 // T4. NSString's conversions are Swift members here.

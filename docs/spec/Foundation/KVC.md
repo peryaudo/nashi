@@ -328,25 +328,15 @@ Probe names below are relative to `Foundation/KVC`.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 
-  The Nashi compiler patch encodes native Swift Bool properties and their
-  Objective-C accessors as `B`. KVC uses that type on the selected setter to
-  choose `boolValue` before making the call. An Int8 setter uses `c` and
-  `charValue`. For a `c` setter from an older compiler, KVC can recover Bool
-  for a stored Swift property from its backing field. Computed properties need
-  a target compiler built with patch 0024, including when the setter is inherited.
-  With the compiler built through patch 0023, the target judge reported
-  168 of 174 passing, five failures and one trap. A direct encoding check
-  with that compiler emitted `c` for both native Swift Bool and Int8.
-  The five failures returned false where the Boolean number probes above
-  recorded true. `s3_bool_computed` trapped on the NSString assignment.
-  The repeated area run reported the same result. `toolchain/build --status`
-  reported a successful build, but the compiler named in
-  `.build/nashi-target/flags.json` still emitted `c` for both setters in a
-  direct encoding check. To verify patch 0024, the item flow needs a kept
-  compiler whose `nashi-built.json` records that patch. Rebuild the target
-  and ProbeKit with that compiler, confirm that the setter encodings are `B`
-  for Swift Bool and `c` for Swift Int8, then run
-  `make conform FILTER=Foundation/KVC`.
+  Patch 0024 is intended to emit `B` for native Swift Bool properties and
+  their Objective-C accessors. KVC selects `boolValue` from the selected
+  setter's `B` encoding. An Int8 setter uses `c` and `charValue`.
+  The toolchain test in `toolchain/tests/test_stdlib.py` checks the property
+  attributes and both accessor encodings for Bool and Int8 on the target.
+  A direct check with the kept compiler built through patch 0023 emitted
+  `c` for both types. The test runner requires a kept compiler built with
+  patch 0024. The item flow must rebuild the target and ProbeKit with it
+  before judging the public probes.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".

@@ -471,6 +471,37 @@ class Programs(Case):
         self.assertRegex(out, r"\AFAILED \(main\.swift:[0-9]+\): Objective-C calls the @objc method\nchecks: %d\n\Z" % CHECKS)
 
 
+class PropertyEncodings(Case):
+    def test_swift_bool_and_int8_have_distinct_objective_c_property_and_accessor_encodings(self):
+        self.checked([self.swiftc, "-target", self.triple, "-emit-module", "-module-name", "ObjectiveC",
+                      "-o", os.path.join(self.work, "ObjectiveC.swiftmodule"),
+                      os.path.join(SOURCES, "ObjCBoolBridge.swift")])
+        ir_path = os.path.join(self.work, "ScalarProperties.ll")
+        self.checked([self.swiftc, "-target", self.triple, *OBJC_FLAGS, "-I", self.work, "-emit-ir",
+                      "-o", ir_path, os.path.join(SOURCES, "ScalarProperties.swift")])
+        with open(ir_path) as f:
+            ir = f.read()
+
+        # Resolve the strings referenced by each metadata entry. Encodings elsewhere in the
+        # IR, such as those in the ivar list, do not tell the runtime the accessor types.
+        symbol = r'(@"[^"]+"|@[-.\w]+)'
+        strings = dict(re.findall(r'^' + symbol + r' = [^\n]*? c"([^"]*)\\00"', ir, re.M))
+
+        def entries(table, has_implementation):
+            (line,) = re.findall(r"^@_" + table + r"_STScalarProperties = (.*)$", ir, re.M)
+            implementation = r", ptr " + symbol if has_implementation else ""
+            records = re.findall(r"\{ ptr " + symbol + r", ptr " + symbol + implementation + r" \}", line)
+            return [(strings[record[0]], strings[record[1]]) for record in records]
+
+        self.assertCountEqual(entries("PROPERTIES", False), [
+            ("flag", "TB,N,Vflag"), ("byte", "Tc,N,Vbyte"),
+        ])
+        self.assertCountEqual(entries("INSTANCE_METHODS", True), [
+            ("flag", "B16@0:8"), ("setFlag:", "v20@0:8B16"),
+            ("byte", "c16@0:8"), ("setByte:", "v20@0:8c16"),
+        ])
+
+
 class Driver(Case):
     def conditions(self, triple):
         out, err = self.checked([self.swiftc, "-typecheck", "-parse-stdlib", "-target", triple, test_target.CONDITIONS])

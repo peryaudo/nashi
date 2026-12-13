@@ -11,7 +11,6 @@
 #include <string.h>
 
 extern SEL _NashiKeySelector(NSString *, const char *, _Bool, const char *);
-extern _Bool _NashiKeyIsStoredBool(id, ptrdiff_t);
 extern id _NashiKeyNumber(NSString *, unsigned char);
 extern id _NashiKeyOperator(id, NSString *, NSString *);
 extern id _NashiRelationship(id, NSString *);
@@ -136,25 +135,6 @@ static id readValue(id object, Method method, Ivar ivar, const char *type) {
     NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
 }
 
-// Swift Bool and Int8 can both have encoding 'c'. Check the Swift type
-// of the backing field identified by the Objective-C property metadata.
-static _Bool storedBool(id object, NSString *key, Method method, Ivar ivar) {
-    Class cls = object_getClass(object);
-    if (method) {
-        objc_property_t property = class_getProperty(cls, sel_getName(_NashiKeySelector(key, "", NO, "")));
-        if (!property) return 0;
-        char *setter = property_copyAttributeValue(property, "S");
-        SEL expected = setter ? sel_registerName(setter) : _NashiKeySelector(key, "set", YES, ":");
-        free(setter);
-        if (!sel_isEqual(expected, method_getName(method))) return 0;
-        char *storage = property_copyAttributeValue(property, "V");
-        if (!storage) return 0;
-        ivar = class_getInstanceVariable(cls, storage);
-        free(storage);
-    }
-    return ivar && _NashiKeyIsStoredBool(object, ivar_getOffset(ivar));
-}
-
 static void writeValue(id object, NSString *key, id value, Method method, Ivar ivar, const char *type) {
     if (*type == '@' || *type == '#') {
         if (ivar && *type == '@') _NashiSetKeyObjectIvar(object, ivar, value);
@@ -166,18 +146,16 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
         [object setNilValueForKey:key];
         return;
     }
-    _Bool charBool = *type == 'c' && storedBool(object, key, method, ivar);
     if ([value isKindOfClass:[NSString class]]) {
         // S3, T4. NSString does not implement these scalar conversion selectors.
-        if (!charBool && strchr("cCsSIQ", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
-        value = _NashiKeyNumber(value, charBool ? 'B' : *type);
+        if (strchr("cCsSIQ", *type)) NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");
+        value = _NashiKeyNumber(value, *type);
     }
 #define WRITE(T, v) do { \
     if (ivar) *(T *)address(object, ivar) = (v); \
     else ((void (*)(id, SEL, T))method_getImplementation(method))(object, method_getName(method), (v)); \
     return; \
 } while (0)
-    if (charBool) WRITE(signed char, [(NSNumber *)value boolValue]);
 #define UNBOX(code, T, name, getter) case code: WRITE(T, [(NSNumber *)value getter]);
     switch (*type) {
         SCALARS(UNBOX)
