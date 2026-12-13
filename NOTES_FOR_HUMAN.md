@@ -19,6 +19,8 @@ Reports for the human. No reply is awaited. Only what is still live is kept; his
 
 ## Open observations
 
+- **`harness/long-run-codex` is stuck.** With the Codex sandbox off, separate tool calls printed `start=ok` and then `state=exited` with `exit=killed` after trials with `setsid`, a subreaper, and a PTY. The systemd user-scope trial could not reach the user manager, and automatic approval review rejected the unrestricted launch experiments. With the sandbox on, start and wait each exited 1 in bubblewrap with “app-server socket directory must be a user-owned directory with mode 0700”. Explicit workspace-write and network settings, a private `XDG_RUNTIME_DIR`, and disabling daemon autostart reproduced the error. Legacy Landlock exited 101 because socket isolation requires bubblewrap. The hook rejected a sandbox-on retry. The item still requires a real cross-call pass under both settings before landing.
+
 - **Objective-C block literal storage still needs simulator observations.** The public N9 probes confirm that `__NSStackBlock__` and `__NSGlobalBlock__` are registered directly under `NSBlock`. The remaining coverage gap is the dynamic class and chain of an uncopied capturing Objective-C literal and a file-scope Objective-C literal. See [the probe requirements](docs/spec/Foundation/BlockClasses.md#dynamic-classes-of-objective-c-literals).
 
 - **CGFloat reflection needs CoreGraphics.** The target judge reports 207/209 public probes passing for `Foundation/CGFloat`. The remaining probes expect the type to belong to `CoreGraphics` in both direct and generic reflection. ADR-0131 assigns that module to M5. It needs a public API catalog from the spec author before the implementer can move the declaration and re-export it from Foundation.
