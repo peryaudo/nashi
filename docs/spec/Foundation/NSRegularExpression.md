@@ -559,16 +559,20 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   The native Float reads as `0.1` in the localized text and as `0.10000000149011612`
   in user info (`e6_native_value_float`).
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
-  `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
+  `NSPattern` as a reference to a string (`c4_archive_xml`). The result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
   as scalar integers, and `NSRangeArray` as a mutable array of boxed ranges in match and
   capture order. Each `NSValue` box has scalar `NS.special` equal to 4 and object
-  references under `NS.rangeval.length` and `NS.rangeval.location`. References for equal small integers
-  are reused within and across results in one archive. References for `NSNotFound`
+  references under `NS.rangeval.length` and `NS.rangeval.location`. References for
+  equal small integers are reused within and across results in one archive. References for `NSNotFound`
   and `1 << 56` are distinct for each occurrence (`r6_result_archive_xml_two_absent`,
   `r6_result_archive_xml_two_results`, `r6_result_archive_xml_large_equal`). An absent capture is boxed
   with location `NSNotFound` and length zero
-  (`r6_result_archive_xml_absent`, `r6_result_archive_xml_present`).
+  (`r6_result_archive_xml_absent`, `r6_result_archive_xml_present`). The archives name
+  `NSSimpleRegularExpressionCheckingResult` for results of one to three ranges.
+  The four-range result names `NSExtendedRegularExpressionCheckingResult`
+  (`r6_result_archive_xml_present`, `r6_result_archive_xml_two_results`,
+  `r6_result_archive_xml_absent`, `r6_result_archive_xml_two_absent`).
 - K1. A bare expression has zero option bits and finds zero matches on `"abc"`.
   The first-match probe records the absent range (`k1_no_argument_regex_options`,
   `k1_no_argument_regex_count`, `k1_no_argument_regex_first`). A bare result reports one
@@ -601,3 +605,7 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   limits reuse to values representable as signed 32-bit integers. Archive repeated
   range components just below, at, and above integer storage boundaries to determine
   the oracle rule.
+
+- The result class recorded for more than four ranges is unspecified. Nashi uses
+  the extended class for larger range lists. Archive a sequence of matches with
+  four or more capture groups to check for another class boundary.

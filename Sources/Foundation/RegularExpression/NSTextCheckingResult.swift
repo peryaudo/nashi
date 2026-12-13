@@ -118,10 +118,7 @@ extension NSTextCheckingResult {
 extension NSTextCheckingResult: @unchecked Sendable {}
 
 @objc(NSRegularExpressionCheckingResult)
-private class RegexCheckingResult: NSTextCheckingResult {}
-
-@objc(NSSimpleRegularExpressionCheckingResult)
-private final class SimpleRegexResult: RegexCheckingResult {
+private class RegexCheckingResult: NSTextCheckingResult {
     override var description: String {
         let identity = describe(self) as String
         let matchRange = range
@@ -129,8 +126,18 @@ private final class SimpleRegexResult: RegexCheckingResult {
     }
 }
 
+@objc(NSSimpleRegularExpressionCheckingResult)
+private final class SimpleRegexResult: RegexCheckingResult {}
+
+@objc(NSExtendedRegularExpressionCheckingResult)
+private final class ExtendedRegexResult: RegexCheckingResult {}
+
 internal func regexResult(_ ranges: [NSRange], _ expression: NSRegularExpression) -> NSTextCheckingResult {
-    SimpleRegexResult(ranges: ranges, expression: expression)
+    // NSRegularExpression.md R6. The first extended result observed has four ranges.
+    if ranges.count <= 3 {
+        return SimpleRegexResult(ranges: ranges, expression: expression)
+    }
+    return ExtendedRegexResult(ranges: ranges, expression: expression)
 }
 
 extension NSTextCheckingResult {
