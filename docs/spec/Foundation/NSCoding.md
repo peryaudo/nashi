@@ -46,7 +46,9 @@ probes described under Target dependencies.
 
 At `e786da02e`, the harness reported `state=exited` and `exit=killed` for
 both `make conform FILTER=Foundation/NSCoding` and `make build`. The
-conformance attempt produced no probe count.
+conformance attempt produced no probe count. A fresh conformance run at
+`dc4affda7` also exited with `exit=killed` after printing the `tools/conform`
+invocation, before reporting a probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
