@@ -644,7 +644,8 @@ Conformances
   a subclass inheriting the copy implementation. `nsmeasurement_copy_zone` records that
   `copy(with: nil)` returns the measurement itself.
 - `unit_secure_subclass_read` reports `NSCocoaErrorDomain` 4866 during secure archive creation
-  for the private Swift subclass. No read is reached. `unit_supports_secure_coding` separately
+  for a subclass that is private and has no override of `supportsSecureCoding` (which of the two
+  is refused: U5 below). No read is reached. `unit_supports_secure_coding` separately
   records that a user subclass inherits a true `supportsSecureCoding`.
 - The repaired `unit_secure_named_subclass_read`, `unit_secure_named_subclass_superclass`,
   `unit_secure_named_dimension_read` and `unit_secure_named_dimension_superclass` all archive
@@ -746,6 +747,13 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   the subclass allowed (`unit_secure_named_dimension_read`) and with only `UnitLength` allowed
   (`unit_secure_named_dimension_superclass`), `UnitConverterLinear` allowed in both. The four
   subclasses override `supportsSecureCoding` to true (see "Ended the process").
+- U5 Which condition refuses the secure archive of `unit_secure_subclass_read` (4866), whose
+  class is both private and without an override of `supportsSecureCoding`: the same
+  `archivedData(withRootObject:requiringSecureCoding: true)` and read with `[Unit.self]`, for a
+  private subclass that overrides it (`unit_secure_private_override_read`) and for an internal
+  memberless subclass that does not (`unit_secure_memberless_read`). Records: the error's domain
+  and code, or the symbol and class read. Open until both have an oracle answer; a process that
+  ends is recorded under "Ended the process".
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
