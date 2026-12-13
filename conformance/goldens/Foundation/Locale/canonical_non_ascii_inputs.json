@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/Locale/canonical_non_ascii_inputs",
+  "records": [
+    {
+      "key": "i0",
+      "kind": "value",
+      "value": ["\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i1",
+      "kind": "value",
+      "value": ["EN_us_\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i2",
+      "kind": "value",
+      "value": ["EN_us@currency=\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i3",
+      "kind": "value",
+      "value": ["iw_\\u{00E9}", "", "", "", ""]
+    },
+    {
+      "key": "i4",
+      "kind": "value",
+      "value": ["\\u{00E9}_US", "", "", "", ""]
+    },
+    {
+      "key": "i5",
+      "kind": "value",
+      "value": ["Fran\\u{00E7}ais", "", "", "", ""]
+    },
+    {
+      "key": "i6",
+      "kind": "value",
+      "value": ["\\u{65E5}\\u{672C}\\u{8A9E}", "", "", "", ""]
+    },
+    {
+      "key": "i7",
+      "kind": "value",
+      "value": ["EN_us_\\u{FF21}", "", "", "", ""]
+    },
+    {
+      "key": "i8",
+      "kind": "value",
+      "value": ["EN_us_E\\u{0301}", "", "", "", ""]
+    },
+    {
+      "key": "i9",
+      "kind": "value",
+      "value": ["EN_us_\\u{7F}", "en_US_\\u{7F}", "en-US", "en_US_\\u{7F}", "en-US"]
+    },
+    {
+      "key": "i10",
+      "kind": "value",
+      "value": ["EN_us_\\u{0080}", "", "", "", ""]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53ad12c611f62a8cde383e56fc68907155c6739933350798484a0c942a9d7283"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Locale/canonical_embedded_nul_inputs",
+  "records": [
+    {
+      "key": "i0",
+      "kind": "value",
+      "value": ["\\0", "", "", "", ""]
+    },
+    {
+      "key": "i1",
+      "kind": "value",
+      "value": ["\\0EN_us", "", "", "", ""]
+    },
+    {
+      "key": "i2",
+      "kind": "value",
+      "value": ["EN_us\\0", "en_US", "en-US", "en_US", "en-US"]
+    },
+    {
+      "key": "i3",
+      "kind": "value",
+      "value": ["EN_us\\0FR", "en_US", "en-US", "en_US", "en-US"]
+    },
+    {
+      "key": "i4",
+      "kind": "value",
+      "value": ["iw\\0_IL", "he", "he", "he", "he"]
+    },
+    {
+      "key": "i5",
+      "kind": "value",
+      "value": ["iw_IL\\0", "he_IL", "he-IL", "he_IL", "he-IL"]
+    },
+    {
+      "key": "i6",
+      "kind": "value",
+      "value": ["EN_us@currency=usd\\0x", "en_US@currency=usd", "en-US@currency=usd", "en_US@currency=usd", "en-US@currency=usd"]
+    },
+    {
+      "key": "i7",
+      "kind": "value",
+      "value": ["English\\0", "en", "en", "en", "en"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440ce0755e8d6bd27e85c34372f510904ea9cb11ba5f458447f85ed07879480d"
+}
