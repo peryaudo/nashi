@@ -510,6 +510,9 @@ Errors
   answer whether that declaration changes descent for the chosen suffix. The default
   classifier needs its own authoritative rule or a complete registry for the target, with
   the rules for looking up entries and applying app declarations.
+  `resource_values_is_package_key` records `isPackageKey` for nine sampled directory suffixes and a
+  regular file under the default oracle configuration; it adds data but no general rule.
+  The paired declaration build cannot be made from probe source, so that comparison stays open.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
