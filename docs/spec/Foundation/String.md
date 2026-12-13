@@ -1425,15 +1425,24 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `compare_locale_fold_resume_expansion_slices` records opposite results when
   the expansion and numbered operands are swapped.
 
-Not probed:
+Asked, with no answer recorded yet:
 
-- `rangeOfCharacter(from:options:range:)` with both ends split in different
-  surrogate pairs and `[.anchored, .backwards]` on a nonzero-origin slice.
-- Protocol non-lossy ASCII output bytes for ASCII controls, literal
-  backslashes and Latin-1 boundaries mixed with combining marks.
-- `String.init(bytes:encoding:)` and `String.init(data:encoding:)` with
-  non-lossy ASCII octal and Unicode escapes, malformed escapes, and lone
-  surrogate escapes.
+- Y15. `rangeOfCharacter(from:options:range:)` on a nonzero-origin slice with both bounds
+  inside different surrogate pairs: whether each pair is inside the search, for
+  `[.anchored, .backwards]` (`rangeOfCharacter_surrogate_both_ends_adjacent`,
+  `rangeOfCharacter_surrogate_both_ends_separated`) and `.anchored`
+  (`rangeOfCharacter_surrogate_both_ends_forward`).
+- Y16. Non-lossy ASCII bytes from `String`, `Substring` and generic calls with each loss
+  setting, for ASCII controls and literal backslashes (`data_non_lossy_ascii_receivers_ascii`),
+  the same beside combining marks (`data_non_lossy_ascii_receivers_controls_marks`), and
+  scalars around U+007F to U+0100 beside combining marks
+  (`data_non_lossy_ascii_receivers_latin1_marks`).
+- Y17. What `String.init(data:encoding:)` and `String.init(bytes:encoding:)` give for
+  non-lossy ASCII input with octal escapes (`init_data_non_lossy_ascii_octal`), Unicode
+  escapes (`init_data_non_lossy_ascii_unicode`), malformed escapes
+  (`init_data_non_lossy_ascii_malformed`), unescaped control and high bytes
+  (`init_data_non_lossy_ascii_raw_bytes`) and unpaired surrogate escapes
+  (`init_data_non_lossy_ascii_lone_surrogate`).
 
 Other open cases include `inverted` of a set other than `decimalDigits`; equality and hashing of
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
