@@ -32,7 +32,13 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
 
 ## Scope
 
-- In (137 `api-docs` entries, area `Foundation/FileManager`):
+- In (135 `api-docs` entries with area `Foundation/FileManager`, plus the two type entries below):
+  - the entries of the types `FileManager` and `FileManagerDelegate` themselves are the ones main
+    holds, with area `Foundation/TypeIndex` and the compile probes
+    `Foundation/TypeIndex/compile_FileManager` and `Foundation/TypeIndex/compile_FileManagerDelegate`
+    (ADR-0137 (3)); they are kept byte-for-byte as on main so that the landing merges
+    `api-docs/Foundation.json` without a conflict. This area still owns the behavior of both types,
+    and its probes `compile_type_FileManager` and `compile_type_FileManagerDelegate` stay;
   - `FileManager` with the conformances D-type lists (`CVarArg`, `CustomDebugStringConvertible`,
     `CustomStringConvertible`, `Equatable`, `Hashable`, `NSObjectProtocol`);
   - `default`, `delegate`, `currentDirectoryPath`, `changeCurrentDirectoryPath(_:)`;
