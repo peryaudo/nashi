@@ -281,6 +281,9 @@ golden of that text; each is repaired under its id.
   Both compiler branches record `compiles: true`. To confirm the signature, check the Xcode
   version used to build the probe for the oracle run. Confirming runtime behavior also requires
   an iOS 26.4 or later simulator and the deterministic generator case above.
+  Checked on 2026-12-13 for the review finding that the golden predates an SDK declaring the
+  method: `oracle/ORACLE_ENV.json` on `main` still pins Xcode 26.3 with iOS 26.2, so no oracle
+  request for this area can answer it and none is asked. `docs/known-gaps.md` lists the gap.
 
 ## Declarations
 
