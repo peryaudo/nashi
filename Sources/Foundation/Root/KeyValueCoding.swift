@@ -2,7 +2,7 @@
 // Selector spelling, collection operators and constants (docs/spec/Foundation/KVC.md).
 
 import ObjectiveC
-@_spi(SwiftCorelibsFoundation) import FoundationEssentials
+import FoundationEssentials
 internal import NashiRuntime
 
 // G1–G4, T1–T2. The argument is the original key even for an uppercase initial.
@@ -24,20 +24,6 @@ internal func keyNumber(_ value: NSString, _ type: UInt8) -> NSNumber {
     case UInt8(ascii: "i"): return NSNumber(value: value.intValue)
     default: return NSNumber(value: value.longLongValue)
     }
-}
-
-// NSNumber.md [N], KVC.md O11. Keep the decimal total alongside the double
-// representation used by NSNumber's scalar conversions and the Swift bridge.
-@objc(NSDecimalNumber)
-open class NSDecimalNumber: NSNumber, @unchecked Sendable {
-    private var total: Decimal?
-
-    internal convenience init(total: Decimal) {
-        self.init(value: total._doubleValue)
-        self.total = total
-    }
-
-    open override var decimalValue: Decimal { total ?? super.decimalValue }
 }
 
 @_silgen_name("_NashiCompareKeyValues")
@@ -66,7 +52,7 @@ private func elements(_ collection: NSObject) -> [Any] {
     if let array = collection as? NSArray { return array.map { $0 } }
     if let set = collection as? NSSet { return set.allObjects }
     if let ordered = collection as? NSOrderedSet { return ordered.array }
-    preconditionFailure("Expected a collection for a nesting operator")
+    nashiUnimplemented("NSObject.value(forKeyPath:)")
 }
 
 // O1–O7, O10–O19. Project the right path separately on each member so nil
@@ -79,7 +65,7 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
         if let set = collection as? NSSet { return NSNumber(value: set.count) }
         return NSNumber(value: (collection as! NSOrderedSet).count)
     }
-    guard let path = path as String? else { preconditionFailure("Missing operator operand") }
+    guard let path = path as String? else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
     let members = elements(collection)
     func project(_ member: Any) -> NSObject? {
         (member as! NSObject).value(forKeyPath: path) as! NSObject?
@@ -94,7 +80,7 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
             guard !members.isEmpty else { return nil }
             total /= Decimal(members.count)
         }
-        return NSDecimalNumber(total: total)
+        return NSDecimalNumber(decimal: total)
     case .minimumKeyValueOperator, .maximumKeyValueOperator:
         var best: NSObject?
         for member in members {
@@ -106,32 +92,45 @@ internal func keyOperator(_ collection: NSObject, _ key: NSString, _ path: NSStr
             best = value
         }
         return best
-    case .unionOfObjectsKeyValueOperator, .distinctUnionOfObjectsKeyValueOperator,
-         .unionOfArraysKeyValueOperator, .distinctUnionOfArraysKeyValueOperator,
+    case .unionOfObjectsKeyValueOperator, .distinctUnionOfObjectsKeyValueOperator:
+        guard collection is NSArray || (collection is NSSet && op == .distinctUnionOfObjectsKeyValueOperator) else {
+            nashiUnimplemented("NSObject.value(forKeyPath:)")
+        }
+        // O14, O23. Both object unions omit nil leaves despite O7.
+        let values = members.compactMap(project)
+        if op == .unionOfObjectsKeyValueOperator { return NSArray(array: values) }
+        let unique = NSSet(array: values)
+        if collection is NSSet { return unique }
+        return NSArray(array: unique.allObjects)
+    case .unionOfArraysKeyValueOperator, .distinctUnionOfArraysKeyValueOperator,
          .distinctUnionOfSetsKeyValueOperator:
-        let distinct = op != .unionOfObjectsKeyValueOperator && op != .unionOfArraysKeyValueOperator
-        precondition(distinct || !(collection is NSSet), "Unsupported union on a set")
-        // O14 contradicts the guide's nil-leaf rule (O7) for unionOfObjects.
-        func leaf(_ member: Any) -> NSObject {
-            guard let value = project(member) else { preconditionFailure("Missing union value") }
-            return value
+        let sets = op == .distinctUnionOfSetsKeyValueOperator
+        guard sets ? collection is NSSet : collection is NSArray else {
+            nashiUnimplemented("NSObject.value(forKeyPath:)")
         }
         var values: [Any] = []
-        if op == .unionOfObjectsKeyValueOperator {
-            values = members.compactMap(project)
-        } else if op == .distinctUnionOfObjectsKeyValueOperator {
-            values = members.map(leaf)
-        } else {
-            for member in members {
-                values.append(contentsOf: elements(member as! NSObject).map(leaf))
+        for member in members {
+            // O15 projects a key on each inner member. O23 also permits
+            // a key naming an array on each outer member.
+            if sets ? member is NSSet : member is NSArray {
+                for element in elements(member as! NSObject) {
+                    guard let value = project(element) else { nashiUnimplemented("NSObject.value(forKeyPath:)") }
+                    values.append(value)
+                }
+            } else if !sets, let array = project(member) as? NSArray {
+                values.append(contentsOf: array)
+            } else {
+                nashiUnimplemented("NSObject.value(forKeyPath:)")
             }
         }
-        if !distinct { return NSArray(array: values) }
+        if op == .unionOfArraysKeyValueOperator { return NSArray(array: values) }
         let unique = NSSet(array: values)
-        if collection is NSSet || op == .distinctUnionOfSetsKeyValueOperator { return unique }
+        if sets { return unique }
         return NSArray(array: unique.allObjects)
+    case .unionOfSetsKeyValueOperator:
+        nashiUnimplemented("NSObject.value(forKeyPath:)")
     default:
-        preconditionFailure("Unknown collection operator \(key)")
+        nashiUnimplemented("NSObject.value(forKeyPath:)")
     }
 }
 
@@ -159,7 +158,7 @@ public var NSKeyValueValidationError: Int { 1024 }
 // M0. Use the same indexed mutation search as mutableArrayValue(forKey:).
 @_silgen_name("_NashiEditRelationship")
 private func editRelationship(_ owner: NSObject, _ key: NSString, _ index: Int,
-                              _ object: AnyObject?, _ replace: Bool) -> Bool
+                              _ object: AnyObject?, _ replace: Bool, _ atEnd: Bool)
 
 private final class OrderedRelationship: NSMutableOrderedSet {
     let owner: NSObject
@@ -184,21 +183,21 @@ private final class OrderedRelationship: NSMutableOrderedSet {
     override func object(at idx: Int) -> Any { current.object(at: idx) }
     override func index(of object: Any) -> Int { current.index(of: object) }
 
-    private func edit(_ idx: Int, _ object: AnyObject?, replace: Bool = false) {
-        if editRelationship(owner, key as NSString, idx, object, replace) { return }
-        let next = NSMutableOrderedSet(orderedSet: current)
-        if let object {
-            if replace { next.replaceObject(at: idx, with: object) }
-            else { next.insert(object, at: idx) }
-        } else {
-            next.removeObject(at: idx)
-        }
-        owner.setValue(next, forKey: key)
+    override func add(_ object: Any) {
+        editRelationship(owner, key as NSString, 0, object as AnyObject, false, true)
     }
 
-    override func insert(_ object: Any, at idx: Int) { edit(idx, object as AnyObject) }
-    override func removeObject(at idx: Int) { edit(idx, nil) }
-    override func replaceObject(at idx: Int, with object: Any) { edit(idx, object as AnyObject, replace: true) }
+    override func insert(_ object: Any, at idx: Int) {
+        editRelationship(owner, key as NSString, idx, object as AnyObject, false, false)
+    }
+
+    override func removeObject(at idx: Int) {
+        editRelationship(owner, key as NSString, idx, nil, false, false)
+    }
+
+    override func replaceObject(at idx: Int, with object: Any) {
+        editRelationship(owner, key as NSString, idx, object as AnyObject, true, false)
+    }
 }
 
 extension NSObject {
