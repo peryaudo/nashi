@@ -175,7 +175,7 @@ extension String {
         }
         if let object = object as? NSObjectProtocol {
             // NSString memo H19 and H22–H24: pass the locale, including nil, to the argument itself.
-            let selector = Selector("descriptionWithLocale:")
+            let selector = #selector(NSNumber.description(withLocale:))
             if object.responds(to: selector),
                let description = object.perform(selector, with: locale.map { NSLocale(localeIdentifier: $0.identifier) })?
                    .takeUnretainedValue() as? NSString {
