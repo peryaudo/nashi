@@ -910,7 +910,9 @@ Debug text, interpolation and the string conversions agree (`t1_*` through `t5_*
 
 Oracle answers for B1–B12:
 
-- B1–B4. The paired readings agree. One value and its copies share a reference.
+- B1–B4. The paired component readings agree. The two data representations
+  compare unequal for the file path with a space (`b1_file`) and equal in
+  `b1_http`, `b1_relative_base` and `b1_data`. One value and its copies share a reference.
   Separate creations and mutation give distinct references. Round trips preserve
   equality and object identity (`b1_*` through `b4_*`).
 - B5–B8. Dynamic casts bridge in both directions and reject the string casts.
@@ -1086,8 +1088,18 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   Foundation/NSCoding `r9_url_relative` establishes the retained base and text.
 - N12. Try malformed authority bytes such as `http://[` in the data initializer
   to distinguish a repaired path from a rejected representation. Read the
-  relative string and bytes as well as the absolute string. For the embedded
+  relative string and bytes as well as the absolute string. Nashi treats text
+  rejected by the URL parser as a single encoded path segment. For the embedded
   NUL file path in F8, only absoluteString is observed.
+- N13. `b1_file` records only the comparison of the data representations.
+  To settle which bytes differ, record both byte arrays for a file path with
+  a space, a literal percent sign and a non-ASCII letter, and for the same
+  encoded URL constructed from a string. Nashi follows D15 for the class
+  and uses the original path bytes for the value, as [SF] URL_Impl.swift
+  and URL_Info.swift do for a path encoded by the string parser.
+- N14. For G2 and G3, try a negative buffer capacity with a sentinel byte
+  and a path ending in `%2500`. Nashi treats a nonpositive capacity as zero
+  and decodes the percent sign once, leaving a literal `%00` in the file name.
 
 ## Ended the process
 

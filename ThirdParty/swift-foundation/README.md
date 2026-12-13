@@ -454,5 +454,13 @@ cache lets that instance use URL accessors without retaining itself. The resolve
 select the existing RFC 1808 mode, and file system bytes can take the existing CFURL
 encoding path without UTF-8 repair (docs/spec/Foundation/NSURL.md B2, B4, F11, P11).
 
-Files changed: `Sources/FoundationEssentials/URL/URL_Impl.swift` and
+Files changed: `Sources/FoundationEssentials/URL/URL_Impl.swift`,
 `Sources/FoundationEssentials/URL/URL_Info.swift`.
+
+### `url-file-path-encoding`
+
+Record when the file path initializer encoded the path, so the value's
+data representation can recover the original path while the reference
+uses the encoded relative text (docs/spec/Foundation/NSURL.md B1, N13).
+
+Files changed: `Sources/FoundationEssentials/URL/URL_Info.swift`.

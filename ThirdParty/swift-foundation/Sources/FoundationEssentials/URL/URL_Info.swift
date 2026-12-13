@@ -258,6 +258,9 @@ extension _URLInfo {
         case .windows: URL.parseWindowsPath(filePath, flags: &flags, isDirectory: isDirectory)
         }
 
+        // Nashi: retain the path's encoding provenance for URL.dataRepresentation
+        // just as for a path encoded by the string parser (NSURL.md B1, N13).
+        if flags.contains(.hasEncodedPath) { flags.insert(.didEncodePath) }
         let base = resolveBaseURL(base, updating: &flags)
         return (filePathInfo(string: urlString, flags: flags), base)
     }

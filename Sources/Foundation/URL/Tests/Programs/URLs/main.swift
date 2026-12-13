@@ -195,4 +195,23 @@ check(same("\u{D55C}".decomposedStringWithCanonicalMapping, "\u{1112}\u{1161}\u{
 check(same(Substring("x\u{C5}y").decomposedStringWithCanonicalMapping, "xA\u{30A}y"), "a substring")
 check("".decomposedStringWithCanonicalMapping.isEmpty, "the empty string")
 
+// NSURL.md B1, B2, B4, B12 and NSCoding.md R9.
+final class DerivedURL: NSURL, @unchecked Sendable {}
+let derived = DerivedURL(string: "photo.jpg", relativeTo: onFirst.baseURL)!
+check((derived as URL) as NSURL === derived, "bridging preserves a subclass instance")
+check((onFirst as NSURL) === (onFirst as NSURL), "one value shares a reference")
+let spaced = URL(filePath: "/folder name/entry")
+check(spaced.dataRepresentation != (spaced as NSURL).dataRepresentation, "file bridge byte representations differ")
+let archived = try NSKeyedArchiver.archivedData(withRootObject: onFirst, requiringSecureCoding: true)
+let restored = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSURL.self, from: archived)
+check(restored?.relativeString == onFirst.relativeString, "archiving keeps the relative text")
+check(restored?.baseURL == onFirst.baseURL, "archiving keeps the base")
+check(restored?.absoluteString == onFirst.absoluteString, "archiving keeps the resolved text")
+
+// NSURL.md G2-G3. An escaped percent sign does not introduce another escape.
+let literal = NSURL(fileURLWithPath: "/folder/%00", isDirectory: false)
+check(String(cString: literal.fileSystemRepresentation) == "/folder/%00", "literal percent followed by zeros")
+var sentinel: CChar = 99
+check(!literal.getFileSystemRepresentation(&sentinel, maxLength: -1) && sentinel == 99, "negative capacity writes nothing")
+
 print("checks: \(checks)")

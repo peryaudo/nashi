@@ -28,6 +28,19 @@ extension URL {
         self.init(_URL(info: info, relativeTo: base))
     }
 
+    package init(referenceData: Data, base: URL?) {
+        if let parsed = URL(dataRepresentation: referenceData, relativeTo: base) {
+            self = parsed
+            return
+        }
+        // E3, N12. Preserve otherwise unparseable text as a relative path segment.
+        let text = String(data: referenceData, encoding: .utf8) ?? String(data: referenceData, encoding: .isoLatin1)!
+        let segment = URLComponentAllowedMask(rawValue: URLComponentAllowedMask.pathFirstSegment.rawValue
+                                               & URLComponentAllowedMask.pathNoSlash.rawValue)
+        let path = URLEncoder.percentEncode(string: text, component: segment, skipAlreadyEncoded: false)
+        self.init(referenceString: path, base: base)!
+    }
+
     package init(referencePath: UnsafePointer<CChar>, directory: Bool, base: URL?) {
         let parsed = _URLInfo.parse(fileSystemRepresentation: referencePath, length: strlen(referencePath),
                                     compatibility: .cfURL, isDirectory: directory, relativeTo: base)
@@ -83,6 +96,27 @@ extension URL {
         guard let path = referencePath, var text = URLEncoder.percentDecode(string: String(path)) else { return nil }
         if text.hasSuffix("/") && text != "/" { text.removeLast() }
         return text
+    }
+
+    // G2-G3. Decode NUL before conversion so the file system encoder reports
+    // an embedded NUL without rejecting a literal "%00" in a file name.
+    private var referenceFilePath: String? {
+        let encoded = path(percentEncoded: true)
+        guard encoded.contains("%00") else { return _url.fileSystemPath }
+        let slash = PercentDecodingASCIIExclusionMask(rawValue: 1 << UInt8(ascii: "/"))
+        return URLEncoder.percentDecode(string: encoded, excludingASCII: slash)
+    }
+
+    package var referenceFileSystemString: String? {
+        referenceFilePath?._withDecomposedFileSystemRepresentation { $0.map { String(cString: $0) } }
+    }
+
+    package func writeReferencePath(_ buffer: UnsafeMutablePointer<CChar>, capacity: Int) -> Bool {
+        guard capacity > 0, let path = referenceFilePath else { return false }
+        let size = min(capacity, path.maxFileSystemRepresentationSize)
+        return buffer.withMemoryRebound(to: UInt8.self, capacity: size) {
+            path._decomposed(.hfsPlus, into: .init(start: $0, count: size), nullTerminated: true) != nil
+        }
     }
 
     package func replacingReferencePath(_ path: String) -> URL? {

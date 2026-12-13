@@ -38,9 +38,13 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         self.init(value: url)
     }
 
-    public convenience init?(string URLString: String, relativeTo baseURL: URL?) {
+    public init?(string URLString: String, relativeTo baseURL: URL?) {
         guard let url = URL(referenceString: URLString, base: baseURL) else { return nil }
-        self.init(value: url)
+        value = url
+        storedPort = url.referencePort.map { NSNumber(value: $0) }
+        invalidPath = false
+        originalBytes = nil
+        super.init()
     }
 
     @available(iOS, deprecated: 9.0)
@@ -110,10 +114,7 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     // E1-E3. Preserve bytes independently of any encoding done to parse the text.
     public convenience init(dataRepresentation data: Data, relativeTo baseURL: URL?) {
-        let parsed = URL(dataRepresentation: data, relativeTo: baseURL)
-        let text = String(data: data, encoding: .utf8) ?? String(data: data, encoding: .isoLatin1)!
-        let url = parsed ?? URL(referenceString: URL.encodeReferencePart(text, pathComponent: true), base: baseURL)!
-        self.init(value: url, originalBytes: data)
+        self.init(value: URL(referenceData: data, base: baseURL), originalBytes: data)
     }
 
     public convenience init(absoluteURLWithDataRepresentation data: Data, relativeTo baseURL: URL?) {
@@ -161,31 +162,15 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     // G1-G4. Keep escaped slashes in the file system representation, stopping at
     // an embedded NUL or the last available byte even on failure.
-    private var fileSystemPath: String? {
-        guard !invalidPath else { return nil }
-        return value.withUnsafeFileSystemRepresentation { $0.map { String(cString: $0) } }
-    }
-
     open var fileSystemRepresentation: UnsafePointer<CChar> {
-        guard let text = fileSystemPath, !text.contains("%00") else {
+        guard !invalidPath, let text = value.referenceFileSystemString else {
             preconditionFailure("The URL has no file system representation")
         }
         return (text as NSString).utf8String!
     }
 
     open func getFileSystemRepresentation(_ buffer: UnsafeMutablePointer<CChar>, maxLength maxBufferLength: Int) -> Bool {
-        guard maxBufferLength > 0, let text = fileSystemPath else { return false }
-        var count = 0
-        for index in text.utf8.indices {
-            if count == maxBufferLength - 1 || text.utf8[index...].starts(with: "%00".utf8) {
-                buffer[count] = 0
-                return false
-            }
-            buffer[count] = CChar(bitPattern: text.utf8[index])
-            count += 1
-        }
-        buffer[count] = 0
-        return true
+        !invalidPath && value.writeReferencePath(buffer, capacity: maxBufferLength)
     }
 
     // A1-A9. Edit the escaped relative path in place between the authority and query.
@@ -197,8 +182,11 @@ open class NSURL: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     }
 
     open func appendingPathComponent(_ pathComponent: String) -> URL? {
-        if isFileURL { return value.appendingPathComponent(pathComponent) }
-        return appendingPathComponent(pathComponent, isDirectory: false)
+        guard isFileURL else { return appendingPathComponent(pathComponent, isDirectory: false) }
+        // A3. Check the resource without treating a trailing slash as a directory hint.
+        var child = pathComponent[...]
+        while child.last == "/" { child.removeLast() }
+        return value.appendingPathComponent(String(child))
     }
 
     open func appendingPathExtension(_ pathExtension: String) -> URL? {
