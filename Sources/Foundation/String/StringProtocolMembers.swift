@@ -242,6 +242,10 @@ extension StringProtocol {
         let units = nashiUnits, wanted = Array(aString.utf16)
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         if mask.contains(.regularExpression) {
+            // The first match wins even with backwards (String memo E3).
+            guard mask.isSubset(of: [.regularExpression, .caseInsensitive, .anchored, .backwards]) else {
+                nashiUnimplemented("StringProtocol.range(of:options:range:locale:)")
+            }
             return expressionMatches(wanted, in: units, range: range, mask, first: true).first.map { nashiIndexes($0[0]!) }
         }
         guard let locale else {
@@ -263,6 +267,9 @@ extension StringProtocol {
         let range = searchRange.map(nashiOffsets) ?? 0..<units.count
         var found: [(range: Range<Int>, text: [UInt16])] = []
         if options.contains(.regularExpression) {
+            guard options.isSubset(of: [.regularExpression, .caseInsensitive, .anchored]) else {
+                nashiUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)")
+            }
             for match in expressionMatches(wanted, in: units, range: range, options, first: false) {
                 found.append((match[0]!, expandTemplate(inserted, match: match, in: units)))
             }
@@ -370,8 +377,7 @@ private func substrings(of units: [UInt16], in range: Range<Int>, kind: UInt, lo
 
 /// The matches of the ICU regular expression inside the range: the first with `first`, else
 /// every one; `anchored` keeps only matches that follow on from the start of the range.
-/// `backwards` does not change which match is found. A pattern ICU does not compile matches
-/// nowhere.
+/// A pattern ICU does not compile matches nowhere.
 private func expressionMatches(_ pattern: [UInt16], in units: [UInt16], range: Range<Int>, _ options: String.CompareOptions,
                                first: Bool) -> [[Range<Int>?]] {
     guard let expression = ICU.Expression(pattern, caseInsensitive: options.contains(.caseInsensitive)) else {

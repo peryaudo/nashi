@@ -21,7 +21,15 @@ final class StringTests: XCTestCase {
     /// The objects of the cluster, the encodings, searching and replacing, comparing, case,
     /// numeric values, paths, composed character sequences and character sets.
     func testMembersAgreeWithTheirRulesAndWithOneAnother() throws {
-        try expectChecks(7829, of: try stringProgram())
+        try expectChecks(7831, of: try stringProgram())
+    }
+
+    func testUnsupportedStringRegexOptionsAreUnimplemented() throws {
+        let program = try stringProgram()
+        try expectUnimplemented("StringProtocol.range(of:options:range:locale:)", of: program, reaching: "string-regex-literal")
+        for argument in ["string-regex-width", "string-regex-backwards"] {
+            try expectUnimplemented("StringProtocol.replacingOccurrences(of:with:options:range:)", of: program, reaching: argument)
+        }
     }
 
     /// A call the documentation answers with an exception, and an encoding that is none of

@@ -656,10 +656,11 @@ A probe that ends the process gets no golden (PROMPT.md §7.2), and a probe may 
 the current locale (PROMPT.md §7.1), so these stay open; the implementation may do whatever the
 documentation permits (PROMPT.md §3):
 
-- For `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`, `caseInsensitive`
-  and `anchored` together. Try `a+` on `aa á ａ a+` with `regularExpression` and each of
-  `backwards`, `literal`, `diacriticInsensitive`, `widthInsensitive`, `numeric` and
-  `forcedOrdering` separately. Nashi leaves all these combinations unimplemented.
+- For both `range(of:)` and `replacingOccurrences`, try `^a` on `Aa` with `regularExpression`,
+  `caseInsensitive` and `anchored` together. Nashi applies both modifiers as described in [CmpOpt].
+- For both methods, try `a+` on `aa á ａ a+` with `regularExpression` and each of `literal`,
+  `diacriticInsensitive`, `widthInsensitive`, `numeric` and `forcedOrdering` separately.
+  Also try `backwards` for replacement. Nashi leaves these combinations unimplemented.
 - Ranges outside the receiver, for which the `NSString` pages name a range exception.
 - `padding` with an empty pad string when the result is longer, with a start index outside the
   pad string, or with a negative length.
@@ -909,8 +910,9 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   - Setting `stop` in reverse order ends enumeration with that call. The first sentence
     alone is `"Three."` and the first two words are `"Three"` and `"Two"`
     (`enumerateSubstrings_stop_reverse_sentences`).
-- E3. `regularExpression` ignores `backwards` (`range_regex_backwards`: the first match), finds
-  an empty match (`range_regex_empty_match`), replaces every empty match
+- E3. With `regularExpression`, `range(of:)` ignores `backwards` (`range_regex_backwards`
+  returns the first match) and finds an empty match (`range_regex_empty_match`).
+  `replacingOccurrences` replaces every empty match
   (`replacing_regex_empty_match`), with `anchored` replaces only matches that follow on from the
   start (`replacing_regex_anchored`), leaves the string as it is for a pattern ICU refuses
   (`replacing_regex_invalid_pattern`), and reads `$n` in the template
