@@ -1066,6 +1066,9 @@ The tables and conversion probes record doubles as bits.
   UnitMass.centigrams).converted(to: .milligrams)`, the value as bits and the unit's symbol
   (`units_mass_centigrams_convert`). The golden records the double immediately above 10
   (bits `0x4024000000000001`) and symbol `mg`.
+- P5 Milliseconds as a source unit at a different magnitude from P1 and P3. The
+  `units_duration_milliseconds_convert` golden records 1.5 seconds from 1500 milliseconds
+  and 2000000 microseconds from 2000 milliseconds.
 
 ### Oracle answers to review questions
 
@@ -1157,9 +1160,6 @@ The tables and conversion probes record doubles as bits.
   the supplied integer (`unit_coder_reread_specifier_type`). The numeric values reported
   by U7 and U9 leave the plist scalar type unspecified. U10 directly compares the same
   value encoded as an integer and as a real.
-
-- P4 Converting one centigram to milligrams produces the symbol `mg` and the double
-  immediately above 10 (`units_mass_centigrams_convert`).
 
 ### Not probed (unit members)
 
