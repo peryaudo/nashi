@@ -15,7 +15,7 @@ private let formatterPrograms = repository.appendingPathComponent("Sources/Found
 final class FormatterTests: XCTestCase {
     /// Every option set, round trips in other zones, and the unobserved choices.
     func testOptionSetsRoundTripsAndTheRecordedChoices() throws {
-        try expectChecks(7033, of: try FrameworkBuild.made().program("Formatters", in: formatterPrograms))
+        try expectChecks(7040, of: try FrameworkBuild.made().program("Formatters", in: formatterPrograms))
     }
 
     /// Options with a bit that no constant names end the process in the setter, with a message
@@ -32,9 +32,10 @@ final class FormatterTests: XCTestCase {
         }
     }
 
-    func testNumberRangePastEndTerminates() throws {
+    func testNumberRangeOutsideStringTerminates() throws {
         let program = try FrameworkBuild.made().program("Formatters", in: formatterPrograms)
-        for argument in ["number-too-long", "number-past-end", "number-range-overflow"] {
+        for argument in ["number-too-long", "number-past-end", "number-range-overflow",
+                         "number-negative-start", "number-negative-length"] {
             let ended = try execute([program.path, argument], seconds: 120)
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)

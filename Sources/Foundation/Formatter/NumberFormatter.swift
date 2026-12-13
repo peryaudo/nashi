@@ -66,8 +66,7 @@ open class NumberFormatter: Formatter, @unchecked Sendable {
         let start = rangep?.pointee.location ?? 0
         let length = rangep?.pointee.length ?? text.count
         obj?.pointee = nil
-        guard start >= 0, length >= 0 else { throw CocoaError(.formatting) }
-        guard start <= text.count, length <= text.count - start else {
+        guard start >= 0, start <= text.count, length >= 0, length <= text.count - start else {
             fatalError("NumberFormatter.getObjectValue: range outside the string")
         }
         if text.isEmpty { return }

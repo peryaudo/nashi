@@ -50,10 +50,16 @@ if CommandLine.arguments.count > 1 {
     case "encode-with": formatter.encode(with: NSCoder())
     case "formatter-init-coder": _ = Formatter(coder: NSCoder())
     case "formatter-encode-with": Formatter().encode(with: NSCoder())
-    case "number-too-long", "number-past-end", "number-range-overflow":
-        let location = CommandLine.arguments[1] == "number-past-end" ? 6 : 1
-        let length = CommandLine.arguments[1] == "number-range-overflow" ? Int.max : 4
-        var range = NSRange(location: location, length: length)
+    case "number-too-long", "number-past-end", "number-range-overflow",
+         "number-negative-start", "number-negative-length":
+        var range: NSRange
+        switch CommandLine.arguments[1] {
+        case "number-negative-start": range = NSRange(location: -1, length: 1)
+        case "number-negative-length": range = NSRange(location: 0, length: -1)
+        case "number-past-end": range = NSRange(location: 6, length: 4)
+        case "number-range-overflow": range = NSRange(location: 1, length: Int.max)
+        default: range = NSRange(location: 1, length: 4)
+        }
         try? NumberFormatter().getObjectValue(nil, for: "4567", range: &range)
     case "formatter-copy": _ = Formatter().copy()
     default: break
@@ -142,15 +148,16 @@ do {
     f.multiplier = NSNumber(value: Double.nan)
     check(f.number(from: "7") == nil, "NaN multiplier")
     f.multiplier = nil
-    for invalid in [NSRange(location: -1, length: 1), NSRange(location: 0, length: -1)] {
-        var range = invalid
+    // Empty ranges inside the string or at its end fail without terminating.
+    for empty in [NSRange(location: 0, length: 0), NSRange(location: 4, length: 0)] {
+        var range = empty
         var code: Int?
         do {
             try f.getObjectValue(nil, for: "4567", range: &range)
         } catch {
             code = (error as NSError).code
         }
-        check(code == 2048 && range == invalid, "negative range component")
+        check(code == 2048 && range == empty, "empty range at \(empty.location)")
     }
 }
 
@@ -170,7 +177,10 @@ do {
     check(f.number(from: String(wide * 2)) == nil, "exact bound after division")
     f.maximum = nil
     f.multiplier = -1
-    check(f.number(from: String(Int64.min))?.doubleValue == -Double(Int64.min), "quotient outside Int64")
+    let wrapped = f.number(from: String(Int64.min))
+    check(wrapped?.doubleValue == Double(Int64.min) && wrapped?.stringValue == String(Int64.min),
+          "signed quotient overflow with floating fallback enabled")
+    check(f.number(from: String(Int64.min + 1))?.int64Value == Int64.max, "largest exact quotient")
     f.multiplier = -1.5
     check(f.string(from: 3.0) == "-6" && f.number(from: "6")?.intValue == -4, "signed fractional multiplier")
     f.multiplier = nil
@@ -227,7 +237,10 @@ do {
     check(f.number(from: String(multiple + 1)) == nil, "nonintegral quotient")
     check(f.number(from: "0") == nil, "scaled zero requires floating fallback")
     f.multiplier = -1
-    check(f.number(from: String(Int64.min)) == nil, "overflow without floating fallback")
+    let wrapped = f.number(from: String(Int64.min))
+    check(wrapped?.int64Value == Int64.min && wrapped?.stringValue == String(Int64.min),
+          "signed quotient overflow without floating fallback")
+    check(f.number(from: String(Int64.min + 1))?.int64Value == Int64.max, "exact integer quotient")
     f.allowsFloats = true
     f.multiplier = nil
     f.zeroSymbol = "no - value"
@@ -235,20 +248,34 @@ do {
     check(f.number(from: "no- value")?.doubleValue == 0, "lenient zero symbol")
 }
 
+// An unnamed style replaces the percent pattern and its implicit multiplier.
+do {
+    let f = NumberFormatter()
+    f.locale = Locale(identifier: "en_US")
+    f.numberStyle = .percent
+    check(f.string(from: 0.25) == "25%", "initial percent pattern")
+    f.numberStyle = NumberFormatter.Style(rawValue: 99)!
+    check(f.numberStyle.rawValue == 99 && f.string(from: 0.25) == "0.25", "unnamed style after percent")
+}
+
 // ICU may recognize a currency code before the end of a currency name.
 do {
     let f = NumberFormatter()
     f.numberStyle = .currencyPlural
-    for identifier in ["de_DE", "fr_FR", "pl_PL"] {
+    for (identifier, rendered, prefix) in [("de_DE", "12,50 Euro", "12,50 Eur"),
+                                           ("fr_FR", "12,50 euros", "12,50 eur"),
+                                           ("pl_PL", "12,50 złotego polskiego", "12,50 zł")] {
         f.locale = Locale(identifier: identifier)
         let text = f.string(from: 12.5)!
-        check(f.number(from: text)?.doubleValue == 12.5, "currency name in \(identifier)")
+        check(text == rendered, "currency output in \(identifier)")
+        check(f.number(from: prefix)?.doubleValue == 12.5 && f.number(from: text) == nil,
+              "currency prefix versus full name in \(identifier)")
         let input = text + "!"
         check(f.number(from: input) == nil, "trailing text after currency name in \(identifier)")
         var range = NSRange(location: 0, length: input.utf16.count)
         var object: AnyObject?
         try f.getObjectValue(&object, for: input, range: &range)
-        check((object as? NSNumber)?.doubleValue == 12.5 && range == NSRange(location: 0, length: text.utf16.count),
+        check((object as? NSNumber)?.doubleValue == 12.5 && range == NSRange(location: 0, length: prefix.utf16.count),
               "currency name range in \(identifier)")
     }
 }

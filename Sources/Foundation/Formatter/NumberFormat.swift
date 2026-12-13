@@ -223,12 +223,6 @@ final class NumberFormat {
         } else {
             guard let number = parseNumber(units, length: length, position: &position) else { return nil }
             result = number
-            // ICU can stop at the ISO code inside the localized currency name.
-            if settings.style == .currencyPlural, position < end, let rendered = string(number),
-               rendered.utf16.count <= Self.parseCapacity, start + rendered.utf16.count > position,
-               units[start..<end].starts(with: rendered.utf16) {
-                position = Int32(start + rendered.utf16.count)
-            }
         }
         if entire && !units.dropFirst(Int(position)).allSatisfy(Self.space) { return nil }
         if let minimum = settings.minimum, result.compare(minimum.number) == .orderedAscending { return nil }
@@ -273,10 +267,11 @@ final class NumberFormat {
             numerator *= 2
             denominator *= 2
         }
-        guard let divisor = Int64(exactly: numerator) else { return nil }
-        let division = value.dividedReportingOverflow(by: divisor)
-        guard !division.overflow, value % divisor == 0 else { return nil }
-        return division.partialValue * denominator
+        // Exact division stays in signed 64-bit arithmetic even on overflow
+        // (NumberFormatter.md, Core Foundation scaling and decimal parsing).
+        guard let divisor = Int64(exactly: numerator),
+              value.remainderReportingOverflow(dividingBy: divisor).partialValue == 0 else { return nil }
+        return value.dividedReportingOverflow(by: divisor).partialValue * denominator
     }
 
     private func decimalText(_ units: [UInt16], length: Int32, position: inout Int32,

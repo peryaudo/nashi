@@ -591,7 +591,7 @@ Conformances (no member pages under [NF])
 
 ## Probes
 
-704 public probes.
+712 public probes.
 
 - Compile probes (PROMPT.md §7.5 item 2; `api-docs` names each under `compileProbe`): one per
   class, member, case, initializer, and class conformance, and one per enumeration for its six
@@ -631,7 +631,10 @@ The names below use the abbreviations in the public probe index above.
   The target imports open C enums from NSNumberFormatter.h.
 - The three `*_unnamed_raw_value` probes assign 99 and read it back.
   After decimal style, `numberStyle_unnamed_raw_value` still writes
-  1,234.5. With a width of eight, `paddingPosition_unnamed_raw_value`
+  1,234.5. After percent, `style_unnamed_after_percent` sets the style
+  through key-value coding, reads back 99 and writes 1,234.5 for 1234.5,
+  consistent with decimal formatting.
+  With a width of eight, `paddingPosition_unnamed_raw_value`
   writes 12 without padding. `roundingMode_unnamed_raw_value` returns
   nil for 2.5 with zero fraction digits.
 - `defaultFormatterBehavior_initial`, `formatterBehavior_default` and both
@@ -660,7 +663,13 @@ The names below use the abbreviations in the public probe index above.
   percent suffixes use U+00A0. `style_currencyPlural_singular` uses US
   dollars even for 1.00. `currencyCode_plural_style` still prints US dollars.
   `style_ordinal_fraction` gives 2nd for 2.5 and uses U+2212 for negative
-  three. `style_<S>_round_trip` reads back the displayed value.
+  three. `style_<S>_round_trip` reads back the displayed value in en_US.
+- `style_currencyPlural_trailing_text` shows that a currency name can
+  match only in part. In de_DE, fr_FR and pl_PL, `number(from:)` rejects
+  the formatter's output for 12.5 both alone and with "!" appended.
+  With "!" appended, `getObjectValue` returns 12.5 at location zero
+  with lengths 9, 9 and 8 respectively. Those ranges cover "12,50 Eur",
+  "12,50 eur" and "12,50 zł". The target keeps the end reported by ICU.
 - `numberStyle_resets_fraction_digits`, `numberStyle_reassign_same_style`,
   `numberStyle_keeps_custom_symbol`, `multiplier_reset_by_style`,
   `roundingIncrement_reset_by_style` and `currencyCode_before_style`
@@ -703,6 +712,11 @@ The names below use the abbreviations in the public probe index above.
   parses both "98 765,25" and the same input with the locale separator
   as 98765.25. In en_US, `isLenient_grouping` accepts "1 234" but rejects
   "1,2,3" with leniency on.
+- In lenient mode, `isLenient_zeroSymbol_spacing` reads "no - value",
+  "no- value" and "no-value" as zero with the first as the zero symbol.
+  `isLenient_zeroSymbol_surrounding_spaces` reads both "zero" and " zero "
+  as zero. In `isLenient_range_after_start`, parsing "x  3. 25!" from
+  (1, 8) gives 3.25 and (1, 7), counting the original spaces.
 - `number_from_scientific_style` accepts a negative exponent and plain
   "42". `number_from_percent_spaced` rejects "25 %" and reads "2.5%" as
   0.025. `number_from_spellOut` reads "one hundred twenty-three" as 123
@@ -711,7 +725,9 @@ The names below use the abbreviations in the public probe index above.
   the signed infinities. `notANumberSymbol_custom_round_trip` writes
   "not-a-number" and gets nil parsing it. `zeroSymbol_parse` accepts the zero
   string and numeric zero. `number_from_result_kind` gives integer text
-  even for 42.0. `number_from_large` preserves Int64.max as text, gives
+  even for 42.0. In `number_from_objc_type` the encoding is "q" for
+  "42" and "d" for both "42.0" and "42.5".
+  `number_from_large` preserves Int64.max as text, gives
   a Double value of 9.223372036854776e+18 for the next integer and rejects
   the 401-digit input.
 - `getObjectValue_subrange`, `getObjectValue_partial_match` and
@@ -865,6 +881,13 @@ for details beyond the observations above.
   divisibility test preserves integer precision beyond Double's range
   of exact integers. A floating result is allowed only with `allowsFloats`.
   A conversion range error in the decimal input fails the parse.
+- With a multiplier of 1.5 and floats disabled,
+  `multiplier_fraction_allowsFloats_false` reads "9007199254740993"
+  as 6004799503160662 and "6" as 4, rejecting "0" and "7".
+  In `multiplier_int64_min_negative_one`, dividing Int64.min by −1
+  gives the text of Int64.min and its negative Double value with either
+  setting of `allowsFloats`. The target uses the wrapped signed quotient
+  for exact division.
 - Lenient parsing normalizes whitespace and removes it around punctuation,
   retaining a space between letters or between decimal digits. The zero
   symbol undergoes the same normalization as the input. A consumed
@@ -874,17 +897,13 @@ for details beyond the observations above.
   and leniency still apply. This agrees with `currencyCode_plural_style`
   and the digit defaults recorded for those three styles.
 
-## Probed on the target
-
-Public probes now record the choices that the code makes: `style_unnamed_after_percent`,
-`isLenient_zeroSymbol_spacing`, `isLenient_zeroSymbol_surrounding_spaces`,
-`multiplier_fraction_allowsFloats_false`, `multiplier_int64_min_negative_one`,
-`number_from_objc_type`, `style_currencyPlural_trailing_text`,
-`isLenient_range_after_start` and `getObjectValue_negative_range_component`.
-Their goldens settle the open answers; the code follows the goldens.
-
 ## Not probed on the target
 
+- To check the Swift setter after percent, assign an unnamed
+  `NumberFormatter.Style(rawValue:)` directly as in
+  `numberStyle_unnamed_raw_value`. The target uses decimal formatting.
+  `style_unnamed_after_percent` uses `setValue(_:forKey:)`, which is
+  outside the target's current NSObject API.
 - For an integer beyond Double precision such as 9007199254740993 with
   `generatesDecimalNumbers` on, the target keeps the integer when constructing
   the decimal result. Compare its string value with the input.
@@ -898,11 +917,9 @@ Their goldens settle the open answers; the code follows the goldens.
   immediately after assignment would test retention. With positive infinity
   or NaN as multiplier the target divides a parsed "5" by that factor and
   accepts only finite results. See the original timeouts below.
-- Negative range components have no recorded result. For (-1, 1) or
-  (0, -1) on "123" the target throws a formatting error.
-- To distinguish decimal fallback from retaining the previous style,
-  assign an unnamed style after percent. The target uses decimal.
-  To check scaling outside the signed integer path, format a Double
+- A negative length alone, such as (1, -1) on "123", was never reached.
+  The target applies the same range precondition as for a negative location.
+- To check scaling outside the signed integer path, format a Double
   and UInt64.max with an infinite multiplier. The target uses floating
   point multiplication for these inputs.
 - The coding probes check local round trips only. To check interoperability,
@@ -921,22 +938,22 @@ In oracle request 001797112611925-c9def8c5 the original
 `getObjectValue_range_out_of_bounds` ended on an uncaught
 `NSInvalidArgumentException` for range (2, 5) of "123" in en_US decimal
 style. No Swift error was caught and the calls with (5, 0) and (0, 9)
-were never reached. The target terminates when a nonnegative UTF-16
-range extends past the end of the string. An empty range at the end
-is within bounds.
+were never reached.
 
 In a later oracle request the probe `getObjectValue_negative_range_component`
 ended on an uncaught `NSInvalidArgumentException` (`characterAtIndex:` with
 index 18446744073709551615, string length 3) inside `getObjectValue`. Its
-first call used range (-1, 2) of "123" in en_US decimal style; the other
-two ranges (1, -1) and (2, -1, -1 forms) were not reached. The target
-terminates for a range with a negative component. The probe was discarded;
-`getObjectValue_empty_range` and `getObjectValue_range_at_end` are the
-nearest in-bounds inputs.
+first call used range (-1, 2) of "123" in en_US decimal style. No later
+call ran. The probe was discarded and has no golden.
+
+The target requires a nonnegative location and length with the whole
+range inside the string's UTF-16 bounds. A violation terminates the
+process. An empty range at the end is within bounds
+(`getObjectValue_range_at_end`).
 
 ## Oracle runs that gave no value
 
-The same request timed out after ten seconds on each of the following
+Request 001797112611925-c9def8c5 timed out after ten seconds on each of the following
 original probes (en_US decimal). No step returned a recorded value.
 The answers above refer to the repaired probes under the same ids.
 
