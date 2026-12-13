@@ -145,8 +145,8 @@ Nothing here is a statement about Apple's behavior.
 - **May end the process.** Such a call is alone in its probe, after every other value is
   recorded; if the process ends, the memo keeps only that fact, the precondition and the
   bounding probes.
-- **Availability.** The oracle is iOS 26.2. Code naming `random(using:)` is guarded with
-  `#available(iOS 26.4, *)`; on the oracle the guarded branch does not run.
+- **Availability.** The oracle is iOS 26.2. Its SDK rejects `random(using:)` even inside
+  `#available(iOS 26.4, *)` (K5). The public compile probe exercises that declaration on Linux.
 
 ## Oracle observations
 
