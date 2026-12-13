@@ -905,10 +905,9 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
   positive zero from the kilometers converter and −2⁻⁵⁴ from the last probe.
 - C2 `value(fromBaseUnitValue:)`: 1500 m to km and 273.15 K to °F, bits
   (`converter_from_base_linear`); the non-finite and `-0.0` inputs of C1
-  (`converter_from_base_nonfinite`); coefficient 10, constant 0, base value 7:
-  `0x3fe6666666666666` (a true division, 0.7) or `0x3fe6666666666667` (multiplying by the
-  reciprocal 0.1); and coefficient 3, base value 7: `0x4002aaaaaaaaaaab` or `0x4002aaaaaaaaaaaa`
-  in the same order (`converter_from_base_division`).
+  (`converter_from_base_nonfinite`). With constant 0 and base value 7, the oracle records
+  `0x3fe6666666666666` for coefficient 10 and `0x4002aaaaaaaaaaab` for coefficient 3
+  (`converter_from_base_division`). Both bit patterns match the rounded quotient.
 - C3 A user subclass of `UnitConverter` that logs its calls, as the converter of two
   `UnitLength`s `a`, `b`: the calls (method and argument) made by `Measurement(value: 2, unit:
   a).converted(to: b)`, by `converted(to: .meters)`, by a conversion from meters to `b`, and by
