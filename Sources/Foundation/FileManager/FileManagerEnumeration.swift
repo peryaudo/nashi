@@ -17,7 +17,7 @@ extension FileManager {
         fileprivate var manager = FileManager.default
         fileprivate var root: URL?
         fileprivate var returnsURLs = false
-        fileprivate var options: DirectoryEnumerationOptions = []
+        fileprivate var options = DirectoryEnumerationOptions(rawValue: 0)
         fileprivate var handler: ((URL, any Error) -> Bool)?
         private var pending: [Entry] = []
         private var current: Entry?
@@ -83,7 +83,7 @@ extension FileManager {
         }
     }
 
-    public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = []) throws -> [URL] {
+    public func contentsOfDirectory(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = DirectoryEnumerationOptions(rawValue: 0)) throws -> [URL] {
         try directoryEntries(at: url, options: mask, skipsAppleDoubleFiles: true).map { entry in
             url.appending(component: entry.name, directoryHint: entry.hint)
         }
@@ -112,7 +112,7 @@ extension FileManager {
         }
     }
 
-    public func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = [], errorHandler handler: ((URL, any Error) -> Bool)? = nil) -> DirectoryEnumerator? {
+    public func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: DirectoryEnumerationOptions = DirectoryEnumerationOptions(rawValue: 0), errorHandler handler: ((URL, any Error) -> Bool)? = nil) -> DirectoryEnumerator? {
         let enumerator = DirectoryEnumerator()
         enumerator.manager = self
         enumerator.root = url
