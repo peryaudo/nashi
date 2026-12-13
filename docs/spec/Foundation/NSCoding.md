@@ -1582,8 +1582,8 @@ by key or in sequence and replays them to `init(coder:)`. The calls below are in
 Each edit probe archives a root with secure coding on, edits the mutable property list,
 serializes it again as XML and calls `unarchivedObject(ofClasses:from:)` allowing
 `NSSet`, `NSCountedSet`, `NSDictionary`, `NSString` and `NSNumber`. Every edit applied.
-Six reads succeed. The other eight throw in `NSCocoaErrorDomain` and leave
-the result `nil`.
+Six edited archives decode successfully. The other eight reads throw in
+`NSCocoaErrorDomain` and leave the result `nil`.
 
 - `y19_a_set_null_member` replaces the sole reference in `NS.objects` by UID 0.
   Error 4865 has the description “The data couldn’t be read because it is missing.”
@@ -1597,6 +1597,10 @@ the result `nil`.
 - `y19_g_counted_1e6` and `y19_g_counted_2p24` set `NS.count0` to 1,000,000
   and 16,777,216 respectively. Both reads return an `NSCountedSet` without
   error. Each contains just `"a"` and reports the edited multiplicity exactly.
+- `y19_g_counted_2p26`, `y19_g_counted_2p27` and `y19_g_counted_2p28` set
+  `NS.count0` to 67,108,864, 134,217,728 and 268,435,456 respectively. Each
+  returns an `NSCountedSet` containing only `"a"` with the edited multiplicity
+  and no error.
 
 The remaining counted-set edits each change one field of the archive of a single
 `"a"`. Each read throws error 4864. The localized description names the
@@ -1619,10 +1623,6 @@ reader combines unequal counts for the same reference.
 
 The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
-`y19_g_counted_2p26`, `y19_g_counted_2p27` and `y19_g_counted_2p28` set
-`NS.count0` to 67,108,864, 134,217,728 and 268,435,456 respectively. Each
-returns an `NSCountedSet` containing only `"a"` with the edited multiplicity
-and no error.
 
 ## Boundaries and interactions of each symbol
 
