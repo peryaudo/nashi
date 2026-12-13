@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSRegularExpression/r10_bare_result_range_withName",
+  "records": [
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "{NSNotFound, 0}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d96b146770484f3d29a308aac4cf43d0609d7e623d6f878b6c427be43ed86040"
+}
