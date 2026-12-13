@@ -37,7 +37,7 @@ The daemon holds `harness/state/oracle.lock`, which holds its process id.
 `probes` is a list of probe ids, or the one path of a fuzz batch ("Fuzz batches").
 For `--area`, the optional `area` field preserves the requested `<Module>/<Area>` alongside
 the expanded ids. The requester holds a shared lock on the root worktree's `oracle` directory
-from expansion through publication. A discard holds the exclusive lock through source removal.
+from the registry check through expansion and publication. A discard holds the exclusive lock through source removal.
 The job remains outstanding until its queue entry leaves.
 
 `worktree` must be a worktree of this repository. The probes are looked up there, in
@@ -148,6 +148,13 @@ has `ok`, `exit`, `result`, `id`, `kind`, and `oracle_env_sha256` of that result
 `probes`, the path of the full result as `holdout_result`, and as `error` either `null` or a
 sentence that points there. A job that stops before its probes are looked up names none, and its
 result is not moved.
+
+Before queuing a run, the requester runs `tools/gen-registry --check` on the whole worktree.
+If that check refuses the tree, the requester writes and prints a version 1 result itself
+with status 2, empty `probes`, null `oracle_env_sha256` and the diagnostic in `error`.
+For probe ids equal ignoring case, the diagnostic names both public ids. If any member is
+held, it gives only the area and the holdout tree path. A command-line error or an empty
+area still gives no result.
 
 ## Exit statuses
 

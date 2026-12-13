@@ -27,11 +27,12 @@ given) stops waiting. A Mac that answers and is busy with an earlier run is wait
 Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
 golden, 2 the request cannot be used, 3 ORACLE_ENV.json and the Mac disagree, 4 the run itself
 failed (and 2 as well when the command line cannot be used or --area names no probe; nothing is
-queued then); 1 a ping or env job failed; 5 this script could not do its work, or the daemon it
-started ended with a failure while no daemon runs (the job is then taken off the queue); 6 no
-result in time (the Mac is unreachable or busy; a probe job stays in oracle/queue/ and runs when
-the Mac returns and a daemon runs). The result of
-a job that names a holdout probe only says in `holdout_result` where the full result is.
+queued then). A tree refused locally by tools/gen-registry --check gets an exit 2 result
+without a queue entry (oracle/README.md, "Result", version 1); 1 a ping or env job failed;
+5 this script could not do its work, or the daemon it started ended with a failure while no
+daemon runs (the job is then taken off the queue); 6 no result in time (the Mac is unreachable
+or busy; a probe job stays queued and runs when the Mac returns and a daemon runs). The result
+of a job that names a holdout probe only says in `holdout_result` where the full result is.
 """
 import argparse
 import fcntl
@@ -58,6 +59,23 @@ TREES = (("probes", True), ("hold" + "out", False))
 
 class Unusable(Exception):
     """The request cannot be made: nothing was queued."""
+
+
+class InvalidTree(Exception):
+    """A local refusal with a result for the probe author."""
+
+
+def check_tree(worktree):
+    """tools/gen-registry, --check report version 1."""
+    registry = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools", "gen-registry")
+    if not os.path.isfile(registry) or os.path.islink(registry):
+        raise InvalidTree("tools/gen-registry cannot be read in the worktree")
+    done = subprocess.run([sys.executable, registry, "--check", "--root", worktree],
+                          stdin=subprocess.DEVNULL, capture_output=True, text=True)
+    if done.returncode == 1 and not done.stdout and re.fullmatch(r"(?:gen-registry: [^\n]+\n)+", done.stderr):
+        raise InvalidTree(done.stderr.rstrip())
+    if done.returncode or done.stderr or not re.fullmatch(r"gen-registry: OK [0-9]+ probes\n", done.stdout):
+        raise RuntimeError("tools/gen-registry --check gave no valid answer (exit %d)" % done.returncode)
 
 
 def git(here, *arguments):
@@ -130,6 +148,7 @@ def publish(queue, job_id, worktree, args):
         fcntl.flock(lock, fcntl.LOCK_SH)
         job = {"id": job_id, "kind": args.kind, "probes": args.probes}
         if args.kind == "run":
+            check_tree(worktree)
             job["worktree"] = worktree
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
@@ -168,7 +187,16 @@ def main():
     for d in (queue, results, state):
         os.makedirs(d, exist_ok=True)
     job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
-    publish(queue, job_id, worktree, args)
+    try:
+        publish(queue, job_id, worktree, args)
+    except InvalidTree as error:
+        # Same public result as a job stopped before any probe was looked up.
+        result = {"result": 1, "id": job_id, "kind": args.kind, "ok": False, "exit": EXIT_UNUSABLE,
+                  "error": str(error), "oracle_env_sha256": None, "probes": []}
+        with open(os.path.join(results, job_id + ".json"), "x") as f:
+            json.dump(result, f, indent=1)
+        print(json.dumps(result, indent=1))
+        return EXIT_UNUSABLE
     # env.sh gives the daemon the credentials and what tools/r2 needs to upload (PROMPT.md §7.8).
     start = ["bash", "-c", '. "$1" && exec "$2"', "oracle-daemon", os.path.join(root, "harness", "env.sh"), daemon]
     log_path = os.path.join(state, "oracle-daemon.log")

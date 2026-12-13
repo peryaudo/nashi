@@ -27,6 +27,8 @@ ORACLE = "harness/oracle-request --area "
 COMMIT = "../../harness/commit-goldens "
 CHECK = "tools/conform --goldens"
 SOURCES = "../../harness/repair-sources"
+HEAD = "git rev-parse --verify HEAD"
+DIFF = "git diff --quiet --no-ext-diff BEFORE AFTER -- conformance/probes conformance/holdout"
 
 # Runs one workflow script with stand-ins and prints {events, result} as one JSON line.
 # SCENARIO: {oracleExit, commitExit, areas}. Every agent call is an event; a runner's event is its command and DIR.
@@ -42,10 +44,27 @@ function load(file) {
 }
 const events = []
 let implementers = 0, authors = 0, requests = 0, checks = 0
+const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args])
+function commitRepair() {
+  if (requests && scenario.noCommit) return
+  if (!fs.existsSync('.git')) git('init', '-q', '-b', 'main')
+  for (const set of ['probes', 'holdout']) {
+    const dir = path.join('conformance', set, 'Foundation/NSSet')
+    fs.mkdirSync(dir, { recursive: true })
+    const change = (scenario.repairs || [])[requests - 1]
+    if (!requests || change === set) fs.appendFileSync(path.join(dir, set + '.swift'), set)
+  }
+  fs.appendFileSync('memo', 'unrelated')
+  git('add', '--', 'conformance', 'memo')
+  git('commit', '-q', '-m', 'author')
+  if (requests && scenario.staged) {
+    fs.appendFileSync('conformance/probes/Foundation/NSSet/probes.swift', 'staged')
+    git('add', '--', 'conformance')
+  }
+}
 // A check's missing probes are {name: committed source}. Exercise the real
 // repair-sources step in a scratch repository, with a new commit even on no progress.
 function repairSources() {
-  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', ...args])
   if (!fs.existsSync('.git')) git('init', '-q', '-b', 'main')
   const missing = scenario.missing[checks - 1]
   const probes = missing === true ? {demo: 'original'} : missing
@@ -69,12 +88,29 @@ async function agent(prompt, opts) {
     const command = (prompt.match(/^RUN: (.*)$/m) || [])[1]
     const dir = (prompt.match(/^DIR: (.*)$/m) || [])[1]
     events.push({ type, command, dir })
+    if (command.startsWith('git diff ')) {
+      if (scenario.diffReply) return scenario.diffReply
+      try {
+        git(...command.split(' ').slice(1))
+        return { exit: 0 }
+      } catch (error) {
+        if (error.status !== 1) throw error
+        return { exit: 1 }
+      }
+    }
+    if (command.startsWith('git rev-parse ')) {
+      if (scenario.treeReply) return scenario.treeReply
+      const output = git(...command.split(' ').slice(1)).toString().trimEnd()
+      return { exit: 0, output, tail: output }
+    }
     if (command.startsWith('harness/oracle-request')) {
+      if (requests >= 15) throw new Error('unbounded request loop')
       const id = 'job-' + ++requests
       const result = { id, probes: [] }
       if (!scenario.publicOnly) result.holdout_result = 'oracle/results/conformance/holdout/' + id + '.json'
       const output = JSON.stringify(scenario.oracleReply || result, null, 1)
-      return { exit: scenario.oracleExit, output, tail: output }
+      const exit = (scenario.exits || [])[requests - 1] ?? scenario.oracleExit
+      return { exit, output, tail: output }
     }
     if (command.includes('harness/commit-goldens')) return { exit: scenario.commitExit, tail: 'commit' }
     if (command === 'tools/conform --goldens') {
@@ -98,6 +134,7 @@ async function agent(prompt, opts) {
   }
   events.push({ type, prompt })
   if (type === 'nashi-probe-author') {
+    if (scenario.exits || scenario.oracleExit === 2) commitRepair()
     const areas = (scenario.replies || [])[authors++] || scenario.areas
     return { summary: 's', areas }
   }
@@ -111,7 +148,7 @@ const shell = ({ dir, command }) => agent(`RUN: ${command}\nDIR: ${dir}`, { agen
 const parallel = thunks => Promise.all(thunks.map(t => t()))
 const workflow = async (name, args) => {
   events.push({ type: 'workflow', name })
-  if (!scenario.follow) return { status: 'landed' }
+  if (!scenario.follow && !args.refused) return { status: 'landed' }
   return load(path.join(path.dirname(file), name + '.js'))(args, agent, parallel, () => {}, workflow, shell, () => {})
 }
 load(file)(JSON.parse(argsText), agent, parallel, () => {}, workflow, shell, () => {})
@@ -225,7 +262,9 @@ class MissingGoldensTest(unittest.TestCase):
         out = run_workflow(os.path.join(WORKFLOWS, kind + ".js"), scenario, dict(ARGS, kind=kind))
         events = out["events"]
         for event in events:
-            if event.get("command") in (CHECK, SOURCES):
+            if event.get("command", "").startswith("git diff "):
+                event["command"] = re.sub(r" [0-9a-f]{40,64} [0-9a-f]{40,64} ", " BEFORE AFTER ", event["command"])
+            if event.get("command") in (CHECK, SOURCES, HEAD, DIFF):
                 self.assertEqual(event["dir"], ".worktrees/Foundation_NSSet")
             if event["type"] != self.author:
                 self.assertNotIn("oracle/results/", event.get("prompt", ""))
@@ -234,6 +273,74 @@ class MissingGoldensTest(unittest.TestCase):
         prompts = [e["prompt"] for e in events if e["type"] == self.author]
         start = CHECK if scenario.get("parked") else self.author
         return out["result"], steps[steps.index(start):], prompts
+
+    def test_refused_tree_repaired_until_accepted_then_committed_and_checked(self):
+        for kind in ("area", "fix"):
+            for public in (False, True):
+                with self.subTest(kind=kind, public=public):
+                    changes = ["probes", "holdout", "probes", "holdout"]
+                    result, steps, prompts = self.run_item(kind, [False], publicOnly=public,
+                                                           exits=[2] * 5 + [0], repairs=changes)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author]
+                                     + [ORACLE + self.area, HEAD, DIFF, self.author] * 4
+                                     + self.request + self.finish)
+                    self.assertEqual(result["status"], "landed")
+                    self.assertEqual(len(prompts), 6)
+                    for i, prompt in enumerate(prompts[1:], 1):
+                        path = "oracle/results/" + ("" if public else "conformance/holdout/") + "job-%d.json" % i
+                        self.assertEqual([line for line in prompt.splitlines() if line.startswith("oracle/results/")], [path])
+                        self.assertIn("Never delete a probe by hand", prompt)
+                        self.assertIn("tools/conform --discard", prompt)
+
+    def test_second_refusal_after_only_memo_commit_and_staged_probe_stops(self):
+        for kind in ("area", "fix"):
+            with self.subTest(kind=kind):
+                result, steps, prompts = self.run_item(kind, [], exits=[2, 2], staged=True)
+                self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD] * 2 + [DIFF])
+                self.assertEqual(len(prompts), 2)
+                self.assertEqual((result["status"], result["reason"]),
+                                 ("stuck", "oracle refused Foundation/NSSet again, committed probe trees unchanged"))
+
+    def test_no_commit_gets_one_retry_and_respects_the_next_status(self):
+        for kind in ("area", "fix"):
+            for exit_code, status in ((2, "stuck"), (3, "stuck"), (4, "stuck"), (5, "stuck"), (6, "waiting-for-oracle")):
+                with self.subTest(kind=kind, exit=exit_code):
+                    result, steps, prompts = self.run_item(kind, [], exits=[2, exit_code], noCommit=True)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author, ORACLE + self.area]
+                                     + ([HEAD, DIFF] if exit_code == 2 else []))
+                    self.assertEqual(len(prompts), 2)
+                    self.assertEqual(result["status"], status)
+
+    def test_fix_retries_only_the_refused_area_and_keeps_the_accepted_results(self):
+        other = "Foundation/NSArray"
+        result, steps, prompts = self.run_item("fix", [True, False], exits=[0, 2, 1, 0],
+                                               replies=[[self.area, other], [], [self.area]])
+        self.assertEqual(steps, [self.author, ORACLE + self.area, COMMIT + "4 " + self.area,
+                                 ORACLE + other, HEAD, self.author, ORACLE + other, COMMIT + "4 " + other,
+                                 CHECK, SOURCES, self.author] + self.request + self.finish)
+        self.assertEqual(result["status"], "landed")
+        self.assertIn("oracle/results/conformance/holdout/job-2.json", prompts[1])
+        self.assertEqual([line for line in prompts[2].splitlines() if line.startswith("oracle/results/")],
+                         ["oracle/results/conformance/holdout/job-1.json", "oracle/results/conformance/holdout/job-3.json"])
+
+    def test_no_repair_without_a_result_or_a_valid_tree_snapshot(self):
+        for kind in ("area", "fix"):
+            for reply in ({}, {"id": "job", "holdout_result": ""}):
+                with self.subTest(kind=kind, reply=reply):
+                    result, steps, _ = self.run_item(kind, [], exits=[2], oracleReply=reply)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area])
+                    self.assertEqual(result["status"], "stuck")
+                    self.assertIn("oracle-refused (exit 2)", result["reason"])
+            for reply in ({"exit": 1}, {"exit": 0, "output": "invalid"}):
+                with self.subTest(kind=kind, reply=reply):
+                    result, steps, _ = self.run_item(kind, [], exits=[2], treeReply=reply)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD])
+                    self.assertEqual(result["status"], "stuck")
+                    self.assertIn("git rev-parse", result["reason"])
+            result, steps, _ = self.run_item(kind, [], exits=[2, 2], diffReply={"exit": 128})
+            self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD] * 2 + [DIFF])
+            self.assertEqual(result["status"], "stuck")
+            self.assertIn("git diff", result["reason"])
 
     def test_exit_one_repairs_then_rechecks_before_work_review_and_land(self):
         for kind in ("area", "fix"):
@@ -392,6 +499,76 @@ class MissingGoldensTest(unittest.TestCase):
                 self.assertEqual(steps, [self.author])
                 self.assertEqual(result["status"], "stuck")
                 self.assertIn("invalid or duplicate oracle area", result["reason"])
+
+
+class RequestCaseTest(unittest.TestCase):
+    """The real requester in an isolated repository. The stand-in daemon leaves evidence if started."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        subprocess.run(["git", "init", "-q", "-b", "main"], cwd=self.root, check=True)
+        for tool in ("harness/oracle-request", "tools/gen-registry"):
+            (self.root / tool).parent.mkdir()
+            shutil.copy2(Path(ROOT) / tool, self.root / tool)
+        (self.root / "harness/env.sh").touch()
+        daemon = self.root / "harness/oracle-daemon"
+        daemon.write_text("#!/bin/sh\ntouch started || exit 2\nexit 1\n")
+        daemon.chmod(0o755)
+        self.area = "Alpha/Beta"
+        self.public = self.root / "conformance/probes" / self.area
+        self.held = self.root / "conformance/holdout" / self.area
+        for directory in (self.public, self.held):
+            directory.mkdir(parents=True)
+        (self.public / "Lookup.swift").touch()
+        (self.root / "conformance/probes/Alpha/Gamma").mkdir()
+        (self.root / "conformance/probes/Alpha/Gamma/other.swift").touch()
+
+    def test_preflight_refuses_before_publication_even_outside_requested_area(self):
+        for directory in (self.public, self.held):
+            twin = directory / "LOOKUP.swift"
+            twin.touch()
+            for args in (["--area", self.area], ["--area", "Alpha/Gamma"], ["Alpha/Gamma/other"]):
+                with self.subTest(held=directory == self.held, args=args):
+                    ran = subprocess.run(["harness/oracle-request", "--timeout", "2", *args], cwd=self.root,
+                                         capture_output=True, text=True, timeout=10)
+                    self.assertFalse((self.root / "started").exists())
+                    self.assertEqual(list((self.root / "oracle/queue").iterdir()), [])
+                    self.assertEqual((ran.returncode, ran.stderr), (2, ""))
+                    result = json.loads(ran.stdout)
+                    self.assertEqual((result["ok"], result["exit"], result["probes"]), (False, 2, []))
+                    saved = self.root / "oracle/results" / (result["id"] + ".json")
+                    self.assertEqual(json.loads(saved.read_text()), result)
+                    self.assertIn(self.area, result["error"])
+                    if directory == self.held:
+                        self.assertIn("conformance/holdout", result["error"])
+                        self.assertNotIn("lookup", (ran.stdout + ran.stderr).casefold())
+                    else:
+                        for name in ("Lookup", "LOOKUP"):
+                            self.assertIn(self.area + "/" + name, result["error"].split())
+            twin.unlink()
+
+    def test_broken_registry_does_not_publish_or_start_a_repair(self):
+        # tools/gen-registry, --check report version 1.
+        for body in ("", "print('gen-registry: OK 1 probes')\nraise SystemExit(3)",
+                     "import sys\nprint('bad refusal', file=sys.stderr)\nraise SystemExit(1)"):
+            with self.subTest(body=body):
+                (self.root / "tools/gen-registry").write_text(body)
+                ran = subprocess.run(["harness/oracle-request", "--area", self.area], cwd=self.root,
+                                     capture_output=True, text=True, timeout=10)
+                self.assertEqual((ran.returncode, ran.stdout), (5, ""))
+                self.assertIn("tools/gen-registry --check gave no valid answer", ran.stderr)
+                self.assertFalse((self.root / "started").exists())
+                self.assertEqual(list((self.root / "oracle/queue").iterdir()), [])
+                self.assertEqual(list((self.root / "oracle/results").iterdir()), [])
+
+    def test_empty_area_still_has_no_result(self):
+        ran = subprocess.run(["harness/oracle-request", "--area", "Alpha/Empty"], cwd=self.root,
+                             capture_output=True, text=True, timeout=10)
+        self.assertEqual((ran.returncode, ran.stdout), (2, ""))
+        self.assertIn("no probe of the area Alpha/Empty", ran.stderr)
+        self.assertEqual(list((self.root / "oracle/results").iterdir()), [])
 
 
 class RepairSourcesTest(unittest.TestCase):

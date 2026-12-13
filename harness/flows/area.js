@@ -35,6 +35,8 @@ phase('Oracle')
 // A probe this request quarantines is not repaired in place afterwards (QUARANTINED): the daemon would refuse its golden.
 const oracle = await run('oracle', wt, `harness/oracle-request --area ${id}`, 'Oracle')
 if (!oracle) return result('stuck', 'the oracle run gave no answer')
+// Share the repair loop and the subsequent golden check with later requests.
+if (oracle.exit === 2) return await workflow('fix', { id, kind, goal, milestone, started: true, baseline, refused: oracle })
 if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
 if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
 // The commit step of every oracle request with 0 or 1, the same command as in fix.js: the root

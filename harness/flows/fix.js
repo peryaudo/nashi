@@ -108,12 +108,38 @@ ${check.output || check.tail}`, phase)
   return null
 }
 
-async function requestGoldens(phase, areas = []) {
+// Compare only the two committed trees across a repair. No probe paths enter the run log.
+async function requestArea(phase, area, oracle) {
+  let previous
+  for (;;) {
+    oracle ??= await run(wt, `harness/oracle-request --area ${area}`, phase, true)
+    const path = oracle?.exit === 2 && oraclePath(oracle)
+    if (!path) return { oracle }
+
+    const head = await run(wt, 'git rev-parse --verify HEAD', phase, true)
+    if (head?.exit !== 0 || typeof head.output !== 'string' || !/^(?:[0-9a-f]{40}|[0-9a-f]{64})$/.test(head.output)) {
+      return { ended: result('stuck', 'git rev-parse could not identify the commit before repair') }
+    }
+    if (previous) {
+      const diff = await run(wt, `git diff --quiet --no-ext-diff ${previous} ${head.output} -- conformance/probes conformance/holdout`, phase)
+      if (diff?.exit === 0) return { ended: result('stuck', `oracle refused ${area} again, committed probe trees unchanged`) }
+      if (diff?.exit !== 1) return { ended: result('stuck', 'git diff could not compare the committed probe trees') }
+    }
+    previous = head.output
+    await author(`The oracle refused ${area}. Read the full result from the repository root:
+${path}
+Repair the probe tree and commit. Never delete a probe by hand. For a case collision, preserve the question and use git mv to give the new probe without a golden or passing line a distinct name, updating its function name as needed. The flow will request ${area} again.`, phase)
+    oracle = null
+  }
+}
+
+async function requestGoldens(phase, areas = [], refused) {
   if (!Array.isArray(areas) || !areas.every(a => typeof a === 'string' && /^[A-Za-z][A-Za-z0-9_]*\/[A-Za-z][A-Za-z0-9_]*$/.test(a))
       || new Set(areas).size !== areas.length) return result('stuck', 'invalid or duplicate oracle area from the probe author')
   const paths = []
   for (const area of areas) {
-    const oracle = await run(wt, `harness/oracle-request --area ${area}`, phase, true)
+    const { oracle, ended } = await requestArea(phase, area, refused)
+    if (ended) return ended
     if (!oracle) return result('stuck', 'the oracle run gave no answer')
     if (oracle.exit === 6) return result('waiting-for-oracle', 'the Mac is unreachable')
     if (oracle.exit !== 0 && oracle.exit !== 1) return result('stuck', `oracle-refused (exit ${oracle.exit}): ${oracle.tail.slice(-300)}`)
@@ -215,10 +241,13 @@ if (!args.started) {
   if (!built) return result('stuck', 'the first build gave no answer')
 }
 
+if (args.refused) {
+  const ended = await requestGoldens('Oracle', [id], args.refused)
+  if (ended) return ended
+}
 // A standalone fix can resume a parked branch with probes still awaiting goldens.
-const blocked = args.initial
-  ? await requireGoldens('Oracle', args.initial.check)
-  : await requireGoldens('Start', await checkGoldens('Start'))
+const initialPhase = args.initial || args.refused ? 'Oracle' : 'Start'
+const blocked = await requireGoldens(initialPhase, args.initial ? args.initial.check : await checkGoldens(initialPhase))
 if (blocked) return blocked
 phase('Work')
 if (kind === 'fuzz' || kind === 'app') {

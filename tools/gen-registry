@@ -51,12 +51,18 @@ is of another format.
 JSON: `{"schema": 2, "probes": [{"id", "function", "path", "holdout"}, ...]}`, sorted by id, with
 `path` relative to the root.
 
---check
--------
+--check (report version 1)
+--------------------------
 Checks the tree as for a table and writes none; it goes with no option but --root. On success it
 prints `gen-registry: OK <n> probes`. Everything that fails for a table fails here, a missing
 probe tree included: git keeps no empty directory, so a tree without probes is kept in the
 repository by a hidden file in it (`.gitkeep`), which is passed over.
+
+harness/oracle-request runs this same check before publishing a probe request. For ids equal
+ignoring case, --check reports the entire group together. If any member is held, only the
+areas and the path of the holdout tree identify the group (ADR-0117). On success the line
+above is the entire output. A refusal prints one or more lines beginning with `gen-registry: `
+on standard error and nothing on standard output.
 
 What fails
 ----------
@@ -128,7 +134,7 @@ def list_directory(directory, shown, errors):
         return None
 
 
-def scan_tree(root, tree, holdout, errors):
+def scan_tree(root, tree, holdout, errors, check=False):
     """The probes below one tree. Every entry that could be mistaken for a probe is reported."""
     probes = []
     top = os.path.join(root, tree)
@@ -156,6 +162,10 @@ def scan_tree(root, tree, holdout, errors):
         # One directory or .swift name among them is enough: its twin may be any kind of entry.
         clashing = {key for key in candidates if len(spellings[key]) > 1}
         for key in sorted(clashing):
+            if check:
+                # Still walk both spellings below. Report complete ids only once both sets are known.
+                errors.append("%s: entries differ only in case" % shown)
+                continue
             errors.append("%s: the names %s differ only in case, and the oracle's file system cannot "
                           "hold them together" % (shown, ", ".join(spellings[key])))
         for entry in entries:
@@ -174,7 +184,7 @@ def scan_tree(root, tree, holdout, errors):
             named_swift = name.lower().endswith(SUFFIX)
             if not directory_entry and not named_swift:
                 continue
-            if name.casefold() in clashing:
+            if not check and name.casefold() in clashing:
                 continue
             if directory_entry:
                 if named_swift:
@@ -224,7 +234,14 @@ def check_source(root, probe, errors):
         errors.append("%s: unreadable (%s)" % (probe.path, type(error).__name__))
 
 
-def collect(root):
+def collision(group):
+    areas = ", ".join(sorted({p.id.rsplit("/", 1)[0] for p in group}))
+    if any(p.holdout for p in group):
+        return "%s: conflicting probe names involving conformance/holdout" % areas
+    return "%s: probe ids differ only in case: %s" % (areas, " ".join(p.id for p in group))
+
+
+def collect(root, check=False):
     """All probes sorted by id, and the errors that keep the table from being generated."""
     errors = []
     probes = []
@@ -242,15 +259,39 @@ def collect(root):
     except OSError as error:
         errors.append("conformance: cannot be listed (%s)" % type(error).__name__)
     for tree, holdout in TREES:
-        probes += scan_tree(root, tree, holdout, errors)
+        problems = []
+        probes += scan_tree(root, tree, holdout, problems, check)
+        for error in problems:
+            if check and holdout and error.startswith(tree + "/"):
+                errors.append("%s: invalid entry under the holdout tree" % tree)
+            else:
+                errors.append(error)
     probes.sort(key=lambda p: (p.id, p.holdout))
+    if check:
+        by_id = {}
+        for probe in probes:
+            by_id.setdefault(probe.id.casefold(), []).append(probe)
+        conflicts = [collision(group) for group in by_id.values() if len(group) > 1]
+        if conflicts:
+            # A source or function diagnostic could give away a member of a withheld group.
+            return probes, sorted(errors + conflicts)
+
     by_function = {}
     for probe in probes:
         # Lowercased, because the oracle builds on a file system that ignores case.
         by_function.setdefault(probe.function.lower(), []).append(probe)
-        check_source(root, probe, errors)
+        if check and probe.holdout:
+            problems = []
+            check_source(root, probe, problems)
+            if problems:
+                errors.append("%s: unreadable source in conformance/holdout" % probe.id.rsplit("/", 1)[0])
+        else:
+            check_source(root, probe, errors)
     for group in by_function.values():
         if len(group) > 1:
+            if check and any(p.holdout for p in group):
+                errors.append(collision(group))
+                continue
             errors.append("%s: these paths give the same function name %s (§7.1)"
                           % (", ".join(p.path for p in group), group[0].function))
     return probes, sorted(errors)
@@ -384,7 +425,7 @@ def main(argv):
     if options.check:
         if options.output is not None or options.public_only or options.format is not None:
             parser.error("--check takes no other option than --root")
-    probes, errors = collect(options.root)
+    probes, errors = collect(options.root, check=options.check)
     if errors:
         for error in errors:
             complain(error)
@@ -601,6 +642,52 @@ class SelfTest(unittest.TestCase):
         result = self.run_tool("--check")
         self.assertEqual((result.returncode, result.stdout), (1, ""))
         self.assertIn("conformance/probes/A/stray.swift: a probe must be at", result.stderr)
+
+    def test_check_reports_both_public_ids_even_in_differently_cased_directories(self):
+        for twin in ("Alpha/Beta/loOKup", "alpha/Beta/Lookup", "Alpha/BETA/Lookup"):
+            with self.subTest(twin=twin):
+                self.fresh()
+                self.put("conformance/probes/Alpha/Beta/Lookup.swift")
+                self.put("conformance/probes/" + twin + ".swift")
+                result = self.run_tool("--check")
+                self.assertEqual((result.returncode, result.stdout), (1, ""))
+                self.assertIn("Alpha/Beta/Lookup", result.stderr.split())
+                self.assertIn(twin, result.stderr.split())
+
+    def test_check_withholds_the_whole_group_if_any_member_is_held(self):
+        for first, second in (("probes", "Alpha/Beta/LOOKUP"), ("holdout", "Alpha/Beta/LOOKUP"),
+                              ("probes", "alpha/BETA/lookup"), ("probes", "Alpha/Beta/Lookup")):
+            with self.subTest(first=first, second=second):
+                self.fresh()
+                self.put("conformance/" + first + "/Alpha/Beta/Lookup.swift")
+                self.put("conformance/holdout/" + second + ".swift")
+                for multiple in (False, True):
+                    if multiple:
+                        self.put("conformance/probes/Alpha/Beta/LookUp.swift")
+                    result = self.run_tool("--check")
+                    self.assertEqual((result.returncode, result.stdout), (1, ""))
+                    self.assertIn("Alpha/Beta", result.stderr)
+                    self.assertIn("conformance/holdout", result.stderr)
+                    self.assertNotIn("lookup", (result.stdout + result.stderr).casefold())
+
+    def test_check_distinguishes_areas_and_ignores_hidden_names(self):
+        self.put("conformance/probes/Alpha/Beta/Lookup.swift")
+        self.put(TREES[1][0] + "/Alpha/Gamma/LOOKUP.swift")
+        self.put(TREES[1][0] + "/Alpha/Beta/.LOOKUP.swift")
+        result = self.run_tool("--check")
+        self.assertEqual((result.returncode, result.stderr), (0, ""))
+
+    def test_check_refuses_invalid_held_entries_without_naming_them(self):
+        for make in (os.mkdir, os.mkfifo, lambda path: os.symlink("missing", path)):
+            with self.subTest(make=make):
+                self.fresh()
+                parent = os.path.join(self.root, TREES[1][0], "Alpha", "Beta")
+                os.makedirs(parent)
+                make(os.path.join(parent, "NotAFile.swift"))
+                result = self.run_tool("--check")
+                self.assertEqual((result.returncode, result.stdout), (1, ""))
+                self.assertIn("conformance/holdout", result.stderr)
+                self.assertNotIn("NotAFile", result.stderr)
 
     MISSING = "gen-registry: %s: missing; a tree without probes is an empty directory\n"
 

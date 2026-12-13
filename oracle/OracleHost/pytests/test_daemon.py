@@ -1047,14 +1047,25 @@ class Requests(DaemonCase):
     def test_ids_that_cannot_be_used_are_refused_with_status_2(self):
         a = self.probe("Foundation/Data/count")
         both = self.probe("Foundation/Data/both")
-        self.probe("Foundation/Data/both", held=True)
-        for ids, pattern in (((a, "Foundation/Data/absent"), r"no probe of the worktree has the id Foundation/Data/absent"),
-                             ((a, "Foundation/count"), r"'Foundation/count' is not a probe id"),
-                             ((a, "Foundation/Data/../count"), r"is not a probe id"),
-                             ((a, a), r"the probe Foundation/Data/count was asked for twice"),
-                             ((both,), r"both sets have a probe with the id Foundation/Data/both")):
+        cases = (((a, "Foundation/Data/absent"), r"no probe of the worktree has the id Foundation/Data/absent"),
+                 ((a, "Foundation/count"), r"'Foundation/count' is not a probe id"),
+                 ((a, "Foundation/Data/../count"), r"is not a probe id"),
+                 ((a, a), r"the probe Foundation/Data/count was asked for twice"),
+                 ((both,), r"both sets have a probe with the id Foundation/Data/both"))
+        for ids, pattern in cases[:-1]:
             with self.subTest(ids=ids):
                 self.assertEqual(self.ask(*ids), 2, self.stderr + self.daemon_log())
+                self.assert_refused(2, pattern)
+
+        # A duplicate anywhere now stops publication. Also drive the daemon with each
+        # original job, as when the duplicate appeared after the job was published.
+        self.probe(both, held=True)
+        for number, (ids, pattern) in enumerate(cases):
+            with self.subTest(ids=ids, duplicate=True):
+                self.assertEqual(self.ask(*ids), 2, self.stderr + self.daemon_log())
+                self.assert_refused(2, r"Foundation/Data: conflicting probe names involving conformance/holdout")
+                self.assertNotIn("both", self.stdout + self.stderr)
+                self.result = self.manual_job(dict(id="000-ids-%d" % number, kind="run", probes=ids, worktree=self.root))
                 self.assert_refused(2, pattern)
 
     def test_a_job_of_no_worktree_of_this_repository_is_refused(self):
@@ -1092,15 +1103,20 @@ class Requests(DaemonCase):
             os.rename(tree + ".real", tree)
 
         os.makedirs(os.path.dirname(held))
-        for make, undo, pattern, absent in (
+        for number, (make, undo, pattern, absent) in enumerate((
                 (lambda: os.symlink(secret, link), lambda: os.remove(link), r"conformance/probes/Foundation/Data/linked\.swift is neither a regular file nor a directory", "secret"),
                 (lambda: os.symlink(secret, held), lambda: os.remove(held), r"conformance/%s/Foundation/Data/\.\.\. is neither" % HELD, "hidden_name"),
                 (lambda: os.mkfifo(fifo), lambda: os.remove(fifo), r"api-docs/Pipe\.json is neither", "secret"),
                 (font_tree_is_a_link, undo_font_tree, r"conformance/fonts cannot be read|conformance/fonts is n", "secret"),
-                (lambda: os.remove(os.path.join(self.root, "tools", "gen-registry")), lambda: None, r"tools/gen-registry cannot be read in the worktree", "secret")):
+                (lambda: os.remove(os.path.join(self.root, "tools", "gen-registry")), lambda: None, r"tools/gen-registry cannot be read in the worktree", "secret"))):
             with self.subTest(pattern=pattern):
                 make()
                 self.assertEqual(self.ask(a), 2, self.stderr + self.daemon_log())
+                local = (r"conformance/probes/Foundation/Data/linked\.swift: a symbolic link",
+                         r"conformance/holdout: invalid entry under the holdout tree")
+                self.assert_refused(2, local[number] if number < len(local) else pattern)
+                self.assertNotIn(absent, self.result["error"])
+                self.result = self.manual_job(dict(id="000-entry-%d" % number, kind="run", probes=[a], worktree=self.root))
                 self.assert_refused(2, pattern)
                 self.assertNotIn(absent, self.result["error"])
                 undo()
