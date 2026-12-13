@@ -213,22 +213,23 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 - P7–P8. Environment reads reflect setenv before and after a read, match getenv for PATH,
   and return nil for a missing key (`p7_env_*`). All three platform flags are false
   (`p8_catalyst_flags`).
-- G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records fields shaped like
-  an uppercase UUID, a decimal PID and a final 16-character hexadecimal field. The first
+- G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records seven uppercase
+  hexadecimal fields with widths 8, 4, 4, 4, 12, 5 and 16. The first
   five fields and the last field changed on successive reads (`g2_shape`, `g3_changing_field`).
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The Linux
   implementation uses a fresh UUID, the actual decimal PID and a process-local counter.
-  The five-digit PID field in the shape golden reflects that run's PID. To compare
-  across runs, check the field against the current PID's decimal spelling and record
-  the fixed widths of the other fields. A whole-string search for a hexadecimal PID
-  can match an unrelated UUID field (`g2_contains_pid`).
+  The target judge reported a seven-digit sixth field where the shape golden recorded
+  five digits. Check the sixth field against the current PID's decimal spelling across
+  launches with different PID widths. `g2_contains_pid` found the decimal spelling and
+  did not find the hexadecimal spelling in the whole string on the oracle. A whole-string
+  search can also match an unrelated UUID field.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
   components. The memberwise initializer preserves its inputs and the description uses the
   NSOperatingSystemVersion spelling (`o4_version_*`).
-- O6. The oracle hostname is nonempty and differs from gethostname (`o6_hostname`).
-  The target retains the vendored hostname lookup. The comparison alone cannot establish
+- O6. The oracle hostname was nonempty and differed from gethostname (`o6_hostname`).
+  The target judge reported equality with the vendored hostname lookup. The comparison alone cannot establish
   which hostname source the oracle uses or whether the inequality holds across simulator
   hosts. The two names need to be observed independently across host configurations to
   establish the relationship.
