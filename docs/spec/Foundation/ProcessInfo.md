@@ -228,14 +228,9 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   more than 100,000 units across a 0.2 s driven run-loop wait
   (`g5_suffix_counter_or_clock`). The target uses monotonic uptime in microseconds
   and advances by at least one tick per call. The golden bounds the differences.
-- G6. The PID and its matching field were both five digits, with no leading zero
-  (`g6_pid_field_width`). Both the decimal PID and its minimum-width-five rendering
-  matched the field in that run. On the target, the public judge recorded a
-  three-digit PID and a matching three-digit field, then failed the comparison
-  on both widths and the minimum-width-five match. The PID digit count comes
-  from the process identifier independently of the generated string. An oracle
-  observation with a shorter PID is needed to settle padding. The probe needs
-  a relation that stays stable across launches.
+- G6. The PID field matched the decimal process identifier, had no leading zero,
+  and was at least as wide as the decimal identifier (`g6_pid_field_width`).
+  The current golden records these relations without recording either width.
 - O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
   (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
   negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
@@ -289,8 +284,10 @@ for an asynchronous block (`performExpiringActivity`), and bounds that wait.
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. Measure suffix deltas against elapsed monotonic
-  time over several driven intervals to determine the tick duration. Observe a
-  PID shorter than five digits to distinguish padding from plain decimal rendering.
+  time over several driven intervals to determine the tick duration. The current
+  PID-field golden does not identify the PID width in its oracle run. An oracle
+  run with a PID shorter than five digits would distinguish minimum-width-five
+  formatting from plain decimal rendering at those widths.
 - `rangeOfCharacter` anchored, backwards, explicit-range and returned-bounds behavior is covered by
   the public `Foundation/String/rangeOfCharacter_*` probes ([String](String.md)).
 - Whether a particular UUID field can repeat on successive reads is unsettled. The target
@@ -316,7 +313,7 @@ Public: `conformance/probes/Foundation/ProcessInfo/`. The `compile_*` probes (me
 or function types, the types, `Sendable`, the two notification names) record `compiled` or the
 conformance. K1–K4 have successful compile goldens. K5–K7 remain open.
 The runtime probes are named by memo item (`p1` to `p8`, `g1` to `g6`, `o1` to `o6`,
-`m1` to `m4`, `t1` to `t3`, `a1` to `a5`). `A3` (`endActivity` twice or of
+`m1` to `m4`, `t1` to `t3`, `a1` to `a6`). `A3` (`endActivity` twice or of
 a foreign object) is probed by `a3_*` and the empty reason of `beginActivity` by `a6_*`. K2 (`compile_ProcessInfo_init`), K3
 (`compile_OperatingSystemVersion_equatable|hashable|codable`) and the `ThermalState` switch forms
 (`compile_enum_ThermalState_switch_*`) are public probes.
