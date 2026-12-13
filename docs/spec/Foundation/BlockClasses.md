@@ -155,9 +155,10 @@ observations described below.
 
 ## On the target
 
-`make conform FILTER=Foundation/BlockClasses` reported `Foundation/BlockClasses: public 17/17 PASS`
-against the Nashi target. This verifies the names and chains recorded by the Swift
-probes for heap blocks. Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
+`make conform FILTER=Foundation/BlockClasses` reported `Foundation/BlockClasses: public 20/20 PASS`
+against the Nashi target. The chain probes verify the heap class. The three N9
+probes verify agreement with the simulator for lookup of `"x"`.
+Separately, `harness/limited python3 -B toolchain/tests/test_objc4.py Blocks`
 ran 12 native tests and reported `OK`.
 
 ### Objective-C literals and copies
