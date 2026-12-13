@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Locale/system_languages_full",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": ["en-Latn-US", "en-Latn-GB", "en-Latn-AU", "en-Latn-IN", "zh-Hans-CN", "zh-Hant-TW", "zh-Hant-HK", "ja-Jpan-JP", "es-Latn-ES", "es-Latn-US", "es-Latn-419", "fr-Latn-FR", "fr-Latn-CA", "de-Latn-DE", "ru-Cyrl-RU", "pt-Latn-BR", "pt-Latn-PT", "it-Latn-IT", "ko-Kore-KR", "tr-Latn-TR", "nl-Latn-NL", "ar-Arab-EG", "th-Thai-TH", "sv-Latn-SE", "da-Latn-DK", "vi-Latn-VN", "nb-Latn-NO", "pl-Latn-PL", "fi-Latn-FI", "id-Latn-ID", "he-Hebr-IL", "el-Grek-GR", "ro-Latn-RO", "hu-Latn-HU", "cs-Latn-CZ", "ca-Latn-ES", "sk-Latn-SK", "uk-Cyrl-UA", "hr-Latn-HR", "ms-Latn-MY", "kk-Cyrl-KZ", "bg-Cyrl-BG", "sl-Latn-SI", "lt-Latn-LT", "bn-Beng-BD", "gu-Gujr-IN", "hi-Deva-IN", "kn-Knda-IN", "ml-Mlym-IN", "mr-Deva-IN", "or-Orya-IN", "pa-Guru-IN", "ta-Taml-IN", "te-Telu-IN", "ur-Aran-PK"]
+    },
+    {
+      "key": "minimal",
+      "kind": "value",
+      "value": ["en", "en-GB", "en-AU", "en-IN", "zh", "zh-TW", "zh-HK", "ja", "es", "es-US", "es-419", "fr", "fr-CA", "de", "ru", "pt", "pt-PT", "it", "ko", "tr", "nl", "ar", "th", "sv", "da", "vi", "nb", "pl", "fi", "id", "he", "el", "ro", "hu", "cs", "ca", "sk", "uk", "hr", "ms", "kk", "bg", "sl", "lt", "bn", "gu", "hi", "kn", "ml", "mr", "or", "pa", "ta", "te", "ur"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7112b87f6090dd1320dc7127ab5f88b8e48ef173ccbe7c53a8e373bd667c30ea"
+}
