@@ -73,7 +73,8 @@ extension NSNull: NSSecureCoding, @unchecked Sendable {
 
     @objc(encodeWithCoder:)
     public func encode(with coder: NSCoder) {
-        // NSSet.md R6 and NSCoding.md [CL]: the singleton has no instance fields.
+        // docs/spec/Foundation/NSCoding.md [CL] records only a class reference
+        // for NSNull. The archiver writes it after this call.
     }
 }
 
