@@ -1325,6 +1325,8 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   record `NSTemporaryDirectory().hasSuffix("/")` and whether the directory URL built from
   that path equals `FileManager.default.temporaryDirectory`. Neither check needs to disclose
   the host path.
+  Public probes `k12_temporary_directory_slash` and `k12_temporary_directory_url_equal` record
+  both; their goldens settle the answer.
 
 ## Ended the process
 
