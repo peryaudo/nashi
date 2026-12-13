@@ -167,7 +167,7 @@ extension NSKeyValueOperator {
     public static let unionOfSetsKeyValueOperator = NSKeyValueOperator(rawValue: "unionOfSets")
 }
 
-public var NSKeyValueValidationError: Int { 1024 }
+public let NSKeyValueValidationError: Int = 1024
 
 // M0. Use the same indexed mutation search as mutableArrayValue(forKey:).
 @_silgen_name("_NashiEditRelationship")
