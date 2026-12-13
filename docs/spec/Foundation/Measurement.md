@@ -1182,15 +1182,13 @@ it returns a non-nil `UnitLength` (`unit_coder_number_symbol`). The fixtures wri
 a custom root under the class name `NSUnitLength` with a linear converter and
 an integer specifier.
 
-The returned unit keeps the number as its symbol field: archiving it again writes an integer
-7 as an integer and a fractional −2.5 as a floating-point number, and a string control as
-the string (`unit_coder_number_symbol_rearchive`). Reading `symbol` from a unit with a
-numeric field ends the process (see "Ended the process"), so no string value exists to
-match. `unit_coder_number_symbol_unread` reads the decoded unit's converter without reading
-`symbol`, and `unit_coder_number_text_symbol_read` reads `symbol` where the field is a string
-spelling a number. The holdout covers the rearchived field, the converter and the
-number-spelling strings with another unit class and values. Nashi stops the process when
-`symbol` is read from a unit with a numeric field, and keeps the field for re-archiving.
+Re-archiving the returned unit writes 7 as an integer, −2.5 as a floating-point number,
+and the string control as a string (`unit_coder_number_symbol_rearchive`). With either
+numeric field, the decoded converter still exposes its coefficient of 2.5 and converts 2
+to 5 base units (`unit_coder_number_symbol_unread`). When the field is the string `"7"`
+or `"-2.5"`, the getter returns that text (`unit_coder_number_text_symbol_read`). Nashi
+keeps the decoded numeric object for re-archiving and stops the process if the base
+`Unit.symbol` getter reads that field (see "Ended the process").
 
 ## Ended the process
 

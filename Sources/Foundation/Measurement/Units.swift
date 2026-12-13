@@ -16,16 +16,24 @@ internal import NashiRuntime
 
 @objc(NSUnit)
 open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
-    private let storedSymbol: String
+    private enum ArchivedSymbol {
+        case text(String)
+        case number(NSNumber)
+    }
+
+    private let storedSymbol: ArchivedSymbol
 
     @objc
     open var symbol: String {
-        storedSymbol
+        guard case let .text(text) = storedSymbol else {
+            preconditionFailure("Unit.symbol: the archived symbol must be a string")
+        }
+        return text
     }
 
     @objc
     public init(symbol: String) {
-        storedSymbol = symbol
+        storedSymbol = .text(symbol)
         super.init()
     }
 
@@ -34,9 +42,9 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         let symbol = coder.decodeObject(of: [NSString.self, NSNumber.self], forKey: "NS.symbol")
         switch symbol {
         case let string as NSString:
-            storedSymbol = string as String
+            storedSymbol = .text(string as String)
         case let number as NSNumber:
-            storedSymbol = number.stringValue
+            storedSymbol = .number(number)
         default:
             return nil
         }
@@ -47,7 +55,12 @@ open class Unit: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     open class var supportsSecureCoding: Bool { true }
 
     open func encode(with coder: NSCoder) {
-        coder.encode(symbol, forKey: "NS.symbol")
+        switch storedSymbol {
+        case .text:
+            coder.encode(symbol, forKey: "NS.symbol")
+        case let .number(number):
+            coder.encode(number, forKey: "NS.symbol")
+        }
     }
 
     /// A unit is immutable.
