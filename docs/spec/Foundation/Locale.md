@@ -431,6 +431,13 @@ All probe names in this section are under `Foundation/Locale`.
   `nslocale_equality_hash` records unequal references for `en_US` and `en-US`, and
   equality between `en_US` and the corresponding bridged value.
 
+- Complete lists: `available_identifiers_full` and `nslocale_available_identifiers_full` record
+  `Locale.availableIdentifiers` and `NSLocale.availableLocaleIdentifiers` whole, in returned order;
+  `system_languages_full` records the whole ordered `Locale.Language.systemLanguages` (maximal and
+  minimal identifiers) under the pinned locale. Their goldens, once the oracle writes them, are
+  the full oracle account; the older count and membership probes remain.
+- `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
+
 ## Not probed
 
 - The complete identifier sets returned by `Locale.availableIdentifiers` and
