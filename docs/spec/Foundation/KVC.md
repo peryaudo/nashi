@@ -315,9 +315,11 @@ Probe names below are relative to `Foundation/KVC`.
   false for 1 and 0. The Nashi compiler gives computed Bool and Int8 properties
   identical Objective-C property and method type encodings. The stored-field
   lookup used by KVC can distinguish stored properties. Computed Swift Bool
-  assignments from NSString currently trap on the Nashi target. Supporting
-  this conversion while preserving the Int8 behavior requires distinct type
-  information from the toolchain.
+  assignments from NSString currently trap on the Nashi target. The public
+  judge reports 153/154 passing, with `s3_bool_computed` trapping in
+  `NSObject.setValue(_:forKey:)`. The oracle answers above establish the Bool
+  conversion. Matching it while preserving the Int8 behavior requires the
+  target toolchain to expose the computed property's scalar type to KVC.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 - S4. `s4_nil_override` delivers
