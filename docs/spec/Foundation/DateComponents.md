@@ -382,16 +382,23 @@ from [SFC]. The calendar initializer resolves the identifier to a supported
 `Calendar.Identifier`, and the locale and time-zone accessors use their stored
 value types.
 
+## Added probes awaiting the oracle
+
+The generic class access to the flags is covered by `ns_value_for_component_flags_unset_and_false`
+(unset and false getters of both flag units) and `ns_set_value_for_component_flag_units`
+(set -1, 0, 1, 2 and Int.max; reads the properties, the getters and the bridged value).
+`ns_set_value_for_component_time_zone_unit` sets the time-zone unit. The archived XML of a
+nonzero fixed-offset zone and of the autoupdating zone is recorded by
+`archive_xml_fixed_offset_zone` and `archive_xml_autoupdating_zone`. The memo's chosen answers
+stay provisional until the oracle goldens exist.
+
 ## Not probed
 
-- Class generic access to the flags: get an unset flag and an explicitly false flag, then set
-  -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
-  and bridged flags. Also try unsupported raw units with one and several bits set.
+- Unsupported raw units for the generic class access, with one and several bits set.
 - Inspect an archive with all fifteen numeric fields populated to settle the
   keys for fields absent from the existing XML samples.
-- Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
-  keyed name and data. Decode a named zone whose supplied TZif data differs from
-  the installed zoneinfo to determine whether decoding honors the supplied rules.
+- Decode a named zone whose supplied TZif data differs from the installed zoneinfo to
+  determine whether decoding honors the supplied rules.
 - Check the class-description prefix for empty components and check class hashes across processes.
 - Check validity with a negative nanosecond at the start of a minute.
 - Try `ethioaa` as a raw calendar identifier.
