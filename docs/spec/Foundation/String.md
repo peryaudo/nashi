@@ -389,6 +389,12 @@ Each item is followed by the public probes that record it.
 - Not probed for regex search: whether a non-nil Turkish locale changes a
   case-insensitive match between `I` and dotless `ı` in an explicit subrange,
   or how a word boundary matches next to an apostrophe.
+  Does an anchored, case-insensitive regex search with `diacriticInsensitive`
+  or `widthInsensitive` behave like the same search without those extra
+  options? Check a nonempty substring range containing accented and fullwidth
+  letters with both nil and explicit locales. Nashi guards these combinations;
+  the swift-foundation regex branch in `String+Comparison.swift` consults
+  only `anchored` and `caseInsensitive`.
 - With `numeric`, `7` matches `6..<7` in `file007` and `file7` misses (`range_numeric_option`).
 - Two options omitted by [range] change a miss into a match. `diacriticInsensitive`
   finds `naive` in `naïve` at `0..<5` (`range_diacritic_insensitive`), and
@@ -888,10 +894,13 @@ The unlocalized comparison and percent-encoding files live under `ThirdParty/swi
   search two more, which this order and search give: `compare_locale` (`noLocale`: `"\u{E4}"`
   after `"z"`), `compare_non_bmp` (`literalEmojiVsBMP`: U+1F600 after U+FF5E), and
   `range_partial_grapheme` (`markOnly` null), `range_zwj_sequence` (`firstPerson` null).
+- Regex search uses Swift Regex on the search slice with grapheme semantics
+  (E3), following the matcher and word boundary mode in swift-foundation's
+  `String+Comparison.swift` and `RegexPatternCache.swift`.
 - ICU (`StringICU.swift`, linked from `_FoundationICU`): `applyingTransform` (each constant's
   raw value is its Core Foundation constant name and stands for the ICU identifier of
   `__CFStringTransformNameMap`), word and sentence pieces of `enumerateSubstrings`, the
-  collator of a comparison with a locale (`__CompareTextDefault`), `regularExpression`, NFC, NFKC
+  collator of a comparison with a locale (`__CompareTextDefault`), regex replacement, NFC, NFKC
   and NFKD (each character with the marks after it normalized on its own, as
   CFStringNormalize does), and the numbers of a format with a locale
   (`__CFStringFormatLocalizedNumber`).
