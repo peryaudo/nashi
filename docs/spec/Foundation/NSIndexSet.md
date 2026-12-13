@@ -696,9 +696,7 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 - R8. Only `r8_negative_length_data` exercises a packed negative length.
   Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
   second, each record separately. The three count-one data cases below never
-  read their bytes. The integer forms (65, -1) and (1, -1), ends 64 and 0, are public
-  probes `r8_negative_length_end_64_single` and
-  `r8_negative_length_end_0_single`, each with a holdout twin. A negative location with a positive length, e.g. (-3, 5)
+  read their bytes. A negative location with a positive length, e.g. (-3, 5)
   as integer fields, would test whether decoding preserves the location as
   Nashi does. Nashi masks negative lengths with ends in 0...64 as in
   [IndexSet](IndexSet.md#negative-locations-and-lengths) and keeps the
@@ -707,12 +705,12 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   copying the result and checking membership at 67. Nashi retains the
   record for count, copying, encoding and full range enumeration, with no
   individual indexes from that record.
-- R10. To locate the change between the two observed nonempty sets, add
-  (-6, 9) to {63} and {64} separately. Record first and last indexes and
-  membership of -6, 0 and the original index as well as count and ranges.
-  The empty enumeration for {70} alone cannot establish membership.
+- R10. The [insertion results](#archive-fields-and-malformed-records-observed)
+  for {63} and {64} give counts and ranges only. After adding (-6, 9) to
+  each, record first and last indexes and membership of -6, 0 and the
+  original index. Empty range enumeration alone cannot establish membership.
   Also try adding (-2, 3) to a set already holding (58, 6) and (70, 1).
-  Neither R10 insertion probe starts with two ranges. Nashi uses the same
+  No R10 insertion probe starts with two ranges. Nashi uses the same
   one-word insertion rule as `IndexSet.insert(integersIn:)`. Outside that
   representation, an added range whose unsigned end wraps below its
   location contributes its length but no searchable indexes, and range
@@ -808,9 +806,9 @@ were removed. Each entry names the observations that bound the failure.
   (integer fields (0, -1), discarded without a golden). The inferred precondition
   for integer fields with a nonnegative location and negative length is
   that the range end be nonnegative.
-  `r8_negative_length_single` and `r8_negative_length_below_minus_one_single`
-  have ends 4 and 8 and both return sets. An end of zero remains unobserved.
-  The count-one data case does not test this precondition.
+  At the boundary, `r8_negative_length_end_0_single` supplies (1, -1)
+  and returns a set of count 63. The count-one data case does not test
+  this precondition.
 
 ## Not stable
 
@@ -824,7 +822,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 264 probes
+`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 268 probes
 of behavior. A behavior probe takes its name from the letter and number of the item
 (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. The calls the items mark
@@ -839,7 +837,7 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-All 53 public coding probes have goldens, including the corrected two-range
+All 57 public coding probes have goldens, including the corrected two-range
 `r8_negative_length_data`, the boundary case `r8_at_limit_data` and the direct
 archive of the stored ranges in `r10_stored_range_roundtrip`.
 
@@ -1040,8 +1038,8 @@ Before these corrections, `harness/limited make conform FILTER=Foundation/NSInde
 reported 290/335 PASS and 45 FAIL (18 mismatches and 27 build failures).
 The subsequent stored-range round trip alone reported 1/1 PASS.
 After the corrections, `tools/conform --results` judged the saved public
-results from the item worktree on 2026-12-13. It reported 336/336 PASS
-for this area and 1/1 PASS for each of the ten new
+results from the target build on 2026-12-13. It reported 340/340 PASS
+for this area, including the R8 and R10 boundaries, and 1/1 PASS for each of the ten new
 [`Foundation/ValueClasses` R2](ValueClasses.md#r-archiving) coder probes.
 
 [Not probed](#not-probed) covers the remaining questions about unwritten
@@ -1164,8 +1162,10 @@ and separate ranges.
 | `r8_adjacent` | (0, 4), (4, 2) | 6 | (0, 6) |
 | `r8_overlap` | (0, 4), (3, 3) | 6 | (0, 6) |
 | `r8_unordered` | (4, 2), (0, 2) | 4 | (0, 2), (4, 2) |
+| `r8_negative_length_end_0_single` | (1, -1) | 63 | (1, 63) |
 | `r8_negative_length_single` | (5, -1) | 59 | (5, 59) |
 | `r8_negative_length_below_minus_one_single` | (12, -4) | 52 | (12, 52) |
+| `r8_negative_length_end_64_single` | (65, -1) | 63 | (1, 63) |
 | `r8_negative_length_end_above_64_single` | (66, -1) | -1 | (66, -1) |
 | `r8_negative_length_data` | (5, -1), (40, 3) | 59 | (5, 59) |
 | `r8_at_limit_data` | (2, 1), (`Int.max - 1`, 1) | 2 | (2, 1), (`Int.max - 1`, 1) |
@@ -1205,9 +1205,11 @@ Each probe then records the count and ranges on that object.
   directly into a mutable set. It enumerates those two ranges on the object
   sent to the archiver and again on the decoded `NSIndexSet`, whose count
   is 4. This probe does not check mutability or call `add(_:)` after decoding.
-- Two R10 probes check insertion before any archiving. Adding (-6, 9) to
-  {8} gives count 7 and (8, 1), (58, 6) in `r10_negative_add_to_low`.
-  Adding the same range to {70} gives count 10 but no calls to the range
-  enumeration block in `r10_negative_add_to_high`.
+- Four R10 probes add (-6, 9) before any archiving. Starting with {8}
+  gives count 7 and (8, 1), (58, 6) in `r10_negative_add_to_low`.
+  Starting with {63} gives count 6 and (58, 6) in `r10_negative_add_to_63`.
+  Starting with {64} in `r10_negative_add_to_64` or {70} in
+  `r10_negative_add_to_high` gives count 10 and no calls to the range
+  enumeration block.
 - `r11_roundtrip_add` decodes (2, 3), (10, 1) with count 4. Index 4 is
   already present, so `add(4)` leaves both the count and ranges unchanged.

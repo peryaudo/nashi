@@ -425,18 +425,28 @@ do {
               reader.offset == 5 && reader.error as NSError? === reader.marker, "two runs with error at field \(position)")
     }
 
-    for (location, length, count) in [(12, -4, 52), (1, -1, 63), (65, -1, 63), (67, -2, -2)] {
-        let reader = RangeCoder()
-        reader.integers = ["NSRangeCount": 1, "NSLocation": location, "NSLength": length]
-        let decoded = NSMutableIndexSet(coder: reader)
-        let expected = [[count < 0 ? location : location & 63, count]]
-        check(decoded.map(ranges) == expected && decoded?.count == count && reader.error == nil, "negative length")
-        let copy = decoded?.copy() as? NSIndexSet
-        let output = RangeCoder()
-        copy?.encode(with: output)
-        check(copy.map(ranges) == expected && output.integers == ["NSRangeCount": 1, "NSLocation": expected[0][0],
-              "NSLength": count], "copy and re-encode a decoded range")
+    // R8. Ends 0 and 64 both produce the same run. End 65 keeps the signed length.
+    let negativeLengths = [(12, -4, 12, 52), (1, -1, 1, 63), (65, -1, 1, 63),
+                           (66, -1, 66, -1), (67, -2, 67, -2)]
+    for (location, length, start, count) in negativeLengths {
+        for kind: NSIndexSet.Type in [NSIndexSet.self, NSMutableIndexSet.self] {
+            let reader = RangeCoder()
+            reader.integers = ["NSRangeCount": 1, "NSLocation": location, "NSLength": length]
+            let decoded = kind.init(coder: reader)
+            let expected = [[start, count]]
+            check(decoded.map(ranges) == expected && decoded?.count == count &&
+                  (decoded is NSMutableIndexSet) == (kind == NSMutableIndexSet.self) &&
+                  reader.calls == ["integer NSRangeCount", "integer NSLocation", "integer NSLength"] &&
+                  reader.error == nil && reader.failures.isEmpty, "decode \(kind) range (\(location), \(length))")
+            let copy = decoded?.copy() as? NSIndexSet
+            let output = RangeCoder()
+            copy?.encode(with: output)
+            check(copy.map(ranges) == expected && copy?.count == count && output.objects.isEmpty &&
+                  output.integers == ["NSRangeCount": 1, "NSLocation": start, "NSLength": count],
+                  "copy and re-encode \(kind) range (\(location), \(length))")
+        }
     }
+    // R10. The highest index in the receiver determines whether insertion fits in one word.
     let low = NSMutableIndexSet(index: 63)
     low.add(in: R(-6, 9))
     check(low.count == 6 && ranges(low) == [[58, 6]], "merge in the low word")
