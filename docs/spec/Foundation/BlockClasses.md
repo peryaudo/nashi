@@ -243,6 +243,11 @@ Swift-only sources (R41). With that helper, walk the class obtained in
 Objective-C and the Swift dynamic class in the callback, then repeat for the
 copy and record copy identity (D6).
 
+No Swift-only probe can close this gap: Swift materializes every `@convention(block)`
+value it hands out (including through `withoutActuallyEscaping`, N5) as a heap block, so
+an uncopied stack literal never reaches Swift code. The finding is therefore answered
+by this entry, not by a new probe; no oracle request is needed.
+
 ### Other areas
 
 `Foundation/NSObject` S1–S4 cover descriptions of `NSObject` and test subclasses.
