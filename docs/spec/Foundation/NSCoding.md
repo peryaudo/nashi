@@ -1622,7 +1622,7 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
-The largest accepted multiplicity remains unknown. See Y19 under “Not probed”
+The largest accepted multiplicity remains unknown. Probes `y19_g_counted_2p29` and `y19_g_counted_2p30` (2²⁹, 2³⁰) bisect between the accepted 2²⁸ and the rejected 2⁶²; their goldens are pending an oracle run. See Y19 under “Not probed”
 for the discarded runs and the target's range check.
 
 ## Boundaries and interactions of each symbol
