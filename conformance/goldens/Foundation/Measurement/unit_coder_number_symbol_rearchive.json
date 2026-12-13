@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol_rearchive",
+  "records": [
+    {
+      "key": "string.type",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "string.value",
+      "kind": "value",
+      "value": "zz"
+    },
+    {
+      "key": "integer.type",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "integer.isFloating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integer.value",
+      "kind": "value",
+      "value": 7.0
+    },
+    {
+      "key": "fraction.type",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "fraction.isFloating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction.value",
+      "kind": "value",
+      "value": -2.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abc4083eea732fd0b4d1551b08b3bdcd452e585c17762b638059b5caa4446f5c"
+}

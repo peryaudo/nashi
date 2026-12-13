@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/Measurement/unit_coder_number_symbol_rearchive_twin",
+  "records": [
+    {
+      "key": "string.type",
+      "kind": "value",
+      "value": "string"
+    },
+    {
+      "key": "string.value",
+      "kind": "value",
+      "value": "shift"
+    },
+    {
+      "key": "integer.type",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "integer.isFloating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "integer.value",
+      "kind": "value",
+      "value": -40.0
+    },
+    {
+      "key": "fraction.type",
+      "kind": "value",
+      "value": "number"
+    },
+    {
+      "key": "fraction.isFloating",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fraction.value",
+      "kind": "value",
+      "value": 0.125
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d05b426400cbf107d5407a566e5b91100f997c787a04a48ca1aa1708a9fffc"
+}
