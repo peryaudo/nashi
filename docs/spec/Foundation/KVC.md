@@ -341,8 +341,9 @@ Probe names below are relative to `Foundation/KVC`.
   five failures on NSNumber-to-Bool conversion and two traps when
   assigning NSString to Bool setters. The focused `PropertyEncodings` test
   stopped at setup because the kept compiler's patch series ends at 0023.
-  The item flow needs a kept compiler built with patch 0024 to run that
-  test and rebuild the target and ProbeKit before judging the area.
+  The focused test stopped at setup again after rebasing onto main. The item
+  flow needs to build the compiler with patch 0024, rebuild the target and
+  ProbeKit with it, and rerun the focused test and Foundation/KVC judge.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
