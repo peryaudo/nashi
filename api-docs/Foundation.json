@@ -63522,6 +63522,882 @@
       "area": "Foundation/TypeIndex",
       "compileProbe": "Foundation/TypeIndex/compile_NSSwappedFloat",
       "membersTranscribed": false
+    },
+    {
+      "name": "UUID:Comparable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UUID : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:CustomReflectable",
+      "kind": "conformance",
+      "declaration": "extension UUID : CustomReflectable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UUID : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:Decodable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Decodable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:Encodable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Encodable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:ReferenceConvertible",
+      "kind": "conformance",
+      "declaration": "extension UUID : ReferenceConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UUID : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/init()",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.init(uuid:)",
+      "kind": "init",
+      "declaration": "init(uuid: uuid_t)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/init(uuid:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.init(uuidString:)",
+      "kind": "init",
+      "declaration": "init?(uuidString string: String)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/init(uuidstring:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.uuid",
+      "kind": "property",
+      "declaration": "var uuid: (UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8, UInt8) { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/uuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.uuidString",
+      "kind": "property",
+      "declaration": "var uuidString: String { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/uuidstring",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.random(using:)",
+      "kind": "method",
+      "declaration": "static func random(using generator: inout some RandomNumberGenerator) -> UUID",
+      "availability": {
+        "iOS": "26.4",
+        "iPadOS": "26.4",
+        "macCatalyst": "26.4",
+        "macOS": "26.4",
+        "tvOS": "26.4",
+        "visionOS": "26.4",
+        "watchOS": "26.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/uuid/random(using:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.customMirror",
+      "kind": "property",
+      "declaration": "var customMirror: Mirror { get }",
+      "requirementOf": "CustomReflectable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customreflectable/custommirror",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: UUID, rhs: UUID) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.<(_:_:)",
+      "kind": "operator",
+      "declaration": "static func < (lhs: UUID, rhs: UUID) -> Bool",
+      "requirementOf": "Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/comparable/<(_:_:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID.ReferenceType",
+      "kind": "typealias",
+      "declaration": "typealias ReferenceType = NSUUID",
+      "requirementOf": "ReferenceConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "6.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/referenceconvertible/referencetype",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID._bridgeToObjectiveC()",
+      "kind": "method",
+      "declaration": "func _bridgeToObjectiveC() -> NSUUID",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID._forceBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _forceBridgeFromObjectiveC(_ x: NSUUID, result: inout UUID?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID._conditionallyBridgeFromObjectiveC(_:result:)",
+      "kind": "method",
+      "declaration": "static func _conditionallyBridgeFromObjectiveC(_ input: NSUUID, result: inout UUID?) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "UUID._unconditionallyBridgeFromObjectiveC(_:)",
+      "kind": "method",
+      "declaration": "static func _unconditionallyBridgeFromObjectiveC(_ source: NSUUID?) -> UUID",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID",
+      "kind": "class",
+      "declaration": "class NSUUID",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : CVarArg",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : CustomStringConvertible",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:Equatable",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : Equatable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:Hashable",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : Hashable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : NSObjectProtocol",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : NSSecureCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:Sendable",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : Sendable",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID:_HasCustomAnyHashableRepresentation",
+      "kind": "conformance",
+      "declaration": "extension NSUUID : _HasCustomAnyHashableRepresentation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID._toCustomAnyHashable()",
+      "kind": "method",
+      "declaration": "func _toCustomAnyHashable() -> AnyHashable?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://github.com/apple/swift/blob/swift-5.4-RELEASE/stdlib/public/Darwin/Foundation/UUID.swift",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init()",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init(uuidString:)",
+      "kind": "init",
+      "declaration": "convenience init?(uuidString string: String)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidstring:)-8t9n3",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init(uuidBytes:)",
+      "kind": "init",
+      "declaration": "convenience init(uuidBytes bytes: UnsafePointer<UInt8>?)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidbytes:)-2p4d5",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.getBytes(_:)",
+      "kind": "method",
+      "declaration": "func getBytes(_ uuid: UnsafeMutablePointer<UInt8>)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/getbytes(_:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.uuidString",
+      "kind": "property",
+      "declaration": "var uuidString: String { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/uuidstring",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init(UUIDBytes:)",
+      "kind": "init",
+      "declaration": "convenience init(UUIDBytes bytes: UnsafePointer<UInt8>?)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidbytes:)-4fntq",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init(UUIDString:)",
+      "kind": "init",
+      "declaration": "convenience init?(UUIDString string: String)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidstring:)-8kcx",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(coder:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.compare(_:)",
+      "kind": "method",
+      "declaration": "func compare(_ otherUUID: UUID) -> ComparisonResult",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsuuid/compare(_:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "Foundation/UUID"
+    },
+    {
+      "name": "NSUUID.supportsSecureCoding",
+      "kind": "property",
+      "declaration": "class var supportsSecureCoding: Bool { get }",
+      "requirementOf": "NSSecureCoding",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nssecurecoding/supportssecurecoding",
+      "area": "Foundation/UUID"
     }
   ]
 }
