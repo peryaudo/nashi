@@ -309,8 +309,8 @@ open class NSKeyedArchiver: NSCoder {
         }
 
         // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
-        // values can be leaves. Frozen strings use NSMutableString (NSString.md O-M).
-        let cls: AnyClass = defaultCodingClass(object)
+        // values can be leaves. Check the storage class before applying coding substitutions.
+        let cls: AnyClass = storageCodingClass(object)
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
