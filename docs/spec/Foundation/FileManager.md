@@ -1020,3 +1020,9 @@ At `c3e06ba2f`, the `filemanager-codex` run of
 `make conform FILTER=Foundation/FileManager` printed only the conform invocation
 before `harness/long-run wait` reported `state=exited` and `exit=killed`.
 The judge returned no verdict.
+
+At branch head `77c37e2e6`, the `fm-public-current` run of
+`make conform FILTER=Foundation/FileManager` printed only the conform
+invocation and ended with `state=exited` and `exit=killed`. The judge printed
+no verdict. Both TypeIndex entries still match main in key order and values,
+and `Foundation/FileManager` remains listed in `conformance/TARGET_AREAS.txt`.
