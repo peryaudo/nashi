@@ -509,7 +509,10 @@ All probe names in this section are under `Foundation/Locale`.
 - The effect of separators on `NSLocale.languageIdentifier` when the region
   implies a different script from the language alone. Comparing `zh_Hant_HK`
   with `zh-Hant-HK`, and `uz-Arab-AF` with `uz_Arab_AF`, would show whether
-  separators affect script omission in these cases.
+  separators affect script omission in these cases. Comparing `zh_Hans_HK`
+  with `zh_Hant_HK` and `zh-Hans-HK` with `zh-Hant-HK` would show whether
+  `languageIdentifier` preserves an explicit script that differs from the
+  inferred default for the same language and region.
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
   `currentLocaleDidChangeNotification` being posted: a probe cannot change the simulator's
