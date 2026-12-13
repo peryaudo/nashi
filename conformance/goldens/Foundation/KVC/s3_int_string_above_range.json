@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_int_string_above_range",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "9223372036854775807"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "333051ea965abbb2b963476359af87acec227e9d5df146e3f635b59f892beb76"
+}

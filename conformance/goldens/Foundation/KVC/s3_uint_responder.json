@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s3_uint_responder",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "10000000000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db45bdf4daf6818fe86dc05eafbbbf9834522e9c5cb975a663f113e4d01d7c2c"
+}
