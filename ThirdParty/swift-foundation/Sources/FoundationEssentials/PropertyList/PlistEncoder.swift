@@ -13,7 +13,7 @@
 internal import Synchronization
 
 #if canImport(_NashiPropertyListFormat)
-internal import _NashiPropertyListFormat
+public import _NashiPropertyListFormat
 #endif
 
 //===----------------------------------------------------------------------===//

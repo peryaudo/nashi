@@ -492,7 +492,8 @@ FoundationEssentials uses the same imported open enumeration for the Codable pro
 APIs that Foundation uses for its serializer. Apple's framework build shares the type through
 `PropertyListSerialization.PropertyListFormat`. Nashi shares the C declaration to keep the
 dependency from Foundation to FoundationEssentials.
-The encoder imports the declaration’s module directly to access its cases.
+The encoder publicly imports the declaration’s module because its public outputFormat
+property exposes that type.
 
 Files changed: `Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`,
 `Sources/FoundationEssentials/PropertyList/PlistDecoder.swift`,
