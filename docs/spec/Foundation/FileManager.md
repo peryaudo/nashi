@@ -431,6 +431,9 @@ Errors
   `.numbers`, `.key`, `.xpc`, `.kext`, `.prefPane`, `.saver`, `.dSYM`,
   `.photoslibrary`, `.APPEX`, `.mdimporter`, `.qlgenerator`, and `.wdgt`. Children are
   visited under the other tested names, including `.app.bak`.
+  In `enumerator_url_package_suffixes_extra`, the oracle lists all 24 directories.
+  It omits children under `.pkg`, `.mpkg`, `.scptd`, `.band`, `.service`, `.wdgt`,
+  and `.lpdf`, and visits children under the other 17 tested suffixes.
   In `enumerator_url_package_metadata`, children of both `.app` directories are skipped,
   with or without `Contents/Info.plist`. Children of both suffixless directories, the `.txt`
   directory with that file, and both `.zzqpkg` directories are visited. The probe records
@@ -482,14 +485,10 @@ Errors
   document-type declarations. A paired app-build probe could settle the effect of a declaration
   on that suffix. It would still take a general rule or a complete authoritative source for
   the default suffix domain to implement package classification under R68.
-  Answer to review findings on the five package goldens: the suffix domain is every string, so
-  no probe can record it whole (R68); the goldens already sample 40+ suffixes, cases and nesting.
-  A paired build with and without a document-type declaration is outside what probe files can
-  supply, so no probe change is possible. Until an authoritative rule exists, the observed
-  directories are the only settled facts and nothing else is claimed.
-  Added `enumerator_url_package_suffixes_extra`: 24 further suffixes (installer, script, disk-image,
-  compiled-resource and unregistered ones) widen the sampled default domain; a golden from the oracle
-  is still needed and no declaration-varying build is claimed.
+  The suffix probes, including `enumerator_url_package_suffixes_extra`, record examples
+  from the fixed app build. They leave the behavior of unobserved suffixes and the effect
+  of app declarations open. R68 requires a general rule or a complete authoritative source
+  before implementing classification.
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -528,3 +527,8 @@ The flow's `make conform FILTER=Foundation/FileManager` exited 2. It reported
 `enumerator_url_skips_package_descendants`. These probes observe descent for particular
 directories in the oracle app. Implementing classification for arbitrary directories requires
 a general rule or a complete authoritative source for the suffix domain (R68).
+
+The latest flow run of `make conform FILTER=Foundation/FileManager` exited 2 and
+reported `Foundation/FileManager: public 246/252 PASS (6 TRAP)`. The new
+`enumerator_url_package_suffixes_extra` probe traps at the same unimplemented
+package-classification check as the five probes above.
