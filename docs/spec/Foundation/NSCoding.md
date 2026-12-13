@@ -2239,3 +2239,8 @@ Main later moved the `NSCalendar.Identifier` entry to
 name twice: main's entry and the branch's. The branch's entry is now main's,
 taken verbatim, as for the ten above. `compile_type_NSCalendar_Identifier` and
 its golden stay as coverage that no API listing entry names.
+
+Rechecked for the ten at main `f92c5468a`: in the branch's file, and in the
+file a trial merge (`git merge-tree`) of main with the branch gives, the ten
+entries equal main's in keys, values and order. Main holds the ten
+`Foundation/TypeIndex` compile probes that they name.
