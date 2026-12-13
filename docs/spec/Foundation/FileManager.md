@@ -423,9 +423,6 @@ Errors
   an `.app` root and yields its nested `.app` entry without visiting its child.
   From a plain root it yields the `.app` entry and omits its subtree. Without
   package skipping both walks visit the descendants.
-  The target judge reports four traps for package skipping. The metadata probe no longer
-  calls `URL.resourceValues(forKeys:)`, which the API inventory lacks, so its golden needs
-  a new oracle run.
   In `enumerator_url_appledouble`, the URL enumerator skips `._v` and nested `._w` but
   includes the directory `._dir` and visits its child by default. Hidden skipping also excludes
   `._dir`, its child, and `.plain`. Shallow enumeration includes `._dir` and `.plain`.
@@ -451,9 +448,9 @@ Errors
   suffix in probe app builds with and without a public document-type declaration
   marking it as a package. Record whether the enumerator visits its child with package
   skipping enabled. That needs a probe app build with the declaration, which the probe
-  files cannot supply; `isPackageKey` stays unrecorded until URL resource values enter the inventory. The existing probes cover
-  `Contents/Info.plist` and package roots. Classification still needs a general
-  rule or a complete source for the suffix domain (R68).
+  files cannot supply. Recording `isPackageKey` requires URL resource values in the
+  API inventory. The existing probes cover `Contents/Info.plist` and package roots.
+  Classification still needs a general rule or a complete source for the suffix domain (R68).
 - AppleDouble filtering for symbolic links and other non-directory entries in URL enumeration.
   Compare `._`-prefixed links to files and directories, dangling links, and FIFOs against the
   regular-file and directory cases in `enumerator_url_appledouble`.
@@ -483,3 +480,7 @@ After the package-suffix probe was added and the implementation updated, the tar
 judge reported `Foundation/FileManager: public 247/247 PASS`. The flow reran
 `make conform FILTER=Foundation/FileManager` against the corrected package-suffix golden.
 It exited 0 and again reported `Foundation/FileManager: public 247/247 PASS`.
+After the sampled suffix classifier was removed and the package metadata golden refreshed,
+the target judge reported `Foundation/FileManager: public 246/251 PASS (5 TRAP)`.
+All five package enumeration probes trap when the target attempts to classify a directory
+with `skipsPackageDescendants` enabled.
