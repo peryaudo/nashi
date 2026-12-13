@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Locale/available_identifiers_repeat_stable",
+  "records": [
+    {
+      "key": "locale_same_order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "nslocale_same_order",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "count_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "928818f5f38b936a773ad337bfd77a6b29e50d428e0d82620f1ba4fa4fb0b48d"
+}

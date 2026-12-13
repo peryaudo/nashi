@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/Locale/available_lists_repeat_stable",
+  "records": [
+    {
+      "key": "numbering_same_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "collations_same_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "region_codes_same_order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "currency_codes_same_order",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b68c9ffa3e3abee7fd3d1543ca59cdc78edbaa408f64913fd9df14cdfd9d57c"
+}
