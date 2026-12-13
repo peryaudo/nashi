@@ -114,7 +114,7 @@ open class PropertyListEncoder {
                 return try _encodeXML(value)
             case .openStep:
                 throw CocoaError(.propertyListWriteInvalid, userInfo: [NSDebugDescriptionErrorKey:"Property list format .openStep not supported for writing"])
-#if FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK || canImport(_NashiPropertyListFormat)
             @unknown default:
                 throw CocoaError(.propertyListWriteInvalid, userInfo: [NSDebugDescriptionErrorKey:"Unknown property list format \(format)"])
 #endif
@@ -186,7 +186,7 @@ open class PropertyListEncoder {
                 return try _encodeXML(value, configuration: configuration)
             case .openStep:
                 throw CocoaError(.propertyListWriteInvalid, userInfo: [NSDebugDescriptionErrorKey:"Property list format .openStep not supported for writing"])
-#if FOUNDATION_FRAMEWORK
+#if FOUNDATION_FRAMEWORK || canImport(_NashiPropertyListFormat)
             @unknown default:
                 throw CocoaError(.propertyListWriteInvalid, userInfo: [NSDebugDescriptionErrorKey:"Unknown property list format \(format)"])
 #endif

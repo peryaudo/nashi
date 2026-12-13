@@ -18,3 +18,8 @@ module _NashiFormatterTypes [system] {
 
     export *
 }
+
+module _NashiPropertyListFormat [system] {
+    header "NashiPropertyListFormat.h"
+    export *
+}

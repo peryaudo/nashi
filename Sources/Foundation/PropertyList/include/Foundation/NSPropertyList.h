@@ -16,12 +16,7 @@
 
 #include <Foundation/NSObject.h>
 
-typedef enum __attribute__((enum_extensibility(open), swift_private)) NSPropertyListFormat : NSUInteger NSPropertyListFormat;
-enum NSPropertyListFormat : NSUInteger {
-    NSPropertyListOpenStepFormat __attribute__((swift_name("openStep"))) = 1,
-    NSPropertyListXMLFormat_v1_0 __attribute__((swift_name("xml"))) = 100,
-    NSPropertyListBinaryFormat_v1_0 __attribute__((swift_name("binary"))) = 200,
-};
+#include <_FoundationCShims/NashiPropertyListFormat.h>
 
 enum : NSInteger {
     NSPropertyListReadCorruptError = 3840,

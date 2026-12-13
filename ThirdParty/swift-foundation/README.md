@@ -485,3 +485,16 @@ Files changed: none.
 
 Files added: `Sources/Foundation/URLBridging.swift`,
 `Sources/Foundation/URLComponentsBridging.swift`.
+
+### `property-list-format`
+
+FoundationEssentials uses the same imported open enumeration for the Codable property-list
+APIs that Foundation uses for its serializer. Apple's framework build shares the type through
+`PropertyListSerialization.PropertyListFormat`. Nashi shares the C declaration to keep the
+dependency from Foundation to FoundationEssentials.
+
+Files changed: `Sources/FoundationEssentials/PropertyList/PlistEncoder.swift`,
+`Sources/FoundationEssentials/PropertyList/PlistDecoder.swift`,
+`Sources/_FoundationCShims/include/module.modulemap`.
+
+Files added: `Sources/_FoundationCShims/include/NashiPropertyListFormat.h`.

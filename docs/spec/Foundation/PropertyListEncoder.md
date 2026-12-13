@@ -560,11 +560,10 @@ symbols of the area is declared and implemented on the target already.
 - [OSS-E] states the availability of the conformance to `Sendable` as iOS 16.0, and [E] lists
   the conformance without a version of its own; `api-docs` keeps the class's 8.0. No probe can
   tell the two apart on a target whose deployment version is above both.
-- `PropertyListDecoder.PropertyListFormat`, the type of `outputFormat`, is on the target an
-  enumeration of its own with the cases `xml` (100), `binary` (200) and `openStep` (1),
-  declared in [OSS-D]; that file makes it an alias of
-  `PropertyListSerialization.PropertyListFormat` only in the build of Apple's framework. It
-  belongs to the area of `PropertyListDecoder` and has no `api-docs` entry yet.
+- `PropertyListDecoder.PropertyListFormat`, the type of `outputFormat`, names the same imported
+  `NSPropertyListFormat` as `PropertyListSerialization.PropertyListFormat` on the Nashi target.
+  Apple's framework build aliases the serializer's type in [OSS-D]. The shared declaration
+  retains the raw values and open-enum behavior described in [PropertyList.md](PropertyList.md).
 
 ## For the implementer
 
@@ -586,42 +585,10 @@ it records the same.
   with the provider's static configuration.
 - The format is read once, when a call begins.
 
-What the probes need of the target that this area does not hold. It was found by reading the
-probe sources and [OSS-D], [OSS-S]; nothing was built.
+The target builds the serializer under `Foundation/PropertyList` and shares its format
+declaration with the Codable APIs. The public probe `compile_outputFormat` checks the two
+format spellings on the encoder property.
 
-- 259 of the 280 public probes name `PropertyListSerialization.PropertyListFormat` (the helper
-  that makes an encoder takes the format under that name), and 199 of them also call
-  `PropertyListSerialization.propertyList(from:options:format:)` and
-  `data(fromPropertyList:format:options:)` to read binary output back (see "Probes"). The 21
-  that name neither are the seven compile probes except `compile_outputFormat`, which is among
-  the 259, and `configuration_instance_openstep`, the four `format_openstep_encode_*`,
-  the four `top_level_error_details_*`, `init_default_user_info`,
-  `init_reference_semantics_user_info`, `userinfo_assign_whole_dictionary`,
-  `userinfo_int_value`, `userinfo_same_raw_value` and `userinfo_set_and_read_back`.
-- `PropertyListSerialization` is the area `Foundation/PropertyList` (ADR-0055 (e)); its class,
-  its two methods and the codec behind them are that area's, and this unit declares none of
-  it, so that the class and its `api-docs` entries exist once. Until that class is on main for
-  the target, the 259 probes do not build there and the area cannot be listed. The dependency
-  goes one way: no probe of this area is needed by that one. The item that lists this area
-  therefore comes after `Foundation/PropertyListListing` (which lists `Foundation/PropertyList`
-  and itself follows `Foundation/PropertyListSources`); its BACKLOG line needs that `after=`,
-  which the probes cannot supply. No probe is changed for it: the read-back through
-  `PropertyListSerialization` is how the binary output is observed ("After the second
-  review"), and dropping it would lose what those probes check.
-- Answer to review: the 261 build failures ("cannot find type PropertyListSerialization") are
-  this dependency and no probe error; the 21 probes that do not name it pass alone. The BACKLOG
-  line of the listing item lacks the `after=Foundation/PropertyListListing` asked for above,
-  which only the planner can add (probes and memo cannot). While `Foundation/PropertyList` is
-  marked stuck, this area stays unlisted. No probe or golden changes: the area's probes pass
-  under the official toolchain, and the encoder itself comes from swift-foundation.
-- The two names of the format must be one type, in whichever direction the alias runs:
-  `compile_outputFormat` binds the key path of `outputFormat` under both, and the helper hands
-  a `PropertyListSerialization.PropertyListFormat` to the property. [alias] and [PF] make the
-  enumeration `PropertyListSerialization`'s and the decoder's name the alias; on the target
-  the enumeration is the decoder's ([OSS-D]), and [OSS-S] shows the other direction, the alias
-  inside `PropertyListSerialization`. Either satisfies every probe of this area; which one
-  the target takes is decided in `Foundation/PropertyList`, where a probe that prints the
-  type's name would tell them apart.
 - A read-back probe that fails while the `binary_bytes_*` probes of the same kinds pass has
   its cause in the reader or the XML writer of `PropertyListSerialization` ("After the second
   review"): the digits of a real, the line breaks of data, the words for the infinities and

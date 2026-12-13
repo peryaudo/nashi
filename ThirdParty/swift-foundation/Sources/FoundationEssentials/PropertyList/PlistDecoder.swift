@@ -13,6 +13,10 @@
 internal import _FoundationCShims
 internal import Synchronization
 
+#if canImport(_NashiPropertyListFormat)
+public import _NashiPropertyListFormat
+#endif
+
 //===----------------------------------------------------------------------===//
 // Plist Decoder
 //===----------------------------------------------------------------------===//
@@ -30,6 +34,8 @@ internal import Synchronization
 open class PropertyListDecoder {
 #if FOUNDATION_FRAMEWORK
     public typealias PropertyListFormat = PropertyListSerialization.PropertyListFormat
+#elseif canImport(_NashiPropertyListFormat)
+    public typealias PropertyListFormat = __NSPropertyListFormat
 #else
     public enum PropertyListFormat : UInt, Sendable  {
         case xml = 100
