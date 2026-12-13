@@ -46,8 +46,9 @@ and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies. Subsequent verification attempts ended before a verdict. The build retry at
 `72611d10a` and the conformance retries through `10430bfce` reported
-`state=exited` and `exit=killed`. The latest attempt printed
-`tools/conform --filter Foundation/NSCoding` and produced no probe count.
+`state=exited` and `exit=killed`. A fresh conformance retry at `d4b1ce267`
+printed `tools/conform --filter Foundation/NSCoding` and exited with the same
+status before producing a probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
