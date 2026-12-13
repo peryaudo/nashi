@@ -428,6 +428,18 @@ split the text
   matches are 7..<8 with positive lookbehind and 4..<5 with negative
   lookbehind. With negative lookahead, positive lookbehind matches 10..<11
   and negative lookbehind gives nil. Offsets are base-relative UTF-16.
+- Case-insensitive, variable-length lookbehind combined with `\b` or `\B` at the lower
+  bound of a search range, unanchored and anchored, with nil, `en_US` and `tr_TR` locales,
+  on a nonzero-origin slice that holds the preceding letter and on one equal to the range:
+  `range_regex_lookbehind_word_boundary_slice`. A match of the lookbehind with `\b` there
+  means the lookbehind sees the preceding letter while the boundary assertion does not.
+- Case-insensitive, variable-length lookbehind combined with `$`, with positive and negative
+  lookahead, and with both, anchored, with nil, `en_US` and `tr_TR` locales, in ranges that
+  end before the combining mark of a decomposed grapheme, after it, or one unit further, on
+  a slice that holds the text after the range:
+  `range_regex_lookbehind_end_anchor_grapheme`. A lookahead for the mark or for the
+  following hyphen tells whether it sees past the upper bound, and `$` whether that bound
+  ends the input, for each locale.
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
 - An empty range at the trailing surrogate of a supplementary scalar, with a set holding
