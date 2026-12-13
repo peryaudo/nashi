@@ -257,7 +257,7 @@ Unspecified about the units: confirm with a probe
   `picoseconds`: answered above (`units_duration_subsecond`).
 - Whether each tabled symbol and coefficient is as the table writes it: answered above, the
   whole domain recorded (`units_table_length`, `units_table_mass`, `units_table_duration`,
-  `units_table_temperature`).
+  `units_duration_subsecond`, `units_table_temperature`).
 - Whether a predefined class property gives the same object on every read: yes
   (`units_class_property_identity`).
 - Whether `Dimension.isEqual` compares the class, the symbol, the converter: all three
@@ -669,8 +669,10 @@ Conformances
   full character count (`unit_init_symbol_long`).
 - `unit_coder_plain_round_trip` reads an equal, distinct object of class `Unit` with symbol
   `pts`. `unit_secure_in_array` reads the two unit symbols `pts` and `goal`.
-- `unit_coder_specifier_table` records the archive specifier for every predefined unit in
-  this area. The custom length has a specifier of −1.0, and the plain unit has no specifier key.
+- `unit_coder_specifier_table` records the archive specifier for all 48 predefined units in
+  this area. It records the numeric value −1 for the custom length and the absence of a
+  specifier key for the plain unit. The table reports numeric values. The meters archive's
+  scalar type is established separately by `unit_coder_reread_specifier_type`.
 - `unit_coder_dimension_round_trip` reads both the custom length and Fahrenheit as equal
   units with identical converter bits. The custom length retains its runtime class.
 - `unit_coder_predefined` reads a grams root as a distinct, equal unit and reads the kilometers
