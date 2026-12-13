@@ -113,24 +113,29 @@ letters and digits becomes `_`, with none at the ends. Examples:
 
 Domain: `String(describing: T.self)` for a type `T` of Foundation. Rules the goldens show (oracle
 observation): a class bridged to an Objective-C class prints its Objective-C name (`Bundle` prints
-`NSBundle`, `Progress` prints `NSProgress`, `FileManager` prints `NSFileManager`); of the bridged
-structures only `Decimal` prints an NS name (`NSDecimal`), while `Locale`, `IndexPath`,
-`DateInterval` and `AttributedString` print their Swift names; a nested type prints without its
-parent (`Decimal.FormatStyle`); a Swift-only type and an enumeration print the bare Swift name.
+`NSBundle`, `Progress` prints `NSProgress`, `FileManager` prints `NSFileManager`); `Decimal`, the
+imported C structure `NSDecimal` renamed in Swift, prints its C name (`NSDecimal`), while
+`Locale`, `IndexPath`, `DateInterval` and `AttributedString` print their Swift names; a nested
+type prints without its parent (`Decimal.FormatStyle`); a Swift-only type prints its Swift name.
+Enumerations: Swift-only ones and imported ones whose name is unchanged print that name; the
+rule for an imported enumeration renamed in Swift is whatever the golden of the public
+`compile_ComparisonResult_name` records (C name `NSComparisonResult`), and the memo claims no
+rule beyond it.
 Public probes (`compile_<Name>_name`, key `name`), by category: bridged classes `Bundle`,
 `FileManager`, `Progress`, `ByteCountFormatter`, `DateComponentsFormatter`; classes whose Swift
 name has the NS prefix `NSExpression`, `NSOrderedSet`; bridged structures `Locale`, `IndexPath`,
 `DateInterval`, `Decimal`, `AttributedString`; `Dimension` subclass `UnitLength`; imported NS
-enumerations `NSGrammaticalCase`, `NSKeyValueSetMutationKind`; an imported typed-string
+enumerations `NSGrammaticalCase`, `NSKeyValueSetMutationKind`; renamed imported enumeration
+`ComparisonResult`; an imported typed-string
 structure `NSKeyValueChangeKey`; Swift-only enumerations `SortOrder`, `InflectionConcept`; a
 Swift-only structure `FormatStyleCapitalizationContext`; Swift-only error structure `CocoaError`; nested types
 `Decimal.FormatStyle` and `Date.FormatStyle`. Their goldens are written by the oracle. The claim is
-limited to these 22 recorded names (each category the holdout samples has a public entry: imported typed-string structure, Swift-only enumeration, and the others above);
+limited to these 23 recorded names (each category the holdout samples has a public entry: imported typed-string structure, Swift-only enumeration, and the others above);
 the rest of the domain is not recorded, and the memo states no rule for it beyond what these show.
 
 ## Probe files
 
-- Public: 291 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
-  `compiled` = true, one per entry with an iOS version; 22 record a printed type name, 7 record
+- Public: 292 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+  `compiled` = true, one per entry with an iOS version; 23 record a printed type name, 7 record
   runtime presence or version reached.
 - Holdout: files under the protected holdout path.
