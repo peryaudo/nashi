@@ -447,14 +447,25 @@ The overlay's storage and forwarding details are historical implementation detai
   `coding_coder_unkeyed_encode_configured` and
   `coding_coder_unkeyed_decode_round_trip`.
 
+- U49. What a custom coder that requires secure coding is asked to read, in
+  order and with the allowed classes of each class-restricted read, is taken
+  from `coding_coder_keyed_decode_secure_replay` (a configured request) and
+  `coding_coder_keyed_decode_secure_replay_default` (absent values). Darwin
+  declares no overridable Swift member for these reads, so the probes add the
+  documented Objective-C selectors `decodeObjectOfClass:forKey:` and
+  `decodeObjectOfClasses:forKey:` to the coder (D-member
+  `nscoder/decodeobject(of:forkey:)`).
+- U50. Whether position 0 and flag bit 2 follow request mutability or
+  configuration is decided by the secure coder's named fields for a fresh
+  mutable request (`coding_coder_keyed_encode_fresh_mutable`), a fully
+  configured immutable one obtained by decoding
+  (`coding_coder_keyed_encode_configured_immutable`) and an immutable one with
+  an initializer's non-default policy and timeout
+  (`coding_coder_keyed_encode_initialized_immutable`). U47's samples alone do
+  not separate the two.
+
 ### Not probed
 
-- Secure custom decoding uses the keyed property names and class-restricted
-  object reads. A secure replay of the configured request would establish the
-  allowed classes and which reads the simulator performs.
-- Encoding a configured immutable copy and a fresh mutable request to custom
-  coders would isolate how mutability and configuration affect position 0 and
-  flag bit 2. The target uses request mutability for both.
 - The UID probes mask both addresses. The target uses the UID object address
   and a shared type address for the two positions.
 
