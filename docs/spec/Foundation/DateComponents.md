@@ -342,22 +342,27 @@ Probe names below are relative to Foundation/DateComponents.
 
 The Nashi target judge reported `218/218 PASS` for the public probes in this area.
 
+## Added probes (awaiting oracle goldens)
+
+`set_value_flag_units` records `setValue` and `value(for:)` through the flag units;
+`description_fixed_offset_and_named_zone` records description, debug description and mirror
+children for nonzero fixed and named zones; `archive_decode_leap_month_absent_and_false`
+records bridged flags after decoding absent, false and true flags;
+`valid_explicit_false_leap_month_in_leap_month` records validity with an explicit false flag
+in an actual leap month.
+
 ## Not probed
 
-- Record the component description and mirror child for a nonzero fixed offset and a
-  named daylight-saving zone.
 - Class generic access to the flags: get an unset flag and an explicitly false flag, then set
   -1, 0, 1 and Int.max through the leap-month and repeated-day units and read the properties
   and bridged flags. Also try unsupported raw units with one and several bits set.
-- Inspect bridged flags before and after decoding an archive with absent and false flag
-  keys. Inspect an archive with all fifteen numeric fields populated to settle the
+- Inspect an archive with all fifteen numeric fields populated to settle the
   keys for fields absent from the existing XML samples.
 - Archive a nonzero fixed-offset time zone and an autoupdating zone to determine the
   keyed name and data. Decode a named zone whose supplied TZif data differs from
   the installed zoneinfo to determine whether decoding honors the supplied rules.
 - Check the class-description prefix for empty components and check class hashes across processes.
-- Check validity with a negative nanosecond at the start of a minute and an explicitly false
-  leap-month flag in an actual leap month.
+- Check validity with a negative nanosecond at the start of a minute.
 
 ## Domains recorded whole
 
