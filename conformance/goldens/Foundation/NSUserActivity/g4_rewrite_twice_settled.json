@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_rewrite_twice_settled",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d165107a3a7d16a3ac7443bf8a68f0a979635f33dea2520c79f873346e23bc3f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_rewrite_invalidate_read",
+  "records": [
+    {
+      "key": "needs_save",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93f59961866109ecfb89cb03683166803a0fe8bfac5e7ccc5d5b98aeb9a4a952"
+}

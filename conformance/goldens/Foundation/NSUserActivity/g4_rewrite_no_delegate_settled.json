@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_rewrite_no_delegate_settled",
+  "records": [
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "189e5d1f5365a26e6bf63a7dc9472f7571d50e71a539745f3f9bad9c38cda97d"
+}

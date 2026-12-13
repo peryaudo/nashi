@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSUserActivity/g4_rewrite_invalidate_settled_other",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["willSave"]
+    },
+    {
+      "key": "needs_save_after_spin",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c7f6dc49930c4b8752d627adbb6622b6c986372eada48ed8cbf1f70c968f02a"
+}
