@@ -340,32 +340,6 @@ Probe names below are relative to `Foundation/KVC`.
   types. The two conversions require distinct metadata to preserve S3's
   Boolean behavior and Int8 truncation.
 
-  The flow's target judge reported 172 of 185 passing (11 failures and two
-  traps). The saved target records show false for 256, all three fractional
-  inputs, negative infinity and NaN in `s3_bool_computed_number_256`,
-  `s3_bool_computed_number_fraction`, `s3_bool_computed_number_infinity` and
-  `s3_bool_computed_number_nan`, respectively. The inherited setter also stores
-  false for 0.5. The NSString assignments in `s3_bool` and `s3_bool_computed`
-  trap in scalar conversion. These results are consistent with dispatch through
-  the older `c` encoding.
-  The focused `PropertyEncodings` test reproduced the compiler mismatch
-  independently of the KVC judge. It exited 5 in setup with zero tests run:
-  the installed compiler's recorded patch series ends at 0023, while this
-  tree requires 0024. Verification requires a compiler built through 0024
-  and fresh target, ProbeKit and probe builds so the setters under test
-  carry the new encodings.
-
-  The same run reports six compile errors in the Point, Size and Rect
-  variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
-  these probes with `import Foundation`. The target compiler reports that
-  `CGPoint`, `CGSize` and `CGRect` are out of scope, before any KVC setter
-  can run. The M5 geometry work (PROMPT.md §9.1, with the module boundary
-  discussed in `docs/spec/Foundation/CGFloat.md`) must supply those types
-  and make them visible through `import Foundation`. Their type
-  declarations are outside this area's API inventory. For each type, the
-  responder probe checks an accessor returning the structure and the
-  value probe checks an NSValue carrying its bytes. `s8_responder_to_range` and
-  `g6_range_set_roundtrip` exercise an NSRange setter on the target.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
@@ -532,6 +506,31 @@ Earlier areas’ goldens send keys to the root class's getter:
   answers an array of 3. The NSDictionary page sends such keys, without the `@`, to the
   inherited getter. These are therefore the root getter's answers for `count` and `allKeys` on
   a dictionary.
+
+## Target verification
+
+The flow's `make conform FILTER=Foundation/KVC` exited 2 with 172 of 185
+public probes passing, 11 failures and two traps.
+
+- Boolean setters. The target recorded false for 256, all three fractional
+  inputs, negative infinity and NaN in the computed setter, and for 0.5 in the
+  inherited setter. The NSString assignments in `s3_bool` and `s3_bool_computed`
+  trapped in scalar conversion. These results are consistent with dispatch
+  through the older `c` encoding. The focused `PropertyEncodings` test exited 5
+  during setup with zero tests run because the installed compiler's recorded
+  patch series ends at 0023. The branch includes patch 0024. Verification needs
+  a compiler built through 0024 and fresh target, ProbeKit and probe builds so
+  the setters carry the updated encodings.
+- Geometry setters. The six point, size and rectangle cases in
+  `s8_responder_to_*` and `s8_value_to_*` compiled on the simulator with
+  `import Foundation`. The target compiler reports that `CGPoint`, `CGSize`
+  and `CGRect` are out of scope, so these cases have yet to exercise KVC on
+  the target. Those declarations are outside the KVC API inventory. The M5
+  geometry work (PROMPT.md §9.1 and [the Foundation module boundary](CGFloat.md))
+  must make the types available through `import Foundation`. The responder
+  probes check the typed conversion message and the value probes check the
+  boxed bytes. `s8_responder_to_range` and `g6_range_set_roundtrip` exercise an
+  NSRange setter on the target.
 
 ## Not probed
 
