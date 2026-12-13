@@ -837,6 +837,12 @@ Change time across a creation-date read
   declaration. That change and the search for a type-declaration source above are the two
   open inputs for package classification.
 
+The three findings (system package types, app-declared package types, creation-date
+persistence) were rechecked at `main` `070909bde` on 2026-12-13: `oracle/`, `harness/`,
+`tools/` and `BACKLOG.md` name none of the four package declaration keys and no relaunch.
+The answers here and in "Package classification" stand, with no new probe or golden and no
+oracle request.
+
 ## Probes
 
 The probe author writes the compile probes the `compileProbe` fields name, and behavior probes
