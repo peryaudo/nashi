@@ -4,9 +4,13 @@ import re
 
 CUT = "make check: ... earlier output omitted ..."
 AREA = r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*"
+DIGEST = r"sha256:[0-9a-f]{64}"
+AREA_FIELD = rf"({AREA}|{DIGEST})"
+PROBE_AREA = re.compile(rf"({AREA})/")
+REDACTED_PROBE = re.compile(rf"FAIL: {AREA_FIELD}/({DIGEST})$")
 PROBE = re.compile(rf"(?:RATCHET (?:a holdout probe of )?|OVERFIT |GATE |FAIL |TRAP |NO_GOLDEN |REGRESSED )"
                    rf"({AREA}(?:/[A-Za-z0-9_]+)?)(?=[:\s]|$)")
-AREA_FAILED = re.compile(rf"conform: ({AREA}): .*; FAILED$")
+AREA_FAILED = re.compile(rf"conform: {AREA_FIELD}: .*; FAILED$")
 XCTEST = (
     re.compile(r"Test Case '([^']+)' failed\b"),
     re.compile(r".*?: error: ([\w.]+\.test\w+) : "),
@@ -29,11 +33,17 @@ def lint_lines(command, preland):
 def public_output(command, text, held, preland=False):
     """Keep a tool's command traces inside its block and sensitive fields out of the report."""
     lines = []
+    lint = lint_lines(command, preland)
     for line in text.split("\n"):
         if held and held.named(line):
-            prefix = "" if lint_lines(command, preland) else "FAIL: "
+            if not lint and (summary := AREA_FAILED.match(line)):
+                lines.append(f"conform: {held.safe(summary[1])}: redacted; FAILED")
+                continue
             for name in sorted(details(command, [line], preland)):
-                lines.append(prefix + held.safe(name))
+                field = held.safe(name)
+                if not lint and field != name and (area := PROBE_AREA.match(name)):
+                    field = held.safe(area[1]) + "/" + field
+                lines.append(field if lint else "FAIL: " + field)
         else:
             lines.append(" " + line if line.startswith(("$ ", "make check:")) else line)
     return "\n".join(lines)
@@ -47,7 +57,12 @@ def details(command, lines, preland):
                 and not re.match(r"(?:hook-test: \d+ cases, \d+ failures$|holdout-names-check: \d+ of the \d+ files )", line)}
     names = set()
     areas = set()
+    covered = set()
     for line in lines:
+        if match := REDACTED_PROBE.match(line):
+            covered.add(match[1])
+            names.add(match[2])
+            continue
         if command == "tools/conform --target-areas" and line.startswith("conform: conformance/TARGET_AREAS.txt"):
             # Only diagnostics identify failures. The command also lists all current areas.
             problem = line.split(".txt", 1)[1].split(", which ", 1)[0]
@@ -60,4 +75,5 @@ def details(command, lines, preland):
         if match := AREA_FAILED.match(line):
             areas.add(match[1])
     # A summary of a failed area adds nothing to the probes it already named.
-    return names | (areas - {"/".join(name.split("/")[:2]) for name in names})
+    covered.update("/".join(name.split("/")[:2]) for name in names)
+    return names | (areas - covered)

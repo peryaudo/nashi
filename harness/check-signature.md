@@ -60,8 +60,14 @@ lints. Output within the limit has no marker.
 Both judges indent command output beginning with `$ ` or `make check:`
 by one space so nested command traces stay inside their block. A line
 naming a holdout contributes only its redacted failure fields, one per
-line, prefixed with `FAIL: ` outside lints. The judges and the reader
-share the rules in `harness/check_details.py`.
+line, prefixed with `FAIL: ` outside lints. A redacted probe is written
+as `FAIL: <Module>/<Area>/sha256:<digest>`, where the digest covers the
+full probe identifier. If the area itself needs redaction, its digest
+replaces `<Module>/<Area>` in both the failure and the conform summary.
+The reader uses the area to exclude a matching summary from the units,
+then keeps only the probe digest. A failed area with no named failure
+still contributes its own unit. The judges and the reader share the
+rules in `harness/check_details.py`.
 
 ## Run record
 

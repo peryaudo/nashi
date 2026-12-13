@@ -969,6 +969,14 @@ sys.exit(3)
         self.assertLess(log.index(" agent reviewer end "), log.index(f" shell start [.] harness/land {ITEM}\n"))
 
 
+def load_check():
+    with patch.object(sys, "path", sys.path.copy()), patch.object(sys, "dont_write_bytecode", True):
+        loader = SourceFileLoader("check", os.path.join(ROOT, "tools/check"))
+        check = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        loader.exec_module(check)
+        return check
+
+
 class CheckSignatureTest(unittest.TestCase):
     """harness/check-signature.md, version 1. Read reports from a synthetic worktree."""
 
@@ -1033,10 +1041,7 @@ class CheckSignatureTest(unittest.TestCase):
         self.assert_units(expected)
 
     def test_cut_keeps_all_kinds_of_diagnostic_and_no_partial_units(self):
-        with patch.object(sys, "path", sys.path.copy()), patch.object(sys, "dont_write_bytecode", True):
-            loader = SourceFileLoader("check", os.path.join(ROOT, "tools/check"))
-            check = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
-            loader.exec_module(check)
+        check = load_check()
         held = check.HoldoutNames(self.root)
         conform = "tools/conform --smoke conformance/SMOKE.txt"
         targets = "tools/conform --target-areas"
@@ -1067,6 +1072,22 @@ class CheckSignatureTest(unittest.TestCase):
         boundary = "FAIL Demo/One/whole: " + "é" * 19995
         self.assertEqual(check.failed_output(conform, "ignored\n" + boundary, held), marker + "\n" + boundary)
         self.assertEqual(check.failed_output(conform, "é" * 20000 + "\n", held), "é" * 20000)
+
+    def test_redaction_covers_only_the_matching_summary_even_with_a_sensitive_area(self):
+        check = load_check()
+        write(self.root / HELD, "")
+        area = "Demo/" + Path(HELD).stem
+        probe = area + "/example"
+        command = "tools/conform --changed Demo"
+        raw = (f"conform: {area}: summary; FAILED\nconform: Demo/Other: summary; FAILED\n"
+               + "x" * 20000 + f"\nTRAP {probe}")
+        body = check.failed_output(command, raw, check.HoldoutNames(self.root))
+        self.assertNotIn(Path(HELD).stem, body)
+        area_digest = "sha256:" + hashlib.sha256(area.encode()).hexdigest()
+        self.assertEqual(body.splitlines()[0], f"conform: {area_digest}: redacted; FAILED")
+        self.report.write_text(self.check([(command, body)]))
+        digest = "sha256:" + hashlib.sha256(probe.encode()).hexdigest()
+        self.assert_units([[command, digest], [command, "Demo/Other"]])
 
     def test_sensitive_fields_are_stable_digests_and_malformed_input_is_never_echoed(self):
         write(self.root / HELD, "")
@@ -1156,6 +1177,7 @@ case "$0" in
 esac
 if [ "$branch" = HEAD ]; then names=$MAIN_FAILURES; else names=$ITEM_FAILURES; fi
 for name in $names; do echo "FAIL Foundation/Demo/$name"; done
+if [ -n "$names" ]; then echo "conform: Foundation/Demo: summary; FAILED"; fi
 [ -z "$names" ]
 """, 0o755)
         git(self.root, "add", "--", "Makefile", "check.py", "tools", "conformance")
@@ -1276,7 +1298,7 @@ sys.exit(1)
         digest = "sha256:" + hashlib.sha256((ITEM + "/" + name).encode()).hexdigest()
         expected = [[command, "Extra"], [command, "Extra.testEarly"], [conform, ITEM + "/early"], [conform, digest]]
         self.assertNotIn(name, report.read_text())
-        self.assertEqual(lines.count("FAIL: " + digest), 1)
+        self.assertEqual(lines.count(f"FAIL: {ITEM}/{digest}"), 1)
         self.assertEqual(lines.count("check-suites: failed test case Extra.testEarly"), 1)
         self.assertEqual(lines.count("FAIL Foundation/Demo/early"), 1)
         self.assertNotIn("discarded context", lines)
@@ -1287,6 +1309,24 @@ sys.exit(1)
         archived, = Path(self.dispatcher.HISTORY).glob(self.wt.name + ".*")
         self.assertEqual((archived / signature.name).read_text(), json.dumps({"units": expected}) + "\n")
         self.assertEqual((archived / report.name).read_text().splitlines(), lines)
+
+    def test_redacted_probe_and_area_summary_match_the_raw_item_replay(self):
+        check = load_check()
+        name = Path(HELD).stem
+        probe = ITEM + "/" + name
+        digest = "sha256:" + hashlib.sha256(probe.encode()).hexdigest()
+        raw = f"FAIL {probe}\nconform: {ITEM}: summary; FAILED"
+        body = check.failed_output(self.command, raw, check.HoldoutNames(self.root))
+        self.assertNotIn(name, body)
+        self.assertEqual(body, f"FAIL: {ITEM}/{digest}\nconform: {ITEM}: summary; FAILED")
+        result = self.run_reports([CheckSignatureTest.check([(self.command, body)])], branch=name)
+        self.assertEqual(result["status"], "landed", result)
+        signature, = self.run_dir.glob("*.judge.units.json")
+        expected = [[self.command, digest]]
+        self.assertEqual(json.loads(signature.read_bytes()), {"units": expected})
+        _, repair = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        self.assertEqual(json.loads(repair.splitlines()[1]), expected)
+        self.assertNotIn("These failures are not yours. Leave them alone.", repair.splitlines())
 
     def test_two_varying_landings_block_without_an_intervening_worker(self):
         result = self.run_reports([self.report(["flaky"])] * 2)
