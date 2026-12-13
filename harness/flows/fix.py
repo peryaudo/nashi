@@ -332,13 +332,13 @@ class Item:
             done = self.steps.agent("nashi-implementer", self.prompt(prompt), self.phase, f"implementer: {self.item}",
                                     WORK, validate=work_error)
             findings.extend(done.get("probeFindings", []))
-            repair = self.check_long_run(after_implementer=True)
-            if repair:
-                prompt = f"{task}\n{repair}"
-                continue
             command = done.get("cappedCommand", "")
             if command == "":
-                break
+                repair = self.check_long_run(after_implementer=True)
+                if not repair:
+                    break
+                prompt = f"{task}\n{repair}"
+                continue
             ran = self.run(self.wt, command, as_implementer=True)
             if ran.get("refusal"):
                 outcome = "refused by the hook, did not run:\n" + ran["refusal"]
@@ -365,7 +365,8 @@ class Item:
         if not status or status.get("exit") != 0 or not isinstance(status.get("output"), str):
             self.stuck("git status could not verify the Codex long-run paths are clean")
         if status["output"]:
-            self.stuck("commit or remove uncommitted changes to the Codex long-run paths before judging them")
+            return ("Commit or remove uncommitted changes to the Codex long-run paths before judging them.\n"
+                    + status["output"])
         if not after_implementer and self.long_run_commit == commit:
             return None
 

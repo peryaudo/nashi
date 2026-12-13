@@ -456,7 +456,7 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                 while child.poll() is None and not stopped:
                     remaining = deadline - time.monotonic()
                     if remaining <= 0:
-                        raise subprocess.TimeoutExpired(command, STEP_CAP_S)
+                        break
                     if listener is None:
                         time.sleep(min(0.05, remaining))
                     elif select.select([listener], [], [], min(0.05, remaining))[0]:
@@ -471,11 +471,11 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                     cleanup.setdefault("descendant_waits", []).append(waited)
             if stopped:
                 raise SessionStopped
-            if cleanup.get("terminated_descendants"):
-                raise subprocess.TimeoutExpired(command, STEP_CAP_S)
             stdout.seek(0)
             stderr.seek(0)
             done = subprocess.CompletedProcess(command, child.returncode, stdout.read(), stderr.read())
+            if cleanup.get("terminated_session") or cleanup.get("terminated_descendants"):
+                raise subprocess.TimeoutExpired(command, STEP_CAP_S, output=done.stdout, stderr=done.stderr)
             return done, results, waited
     finally:
         for sig, handler in previous.items():
@@ -736,7 +736,7 @@ def check_command(command):
 
 def check_long_run_evidence(done, scratch, script):
     """Read Codex command_execution events and the long-run files. Ignore the answer."""
-    started = waited = finished = False
+    started = waited = False
     seen = set()
     outputs, errors, invalid = [], [], []
     for line in done.stdout.splitlines():
@@ -750,8 +750,6 @@ def check_long_run_evidence(done, scratch, script):
         kind = event["type"]
         if kind in ("error", "turn.failed"):
             errors.append(json.dumps(event))
-        if kind == "turn.completed":
-            finished = True
         if kind != "item.completed":
             continue
         item = event.get("item")
@@ -779,9 +777,9 @@ def check_long_run_evidence(done, scratch, script):
     service = "\n".join([*errors, done.stderr, *plain]).strip()
     if not waited and (LIMIT.search(service) or CHECK_EXTERNAL.search(service)):
         return "undetermined", service[-1000:]
-    if not finished and not outputs and done.returncode and service:
-        # Some launch failures are plain diagnostics rather than JSON events.
-        return "undetermined", f"Codex exited {done.returncode}: {service[-1000:]}"
+    if done.returncode:
+        detail = "\n".join([*outputs, service]).strip() or done.stdout.strip()
+        return "fails", f"Codex exited {done.returncode}" + (f"\n{detail[-2000:]}" if detail else "")
     if invalid or not done.stdout.strip():
         return "fails", "Codex did not emit a readable event stream"
 
@@ -824,9 +822,23 @@ def run_long_run_check(scratch):
     subprocess.run(["git", "init", "-q"], cwd=scratch, check=True, timeout=10, capture_output=True, text=True)
     with codex_files(WORK) as (tmp, listener, schema_file):
         command = codex_command(role, front, schema_file, os.path.join(tmp, "answer-0"), cwd=scratch)
-        done, _, _ = run_session(command, task, role, {}, time.monotonic() + min(STEP_CAP_S, 200),
-                                 listener, scratch=scratch)
-        status, reason = check_long_run_evidence(done, scratch, script)
+        cleanup = {}
+        try:
+            done, _, _ = run_session(command, task, role, cleanup, time.monotonic() + min(STEP_CAP_S, 200),
+                                     listener, scratch=scratch)
+        except subprocess.TimeoutExpired as error:
+            reason = ("Codex left descendants running past the session deadline"
+                      if cleanup.get("terminated_descendants") else "Codex exceeded the session deadline")
+            for output in (error.stdout, error.stderr):
+                if output and output.strip():
+                    reason += "\n" + output.strip()[-2000:]
+            status = "fails"
+        except FileNotFoundError:
+            raise
+        except OSError as error:
+            status, reason = "fails", f"could not run the Codex session: {error}"
+        else:
+            status, reason = check_long_run_evidence(done, scratch, script)
         return status, reason.replace(tmp, "<transport>")
 
 

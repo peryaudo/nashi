@@ -559,6 +559,7 @@ import re
 import shlex
 import subprocess
 import sys
+import time
 
 args = sys.argv[1:]
 case = os.environ["TEST_CHECK_CASE"]
@@ -590,6 +591,16 @@ def event(kind, **fields):
 if case == "undetermined":
     event("turn.failed", error={"message": "usage limit reached"})
     sys.exit(1)
+if case == "launch-error":
+    sys.exit("unexpected argument: --invalid")
+if case in ("deadline", "leftovers"):
+    print("stdout before deadline", flush=True)
+    print("stderr before deadline", file=sys.stderr, flush=True)
+    if case == "deadline":
+        time.sleep(8)
+    else:
+        subprocess.Popen(["/bin/sleep", "8"], start_new_session=True)
+    sys.exit(0)
 
 def tool(index, command):
     words = shlex.split(command)
@@ -619,9 +630,10 @@ event("turn.completed")
 
 
 class CheckFlowSteps(Steps):
-    def __init__(self, repo, env, *, rebase=False):
+    def __init__(self, repo, env, *, rebase=False, capped=False):
         super().__init__(Path(HARNESS, "flows/fix.py"))
         self.repo, self.env, self.rebase = repo, env, rebase
+        self.capped = capped
 
     def branch_changes(self, directory, paths):
         if directory != ".worktrees/harness_fixture":
@@ -632,6 +644,11 @@ class CheckFlowSteps(Steps):
     def answer(self, role, prompt):
         if role == "nashi-implementer":
             self.implementers += 1
+            if self.capped and self.implementers == 1:
+                return {"summary": "awaiting command", "cappedCommand": "git status --short"}
+            if self.capped and self.implementers == 3:
+                subprocess.run(["git", "commit", "-qm", "commit fixture edit", "--", "harness/long_run_client.py"],
+                               cwd=self.repo, env=self.env, check=True, timeout=5)
             return {"summary": "implemented"}
         return super().answer(role, prompt)
 
@@ -686,9 +703,10 @@ class CodexSessionCheckTest(unittest.TestCase):
     def git(self, *args):
         subprocess.run(["git", *args], cwd=self.repo, env=self.env, check=True, capture_output=True, timeout=5)
 
-    def check(self, case):
+    def check(self, case, cap="10"):
         result = subprocess.run(["harness/agent-run", "--check-long-run"], cwd=self.repo,
-                                env=dict(self.env, TEST_CHECK_CASE=case), capture_output=True, text=True, timeout=15)
+                                env=dict(self.env, TEST_CHECK_CASE=case, NASHI_AGENT_STEP_CAP_S=cap),
+                                capture_output=True, text=True, timeout=15)
         self.assertEqual(result.stderr, "")
         self.assertEqual(len(result.stdout.splitlines()), 1)
         return result.returncode, json.loads(result.stdout)
@@ -697,6 +715,7 @@ class CodexSessionCheckTest(unittest.TestCase):
         for case, code, status, reason in (
                 ("works", 0, "works", "agreed with the run's exit status"),
                 ("fails", 1, "fails", "test sandbox lost the worker"),
+                ("launch-error", 1, "fails", "unexpected argument: --invalid"),
                 ("undetermined", 75, "undetermined", "usage limit reached"),
                 ("no-wait", 1, "fails", "No successful start and later completed wait"),
                 ("missing-file", 1, "fails", "missing or invalid long-run exit file")):
@@ -705,16 +724,30 @@ class CodexSessionCheckTest(unittest.TestCase):
                 self.assertEqual((actual_code, answer["status"]), (code, status), answer)
                 self.assertEqual(set(answer), {"status", "reason"})
                 self.assertIn(reason, answer["reason"])
-        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 5)
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 6)
         self.assertEqual(list((self.repo / ".harness").iterdir()), [])
 
-    def flow_case(self, case, *, watched=True, rebase=False):
+    def test_judge_reports_deadline_failures_with_captured_output(self):
+        for case, reason in (("deadline", "Codex exceeded the session deadline"),
+                             ("leftovers", "Codex left descendants running past the session deadline")):
+            with self.subTest(case=case):
+                code, answer = self.check(case, cap="2")
+                self.assertEqual((code, answer["status"]), (1, "fails"), answer)
+                self.assertIn(reason, answer["reason"])
+                self.assertIn("stdout before deadline", answer["reason"])
+                self.assertIn("stderr before deadline", answer["reason"])
+        self.assertEqual(list((self.repo / ".harness").iterdir()), [])
+
+    def flow_case(self, case, *, watched=True, rebase=False, capped=False):
         path = "harness/long_run_client.py" if watched else "unrelated.txt"
         with (self.repo / path).open("a") as stream:
             stream.write("# fixture branch change\n")
         self.git("add", "--", path)
         self.git("commit", "-qm", "branch edit")
-        steps = CheckFlowSteps(self.repo, dict(self.env, TEST_CHECK_CASE=case), rebase=rebase)
+        if capped:
+            with (self.repo / path).open("a") as stream:
+                stream.write("# uncommitted fixture change\n")
+        steps = CheckFlowSteps(self.repo, dict(self.env, TEST_CHECK_CASE=case), rebase=rebase, capped=capped)
         return steps.run(dict(id="harness/fixture", kind="fix", goal="test", milestone=4, started=True))
 
     def test_flow_judges_the_branch_before_review_and_rechecks_after_preland_rebase(self):
@@ -738,6 +771,16 @@ class CodexSessionCheckTest(unittest.TestCase):
         self.assertIn("This failure repeated.", prompts[2])
         self.assert_no_review_or_land(run)
         self.assertEqual(self.sessions.read_text().splitlines(), ["session"] * 3)
+
+    def test_flow_runs_capped_command_then_requests_dirty_path_repair(self):
+        run = self.flow_case("works", capped=True)
+        self.assertEqual(run["result"]["status"], "landed", run["result"])
+        prompts = [event["prompt"] for event in run["events"] if event["type"] == "nashi-implementer"]
+        self.assertEqual(len(prompts), 3)
+        self.assertIn('Capped command: "git status --short"\nexit 0', prompts[1])
+        self.assertIn("M harness/long_run_client.py", prompts[1])
+        self.assertIn("Commit or remove uncommitted changes to the Codex long-run paths", prompts[2])
+        self.assertEqual(self.sessions.read_text().splitlines(), ["session"])
 
     def test_flow_blocks_on_undetermined(self):
         run = self.flow_case("undetermined")
