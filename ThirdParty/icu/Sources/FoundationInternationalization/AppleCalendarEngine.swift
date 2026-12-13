@@ -4,14 +4,15 @@
 // Copyright (C) 1997-2016, 2007-2023, International Business Machines Corporation and others.
 // All Rights Reserved.
 //
-// The ICU calendar of the nine Hindu identifiers, as the ICU of iOS computes it: the generic
+// The ICU calendar of the Hindu and Vietnamese identifiers, as the ICU of iOS computes it: the generic
 // machinery of ICU's Calendar (fields with their stamps, the resolution of fields to a julian
 // day, the time fields, the week fields, add, roll, the field difference and the actual
-// limits) with the overrides of the Hindu calendars, adapted from apple-oss-distributions/ICU at
+// limits) with the overrides of the Hindu and Vietnamese calendars, adapted from apple-oss-distributions/ICU at
 // the tag ICU-76142.2: `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`
-// and `icu/icu4c/source/i18n/unicode/calendar.h`. Changed by Nashi: written in Swift as one
-// structure for the nine calendars; the time zone, the week data of the locale and the weekend,
-// which ICU's Calendar asks of its zone and locale data, come from the _HinduZoneCalendar of
+// `icu/icu4c/source/i18n/chnsecal.cpp` and `icu/icu4c/source/i18n/unicode/calendar.h`.
+// Changed by Nashi: written in Swift as one
+// structure for these calendars; the time zone, the week data of the locale and the weekend,
+// which ICU's Calendar asks of its zone and locale data, come from the _CalendarZone of
 // Sources/Foundation/Calendar/Internationalization/HinduSupport.swift.
 
 internal import _FoundationICU
@@ -69,8 +70,8 @@ private let hinduLimits: [[Int]] = [
 /// A resolution table: groups of lines; a line's first entry may carry kResolveRemap.
 private typealias ResolutionTable = [[[Int]]]
 
-/// HINDU_DATE_PRECEDENCE.
-private let hinduDatePrecedence: ResolutionTable = [
+/// HINDU_DATE_PRECEDENCE and CHINESE_DATE_PRECEDENCE are identical.
+private let datePrecedence: ResolutionTable = [
     [
         [F.dayOfMonth], [F.weekOfYear, F.dayOfWeek], [F.weekOfMonth, F.dayOfWeek],
         [F.dayOfWeekInMonth, F.dayOfWeek], [F.weekOfYear, F.dowLocal], [F.weekOfMonth, F.dowLocal],
@@ -86,10 +87,17 @@ private let monthPrecedence: ResolutionTable = [[[F.month], [F.ordinalMonth]]]
 private let dowPrecedence: ResolutionTable = [[[F.dayOfWeek], [F.dowLocal]]]
 private let yearPrecedence: ResolutionTable = [[[F.year], [F.extendedYear], [F.yearWOY, F.weekOfYear]]]
 
-/// The state of an ICU Calendar of a Hindu calendar; a copy is ICU's clone().
-struct _HinduICUCalendar {
-    let rules: _HinduCalendarRules
-    let zone: _HinduZoneCalendar
+enum _AppleCalendarRules {
+    case hindu(_HinduCalendarRules)
+    case vietnamese
+}
+
+/// A copy of this state is ICU's clone().
+struct _AppleICUCalendar {
+    private typealias Vietnamese = _VietnameseCalendar
+    let rules: _AppleCalendarRules
+    private var leapBetweenSolstices = false
+    let zone: _CalendarZone
 
     private var fields = [Int](repeating: 0, count: fieldCount)
     private var stamps = [Int](repeating: kUnset, count: fieldCount)
@@ -100,15 +108,13 @@ struct _HinduICUCalendar {
     private var areFieldsVirtuallySet = false
     private var nextStamp = kMinimumUserStamp
 
-    init(rules: _HinduCalendarRules, zone: _HinduZoneCalendar) {
+    init(rules: _AppleCalendarRules, zone: _CalendarZone) {
         self.rules = rules
         self.zone = zone
     }
 
     var firstDayOfWeek: Int { zone.attribute(UCAL_FIRST_DAY_OF_WEEK) }
     var minimalDaysInFirstWeek: Int { zone.attribute(UCAL_MINIMAL_DAYS_IN_FIRST_WEEK) }
-
-    private var isSolar: Bool { rules.kind == .solar }
 
     // MARK: Fields
 
@@ -212,12 +218,19 @@ struct _HinduICUCalendar {
         stamps[alternateField] > stamps[defaultField] ? alternateField : defaultField
     }
 
-    private func internalGetMonth() -> Int {
-        resolveFields(monthPrecedence) == F.month ? internalGet(F.month) : internalGet(F.ordinalMonth)
-    }
-
-    private func internalGetMonth(_ defaultValue: Int) -> Int {
-        resolveFields(monthPrecedence) == F.month ? internalGet(F.month, defaultValue) : internalGet(F.ordinalMonth)
+    private mutating func internalGetMonth(_ status: inout UErrorCode) -> Int {
+        if resolveFields(monthPrecedence) == F.month { return internalGet(F.month, 0) }
+        let ordinal = internalGet(F.ordinalMonth)
+        guard case .vietnamese = rules else { return ordinal }
+        var work = self
+        work.set(F.month, 0)
+        work.set(F.isLeapMonth, 0)
+        work.set(F.dayOfMonth, 1)
+        work.roll(F.month, ordinal, &status)
+        internalSet(F.isLeapMonth, work.get(F.isLeapMonth, &status))
+        let month = work.get(F.month, &status)
+        internalSet(F.month, month)
+        return month
     }
 
     // MARK: Time
@@ -380,22 +393,39 @@ struct _HinduICUCalendar {
     }
 
     private mutating func handleComputeFields(_ julianDay: Int, _ status: inout UErrorCode) {
-        if isSolar {
+        switch rules {
+        case .vietnamese:
+            let day = julianDay - epochStartAsJulianDay
+            guard Self.fitsInt32(day) else {
+                status = U_ILLEGAL_ARGUMENT_ERROR
+                return
+            }
+            let date = Vietnamese.fields(day)
+            leapBetweenSolstices = date.leapBetweenSolstices
+            internalSet(F.era, date.cycle)
+            internalSet(F.year, date.year)
+            internalSet(F.extendedYear, date.extendedYear)
+            internalSet(F.month, date.month)
+            internalSet(F.ordinalMonth, date.ordinalMonth)
+            internalSet(F.isLeapMonth, date.leapMonth ? 1 : 0)
+            internalSet(F.dayOfMonth, date.day)
+            internalSet(F.dayOfYear, date.dayOfYear)
+        case .hindu(let rules) where rules.kind == .solar:
             let date = rules.solarFromFixed(julianDay)
             internalSet(F.year, date.year)
             internalSet(F.extendedYear, date.year)
             internalSet(F.month, date.month)
             internalSet(F.ordinalMonth, date.month)
             internalSet(F.dayOfMonth, date.day)
-            internalSet(F.dayOfYear, julianDay - handleComputeMonthStart(date.year, 0, false))
-        } else {
+            internalSet(F.dayOfYear, julianDay - handleComputeMonthStart(date.year, 0, false, &status))
+        case .hindu(let rules):
             let date = rules.lunarFromFixed(julianDay)
             internalSet(F.year, date.year)
             internalSet(F.month, date.month)
             internalSet(F.isLeapMonth, date.leapMonth ? 1 : 0)
             internalSet(F.dayOfMonth, date.day)
             internalSet(F.isRepeatedDay, date.leapDay ? 1 : 0)
-            internalSet(F.dayOfYear, julianDay - handleComputeMonthStart(date.year, -rules.monthOffset, false))
+            internalSet(F.dayOfYear, julianDay - handleComputeMonthStart(date.year, -rules.monthOffset, false, &status))
         }
     }
 
@@ -454,7 +484,7 @@ struct _HinduICUCalendar {
                 return internalGet(F.julianDay)
             }
         }
-        var bestField = resolveFields(hinduDatePrecedence)
+        var bestField = resolveFields(datePrecedence)
         if bestField == fieldCount {
             bestField = F.dayOfMonth
         }
@@ -528,15 +558,17 @@ struct _HinduICUCalendar {
         if bestField == F.weekOfYear && newerField(F.yearWOY, F.year) == F.yearWOY {
             year = internalGet(F.yearWOY)
         } else {
-            year = handleGetExtendedYear()
+            year = handleGetExtendedYear(&status)
+            guard status.isSuccess else { return 0 }
         }
         internalSet(F.extendedYear, year)
         if year > Int(Int32.max) / 2 {
             status = U_ILLEGAL_ARGUMENT_ERROR
             return 0
         }
-        let month = isSet(F.month) || isSet(F.ordinalMonth) ? internalGetMonth() : 0
-        var julianDay = handleComputeMonthStart(year, useMonth ? month : 0, useMonth)
+        let month = isSet(F.month) || isSet(F.ordinalMonth) ? internalGetMonth(&status) : 0
+        var julianDay = handleComputeMonthStart(year, useMonth ? month : 0, useMonth, &status)
+        guard status.isSuccess else { return 0 }
 
         if bestField == F.dayOfMonth {
             let dayOfMonth = isSet(F.dayOfMonth) ? handleComputeOrdinalDay(julianDay) : 1
@@ -571,15 +603,15 @@ struct _HinduICUCalendar {
             if dim >= 0 {
                 date += 7 * (dim - 1)
             } else {
-                let m = internalGetMonth(0)
-                let monthLength = handleGetMonthLength(year, m)
+                let m = internalGetMonth(&status)
+                let monthLength = handleGetMonthLength(year, m, &status)
                 date += ((monthLength - date) / 7 + dim + 1) * 7
             }
         } else {
             if bestField == F.weekOfYear {
                 if !isSet(F.yearWOY) || (resolveFields(yearPrecedence) != F.yearWOY && stamps[F.yearWOY] != kInternallySet) {
                     let woy = internalGet(bestField)
-                    let nextJulianDay = handleComputeMonthStart(year + 1, 0, false)
+                    let nextJulianDay = handleComputeMonthStart(year + 1, 0, false, &status)
                     var nextFirst = Self.julianDayToDayOfWeek(nextJulianDay + 1) - firstDay
                     if nextFirst < 0 {
                         nextFirst += 7
@@ -600,7 +632,7 @@ struct _HinduICUCalendar {
                         }
                         testDate += (woy - 1) * 7
                         if julianDay + testDate > nextJulianDay {
-                            julianDay = handleComputeMonthStart(year - 1, 0, false)
+                            julianDay = handleComputeMonthStart(year - 1, 0, false, &status)
                             first = Self.julianDayToDayOfWeek(julianDay + 1) - firstDay
                             if first < 0 {
                                 first += 7
@@ -622,34 +654,77 @@ struct _HinduICUCalendar {
         return julianDay + date
     }
 
-    // MARK: The overrides of the Hindu calendars
+    // MARK: Calendar-specific field and limit rules
 
-    private func handleGetExtendedYear() -> Int {
-        internalGet(F.year, 1)
-    }
-
-    private func handleComputeMonthStart(_ extendedYear: Int, _ month: Int, _ useMonth: Bool) -> Int {
-        isSolar ? rules.solarMonthStart(extendedYear, month, useMonth) : rules.lunarMonthStart(extendedYear, month, useMonth)
-    }
-
-    private func handleGetMonthLength(_ extendedYear: Int, _ month: Int) -> Int {
-        if isSolar {
-            return handleComputeMonthStart(extendedYear, month + 1, true) - handleComputeMonthStart(extendedYear, month, true)
+    private func handleGetExtendedYear(_ status: inout UErrorCode) -> Int {
+        guard case .vietnamese = rules else { return internalGet(F.year, 1) }
+        if newestStamp(F.era, F.year, kUnset) <= stamps[F.extendedYear] {
+            return internalGet(F.extendedYear, 1)
         }
-        return rules.lunarMonthLength(extendedYear, month)
+        let cycle = (internalGet(F.era, 1) - 1) * 60
+        let year = cycle + internalGet(F.year, 1)
+        guard Self.fitsInt32(cycle), Self.fitsInt32(year) else {
+            status = U_ILLEGAL_ARGUMENT_ERROR
+            return 0
+        }
+        return year
+    }
+
+    private func handleComputeMonthStart(_ extendedYear: Int, _ month: Int, _ useMonth: Bool, _ status: inout UErrorCode) -> Int {
+        switch rules {
+        case .vietnamese:
+            let leap = useMonth && internalGet(F.isLeapMonth) != 0
+            guard let start = Vietnamese.monthStart(extendedYear, month, leap: leap),
+                  Self.fitsInt32(start + epochStartAsJulianDay - 1) else {
+                status = U_ILLEGAL_ARGUMENT_ERROR
+                return 0
+            }
+            return start + epochStartAsJulianDay - 1
+        case .hindu(let rules):
+            return rules.kind == .solar ? rules.solarMonthStart(extendedYear, month, useMonth)
+                : rules.lunarMonthStart(extendedYear, month, useMonth)
+        }
+    }
+
+    private func handleGetMonthLength(_ extendedYear: Int, _ month: Int, _ status: inout UErrorCode) -> Int {
+        switch rules {
+        case .vietnamese:
+            let start = handleComputeMonthStart(extendedYear, month, true, &status) - epochStartAsJulianDay + 1
+            guard status.isSuccess else { return 0 }
+            return Vietnamese.nextMoon(start) - start
+        case .hindu(let rules) where rules.kind == .solar:
+            return handleComputeMonthStart(extendedYear, month + 1, true, &status)
+                - handleComputeMonthStart(extendedYear, month, true, &status)
+        case .hindu(let rules):
+            return rules.lunarMonthLength(extendedYear, month)
+        }
     }
 
     private func handleGetYearLength(_ extendedYear: Int) -> Int {
-        handleComputeMonthStart(extendedYear + 1, 0, false) - handleComputeMonthStart(extendedYear, 0, false)
+        var status = U_ZERO_ERROR
+        return handleComputeMonthStart(extendedYear + 1, 0, false, &status)
+            - handleComputeMonthStart(extendedYear, 0, false, &status)
     }
 
     private func handleGetLimit(_ field: Int, _ limitType: LimitType) -> Int {
-        if isSolar {
+        switch rules {
+        case .vietnamese:
+            // Entries where chnsecal.cpp's LIMITS differs from hinducal.cpp.
+            switch field {
+            case F.era: return [1, 1, 83333, 83333][limitType.rawValue]
+            case F.year: return [1, 1, 60, 60][limitType.rawValue]
+            case F.weekOfYear: return [1, 1, 50, 55][limitType.rawValue]
+            case F.ordinalMonth: return [0, 0, 11, 12][limitType.rawValue]
+            case F.isRepeatedDay: return -1
+            default: break
+            }
+        case .hindu(let rules) where rules.kind == .solar:
             if field == F.dayOfMonth && limitType == .leastMaximum { return 29 }
             if field == F.dayOfMonth && limitType == .maximum { return 32 }
             if field == F.dayOfYear && limitType == .leastMaximum { return 365 }
             if field == F.dayOfYear && limitType == .maximum { return 366 }
             if field == F.isLeapMonth || field == F.isRepeatedDay { return -1 }
+        case .hindu: break
         }
         return hinduLimits[field][limitType.rawValue]
     }
@@ -657,7 +732,7 @@ struct _HinduICUCalendar {
     /// handleComputeOrdinalDay of the lunisolar calendars: the day of the month that the
     /// fields name, counted from the month start, through skipped and repeated days.
     private func handleComputeOrdinalDay(_ monthStart: Int) -> Int {
-        if isSolar {
+        guard case .hindu(let rules) = rules, rules.kind != .solar else {
             return internalGet(F.dayOfMonth, 1)
         }
         let dom = internalGet(F.dayOfMonth, 0)
@@ -832,7 +907,7 @@ struct _HinduICUCalendar {
             work.prepareGetActual(field, false, &status)
             let eyear = work.get(F.extendedYear, &status)
             let month = work.get(F.month, &status)
-            return handleGetMonthLength(eyear, month)
+            return handleGetMonthLength(eyear, month, &status)
         case F.dayOfYear:
             var work = self
             work.prepareGetActual(field, false, &status)
@@ -841,7 +916,9 @@ struct _HinduICUCalendar {
              F.dstOffset, F.dowLocal, F.julianDay, F.millisecondsInDay:
             return getMaximum(field)
         case F.ordinalMonth:
-            return getActualMaximum(F.dayOfYear, &status) == 366 ? getMaximum(F.ordinalMonth) : getLeastMaximum(F.ordinalMonth)
+            let days = getActualMaximum(F.dayOfYear, &status)
+            if case .vietnamese = rules { return days > 360 ? getMaximum(field) : getLeastMaximum(field) }
+            return days == 366 ? getMaximum(field) : getLeastMaximum(field)
         default:
             return getActualHelper(field, getLeastMaximum(field), getMaximum(field), &status)
         }
@@ -918,15 +995,47 @@ struct _HinduICUCalendar {
 
     mutating func add(_ field: Int, _ amount: Int, _ status: inout UErrorCode) {
         guard status.isSuccess else { return }
-        if !isSolar && (field == F.month || field == F.ordinalMonth) {
-            addMonths(amount, &status)
-            return
+        if field == F.month || field == F.ordinalMonth {
+            switch rules {
+            case .vietnamese: return offsetMonth(amount, wrapping: false, &status)
+            case .hindu(let rules) where rules.kind != .solar: return addMonths(amount, rules, &status)
+            case .hindu: break
+            }
         }
         calendarAdd(field, amount, &status)
     }
 
+    /// ChineseCalendar::offsetMonth, shared by add and roll.
+    private mutating func offsetMonth(_ amount: Int, wrapping: Bool, _ status: inout UErrorCode) {
+        guard amount != 0 else { return }
+        let dom = get(F.dayOfMonth, &status)
+        let start = get(F.julianDay, &status) - epochStartAsJulianDay - dom + 1
+        guard status.isSuccess else { return }
+        var delta = amount
+        if wrapping {
+            guard let rolled = Vietnamese.rollDelta(amount, start: start, month: fields[F.month],
+                    leap: fields[F.isLeapMonth] == 1, extra: leapBetweenSolstices) else {
+                status = U_ILLEGAL_ARGUMENT_ERROR
+                return
+            }
+            guard rolled != 0 else { return }
+            delta = rolled
+        }
+        guard let target = Vietnamese.offsetMonth(start, by: delta) else {
+            status = U_ILLEGAL_ARGUMENT_ERROR
+            return
+        }
+        let jd = target + epochStartAsJulianDay - 1 + dom
+        if dom > 29 {
+            set(F.julianDay, jd - 1)
+            complete(&status)
+            guard status.isSuccess, getActualMaximum(F.dayOfMonth, &status) >= dom else { return }
+        }
+        set(F.julianDay, jd)
+    }
+
     /// HinduLunarCalendar::add for MONTH and ORDINAL_MONTH.
-    private mutating func addMonths(_ amount: Int, _ status: inout UErrorCode) {
+    private mutating func addMonths(_ amount: Int, _ rules: _HinduCalendarRules, _ status: inout UErrorCode) {
         guard amount != 0 else { return }
         typealias A = _HinduAstronomy
         let year = get(F.year, &status)
@@ -1027,7 +1136,11 @@ struct _HinduICUCalendar {
 
     mutating func roll(_ field: Int, _ amount: Int, _ status: inout UErrorCode) {
         guard status.isSuccess else { return }
-        if !isSolar && (field == F.month || field == F.ordinalMonth) {
+        if field == F.month || field == F.ordinalMonth {
+            if case .vietnamese = rules { return offsetMonth(amount, wrapping: true, &status) }
+            guard case .hindu(let rules) = rules, rules.kind != .solar else {
+                return calendarRoll(field, amount, &status)
+            }
             // HinduLunarCalendar::roll: its isLeapYear member is never set, so a year has 12
             // months; the fields are computed for the target day and the time is left as is.
             guard amount != 0 else { return }

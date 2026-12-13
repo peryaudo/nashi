@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// What the Hindu calendars of ThirdParty/icu take from Nashi: the conversion of a double to an
+// What the Hindu and Vietnamese calendars of ThirdParty/icu take from Nashi: the conversion of a double to an
 // integer, and the time zone, the week data of the locale and the weekend, which are those of a
 // Gregorian ICU calendar of the same zone and locale. Compiled with them into
 // FoundationInternationalization (Sources/ObjCRuntime/build-frameworks).
@@ -26,7 +26,7 @@ func _hinduInt32(_ value: Double) -> Int {
 
 /// The zone, week data and weekend of the calendar: a Gregorian ICU calendar of the same zone
 /// and locale. Each use sets all the state it reads.
-final class _HinduZoneCalendar {
+final class _CalendarZone {
     let ucalendar: UnsafeMutablePointer<UCalendar?>
 
     init(_ ucalendar: UnsafeMutablePointer<UCalendar?>) {

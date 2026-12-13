@@ -84,7 +84,7 @@ framework build runs for the repeated-day field (upstream's FIXME naming that IC
 the field) runs on the target too, the field being answered by the calendar engine of
 `calendar-engine` (0 for every calendar of the toolchain's ICU, as the ICU of iOS answers for them); and the
 identifier `vietnamese`, for which that ICU has no type and computes a Gregorian calendar,
-opens ICU's Chinese calendar and formats with its symbols.
+uses ICU's Chinese calendar for symbols.
 
 Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`,
 `Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift`.
@@ -92,8 +92,8 @@ Files changed: `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.
 ### `calendar-engine` (change 5)
 
 `_CalendarICU` makes its `ucal_*` calls on a calendar engine instead of a UCalendar: the
-toolchain's UCalendar for every identifier but the nine Hindu ones, which the toolchain's ICU
-computes otherwise than iOS, and for those Nashi's adaptation of the ICU of iOS
+toolchain's UCalendar for the identifiers it supports as iOS does, and for the nine Hindu
+identifiers and `vietnamese`, Nashi's adaptation of the ICU of iOS
 (`ThirdParty/icu/`, behind the engine of `Sources/Foundation/Calendar/Internationalization/`,
 both compiled into this module by `Sources/ObjCRuntime/build-frameworks`; ADR-0083). The type of `ucalendar`, its two
 creations, and the UCalendar handed to the daylight-saving search change.

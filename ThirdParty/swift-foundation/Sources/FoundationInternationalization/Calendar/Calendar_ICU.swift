@@ -86,8 +86,7 @@ internal final class _CalendarICU: _CalendarProtocol, @unchecked Sendable {
         // TODO: I think this may be a waste; we always override the calendar, the rest is ignored
         let localeIdentifier = locale.identifier
         var localeComponents = Locale.Components(identifier: localeIdentifier)
-        // The toolchain's ICU has no calendar type "vietnamese" and would compute a Gregorian one.
-        localeComponents.calendar = identifier == .vietnamese ? .chinese : identifier
+        localeComponents.calendar = identifier
         let calendarLocale = localeComponents.icuIdentifier
 
         let timeZoneIdentifier = Array(timeZone.identifier.utf16)

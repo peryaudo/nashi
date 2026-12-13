@@ -64,7 +64,7 @@ Fetched 2026-11-24 from developer.apple.com, one page at a time. `B` stands for
 | [SF] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/Calendar/Calendar.swift (the tag the toolchain is pinned to) |
 | [SFI] | Apple's official OSS: https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationInternationalization/Calendar/Calendar_ICU.swift |
 | [ICU] | Apple's official OSS: https://github.com/swiftlang/swift-foundation-icu/tree/swift-6.4.3-RELEASE/icuSources/i18n (`calendar.cpp`, `hinducal.cpp`) |
-| [AICU] | Apple's official OSS: https://github.com/apple-oss-distributions/ICU at the tag ICU-76142.2, `icu/icu4c/source/i18n/` (`hinducal.cpp`, `hinducal.h`, `astro.cpp`, `astro.h`, `calendar.cpp`, `unicode/calendar.h`, `vietnamesecal.cpp`, `chnsecal.cpp`); the tags ICU-76133 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp` (fetched 2026-12-08) |
+| [AICU] | Apple's official OSS: https://github.com/apple-oss-distributions/ICU at the tag ICU-76142.2, `icu/icu4c/source/i18n/` (`hinducal.cpp`, `hinducal.h`, `astro.cpp`, `astro.h`, `calendar.cpp`, `unicode/calendar.h`, `vietnamesecal.cpp`, `chnsecal.cpp`, `gregoimp.cpp`); the tags ICU-76133 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp` (fetched 2026-12-08, Vietnamese sources and `gregoimp.cpp` checked 2026-12-13) |
 | [DC] | https://developer.apple.com/documentation/foundation/datecomponents (member list only) |
 | [DI] | https://developer.apple.com/documentation/foundation/dateinterval (member list only) |
 
@@ -572,15 +572,9 @@ Conformances of `Calendar` (no member pages)
   buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
   are probed at one instant in `component_isRepeatedDay_more_icu_calendars`: all answer false
   but `.iso8601`, which answers nil (as `.gregorian`).
-- `.vietnamese` beyond the two instants probed: symbols, lunar new years 1968 to 1985 and
-  `date(from:)` have goldens from the oracle run (`identifier_vietnamese_symbols`,
-  `identifier_vietnamese_lunar_new_years`, `identifier_vietnamese_date_from_components`). The
-  symbols are those of `.chinese` in en_US and vi_VN (`First Month`..., `tháng 1`..., eras
-  `BC AD` / `TCN SCN`). The new years differ from `.chinese` in 1968 and 1969 only (the day
-  index from January 1 is 28 and 46 where `.chinese` gives 29 and 47). [AICU] `vietnamesecal.cpp`
-  gives the rule: the Chinese calendar computed for the zone UTC+8 before 1968 and UTC+7 from
-  1968 on, without the adjustment tables `chnsecal.cpp` applies to `.chinese` (see "Left open on
-  the target").
+- Vietnamese dates before the astronomical zone change, leap months and dates outside
+  [AICU]'s tables. A scan of the 1967, 2025, 1800 and 2200 lunar months with
+  `isLeapMonth`, `date(from:)` and month addition would check these rules.
 - Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
   `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
   from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
@@ -755,11 +749,17 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
   other values) is not recorded here; the implementer's run on the target shows it.
 - Answered (`identifier_vietnamese_versus_chinese_1985`): at 1985-02-01T12:00:00Z (UTC)
   `.vietnamese` and `.chinese` answer the same: era 78, year 1, month 12, day 12, not a leap
-  month. With `identifier_vietnamese_components` (the same seven values as `.chinese` at
-  2025-06-15) the simulator computes `.vietnamese` as the Chinese calendar at every instant
-  probed. The toolchain's ICU has no type `vietnamese` and falls back to the Gregorian calendar;
-  on the target `.vietnamese` opens ICU's Chinese calendar (change 4), keeping its own
-  identifier.
+  month. The two calendars also agree on the components and ranges at noon UTC on
+  2025-06-15 (`identifier_vietnamese_components`, `identifier_vietnamese_ranges`).
+- Answered (`identifier_vietnamese_lunar_new_years`): for 1968 through 1985, the first day
+  of month 1 falls on different dates from `.chinese` in 1968 and 1969 only. Counting from
+  January 1 as zero, the Vietnamese indices are 28 and 46 and the Chinese ones are 29 and 47.
+- Answered (`identifier_vietnamese_date_from_components`): in era 78 at noon UTC, year 42,
+  month 5, day 20 gives 771681600 seconds from the reference date and year 1, month 1, day 1
+  gives -533736000 for both calendars.
+- Answered (`identifier_vietnamese_symbols`): Vietnamese and Chinese month and era arrays
+  agree in en_US (`First Month` through `Twelfth Month`, `BC`, `AD`) and vi_VN (`tháng 1`
+  through `tháng 12`, `TCN`, `SCN`).
 - Answered (`identifier_gujarati_days_of_june_2025`): the day of `.gujarati` (UTC, en_US) at
   the noons from 2025-06-01 to 2025-06-30 reads 6 to 12, 12 again, 13 to 24, then 26 (25 does not
   occur), 27 to 30, then 1 to 5: a day number may repeat or be skipped, and day 1 occurs on
@@ -787,12 +787,15 @@ months of 2023 with their round trips (`identifier_<id>_leap_month_2023`). The t
 holds an older `hinducal.cpp` with one lunisolar and one solar class whose regional subclasses
 differ by name only; it is no longer used for these identifiers.
 
-One public probe fails on the target: `identifier_vietnamese_lunar_new_years` (1968 and 1969).
-The target opens the toolchain's Chinese calendar for `.vietnamese`, whose astronomer zone is
-UTC+8 throughout; [AICU] `vietnamesecal.cpp` computes the Chinese calendar of `chnsecal.cpp`
-with the zone UTC+8 before 1968 and UTC+7 from 1968 on, and without the adjustment tables of
-`.chinese`. Matching it needs an adaptation of `chnsecal.cpp` and of the sun and moon of
-`astro.cpp` beside the Hindu one (`docs/known-gaps.md`).
+The target computes `.vietnamese` through the same engine (ADR-0083). [AICU]
+`vietnamesecal.cpp` gives the astronomy a zone of UTC+8 before the 1968 transition and
+UTC+7 afterward. The caller's zone still selects the civil day. In `chnsecal.cpp` the
+Vietnamese setting bypasses the Chinese New Year adjustment table. It retains the common
+winter solstice calculation, including the 1900–2100 corrections. The new moons between
+solstices and the months without a major solar term determine New Year and leap months.
+`astro.cpp` supplies the new moons, solstices and solar longitude corrections and computes
+the events outside its tables. The toolchain's ICU supplies the Chinese symbols only
+(change 4 of `ThirdParty/swift-foundation/README.md`).
 
 ## Declarations
 

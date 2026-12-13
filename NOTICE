@@ -213,11 +213,13 @@ THIRD_PARTY_NOTICES.md:
   ICU-76142.2, Copyright Unicode, Inc. and others, under the same Unicode
   License V3 (Unicode-3.0) reproduced below.
   icu/icu4c/source/i18n/hinducal.cpp, hinducal.h, astro.cpp, astro.h,
-  calendar.cpp and unicode/calendar.h, for the Hindu calendars
+  calendar.cpp, unicode/calendar.h, vietnamesecal.cpp, chnsecal.cpp and
+  gregoimp.cpp for the Hindu and Vietnamese calendars
   (ThirdParty/icu/Sources/FoundationInternationalization/
-  HinduAstronomy.swift, HinduCalendars.swift and
-  HinduCalendarEngine.swift). These files also state Copyright (C)
-  1996-2023, International Business Machines Corporation and others; the
+  HinduAstronomy.swift, HinduCalendars.swift, VietnameseAstronomy.swift,
+  VietnameseCalendar.swift and AppleCalendarEngine.swift). Copyright (C)
+  2025 Apple Inc. All Rights Reserved. Copyright (C) 1996-2023,
+  International Business Machines Corporation and others. The
   ICU License for versions up to 57.1 is in ThirdParty/icu/LICENSE.
 
   ----------------------------------------------------------------------

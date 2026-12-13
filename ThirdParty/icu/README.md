@@ -11,15 +11,17 @@ together with Nashi's own sources of it.
 
 ## What was taken
 
-The nine Hindu calendars of iOS, which the ICU of the Swift toolchain computes otherwise
-(ADR-0083). In `Sources/FoundationInternationalization/`, from `icu/icu4c/source/i18n/`:
+The Vietnamese and nine Hindu calendars of iOS (ADR-0083). In `Sources/FoundationInternationalization/`, from `icu/icu4c/source/i18n/`:
 
 - `HinduAstronomy.swift`, from `astro.cpp` and `astro.h`: the functions of `CalendarAstronomer`
   the Hindu calendars call, their constants, and the tables of month starts and day corrections;
 - `HinduCalendars.swift`, from `hinducal.cpp` and `hinducal.h`: the rules of each calendar and the
   tables of month starts of the solar ones;
-- `HinduCalendarEngine.swift`, from `calendar.cpp`, `hinducal.cpp` and `unicode/calendar.h`: the
-  machinery of `Calendar` that turns the rules into fields and instants.
+- `VietnameseAstronomy.swift` uses the solar and lunar functions and tables from `astro.cpp`.
+- `VietnameseCalendar.swift` uses the astronomical zone from `vietnamesecal.cpp`, the lunar
+  month and year rules from `chnsecal.cpp` and Gregorian day conversions from `gregoimp.cpp`.
+- `AppleCalendarEngine.swift` turns those rules into fields and instants using `calendar.cpp`,
+  `unicode/calendar.h` and the overrides from `hinducal.cpp` and `chnsecal.cpp`.
 
 ## What is Nashi's own
 

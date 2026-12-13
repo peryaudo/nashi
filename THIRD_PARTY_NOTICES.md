@@ -42,7 +42,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | swift-corelibs-foundation (CFError) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | How the localized description and the description of `NSError` are put together, the order in which its keys are looked up, its equality and its hash, from `Sources/CoreFoundation/CFError.c` (ADR-0099) |
 | swift-corelibs-foundation (CFPropertyList) | swift-6.4.3-RELEASE (commit 8ddfb630bbb581f71fba5960a821dbbd9215a70e, the pin of `toolchain/PINS.json`) | Apache-2.0 WITH Swift-exception | adapted | https://github.com/swiftlang/swift-corelibs-foundation | What a property list is, writing the XML and binary forms and reading those and the old style, behind `PropertyListSerialization` and the file members of `NSArray` and `NSDictionary`, from `CFPropertyList.c`, `CFBinaryPList.c` and `CFOldStylePList.c` with what they use of `CFDate.c`, `CFNumber.c`, `CFStringScanner.c`, `CFBuiltinConverters.c`, `CFStringEncodingDatabase.c`, `CFStringUtilities.c` and `CFICUConverters.c` (ADR-0099) |
 | Unicode Character Database | the mappings taken equal those of version 15.0.0 | Unicode-3.0 | adapted | https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt | The `<wide>` and `<narrow>` decomposition mappings of U+FF00 to U+FFEF, for the option `widthInsensitive` (ADR-0099) |
-| ICU (Apple, Hindu calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The nine Hindu calendars of iOS (`bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
+| ICU (Apple calendars) | ICU-76142.2 | Unicode-3.0 | adapted | https://github.com/apple-oss-distributions/ICU | The Vietnamese and nine Hindu calendars of iOS (`vietnamese`, `bangla`, `gujarati`, `kannada`, `malayalam`, `marathi`, `odia`, `tamil`, `telugu`, `vikram`): their astronomy and tables, their rules, and the generic machinery of ICU's `Calendar` that drives them, from `vietnamesecal.cpp`, `chnsecal.cpp`, `gregoimp.cpp`, `hinducal.cpp`, `astro.cpp` and `calendar.cpp`; the toolchain's ICU computes these identifiers otherwise (ADR-0083) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 
@@ -144,9 +144,11 @@ without a row of a vendored kind holds recorded adaptations only. `tools/license
 - `ThirdParty/swift-foundation/Sources/Foundation/URLComponentsBridging.swift`: adapted from swift-foundation (URLComponents): `Sources/FoundationEssentials/URL/URLComponents.swift`, `Sources/FoundationEssentials/URL/URLComponents_ObjC.swift`
 - `ThirdParty/swift-foundation/Sources/Foundation/URLBridging.swift`: adapted from swift-foundation (URL): `Sources/FoundationEssentials/URL/URL.swift`
 - `ThirdParty/ucd/Sources/Foundation/HalfwidthFullwidthForms.swift`: adapted from Unicode Character Database: `UnicodeData.txt`
-- `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
-- `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
-- `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendarEngine.swift`: adapted from ICU (Apple, Hindu calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`
+- `ThirdParty/icu/Sources/FoundationInternationalization/HinduAstronomy.swift`: adapted from ICU (Apple calendars): `icu/icu4c/source/i18n/astro.cpp`, `icu/icu4c/source/i18n/astro.h`
+- `ThirdParty/icu/Sources/FoundationInternationalization/HinduCalendars.swift`: adapted from ICU (Apple calendars): `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/hinducal.h`
+- `ThirdParty/icu/Sources/FoundationInternationalization/AppleCalendarEngine.swift`: adapted from ICU (Apple calendars): `icu/icu4c/source/i18n/calendar.cpp`, `icu/icu4c/source/i18n/hinducal.cpp`, `icu/icu4c/source/i18n/unicode/calendar.h`, `icu/icu4c/source/i18n/chnsecal.cpp`
+- `ThirdParty/icu/Sources/FoundationInternationalization/VietnameseAstronomy.swift`: adapted from ICU (Apple calendars): `icu/icu4c/source/i18n/astro.cpp`
+- `ThirdParty/icu/Sources/FoundationInternationalization/VietnameseCalendar.swift`: adapted from ICU (Apple calendars): `icu/icu4c/source/i18n/vietnamesecal.cpp`, `icu/icu4c/source/i18n/chnsecal.cpp`, `icu/icu4c/source/i18n/gregoimp.cpp`
 
 - `Sources/Foundation/Array/NSArray.m`: cites without adapting: `swiftlang/swift-corelibs-foundation` (`Sources/CoreFoundation/CFArray.c`)
 - `ThirdParty/swift-overlay/Sources/Foundation/Bridging.swift`: cites without adapting: `swiftlang/swift` (`stdlib/public/core/BridgeObjectiveC.swift`)
@@ -393,10 +395,11 @@ full in `NOTICE` and is `ThirdParty/ucd/LICENSE`.
 
 ICU of Apple, tag ICU-76142.2, Unicode-3.0, Copyright Unicode, Inc. and others;
 https://github.com/apple-oss-distributions/ICU. The files
-`ThirdParty/icu/Sources/FoundationInternationalization/Hindu*.swift` are written from its
-`icu/icu4c/source/i18n/hinducal.cpp`, `astro.cpp` and `calendar.cpp` (the tags ICU-76133,
+`ThirdParty/icu/Sources/FoundationInternationalization/*.swift` are written from its
+`icu/icu4c/source/i18n/hinducal.cpp`, `vietnamesecal.cpp`, `chnsecal.cpp`, `gregoimp.cpp`,
+`astro.cpp` and `calendar.cpp` (the tags ICU-76133,
 ICU-76142.2 and ICU-76142.3.1 hold the same `hinducal.cpp` and `astro.cpp`); they are compiled
 into `FoundationInternationalization` (`Sources/ObjCRuntime/build-frameworks`). The same
 Unicode License V3 notice in `NOTICE` covers them; `ThirdParty/icu/LICENSE` is the license file of
 that tag, with the earlier ICU License of International Business Machines Corporation and others,
-whose copyright the upstream files also state.
+whose copyright the upstream files also state. `vietnamesecal.cpp` is Copyright (C) 2025 Apple Inc.

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // The calendar that _CalendarICU (swift-foundation, Calendar_ICU.swift) drives: ICU's own for
-// every identifier the toolchain's ICU computes as iOS does, the Hindu engine (ThirdParty/icu,
-// HinduCalendarEngine.swift) for the nine Hindu identifiers it does not. _CalendarICU makes the
+// every identifier the toolchain's ICU computes as iOS does, the engine in ThirdParty/icu
+// for the Hindu and Vietnamese calendars. _CalendarICU makes the
 // same ucal_* calls on either: the overloads below take the engine in place of the UCalendar.
 // These files are compiled into FoundationInternationalization (Sources/ObjCRuntime/build-frameworks),
 // whose package-internal declarations they use.
@@ -37,11 +37,13 @@ protocol _UCalendarEngine: AnyObject {
     func setAttribute(_ attribute: UCalendarAttribute, _ value: Int32)
 }
 
-/// The engine of an identifier: the Hindu engine for the nine Hindu identifiers, otherwise the
-/// UCalendar `open` makes.
+/// The calendars supplied by ThirdParty/icu share the zone and week data of a Gregorian calendar.
 func _calendarEngine(identifier: Calendar.Identifier, open: (Calendar.Identifier) -> UnsafeMutablePointer<UCalendar?>) -> any _UCalendarEngine {
+    if identifier == .vietnamese {
+        return _AppleCalendarEngine(rules: .vietnamese, zone: _CalendarZone(open(.gregorian)))
+    }
     if let rules = _HinduCalendarRules(identifier: identifier.cfCalendarIdentifier) {
-        return _HinduCalendarEngine(rules: rules, zone: _HinduZoneCalendar(open(.gregorian)))
+        return _AppleCalendarEngine(rules: .hindu(rules), zone: _CalendarZone(open(.gregorian)))
     }
     return _ICUCalendarEngine(open(identifier))
 }
@@ -99,11 +101,11 @@ final class _ICUCalendarEngine: _UCalendarEngine {
     func setAttribute(_ attribute: UCalendarAttribute, _ value: Int32) { ucal_setAttribute(ucalendar, attribute, value) }
 }
 
-final class _HinduCalendarEngine: _UCalendarEngine {
-    private var calendar: _HinduICUCalendar
+final class _AppleCalendarEngine: _UCalendarEngine {
+    private var calendar: _AppleICUCalendar
 
-    init(rules: _HinduCalendarRules, zone: _HinduZoneCalendar) {
-        calendar = _HinduICUCalendar(rules: rules, zone: zone)
+    init(rules: _AppleCalendarRules, zone: _CalendarZone) {
+        calendar = _AppleICUCalendar(rules: rules, zone: zone)
         calendar.clear()
     }
 
