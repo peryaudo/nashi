@@ -254,7 +254,11 @@ final class FrameworkBuildTests: FrameworkTestCase {
         XCTAssertEqual(frameworks.flags.version, 1)
         XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
         let resources = built.appendingPathComponent("lib/swift")
-        XCTAssertEqual(frameworks.flags.swiftc_flags, ["-I", built.appendingPathComponent("include").path, "-resource-dir", resources.path])
+        XCTAssertEqual(frameworks.flags.swiftc_flags, [
+            "-I", built.appendingPathComponent("include").path,
+            "-resource-dir", resources.path,
+            "-module-cache-path", built.appendingPathComponent("obj/module-cache").path,
+        ])
         let arch = try XCTUnwrap(frameworks.flags.triple.split(separator: "-").first)
         for file in ["libobjc.so", "libobjc.so.A", "\(arch)/libobjc.so", "\(arch)/libobjc.so.A", "\(arch)/objcrt.o"] {
             let linked = resources.appendingPathComponent("nashi/\(file)")

@@ -492,12 +492,9 @@ def official_unicode(official):
 
 
 def swift_resources(out):
-    return ["-resource-dir", os.path.join(out, "lib", "swift")]
-
-
-def swift_build_resources(out):
     # Keep cached Clang modules with the staged headers they were built from.
-    return [*swift_resources(out), "-module-cache-path", os.path.join(out, "obj", "module-cache")]
+    return ["-resource-dir", os.path.join(out, "lib", "swift"),
+            "-module-cache-path", os.path.join(out, "obj", "module-cache")]
 
 
 def build_objc4(out, clang, machine, threads, timeout):
@@ -546,7 +543,7 @@ def value_type_steps(third_party, foundation_sources, derived, work, swiftc, cla
     def module(stage, name, sources, options, linked):
         if not sources:
             raise Failed("no *.swift file was found for the module %s below %s" % (name, third_party))
-        stage.append([swiftc, "-target", triple, *swift_build_resources(out), "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
+        stage.append([swiftc, "-target", triple, *swift_resources(out), "-module-name", name, "-parse-as-library", "-O", "-wmo", *threads_option("-num-threads", threads),
                       "-enable-library-evolution", "-suppress-warnings", "-swift-version", "5", "-module-link-name", name, *options, "-I", include,
                       "-emit-module", "-emit-module-path", os.path.join(include, name + ".swiftmodule"), "-emit-library", "-L", lib,
                       "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % name, "-Xlinker", "--no-undefined",
@@ -733,7 +730,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # A module that others compile against at any deployment version is built with library
     # evolution, as the standard library of the target is (toolchain/README.md).
     def swift_library(module, library, sources, extra):
-        run([swiftc, "-target", triple, *swift_build_resources(out), "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
+        run([swiftc, "-target", triple, *swift_resources(out), "-module-name", module, "-parse-as-library", "-O", *threads_option("-j", threads), "-enable-library-evolution",
              "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
              "-emit-library", "-module-link-name", library, "-I", include, "-L", lib,
              "-Xlinker", "-rpath", "-Xlinker", "$ORIGIN", "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % library,
