@@ -161,11 +161,8 @@ open class NSAttributedString: NSObject, NSCopying, NSMutableCopying, NSSecureCo
 internal func attributedStringDescription(_ text: NSAttributedString) -> NSString {
     var result = ""
     text.enumerateAttributes(in: NSMakeRange(0, text.length)) { values, range, _ in
-        result += String(decoding: text.units[text.checked(range)], as: UTF16.self) + "{\n"
-        for (key, value) in values.sorted(by: { $0.key.rawValue < $1.key.rawValue }) {
-            result += "    \(key.rawValue) = \(value);\n"
-        }
-        result += "}"
+        result += String(decoding: text.units[text.checked(range)], as: UTF16.self)
+        result += (values as NSDictionary).description
     }
     return result as NSString
 }

@@ -375,9 +375,11 @@ are keys made with made-up raw values, and `"abcdef"` has length 6 under every c
   `attributes(at: 0, longestEffectiveRange:in:)` location 0, length 1; the probe records both.
 - U13. `rangeLimit` that does not contain the index (index 0, `rangeLimit` location 2, length 2
   in `"abcdef"` with `k` everywhere): the answered range is empty, is `rangeLimit`, is the
-  unclipped range, or the process ends. And `rangeLimit` of length 0 at the index.
-- U14. The range pointer of a call whose value is `nil` and of a call on index `len - 1`: the
-  ranges are still filled (record them).
+  unclipped range, or the process ends. Also try an empty limit at the index and a
+  limit (4, 2) disjoint from the first run (0, 2) for both longest-range lookups.
+- U14. Record the effective range for a missing name and at index `len - 1`.
+  At index zero of empty text, pass a range pointer initialized to (99, 99) to
+  each lookup to check whether the call writes through it.
 
 ### Enumeration
 
@@ -413,19 +415,18 @@ are keys made with made-up raw values, and `"abcdef"` has length 6 under every c
   `String` of the same characters, `nil`, an `NSNumber` (false in each case if Q2 means what it
   seems to). And `==` between two equal attributed strings (true if it goes through
   `isEqual(_:)`).
-- U24. `hash`: equal for two strings that are `isEqual(to:)` (required of any `NSObject`); record
-  only whether two hashes are equal, never a hash value. Inputs that tell apart what the hash
-  looks at: the same characters with and without an attribute (equal hashes mean the characters
-  alone are hashed).
+- U24. Equal strings must hash alike. Compare hashes for the same text with
+  and without an attribute, for different texts of the same length and for
+  texts of different lengths. Record only equality, never the hash values.
 - U25. P1: `copy()` of an immutable string is the same object or a new one (`===`); `copy()` of a
   mutable one is not `NSMutableAttributedString` and does not follow later changes;
   `mutableCopy()` of either is an `NSMutableAttributedString`, equal to the receiver and
   independent of it.
-- U26. `description`: no page gives the text. Record it whole for: an empty string; `"ab"`
-  with no attribute; `"ab"` with `k` holding the string `"v"`; two stretches with different
-  values; one stretch with two keys (which shows the order of the keys). `debugDescription` for
-  the same inputs (the same text or not). An implementation needs the format, so these goldens
-  are compared as text.
+- U26. No page gives the text of `description`. Compare the full text for empty
+  and plain strings, a single key, two stretches, and two or three keys in one
+  stretch. Include a string with spaces and a semicolon and an array of strings
+  to distinguish quoting and indentation rules. Compare `debugDescription` for
+  plain and single-key strings.
 
 ### Changing
 
@@ -438,9 +439,10 @@ are keys made with made-up raw values, and `"abcdef"` has length 6 under every c
   the new characters have no attribute (they bring their own, which is none) or inherit `k`.
   And `insert(_:at:)` at `len` (the same as `append(_:)` if allowed), `append(_:)` of an empty
   attributed string, `setAttributedString(_:)` of an empty one (length 0).
-- U29. M8 with the receiver as its own argument (`m.append(m)`, `m.insert(m, at: 1)` for `"ab"`):
-  the content doubles, or something else happens. The probe is bounded by the length of the
-  result (4) and runs once.
+- U29. Use the receiver as its own argument in M8. Append or insert `"ab"` at
+  index 1, then separately insert `"abc"` with three distinct runs at index 2.
+  Compare the text and attributes at each index to check whether insertion
+  preserves the original attributes.
 - U30. O2: `rawValue` of the two constants (2 and 1048576 if iOS agrees with [SCF]); that
   `init(rawValue:)` keeps bits that are not constants (record `rawValue` after `init(rawValue: 5)`)
   and that the empty set has raw value 0.
@@ -502,8 +504,8 @@ A trailing star denotes every public probe with that prefix.
 | U10 | The missing name gives nil over (0, 1) for the effective range and (0, 4) for the longest. | `u10_absent_*` |
 | U11 | Both halves join for equal mutable strings, equal Swift structures and numerically equal integer and floating-point objects. | `u11_equal_*`, `u11_number_int_double` |
 | U12 | The name spans (0, 4) and the dictionary spans (0, 1). | `u12_attribute_vs_attributes` |
-| U13 | The outside limit yields (2, 2), the empty limit at the index (2, 0) and the empty limit at the end (0, 0). | `u13_limit_*` (incl. `beyond_short_run*`), `x2_limit_empty_at_end` |
-| U14 | The pointer receives (0, 3) for the missing value and (0, 6) at the last index. | `u14_range_*`, `u14_empty_text_pointer_*` |
+| U13 | The limit (2, 2) within the run yields (2, 2) even for index 0. Empty limits at the index and at the end yield (2, 0) and (0, 0) respectively. For limit (4, 2) beyond the first run (0, 2), both longest-range lookups write (0, 0). | `u13_limit_outside_index`, `u13_limit_empty_at_index`, `x2_limit_empty_at_end`, `u13_limit_beyond_short_run*` |
+| U14 | The pointer receives (0, 3) for the missing value and (0, 6) at the last index. At index 0 of empty text, both lookups write (0, 0). The dictionary is empty and the named value is nil. | `u14_range_*`, `u14_empty_text_pointer_*` |
 | U15 | Both absent stretches trigger calls with nil, as does the entire plain range. | `u15_enumerate_absent_*` |
 | U16 | Empty ranges make no calls. | `u16_empty_*` |
 | U17 | Whole range gives one call, empty ranges at and beyond the end none. Nonempty overrun ended the process as recorded below. | `u17_enumerate_*` |
@@ -513,12 +515,13 @@ A trailing star denotes every public probe with that prefix.
 | U21 | The next location after deletion is 0, after lengthening 4. Both walks make three calls. Deletion leaves cdef. | `u21_*` |
 | U22 | Equality holds across edit histories, mutability, equal mutable string values and equal integer and floating-point numbers. | `u22_*` |
 | U23 | Both equality operations accept equal attributed strings. Plain strings, a number and nil compare unequal. | `u23_*` |
-| U24 | Hashes agree for equal strings and for the same text with and without an attribute. | `u24_hash_*` (incl. `different_texts`, `different_length`) |
+| U24 | Hashes agree for equal strings and for the same text with and without an attribute. The hash of `abcd` differs from both `wxyz` and `abcde`. | `u24_hash_equal_strings`, `u24_hash_with_without_attribute`, `u24_hash_different_*` |
 | U25 | The immutable copy of immutable text is identical. A mutable receiver gives an independent immutable copy. Mutable copies tested are mutable, equal at creation and independent. | `u25_copy_*`, `u25_mutable_copy_*` |
-| U26 | Empty text prints nothing. Each stretch prints its text, an opening brace and newline, four spaces and `key = value;` plus newline per entry, then a closing brace. Keys print j then k. The next stretch follows immediately. Plain and single-key debug texts match descriptions. | `u26_description_*` (incl. `three_keys`, `value_with_spaces`, `nested_values`), `u26_debug_description_*` |
+| U26 | Empty text prints nothing. Each stretch prints its text, an opening brace and newline, four spaces and `key = value;` plus newline per entry, then a closing brace. The next stretch follows immediately. Plain and single-key debug texts match descriptions. | `u26_description_*`, `u26_debug_description_*` |
+| U26 | Keys print j then k, and a, m, z after adding z, a, m. The value `"a b;c"` keeps the quotes. The array prints parentheses indented four spaces, with `x,` and `"y z"` on separate lines indented eight spaces. | `u26_description_two_keys`, `u26_description_three_keys`, `u26_description_value_with_spaces`, `u26_description_nested_values` |
 | U27 | At the start insertion takes the first attributes, between runs and at the end the preceding ones, into empty text none. Replacement across runs inherits the first. Empty replacement leaves the outside cells. | `u27_*` |
 | U28 | A plain attributed argument carries no attributes. Insertion at length appends. Empty append preserves equality and setting empty gives length zero. | `u28_*` |
-| U29 | Self-append gives abab with k on offsets 0 and 2. Self-insertion at 1 gives aabb with k on all four units. | `u29_append_self`, `u29_insert_self`, `u29_insert_self_three_runs` |
+| U29 | Self-append gives abab with k on offsets 0 and 2. Self-insertion at 1 gives aabb with k on all four units. Inserting abc with names k, j, i into itself at 2 gives ababcc with names k, j, k, j, k, i. | `u29_append_self`, `u29_insert_self`, `u29_insert_self_three_runs` |
 | U30 | Reverse is 2, the longest-range option is 1048576, empty is 0 and raw 5 survives unchanged. | `u30_raw_*` |
 | U31 | Setting nil clears the range and compares equal to setting an empty dictionary. | `u31_set_nil*` |
 | U32 | All four attribute edits leave cells unchanged on both empty ranges. | `u32_*` |
@@ -545,11 +548,11 @@ A trailing star denotes every public probe with that prefix.
   The target stores the Swift values and lets the bridge handle those casts.
 - Test a negative location with an empty range separately. Other empty-range edits at
   length plus one (X4) use the documented bounds.
-- The oracle answers for the empty-text pointer lookups (`u14_empty_text_pointer_*`),
-  the limit beyond a short run (`u13_limit_beyond_short_run*`), three-key and spaced
-  or collection value descriptions (`u26_description_*`), different-text hashes
-  (`u24_hash_different_*`) and three-run self-insertion (`u29_insert_self_three_runs`)
-  are recorded in their goldens; the code follows them once they exist.
+- Compare composed and decomposed spellings of é as text for equality and
+  hash equality. The target compares and hashes the UTF-16 units.
+- Try an attribute name containing spaces and a nested dictionary value.
+  The target uses `NSDictionary.description` for each run (see
+  [NSDictionary](NSDictionary.md), D36–D37).
 - Compare two different non-Equatable Swift values and two references to one Swift
   class instance. The target uses identity where neither object nor Swift value
   equality is available.
@@ -598,17 +601,15 @@ string `"abcdef"` (immutable for X3, `NSMutableAttributedString` for X4 and X5).
 builds the same receiver and stops one step short of the removed call by changing only the index or
 range. The six bounding probes added after the first run (`x1_attributes_index5`,
 `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`, `x4_replace_at_end_empty`,
-`x5_insert_index0`) have their goldens in `conformance/goldens/Foundation/NSAttributedString/` (321
-goldens for the 321 public probes); a bound below that names one of them rests on that recorded
-golden.
+`x5_insert_index0`) have their goldens in `conformance/goldens/Foundation/NSAttributedString/`.
 
 - X1. `attributes(at: 6, effectiveRange: nil)` (probe `x1_attributes_at_length`, removed) and
   `attribute(k, at: 6, effectiveRange: nil)` (probe `x1_attribute_at_length`, removed).
   For a non-empty receiver the index must be less than the length.
   Bounded by `x1_attributes_index5` and `x1_attribute_index5` (index 5).
   `x1_attributes_empty_index0` returned a dictionary with zero entries at index 0 of
-  an empty string. That probe passes a nil range pointer and checks only the
-  dictionary lookup.
+  an empty string with a nil range pointer. Both lookups also returned with a
+  non-nil pointer (`u14_empty_text_pointer_*`).
 - X1. `attributes(at: -1, effectiveRange: nil)` (probe `x1_attributes_index_minus1`, removed).
   Precondition: the index is not negative. Bounded by `x1_attributes_index0` (index 0).
 - X2. `attributes(at: 6, longestEffectiveRange:in: (0, 6))` (probe `x2_index_at_length`,
@@ -701,10 +702,10 @@ item (`u27`) means every probe whose name begins with it.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/NSAttributedString/`: the 72 compile probes
-  the `api-docs` entries name, and 249 probes of the items above. Each probe's name begins with
+  the `api-docs` entries name, and 259 probes of the items above. Each probe's name begins with
   the item it observes in lower case (`c1_`, `u27_`); the enumeration probes `e3_reverse_*` also
   observe U18 and `e3_default_joins_*` U19. By group: C (16), S (8), A (13), L (10), E (13),
-  Q (6), M (26), K (7), O (4), U (135) and X (11). Every item of "Unspecified" has at least one
+  Q (6), M (26), K (7), O (4), U (145) and X (11). Every item of "Unspecified" has at least one
   public probe whose inputs make the answers it leaves open differ (`nashi-probe-author.md` R59).
   The compile probe of `NSMutableAttributedString:Sendable` and nine probes of single calls were
   removed after the oracle's first run ("What the oracle's build refused", "Ended the process").
@@ -716,7 +717,7 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   oracle's first run has a probe that holds that one call: `x1_attributes_empty_index0`,
   `x2_limit_empty_at_end`, `x4_add_beyond_empty`, `x4_delete_at_end_empty`, the four
   `u32_*_at_end` probes, `u17_enumerate_at_end_empty` and `u17_enumerate_beyond_empty`; so do
-  the other calls that may end the process, `u13_` (both), `u36_end_without_begin` and
+  the other calls that may end the process, `u13_limit_*`, `u14_empty_text_pointer_*`, `u36_end_without_begin` and
   `u1_substring_splits_pair`. The cells that ended the process have no probe now; "Ended the
   process" names the removed probes and the probes that bound each case (`x1_attributes_index5`,
   `x1_attribute_index5`, `x1_attributes_index0`, `x2_index5_limit_whole`,
