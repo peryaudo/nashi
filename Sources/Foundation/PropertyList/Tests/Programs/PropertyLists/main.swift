@@ -302,7 +302,7 @@ for kind in [Format.xml, .binary] {
     check((mutable["bytes"] as? NSObject)?.classForKeyedArchiver == NSMutableData.self, "mutable data archive class")
 }
 
-// Direct reads with a nonpositive length leave the next byte available.
+// T. Nonpositive reads of a data stream leave the next byte available.
 do {
     let input = InputStream(data: Data([4, 5]))
     input.open()

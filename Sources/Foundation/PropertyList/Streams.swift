@@ -101,7 +101,11 @@ open class InputStream: Stream {
     open func read(_ buffer: UnsafeMutablePointer<UInt8>, maxLength len: Int) -> Int {
         if state == .atEnd { return 0 }
         guard state == .open else { return -1 }
-        if len <= 0 { return 0 }
+        if len <= 0 {
+            // T. A zero-length read signals end of input only on a file stream.
+            if len == 0 && descriptor >= 0 { state = .atEnd }
+            return 0
+        }
         if descriptor >= 0 {
             var count: Int
             repeat {

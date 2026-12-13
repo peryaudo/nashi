@@ -18,7 +18,8 @@ probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12 and the s
 compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c. The 15 direct stream probes
 were answered in c193122e0. The four additional compile probes and three direct stream
 probes for property keys and available space were answered in 8dc153b77. The S18 negative
-fraction probe was answered in 321bc87e1. All these goldens are under
+fraction probe was answered in 321bc87e1. The S6 binary failure and five more direct
+stream probes were answered in fb8b23719. All these goldens are under
 `conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
@@ -324,8 +325,9 @@ statement about Apple's behavior.
   not document as mutable: on an immutable object that ends the process (N1).
 - **Streams**: an output stream is `OutputStream(toMemory:)` or `OutputStream(toBuffer:capacity:)`
   over a buffer the probe owns to the end; what was written is read with
-  `property(forKey: .dataWrittenToMemoryStreamKey)` or from the buffer. An input stream is
-  `InputStream(data:)`. `streamStatus.rawValue` is recorded where an item asks for the state.
+  `property(forKey: .dataWrittenToMemoryStreamKey)` or from the buffer. S6 also uses an
+  output subclass that fails writes. Inputs use `InputStream(data:)` or
+  `InputStream(fileAtPath:)`. `streamStatus.rawValue` is recorded where an item asks for the state.
 - **Identity** is asked with `===` only of arrays and dictionaries, both alive at that point.
 - **"May end the process"** marks a call that an item suspects of ending the process; it is
   alone in a public probe and never in the holdout (`nashi-probe-author.md` R64).
@@ -790,6 +792,9 @@ the raw values recorded by the simulator.
 - `t_has_space_buffer_states` reports false before opening, true after opening and
   after writing two of four bytes, false immediately after filling the buffer and
   false after closing it.
+- `t_has_space_zero_capacity` reports false before opening, after opening (status 2)
+  and after a zero-length write (status 5). The write returns 0 and leaves the byte
+  backing the buffer unchanged.
 - `t_has_space_overflow_and_memory` attempts to write three bytes with room for two. The write
   returns −1 with status 7, an error and no space available. The memory output reports
   false before opening, true after opening and after a one-byte write, then false
@@ -797,6 +802,10 @@ the raw values recorded by the simulator.
 - `t_write_zero_length` on an open memory stream returns 0 with status 5, no error and
   zero bytes of data. `t_write_after_close` returns −1 with status 6, no error and zero
   bytes of data.
+- In `t_write_zero_after_write_memory` and `t_write_zero_after_write_buffer`, a one-byte
+  write returns 1 with status 2. A zero-length write then returns 0 with status 5,
+  no error and no space available. Both outputs retain the first byte and the
+  remaining bytes of the fixed buffer are unchanged.
 - `t_output_open_twice_and_status` records 0 initially, 2 after each open, a one-byte
   write returning 1 and 6 after each close. `t_input_open_twice_and_status` also records
   0, 2, 2, then a read of one byte leaving status 5 and a close leaving status 6.
@@ -807,6 +816,12 @@ the raw values recorded by the simulator.
 - `t_read_maxlength_zero` and `t_read_negative_length` (−1) both return 0 with status 2.
   The next read returns 3 in each case. The zero-length probe also records an unchanged
   destination and bytes available. The negative-length probe records no error.
+- After reading one byte from a data stream, `t_read_zero_after_partial` reads with
+  lengths 0, −1 and `Int.min`. Each returns 0 with status 2. There is no error after
+  the three reads and the next read returns the remaining two bytes.
+- After reading one byte from a file, `t_read_nonpositive_file_input` reads with
+  length 0 and gets 0 with status 5. Reads of length −1 and `Int.min` both return 0.
+  The status is still 5 after `Int.min` and the next positive-length read returns 0.
 - `t_read_unopened` and `t_read_after_close` return −1 with no bytes available and
   status 0 and 6 respectively. The latter also records no error.
 - `t_file_stream_missing_read` gets a non-nil stream at status 0. Opening it gives status
@@ -876,7 +891,9 @@ the raw values recorded by the simulator.
   and leaves status 7 with Cocoa 3851 and an underlying error.
 - S5–S6. `s5_root_not_property_list` and `s5_member_not_property_list` return zero with
   Cocoa 3851 naming CFNull and leave the output empty. `s6_failure_nil_error_pointer`
-  returns zero and continues.
+  returns zero and continues. In `s6_binary_stream_failure_without_error`, the output
+  subclass returns −1 from `write` with nil `streamError`. The binary writer returns
+  zero and sets the error to `NSCocoaErrorDomain` code 3851 (`NSPropertyListWriteStreamError`).
 - S9, S13, S14. `s9_read_xml`, `s9_read_binary` and `s9_read_openstep` agree with data reads.
   `s9_read_mutable_containers` records counts 5 and 2 after mutation. `s13_trailing_bytes`
   returns the XML value with status 5 and no bytes available. `s14_half_read_stream`
@@ -954,13 +971,10 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N6. Property lists passed through the Core Foundation types (toll-free bridging, [PLS]): it
   needs another module.
 - N7. A user-made subclass of `NSString`, `NSArray` or `NSDictionary` as a member, and an
-  `OutputStream` or `InputStream` subclass of the probe as the stream.
+  `OutputStream` or `InputStream` subclass that accepts only part of each transfer.
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
-- N10. A binary stream subclass that fails a write without setting `streamError` would
-  settle the fallback error. Nashi uses the same Cocoa write-stream error as for XML
-  when the stream supplies no cause.
 - N11. S4 records the presence of an underlying error. Record its domain and code on the
   XML write to compare it with S17's binary result.
 - N12. Replace the final zero in `s18_decimal_string_40_digits_fraction` with 9 to
@@ -969,16 +983,12 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N13. Repeat the rebuilt and empty key lookups from `t_memory_key_raw_and_rebuilt`
   after an S1 property-list write. Nashi uses the same memory storage and key lookup
   for direct and property-list writes.
-- N14. Read `hasSpaceAvailable` on opening a zero-capacity buffer and after the
-  zero-length write in `t_write_zero_length`. Nashi reports false for both, requiring
-  an open stream and, for a fixed buffer, unused capacity.
-- N15. Try a zero-length write after a successful write on memory and fixed-buffer
-  outputs. Nashi applies the observed end status to both and keeps earlier bytes.
-  Public probes: `t_write_zero_after_write_memory`, `t_write_zero_after_write_buffer`,
-  `t_has_space_zero_capacity` (N14), `t_read_zero_after_partial` and
-  `t_read_nonpositive_file_input`; the N10 fallback is `s6_binary_stream_failure_without_error`.
-  Read with `Int.min` after a partial read and try nonpositive lengths on an open
-  file input. Nashi treats all nonpositive read lengths alike on open inputs.
+- N14. Read `hasSpaceAvailable` immediately after the zero-length write on the
+  initially empty memory output in `t_write_zero_length`. Nashi reports false at end.
+- N15. On separate open file inputs with unread bytes, try −1 and `Int.min` before
+  any zero-length read, then record the status and next ordinary read.
+  `t_read_nonpositive_file_input` tries negative lengths only at end. Nashi returns
+  0 for a negative length on an open file and leaves the stream open.
 
 ## Ended the process
 
@@ -1015,13 +1025,14 @@ four R10 probes were added. The continuation of R10 brought the public total to 
 The 31 additional compile probes and 21 S16–S19 probes brought it to 768.
 The first 15 direct stream probes brought the public total to 783. Four more compile
 probes and three direct stream probes brought it to 790. The S18 negative fraction
-probe brings the public total to 791.
+probe brought the public total to 791. The S6 binary failure and five more direct
+stream probes bring it to 797.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
 | `compile_*` | 83 | 0 | one per `api-docs` entry (T6, L6) |
-| `t*` | 37 | 5 | T1 to T5 and direct stream calls |
+| `t*` | 42 | 5 | T1 to T5 and direct stream calls |
 | `v*` | 46 | 16 | V1 to V9 |
 | `w*` | 58 | 17 | W1 to W10 |
 | `x*` | 88 | 25 | X1 to X13 |
@@ -1031,7 +1042,7 @@ The holdout column retains the earlier counts.
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |
 | `m*` | 23 | 5 | M1 to M5, with two control probes of the mutability reading |
-| `s*` | 45 | 8 | S1 to S19 |
+| `s*` | 46 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
 
