@@ -742,8 +742,7 @@ The eleven iOS 26 identifiers (`identifier_<id>_components`, `identifier_<id>_ra
 - [ICU] at the pinned tag names `vikram`, `gujarati`, `kannada`, `marathi`, `telugu`, `bangla`,
   `malayalam`, `odia`, and `tamil` among ICU's calendar types and computes them in
   `hinducal.cpp`; it has no `vietnamese` type. [SFI] maps each identifier to the ICU keyword of
-  the same name. Which part differs on Linux (the identifier falling back to another calendar, or
-  other values) is not recorded here; the implementer's run on the target shows it.
+  the same name. The target selects the [AICU] engine for these identifiers as described below.
 - Answered (`identifier_vietnamese_versus_chinese_1985`): at 1985-02-01T12:00:00Z (UTC)
   `.vietnamese` and `.chinese` answer the same: era 78, year 1, month 12, day 12, not a leap
   month. The two calendars also agree on the components and ranges at noon UTC on
@@ -804,8 +803,9 @@ Vietnamese setting bypasses the Chinese New Year adjustment table. It retains th
 winter solstice calculation, including the 1900–2100 corrections. The new moons between
 solstices and the months without a major solar term determine New Year and leap months.
 `astro.cpp` supplies the new moons, solstices and solar longitude corrections and computes
-the events outside its tables. The toolchain's ICU supplies the Chinese symbols only
-(change 4 of `ThirdParty/swift-foundation/README.md`).
+the events outside its tables. The toolchain's Chinese calendar supplies Vietnamese symbols
+(change 4 of `ThirdParty/swift-foundation/README.md`). The target conformance run passed all
+997 public Calendar probes, including `identifier_vietnamese_lunar_new_years`.
 
 ## Declarations
 
