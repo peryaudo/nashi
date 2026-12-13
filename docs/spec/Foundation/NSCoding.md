@@ -1550,7 +1550,7 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 
 ## Holdout coverage
 
-The account of which behaviors the holdout covers is in `conformance/holdout/Foundation/NSCoding/COVERAGE.md`.
+The holdout of this area covers the same behaviors as the public probes above; its account is kept in the protected holdout paths.
 
 ## Not probed
 
