@@ -101,6 +101,8 @@ struct Problem: CustomNSError {
 // D1, D14, Y15. Check which inherited encoders preserve the application class.
 final class AppError: NSError, @unchecked Sendable {}
 final class AppNumber: NSNumber, @unchecked Sendable {
+    override class var supportsSecureCoding: Bool { true }
+
     required init?(coder: NSCoder) {
         guard let value = NSNumber(coder: coder) else { return nil }
         super.init(value: value.uint64Value)
