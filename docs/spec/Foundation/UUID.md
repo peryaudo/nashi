@@ -270,6 +270,10 @@ golden of that text; each is repaired under its id.
   record a golden that attests nothing, as `compile_random_using_guarded` does. When the oracle
   moves to 26.4 or later, add a probe under a new name that calls it unconditionally inside
   `#available(iOS 26.4, *)` and point the entry's `compileProbe` at it.
+- Review finding, answered without a probe change: the oracle's compiler rejects
+  `NSUUID(UUIDBytes:)` and `NSUUID(UUIDString:)` (K3). Their `api-docs` entries have `null` iOS
+  availability and no compile probe, and the two `compile_NSUUID_init_capital_*` probes compile
+  the renamed spellings, so there is nothing to repair or add.
 
 ## Declarations
 
