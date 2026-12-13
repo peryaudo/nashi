@@ -889,9 +889,11 @@ public struct Locale : Hashable, Equatable, Sendable {
 
 #if NASHI_LEGACY_LOCALE
     private static func legacyCanonicalIdentifier(_ identifier: String, languageForm: Bool) -> String {
-        guard identifier.utf8.allSatisfy({ $0 > 0 && $0 < 128 }) else { return "" }
+        let prefix = identifier.utf8.prefix { $0 != 0 }
+        guard prefix.allSatisfy({ $0 < 128 }) else { return "" }
+        let asciiIdentifier = String(decoding: prefix, as: UTF8.self)
         return withUnsafeTemporaryAllocation(of: CChar.self, capacity: nashiLocaleIdentifierCapacity()) { output in
-            nashiCanonicalLocaleIdentifier(identifier, languageForm, output.baseAddress!, output.count)
+            nashiCanonicalLocaleIdentifier(asciiIdentifier, languageForm, output.baseAddress!, output.count)
             return String(cString: output.baseAddress!)
         }
     }

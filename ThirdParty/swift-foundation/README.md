@@ -815,3 +815,8 @@ Files changed: `Sources/FoundationEssentials/Calendar/Calendar.swift`,
 `Sources/_FoundationCShims/include/_FoundationCShims.h`.
 
 Files added: `Sources/FoundationInternationalization/Locale/Locale+AvailableIdentifiers.swift`.
+
+### `legacyCanonicalIdentifier`
+
+`Locale.swift` validates and passes only the ASCII prefix before the first
+NUL to the legacy C canonicalizers (U45).

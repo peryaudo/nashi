@@ -15,9 +15,10 @@
 #include <_foundation_unicode/uloc.h>
 #include <_foundation_unicode/uenum.h>
 
-// Max byte length of locale identifier (ASCII) as C string, including terminating null byte
+// Working capacity for legacy ASCII locale identifiers, including the terminator.
+// The exact oracle cutoff is unmeasured (Foundation/Locale memo, U46).
 enum {
-    kLocaleIdentifierCStringMax = ULOC_FULLNAME_CAPACITY + ULOC_KEYWORD_AND_VALUES_CAPACITY // currently 56 + 100
+    kLocaleIdentifierCStringMax = 512
 };
 
 // KeyStringToResultString struct used in data tables for CFLocaleCreateCanonicalLocaleIdentifierFromString

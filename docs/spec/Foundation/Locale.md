@@ -673,15 +673,24 @@ All probe names in this section are under `Foundation/Locale`.
   canonicalizers for the tested non-ASCII scalars. The DEL input is accepted
   and the results retain DEL.
 - U45. `canonical_embedded_nul_inputs` records the canonical form of the
-  prefix before the first NUL, including an empty result for a leading NUL.
-- U46. `canonical_length_boundary` records nonempty locale canonicalizations for each tested
-  shape through 256 bytes and empty results for all four shapes at 1000 bytes.
-  The results include empty language canonicalizations for the long variants
-  at the tested lengths through 256 bytes.
+  prefix before the first NUL for all four APIs, including an empty result for
+  a leading NUL. The target validates ASCII on that prefix.
+- U46. `canonical_length_boundary` records nonempty results for all four APIs
+  at the tested lengths from 153 through 256 bytes and empty results at 1000
+  bytes. The locale forms retain the uppercased long variants, while the
+  language forms return `en-US` or `he-IL` for those inputs. The long keyword
+  value is dropped in both forms. The target uses a provisional 512-byte
+  working buffer including the terminator.
 
 - `CharacterSet.contains(_:)` is already in `api-docs/Foundation.json`; the implementation is not a probe matter.
 
 ## Not probed
+
+- The input length cutoff between the 256-byte and 1000-byte observations in U46.
+  Testing the same four shapes at each intervening byte length would establish
+  the cutoff and whether it depends on the shape. An ASCII prefix followed by
+  NUL and a non-ASCII suffix would settle whether U44's rejection applies past
+  the first NUL.
 
 - Aliases and script defaults beyond U39 to U43: inputs of more than three letters that no
   table of U40 lists, three-letter languages outside `iso_language_codes` and that source file in
