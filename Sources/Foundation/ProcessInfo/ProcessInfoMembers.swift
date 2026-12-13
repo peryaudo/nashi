@@ -4,22 +4,24 @@
 // declares"). Declared from https://developer.apple.com/documentation/foundation/processinfo and
 // the pages of these members.
 
+import Dispatch
 import ObjectiveC
+import Synchronization
 import FoundationEssentials
 internal import NashiRuntime
 
 extension ProcessInfo {
     public var isMacCatalystApp: Bool {
-        nashiUnimplemented("ProcessInfo.isMacCatalystApp")
+        false
     }
 
     public var isiOSAppOnMac: Bool {
-        nashiUnimplemented("ProcessInfo.isiOSAppOnMac")
+        false
     }
 
     @available(iOS 26.1, *)
     public var isiOSAppOnVision: Bool {
-        nashiUnimplemented("ProcessInfo.isiOSAppOnVision")
+        false
     }
 
     @available(iOS, introduced: 2.0, deprecated: 8.0)
@@ -33,107 +35,93 @@ extension ProcessInfo {
     }
 
     public var thermalState: ProcessInfo.ThermalState {
-        nashiUnimplemented("ProcessInfo.thermalState")
+        .nominal
     }
 
     public var isLowPowerModeEnabled: Bool {
-        nashiUnimplemented("ProcessInfo.isLowPowerModeEnabled")
+        false
     }
 
     public static var thermalStateDidChangeNotification: NSNotification.Name {
-        nashiUnimplemented("ProcessInfo.thermalStateDidChangeNotification")
+        NSNotification.Name(rawValue: "NSProcessInfoThermalStateDidChangeNotification")
     }
 
     public func beginActivity(options: ProcessInfo.ActivityOptions = [], reason: String) -> any NSObjectProtocol {
-        nashiUnimplemented("ProcessInfo.beginActivity(options:reason:)")
+        _NSActivityAssertion(options: options)
     }
 
     public func endActivity(_ activity: any NSObjectProtocol) {
-        nashiUnimplemented("ProcessInfo.endActivity(_:)")
+        (activity as? _NSActivityAssertion)?.end()
     }
 
     public func performActivity(options: ProcessInfo.ActivityOptions = [], reason: String, using block: @escaping () -> Void) {
-        nashiUnimplemented("ProcessInfo.performActivity(options:reason:using:)")
+        precondition(!reason.isEmpty, "Activity reason must be non-empty")
+        let activity = beginActivity(options: options, reason: reason)
+        defer { endActivity(activity) }
+        block()
     }
 
     public func performExpiringActivity(withReason reason: String, using block: @escaping @Sendable (Bool) -> Void) {
-        nashiUnimplemented("ProcessInfo.performExpiringActivity(withReason:using:)")
+        DispatchQueue.global().async {
+            let activity = self.beginActivity(reason: reason)
+            defer { self.endActivity(activity) }
+            block(false)
+        }
     }
 }
 
 extension ProcessInfo {
     public struct ActivityOptions: OptionSet, Sendable, BitwiseCopyable {
-        public var rawValue: UInt64 {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.rawValue")
-        }
+        public let rawValue: UInt64
 
         public init(rawValue: UInt64) {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.init(rawValue:)")
+            self.rawValue = rawValue
         }
 
-        public static var idleDisplaySleepDisabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.idleDisplaySleepDisabled")
-        }
-
-        public static var idleSystemSleepDisabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.idleSystemSleepDisabled")
-        }
-
-        public static var suddenTerminationDisabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.suddenTerminationDisabled")
-        }
-
-        public static var automaticTerminationDisabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.automaticTerminationDisabled")
-        }
-
-        public static var userInitiated: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.userInitiated")
-        }
-
-        public static var userInteractive: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.userInteractive")
-        }
-
-        public static var userInitiatedAllowingIdleSystemSleep: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.userInitiatedAllowingIdleSystemSleep")
-        }
-
-        public static var background: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.background")
-        }
-
-        public static var latencyCritical: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.latencyCritical")
-        }
-
-        public static var animationTrackingEnabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.animationTrackingEnabled")
-        }
-
-        public static var trackingEnabled: ProcessInfo.ActivityOptions {
-            nashiUnimplemented("ProcessInfo.ActivityOptions.trackingEnabled")
-        }
+        // Oracle records all eleven masks (memo A1).
+        public static let idleDisplaySleepDisabled = ActivityOptions(rawValue: 0x10000000000)
+        public static let idleSystemSleepDisabled = ActivityOptions(rawValue: 0x100000)
+        public static let suddenTerminationDisabled = ActivityOptions(rawValue: 0x4000)
+        public static let automaticTerminationDisabled = ActivityOptions(rawValue: 0x8000)
+        public static let userInitiated = ActivityOptions(rawValue: 0xFFFFFF)
+        public static let userInitiatedAllowingIdleSystemSleep = ActivityOptions(rawValue: 0xEFFFFF)
+        public static let userInteractive = ActivityOptions(rawValue: 0xFF00FFFFFF)
+        public static let background = ActivityOptions(rawValue: 0xFF)
+        public static let latencyCritical = ActivityOptions(rawValue: 0xFF00000000)
+        public static let trackingEnabled = ActivityOptions(rawValue: 0x400000000000)
+        public static let animationTrackingEnabled = ActivityOptions(rawValue: 0x200000000000)
     }
 
-    public enum ThermalState: RawRepresentable, Sendable, BitwiseCopyable {
-        case nominal
-        case fair
-        case serious
-        case critical
+    // Preserve unnamed integer values observed on the simulator (memo T1).
+    public struct ThermalState: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
 
         public init?(rawValue: Int) {
-            nashiUnimplemented("ProcessInfo.ThermalState.init(rawValue:)")
+            self.rawValue = rawValue
         }
 
-        public var rawValue: Int {
-            nashiUnimplemented("ProcessInfo.ThermalState.rawValue")
-        }
+        public static let nominal = ThermalState(rawValue: 0)!
+        public static let fair = ThermalState(rawValue: 1)!
+        public static let serious = ThermalState(rawValue: 2)!
+        public static let critical = ThermalState(rawValue: 3)!
+    }
+}
+
+private final class _NSActivityAssertion: NSObject {
+    private let options: Mutex<ProcessInfo.ActivityOptions?>
+
+    init(options: ProcessInfo.ActivityOptions) {
+        self.options = Mutex(options)
+        super.init()
+    }
+
+    func end() {
+        options.withLock { $0 = nil }
     }
 }
 
 extension NSNotification.Name {
     public static var NSProcessInfoPowerStateDidChange: NSNotification.Name {
-        nashiUnimplemented("NSNotification.Name.NSProcessInfoPowerStateDidChange")
+        NSNotification.Name(rawValue: "NSProcessInfoPowerStateDidChangeNotification")
     }
 }

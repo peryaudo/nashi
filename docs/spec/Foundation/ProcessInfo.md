@@ -9,8 +9,7 @@ state and Low Power Mode with their two notification names, and activities with
 `ProcessInfo.ActivityOptions` (PROMPT.md §7.6 steps 2 and 3). Every statement under "Documented
 behavior" is an own-words summary of the cited page; nothing is quoted. "Unspecified" marks what
 no source says; each item names the inputs that make the open answers differ and what tells them
-apart. No golden of the area exists yet, so nothing here is an oracle answer: everything not
-documented stays under "Unspecified" or "Not probed" until the oracle run.
+apart. The oracle results below are from the public goldens.
 
 The goal of the area restricts its probes to what is the same from one run to the next. Most of
 the class reports facts of the process and the machine (the identifier, the host, the counts,
@@ -83,37 +82,12 @@ and its notification from 9.0, the thermal state, its enumeration and notificati
 
 ### What Nashi declares
 
-The module `Foundation` of the target exports swift-foundation's `ProcessInfo` and
-`OperatingSystemVersion` (`ThirdParty/swift-foundation/README.md`). Outside Apple's framework
-build that `ProcessInfo` declares `processInfo`, `arguments`, `environment`,
-`globallyUniqueString`, `processIdentifier`, `processName` (get and set), `userName`,
-`fullUserName`, `hostName`, `operatingSystemVersionString`, `operatingSystemVersion`,
-`isOperatingSystemAtLeast(_:)`, `processorCount`, `activeProcessorCount`, `physicalMemory` and
-`systemUptime`, and `OperatingSystemVersion` with its two initializers and three components.
-
-Every other member of the area that iOS has is declared in
-`Sources/Foundation/ProcessInfo/ProcessInfoMembers.swift` with the body
-`nashiUnimplemented("<name>")`, `<name>` the entry's name: `isMacCatalystApp`, `isiOSAppOnMac`,
-`isiOSAppOnVision`, `operatingSystem()`, `operatingSystemName()`, `thermalState`,
-`isLowPowerModeEnabled`, `thermalStateDidChangeNotification`, the four activity methods, the
-structure `ActivityOptions` (its raw value, its initializer, its eleven constants), the
-enumeration `ThermalState` (four cases; `init(rawValue:)` and `rawValue` trap, since no page gives
-the raw values) and `NSNotification.Name.NSProcessInfoPowerStateDidChange`.
-
-### Where the vendored type differs from the pages
-
-For the implementer (ADR-0099: the vendored type is corrected where the goldens differ); each
-point is also an item under "Unspecified" or decided by the compiler's answer to a compile probe:
-
-- V1. The page makes `ProcessInfo` a subclass of `NSObject` with the conformances above; the
-  vendored class is a `final class` of its own that conforms to `Sendable` only.
-- V2. The page lists only `BitwiseCopyable`, `Sendable` and `SendableMetatype` for
-  `OperatingSystemVersion`; the vendored structure also declares `Hashable` and `Codable` (K3).
-- V3. The pages declare the three components with `var`; the vendored ones are `let` (K4).
-- V4. `userName` and `fullUserName` are macOS only; the vendored class exposes them on the target
-  (K5).
-- V5. `processInfo` is a `class var` on the page and a `static let` in the vendored class; to a
-  caller both read the same.
+The target re-exports the vendored ProcessInfo and OperatingSystemVersion. The former
+inherits from NSObject, retains a shared process agent, and exposes the live environment and
+original command-line arguments. The latter has mutable version components as documented.
+The Foundation extension supplies the iOS flags, thermal and power properties, notifications
+and activity APIs. The deprecated operating system queries remain declared and unimplemented
+pending O5.
 
 ### Not in this area
 
@@ -229,93 +203,49 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   not list them; a probe using `ThermalState.allCases` and one using `<` compile or are refused.
 - K7. Whether `operatingSystem()` warns as deprecated (the diagnostic text is the answer).
 
-### P: the process
+## Oracle results and implementation
 
-- P1. `processInfo === processInfo` (documented true) and, after K1, whether
-  `ProcessInfo.processInfo.isEqual(ProcessInfo.processInfo)`.
-- P2. If K2 compiles: whether `ProcessInfo() === ProcessInfo.processInfo`.
-- P3. Whether `arguments == CommandLine.arguments`, and whether `arguments.count` is 1 for an app
-  launched without arguments (answers: true/false; the count).
-- P4. Whether `processName` equals the last path component of `arguments[0]`, and whether it
-  equals the bundle's executable name.
-- P5. After `processName = "x"`: what `processName` reads (`"x"`, the old name), whether
-  `arguments[0]` changed, and after `processName = ""` what it reads.
-- P6. Whether `processIdentifier == getpid()`.
-- P7. `environment`: whether a variable set by `setenv` after the first read of `environment`
-  shows in a second read (answers: shows / does not: a snapshot), whether one set before the
-  first read shows, and whether `environment["PATH"] == String(cString: getenv("PATH"))`.
-- P8. `isMacCatalystApp`, `isiOSAppOnMac`, `isiOSAppOnVision` in the simulator (false expected,
-  each of the three printed).
-
-### G: `globallyUniqueString`
-
-- G1. Whether two successive reads differ (documented: they do).
-- G2. Its shape, printed as a pattern and not as the string: the number of hyphen-separated
-  fields, the length of each, and whether each is upper-case hexadecimal; whether the string
-  holds the process identifier in decimal or in hexadecimal, and whether it holds the host name.
-- G3. Whether a field changes between two successive reads and which one (the counter), and by
-  how much in hexadecimal value.
-
-### O: the operating system
-
-- O1. `operatingSystemVersion` of the pinned runtime: the three components (fixed by the runtime,
-  so stable between runs on the oracle).
-- O2. `operatingSystemVersionString` of the pinned runtime: whether it has the form
-  `Version <major>.<minor>[.<patch>] (Build <build>)`, whether the patch is left out when it is
-  zero, and the whole string (fixed by the runtime).
-- O3. `isOperatingSystemAtLeast(_:)` at the boundaries: the running version itself (true by the
-  page), the running version with patch + 1, with minor + 1 and patch 0, with major + 1 and the
-  rest 0, with major − 1 and minor 99, all zero, and components that are negative (−1, −1, −1)
-  or `Int.max` (answers: true/false each).
-- O4. `OperatingSystemVersion()` components (documented 0, 0, 0) and
-  `String(describing:)` of `OperatingSystemVersion(majorVersion: 1, minorVersion: 2, patchVersion: 3)`
-  (the text is the answer).
-- O5. `operatingSystem()` and `operatingSystemName()` in the simulator (the integer and the
-  string are the answers).
-- O6. `hostName`: whether it is non-empty, and whether it equals what `gethostname` gives
-  (printed only as the truth of the comparison).
-
-### M: the machine
-
-- M1. Whether `processorCount >= activeProcessorCount`, whether `activeProcessorCount >= 1`, and
-  whether `processorCount` equals `sysconf(_SC_NPROCESSORS_CONF)` and `activeProcessorCount`
-  equals `sysconf(_SC_NPROCESSORS_ONLN)` (each answered true or false).
-- M2. Whether `physicalMemory > 0` and whether it is a multiple of `sysconf(_SC_PAGESIZE)`, and
-  whether it equals pages × page size from `sysconf`.
-- M3. `systemUptime`: whether two successive reads are non-decreasing, whether it is greater than
-  zero, and whether it differs from `clock_gettime(CLOCK_UPTIME_RAW)` (no sleep counted) or
-  `CLOCK_MONOTONIC_RAW` by less than 0.1 s; which of the two clocks it follows decides the
-  implementation (answers: either, both, neither).
-- M4. Whether two reads separated by `usleep(100_000)` differ by at least 0.1 s and at most 1 s.
-
-### T: thermal state and power
-
-- T1. `thermalState` in the simulator (one case expected stable: `nominal`) and the raw value of
-  each of the four cases (`rawValue`), and `ThermalState(rawValue:)` for −1, 0 to 3, 4 and
-  `Int.max` (nil or the case). The four raw values are a domain no rule generates: record all four.
-- T2. `isLowPowerModeEnabled` in the simulator (false expected).
-- T3. The `rawValue` of `thermalStateDidChangeNotification` and of
-  `NSNotification.Name.NSProcessInfoPowerStateDidChange` (two strings; recorded whole).
-
-### A: activities
-
-- A1. The raw value of each of the eleven `ActivityOptions` constants, and whether
-  `userInitiated` contains `idleSystemSleepDisabled`, `suddenTerminationDisabled`,
-  `automaticTerminationDisabled`; whether `userInitiatedAllowingIdleSystemSleep` equals
-  `userInitiated` minus `idleSystemSleepDisabled`. The eleven raw values are a domain no rule
-  generates: record all eleven.
-- A2. The token of `beginActivity`: whether it is an `NSObject`, whether two tokens of two calls
-  are the same object, and `String(describing: type(of: token))` (a class name; stable).
-- A3. `endActivity` of a token twice, and of an object that no `beginActivity` answered
-  (`NSObject()`): whether the call returns normally or the process ends. A probe that may end the
-  process is a probe of its own.
-- A4. `performActivity`: whether the block has run when the call returns (documented: it is
-  synchronous), whether it ran on the calling thread, whether it ran exactly once; the same with
-  options `[]` and `.userInitiated`.
-- A5. `performExpiringActivity` from a foreground app: whether the block has run when the call
-  returns (documented: no, asynchronously), whether it is called once with `false`, whether it
-  runs on the main thread, and the sequence of its arguments within a bounded wait of 2 s
-  (answers: `[false]`, `[true]`, `[false, true]`, or no call).
+- P1, P3–P6. The shared object retains its identity across reads
+  (`p1_shared_identity*`). Arguments equal the Swift command line (`p3_arguments_equal_commandline`).
+  The initial name equals the last argument-zero path component (`p4_name_vs_arguments0`).
+  Assignment preserves argument zero and accepts an empty name (`p5_set_name*`).
+  The positive identifier equals getpid (`p6_pid_equals_getpid`, `p6_pid_positive`).
+- P7–P8. Environment reads reflect setenv before and after a read, match getenv for PATH,
+  and return nil for a missing key (`p7_env_*`). All three platform flags are false
+  (`p8_catalyst_flags`).
+- G1–G3. Reads are nonempty and distinct (`g1_*`). The oracle records fields shaped like
+  an uppercase UUID, a decimal PID and a final 16-character hexadecimal field. The first
+  five fields and the last field changed on successive reads (`g2_shape`, `g3_changing_field`).
+  The hostname was absent (`g2_contains_host`), contrary to the documentation. The Linux
+  implementation uses a fresh UUID, the actual decimal PID and a process-local counter.
+  The PID's width varies with allocation. A whole-string search for a hexadecimal PID can
+  match an unrelated UUID field (`g2_contains_pid`).
+- O1–O4. The pinned runtime reports 26.2.0 and Version 26.2 (Build 23C54)
+  (`o1_os_version`, `o2_os_version_string`). Comparison is lexicographic, including
+  negative and maximum inputs (`o3_at_least_*`). The default initializer zeroes the
+  components. The memberwise initializer preserves its inputs and the description uses the
+  NSOperatingSystemVersion spelling (`o4_version_*`).
+- O6. The oracle hostname is nonempty and differs from gethostname (`o6_hostname`).
+  The target retains the vendored hostname lookup. The comparison alone cannot establish
+  which hostname source the oracle uses.
+- M1–M4. Counts match the corresponding sysconf values (`m1_counts_*`), memory is positive
+  and page-aligned (`m2_memory`), and uptime is positive, nondecreasing, within 0.1 s of
+  CLOCK_MONOTONIC_RAW, and advances between 0.1 and 1 s over a 0.1 s sleep (`m3_uptime_*`,
+  `m4_uptime_after_sleep`). The target reads raw monotonic uptime. A virtual uptime clock
+  would need to share the clock used by POSIX calls in the same process.
+- T1–T3. The named thermal values are 0 through 3 and the simulator reports nominal. The
+  failable initializer preserves all tested inputs, including -1, 4 and Int.max
+  (`t1_thermal_*`). The target models the open integer domain with a raw-value struct.
+  Low Power Mode is false (`t2_low_power`). Both notification names are implemented
+  from `t3_notification_names`.
+- A1–A2. All eleven masks and the empty set are implemented from `a1_option_raw_values`
+  and `a1_empty_options`. The option containment relations are recorded in
+  `a1_user_initiated_contains`. Each begin returns a distinct _NSActivityAssertion token
+  and ending its activity returns (`a2_*`).
+- A4–A5. Synchronous activity calls the block once on the calling thread for empty
+  options, and once with userInitiated (`a4_perform_*`). The foreground expiring
+  activity ran once with false on a worker thread and the immediate check saw no call
+  (`a5_expiring_*`). The target submits this work asynchronously to a concurrent queue.
 
 ## Ended the process
 
@@ -326,6 +256,19 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   non-empty reasons and other options.
 
 ## Not probed
+
+- Whether a separately constructed agent is permitted and shares identity, whether version
+  conformances beyond Sendable and BitwiseCopyable compile, and the deprecated OS queries
+  (K2, K3 and O5).
+- The hostname source requires observing a host whose network name, configured local name
+  and gethostname value differ. The unique-string suffix requires a probe comparing its
+  numeric change over controlled waits to distinguish a clock from a counter. PID format
+  requires comparing the parsed PID field over launches with differently sized PIDs.
+- A3 requires ending the same activity twice and ending a foreign object. The target treats
+  both as having no active assertion to end.
+- Asynchronous ordering requires recording whether the block executes inline on the caller's
+  thread. A check just after return can race a worker on a concurrent queue.
+
 
 - The description of the agent and of an activity token (they hold an address).
 - The values of the identifier, host name, uptime, counts, memory and environment: they differ

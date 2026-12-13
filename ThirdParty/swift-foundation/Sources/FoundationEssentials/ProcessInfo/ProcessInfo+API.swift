@@ -12,8 +12,12 @@
 
 #if !FOUNDATION_FRAMEWORK
 
+// Nashi changes are recorded in ThirdParty/swift-foundation/README.md.
+import ObjectiveC
+
 /// A collection of information about the current process.
-public final class ProcessInfo: Sendable {
+@objc(NSProcessInfo)
+public final class ProcessInfo: NSObject, @unchecked Sendable {
     /// Returns the process information agent for the process.
     ///
     /// An `ProcessInfo` object is created the first time this property is
@@ -29,7 +33,7 @@ extension ProcessInfo {
     ///
     /// This array contains all the information passed in the `argv` array,
     /// including the executable name in the first element.
-    public var arguments: [String] { _processInfo.arguments }
+    public var arguments: [String] { CommandLine.arguments }
 
     /// The variable names (keys) and their values in the environment from which the process was launched.
     public var environment: [String : String] { _processInfo.environment }
@@ -63,9 +67,11 @@ extension ProcessInfo {
 // MARK: - Accessing User Information
 extension ProcessInfo {
     /// Returns the account name of the current user.
+    @available(iOS, unavailable)
     public var userName: String { _processInfo.userName }
 
     /// Returns the full name of the current user.
+    @available(iOS, unavailable)
     public var fullUserName: String { _processInfo.fullUserName }
 }
 
@@ -81,16 +87,14 @@ extension ProcessInfo {
     /// appropriate for displaying to the user. This string is _not_ appropriate
     /// for parsing.
     public var operatingSystemVersionString: String {
-        _processInfo.operatingSystemVersionString
+        let version = operatingSystemVersion
+        return "Version \(version.majorVersion).\(version.minorVersion) (Build 23C54)"
     }
 
     /// The version of the operating system on which the process is executing.
     public var operatingSystemVersion: OperatingSystemVersion {
-        let (major, minor, patch) = _processInfo.operatingSystemVersion
-        return OperatingSystemVersion(
-            majorVersion: major,
-            minorVersion: minor,
-            patchVersion: patch)
+        // Pinned iOS runtime identity (memo O1–O2).
+        OperatingSystemVersion(majorVersion: 26, minorVersion: 2, patchVersion: 0)
     }
 
     /// Returns a Boolean value indicating whether the version of the operating system on which the process
@@ -104,24 +108,26 @@ extension ProcessInfo {
     ///   executing is the same or later than the given version; otherwise
     ///   `false`.
     public func isOperatingSystemAtLeast(_ version: OperatingSystemVersion) -> Bool {
-        return _processInfo
-            .isOperatingSystemAtLeast((
-                major: version.majorVersion,
-                minor: version.minorVersion,
-                patch: version.patchVersion))
+        let current = operatingSystemVersion
+        return (current.majorVersion, current.minorVersion, current.patchVersion)
+            >= (version.majorVersion, version.minorVersion, version.patchVersion)
     }
 }
 
 /// A structure that contains version information about the currently executing operating system, including major, minor, and patch version numbers.
 ///
 /// Use the ``ProcessInfo`` property ``ProcessInfo/operatingSystemVersion`` to fetch an instance of this type. You can also pass this type to ``ProcessInfo/isOperatingSystemAtLeast(_:)`` to determine whether the current operating system version is the same or later than the given value.
-public struct OperatingSystemVersion: Hashable, Codable, Sendable {
+public struct OperatingSystemVersion: Sendable, BitwiseCopyable, CustomStringConvertible {
     /// The major release number, such as 10 in version 10.9.3.
-    public let majorVersion: Int
+    public var majorVersion: Int
     /// The minor release number, such as 9 in version 10.9.3.
-    public let minorVersion: Int
+    public var minorVersion: Int
     /// The update release number, such as 3 in version 10.9.3.
-    public let patchVersion: Int
+    public var patchVersion: Int
+
+    public var description: String {
+        "NSOperatingSystemVersion(majorVersion: \(majorVersion), minorVersion: \(minorVersion), patchVersion: \(patchVersion))"
+    }
 
     /// Creates an empty operating system version.
     ///

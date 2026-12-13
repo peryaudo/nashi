@@ -527,3 +527,13 @@ fixed-zone field alongside the calendar's own zone text.
 
 Files changed: `Sources/FoundationEssentials/Calendar/DateComponents.swift`,
 `Sources/FoundationInternationalization/TimeZone/TimeZone_GMTICU.swift`.
+
+### `ios-process-info`
+
+Expose the process agent as an NSObject and report the pinned iOS runtime identity.
+Use the original argument vector and its executable name, report online processor
+counts and raw monotonic uptime, and generate a fresh UUID with a decimal PID and
+process-local counter. See the oracle results in `docs/spec/Foundation/ProcessInfo.md`.
+
+Files changed: `Sources/FoundationEssentials/ProcessInfo/ProcessInfo+API.swift`,
+`Sources/FoundationEssentials/ProcessInfo/ProcessInfo.swift`.

@@ -10,6 +10,7 @@
 //
 //===----------------------------------------------------------------------===//
 
+// Nashi changes are recorded in ThirdParty/swift-foundation/README.md.
 internal import _FoundationCShims
 internal import Synchronization
 
@@ -132,7 +133,21 @@ final class _ProcessInfo: Sendable {
         return body(values)
     }
 
+    #if os(iOS) && canImport(Glibc)
+    private static let uniqueStringCounter = Mutex<UInt64>(0)
+    #endif
+
     var globallyUniqueString: String {
+#if os(iOS) && canImport(Glibc)
+        let uuid = UUID().uuidString
+        let count = Self.uniqueStringCounter.withLock {
+            $0 &+= 1
+            return $0
+        }
+        let hex = String(count, radix: 16, uppercase: true)
+        let counter = String(repeating: "0", count: 16 - hex.count) + hex
+        return "\(uuid)-\(processIdentifier)-\(counter)"
+#else
         let uuid = UUID().uuidString
         let pid = processIdentifier
 #if canImport(Darwin)
@@ -153,6 +168,7 @@ final class _ProcessInfo: Sendable {
         let timeString = String(time, radix: 16, uppercase: true)
         let padding = String(repeating: "0", count: 16 - timeString.count)
         return "\(uuid)-\(pid)-\(padding)\(timeString)"
+#endif
     }
 
     var processIdentifier: Int32 {
@@ -471,7 +487,7 @@ extension _ProcessInfo {
         }
         return Int(count)
 #elseif (os(Linux) || (os(iOS) && canImport(Glibc))) || os(FreeBSD) || os(OpenBSD) || canImport(Android)
-        #if (os(Linux) || (os(iOS) && canImport(Glibc)))
+        #if os(Linux)
         if let fsCount = Self.fsCoreCount() {
             return fsCount
         }
@@ -582,7 +598,12 @@ extension _ProcessInfo {
         return TimeInterval(GetTickCount64()) / 1000.0
 #else
         var ts = timespec()
-        guard clock_gettime(CLOCK_MONOTONIC, &ts) == 0 else {
+        #if os(iOS) && canImport(Glibc)
+        let uptimeClock = CLOCK_MONOTONIC_RAW
+        #else
+        let uptimeClock = CLOCK_MONOTONIC
+        #endif
+        guard clock_gettime(uptimeClock, &ts) == 0 else {
             return 0
         }
         return TimeInterval(ts.tv_sec) +
@@ -598,7 +619,11 @@ extension _ProcessInfo {
     }
 
     private static func _getProcessName() -> String {
+#if os(iOS) && canImport(Glibc)
+        return CommandLine.arguments.first?.lastPathComponent ?? ""
+#else
         return Platform.getFullExecutablePath()?.lastPathComponent ?? ""
+#endif
     }
 
 #if os(macOS)
