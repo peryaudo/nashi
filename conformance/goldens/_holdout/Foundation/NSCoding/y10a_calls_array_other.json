@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_array_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.object.0 NSNumber", "encode(_:forKey:) NS.object.1 NSString", "encode(_:forKey:) NS.object.2 NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2d3ab0fa76925a69c903dfd6457700d16aeb9364ee11fac40e18ac7ea887926"
+}

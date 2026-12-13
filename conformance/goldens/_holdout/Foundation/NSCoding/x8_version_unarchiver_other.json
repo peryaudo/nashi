@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/x8_version_unarchiver_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "known",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "known_is_notfound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "unknown_is_notfound",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa262da8ba017bb6617543048cef0acb1bddfc68a915e8ca5254ec00ec5befaa"
+}

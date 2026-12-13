@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_string_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encodeBytes NS.bytes 12 [104, 101, 108, 108, 111, 32, 119, 195, 182, 114, 108, 100]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a11a32db9715ee520cd80b335d19a9359f07aedffe059fa9b752cdd2f5195632"
+}

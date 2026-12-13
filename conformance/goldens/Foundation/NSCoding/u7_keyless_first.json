@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/u7_keyless_first",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "x"
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c9ffe57ba92ec47592a6cc332c955532c61255dbb3deb27f47532b4dee18b9b"
+}

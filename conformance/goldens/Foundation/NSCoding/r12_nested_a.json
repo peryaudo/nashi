@@ -1,0 +1,31 @@
+{
+  "probe": "Foundation/NSCoding/r12_nested_a",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": {
+        "code": 4864,
+        "domain": "NSCocoaErrorDomain"
+      }
+    },
+    {
+      "key": "result_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": "<nil>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c87f8167010b84d407c9eec82a03911b1f46bd8101313237791b277c1f7eb412"
+}

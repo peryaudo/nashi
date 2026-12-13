@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/y13_exception_names_other",
+  "records": [
+    {
+      "key": "invalid_argument_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "range_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lengths",
+      "kind": "value",
+      "value": [26, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17843ec7981d04429b8b20cfa1476c21ba1882c75435b656164d0436dc39e025"
+}

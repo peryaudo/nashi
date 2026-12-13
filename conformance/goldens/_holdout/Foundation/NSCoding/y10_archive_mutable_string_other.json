@@ -1,0 +1,66 @@
+{
+  "probe": "Foundation/NSCoding/y10_archive_mutable_string_other",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.string": "qrst"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSMutableString", "NSString", "NSObject"],
+            "$classname": "NSMutableString"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ec26f2fc5285be7ab33a3b43ffd14b3646cf8febc088b67e01c441574e3377"
+}

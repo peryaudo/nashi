@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NSCoding/f7_forkey_missing",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "error_after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e930c4035b7daa00f1e4424cd357d1671224536a40154ca7f0f7b66f42deb31"
+}

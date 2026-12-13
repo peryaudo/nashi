@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSCoding/u3_array_doubles_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-0.25, 1e+300]
+    },
+    {
+      "key": "bit_equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79c97c6917e369ed425315583bfc60f3bb463a638b698783d2c0c2523833c84a"
+}

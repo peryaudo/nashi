@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSCoding/y13_class_names",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "after_first_dot": "NSC_y13_class_names_Top",
+        "has_dot": true,
+        "mangled": false
+      }
+    },
+    {
+      "key": "top_module_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": {
+        "after_first_dot": "_TtCO10OracleHost25NSC_y13_class_names_Outer5Inner",
+        "has_dot": false,
+        "mangled": true
+      }
+    },
+    {
+      "key": "nested_module_matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0aea17d89f956c86028cf67fde7cb6b852615036466b44219e28f199c3ff7d"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/NSCoding/u7_keyless_secure_other",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "thrown",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "qr"
+    },
+    {
+      "key": "value_is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "error_after",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ed4d927d63e2b33aa67e459fd2df3f6fa70bf37dc3c89993c27f57a12438492"
+}

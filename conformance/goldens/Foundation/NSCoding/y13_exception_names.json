@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y13_exception_names",
+  "records": [
+    {
+      "key": "invalid_argument",
+      "kind": "value",
+      "value": "NSInvalidArgumentException"
+    },
+    {
+      "key": "range",
+      "kind": "value",
+      "value": "NSRangeException"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faf7d634aa06503153852da7c9e574fee06e9c80c330638ea8733689909997bb"
+}

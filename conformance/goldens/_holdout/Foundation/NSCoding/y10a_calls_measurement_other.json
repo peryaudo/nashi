@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_measurement_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(Double) NS.value 4.25", "encode(_:forKey:) NS.unit other"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0744ddd21b6a23752f42c52e32b8dae8977e3315705a8acf7955091b7237425"
+}

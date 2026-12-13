@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/p12_cint_roundtrip",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 123
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fffc14fa378a97df6a1eb95c836ee13a11a0907c09936240f89fedc312300432"
+}

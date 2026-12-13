@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSCoding/x8_version_archiver_other",
+  "records": [
+    {
+      "key": "known",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "known_is_notfound",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "unknown_is_notfound",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4874b757950f960e1f2c0211e2f7cb281718492e47ea128009b1d3b1e9e41009"
+}

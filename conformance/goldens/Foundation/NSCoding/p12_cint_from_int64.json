@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/p12_cint_from_int64",
+  "records": [
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b607877bb53bbdb85a3d8a6c2d1ec75f7e39ba4c637a3a314125a6b4dbf3a63"
+}

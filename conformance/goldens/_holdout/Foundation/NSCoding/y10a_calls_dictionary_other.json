@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_dictionary_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.key.0 NSString", "encode(_:forKey:) NS.object.0 NSNumber", "encode(_:forKey:) NS.key.1 NSString", "encode(_:forKey:) NS.object.1 NSString"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c276ab1781b5b5d930c80adb01691b62323847ee9f66cc7a7e7d959ac0e84055"
+}

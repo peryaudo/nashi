@@ -1,0 +1,41 @@
+{
+  "probe": "Foundation/NSCoding/y13_class_names_other",
+  "records": [
+    {
+      "key": "nsobject",
+      "kind": "value",
+      "value": "NSObject"
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "after_first_dot": "NSC_y13_class_names_Plain",
+        "has_dot": true,
+        "mangled": false
+      }
+    },
+    {
+      "key": "top_module_matches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": {
+        "after_first_dot": "_TtCO10OracleHost26NSC_y13_class_names_Holder4Leaf",
+        "has_dot": false,
+        "mangled": true
+      }
+    },
+    {
+      "key": "nested_module_matches",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5605e59c222231387c8c91b3e560d2d865eb206c75ec397bb14137b9984f42de"
+}

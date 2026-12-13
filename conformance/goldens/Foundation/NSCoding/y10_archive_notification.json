@@ -1,0 +1,84 @@
+{
+  "probe": "Foundation/NSCoding/y10_archive_notification",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.name": "<ref>",
+            "NS.object": "<ref>",
+            "NS.userinfo": "<ref>"
+          }
+        },
+        "probe.n",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.keys": ["<ref>"],
+            "NS.objects": ["<ref>"]
+          }
+        },
+        "k",
+        1.0,
+        {
+          "dict": {
+            "$classes": ["NSDictionary", "NSObject"],
+            "$classname": "NSDictionary"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSNotification", "NSObject"],
+            "$classname": "NSNotification"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0954f94040b73dbab87f16d5d4866ed69cae25643324bbbc35994ea8748e6b2d"
+}

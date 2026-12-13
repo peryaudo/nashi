@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NSCoding/y10a_calls_notification_other",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["encode(_:forKey:) NS.name NSString", "encode(_:forKey:) NS.object nil", "encode(_:forKey:) NS.userinfo NSDictionary"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b6b38b61a2aaa5ddd32cda8b0ba4b4c00b747d5e974a1a3af7c64b937a0ed8"
+}

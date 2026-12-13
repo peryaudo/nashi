@@ -1,0 +1,84 @@
+{
+  "probe": "Foundation/NSCoding/y10_archive_error",
+  "records": [
+    {
+      "key": "read",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": "binary"
+    },
+    {
+      "key": "top_keys",
+      "kind": "value",
+      "value": ["$archiver", "$objects", "$top", "$version"]
+    },
+    {
+      "key": "archiver",
+      "kind": "value",
+      "value": "NSKeyedArchiver"
+    },
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 100000
+    },
+    {
+      "key": "objects_count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "objects",
+      "kind": "value",
+      "value": [
+        "$null",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NSCode": 7.0,
+            "NSDomain": "<ref>",
+            "NSUserInfo": "<ref>"
+          }
+        },
+        "probe.e",
+        {
+          "dict": {
+            "$class": "<ref>",
+            "NS.keys": ["<ref>"],
+            "NS.objects": ["<ref>"]
+          }
+        },
+        "k",
+        "v",
+        {
+          "dict": {
+            "$classes": ["NSDictionary", "NSObject"],
+            "$classname": "NSDictionary"
+          }
+        },
+        {
+          "dict": {
+            "$classes": ["NSError", "NSObject"],
+            "$classname": "NSError"
+          }
+        }
+      ]
+    },
+    {
+      "key": "top",
+      "kind": "value",
+      "value": {
+        "dict": {
+          "root": "<ref>"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f0c7743cdc297151062f496828a6e82cb5d71422c7713584f4be4ddef71d7a1"
+}
