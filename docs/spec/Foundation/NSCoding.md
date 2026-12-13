@@ -1628,14 +1628,8 @@ reader combines unequal counts for the same reference.
 
 The largest observed successful read is 2²⁸. The smallest observed rejection
 among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³⁰,
-2⁴⁸, 2⁵⁵, 2⁵⁶ and 2⁵⁸ timed out and were discarded without goldens.
-The only power of two between 2²⁸ and 2⁶⁰ without an observation is 2⁵⁹;
-`y19_g_counted_2p59` asks it. A rejection returns at once, so a read that
-timed out at a smaller count was accepted and still being worked through,
-and the limit lies above 2⁵⁸. If 2⁵⁹ also times out it is discarded like the
-others, and no probe within the one-second budget (R19) can place the limit
-more closely than the interval above 2⁵⁸ and up to 2⁶⁰. The exact limit
-remains unknown. See Y19 under “Not probed” for the target's
+2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
+The exact limit remains unknown. See Y19 under “Not probed” for the target's
 range check.
 
 ## Boundaries and interactions of each symbol
@@ -1996,17 +1990,13 @@ These cases lack direct observations. The inputs that would settle them are name
   timed out and was discarded without a golden in `69dc14b20`. The 2⁵⁵ read
   timed out and was discarded without a golden in `f23692992`. Reads at
   2⁵⁶ and 2⁵⁸ likewise timed out and were discarded in `c313e07f8`.
+  The `y19_g_counted_2p59` read timed out and was discarded without a
+  golden in `8e30c940c`.
   The public goldens for `y19_g_counted_2p60`, `y19_g_counted_2p61` and
   `y19_g_counted_2p62` record rejection with code 4864 and a nil result.
   The observed acceptance at 2²⁸ and rejection at 2⁶⁰ bracket the
   unresolved limit. The attempted reads inside that interval exceeded the
   one-second budget (R19) and did not establish acceptance or rejection.
-  A rejection at 2⁶⁰ returns at once, so a timeout at a smaller count
-  suggests the oracle did not reject there but was still working through
-  the count. This is inference, not observation. No probe in the interval
-  can finish within one second (R19), so the limit stays open by design
-  and no further probe is added there. Reads at 2²⁹ through 2⁵⁸ are not
-  to be queued again.
   Nashi adds duplicate counts with native overflow checking. For a keyed
   archive it requires the byte size of a run of that many object references
   to fit in a signed native integer. This target choice is consistent with the
