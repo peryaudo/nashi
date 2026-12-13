@@ -343,10 +343,12 @@ Probe names below are relative to `Foundation/KVC`.
   The flow's target judge reported 172 of 185 passing (11 failures and two
   traps). Its output includes false for NaN in `s3_bool_computed_number_nan`
   and false for 0.5 in `s3_bool_inherited_setter`. The `boolValue` conversion
-  treats both as nonzero. The result does not establish which encodings the
-  probe binaries used. Verify patch 0024 with `PropertyEncodings` on the
-  compiler used to build the target, ProbeKit and probes before attributing
-  those failures to the KVC setter.
+  treats both as nonzero. Running `python3 toolchain/tests/test_stdlib.py
+  PropertyEncodings` stopped in setup with zero tests run. The installed
+  compiler's recorded series ends at 0023, and this tree requires 0024.
+  After the flow rebuilds the compiler, verify both encodings with
+  `PropertyEncodings` and rebuild the target and ProbeKit before judging
+  the Boolean probes again.
 
   The same run reports six compile errors in the Point, Size and Rect
   variants of `s8_responder_to_*` and `s8_value_to_*`. The simulator answered
