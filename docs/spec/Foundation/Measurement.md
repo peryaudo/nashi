@@ -1035,7 +1035,8 @@ Every predefined property has three public behavior observations: its symbol and
 fields in the unit tables, its conversion to the base unit (P1), and its conversion from the
 base unit (P2). The table goldens are `units_table_length`, `units_table_mass`,
 `units_table_duration` and `units_table_temperature`, with subsecond duration entries in
-`units_duration_subsecond`. The pairwise probes (P3 and P4) add selected cross-unit cases.
+`units_duration_subsecond`. P3 covers selected unit pairs. P4 and P5 add conversions
+with centigrams and milliseconds as the source units.
 The tables and conversion probes record doubles as bits.
 - P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
   (whether it equals `3 * coefficient + constant` rounded once)
