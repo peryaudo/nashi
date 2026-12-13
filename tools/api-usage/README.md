@@ -83,3 +83,41 @@ not, the check fails as any run does.
 
 0 written, or equal under `--check`; 1 `--check` found a difference; 2 wrong command line; 5 an
 input or output could not be used (named on standard error), or the build of the tool failed.
+
+## Cumulative coverage (ADR-0131)
+
+    tools/api-usage/coverage Foundation tally.json
+    tools/api-usage/coverage Foundation tally.json --json --complete
+
+Pass the version 1 file written by `run --json`. The command adds the `types` and `members`
+counts across all apps by name within each map. A row belongs to the module when its first component is a
+documented top-level class, struct, enum, protocol, type alias, or global function. The module's
+API docs supply this index, including the Foundation TypeIndex entries. Members of types the
+module only extends do not establish ownership. The report gives the total count of
+receiver-less member rows (names starting with a dot) separately from the module's attributed
+count.
+
+Rows are sorted by descending count and then ascending name. If both maps have a row of the
+same name and count, the member row comes first. The report takes the shortest
+prefix whose cumulative count reaches at least 95% of the module's attributed count. It reports
+every row in that prefix and the gaps for each unimplemented row. A bare global function name
+such as `NSLocalizedString` checks all documented signatures of that function. Other names are
+checked as written, including argument labels when present. A missing member of an indexed
+owner contributes to the total and has no area if there is no matching API entry.
+
+A row needs a current API entry. Every current entry for the row must be in an area listed in
+`conformance/TARGET_AREAS.txt`, have a public compile probe that passes on Linux, and have no
+unimplemented trap naming the entry. The entry, verdict, and trap rules are those of
+`tools/api-coverage`. Unrelated traps and the number of behavioral probes do not enter this
+condition. Use `--root <tree>` to read another checkout and `--verdicts <file>` to use the public
+verdicts from `tools/conform --json` in place of the tree's public passing list. The command only
+reads its inputs and discovers public probes.
+
+The version 1 JSON report has `module`, `verdicts` (the verdict source), `total`,
+`unattributed`, `top95` (ordered `{name, count, kind}` rows, where `kind` is `types` or `members`), `top95Count` (their summed count),
+`unimplemented` (rows with a `gaps` array of `{area, reason}` objects), and `complete`
+(whether there are zero unimplemented rows in the prefix). A gap with no known area uses null.
+
+Exit status is 0 for a report, or 1 with `--complete` when a prefix row is unimplemented.
+A wrong command line exits 2, an unusable input exits 3, and a report that cannot be written
+exits 4. Run the CLI tests with `python3 -B tools/api-usage/Tests/test_coverage.py`.

@@ -1,0 +1,238 @@
+# SPDX-License-Identifier: Apache-2.0
+"""CLI tests for the ADR-0131 usage condition."""
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+TOOL = Path(__file__).resolve().parents[1] / "coverage"
+PROBE = "Kit/Main/compile"
+TARGETS = "conformance/TARGET_AREAS.txt"
+
+
+def symbol(name, kind, **changes):
+    return dict({"name": name, "kind": kind, "deprecated": False, "area": "Kit/Main",
+                 "availability": {"iOS": "1.0"}, "compileProbe": PROBE}, **changes)
+
+
+class UsageCoverage(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.root = Path(temp.name)
+        self.tally = self.root / "usage.json"
+        self.put("conformance/probes/" + PROBE + ".swift", "public probe fixture\n")
+        self.put("conformance/PASSING.txt", PROBE + "\n")
+        self.put(TARGETS, "# Areas\nKit/Main\n")
+        self.docs(symbol("Value", "struct"))
+
+    def put(self, path, text):
+        path = self.root / path
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        return path
+
+    def docs(self, *entries):
+        self.put("api-docs/Kit.json", json.dumps({"module": "Kit", "symbols": entries}))
+
+    def usage(self, types, members=None, second=None):
+        apps = [dict(name="First", types=types, members=members or {}, imports={"Kit": 999})]
+        if second is not None:
+            apps.append(dict(name="Second", types=second, members={}))
+        self.put(self.tally, json.dumps(dict(version=1, apps=apps, removed=[])))
+
+    def cli(self, *args, status=0, as_json=True):
+        command = [TOOL, "Kit", self.tally, "--root", self.root, *args]
+        if as_json:
+            command.append("--json")
+        result = subprocess.run(command, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, status, result.stderr)
+        if status in (0, 1):
+            self.assertEqual(result.stderr, "")
+            return json.loads(result.stdout) if as_json else result.stdout
+        self.assertEqual(result.stdout, "")
+        return result.stderr
+
+    def test_population_includes_all_owner_kinds_and_missing_names(self):
+        self.docs(symbol("Reference", "class"), symbol("Value", "struct"),
+                  symbol("Choice", "enum"), symbol("Contract", "protocol"),
+                  symbol("Alias", "typealias"), symbol("Make(_:)", "function"),
+                  symbol("Value.Nested", "struct"), symbol("Value.make(_:)", "method"),
+                  symbol("String.extensionMember", "method"), symbol("Int.extensionMember", "property"),
+                  symbol("Array.extensionMember", "method"))
+        self.usage({"Reference": 10, "Value": 8, "Choice": 10, "Contract": 10, "Alias": 10,
+                    "Make": 10, "Value.Nested": 10, "String": 999, "Int": 999, "Array": 999},
+                   {"Value.make(_:)": 10, "Value.undocumented": 10, ".make(_:)": 30,
+                    "String.extensionMember": 999, "Int.extensionMember": 999, "Array.extensionMember": 999},
+                   second={"Value": 2})
+        result = self.cli("--complete", status=1)
+        names = ["Alias", "Choice", "Contract", "Make", "Reference", "Value",
+                 "Value.Nested", "Value.make(_:)", "Value.undocumented"]
+        self.assertEqual(result["total"], 90)
+        self.assertEqual(result["unattributed"], 30)
+        self.assertEqual(result["top95"], [dict(name=name, count=10, kind="members" if index >= 7 else "types")
+                                           for index, name in enumerate(names)])
+        self.assertEqual(result["unimplemented"], [dict(name="Value.undocumented", count=10, kind="members",
+                         gaps=[dict(area=None, reason="no api-docs entry")])])
+
+    def test_shortest_prefix_stops_at_exact_boundary_and_breaks_ties_by_name(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.a", "property"))
+        self.usage({"Value": 90}, {"Value.z": 5, "Value.a": 5})
+        result = self.cli("--complete")
+        self.assertEqual(result["total"], 100)
+        self.assertEqual(result["top95Count"], 95)
+        self.assertEqual(result["top95"], [dict(name="Value", count=90, kind="types"), dict(name="Value.a", count=5, kind="members")])
+        self.assertEqual(result["unimplemented"], [])
+        self.assertTrue(result["complete"])
+
+    def test_prefix_crosses_fractional_boundary_with_exact_integer_arithmetic(self):
+        count = (1 << 63) - 1
+        self.docs(symbol("Value", "struct"), symbol("Value.a", "property"))
+        self.usage({"Value": count}, {"Value.a": count // 19 + 1, "Value.z": 1})
+        result = self.cli("--complete")
+        self.assertEqual(result["top95"], [dict(name="Value", count=count, kind="types"),
+                                            dict(name="Value.a", count=count // 19 + 1, kind="members")])
+        self.assertEqual(result["top95Count"], count + count // 19 + 1)
+
+    def test_same_spelling_in_both_maps_keeps_both_rows(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.option", "typealias"))
+        self.usage({"Value.option": 5}, {"Value.option": 5})
+        result = self.cli("--complete")
+        self.assertEqual(result["total"], 10)
+        self.assertEqual(result["top95"], [dict(name="Value.option", count=5, kind="members"),
+                                            dict(name="Value.option", count=5, kind="types")])
+
+    def test_empty_population_is_complete(self):
+        self.usage({"Foreign": 10}, {".value": 2})
+        result = self.cli("--complete")
+        self.assertEqual((result["total"], result["top95Count"], result["top95"],
+                          result["unimplemented"], result["unattributed"]), (0, 0, [], [], 2))
+        self.assertTrue(result["complete"])
+
+    def test_every_current_overload_needs_listing_public_pass_and_no_trap(self):
+        nonexistent = "Kit/Main/gone"
+        failed = "Kit/Main/fails"
+        self.put("conformance/probes/" + failed + ".swift", "public probe fixture\n")
+        self.put("conformance/PASSING.txt", PROBE + "\n" + nonexistent + "\n")
+        self.docs(symbol("Value", "struct"),
+                  symbol("Value.call()", "method", declaration="first"),
+                  symbol("Value.call()", "method", declaration="second", area="Kit/Fallback"),
+                  symbol("Value.call()", "method", declaration="third", compileProbe=failed,
+                         availability={}),
+                  symbol("Value.gone", "property", compileProbe=nonexistent),
+                  symbol("Value.stub", "property"),
+                  symbol("Value.noProbe", "property", compileProbe=None),
+                  symbol("Value.retired", "property", deprecated=True),
+                  symbol("Value.call()", "method", declaration="old", deprecated=True, area="Kit/Old"),
+                  symbol("Value.call()", "method", declaration="unavailable",
+                         availability={"iOS": None}, area="Kit/Unavailable"))
+        self.put("Sources/Other/stubs.swift", 'nashiUnimplemented("Value.stub")\n')
+        self.put("Sources/Kit/unrelated.swift", 'NASHI_UNIMPLEMENTED("Unrelated")\n')
+        self.usage({"Value": 1}, {f"Value.{name}": 10
+                                for name in ("call()", "gone", "stub", "noProbe", "retired")})
+        result = self.cli()
+        self.assertEqual(result["unimplemented"], [
+            dict(name="Value.call()", count=10, kind="members", gaps=[
+                dict(area="Kit/Fallback", reason=f"area is not listed in {TARGETS}"),
+                dict(area="Kit/Main", reason=f"its compile probe {failed} is not listed in conformance/PASSING.txt")]),
+            dict(name="Value.gone", count=10, kind="members", gaps=[
+                dict(area="Kit/Main", reason=f"its compile probe {nonexistent} is not a public probe of the tree")]),
+            dict(name="Value.noProbe", count=10, kind="members", gaps=[
+                dict(area="Kit/Main", reason="api-docs names no compile probe")]),
+            dict(name="Value.retired", count=10, kind="members", gaps=[
+                dict(area="Kit/Main", reason="no current api-docs entry")]),
+            dict(name="Value.stub", count=10, kind="members", gaps=[
+                dict(area="Kit/Main", reason="an unimplemented trap names Value.stub")]),
+        ])
+        self.assertFalse(result["complete"])
+
+    def test_text_and_json_completion_status_and_verdicts_override(self):
+        self.usage({"Value": 1}, {".value": 2})
+        verdicts = self.put("verdicts.json", json.dumps({"probes": [{"id": PROBE, "result": "FAIL"}]}))
+        report = self.cli("--verdicts", verdicts, "--complete", status=1, as_json=False)
+        self.assertEqual(report.splitlines(), [
+            "Kit: 1 attributed references", "Unattributed member references: 2",
+            f"Linux verdicts: {verdicts}", "Top 95%: 1 rows, 1 references", "  1  Value (types)",
+            "Unimplemented rows in the top 95%: 1", "  1  Value (types)",
+            f"    Kit/Main: its compile probe {PROBE} is FAIL",
+        ])
+        self.put("verdicts.json", json.dumps({"probes": [{"id": PROBE, "result": "PASS"}]}))
+        (self.root / "conformance" / "PASSING.txt").unlink()
+        self.assertTrue(self.cli("--verdicts", verdicts, "--complete")["complete"])
+
+    def test_reads_only_public_conformance_inputs(self):
+        self.usage({"Value": 1})
+        guard = """
+import os
+import runpy
+import sys
+
+tool, root, tally = sys.argv[1:]
+sys.argv = [tool, "Kit", tally, "--root", root, "--complete", "--json"]
+module = runpy.run_path(tool)
+judge = module["judge"]
+private = [judge.PROBE_DIRS[judge.HOLDOUT], judge.PASSING_FILES[judge.HOLDOUT],
+           judge.GOLDEN_DIRS[judge.HOLDOUT]]
+private = [os.path.join(root, *parts) for parts in private]
+
+def check(event, args):
+    if event not in ("open", "os.listdir", "os.scandir") or not isinstance(args[0], (str, bytes)):
+        return
+    path = os.path.abspath(os.fsdecode(args[0]))
+    if any(path == base or path.startswith(base + os.sep) for base in private):
+        raise AssertionError(f"opened a private conformance path: {path}")
+
+sys.addaudithook(check)
+sys.exit(module["main"]())
+"""
+        result = subprocess.run([sys.executable, "-B", "-c", guard, TOOL, self.root, self.tally],
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertTrue(json.loads(result.stdout)["complete"])
+
+    def test_bad_tallies_refuse_to_report(self):
+        for count in (0, -1, True, 1.0, float("nan"), float("inf"), 1 << 63):
+            with self.subTest(count=count):
+                self.usage({"Value": count})
+                self.assertIn("tally", self.cli(status=3))
+        self.put(self.tally, '{"version":1,"apps":[{"name":"One","types":{"Value":1,"Value":2},"members":{}}]}')
+        self.assertIn("tally", self.cli(status=3))
+        self.put(self.tally, '{"version":1,"apps":[{"name":"One","types":{},"members":{}},'
+                 '{"name":"one","types":{},"members":{}}]}')
+        self.assertIn("repeats app", self.cli(status=3))
+
+    def test_target_file_rejects_missing_malformed_and_duplicate_inputs(self):
+        self.usage({"Value": 1})
+        path = self.root / TARGETS
+        for text in (None, "Kit/Main", "Kit/Main\nKit/Main\n", "Kit/Main\nkit/main\n",
+                     "Kit/Main \n"):
+            with self.subTest(text=text):
+                path.unlink(missing_ok=True)
+                if text is not None:
+                    self.put(path, text)
+                self.assertIn(TARGETS, self.cli(status=3))
+
+    def test_tally_requires_regular_file_with_exact_case_and_allows_hidden_name(self):
+        self.assertIn("tally", self.cli(status=3))
+        self.tally.mkdir()
+        self.assertIn("directory", self.cli(status=3))
+        self.tally.rmdir()
+        os.mkfifo(self.tally)
+        self.assertIn("FIFO", self.cli(status=3))
+        self.tally.unlink()
+        target = self.put("other.json", "{}")
+        self.tally.symlink_to(target)
+        self.assertIn("symbolic link", self.cli(status=3))
+        self.tally.unlink()
+        self.put("Usage.json", "{}")
+        self.assertIn("letter case", self.cli(status=3))
+        self.tally = self.root / ".usage.json"
+        self.usage({"Value": 1})
+        self.assertTrue(self.cli("--complete")["complete"])
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -119,6 +119,34 @@ def check_layout(root):
                 raise ConformError("%s/%s differs only in case from %s, the name the comparator reads" % (label, name, expected[name.casefold()]))
 
 
+TARGET_AREAS_FILE = ("conformance", "TARGET_AREAS.txt")
+TARGET_AREAS = "/".join(TARGET_AREAS_FILE)
+
+
+def parse_target_areas(text):
+    """The areas a text in the format of conformance/TARGET_AREAS.txt lists, in its order: a
+    line is empty, a comment that starts with `#`, or exactly <Module>/<Area>. Anything else, a
+    last line without its newline, an area listed twice, and two areas that differ only in
+    letter case are a ConformError."""
+    areas = []
+    lines = text.split("\n")
+    if lines.pop() != "":
+        raise ConformError("%s:%d: the last line does not end with a newline" % (TARGET_AREAS, len(lines) + 1))
+    for number, line in enumerate(lines, 1):
+        if line == "" or line.startswith("#"):
+            continue
+        if not AREA.match(line):
+            raise ConformError("%s:%d: %r is not <Module>/<Area>; a line is an area and nothing else, a comment that starts with #, or empty"
+                                     % (TARGET_AREAS, number, line))
+        twins = [area for area in areas if area.casefold() == line.casefold()]
+        if line in areas:
+            raise ConformError("%s:%d: %s is listed twice" % (TARGET_AREAS, number, line))
+        if twins:
+            raise ConformError("%s:%d: %s differs only in case from %s, which is listed too" % (TARGET_AREAS, number, line, twins[0]))
+        areas.append(line)
+    return areas
+
+
 def discover(root, kind, required=True):
     """Sorted probe ids of one set: the paths of its .swift files without the extension. Names
     starting with "." (editor locks, caches) are skipped, as tools/gen-registry skips them, and

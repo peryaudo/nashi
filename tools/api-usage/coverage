@@ -1,0 +1,168 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Report the cumulative API usage condition of ADR-0131."""
+import argparse
+from collections import Counter, defaultdict
+import json
+import os
+from pathlib import Path
+import runpy
+import sys
+from types import SimpleNamespace
+
+TOOLS = Path(__file__).resolve().parents[1]
+coverage = SimpleNamespace(**runpy.run_path(str(TOOLS / "api-coverage")))
+judge = coverage.judge
+OWNER_KINDS = {"class", "struct", "enum", "protocol", "typealias", "function"}
+MAX_COUNT = (1 << 63) - 1  # Swift Int on the tally producer's supported architectures.
+
+
+def load_tally(path):
+    """Read the version 1 usage maps defined in tools/api-usage/README.md."""
+    parent, name = os.path.split(os.path.abspath(path))
+    label = f"tally {path}"
+    data = coverage.read(parent, (name,), label)
+    if data is None:
+        raise coverage.Unusable(f"{label} does not exist")
+    document = coverage.parsed(data, label)
+    if (type(document) is not dict or type(document.get("version")) is not int
+            or document["version"] != 1 or type(document.get("apps")) is not list):
+        raise coverage.Unusable(f"{label} must be a version 1 object with an apps array")
+    names = set()
+    counts = Counter()
+    unattributed = 0
+    for index, app in enumerate(document["apps"]):
+        here = f"{label}: apps[{index}]"
+        name = app.get("name") if type(app) is dict else None
+        if type(name) is not str or not name or not coverage.writable(name):
+            raise coverage.Unusable(f"{here} has no app name")
+        if name.casefold() in names:
+            raise coverage.Unusable(f"{here} repeats app {name!r}")
+        names.add(name.casefold())
+        for key in ("types", "members"):
+            usage = app.get(key)
+            if type(usage) is not dict:
+                raise coverage.Unusable(f"{here}.{key} is not a usage map")
+            for reference, count in usage.items():
+                if not reference or not coverage.writable(reference):
+                    raise coverage.Unusable(f"{here}.{key} has an invalid reference name")
+                if type(count) is not int or not 0 < count <= MAX_COUNT:
+                    raise coverage.Unusable(f"{here}.{key}[{reference!r}] must have a positive Swift Int count")
+                if key == "members" and reference.startswith("."):
+                    unattributed += count
+                else:
+                    counts[(reference, key)] += count
+    return counts, unattributed
+
+
+def index_symbols(symbols):
+    owners = set()
+    entries = defaultdict(list)
+    for entry in symbols:
+        name = entry["name"]
+        entries[name].append(entry)
+        stem = name.partition("(")[0] if entry["kind"] == "function" else name
+        if entry["kind"] in OWNER_KINDS and "." not in stem:
+            owners.add(stem)
+            if stem != name:
+                entries[stem].append(entry)
+    return owners, entries
+
+
+def gaps_for(entries, targets, public, why_not_passing, trapped):
+    if not entries:
+        return [{"area": None, "reason": "no api-docs entry"}]
+    current = [entry for entry in entries if coverage.is_current(entry)]
+    if not current:
+        return [{"area": area, "reason": "no current api-docs entry"}
+                for area in sorted({entry["area"] for entry in entries})]
+    gaps = set()
+    for entry in current:
+        area = entry["area"]
+        if area not in targets:
+            gaps.add((area, f"area is not listed in {judge.TARGET_AREAS}"))
+        missing = coverage.compile_gap(entry, public, why_not_passing)
+        if missing:
+            gaps.add((area, missing))
+        if entry["name"] in trapped:
+            gaps.add((area, f"an unimplemented trap names {entry['name']}"))
+    return [{"area": area, "reason": reason} for area, reason in sorted(gaps)]
+
+
+def report(root, module, tally, verdicts_path):
+    counts, unattributed = load_tally(tally)
+    symbols = coverage.load_symbols(root, module)
+    data = coverage.read(root, judge.TARGET_AREAS_FILE, judge.TARGET_AREAS)
+    if data is None:
+        raise coverage.Unusable(f"{judge.TARGET_AREAS} is missing")
+    targets = set(judge.parse_target_areas(coverage.decoded(data, judge.TARGET_AREAS)))
+    why_not_passing, verdicts = coverage.load_verdicts(root, verdicts_path)
+    public = set(coverage.public_probes(root))
+    calls, _ = coverage.find_traps(root)
+    trapped = {name for _, _, name in calls}
+
+    owners, entries = index_symbols(symbols)
+    ranked = sorted(((name, kind, count) for (name, kind), count in counts.items()
+                     if name.partition(".")[0] in owners),
+                    key=lambda row: (-row[2], row[0], row[1]))
+    total = sum(count for _, _, count in ranked)
+    top = []
+    missing = []
+    cumulative = 0
+    for name, kind, count in ranked:
+        if cumulative * 100 >= total * 95:
+            break
+        cumulative += count
+        row = {"name": name, "count": count, "kind": kind}
+        top.append(row)
+        gaps = gaps_for(entries.get(name), targets, public, why_not_passing, trapped)
+        if gaps:
+            missing.append(dict(row, gaps=gaps))
+    return {"version": 1, "module": module, "verdicts": verdicts, "total": total,
+            "unattributed": unattributed, "top95": top, "top95Count": cumulative,
+            "unimplemented": missing, "complete": not missing}
+
+
+def render(result):
+    lines = [
+        f"{result['module']}: {result['total']} attributed references",
+        f"Unattributed member references: {result['unattributed']}",
+        f"Linux verdicts: {result['verdicts']}",
+        f"Top 95%: {len(result['top95'])} rows, {result['top95Count']} references",
+    ]
+    lines.extend(f"  {row['count']}  {row['name']} ({row['kind']})" for row in result["top95"])
+    lines.append(f"Unimplemented rows in the top 95%: {len(result['unimplemented'])}")
+    for row in result["unimplemented"]:
+        lines.append(f"  {row['count']}  {row['name']} ({row['kind']})")
+        for gap in row["gaps"]:
+            area = gap["area"] or "no area"
+            lines.append(f"    {area}: {gap['reason']}")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("module")
+    parser.add_argument("tally", help="file written by tools/api-usage/run --json")
+    parser.add_argument("--root", default=TOOLS.parent, help="tree to read")
+    parser.add_argument("--verdicts", help="tools/conform --json output in place of PASSING.txt")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--complete", action="store_true", help="exit 1 if a top 95%% row is unimplemented")
+    args = parser.parse_args()
+    if not coverage.MODULE.fullmatch(args.module):
+        parser.error(f"{args.module!r} is not the name of a module")
+    try:
+        result = report(os.path.abspath(args.root), args.module, args.tally, args.verdicts)
+        output = json.dumps(result, indent=2) + "\n" if args.json else render(result)
+        coverage.write(output.encode("utf-8", "surrogateescape"))
+    except (coverage.Unusable, judge.ConformError, OSError) as error:
+        print(f"api-usage coverage: {error}", file=sys.stderr)
+        return coverage.UNUSABLE
+    except coverage.NotWritten as error:
+        print(f"api-usage coverage: standard output cannot be written: {error}", file=sys.stderr)
+        return coverage.NOT_WRITTEN
+    return 1 if args.complete and not result["complete"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

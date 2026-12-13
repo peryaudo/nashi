@@ -318,15 +318,19 @@ def how_counted(entry):
     return "skip", "unread"
 
 
-def probe_texts(root, module, compile_probes):
-    """The text of every public probe of the module that api-docs does not name as a compile probe."""
+def public_probes(root):
     twin = judge.other_spelling(root, judge.PROBE_DIRS[judge.PUBLIC])
     if twin:
         raise Unusable("conformance: %s differs only in letter case from %s, the name that is read" % (", ".join(twin[1]), twin[0]))
     try:
-        ids = judge.discover(root, judge.PUBLIC)
+        return judge.discover(root, judge.PUBLIC)
     except judge.ConformError as error:
         raise Unusable(str(error))
+
+
+def probe_texts(root, module, compile_probes):
+    """The text of every public probe of the module that api-docs does not name as a compile probe."""
+    ids = public_probes(root)
     texts = []
     for probe in ids:
         if probe.split("/")[0] != module or probe in compile_probes:
@@ -352,6 +356,16 @@ def shown(entry, shared):
 def identity(entry):
     made = {key: entry[key] for key in ("name", "kind", "declaration", "where", "area") if key in entry}
     return made
+
+
+def compile_gap(entry, public, why_not_passing):
+    probe = entry.get("compileProbe")
+    if probe is None:
+        return "api-docs names no compile probe"
+    if probe not in public:
+        return "its compile probe %s is not a public probe of the tree" % probe
+    reason = why_not_passing(probe)
+    return reason and "its compile probe %s %s" % (probe, reason)
 
 
 def audit(root, module, verdicts_path):
@@ -411,14 +425,7 @@ def audit(root, module, verdicts_path):
         item = dict(identity(entry), shown=shown(entry, shared))
         if "iOS" not in entry["availability"]:
             report["availabilityNotStated"].append(item)
-        probe = entry.get("compileProbe")
-        if probe is None:
-            missing = "api-docs names no compile probe"
-        elif probe not in public:
-            missing = "its compile probe %s is not a public probe of the tree" % probe
-        else:
-            reason = why_not_passing(probe)
-            missing = reason and "its compile probe %s %s" % (probe, reason)
+        missing = compile_gap(entry, public, why_not_passing)
         if missing:
             report["noCompileProbe"].append(dict(item, reason=missing))
             area["noCompileProbe"] += 1

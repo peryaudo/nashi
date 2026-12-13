@@ -608,8 +608,8 @@ def discard(args):
     return 0
 
 
-TARGET_AREAS_FILE = ("conformance", "TARGET_AREAS.txt")
-TARGET_AREAS = "/".join(TARGET_AREAS_FILE)
+TARGET_AREAS_FILE = judge.TARGET_AREAS_FILE
+TARGET_AREAS = judge.TARGET_AREAS
 # Below .build/nashi-target, where tools/build builds for the Nashi target: the stage the
 # runner of the listed areas writes, and what the daemon's fourth step makes of it.
 TARGET_OUT = (".build", "nashi-target")
@@ -618,30 +618,6 @@ TARGET_HOST = TARGET_OUT + ("probes", "bin", "ProbeHost")
 TARGET_WORK = (".build", "conform", "target")
 # The runner's own probes that the ProbeKit built for the target has no part for (target.py).
 TARGET_WITHOUT = tuple(sorted(name for name, group in target.PROBE_SETS.items() if group not in target.TARGET_SETS))
-
-
-def parse_target_areas(text):
-    """The areas a text in the format of conformance/TARGET_AREAS.txt lists, in its order: a
-    line is empty, a comment that starts with `#`, or exactly <Module>/<Area>. Anything else, a
-    last line without its newline, an area listed twice, and two areas that differ only in
-    letter case are a ConformError."""
-    areas = []
-    lines = text.split("\n")
-    if lines.pop() != "":
-        raise judge.ConformError("%s:%d: the last line does not end with a newline" % (TARGET_AREAS, len(lines) + 1))
-    for number, line in enumerate(lines, 1):
-        if line == "" or line.startswith("#"):
-            continue
-        if not judge.AREA.match(line):
-            raise judge.ConformError("%s:%d: %r is not <Module>/<Area>; a line is an area and nothing else, a comment that starts with #, or empty"
-                                     % (TARGET_AREAS, number, line))
-        twins = [area for area in areas if area.casefold() == line.casefold()]
-        if line in areas:
-            raise judge.ConformError("%s:%d: %s is listed twice" % (TARGET_AREAS, number, line))
-        if twins:
-            raise judge.ConformError("%s:%d: %s differs only in case from %s, which is listed too" % (TARGET_AREAS, number, line, twins[0]))
-        areas.append(line)
-    return areas
 
 
 def read_target_areas(root, required=False):
@@ -675,7 +651,7 @@ def read_target_areas(root, required=False):
             raise judge.ConformError("%s is missing, and commit %s of the history the tree is based on holds it; the file is never removed, "
                                      "and a list of no area is the file with its comments alone" % (TARGET_AREAS, history[1][:12]))
         return frozenset()
-    return frozenset(parse_target_areas(text))
+    return frozenset(judge.parse_target_areas(text))
 
 
 def check_listed(root, listed):
