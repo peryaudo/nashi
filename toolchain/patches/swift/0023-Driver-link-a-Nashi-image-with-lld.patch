@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Nashi <nashi@example.invalid>
 Date: Fri, 27 Nov 2026 20:00:00 -0800
-Subject: [PATCH 23/23] Driver: link a Nashi image with lld
+Subject: [PATCH 23/24] Driver: link a Nashi image with lld
 
 The driver left the choice of the linker to clang, which takes the GNU
 linker of the machine. The compiler emits a key path, and the

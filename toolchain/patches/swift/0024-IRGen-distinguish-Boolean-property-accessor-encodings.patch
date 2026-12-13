@@ -1,0 +1,38 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Nashi <nashi@example.invalid>
+Date: Sun, 13 Dec 2026 12:00:00 -0800
+Subject: [PATCH 24/24] IRGen: distinguish Boolean property accessor encodings
+
+Nashi's native Swift ObjC property accessors for Bool and Int8 both
+encoded their scalar type as signed char. KVC needs the distinction
+to select the value conversion before invoking the setter. Describe
+the lowered ObjCBool as a Boolean in property and accessor metadata.
+The thunk and its calling convention still use the existing byte.
+
+diff --git a/lib/IRGen/GenObjC.cpp b/lib/IRGen/GenObjC.cpp
+--- a/lib/IRGen/GenObjC.cpp
++++ b/lib/IRGen/GenObjC.cpp
+@@ -30,6 +30,7 @@
+ #include "swift/AST/IRGenOptions.h"
+ #include "swift/AST/Types.h"
+ #include "swift/Basic/Assertions.h"
++#include "swift/Basic/Platform.h"
+ #include "swift/ClangImporter/ClangImporter.h"
+ #include "swift/Demangling/ManglingMacros.h"
+ #include "swift/IRGen/Linking.h"
+@@ -1261,8 +1262,13 @@
+   // Use the lowered return type of the foreign getter.
+   auto getter = property->getOpaqueAccessor(AccessorKind::Get);
+   CanSILFunctionType methodTy = getObjCMethodType(IGM, getter);
+-  return IGM.getClangType(
+-    methodTy->getFormalCSemanticResult(IGM.getSILModule()).getASTType());
++  auto result = methodTy->getFormalCSemanticResult(IGM.getSILModule())
++                    .getASTType();
++  // Nashi's ObjCBool thunk uses a byte containing 0 or 1. Preserve the
++  // Boolean distinction in accessor metadata so KVC can choose boolValue.
++  if (tripleIsNashi(IGM.Triple) && result->isObjCBool())
++    return IGM.getClangASTContext().BoolTy;
++  return IGM.getClangType(result);
+ }
+ 
+ void irgen::getObjCEncodingForPropertyType(IRGenModule &IGM,

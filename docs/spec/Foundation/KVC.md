@@ -318,14 +318,11 @@ Probe names below are relative to `Foundation/KVC`.
   `s3_int8_number` writes 100, −7 and 0 for NSNumber inputs
   100, −7 and 256. See "Ended the process" for NSString assigned to Int8.
 
-  The target compiler emits `Tc` property types and `v20@0:8c16` setter encodings
-  for both computed Swift Bool and Int8. A computed property has no backing
-  ivar for KVC's stored-field type lookup. The target traps on the NSString
-  assignment and writes false for NSNumber 256 after narrowing it to a signed
-  char. The compiler must expose the scalar distinction to KVC so it can apply
-  Boolean conversion for Bool and preserve the Int8 precondition below. The needed
-  type information must describe the selected setter's argument, including
-  when the accessor is inherited or a subclass overrides a setter.
+  The Nashi compiler patch encodes native Swift Bool properties and their
+  Objective-C accessors as `B`. KVC uses that type on the selected setter to
+  choose `boolValue` before making the call. An Int8 setter uses `c` and
+  `charValue`. For a `c` setter from an older compiler, KVC can recover Bool
+  for a stored Swift property from its backing field.
 - S4. `s4_nil_override` delivers
   the key `i` once and the override sets the integer to −1. S5. `s5_nil_optional` clears
   an optional string. S6. `s6_through_setter` records one didSet for "v" and reads "v".
@@ -475,6 +472,10 @@ Earlier areas’ goldens send keys to the root class's getter:
 
 ## Not probed
 
+- S3. Assign NSNumber values containing NaN, positive and negative infinity, signed
+  zero, and finite magnitudes below one or beyond Int64 to a computed Swift Bool.
+  The target delegates these inputs to NSNumber's `boolValue`. Also try a Bool
+  setter inherited from a superclass and a subclass override of that setter.
 - U4. Follow a missing key with `.length` when the override returns a string. B3 predicts
   the string's length.
 - O13, O14, O23. Check distinct order with collisions and repeated runs. The array uses
