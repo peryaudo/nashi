@@ -179,6 +179,9 @@ extension StringProtocol {
 
     public func lengthOfBytes(using encoding: String.Encoding) -> Int {
         let conversion = StringConversion(encoding, for: "StringProtocol.lengthOfBytes(using:)")
+        if case .nonLossyASCII = conversion {
+            return nonLossyASCIILength()
+        }
         return conversion.encode(nashiUnits, lossy: false, external: false)?.count ?? 0
     }
 
@@ -377,29 +380,32 @@ private func expressionMatches(_ pattern: [UInt16], in units: [UInt16], range: R
     return expression.matches(in: units, range: range, anchored: options.contains(.anchored), first: first)
 }
 
-/// The text of a replacement template for one match: `$` and the longest run of digits that
-/// names a group is that group's text (empty for a group that took no part), and a backslash
-/// takes the character after it as it is.
+/// A group reference has at most as many digits as the largest group number.
+/// A missing group expands to empty (String memo X15).
 private func expandTemplate(_ template: [UInt16], match: [Range<Int>?], in units: [UInt16]) -> [UInt16] {
     var result: [UInt16] = []
     var index = 0
     let dollar = UInt16(UInt8(ascii: "$")), backslash = UInt16(UInt8(ascii: "\\"))
+    let digits = String(match.count - 1).utf8.count
     func digit(_ at: Int) -> Int? {
         at < template.count && template[at] >= 0x30 && template[at] <= 0x39 ? Int(template[at] - 0x30) : nil
     }
     while index < template.count {
         let unit = template[index]
-        if unit == backslash && index + 1 < template.count {
-            result.append(template[index + 1])
-            index += 2
-        } else if unit == dollar, let firstDigit = digit(index + 1), firstDigit < match.count {
+        if unit == backslash {
+            index += 1
+            if index < template.count {
+                result.append(template[index])
+                index += 1
+            }
+        } else if unit == dollar, let firstDigit = digit(index + 1) {
             var group = firstDigit
             var next = index + 2
-            while let more = digit(next), group * 10 + more < match.count {
+            while next - index <= digits, let more = digit(next) {
                 group = group * 10 + more
                 next += 1
             }
-            if let groupRange = match[group] {
+            if group < match.count, let groupRange = match[group] {
                 result += units[groupRange]
             }
             index = next

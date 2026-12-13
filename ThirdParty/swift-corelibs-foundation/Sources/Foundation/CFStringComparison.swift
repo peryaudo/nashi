@@ -176,6 +176,9 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
     var position1 = 0, position2 = 0
     var used1 = 1, used2 = 1
     var result = 0
+    // A fold can expand on just one side. Collate from the last pair of
+    // source positions where neither side had folded characters pending.
+    var aligned = (0, 0)
     var forcedAt = (0, 0), numericEquivalence = false
     while index1 < length1 && index2 < length2 {
         var character1: UInt32, character2: UInt32
@@ -228,7 +231,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
             }
             if flags.forcedOrdering && result == 0 {
                 result = character1 < character2 ? -1 : 1
-                forcedAt = (index1, index2)
+                forcedAt = aligned
             }
             if character1 < 0x80 && character2 < 0x80 {
                 if let localized {
@@ -276,7 +279,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                     }
                 }
                 if buffer1.isEmpty && !buffer2.isEmpty {
-                    return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
+                    return localized?(aligned.0, aligned.1) ?? (character1 < character2 ? -1 : 1)
                 }
                 if buffer2.isEmpty && (buffer1.isEmpty || character1 != character2) {
                     let folded = foldCluster(character2, text2, index2, flags)
@@ -287,7 +290,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                         position2 = 1
                     }
                     if buffer2.isEmpty || character1 != character2 {
-                        return localized?(index1, index2) ?? (character1 < character2 ? -1 : 1)
+                        return localized?(aligned.0, aligned.1) ?? (character1 < character2 ? -1 : 1)
                     }
                 }
             }
@@ -297,7 +300,7 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
                     position2 += 1
                 }
                 if position1 < buffer1.count && position2 < buffer2.count {
-                    return localized?(index1, index2) ?? (buffer1[position1] < buffer2[position2] ? -1 : 1)
+                    return localized?(aligned.0, aligned.1) ?? (buffer1[position1] < buffer2[position2] ? -1 : 1)
                 }
             }
         }
@@ -312,6 +315,9 @@ func compareText(_ text1: StringUnits, _ text2: StringUnits, _ flags: Comparison
         }
         if buffer2.isEmpty {
             index2 += used2
+        }
+        if buffer1.isEmpty && buffer2.isEmpty {
+            aligned = (index1, index2)
         }
     }
     if flags.diacriticInsensitive {

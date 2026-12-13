@@ -417,7 +417,8 @@ Each item is followed by the public probes that record it.
   `data_ascii_lossy_non_bmp`, `data_ascii_lossy_decomposed`.
 - Lossy ISO Latin 1 substitutes `?` even for an accented letter outside the encoding
   (`data_iso_latin1_lossy`, E6).
-- The bytes of `nonLossyASCII`: `data_non_lossy_ascii`.
+- Strict `data(using: .nonLossyASCII)` returns nil for `"a\u{E9}\u{3042}"`
+  (`data_non_lossy_ascii`). This differs from convertibility (X2).
 - Whether `unicode` is the same encoding as `utf16`: `data_unicode_same_as_utf16`.
 - Whether UTF-8 output is normalized: `data_utf8_no_normalization`.
 
@@ -442,7 +443,9 @@ Each item is followed by the public probes that record it.
   `maximumLengthOfBytes_content_independent`, `maximumLengthOfBytes_unconvertible`.
 - `"e\u{301}"` converts to ISO Latin 1 in one byte and cannot convert to ASCII
   (`canBeConverted_decomposed`, `lengthOfBytes_decomposed`).
-- `nonLossyASCII`: `canBeConverted_non_lossy_ascii`.
+- `"\u{3042}\u{1F600}"` is convertible to non-lossy ASCII
+  (`canBeConverted_non_lossy_ascii`). The maximum byte count is six per UTF-16 unit
+  for the ASCII inputs of `maximumLengthOfBytes_every_encoding` (X2).
 
 `caseInsensitiveCompare(_:)`, `compare(_:options:range:locale:)`
 - The order without options and without a locale (by code unit, or a collation in which
@@ -981,12 +984,14 @@ assumes least, and the probe that would settle it:
 - X1. `padding` with a negative length, a pad index outside the pad string, or an empty pad
   string where the result is longer: the page names an exception; Nashi traps with
   `nashiUnimplemented`. Settled by no probe (a trap gets no golden).
-- X2. `lengthOfBytes(using: .nonLossyASCII)` and a lossy conversion to it trap as not
-  implemented; `canBeConverted(to: .nonLossyASCII)` is true (`canBeConverted_non_lossy_ascii`).
-  Encodings other than the eleven of the string class, Windows Latin 1, Shift JIS and Japanese EUC trap
-  (`nashiUnimplemented`) in the members of this file and in swift-foundation's hand-offs. A
-  probe recording `lengthOfBytes(using: .nonLossyASCII)` of `"a\u{E9}\u{3042}\\"` settles the
-  first.
+- X2. For non-lossy ASCII, Nashi counts bytes following `__CFStringEncodeByteStream`
+  in swift-corelibs-foundation's `Sources/CoreFoundation/CFStringEncodings.c` at
+  swift-6.4.3-RELEASE. Printable ASCII, tab, LF and CR cost one byte, except a backslash
+  costs two. The remaining UTF-16 units cost four below 256 and six otherwise, including
+  each surrogate. Check `lengthOfBytes` on `"a\u{E9}\u{3042}\\\u{1F600}"`.
+  Swift-foundation's `StringProtocol+Essentials.swift` handles `data` separately and
+  substitutes a question mark per non-ASCII scalar when lossy. Check the same input
+  with lossy conversion. Other encodings outside the list above remain unimplemented.
 - X4. With a locale, a width, the flags `-`, `0` and `+`, an integer precision, `%e` and `%g` follow
   `__CFStringFormatLocalizedNumber`; `%@` describes only an `NSNumber` with the locale. Public
   probes settle them: `format_locale_width_flags`, `format_locale_integer_precision`,
@@ -1009,6 +1014,24 @@ assumes least, and the probe that would settle it:
   whenever possible and otherwise a pair. An invalid or incomplete pair fails the conversion.
   To check the EUC rows in mixed text, decode `41 A0 42 A4 22 8E 01 43` with and without
   a trailing unpaired `8E`.
+
+- X14. Swift-foundation's `UnicodeScalar._isGraphemeExtend` uses
+  `BuiltInUnicodeScalarSet.graphemeExtends`, corresponding to the set in
+  swift-corelibs-foundation's `CFString.c`. Across assigned target scalars the pinned
+  bitmap holds Swift's Grapheme_Extend plus emoji modifiers. Nashi uses that union.
+  Check a search and replacement of U+1F44B in U+1F44B U+1F3FD with and without
+  `literal`, and compare the two with `diacriticInsensitive`.
+- X15. E3's `replacing_regex_template` records `value<-key` for reversed groups and
+  `a[b]c` for a bracketed whole match. For other templates Nashi follows
+  `NSRegularExpression.replacementString` in swift-corelibs-foundation's
+  `Sources/Foundation/NSRegularExpression.swift` (swift-6.4.3-RELEASE). The largest
+  group number sets the digit count, an absent group contributes nothing and a trailing
+  backslash disappears. Check `$02`, `$3` and a final backslash with two groups and
+  `$10$01$11` with ten.
+- X16. For a difference during a fold, Nashi resumes localized comparison where both
+  fold buffers were last empty, as `CFStringCompareWithOptionsAndLocale` in
+  `CFString.c` does before X5's backward extension. Check `côté` against `cote` in
+  both directions and `fîle2` against `file10` with and without `numeric` in `en_US`.
 
 Unspecified: confirm with a probe (target declarations; probes named per item):
 

@@ -9,6 +9,7 @@
 // `Sources/CoreFoundation/CFStringTransform.c` (transliterator names),
 // `Sources/CoreFoundation/CFUniChar.c` (newlines),
 // `Sources/CoreFoundation/CFString.c` (padding, folding, normalization and formatting),
+// `Sources/CoreFoundation/CFStringEncodings.c` (non-lossy ASCII length),
 // `Sources/CoreFoundation/CFStringUtilities.c` (localized comparison) and
 // `Sources/CoreFoundation/CFBuiltinConverters.c` (Windows Latin 1).
 // Changed by Nashi to use Swift code unit arrays, the module's comparison flags
@@ -136,6 +137,18 @@ extension StringProtocol {
         case .shiftJIS: return count * 2
         case .japaneseEUC: return count * 3
         case .nonLossyASCII: return count * 6
+        }
+    }
+
+    /// __CFStringEncodeByteStream counts escapes separately for each UTF-16 unit.
+    func nonLossyASCIILength() -> Int {
+        utf16.reduce(0) { length, unit in
+            switch unit {
+            case 0x5C: return length + 2
+            case 0x20...0x7E, 0x09, 0x0A, 0x0D: return length + 1
+            case 0...0xFF: return length + 4
+            default: return length + 6
+            }
         }
     }
 

@@ -693,4 +693,28 @@ for (identifier, folded) in [("trv_TW", "\u{131}"), ("azb_IR", "\u{131}"), ("tk"
     check(match == capitalI.startIndex..<capitalI.endIndex, "finding folded I in \(identifier)")
 }
 
+// String.md X5: the unaccented side must not get ahead while the other
+// side still has a combining mark in its comparison buffer.
+let english = Locale(identifier: "en_US")
+check("côté".compare("cote", locale: english) == .orderedDescending, "accent in the receiver")
+check("cote".compare("côté", locale: english) == .orderedAscending, "accent in the argument")
+check("fîle2".compare("file10", locale: english) == .orderedDescending, "difference after an accent")
+check("fîle2".compare("file10", options: .numeric, locale: english) == .orderedAscending, "numeric difference after an accent")
+
+// String.md X14: a match must not leave the emoji modifier behind.
+let hand = "\u{1F44B}", modified = hand + "\u{1F3FD}"
+check(modified.range(of: hand, locale: english) == nil, "localized search for a base emoji")
+check(modified.replacingOccurrences(of: hand, with: "x") == modified, "replacement before an emoji modifier")
+check(modified.replacingOccurrences(of: hand, with: "x", options: .literal) == "x\u{1F3FD}", "literal replacement before an emoji modifier")
+check(modified.compare(hand, options: .diacriticInsensitive) == .orderedSame, "ignoring an emoji modifier")
+
+// String.md X15: the capture count sets the width of a group reference.
+check("abc".replacingOccurrences(of: "(b)(c)", with: "$02/$3/\\$1/\\", options: .regularExpression) == "abc2//$1/", "one-digit template references and escapes")
+check("abcdefghij".replacingOccurrences(of: "(a)(b)(c)(d)(e)(f)(g)(h)(i)(j)", with: "$10$01$11", options: .regularExpression) == "ja", "two-digit template references")
+
+// String.md X2: non-lossy ASCII counts escapes per UTF-16 code unit.
+check(" \t\r\n~\\".lengthOfBytes(using: .nonLossyASCII) == 7, "non-lossy ASCII literal characters and backslash")
+check("\0\u{1F}\u{7F}\u{FF}".lengthOfBytes(using: .nonLossyASCII) == 16, "non-lossy ASCII octal escapes")
+check("\u{100}\u{1F600}".lengthOfBytes(using: .nonLossyASCII) == 18, "non-lossy ASCII Unicode escapes")
+
 print("checks: \(checks)")

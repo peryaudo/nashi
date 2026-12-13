@@ -42,12 +42,13 @@ func appendUnits(of scalar: UInt32, to units: inout [UInt16]) {
     }
 }
 
-/// A character that extends the one before it (the Unicode property Grapheme_Extend).
+/// Foundation's graphemeExtend set also includes emoji modifiers
+/// (swift-foundation BuiltInUnicodeScalarSet, docs/spec/Foundation/String.md X14).
 func isGraphemeExtend(_ scalar: UInt32) -> Bool {
     guard scalar >= 0x300, let scalar = assignedScalar(scalar) else {
         return false
     }
-    return scalar.properties.isGraphemeExtend
+    return scalar.properties.isGraphemeExtend || scalar.properties.isEmojiModifier
 }
 
 /// The canonical decomposition of one character, or nil where it has none.
