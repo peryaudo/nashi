@@ -32,4 +32,6 @@ func probe_Foundation_NSURL_b1_file(_ r: Recorder) {
     r.record("nsurl_base_relativeString", n.baseURL?.relativeString)
     r.record("nsurl_base_absoluteString", n.baseURL?.absoluteString)
     r.record("dataEqual", n.dataRepresentation == u.dataRepresentation)
+    r.record("url_data", [UInt8](u.dataRepresentation).map { Int($0) })
+    r.record("nsurl_data", [UInt8](n.dataRepresentation).map { Int($0) })
 }
