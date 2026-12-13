@@ -6,7 +6,8 @@ contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
 All ten entries equal those in main
 `0968f2a6c` in keys, key order and values, `area`, `compileProbe` and
-`membersTranscribed` included. The entry names and their placement
+`membersTranscribed` included, and their text is byte-identical again at main
+`e09e2f54a`, so the finding needs no further edit and no oracle request. The entry names and their placement
 in the branch's file are described under [Target dependencies](#target-dependencies).
 
 Spec memo for the two protocols `NSCoding` and `NSSecureCoding` (their requirements
