@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_number_value_to_point",
+  "records": [
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "y_kept",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8093a425ce34e1cf98910d36e2ac96142f0d578747223eccf9d6918da91bb52"
+}

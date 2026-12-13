@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_number_value_to_size",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "height_kept",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1d5ad1ca999abcbc9555fda5c712937d2834c0f8baf0153a463679f59c31ca"
+}

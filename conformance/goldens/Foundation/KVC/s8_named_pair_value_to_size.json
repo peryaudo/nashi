@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/s8_named_pair_value_to_size",
+  "records": [
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57bd6011d0775581ab789ee9b56addab25ae9ae59dbf03e8cbc24dc7c17979c8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/KVC/s8_scalar_value_to_point_y",
+  "records": [
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de9df4fd9227132037a8618ecaec13743fb2458c54792e5ef030af5630392551"
+}
