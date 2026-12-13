@@ -21,6 +21,12 @@ import time
 WT = subprocess.check_output(["git", "rev-parse", "--show-toplevel"], text=True).strip()
 TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTests RegistryTests SnapshotTests VirtualClockTests HostPlanTests HostRunTests "
                "ApiUsageCollectorTests ApiUsageScanTests ApiUsagePinsTests ApiUsageCommandTests SwiftDeclsTests").split()
+# harness/failure-origin replays only commands issued here.
+BUILD = "tools/build --build-tests"
+SUITES = "conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)
+API_USAGE = "tools/api-usage/run --check docs/api-usage.md"
+PYTHON_CHECK = """python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' """
+BASH_CHECK = "bash -n "
 # harness/preland-lints uses these commands and phase() from the rebased worktree.
 INTEGRITY, LICENSE, SIMILARITY = PRELAND_LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 LINT = ["tools/claudemd-check", INTEGRITY, LICENSE, "tools/hook-test", "tools/gen-registry --check",
@@ -47,9 +53,9 @@ def cpu():
     return sum(words), words[3] + words[4]
 
 
-def step(command):
+def step(command, cwd=WT, env=None):
     # Under harness/limited: in the slice of the builds and tests, with a memory limit of its own.
-    done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=WT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
+    done = subprocess.run(["harness/limited", "bash", "-c", command], cwd=cwd, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors="replace")
     return command, done.returncode, done.stdout
 
 
@@ -73,9 +79,9 @@ def main():
     smoke = full or any(FOUNDATIONAL.match(path) for path in changed)
     lint = LINT + (TOOL_TESTS if full or any(TOOL_PATHS.match(path) for path in changed) else []) \
         + (TOOLCHAIN_TESTS if full or any(path.startswith("toolchain/") for path in changed) else [])
-    after_build = ["conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)]
+    after_build = [SUITES]
     if full or any(path.startswith(("tools/api-usage/", "apps/", "docs/api-usage.md")) for path in changed):
-        after_build.append("tools/api-usage/run --check docs/api-usage.md")
+        after_build.append(API_USAGE)
     probes = None
     if modules or smoke:
         branch = git("symbolic-ref", "--short", "-q", "HEAD").strip()
@@ -89,7 +95,7 @@ def main():
     began = time.monotonic()
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         linting = pool.submit(phase, "lint", lint, phases)
-        built = phase("build", ["tools/build --build-tests"], phases)
+        built = phase("build", [BUILD], phases)
         results += built
         if built[0][1] == 0:
             unit = pool.submit(phase, "unit", after_build, phases)
@@ -107,9 +113,9 @@ def main():
             if first.startswith(b"#!") and not os.access(os.path.join(WT, path), os.X_OK):
                 results.append((path, 1, "lint: %s has a shebang but is not executable\n" % path))
             elif b"python3" in first:
-                results.append(step("python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], \"exec\")' " + path))
+                results.append(step(PYTHON_CHECK + path))
             elif b"bash" in first:
-                results.append(step("bash -n " + path))
+                results.append(step(BASH_CHECK + path))
     phases["total_s"] = round(time.monotonic() - began, 1)
     failed = [command for command, status, _ in results if status != 0]
     for command, status, said in results:

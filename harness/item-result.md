@@ -13,6 +13,11 @@ An optional `forPlanner` object goes to the planner's inbox.
 - `stuck` parks the branch and marks the line stuck, except that a reason
   starting with `root-dirty` follows the missing-result rule below.
 - `waiting-for-oracle` parks the branch for an hour.
+- `blocked` parks the branch for an hour, leaves the line `[ ]` and keeps
+  the missing-result count unchanged. The planner receives
+  `forPlanner.failures` with the redacted `main` and `varying` arrays from
+  [failure origin](failure-origin.md). On a retry, varying units from
+  both landings appear once each. Other planner fields are preserved.
 - `conflict-limit` means a fourth editable conflict stopped the run
   (ADR-0105). The dispatcher parks the branch, records `requeued` and leaves
   the backlog line and missing-result count unchanged. The next run can
@@ -28,9 +33,16 @@ a new streak. Review rounds have no limit.
 - [Landing](land-result.md) and [pre-landing lints](preland-lints.md)
   keep separate histories of [failure units](check-signature.md).
   A report repeats if it contains all units of the preceding failure
-  or equals any set seen earlier for that judge. The implementer
-  receives the output path. Eight `check-failed` landings also end the
-  run stuck when failures keep changing. No ninth landing starts.
+  or equals any set seen earlier for that judge. For a failed landing,
+  only `item` units enter this history. The implementer receives the
+  output path, the units to repair and a separate list to leave alone.
+  Eight landings with `item` failures end the run stuck even when the
+  failures keep changing.
+- A landing with no `item` failure consumes no attempt and leaves the
+  history unchanged. Any `main` failure then ends the run `blocked`.
+  For `varying` failures alone the flow retries landing once, including
+  pre-landing lints, without another worker. A second consecutive
+  landing with only `varying` failures ends the run `blocked`.
 - Editable `dirty` reports go to the implementer. Compare the exact
   path sets from both commands, ignoring order.
 - For each probe missing a golden, compare its [repair key](repair-sources.md).

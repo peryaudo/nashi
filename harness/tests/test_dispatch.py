@@ -33,7 +33,7 @@ from unittest.mock import patch
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
 COPIED = ["tools/dispatch", "tools/next-work", "tools/check", "harness/run-flow", "harness/capped-command",
-          "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/holdout_names.py",
+          "harness/item", "harness/land", "harness/commit-main", "harness/check-signature", "harness/failure-origin", "harness/holdout_names.py",
           "harness/preland-lints", "harness/flows/area.js", "harness/flows/fix.js", "harness/flows/nightly.js", ".claude/hooks/pretool.py"]
 LINTS = ("tools/lint-integrity", "tools/license-check", "tools/thirdparty-similarity")
 ITEM = "Foundation/Demo"
@@ -207,6 +207,7 @@ class Scratch(ScratchDirectory):
             shutil.copy2(os.path.join(ROOT, name), os.path.join(self.root, name))
         write(os.path.join(self.root, "harness/agent-run"), AGENT_RUN, 0o755)
         write(os.path.join(self.root, "harness/push-main"), "#!/bin/sh\nexit 0\n", 0o755)
+        write(Path(self.root, "harness/env.sh"), 'PATH="$PWD/test-bin:$PATH"\n')
         write(Path(self.root, "harness/limited"), '#!/bin/sh\necho "limited $*"\nexec "$@"\n', 0o755)
         for name in LINTS:
             write(Path(self.root, name), '#!/bin/sh\ngit rev-parse HEAD\n', 0o755)
@@ -709,7 +710,8 @@ class CheckSignatureTest(unittest.TestCase):
         return subprocess.run([os.path.join(HARNESS, "check-signature"), path], cwd=self.root,
                               text=True, capture_output=True, timeout=5)
 
-    def check(self, records):
+    @staticmethod
+    def check(records):
         text = "".join(f"$ {command}\n{body}\nmake check: FAILED (status 1): {command}\n"
                        for command, body in records)
         return text + "make check: FAILED: " + "; ".join(command for command, _ in records) + "\n"
@@ -801,6 +803,217 @@ class CheckSignatureTest(unittest.TestCase):
         self.assert_invalid(link / "CHECK.OUT")
         (self.root / "conformance/probes").rmdir()
         self.assert_invalid(self.root / "CHECK.OUT")
+
+
+class FailureOriginTest(Scratch):
+    """Real land, failure-origin.md v1 and dispatch-status.md v1 with tiny check commands."""
+    command = "tools/conform --changed Foundation"
+    lint = "tools/claudemd-check"
+    build = "tools/build --build-tests"
+
+    def setUp(self):
+        super().setUp()
+        self.path = Path(self.root)
+        self.wt = self.path / ".worktrees" / ITEM.replace("/", "_")
+        self.log = self.path / ".git/replays"
+        self.dispatcher = self.load_script("tools/dispatch")
+        self.run_dir = Path(self.dispatcher.RUNS, self.wt.name)
+        write(self.path / HELD, "")
+        write(self.path / "Makefile", "build:\n\t@true\ncheck:\n\t@python3 check.py\n")
+        write(self.path / "check.py", """# SPDX-License-Identifier: Apache-2.0
+import json, os, sys
+from pathlib import Path
+queue = Path(os.environ["REPORTS"])
+reports = json.loads(queue.read_text())
+if reports:
+    print(reports.pop(0), end="")
+    queue.write_text(json.dumps(reports))
+    sys.exit(1)
+""")
+        for command in (self.command, self.lint, self.build):
+            program = command.split()[0]
+            write(self.path / program, r"""#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+if [ "$*" = "--goldens" ]; then exit 0; fi
+[ "${PATH%%:*}" = "$PWD/test-bin" ] || exit 2
+head=$(git rev-parse HEAD)
+branch=$(git rev-parse --abbrev-ref HEAD)
+echo "$PWD|$head|$branch|$0${*:+ $*}" >> "$REPLAYS"
+case "$0" in
+    tools/build) exit "$BUILD_STATUS" ;;
+    tools/claudemd-check) echo "missing notice"; exit 1 ;;
+esac
+if [ "$branch" = HEAD ]; then names=$MAIN_FAILURES; else names=$ITEM_FAILURES; fi
+for name in $names; do echo "FAIL Foundation/Demo/$name"; done
+[ -z "$names" ]
+""", 0o755)
+        git(self.root, "add", "--", "Makefile", "check.py", "tools", "conformance")
+        git(self.root, "commit", "-qm", "stand-ins for the check and its commands")
+        self.tip = git(self.root, "rev-parse", "main").strip()
+
+    def report(self, names, lint=False):
+        records = [(self.command, "\n".join("FAIL Foundation/Demo/" + name for name in names))]
+        if lint:
+            records.append((self.lint, "missing notice"))
+        return CheckSignatureTest.check(records)
+
+    def run_reports(self, reports, branch="", main="", build=0):
+        queue = self.path / ".git/reports"
+        queue.write_text(json.dumps(reports))
+        with patch.dict(os.environ, REPORTS=str(queue), REPLAYS=str(self.log), BUILD_STATUS=str(build),
+                        ITEM_FAILURES=branch, MAIN_FAILURES=main):
+            result = self.flow("fix", ARGS)
+        self.assertEqual(queue.read_text(), "[]", result)
+        self.assertEqual(list(self.wt.parent.glob(".origin-*")), [])
+        self.assertNotIn("detached", git(self.root, "worktree", "list", "--porcelain"))
+        write(self.run_dir / "meta.json", json.dumps({"id": ITEM, "flow": "fix"}))
+        return result
+
+    def record_blocked(self, result, now, main, varying):
+        expected = {"item": ITEM, "failures": {"main": main, "varying": varying}}
+        self.assertEqual(result["status"], "blocked", result)
+        self.assertEqual(result["forPlanner"], expected)
+        d = self.dispatcher
+        d.write_json(d.path("control.json"), {"paused": True})
+        with patch.object(d.time, "time", return_value=now):
+            d.Loop().tick()
+        self.assertEqual(self.backlog(), "# Backlog\n\n" + LINE + "\n")
+        self.assertFalse(self.wt.exists())
+        self.assertEqual(git(self.root, "rev-parse", "main").strip(), self.tip)
+        self.assertEqual(d.Loop().memory["hold"], {ITEM: now + 3600})
+        self.assertEqual(self.events()[-1]["status"], "blocked")
+        self.assertEqual(d.Loop().inbox()[-1], {"from": ITEM, "forPlanner": expected, "n": len(d.Loop().inbox())})
+
+    def test_three_runs_blocked_by_main_park_and_report_without_counting_or_repair(self):
+        d = self.dispatcher
+        fails = {ITEM: d.RUNS_WITHOUT_RESULT - 1}
+        d.write_json(d.path("memory.json"), {"fails": fails})
+        name = Path(HELD).stem
+        digest = "sha256:" + hashlib.sha256((ITEM + "/" + name).encode()).hexdigest()
+        for attempt in range(1, 4):
+            result = self.run_reports([self.report([name], lint=True)], name, name)
+            self.record_blocked(result, attempt * 4000, [[self.lint, "missing notice"], [self.command, digest]], [])
+            self.assertEqual(d.Loop().memory["fails"], fails)
+            self.assertEqual(len(d.Loop().inbox()), attempt)
+            self.assertNotIn(name, json.dumps(d.Loop().inbox()))
+            self.assertEqual(git(self.root, "show", f"item/{self.wt.name}:Sources/demo.txt"), "x\n" * attempt)
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"] * 3)
+        self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
+                         [self.command, self.lint, self.build, self.command, self.lint] * 3)
+
+    def test_two_varying_landings_block_without_an_intervening_worker(self):
+        result = self.run_reports([self.report(["flaky"])] * 2)
+        self.record_blocked(result, 1000, [], [[self.command, ITEM + "/flaky"]])
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
+        self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
+                         [self.command, self.build, self.command] * 2)
+
+    def test_mixed_command_only_assigns_the_item_unit_and_replays_on_detached_tip(self):
+        result = self.run_reports([self.report(["mine", "shared", "changed"])], "mine shared", "shared")
+        self.assertEqual(result["status"], "landed", result)
+        _, repair = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        lines = repair.splitlines()
+        self.assertTrue(lines[0].endswith("Fix only the following item failures in the item worktree and commit."))
+        self.assertEqual(json.loads(lines[1]), [[self.command, ITEM + "/mine"]])
+        ignored = lines.index("These failures are not yours. Leave them alone.")
+        self.assertEqual(json.loads(lines[ignored + 1]), {"main": [[self.command, ITEM + "/shared"]],
+                                                        "varying": [[self.command, ITEM + "/changed"]]})
+        branch, build, main = [line.split("|") for line in self.log.read_text().splitlines()]
+        self.assertEqual(branch, [str(self.wt), git(self.root, "rev-parse", "main^").strip(), "item/" + self.wt.name, self.command])
+        self.assertNotIn(build[0], (self.root, str(self.wt)))
+        self.assertFalse(Path(build[0]).exists())
+        self.assertEqual(build[1:], [self.tip, "HEAD", self.build])
+        self.assertEqual(main, [build[0], self.tip, "HEAD", self.command])
+
+    def test_only_item_units_decide_repeats_across_varying_retries(self):
+        reports = [self.report(["mine", "first"]), self.report(["flaky"]),
+                   self.report(["mine", "second"]), self.report(["flaky"]), self.report(["mine"])]
+        result = self.run_reports(reports, "mine first second", "first second")
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "check-failed: same failure three times in a row"))
+        tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        self.assertEqual(["This failure repeated." in task for task in tasks], [False, False, True])
+
+    def test_varying_retry_does_not_use_up_the_eighth_landing(self):
+        names = [f"case{i}" for i in range(7)]
+        reports = [self.report([name]) for name in names] + [self.report(["flaky"])]
+        result = self.run_reports(reports, " ".join(names))
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"] * 8)
+
+    def test_missing_checkout_falls_back_and_next_invocation_reads_the_new_report(self):
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        report = self.wt / ".build/check.out"
+        env = dict(scratch_env(), REPLAYS=str(self.log), BUILD_STATUS="0", ITEM_FAILURES="", MAIN_FAILURES="")
+        fake = self.path / ".git/bin/git"
+        write(fake, """#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+if [ "$1 $2" = "worktree add" ]; then exit 1; fi
+exec "$REAL_GIT" "$@"
+""", 0o755)
+
+        def origin(environment):
+            ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                                 text=True, env=environment, timeout=5)
+            self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+            line, = ran.stdout.splitlines()
+            return json.loads(line)
+
+        write(report, self.report(["old"]))
+        missing = dict(env, PATH=str(fake.parent) + os.pathsep + env["PATH"], REAL_GIT=shutil.which("git"))
+        self.assertEqual(origin(missing), {"item": [[self.command, ITEM + "/old"]], "main": [], "varying": [],
+                                           "unavailable": "checkout or replay unavailable"})
+        write(report, CheckSignatureTest.check([(self.build, "build failed")]))
+        self.assertEqual(origin(env), {"item": [], "main": [], "varying": [[self.build]]})
+        self.assertEqual([line.split("|")[-1] for line in self.log.read_text().splitlines()],
+                         [self.command, self.build, self.build])
+
+    def test_only_a_regular_check_report_with_recognized_commands_can_start_replay(self):
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        build = self.wt / ".build"
+        build.mkdir()
+        report = build / "check.out"
+        for name in (".check.out", "CHECK.OUT"):
+            (build / name).write_text(self.report(["one"]))
+        for kind in ("missing", "symlink", "directory", "fifo", "duplicate", "unknown"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    report.symlink_to(build / "CHECK.OUT")
+                elif kind == "directory":
+                    report.mkdir()
+                elif kind == "fifo":
+                    os.mkfifo(report)
+                elif kind == "duplicate":
+                    report.write_text(self.report(["one"]) * 2)
+                elif kind == "unknown":
+                    report.write_text(CheckSignatureTest.check([("tools/conform --changed Foundation; touch bad", "")]))
+                ran = subprocess.run(["harness/failure-origin", ITEM], cwd=self.root, capture_output=True,
+                                     text=True, env=scratch_env(), timeout=5)
+                self.assertEqual((ran.returncode, ran.stdout), (2, ""))
+                self.assertRegex(ran.stderr, r"^failure-origin: [^\n]+\n$")
+                self.assertFalse((self.wt / "bad").exists())
+                if report.is_dir():
+                    report.rmdir()
+                else:
+                    report.unlink(missing_ok=True)
+
+    def test_unavailable_main_build_counts_every_unit_and_warns_before_repair(self):
+        result = self.run_reports([self.report(["one", "two"])] * 3, build=3)
+        self.assertEqual((result["status"], result["reason"]), ("stuck", "check-failed: same failure three times in a row"))
+        _, first, second = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        for task in (first, second):
+            self.assertIn("harness/failure-origin could not judge (main build failed). All failures count as the item's.", task.splitlines())
+            self.assertEqual(json.loads(task.splitlines()[1]), [[self.command, ITEM + "/one"], [self.command, ITEM + "/two"]])
+        self.assertIn("This failure repeated.", second)
+
+    def test_incomplete_partition_stops_before_repair(self):
+        write(self.path / "harness/failure-origin", """#!/bin/sh
+echo '{"item":[],"main":[],"varying":[]}'
+""", 0o755)
+        result = self.run_reports([self.report(["one"])])
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", "harness/failure-origin gave no valid result for the failed landing"))
+        self.assertEqual([c["role"] for c in self.calls()], ["implementer", "reviewer"])
 
 
 class FixConflictTest(Scratch):

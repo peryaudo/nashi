@@ -29,10 +29,12 @@ the retry rule in `harness/item-result.md`. A successful merge may
 include a cleanup `warning` or a failed `push` diagnostic.
 
 For `check-failed`, the flow reads [failure units](check-signature.md)
-from `output`. A failure repeats if all units of the preceding failed
-check fail again or the set equals any earlier set from a failed check
-in this run. Each failure goes to a fresh implementer and review,
+from `output` and checks their [origin](failure-origin.md). Only `item`
+units count below. A landing without any follows the retry and `blocked`
+rules in [item results](item-result.md). A failure repeats if all units
+of the preceding counted check fail again or the set equals any earlier
+counted set in this run. Each repair gets a fresh implementer and review,
 with a warning on the first repeat. A second consecutive repeat stops
-the run as stuck. The eighth failed check also stops the run, even
+the run as stuck. The eighth counted failure also stops the run, even
 when failures keep changing. A conflict preserves the check history.
 Protected conflicts and `judge-changed` still stop immediately.

@@ -17,7 +17,9 @@ If the report identifies none, the command alone counts as one unit.
 Repeated diagnostics for one unit count once. Each field naming a
 holdout probe under the shared `holdout_names.py` rules becomes
 `sha256:` followed by the lowercase hexadecimal SHA-256 of its UTF-8
-bytes. The flow compares units without putting them in worker prompts.
+bytes. The flow compares these redacted units. After a landing it also
+checks the [failure origin](failure-origin.md) partition against them
+before naming units in a repair prompt or planner result.
 
 - `tools/check` prints a `$ <command>` header for each failure and a
   matching `make check: FAILED (status <nonzero>): <command>` line.

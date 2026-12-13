@@ -1,7 +1,7 @@
 export const meta = {
   name: 'fix',
   description: 'One fix, fuzz or app item: build, implement (or run), review, apply findings, land',
-  whenToUse: 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1). The area workflow runs it for its implement-review-land part.',
+  whenToUse: 'BACKLOG items of kind fix, fuzz or app. args: {id, kind, goal, milestone}. Returns {status: landed|stuck|blocked|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1). The area workflow runs it for its implement-review-land part.',
   phases: [{ title: 'Start' }, { title: 'Work' }, { title: 'Review' }, { title: 'Land' }],
 }
 
@@ -291,10 +291,10 @@ function judgeHistory() {
 }
 
 // harness/check-signature.md, version 1. Use the root command even on parked branches.
-async function judgeFailure(file, history) {
+const quote = file => "'" + file.replaceAll("'", "'\\''") + "'"
+async function judgeFailure(file) {
   if (typeof file !== 'string' || !file.trim() || file.includes('\0')) return null
-  const quoted = "'" + file.replaceAll("'", "'\\''") + "'"
-  const ran = await run(wt, `../../harness/check-signature ${quoted}`, 'Land', true)
+  const ran = await run(wt, `../../harness/check-signature ${quote(file)}`, 'Land', true)
   if (ran?.exit !== 0 || ran.output !== ran.json) return null
   const units = parsed(ran)?.units
   if (!Array.isArray(units) || !units.length) return null
@@ -309,7 +309,22 @@ async function judgeFailure(file, history) {
     widths.set(command, unit.length)
     current.add(JSON.stringify(unit))
   }
-  return current.size === units.length ? history(current) : null
+  return current.size === units.length ? current : null
+}
+
+// harness/failure-origin.md, version 1. Require an exact partition of the redacted signature.
+async function failureOrigin(file, signature) {
+  const ran = await run('.', `NASHI_CHECK_OUTPUT=${quote(file)} harness/failure-origin ${id}`, 'Land', true)
+  if (ran?.exit !== 0 || ran.output !== ran.json) return null
+  const answer = parsed(ran)
+  const remaining = new Set(signature)
+  for (const key of ['item', 'main', 'varying']) {
+    if (!Array.isArray(answer?.[key])) return null
+    for (const unit of answer[key]) if (!remaining.delete(JSON.stringify(unit))) return null
+  }
+  if ('unavailable' in answer && (typeof answer.unavailable !== 'string' || !answer.unavailable.trim() ||
+      answer.item.length !== signature.size)) return null
+  return remaining.size ? null : answer
 }
 
 const MAX_FAILED_LANDINGS = 8
@@ -321,7 +336,7 @@ let conflicts = 0
 let lastDirty
 let dirtyWarned = false
 let reviews = 0
-for (;;) {
+async function reviewItem() {
   phase('Review')
   const review = await agent(`Review the item's diff. Before you answer, write the findings of your answer to ${FINDINGS_FILE}, below the repository root, with the Write tool, as harness/review-findings.md states.\nITEM: ${id}`,
     { agentType: 'nashi-reviewer', schema: REVIEW, phase: 'Review', label: `review ${++reviews}: ${id}` })
@@ -358,6 +373,16 @@ for (;;) {
     const ended = await implement(`Apply these must-fix review findings and commit. Report under probeFindings any you cannot settle without changing a probe.\n${JSON.stringify(inCode)}`, 'Review')
     if (ended) return ended
   }
+}
+
+let retryVarying
+for (;;) {
+  if (!retryVarying) {
+    const ended = await reviewItem()
+    if (ended) return ended
+  }
+  const previousVarying = retryVarying
+  retryVarying = null
   phase('Land')
   // harness/preland-lints.md, version 1. Only a clean lint run opens a landing.
   let ran = await run('.', `harness/preland-lints ${id}`, 'Land', true)
@@ -370,8 +395,9 @@ for (;;) {
     return result('stuck', `harness/preland-lints: ${land.reason}${output ? ': ' + output : ''}`)
   }
   if (land.status === 'failed' && ran.exit === 1 && output) {
-    const state = await judgeFailure(output, lints)
-    if (!state) return result('stuck', `harness/check-signature gave no valid result for ${output}`)
+    const signature = await judgeFailure(output)
+    if (!signature) return result('stuck', `harness/check-signature gave no valid result for ${output}`)
+    const state = lints(signature)
     if (state === 'stuck') return result('stuck', `pre-landing lints repeated three times in a row: ${output}`)
     const ended = await implement(`Lints failed before landing. Read the output below, fix the cause in the item worktree and commit.\n${output}\n${state === 'warn' ? REPEAT : ''}`, 'Land')
     if (ended) return ended
@@ -405,11 +431,28 @@ for (;;) {
     task = `Landing stopped at a rebase conflict in ${JSON.stringify(land.paths)}. In the item worktree run \`git rebase main\`, resolve the conflict by hand keeping both sides' intent, continue the rebase, check that it builds, and leave the worktree clean.`
   } else if (land.status === 'check-failed') {
     if (ran.exit !== 1) return result('stuck', 'invalid check-failed report from harness/land')
-    const state = await judgeFailure(land.output, checks)
-    if (!state) return result('stuck', 'harness/check-signature gave no valid result for the failed landing')
+    const signature = await judgeFailure(land.output)
+    if (!signature) return result('stuck', 'harness/check-signature gave no valid result for the failed landing')
+    const origin = await failureOrigin(land.output, signature)
+    if (!origin) return result('stuck', 'harness/failure-origin gave no valid result for the failed landing')
+    if (!origin.item.length) {
+      if (!origin.main.length && !previousVarying) {
+        retryVarying = origin.varying
+        continue
+      }
+      const varying = new Map([...(previousVarying || []), ...origin.varying].map(unit => [JSON.stringify(unit), unit]))
+      forPlanner = { ...forPlanner, item: id, failures: { main: origin.main, varying: [...varying.values()] } }
+      return result('blocked', origin.main.length ? 'check also failed on main' : 'only varying failures on two consecutive landings')
+    }
+    const state = checks(new Set(origin.item.map(unit => JSON.stringify(unit))))
     if (state === 'stuck') return result('stuck', 'check-failed: same failure three times in a row')
     if (++failedLandings === MAX_FAILED_LANDINGS) return result('stuck', `${MAX_FAILED_LANDINGS} failed landings, failed differently each time`)
-    task = `\`make check\` failed at landing. Its output is ${land.output}; read the end of it, fix the cause in the item worktree and commit. A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`
+    task = `\`make check\` failed at landing. Its output is ${land.output}; read it for context. Fix only the following item failures in the item worktree and commit.\n${JSON.stringify(origin.item)}
+A failure named only by area is of the holdout: fix the behavior the area's memo specifies.`
+    if (origin.unavailable) task += `\nharness/failure-origin could not judge (${origin.unavailable}). All failures count as the item's.`
+    if (origin.main.length || origin.varying.length) {
+      task += `\nThese failures are not yours. Leave them alone.\n${JSON.stringify({ main: origin.main, varying: origin.varying })}`
+    }
     if (state === 'warn') task += '\n' + REPEAT
   } else {
     return result('stuck', `${land.status}${land.paths ? ': ' + land.paths.slice(0, 5).join(', ') : ''}`)

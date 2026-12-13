@@ -1,7 +1,7 @@
 export const meta = {
   name: 'area',
   description: 'One API area: spec, probes, oracle, implement, adversarial review, apply findings, land',
-  whenToUse: 'BACKLOG items of kind area or baseline (PROMPT.md §7.6). args: {id, kind, goal, milestone}, id <Module>/<Area>. A baseline item writes memo, api-docs, probes and goldens and skips the implementation. Returns {status: landed|stuck|waiting-for-oracle|conflict-limit, item, branch, reason} (harness/item-result.md, version 1).',
+  whenToUse: 'BACKLOG items of kind area or baseline (PROMPT.md §7.6). args: {id, kind, goal, milestone}, id <Module>/<Area>. A baseline item writes memo, api-docs, probes and goldens and skips the implementation. Returns {status: landed|stuck|blocked|waiting-for-oracle|conflict-limit, item, branch, reason, forPlanner?} (harness/item-result.md, version 1).',
   phases: [{ title: 'Start' }, { title: 'Spec and probes' }, { title: 'Oracle' }, { title: 'Work' }, { title: 'Review' }, { title: 'Land' }],
 }
 

@@ -21,7 +21,12 @@ without consulting the queue, processes or load itself.
   can appear in both.
 - `stuck` is an array of backlog lines truncated to 240 characters each.
   `planner_inbox` is the integer count of pending entries.
-- `events` contains up to ten recent event records.
+- `events` contains up to ten recent event records. An `item-ended` event
+  with status `blocked` means the dispatcher parked the branch and
+  held the item for one hour, as for `waiting-for-oracle`. The backlog
+  line stays `[ ]` and the missing-result count stays unchanged. The
+  [item result](item-result.md) sends the blocking failure units to
+  the planner's inbox with holdout names redacted.
 
 The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.

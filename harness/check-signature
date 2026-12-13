@@ -118,9 +118,8 @@ def details(command, lines, preland):
     return names | (areas - {"/".join(name.split("/")[:2]) for name in names})
 
 
-def signature(path):
-    records, preland = failures(read_output(path))
-    held = HoldoutNames(os.getcwd())
+def failure_units(records, preland, held):
+    """Also used on command reruns by harness/failure-origin."""
 
     def safe(value):
         if held.named(value):
@@ -134,7 +133,12 @@ def signature(path):
             units.update((safe(command), safe(name)) for name in names)
         else:
             units.add((safe(command),))
-    return sorted(units)
+    return units
+
+
+def signature(path):
+    records, preland = failures(read_output(path))
+    return sorted(failure_units(records, preland, HoldoutNames(os.getcwd())))
 
 
 if __name__ == "__main__":

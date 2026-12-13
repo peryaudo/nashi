@@ -20,7 +20,7 @@ If compilation fails it reports the edit once and keeps running until the next c
 A tick (every NASHI_DISPATCH_TICK_S seconds, default 20):
  1. Record every run that ended, from the one JSON line its flow returned (harness/item-result.md, version 1):
     landed -> tools/next-work --done; stuck -> harness/item park and tools/next-work --stuck;
-    waiting-for-oracle -> park for an hour; conflict-limit -> park for the five-minute retry hold
+    waiting-for-oracle or blocked -> park for an hour; conflict-limit -> park for the five-minute retry hold
     and leave the failure count unchanged (ADR-0105); root-dirty at landing, or no
     result for this item -> park, the item stays queued and is held for five minutes, and after three
     such runs in a row it is marked stuck. What a result carries for the planner goes to its inbox.
@@ -262,8 +262,9 @@ class Loop:
                 self.once("record:" + item, "record-failed", item=item,
                           error=f"harness/item park exited {parked.returncode}: {detail}")
                 return False
-            retry = status not in ("stuck", "waiting-for-oracle") or reason.startswith("root-dirty")
-            if status == "waiting-for-oracle":
+            held = status in ("waiting-for-oracle", "blocked")
+            retry = not held and (status != "stuck" or reason.startswith("root-dirty"))
+            if held:
                 self.memory["hold"][item] = time.time() + ORACLE_HOLD_S
             elif retry:
                 self.memory["hold"][item] = time.time() + RETRY_HOLD_S
@@ -271,7 +272,7 @@ class Loop:
                     fails = self.memory["fails"][item] = self.memory["fails"].get(item, 0) + 1
                     if fails >= RUNS_WITHOUT_RESULT:
                         retry, reason = False, "%d runs in a row ended without landing or a verdict, the last with: %s" % (fails, reason)
-            if status != "waiting-for-oracle" and not retry:
+            if not held and not retry:
                 marked = tool("tools/next-work", "--stuck", item, reason[:400] or "no reason given")
                 if marked.returncode != 0:
                     self.once("record:" + item, "record-failed", item=item, error=(marked.stderr or marked.stdout).strip()[-300:])
