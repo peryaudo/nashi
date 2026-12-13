@@ -518,19 +518,17 @@ area (`conformance/probes/Foundation/Measurement/<name>.swift`); the holdout twi
 behavior groups, not the compile probes of the table below, with other units and amounts.
 
 The backlog's count of 70 includes the documented `UnitConverterLinear : Sendable`
-conformance. The oracle compiler rejects the constrained check (see "Conformances"), so
-the API catalog and positive compile probes cover 69 symbols. Each supported symbol
-has a cataloged compile probe with a golden. An accepted build of the same constrained
-check on an official simulator release would reopen the catalog decision.
-
-The 70th symbol has no positive compile probe by design: the form that states the
-requirement is the one the simulator refuses. A build that only passes by relaxing the
-diagnostic (such as a `@preconcurrency` import) would not show that the conformance
-exists, so no probe uses one. No runtime probe can ask either: `Sendable` is a marker protocol,
-which an `is` or `as?` check cannot name
+conformance. It is not a symbol of this platform: the oracle compiler rejects the constrained
+check (see "Conformances"), and where the documentation and the simulator disagree the
+simulator decides. `api-docs` therefore has no entry for it, and the other 69 each name a
+compile probe with a golden. No positive compile probe can be written for the 70th: the form
+that states the requirement is the one refused, a build that passes only by relaxing the
+diagnostic (such as a `@preconcurrency` import) would not show that the conformance exists,
+and `Sendable`, a marker protocol, cannot be named in an `is` or `as?` check
 ([SE-0302](https://github.com/swiftlang/swift-evolution/blob/main/proposals/0302-concurrent-value-and-concurrent-closures.md)).
-The coverage of 69 of the 70 symbols therefore stays, and `unitconverterlinear_sendable_overload`
-is what observes the 70th.
+What is observed instead is the absence, by `unitconverterlinear_sendable_overload` and its
+holdout twin. An official simulator release that accepts the constrained check would reopen
+the catalog decision.
 
 The public probe `unitconverterlinear_sendable_overload` records overload selection.
 The three detached-task probes observe converter use through unchecked holders.
