@@ -88,13 +88,9 @@ the initializer itself.
 The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
-The existing golden can judge the probe once the target provides the bundle lookup.
-The build failure is the target's alone: the oracle built the probe and wrote that golden, so the
-finding calls for no probe repair and no new oracle request.
-The probe source therefore stays as it is: it has a golden, so it is not discarded, and reading
-the key some other way would fit the probe to what the target declares (CLAUDE.md §2.3.3). Until
-`Foundation/Bundle` provides the lookup, this area does not meet its condition that all its public
-probes pass on the target.
+The backlog makes `Foundation/Bundle` a prerequisite for this area. Completion is pending
+until that item supplies the lookup and the existing golden passes on the target.
+The oracle already built the probe and recorded the missing key.
 
 ### Not in this area
 

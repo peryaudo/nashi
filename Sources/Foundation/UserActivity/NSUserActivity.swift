@@ -27,10 +27,18 @@ public let NSUserActivityTypeBrowsingWeb: String = "NSUserActivityTypeBrowsingWe
 @objc(NSUserActivity)
 open class NSUserActivity: NSObject {
     private let storedActivityType: String
-    private var info: [AnyHashable: Any] = [:]
+    private final class UserInfo {
+        let entries: [AnyHashable: Any]
+
+        init(_ entries: [AnyHashable: Any]) {
+            self.entries = entries
+        }
+    }
+
+    private var info = UserInfo([:])
     private var webURL: URL?
 
-    // Protect lifecycle state and delegate access across the caller and save queue.
+    // Protect mutable activity state across the caller and save queue.
     private static let lifecycleLock = NSLock()
     nonisolated(unsafe) private static weak var currentActivity: NSUserActivity?
     private static let saveQueue = DispatchQueue(label: "org.nashi.NSUserActivity.save")
@@ -62,45 +70,111 @@ open class NSUserActivity: NSObject {
     }
 
     @objc open var activityType: String { storedActivityType }
-    @objc open var title: String?
-    @objc open var keywords: Set<String> = []
-    @objc open var persistentIdentifier: NSUserActivityPersistentIdentifier?
-    @objc open var isEligibleForHandoff = true
-    @objc open var isEligibleForSearch = false
-    @objc open var isEligibleForPublicIndexing = false
-    @objc open var isEligibleForPrediction = false
-    @objc open var expirationDate: Date?
-    @objc open var targetContentIdentifier: String?
+
+    private var storedTitle: String?
+    @objc open var title: String? {
+        get { Self.lifecycleLock.withLock { storedTitle } }
+        set { Self.lifecycleLock.withLock { storedTitle = newValue } }
+    }
+
+    private var storedKeywords: Set<String> = []
+    @objc open var keywords: Set<String> {
+        get { Self.lifecycleLock.withLock { storedKeywords } }
+        set { Self.lifecycleLock.withLock { storedKeywords = newValue } }
+    }
+
+    private var storedPersistentIdentifier: NSUserActivityPersistentIdentifier?
+    @objc open var persistentIdentifier: NSUserActivityPersistentIdentifier? {
+        get { Self.lifecycleLock.withLock { storedPersistentIdentifier } }
+        set { Self.lifecycleLock.withLock { storedPersistentIdentifier = newValue } }
+    }
+
+    private var storedIsEligibleForHandoff: Bool = true
+    @objc open var isEligibleForHandoff: Bool {
+        get { Self.lifecycleLock.withLock { storedIsEligibleForHandoff } }
+        set { Self.lifecycleLock.withLock { storedIsEligibleForHandoff = newValue } }
+    }
+
+    private var storedIsEligibleForSearch: Bool = false
+    @objc open var isEligibleForSearch: Bool {
+        get { Self.lifecycleLock.withLock { storedIsEligibleForSearch } }
+        set { Self.lifecycleLock.withLock { storedIsEligibleForSearch = newValue } }
+    }
+
+    private var storedIsEligibleForPublicIndexing: Bool = false
+    @objc open var isEligibleForPublicIndexing: Bool {
+        get { Self.lifecycleLock.withLock { storedIsEligibleForPublicIndexing } }
+        set { Self.lifecycleLock.withLock { storedIsEligibleForPublicIndexing = newValue } }
+    }
+
+    private var storedIsEligibleForPrediction: Bool = false
+    @objc open var isEligibleForPrediction: Bool {
+        get { Self.lifecycleLock.withLock { storedIsEligibleForPrediction } }
+        set { Self.lifecycleLock.withLock { storedIsEligibleForPrediction = newValue } }
+    }
+
+    private var storedExpirationDate: Date?
+    @objc open var expirationDate: Date? {
+        get { Self.lifecycleLock.withLock { storedExpirationDate } }
+        set { Self.lifecycleLock.withLock { storedExpirationDate = newValue } }
+    }
+
+    private var storedTargetContentIdentifier: String?
+    @objc open var targetContentIdentifier: String? {
+        get { Self.lifecycleLock.withLock { storedTargetContentIdentifier } }
+        set { Self.lifecycleLock.withLock { storedTargetContentIdentifier = newValue } }
+    }
 
     @objc open var webpageURL: URL? {
-        get { webURL }
+        get { Self.lifecycleLock.withLock { webURL } }
         set {
             if let newValue {
                 let scheme = newValue.scheme?.lowercased()
                 precondition(scheme == "http" || scheme == "https", "NSUserActivity webpageURL requires HTTP or HTTPS")
             }
-            webURL = newValue
+            Self.lifecycleLock.withLock { webURL = newValue }
         }
     }
 
-    @objc open var referrerURL: URL?
+    private var storedReferrerURL: URL?
+    @objc open var referrerURL: URL? {
+        get { Self.lifecycleLock.withLock { storedReferrerURL } }
+        set { Self.lifecycleLock.withLock { storedReferrerURL = newValue } }
+    }
 
     @objc open var userInfo: [AnyHashable: Any]? {
-        get { info }
+        get { Self.lifecycleLock.withLock { info.entries } }
         set {
             let entries = newValue ?? [:]
             Self.validateUserInfo(entries)
-            info = entries
+            let previous = Self.lifecycleLock.withLock {
+                let previous = info
+                info = UserInfo(entries)
+                return previous
+            }
+            withExtendedLifetime(previous) {}
         }
     }
 
     @objc(addUserInfoEntriesFromDictionary:)
     open func addUserInfoEntries(from otherDictionary: [AnyHashable: Any]) {
         Self.validateUserInfo(otherDictionary)
-        for (key, value) in otherDictionary {
-            // NSNumber supplies the canonical numeric key while preserving Swift lookup.
-            let mergedKey = (key.base as? NSNumber).map(AnyHashable.init) ?? key
-            info[mergedKey] = value
+        while true {
+            let previous = Self.lifecycleLock.withLock { info }
+            var entries = previous.entries
+            for (key, value) in otherDictionary {
+                // NSNumber supplies the canonical numeric key while preserving Swift lookup.
+                let mergedKey = (key.base as? NSNumber).map(AnyHashable.init) ?? key
+                entries[mergedKey] = value
+            }
+            // Hashing keys can call caller code. Publish only if the snapshot is still current.
+            let committed = Self.lifecycleLock.withLock {
+                guard info === previous else { return false }
+                info = UserInfo(entries)
+                return true
+            }
+            withExtendedLifetime(previous) {}
+            if committed { return }
         }
     }
 
@@ -117,7 +191,11 @@ open class NSUserActivity: NSObject {
         }
     }
 
-    @objc open var requiredUserInfoKeys: Set<String>?
+    private var storedRequiredUserInfoKeys: Set<String>?
+    @objc open var requiredUserInfoKeys: Set<String>? {
+        get { Self.lifecycleLock.withLock { storedRequiredUserInfoKeys } }
+        set { Self.lifecycleLock.withLock { storedRequiredUserInfoKeys = newValue } }
+    }
 
     @objc open func becomeCurrent() {
         Self.lifecycleLock.withLock {
@@ -163,7 +241,11 @@ open class NSUserActivity: NSObject {
         set { Self.lifecycleLock.withLock { saveState = newValue ? .requested : .clean } }
     }
 
-    @objc open var supportsContinuationStreams = false
+    private var storedSupportsContinuationStreams: Bool = false
+    @objc open var supportsContinuationStreams: Bool {
+        get { Self.lifecycleLock.withLock { storedSupportsContinuationStreams } }
+        set { Self.lifecycleLock.withLock { storedSupportsContinuationStreams = newValue } }
+    }
 
     private struct Save: @unchecked Sendable {
         weak var activity: NSUserActivity?
