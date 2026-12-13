@@ -1112,3 +1112,9 @@ After the three shared-delegate goldens were recorded at `1b64333b4`,
 `harness/long-run wait file-manager` reported `state=exited` and `exit=killed`
 for `make conform FILTER=Foundation/FileManager`. The refreshed suite has no
 target verdict.
+
+The subsequent `filemanager` run of `make conform FILTER=Foundation/FileManager`
+printed only the conform invocation before `harness/long-run wait` reported
+`state=exited` and `exit=killed`. The current suite still lacks a target
+verdict. Both TypeIndex entries were rechecked against main in key order
+and values, and the target area listing was confirmed.
