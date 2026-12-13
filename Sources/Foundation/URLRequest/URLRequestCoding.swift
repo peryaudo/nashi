@@ -8,7 +8,7 @@ extension NSURLRequest: NSSecureCoding {
 
     @objc open func encode(with coder: NSCoder) {
         if let archiver = coder as? NSKeyedArchiver {
-            encodeRequestArchive(requestState, with: archiver)
+            archiver.withSharedStrings { encodeRequestArchive(requestState, with: archiver) }
             return
         }
         let state = requestState
@@ -76,20 +76,19 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         numbers[value] = object
         return object
     }
-    let writesXML = coder.outputFormat == .xml
-    func boolean(_ value: Bool) -> NSNumber {
-        writesXML ? NSNumber(value: value) : number(value ? 1 : 0)
-    }
-    coder.encode(number(2))
-    coder.encode(number(9))
-    coder.encode(number(hasHTTPProperties ? 22 : 16))
+    let trueValue = NSNumber(value: true)
+    let falseValue = NSNumber(value: false)
+    func boolean(_ value: Bool) -> NSNumber { value ? trueValue : falseValue }
+    coder.encodePositionalInteger(2)
+    coder.encodePositionalInteger(9)
+    coder.encodePositionalInteger(hasHTTPProperties ? 22 : 16)
     var flags = RequestArchiveFlag.base
     if !state.httpShouldHandleCookies { flags |= RequestArchiveFlag.cookiesDisabled }
     if !state.allowsCellularAccess { flags |= RequestArchiveFlag.cellularDisabled }
     if state.explicitPipelining != nil { flags |= RequestArchiveFlag.pipelining }
     if state.hasExplicitCachePolicy { flags |= RequestArchiveFlag.explicitCachePolicy }
     if state.hasExplicitTimeout { flags |= RequestArchiveFlag.explicitTimeout }
-    let zeroTime = writesXML ? NSNumber(value: 0.0) : number(0)
+    let zeroTime = NSNumber(value: 0.0)
     var properties: [Any?] = [
         boolean(true), state.url?.absoluteURL, NSNumber(value: state.timeoutInterval),
         number(Int64(bitPattern: UInt64(state.cachePolicy.rawValue))), state.mainDocumentURL,
@@ -107,7 +106,7 @@ private func encodeRequestArchive(_ state: RequestState, with coder: NSKeyedArch
         let payload = BinaryPropertyListWriter.data(of: arrays)!
         headers.setObject(archiveHeaderPayloadPrefix + payload.base64EncodedString(),
                           forKey: archiveHeaderPayloadKey as NSString)
-        properties += [nil, number(2), state.httpMethod, headers, state.httpBody, nil]
+        properties += [nil, NSNumber(value: Int64(2)), state.httpMethod, headers, state.httpBody, nil]
     }
     if coder.requiresSecureCoding {
         for (index, property) in properties.enumerated() {
@@ -143,7 +142,9 @@ private func decodeRequestArchive(_ coder: NSKeyedUnarchiver) -> RequestStorage?
         return coder.decodeObject(of: classes, forKey: key)
     }
     func number(_ index: Int) -> NSNumber? { read(index, [NSNumber.self]) as? NSNumber }
-    guard let count = coder.decodeObject(of: NSNumber.self, forKey: "$2")?.intValue,
+    guard coder.decodePositionalInteger(at: 0) == 2,
+          coder.decodePositionalInteger(at: 1) == 9,
+          let count = coder.decodePositionalInteger(at: 2),
           count == 16 || count == 22,
           let timeout = number(2), let policy = number(3), let cookies = number(5),
           let flags = number(6), let cellular = number(9), let service = number(14) else {

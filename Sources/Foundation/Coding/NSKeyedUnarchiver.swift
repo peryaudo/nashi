@@ -135,6 +135,10 @@ open class NSKeyedUnarchiver: NSCoder {
     open override func decodeDouble(forKey key: String) -> Double { number(key, .real)?.doubleValue ?? 0 }
     open override func decodeInt64(forKey key: String) -> Int64 { number(key, .integer)?.int64Value ?? 0 }
 
+    internal func decodePositionalInteger(at index: Int) -> Int64? {
+        number("$" + String(index), .integer)?.int64Value
+    }
+
     // URLRequest archives previously used integers for these boolean fields.
     internal func decodeBooleanOrInteger(forKey key: String) -> Bool {
         guard let value = field(key) else { return false }

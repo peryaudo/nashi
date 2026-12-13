@@ -166,7 +166,7 @@ The overlay's storage and forwarding details are historical implementation detai
   Ultra-constrained access, both DNS flags, HTTP/3 assumption and pipelining default to false.
   `body_empty_data_struct` preserves empty data, and `header_set_nil_removes_struct` leaves
   an empty dictionary after removal.
-- U6–U13. Set and add store the latest key spelling. Lookup matches the tested Unicode
+- U6–U13. The two-write set and add probes store the latest key spelling. Lookup matches the tested Unicode
   case variants. Append inserts a comma without a space, including for empty values.
   See `header_set_twice_key_spelling_struct`, `header_add_twice_key_spelling_struct`,
   `header_non_ascii_name_case_struct`, and `header_add_after_set_empty_struct`.
@@ -349,31 +349,41 @@ The overlay's storage and forwarding details are historical implementation detai
   `requiresDNSSECValidation` are integers. Both `payloadTransmissionTimeout`
   and `startTimeoutTime` are reals. The probes set `Accept` and append through
   `accept`. The archive uses `Accept` both in the outer dictionary and in the
-  decoded payload, where the comma-joined value is one array element. The public
-  header dictionary follows the latest spelling as recorded in U6–U13.
+  decoded payload, where the comma-joined value is one array element. In this sequence the public header dictionary uses the spelling of the append.
 
 ### Binary object table, header spellings and foreign archives
 
-These public probes await their goldens, so nothing is stated here about their results.
-
-- `coding_archive_binary_table_nonsecure`, `…_secure` and `…_equal_values` read the bytes of a
-  binary archive. They record the size of the object table, every field of the request with its
-  scalar type (boolean, integer, or 32 or 64 bit real) or the reference it holds, and every entry
-  reached from it. Entries are numbered by first use in a walk ordered by key, so two fields that
-  show one number share one entry, and the order of the table is not compared. An inline value
-  has no number. The first two have the inputs of the 19-entry observation (method `PUT`). The
-  third gives several properties equal values.
-- `coding_archive_header_case_set_twice`, `…_add_repeated` and `…_set_after_add` record the
-  outer header dictionary and the decoded `__hhaa__` payload after the same field is written under
-  differently cased names.
-- `coding_foreign_archive_nonsecure` and `…_secure` decode an XML archive that the probe itself
-  writes out, built from the field names, types and values of the `coding_wire_graph_mutable_*`
-  goldens. Both systems read the same bytes, so the result shows what each makes of an archive of
-  that shape. Which named fields are stored inline is an assumption of the probe, which the
-  binary table probes observe.
+- U38. The binary request archive stores its version, format and property count as
+  inline integers. The positional properties are references. Positions 0, 5 and 9
+  share the true entry when all are true. Position 10 refers to a distinct false
+  entry. Positions 12 and 13 share a real64 zero, distinct from the integer zero
+  at position 11. The layout and sharing are recorded in
+  `coding_archive_binary_table_nonsecure` and `coding_archive_binary_table_secure`.
+  In `coding_archive_binary_table_equal_values`, the method, header value and
+  cookie partition string share an entry. Equal URL strings share an entry, and
+  the two URL objects have distinct entries. The cache policy and the HTTP
+  section's integer have distinct entries despite the same value. The body data
+  has its own entry even though its bytes spell the method.
+- U39. In `coding_archive_header_case_set_twice`, the second set supplies the
+  spelling for the public dictionary, the outer archive dictionary and the
+  decoded header payload. In `coding_archive_header_case_add_repeated`, the
+  third add supplies the spelling for all three views, which contain the
+  comma-joined value. In `coding_archive_header_case_set_after_add`, set, add,
+  then set with three casings preserves the first spelling in all three views
+  and stores the final value.
+- U40. `coding_foreign_archive_nonsecure` and `coding_foreign_archive_secure`
+  both record NSCocoaErrorDomain code 4864 for their reconstructed XML input.
+  Both fixtures store the three positional prefix integers as object references.
+  U38 records the corresponding prefix as inline integers in binary output.
+  The foreign probes do not isolate the cause of the rejection.
 
 ### Not probed
 
-- No probe hands the bytes that one system's archiver wrote to the other system. The foreign
-  archive probes above read a reconstruction, which does not carry the other archiver's table
-  order, sharing of entries or header payload bytes.
+- No probe passes an actual archive emitted by one system to the other. To
+  isolate the foreign archive failure, decode the reconstructed XML with its
+  prefix changed to inline integers, keeping all other bytes structurally
+  equivalent.
+- The header probes do not establish longer or same-spelling sequences. Probe a
+  fourth differently cased append and a same-spelling append between two
+  differently cased writes, inspecting the public dictionary and both archived
+  header dictionaries.

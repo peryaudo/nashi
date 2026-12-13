@@ -93,6 +93,7 @@ open class NSKeyedArchiver: NSCoder {
     private var rangeComponentNumbers: [UInt: NSNumber] = [:]
     private var pending: [ObjectIdentifier: [(EncodingScope, NSString, KeyedArchiverUID)]] = [:]
     private var classReferences: [ObjectIdentifier: KeyedArchiverUID] = [:]
+    private var sharedStrings: [Data: KeyedArchiverUID]?
     private var destination: NSMutableData?
     private var finished: Data?
     private var secure: Bool
@@ -266,6 +267,14 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
+    // URLRequest.md U38. Share immutable strings throughout a request's object graph.
+    internal func withSharedStrings(_ encode: () -> Void) {
+        let ownsTable = sharedStrings == nil
+        if ownsTable { sharedStrings = [:] }
+        defer { if ownsTable { sharedStrings = nil } }
+        encode()
+    }
+
     // Measurement.md U5 and U12. Check initializer ownership on the app class
     // named by the archive, since that is the class the decoder will instantiate.
     private static func supportsSecureArchive(_ object: AnyObject, codingClass cls: AnyClass) -> Bool {
@@ -309,7 +318,17 @@ open class NSKeyedArchiver: NSCoder {
         }
 
         held.append(object)
-        let reference = KeyedArchiverUID(UInt32(objects.count))
+        // R1, R4, R9 and PropertyList.md D2. Only built-in immutable values
+        // can be leaves. Check the storage class before applying coding substitutions.
+        let cls: AnyClass = storageCodingClass(object)
+        let stringBytes: Data?
+        if sharedStrings != nil, cls == NSString.self, let string = object as? NSString {
+            stringBytes = Data((string as String).utf8)
+        } else {
+            stringBytes = nil
+        }
+        let match = stringBytes.flatMap { sharedStrings?[$0] }
+        let reference = match ?? KeyedArchiverUID(UInt32(objects.count))
         identities[id] = reference
         for (owner, key, placeholder) in pending.removeValue(forKey: id) ?? [] {
             if owner.fields.object(forKey: key) as AnyObject? === placeholder {
@@ -317,9 +336,8 @@ open class NSKeyedArchiver: NSCoder {
             }
         }
 
-        // R1, R4, R9 and PropertyList.md D2. Only the built-in immutable
-        // values can be leaves. Check the storage class before applying coding substitutions.
-        let cls: AnyClass = storageCodingClass(object)
+        if match != nil { return reference }
+        if let stringBytes { sharedStrings?[stringBytes] = reference }
         if cls == NSString.self || cls == NSNumber.self || cls == NSData.self ||
             (cls == NSMutableString.self && object.copy() as AnyObject === object) {
             objects.append(object)
@@ -389,6 +407,10 @@ open class NSKeyedArchiver: NSCoder {
             if let cause = context.underlyingError { throw cause }
             throw EncodingError.invalidValue(input, context)
         }
+    }
+
+    internal func encodePositionalInteger(_ value: Int64) {
+        put(NSNumber(value: value), at: scope.next())
     }
 
     open override func encode(_ object: Any?) { store(object, at: scope.next()) }
