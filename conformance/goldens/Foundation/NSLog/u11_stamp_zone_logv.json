@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSLog/u11_stamp_zone_logv",
+  "records": [
+    {
+      "key": "zone_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stamp_is_local",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stamp_is_utc",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53de9f0f9b1eb3d80aec5be4012bced0134c5c6cd979430f4e773c530746f6fd"
+}
