@@ -265,6 +265,13 @@ Classification needs a system type registry and access to the running app's
 declarations. U20 and U27 sample the registry, and the target has no app
 bundle metadata.
 
+The package goldens settle only the extensions and items they name. They are
+not a registry: a list of extensions taken from them would be sized to probe
+inputs (R10) and would say nothing of an extension no probe asked. No added
+probe closes this, because extensions are not a bounded domain (R68); see
+"Not probed". A classification needs a source of type declarations that
+answers for any extension.
+
 ## Unspecified: confirm with a probe
 
 Each probe makes its own directory below `FileManager.default.temporaryDirectory` (a name fixed by
