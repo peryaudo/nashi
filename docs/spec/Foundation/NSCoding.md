@@ -1720,6 +1720,12 @@ These cases lack direct observations. The inputs that would settle them are name
   `probe.y3.base_named`, the name of the class the getter answered, so the archiver consulted the table entry of the
   substituted class (not the original's); `getter_calls` is 1, the decoded root is the superclass and not the probe
   class, `value` is 5 and `error` is nil.
+  Open after those goldens, asked by new public probes (no golden yet): (a) `y3_getter_table_original_only` sets a
+  class name for the probe class only while the getter answers the superclass, telling whether the original's table
+  entry wins (`[CKA]`) or the substitute's real name is recorded. (b) `y3_getter_calls_single`, `_repeated`,
+  `_conditional_after`, `_conditional_before`, `_conditional_only` and `_two_objects` record the getter count per
+  object for writes made outside the getter, so that the second getter call seen in `y3_getter_writes` can be
+  attributed: to `encodeConditionalObject` of the object itself, to any reentered write, or to neither.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
