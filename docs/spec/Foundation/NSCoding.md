@@ -1634,6 +1634,11 @@ Each statement below is what the oracle recorded in the public probe named, wher
 a documented statement above (PROMPT.md §3, `nashi-implementer.md` R63). The items that still give
 the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are answered here.
 
+- Y3, D14 ([CKA]). The page says the archiver's class-name tables win over `classForKeyedArchiver`. The goldens
+  of `y3_getter_class_table_wins` and `y3_getter_table_original_only` show the order is the reverse: the getter is
+  applied first, then the table is looked up for the class the getter answered. An entry for the original class
+  is ignored when the getter answers another class (the substitute's real name is recorded); the substitute's
+  entry is recorded. The implementation must call the getter first and consult only the answered class's entry.
 - D5, X3. The keyed conditional call ends the process on a subclass that only implements
   the keyed object encoder. See "Ended the process" and `x3_keyed_unkeyed_conditional` for
   the corresponding keyless call.
@@ -1706,8 +1711,8 @@ These cases lack direct observations. The inputs that would settle them are name
   ([CKA]), because the archiver calls it while it encodes an object of this area's protocol.
   [CKA] says only that a subclass overrides it to have its instances archived as if they were
   of the class it returns, that a `nil` answer is ignored and that the archiver's class-name
-  tables win over it; it says nothing of when the archiver calls the getter, how often, or what
-  happens when the getter itself writes through that archiver. Oracle answers (goldens of the six public probes):
+  tables win over it (the goldens contradict this: see "Where the goldens contradict the pages", D14/Y3); it says nothing of when the archiver calls the getter, how often, or what
+  happens when the getter itself writes through that archiver. Oracle answers (goldens of the public probes `y3_getter_writes`, `_substitute_superclass`, `_answers_nil`, `_writes_nothing`, `_writes_field_only`, `_class_table_wins`):
   `y3_getter_writes` records that the getter runs twice before `encode(with:)` and `finishEncoding()` adds nothing
   (log `["getter","getter","encode"]` both times); the getter's `"g"` and `"c"` land in `$top`, not in the object's
   dictionary; `"c"` is kept and decodes at the top level to the root; `init(coder:)` runs once and sees neither key
@@ -1720,12 +1725,17 @@ These cases lack direct observations. The inputs that would settle them are name
   `probe.y3.base_named`, the name of the class the getter answered, so the archiver consulted the table entry of the
   substituted class (not the original's); `getter_calls` is 1, the decoded root is the superclass and not the probe
   class, `value` is 5 and `error` is nil.
-  Open after those goldens, asked by new public probes (no golden yet): (a) `y3_getter_table_original_only` sets a
-  class name for the probe class only while the getter answers the superclass, telling whether the original's table
-  entry wins (`[CKA]`) or the substitute's real name is recorded. (b) `y3_getter_calls_single`, `_repeated`,
-  `_conditional_after`, `_conditional_before`, `_conditional_only` and `_two_objects` record the getter count per
-  object for writes made outside the getter, so that the second getter call seen in `y3_getter_writes` can be
-  attributed: to `encodeConditionalObject` of the object itself, to any reentered write, or to neither.
+  Oracle answers of the later public probes (their goldens): `y3_getter_table_original_only` sets a class name for
+  the probe class only while the getter answers the superclass: the archive's only `$classname` is the superclass's
+  real name (`OracleHost.NSC_y3_table_orig_Base`), so the original class's table entry is not used; the table is
+  looked up for the class the getter answers, and the decoded root is the superclass. The getter-count probes
+  (`y3_getter_calls_single`, `_repeated`, `_conditional_after`, `_conditional_before`, `_conditional_only`,
+  `_two_objects`) record the getter's count per object: the getter runs once per `encode(_:forKey:)` or
+  `encodeConditionalObject(_:forKey:)` call that names the object, repeats included: single 1, repeated 2,
+  conditional_before 2, conditional_after 2, conditional_only 1, two_objects 1 each; `finishEncoding()` adds no call
+  (`after_finish` equals `after_writes` in all six). So the second getter call seen in `y3_getter_writes` is the
+  reentrant `encodeConditionalObject(self, forKey: "c")`. Implementation order: call the getter on each such
+  call, then look up the class-name table for the class it answers.
   The public probe `y3_getter_writes` (its holdout twin uses other keys and values):
   - Writing. A probe class `Y3Node: NSObject, NSCoding` with an `Int` field `value` (5). Its
     `encode(with:)` appends `"encode"` to a static log and writes `value` under `"f"`. Its
