@@ -111,7 +111,7 @@ guides date from 2014 and are treated the same way wherever a reference page say
 
 ### The declarations
 
-155 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
+163 entries of `api-docs/Foundation.json` carry `"area": "Foundation/NSString"`:
 
 - 63 members of `NSString`: eight initializers ([Sinit] without `init()`, and `init(stringLiteral:)`
   [Slit]); `lengthOfBytes(using:)`, `maximumLengthOfBytes(using:)`; `compare(_:)`,
@@ -152,12 +152,14 @@ guides date from 2014 and are treated the same way wherever a reference page say
   conformances) belongs to the area that will own it, and nothing here states its behavior
   beyond D74.
 
-Eleven entries that this memo also describes were added earlier with
-`"area": "Foundation/Bridge"` and no compile probe, and this unit leaves them as they are: the
-class `NSString`, `NSString.length`, `NSString.character(at:)`, `NSString.init()`,
-`NSString.getCharacters(_:range:)`, the conformance `NSString:NSCopying`, the aliases `NSRange`
-and `unichar`, and `_NSRange` with its two fields in their C spelling. Their behavior is stated
-here (D1 to D6, D60) and is probed in this area like that of the 148. The types
+ADR-0142 moves the class `NSString`, the alias `NSRange`, and the struct `_NSRange`
+from `Foundation/Bridge` to this area and gives each a compile probe. This area also includes
+`NSRange.init(_:in:)`, `NSString.localizedStringWithFormat(_:_:)`, `String:CVarArg`, and
+`Range.init(_:in:)` (D75 to D82).
+The other eight bridge entries retain their area: `NSString.length`,
+`NSString.character(at:)`, `NSString.init()`, `NSString.getCharacters(_:range:)`,
+`NSString:NSCopying`, `unichar`, `_NSRange.location`, and `_NSRange.length`. Their
+behavior is described here (D1 to D6, D60). The types
 `NSString.CompareOptions` and `String.CompareOptions` are entries of `Foundation/String`
 (by type only); the option constants above are their members.
 
@@ -1298,17 +1300,20 @@ current locale (PROMPT.md §7.1): its formats hold only literal text, `%@` with 
 - H1. `NSRange(s.startIndex..<s.endIndex, in: s)` and `NSRange(s.startIndex..., in: s)` for
   `s` = `""`, `"abc"`, `"e\u{301}x"` (a combining mark), `"a😀b"` (a pair of surrogates),
   `"🇯🇵"` (two regional indicators): by D75 the location is 0 and the length the UTF-16 count
-  (0, 3, 3, 4, 4). Open only if the oracle disagrees.
+  (0, 3, 3, 4, 4). The oracle records those ranges in
+  `h1_whole_half_open` and `h1_whole_partial_from`.
 - H2. Partial and closed ranges on `"a😀b"`: `..<i`, `...i` and `i..<j` and `i...i` where `i` is
   the index of the emoji (from `s.firstIndex(of: "😀")!`) and `j` the index after it. By D75:
   `..<i` is `{0, 1}`, `...i` is `{0, 3}`, `i..<j` is `{1, 2}`, `i...i` is `{1, 2}`.
+  The oracle confirms them in `h2_partial_up_to`, `h2_partial_through`, `h2_half_open_emoji`,
+  and `h2_closed_emoji`, and records `{1, 0}` in `h2_empty_at_emoji`.
 - H3. A closed range over a cluster of several scalars: `s` = `"xe\u{301}y"`, `i` the index of
   the second `Character`; `i...i` gives `{1, 2}` by D75 (the step is a `Character`), and
-  `i..<s.unicodeScalars.index(after: i)` gives `{1, 1}`.
+  `i..<s.unicodeScalars.index(after: i)` gives `{1, 1}`. The oracle confirms both in `h3_closed_cluster` and
+  `h3_upper_inside_cluster`.
 - H4. A `Substring` target (D76): `let s = "hello world"; let sub = s[s.index(s.startIndex,
   offsetBy: 6)...]`; `NSRange(sub.startIndex..<sub.endIndex, in: sub)` gives `{0, 5}` by D76,
-  and the same indexes with `in: s` give `{6, 5}`. The other answer that the probe tells apart:
-  `{6, 5}` in both.
+  and the same indexes with `in: s` give `{6, 5}`. The oracle confirms both in `h4_substring_target`.
 - H5. Indexes of views finer than a `Character` (allowed because `String.Index` is shared):
   on `"a😀b"`, the index `s.utf16.index(s.startIndex, offsetBy: 2)` (inside the pair) as the
   upper bound of `s.startIndex..<that`. The oracle preserves this UTF-16 boundary and records
