@@ -498,6 +498,14 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   moves no present range's location below 0. That an absent range (`NSNotFound`) is exempt is
   observed by `r5_adjust_to_zero` and `r5_adjust_minus`. One step short: `r5_adjust_to_zero`.
 
+- K1, `resultType` and `range` on the result `NSTextCheckingResult()` makes:
+  `NSInvalidArgumentException`, the message saying the selector "cannot be sent to an abstract
+  object of class NSTextCheckingResult". Precondition: the receiver is a concrete result, one
+  that matching or a factory made. `numberOfRanges` of the bare object answers 1
+  (`k1_no_argument_result_count`). One step short: `k1_no_argument_result` (construction alone),
+  `k1_no_argument_result_count`. Nearest other inputs: `r1_result_type_of_match` (`resultType`
+  of a matched result), `r4_factory_two_ranges` (`range` of a factory-made one).
+
 ## Added after the oracle run
 
 The answers to these are what their goldens record once the oracle has run them. A call here that
@@ -511,9 +519,8 @@ ends the process goes to "Ended the process" (R64); `k1_no_argument_regex` and
 - K1, an expression made with no argument: its options, a match count and a first match on
   `"abc"`, each in its own probe (`k1_no_argument_regex_options`, `k1_no_argument_regex_count`,
   `k1_no_argument_regex_first`).
-- K1, a result made with no argument: its type, range and number of ranges, each in its own probe
-  (`k1_no_argument_result_type`, `k1_no_argument_result_range`,
-  `k1_no_argument_result_count`).
+- K1, a result made with no argument: its number of ranges (`k1_no_argument_result_count`);
+  its type and range end the process (see "Ended the process").
 - M4, F1, `anchored` with `reportProgress` and `reportCompletion`: every block call for `a` on
   `"ba"` (`m4_anchored_reporting_gap`), `a*` on `"ba"` (`m4_anchored_reporting_empty_gap`) and
   `a*` on `"aaba"` (`m4_anchored_reporting_empty_after`).
