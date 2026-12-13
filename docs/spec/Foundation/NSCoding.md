@@ -2199,7 +2199,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json` at
-main `aadbfaccc`: each entry block is the same text, byte for byte. A request that
+main `7acd407ad`: each entry block is the same text, byte for byte. A request that
 writes the function as `NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)`
 entry: the listing has three parameters and no entry under the four-label name.
 The entries name `Foundation/TypeIndex` compile probes from main. Those probe
