@@ -418,10 +418,9 @@ statement about Apple's behavior.
   `PropertyListSerialization.data(fromPropertyList:format:options:)` of a dictionary of its own),
   a real archive with one value replaced (`$archiver`, `$version`, `$top`, or Y12(e)), and a real
   archive cut to half its length. The archive it alters is one it made in the same probe.
-- **Errors.** An error is recorded as the `domain` and `code` of `error as NSError`, never its
-  description or `localizedDescription`, except where an item asks for its text ("Error text"
-  under S10); where an item asks for the keys of `userInfo`, they are recorded sorted. Whether a call threw is recorded as a `Bool` under its own key, before anything
-  that depends on the result.
+- **Errors.** Probes record the `domain` and `code` of `error as NSError`. S10 and Y12(e)
+  also record error text. Where an item asks for the keys of `userInfo`, the probe sorts
+  them. A separate `Bool` records whether the call threw.
 - **Numbers.** `Int`, `Int32`, `Int64` and `UInt32` are recorded as integers, except values
   beyond 2^53 in magnitude (`Int64.max`, `Int64.min`), which are generally recorded as decimal
   text. X8 records the keyed coders' `NSNotFound` as an integer and checks equality separately.
@@ -996,27 +995,24 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   | `["a", 1]` | `s10_a_leaf_outside_list` | `s10_h_onecall_array_leaf` | Both elements |
   | `[Node, "s"]` | `s10_b_node_beside_string` | `s10_i_onecall_array_node` | 4864, `NS.objects` |
   | `[1: "v"]` | `s10_c_number_key` | `s10_j_onecall_dictionary_number_key` | Number key and string value |
-  | `[Node: "v"]` | `s10_d_node_key` | `s10_m_onecall_dictionary_node_key` | 4864, `NS.keys` (one-call result in its golden) |
-  | `["k": 1]` | `s10_e_leaf_value` | `s10_n_onecall_dictionary_number_value` | String key and number value (one-call result in its golden) |
+  | `[Node: "v"]` | `s10_d_node_key` | `s10_m_onecall_dictionary_node_key` | 4864, `NS.keys` |
+  | `["k": 1]` | `s10_e_leaf_value` | `s10_n_onecall_dictionary_number_value` | String key and number value |
   | `["k": Node]` | `s10_f_node_value` | `s10_k_onecall_dictionary_node_value` | 4864, `NS.objects` |
   | `["k": 1]`, number on key list | `s10_g_value_class_on_key_list` | `s10_l_onecall_dictionary_value_class_on_key_list` | String key and number value |
 
-  The successes have no error or throw. The number also survives when absent from both lists
-  inside the initializer, so its success on the key list alone cannot establish a union rule.
+  Both readers give the result shown in each row. The successes have no error or throw.
+  Both return the number even when it is absent from both lists (S10 e,n), so the last
+  row alone cannot establish whether the key list also admits values.
   In each refusal `Node.init(coder:)` runs zero times. Inside the holder the result is `nil`
   with `coder.error` set, and the outer read throws. The one-call refusals throw directly.
   All these errors have domain `NSCocoaErrorDomain` and code 4864.
 
-  **Error text.** S10 and Y12(e) record `userInfo[NSDebugDescriptionErrorKey]` and
-  `localizedDescription`, replacing the probe module and hexadecimal addresses by `<module>`
-  and `0x?`. The S10 refusals say “The data couldn’t be read because it isn’t in the correct
-  format.” The debug text identifies the unexpected node class under the key in the table,
-  then lists `NSString` and the outer collection class (`NSArray` or `NSDictionary`).
-  The probes remove every bracketed path (` [/...]`) from the debug text, so no simulator or
-  application path remains. `y12_e_*` do not record the debug text, only localized text, domain
-  and code, because it names a private selector. `y12_e_null_replaced` and `y12_e_root_integer`
-  record `edit_applied`, whether the edit reached the property list. The inner reads record both descriptions. For
-  the outer throw the holder probes record only the domain and code.
+  The inner reads and the one-call readers record the localized description “The data
+  couldn’t be read because it isn’t in the correct format.” Their debug descriptions
+  identify the unexpected node class under the key in the table and list `NSString` and
+  the outer collection class (`NSArray` or `NSDictionary`) as allowed. The probes replace
+  the module name and hexadecimal addresses with `<module>` and `0x?` and remove bracketed
+  paths. For the outer throw the holder probes record only the domain and code.
 
 ### F: failures, the policy, and the error
 
@@ -1217,8 +1213,8 @@ its own the name of each overridden method called and the type code it receives 
   (9223372036854775807) for `"probe.NoSuchClass"`. In `x8_version_coder_short` the probe's
   override supplies 3 and `NSNotFound` respectively. Its inherited `systemVersion` is 1000.
   Calling the inherited `version(forClassName:)` ended the process (see below).
-  The answer depends on the class: `x8_version_archiver_classes` and `x8_version_unarchiver_classes`
-  ask five known class names (`NSString`, `NSArray`, `NSNumber`, `NSDictionary`, `NSData`).
+  In `x8_version_archiver_classes` and `x8_version_unarchiver_classes`, both keyed coders
+  return 1 for `NSString` and 0 for each of `NSArray`, `NSNumber`, `NSDictionary` and `NSData`.
 
 ### G: what every class inherits from NSObject
 
@@ -1237,20 +1233,22 @@ The archive probes read the property list with `PropertyListSerialization` (see
 `Foundation/PropertyList`). The recording coders observe the `NSCoding` requirement
 `encode(with:)` ([Cg]) separately.
 
-- Y10. The fields of the archives of eight objects, each archived alone in a probe of its own:
+- Y10. Each probe archives one root object. The eight initial inputs are
   `NSString(string: "abc")`, `NSMutableString(string: "abc")`, `NSArray(array: [1, "a"])`,
   `NSDictionary(dictionary: ["k": 1])`, `NSValue(range: NSRange(location: 2, length: 3))`,
   `NSError(domain: "probe.e", code: 7, userInfo: ["k": "v"])`,
   `NSNotification(name: Notification.Name("probe.n"), object: nil, userInfo: ["k": 1])` and
   `NSMeasurement(doubleValue: 1.5, unit: UnitLength.meters)`. Each object is the root of
-  `archivedData(withRootObject:requiringSecureCoding:)` with secure coding off. The eight
+  `archivedData(withRootObject:requiringSecureCoding:)` with secure coding off. All ten
   binary archives have `$archiver` equal to `"NSKeyedArchiver"`, `$version` 100000, `$top`
   containing only a `root` reference, and `$objects` starting with `"$null"`. Each object
   dictionary below also has a `$class` reference. The class dictionaries name the class in
   `$classname` and list it followed by its ancestors through `NSObject` in `$classes`.
 
-  - `y10_archive_string` has just `["$null", "abc"]`. In `y10_archive_mutable_string` the
-    dictionary holds `NS.string` inline (`"abc"`), followed by the `NSMutableString` class
+  - `y10_archive_string` has just `["$null", "abc"]`. The non-ASCII string in
+    `y10_archive_string_nonascii` is also a leaf, with `["$null", "café ü"]` as the table.
+    In `y10_archive_mutable_string` the dictionary holds `NS.string` inline (`"abc"`),
+    followed by the `NSMutableString` class
     dictionary with `NSString` and `NSObject` as ancestors.
   - `y10_archive_array` has `NS.objects` with two references, leaves 1 and `"a"`, then the
     `NSArray` class dictionary. In `y10_archive_dictionary`, `NS.keys` and `NS.objects` each
@@ -1267,7 +1265,11 @@ The archive probes read the property list with `PropertyListSerialization` (see
     converter with `NS.coefficient` 1 and `NS.constant` 0, then the classes
     `NSUnitConverterLinear` (through `NSUnitConverter`), `NSUnitLength` (through `NSDimension`
     and `NSUnit`) and `NSMeasurement`.
-- Y10a. The calls each of the same eight objects makes from `encode(with:)` on a `RecordingCoder`.
+  - `y10_archive_measurement_mass` archives 7.5 grams in the same layout. The changes are
+    `NS.value` 7.5, `NS.specifier` 1536, the symbol `"g"`, `NS.coefficient` 0.001 and the
+    unit class `NSUnitMass` (through `NSDimension` and `NSUnit`). The constant remains 0.
+- Y10a. A `RecordingCoder` logs the calls from `encode(with:)` for the eight initial inputs
+  and the non-ASCII string.
   The subclass overrides `allowsKeyedCoding` to `true`, and also overrides `encode(_ object: Any?,
   forKey:)`, `encodeConditionalObject(_:forKey:)`, the keyed `encode` of `Bool`, `Int`, `Int32`,
   `Int64`, `Float` and `Double`, `encodeBytes(_:length:forKey:)`, `encode(_:)`,
@@ -1278,7 +1280,9 @@ The archive probes read the property list with `PropertyListSerialization` (see
   `y10a_calls_dictionary`, `y10a_calls_value_range`, `y10a_calls_error`,
   `y10a_calls_notification`, `y10a_calls_measurement`. No class ended the process on the
   recording coder. A string and a mutable string each make one call, `encodeBytes` under
-  `NS.bytes` with the three bytes `[97, 98, 99]`. The other logs give these calls in order.
+  `NS.bytes` with the three bytes `[97, 98, 99]`. In `y10a_calls_string_nonascii`, `"café ü"`
+  makes one call under the same key with its eight UTF-8 bytes
+  `[99, 97, 102, 195, 169, 32, 195, 188]`. The other logs give these calls in order.
   Object calls use `encode(_:forKey:)`.
 
   | Receiver | First call | Second call | Third call |
@@ -1290,7 +1294,7 @@ The archive probes read the property list with `PropertyListSerialization` (see
   | Notification | `NS.name` NSString | `NS.object` nil | `NS.userinfo` NSDictionary |
   | Measurement | `NS.value` Double 1.5 | `NS.unit` other | — |
 
-  The call log and archive fields differ for strings and collections. Both strings send
+  The call log and archive fields differ for strings and collections. The strings send
   `NS.bytes`, while Y10 shows a leaf and an inline `NS.string`. The collections send
   each key and value separately under indexed names. In Y10 the array has one
   `NS.objects` array and the dictionary has parallel `NS.keys` and `NS.objects` arrays.
@@ -1304,7 +1308,7 @@ The archive probes read the property list with `PropertyListSerialization` (see
   It stays 2000 after `decodeObject(of: NSString.self, forKey: NSKeyedArchiveRootObjectKey)`
   returns `"s"`. With a longer string archived without requiring secure coding,
   `y11_other_string` also reads 2000 before decoding. See X8 for class versions.
-- Y12. The following readers start with `init(forReadingFrom:)` and secure coding on.
+- Y12. The readers in (a) through (d) start with `init(forReadingFrom:)` and secure coding on.
 
   - (a) `y12_a_unlisted_node` reads an application object with `decodeObject(forKey:)`,
     without an allowed list. It returns `nil` with error 4864 and zero initializations.
@@ -1326,15 +1330,15 @@ The archive probes read the property list with `PropertyListSerialization` (see
     throwing. The initializer ran only once across both calls. The probe records the
     errors caught by the caller and leaves the unarchiver's `error` property unobserved.
   - (e) The probes edit a binary archive of `"abc"`, serialize again and call
-    `unarchivedObject(ofClass: NSString.self, from:)`. Error text is recorded as in S10.
-    - `y12_e_objects_replaced` puts `"x"` in place of `$objects`. It throws
-      `NSCocoaErrorDomain` 4864 with the same localized description as S10. The debug
-      description reports corrupt data, missing archive components or an oversized object.
-    - `y12_e_null_replaced` attempts to put `"y"` at index 0 of `$objects`. It returns
-      `"abc"` without throwing. The conditional edit is unverified (see "Not probed").
-    - `y12_e_root_integer` attempts to substitute 99 for the root reference in `$top`.
-      This edit also depends on a mutable container cast. The read throws
-      `NSCocoaErrorDomain` 4865, debug text `requested key: 'root'`, localized description
+    `unarchivedObject(ofClass: NSString.self, from:)`. Both conditional edits below
+    report `edit_applied` true after reading back the changed entry before serialization.
+    The error records include the domain, code and localized description.
+    - `y12_e_objects_replaced` puts `"x"` in place of `$objects`. The read throws
+      `NSCocoaErrorDomain` 4864 with the same localized description as S10.
+    - `y12_e_null_replaced` sets `$objects[0]` to `"y"`. The read returns `"abc"` without
+      throwing.
+    - `y12_e_root_integer` replaces the root reference in `$top` with the integer 99.
+      The read throws `NSCocoaErrorDomain` 4865 with the localized description
       “The data couldn’t be read because it is missing.”
 - Y13. In `y13_class_names`, `NSStringFromClass(_:)` ([Names]) gives `"NSObject"` for
   `NSObject`. The top-level Swift class has the module of `String(reflecting:)`, a dot and
@@ -1531,7 +1535,8 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
   class run (`s1_probe_class_in_init`, `s2_classes_probe_class`, `f7_top_level_probe_class`).
 - D10, S10. The collection readers taking class lists return the unexpected number in
   `s10_a_leaf_outside_list`, `s10_c_number_key`, `s10_e_leaf_value`,
-  `s10_h_onecall_array_leaf` and `s10_j_onecall_dictionary_number_key` without error.
+  `s10_h_onecall_array_leaf`, `s10_j_onecall_dictionary_number_key` and
+  `s10_n_onecall_dictionary_number_value` without error.
   The single-class results in S9 and R13 do not predict these results.
 - D14, P10: a caller's key starting with `$` is mangled in the archive (`"$x"` is stored as
   `"$$x"`, `"$"` as `"$$"`, `"$version"` as `"$$version"`, `p10_dollar_keys_top`), but reading it
@@ -1583,16 +1588,12 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y9. A coder passed as a `CVarArg` (formatting with `%@`): the area that takes the format
   members.
 
-- S10. For `unarchivedDictionary(keysOfClasses:objectsOfClasses:from:)`, try `[Node: "v"]`
-  and `["k": 1]` with only `NSString` in each list. Record the values, throw, error text
-  and node initialization count as in S10(d,e). R13 uses a different overload.
-  To test whether the key list also admits a custom value, repeat S10(f,k) with
+- S10. To test whether the key list also admits a custom value, repeat S10(f,k) with
   `["k": Node]` and add `Node.self` only to the key list. S10(g,l) use a number,
-  which already survives the initializer read in S10(e).
+  which already survives both reads in S10(e,n).
 - Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
   reversed. Record identity, the error after each read and both initialization counts
   to isolate the effect of changing the class mapping.
-- Y12(e). The probes now record `edit_applied`; read it in the goldens before relying on the decoded result.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
   `objCType`, value and error on reading with the Y15 class list. For each Y15 subclass,
