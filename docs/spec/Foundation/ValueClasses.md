@@ -1170,6 +1170,20 @@ With the default zone set to `Asia/Tokyo` (see "Means of observation").
   [NSIndexSet R6](NSIndexSet.md#archive-fields-and-malformed-records-observed)
   records an `NSMutableData` dictionary with the bytes at `NS.data` in
   both two-range archives.
+- R2. The recording coder sees a different key from the one in the R6
+  archive. In `r2_coder_encode_keyed_bytes` and `r2_coder_encode_keyed_mutable`
+  it receives one `encodeBytes(_:length:forKey:)` with `NS.bytes`, length 3
+  and bytes [7, 0, 255]. In `r2_coder_encode_keyed_empty` it receives the
+  same call with length 0. The corresponding `r2_coder_encode_unkeyed_bytes`,
+  `r2_coder_encode_unkeyed_mutable` and `r2_coder_encode_unkeyed_empty` each
+  record one `encode(_: Data)` with the original bytes.
+- R2. The unkeyed initializer requests `decodeData()` once. In
+  `r2_coder_decode_unkeyed_bytes` and `r2_coder_decode_unkeyed_empty`,
+  `NSData(coder:)` returns a nonmutable object holding [7, 0, 255] and []
+  respectively. In `r2_coder_decode_unkeyed_mutable`, `NSMutableData(coder:)`
+  returns mutable data holding [7, 0, 255]. In `r2_coder_decode_unkeyed_nil`,
+  a nil response gives a nil result. All four logs show no failure call
+  and no coder error. The keyed decoder trials [ended the process](#ended-the-process).
 
 All three report true in `r1_supports_secure_coding`. Both `r2_nsdata_5` and
 `r2_nsdata_0` return nonnil objects with the original bytes. In `r2_nsmutabledata`
@@ -1252,9 +1266,10 @@ above. Conformances are with the member that shows them.
 
 Each case is left unobserved on purpose; the inputs that would settle it are named.
 
-- R2 (public `r2_coder_*`) records what NSData and NSMutableData send to a recording coder with
-  and without keys (encode `[7, 0, 255]` and empty), the decode requests and result for the
-  same payloads, a missing `NS.data` key and a nil `decodeData()`, with the error state.
+- R2. The keyed recording decoder trials yielded no request logs. To distinguish
+  the `NS.bytes` call from the `NS.data` archive field, observe a successful
+  `NSKeyedUnarchiver` decode of [7, 0, 255] with the byte requests logged.
+  Nashi currently uses `NS.data` for both keyed encoding and decoding.
 - N1. The exceptions the pages document: a range not inside the bytes in `getBytes(_:range:)`,
   `subdata(with:)` and the search range of `range(of:options:in:)` (D10, D12, D13); a range
   whose location lies beyond the length in `replaceBytes(in:withBytes:)` and
@@ -1336,11 +1351,18 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
 
 ## Ended the process
 
-Each case below ended the oracle host's process on the area's first run (`nashi-probe-author.md`
+The original C8, M3 and F5 cases ended the oracle host's process on the area's first run (`nashi-probe-author.md`
 R64, `nashi-spec-author.md` R66). The precondition is stated as a property of the receiver and the
 inputs, and the probes named bound the case. The other calls marked "May end the process" (C2, G3,
 G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 
+- R2. In the later recording coder run, `r2_coder_decode_keyed_bytes`,
+  `r2_coder_decode_keyed_empty`, `r2_coder_decode_keyed_missing` and
+  `r2_coder_decode_keyed_mutable` ended the process and were discarded
+  without goldens (`4f46dbbf6`). The custom coder offered [7, 0, 255],
+  empty data or no value to `NSData(coder:)`, and [7, 0, 255] to
+  `NSMutableData(coder:)`. No request or failing precondition is isolated.
+  The secure round trip in `r2_nsmutabledata` succeeds.
 - C8. `NSMutableData(capacity: -1)`, the class itself (probe `c8_capacity_negative`, removed).
   Precondition: the capacity is not negative; the parameter is an `Int`, no page gives a
   meaning to a negative one, and the class takes it as an unsigned count far above the size
@@ -1371,8 +1393,8 @@ G6, G11, M4, M5, M6, T2, T6, T9, S5, B6) did not end it and have goldens.
 What the probe files of the area hold; nothing here is a statement about Apple's behavior.
 
 - Public probes are in `conformance/probes/Foundation/ValueClasses/`: 183 compile probes
-  (170 named by this area's entries and 13 for shared declarations) and 596 other probes
-  (779 in all). The oracle's first
+  (170 named by this area's entries and 13 for shared declarations) and 606 other probes
+  (789 in all). The oracle's first
   run refused 17 compile probes and 11 probes that called the refused spellings, and ended its
   process on three calls; those 31 probes were removed ("What the oracle's build refused",
   "Ended the process"). After that run the area gained the lengths 25 to 31 of G12, thirteen
@@ -1393,14 +1415,15 @@ What the probe files of the area hold; nothing here is a statement about Apple's
   `isEqual(to:)` takes `Data`. With the cast `as Data` written, the oracle's eighth run answered
   it, and it passes on Linux against the toolchain's Foundation. The subsequent oracle run
   answered `compile_func_NSTemporaryDirectory`, and a later run answered both K12 probes
-  of the path and directory URL (formerly N22). Each non-compile probe's name begins with the
+  of the path and directory URL (formerly N22). The later R2 run added six recording
+  encoder and four unkeyed decoder goldens. Each non-compile probe's name begins with the
   item it observes in lower case (`g8_`, `s3_`), and each case an item lists has its own probe;
   every item of "Unspecified" has at least one public probe whose inputs make the answers it
   leaves open differ (`nashi-probe-author.md` R59), except E8 and S9, whose members do not
-  build, and the inputs that ended the process (C8 with -1, M3 with -1, F5 with both options), which that
+  build, and the inputs that ended the process (C8 with -1, M3 with -1, F5 with both options, and R2), which that
   section answers: K (20, beside the compile probes, which hold K1 to K6, K12 and the
   declarations of K8), C (31), G (85), Q (21), H (25), M (43), E (53), F (69), O (32), T (84), S (72),
-  B (51), R (5) and X (5). The 22 raw values of O1 are each in a public probe of their
+  B (51), R (15) and X (5). The 22 raw values of O1 are each in a public probe of their
   own (R68), as are the four old option names of O2, so that a name that does not build fails
   nothing else; `completeFileProtectionWhenUserInactive` is kept apart from the other four
   constants of O3 for the same reason. Every call marked "May end the process" is alone in a

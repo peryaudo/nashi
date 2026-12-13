@@ -611,7 +611,8 @@ Objective-C type and value. The keyed decoder logs requests and calls to
 `failWithError(_:)`. It answers missing integer and object keys with 0 and nil.
 
 - R1–R4. Which fields does each class write for zero, one and two ranges?
-- R5. Which calls does an unkeyed coder receive for those sets?
+- R5. Which calls does an unkeyed coder receive for those sets and for fields
+  wider than 32 bits? What happens when it reports an error during decoding?
 - R6. What does `PropertyListSerialization` read from each secure archive?
 - R7. Which fields does each initializer request and what set does it return?
 - R8. How does decoding handle adjacency, overlap, reversed order, negative
@@ -619,7 +620,8 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   `Int.max`? See also [Ended the process](#ended-the-process).
 - R9. Does an existing coder error change the result of a complete decode?
 - R10–R11. Does a mutable set survive secure archiving, decoding and a subsequent
-  addition, including when built with a negative location?
+  addition, including when built with a negative location? How does an existing
+  low or high index affect insertion of a range starting below zero?
 
 ## Boundaries and interactions of each symbol
 
@@ -666,15 +668,21 @@ Objective-C type and value. The keyed decoder logs requests and calls to
   -1), check the ranges before archiving, then decode and call `add(2)`.
   To check the packed form, record the keyed encoding of a set enumerating
   (-3, 1) and (128, 1). Nashi packs locations by bit pattern.
-- R5 (public `r5_unkeyed_decode_*`, `r5_unkeyed_wide_*`) records the unkeyed decode through a
-  sequential recording coder (requests, set, error after the first and third value) and the
-  unkeyed encoding of an index and of a length of 2^32 or more. A decoder with a count and a
-  location but no length remains unobserved.
-- R8 (public `r8_negative_length_*`) records a negative length in integer and packed form at
-  (5, -1), (0, -1), (66, -1) and (12, -4); the holdout twins use other inputs. For a
-  nonnegative length, decoding keeps the stored location, including negative values.
-- R10 (public `r10_negative_add_to_low`, `r10_negative_add_to_high`) adds (-6, 9) to {8} and to
-  {70}, beside the insertion into an empty set. The initializer is separate (C3).
+- R5. The two [unkeyed error probes](#archive-fields-and-malformed-records-observed)
+  supply every field. To distinguish a missing field from an error accompanying
+  a value, supply only [1, 40] and report an error without writing a length.
+  The target rejects the incomplete record.
+- R8. Only `r8_negative_length_data` exercises a packed negative length.
+  Try two ranges with (12, -4), (66, -1) or (0, -1) first and (128, 1)
+  second, each record separately. The three count-one data cases below never
+  read their bytes. For the integer form, try (65, -1) and (1, -1) to check
+  ends at 64 and 0. A negative location with a positive length, e.g. (-3, 5)
+  as integer fields, would test whether decoding preserves the location as
+  Nashi does.
+- R10. To locate the change between the two observed nonempty sets, add
+  (-6, 9) to {63} and {64} separately. Record first and last indexes and
+  membership of -6, 0 and the original index as well as count and ranges.
+  The empty enumeration for {70} alone cannot establish membership.
 - R11 adds an existing index. To observe a change after the same round trip
   with nonnegative inputs, add 5 to the decoded (2, 3), (10, 1) and enumerate
   the ranges again. R10 already shows insertion of a separate range.
@@ -738,9 +746,8 @@ mutable collections of the earlier areas; the entry `NSMutableIndexSet:Sendable`
 
 ## Ended the process
 
-Each case below produced no golden on the area's first run, which is how the run showed that the
-oracle host's process ended (`nashi-probe-author.md` R64). The probe was removed; the nearest other
-inputs and the call one step short are public probes with goldens.
+The oracle process ended without a golden in the cases below. The probes
+were removed. Each entry names the observations that bound the failure.
 
 - C2. `NSIndexSet(index: NSNotFound)` (probe `c2_index_notfound`, removed). Precondition: the
   index is less than `NSNotFound`. Bounded by `c2_index_values` (0, 5, `NSNotFound - 1`).
@@ -761,6 +768,13 @@ inputs and the call one step short are public probes with goldens.
   a check on the sum. The precondition for `NSIndexSet(coder:)` is that each
   decoded range ends at or below `NSNotFound`. The packed record in
   `r8_at_limit_data` reaches that limit exactly and decodes successfully.
+- R8. The later run also ended for `r8_negative_length_end_below_zero_single`
+  (integer fields (0, -1), discarded in `4f46dbbf6`). The inferred precondition
+  for integer fields with a nonnegative location and negative length is
+  that the range end be nonnegative.
+  `r8_negative_length_single` and `r8_negative_length_below_minus_one_single`
+  have ends 4 and 8 and both return sets. An end of zero remains unobserved.
+  The count-one data case does not test this precondition.
 
 ## Not stable
 
@@ -774,7 +788,7 @@ members). `s6_concurrent_calls` and `s6_concurrent_index_is_50` have goldens.
 
 Public probes are in `conformance/probes/Foundation/NSIndexSet/`: 72 compile probes (one per
 entry that names a `compileProbe`: `compile_<Type>_<member>`, conformances as
-`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 246 probes
+`compile_<Type>_conforms_<protocol>`, and `compile_typealias_NSRangePointer`) and 259 probes
 of behavior. A behavior probe takes its name from the letter and number of the item
 (`c2_`, `q3_`, `s5_`, `g4_`, `m2_`, `h1_`,
 `b7_` and so on, with K for what the compiler decides) and the case. The calls the items mark
@@ -789,7 +803,7 @@ named under "What the oracle's build refused" and "Ended the process".
 Holdout probes exist; each observes a behavior that a public probe above also observes with
 other inputs. Nothing else of them is stated here.
 
-The 35 public coding probes have goldens, including the corrected two-range
+All 48 public coding probes have goldens, including the corrected two-range
 `r8_negative_length_data` and the boundary case `r8_at_limit_data`.
 
 ## What the goldens answered
@@ -975,16 +989,31 @@ QUARANTINED; the 27 are the same, and the new probe passes on Linux.
 
 ## On the target
 
-After the landing repair, `make conform FILTER=Foundation/NSIndexSet` reported
-318/318 public probes PASS on the Nashi target, including all 35 coding probes.
+With 13 more public coding probes, `make conform FILTER=Foundation/NSIndexSet`
+reported **327/331 PASS (4 FAIL)** on the Nashi target. The four failures
+are listed for `Foundation/NSIndexSetCoding` in [Known gaps](../../known-gaps.md).
+
+- R5. `r5_unkeyed_decode_error_after_count` and `r5_unkeyed_decode_error_mid`
+  lack the count and ranges on the target. Its unkeyed reader stops when
+  `coder.error` becomes non-nil even when the coder supplied the field.
+- R8. `r8_negative_length_end_above_64_single` lacks the mutability, count
+  and ranges on the target. The decoder rejects a negative length when the
+  end exceeds 64. The simulator returns a set with a negative count.
+- R10. `r10_negative_add_to_high` enumerates two ranges on the target.
+  The simulator enumerates none. Both report count 10.
+
+### First landing repair
+
+Before those additions, `make conform FILTER=Foundation/NSIndexSet` reported
+318/318 public probes PASS on the Nashi target, including the first 35 coding probes.
 
 The landing repair uses the simulator records [R1–R11](#archive-fields-and-malformed-records-observed).
 The keyed encoder omits data for zero ranges and supplies mutable data
 for multiple ranges. The decoder checks for the data key before requesting
 `NSData`, which allows secure decoding of its mutable subclass. The
 recording coder can override `failWithError(_:)`. The decoder checks each
-range end before adding its length to the total (R8). The unkeyed format
-and the handling of negative inputs beyond the observations are under
+range end before adding its length to the total (R8). Incomplete unkeyed
+records and further negative inputs are under
 [Not probed](#not-probed).
 
 ### Coding baseline before the landing repair
@@ -1047,7 +1076,8 @@ and 1 QUARANTINED.
 
 ### Archive fields and malformed records (observed)
 
-R1–R7 use the suffixes `empty`, `single` and `two`, each followed by
+The six cases in each of the R1, R5 encoding, R6 and R7 groups use the
+suffixes `empty`, `single` and `two`, each followed by
 `_immutable` or `_mutable`. The ranges are (location, length). Both classes
 give the same encoder logs for each input.
 
@@ -1059,14 +1089,29 @@ give the same encoder logs for each input.
 
 The keyed calls use `encode(_:forKey:)`. The bytes agree with the low-group-first
 packing in [CL]. Each unkeyed value is a separate `encodeValue(ofObjCType:at:)`
-call with type `I`.
+call with type `I`. For a mutable set with (2^32 + 5, 1),
+`r5_unkeyed_wide_index` records 1, 5, 1. For (1, 2^32 + 3),
+`r5_unkeyed_wide_length` records 1, 1, 3. Both logs show only the low
+32 bits of the wide field.
+
+**R5 decoding.** Each request logged by the unkeyed decoder is
+`decodeValue(ofObjCType:at:)` with type `I`. All four initializers return
+a set and none calls `failWithError(_:)`.
+
+| Public probe | Values supplied | Requests | Count and enumerated ranges | Coder error |
+|---|---|---:|---|---|
+| `r5_unkeyed_decode_single` | 1, 40, 3 | 3 | 3, (40, 3) | nil |
+| `r5_unkeyed_decode_two` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | nil |
+| `r5_unkeyed_decode_error_after_count` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | Set after value 1, still set at return |
+| `r5_unkeyed_decode_error_mid` | 2, 2, 7, 128, 129 | 5 | 136, (2, 7), (128, 129) | Set after value 3, still set at return |
 
 **R6.** In `r6_archive_*`, all six secure archives are readable. Each set
 dictionary has `$class` and the integer fields above. The empty and single
 archives have three entries in `$objects`. The two-range archives have five.
 Their set dictionary also has `NSRangeData` classified as `other`. A second
 dictionary has `$class` and `NS.data` containing `020780018101`. No archive has
-a standalone `Data` element. The recorded `$classname` followed by `$classes` is
+a standalone `Data` element. See [ValueClasses R2](ValueClasses.md#r-archiving)
+for the `NS.bytes` key seen by a custom data encoder. The recorded `$classname` followed by `$classes` is
 
 - `NSIndexSet` followed by [`NSIndexSet`, `NSObject`] for immutable sets.
 - `NSMutableIndexSet` followed by [`NSMutableIndexSet`, `NSIndexSet`, `NSObject`] for mutable sets.
@@ -1084,9 +1129,10 @@ ranges above. Only `NSMutableIndexSet(coder:)` gives true for
 | Two | `containsValue(forKey:)`, then `decodeObject(forKey:)` for `NSRangeData` | 136 |
 
 **R8.** Each record below returns a non-nil, nonmutable set with nil coder
-error and no failure call. The single record uses the R7 single requests.
-All others use the two-range requests. The first three results show the
-sorted union, in contrast to the input order and separate ranges in [CL].
+error and no failure call. The `_single` records in the table use the R7
+single requests. All others in the table use the two-range requests.
+The first three results show the sorted union. [CL] keeps the input order
+and separate ranges.
 
 | Public probe | Supplied ranges | Count | Enumerated ranges |
 |---|---|---:|---|
@@ -1094,10 +1140,21 @@ sorted union, in contrast to the input order and separate ranges in [CL].
 | `r8_overlap` | (0, 4), (3, 3) | 6 | (0, 6) |
 | `r8_unordered` | (4, 2), (0, 2) | 4 | (0, 2), (4, 2) |
 | `r8_negative_length_single` | (5, -1) | 59 | (5, 59) |
+| `r8_negative_length_below_minus_one_single` | (12, -4) | 52 | (12, 52) |
+| `r8_negative_length_end_above_64_single` | (66, -1) | -1 | (66, -1) |
 | `r8_negative_length_data` | (5, -1), (40, 3) | 59 | (5, 59) |
 | `r8_at_limit_data` | (2, 1), (`Int.max - 1`, 1) | 2 | (2, 1), (`Int.max - 1`, 1) |
 
-The past-limit and overflowing-total cases are under [Ended the process](#ended-the-process).
+Three more records supply `NSRangeCount` 1 and only `NSRangeData` alongside it.
+The bytes represent (12, -4) in `r8_negative_length_below_minus_one_data`,
+(66, -1) in `r8_negative_length_end_above_64_data` and (0, -1) in
+`r8_negative_length_end_below_zero_data`. Each log shows the R7 single
+requests. The coder returns zero for both missing integer fields. All three
+produce a nonmutable set of count zero with no ranges, failure call or error.
+None requests `NSRangeData`.
+
+See [Ended the process](#ended-the-process) for the integer record (0, -1),
+the past-limit cases and the record whose lengths also overflow in total.
 
 **R9.** Both `r9_error_override` and `r9_error_failwith` record the R7
 two-range requests and an immutable result of count 136 enumerating (2, 7),
@@ -1111,5 +1168,9 @@ empty and [`R9 1`] respectively, the latter from the call before decoding.
   archiving, count is 4 and the ranges are (61, 3), (`Int.max - 1`, 1).
   `r10_negative_roundtrip_add` records the same result after decoding.
   `add(2)` gives count 5 and (2, 1), (61, 3), (`Int.max - 1`, 1).
+- Two R10 probes check insertion before any archiving. Adding (-6, 9) to
+  {8} gives count 7 and (8, 1), (58, 6) in `r10_negative_add_to_low`.
+  Adding the same range to {70} gives count 10 but no calls to the range
+  enumeration block in `r10_negative_add_to_high`.
 - `r11_roundtrip_add` decodes (2, 3), (10, 1) with count 4. Index 4 is
   already present, so `add(4)` leaves both the count and ranges unchanged.
