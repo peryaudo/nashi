@@ -758,7 +758,11 @@ Creation-date readback without read permission
   documented enumeration of package types turned up neither. Asking `UTType` in place of
   `isPackage` would still answer one caller-given extension at a time, and the target has no
   registry behind it. The system's own declaration files are no source (§2.1.2, §2.1.9): no
-  probe reads them.
+  probe reads them. The open-source swift-corelibs-foundation answers `isPackageKey` without
+  any list: it takes every directory with a non-empty path extension for a package
+  (https://github.com/swiftlang/swift-corelibs-foundation/blob/swift-6.4.3-RELEASE/Sources/Foundation/NSURL.swift,
+  read 2026-12-13). The simulator does not follow that rule (the U27 probes record `false`
+  for `framework`, among others), so it is not a source for this classification either.
 - AppleDouble filtering of device nodes in URL enumeration. Making a device node with
   `mknod` needs superuser privilege
   (https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/mknod.2.html), which the sandboxed oracle process does not have, so no
