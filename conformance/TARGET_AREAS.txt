@@ -33,3 +33,4 @@ Foundation/NSIndexSet
 Foundation/URLComponents
 Foundation/NSAttributedString
 Foundation/NSURL
+Foundation/ValueClasses
