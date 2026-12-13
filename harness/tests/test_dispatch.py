@@ -1523,6 +1523,120 @@ exit 3
         self.assertEqual((failure["exit"], failure["error"]), (2, "bad tag"))
 
 
+class DispatchScopeTest(Scratch):
+    def setUp(self):
+        super().setUp()
+        self.bin = Path(self.root, ".git/bin")
+        self.bin.mkdir()
+        self.runner = self.bin / "systemd-run"
+
+    def launch(self, search):
+        env = dict(scratch_env(), PATH=search, NASHI_DISPATCH_TICK_S="0.2", TEST_SCOPE="console")
+        ran = subprocess.run(["tools/dispatch", "start"], cwd=self.root, env=env, input="",
+                             capture_output=True, text=True, timeout=15)
+        self.addCleanup(self.stop_detached)
+        self.assertEqual(ran.returncode, 0, ran.stderr)
+        pid = self.wait_for(lambda e: e["event"] == "dispatcher-started", seconds=5)["pid"]
+        self.assertEqual(ran.stdout, f"dispatch: started (pid {pid})\n")
+        self.assertEqual(os.getsid(pid), pid)
+        return pid, ran.stderr
+
+    def stop_detached(self):
+        stopped = self.dispatch("stop")
+        self.assertEqual(stopped.returncode, 0, stopped.stderr)
+        self.assertFalse(Path(self.root, "harness/state/dispatch/pid").exists())
+
+    def test_loop_and_item_run_in_a_fresh_user_scope_in_the_build_slice(self):
+        write(self.runner, """#!/usr/bin/env python3
+import json, os, sys
+with open(".git/scope", "a") as f:
+    print(json.dumps([os.getpid(), sys.argv[1:]]), file=f)
+os.environ["TEST_SCOPE"] = "dispatcher"
+cmd = sys.argv[sys.argv.index("--") + 1:]
+os.execv(cmd[0], cmd)
+""", 0o755)
+        write(Path(self.root, "harness/run-flow"), """#!/bin/sh
+echo "$PPID $TEST_SCOPE" > .git/item-scope
+echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.json"
+""", 0o755)
+        git(self.root, "commit", "-q", "-m", "record the flow's parent and scope", "--", "harness/run-flow")
+        pid, note = self.launch(str(self.bin) + os.pathsep + os.environ["PATH"])
+        self.assertEqual(note, "")
+        with patch.dict(os.environ, PATH=str(self.bin) + os.pathsep + os.environ["PATH"]):
+            again = self.dispatch("start")
+        self.assertEqual((again.returncode, again.stdout, again.stderr), (0, f"dispatch: already running (pid {pid})\n", ""))
+        scope = Path(self.root, ".git/scope")
+        self.assertTrue(scope.exists(), "start bypassed systemd-run")
+        self.assertEqual(json.loads(scope.read_text()), [
+            pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "--",
+                  shutil.which("python3"), os.path.join(self.root, "tools/dispatch"), "run"]])
+        ended = self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
+        self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
+        self.assertEqual(Path(self.root, ".git/item-scope").read_text(), f"{pid} dispatcher\n")
+
+    def test_no_systemd_run_starts_directly_with_a_note(self):
+        for name in ("python3", "git"):
+            (self.bin / name).symlink_to(shutil.which(name))
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        pid, note = self.launch(str(self.bin))
+        self.assertRegex(note, r"^dispatch: systemd-run .*starting in the caller's cgroup\n$")
+        self.assertEqual(Path(f"/proc/{pid}/cgroup").read_bytes(), Path("/proc/self/cgroup").read_bytes())
+
+    def test_scope_refused_starts_directly_with_a_note(self):
+        write(self.runner, "#!/bin/sh\necho 'no user bus' >&2\nexit 17\n", 0o755)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        pid, note = self.launch(str(self.bin) + os.pathsep + os.environ["PATH"])
+        self.assertEqual(note, "dispatch: systemd-run exited 17, starting in the caller's cgroup\n")
+        self.assertEqual(Path(self.root, "harness/state/dispatch/daemon.log").read_text(), "no user bus\n")
+        self.assertEqual(Path(f"/proc/{pid}/cgroup").read_bytes(), Path("/proc/self/cgroup").read_bytes())
+
+    def test_delayed_scope_launcher_is_killed_and_reaped_before_fallback(self):
+        dispatch = self.load_script("tools/dispatch")
+        with patch.object(dispatch.subprocess, "Popen") as spawn, patch.object(time, "monotonic", side_effect=[0, 6]):
+            child = spawn.return_value
+            child.poll.return_value = None
+            child.wait.return_value = -signal.SIGKILL
+            with self.assertRaisesRegex(RuntimeError, "^timed out before the loop wrote its pid"):
+                dispatch.launch_loop(["systemd-run"], io.StringIO())
+            child.kill.assert_called_once_with()
+            child.wait.assert_called_once_with()
+
+    def test_status_reads_the_cgroup_of_the_loop_pid(self):
+        dispatch = self.load_script("tools/dispatch")
+        pid = 123
+        group = "/user.slice/nashi.slice/run-123.scope"
+
+        def read(file, *args, **kwargs):
+            if file == f"/proc/{pid}/cgroup":
+                return io.StringIO(f"0::{group}\n")
+            return open(file, *args, **kwargs)
+
+        with patch.object(dispatch, "daemon_pid", return_value=pid), patch.object(dispatch, "open", read, create=True):
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(dispatch.status(False), 0)
+            self.assertIn("cgroup: " + group, output.getvalue().splitlines())
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertEqual(dispatch.status(True), 0)
+            self.assertEqual(json.loads(output.getvalue())["dispatcher"], {"pid": pid, "paused": False, "cgroup": group})
+
+    def test_legacy_cgroup_prefers_systemd_then_memory(self):
+        dispatch = self.load_script("tools/dispatch")
+        memory = "5:memory:/limited\n"
+        for data, group in ((memory, "/limited"), (memory + "1:name=systemd:/user.slice/a.scope\n", "/user.slice/a.scope")):
+            with self.subTest(data=data), patch.object(dispatch, "open", return_value=io.StringIO(data), create=True):
+                self.assertEqual(dispatch.loop_cgroup(123), group)
+
+    def test_unusable_cgroup_fails_with_the_pid_path(self):
+        dispatch = self.load_script("tools/dispatch")
+        for data in ("", "invalid", "0::relative", "1::/bad", "0::/one\n0::/two\n", "1:memory:/a\n2:memory:/b\n"):
+            with self.subTest(data=data), patch.object(dispatch, "open", return_value=io.StringIO(data), create=True):
+                with self.assertRaisesRegex(SystemExit, "^dispatch: cannot read /proc/123/cgroup: "):
+                    dispatch.loop_cgroup(123)
+        with patch.object(dispatch, "open", side_effect=FileNotFoundError("gone"), create=True):
+            with self.assertRaisesRegex(SystemExit, "^dispatch: cannot read /proc/123/cgroup: gone$"):
+                dispatch.loop_cgroup(123)
+
+
 class DispatchTest(Scratch):
     def test_failed_park_leaves_the_conflict_result_pending(self):
         dispatcher = self.load_script("tools/dispatch")

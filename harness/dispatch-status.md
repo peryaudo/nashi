@@ -5,7 +5,9 @@ exit means there is no usable snapshot. `tools/profiler` reads this snapshot
 without consulting the queue, processes or load itself.
 
 - `dispatcher` has a positive integer `pid` or null when stopped, and a
-  boolean `paused` independent of the pid.
+  boolean `paused` independent of the pid. While running it also has a
+  `cgroup` string giving the loop's path from `/proc/<pid>/cgroup` (unified
+  hierarchy, then the systemd or memory controller on v1).
 - `load` is the object from `tools/load`. It reports `cpu_busy` as a
   percentage, `mem_available_gib` in GiB, the integer count `items` and
   the boolean decision `room`. An empty object means load was unavailable.
@@ -21,5 +23,5 @@ without consulting the queue, processes or load itself.
   `planner_inbox` is the integer count of pending entries.
 - `events` contains up to ten recent event records.
 
-The profiler omits events and log lines and sends only the count of stuck
+The profiler omits the cgroup, events and log lines and sends only the count of stuck
 items. Its timestamps record when each attempt finished.

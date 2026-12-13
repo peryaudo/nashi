@@ -270,6 +270,10 @@ const setTimeout=next=>{console.log(JSON.stringify(section.innerHTML));if(++poll
         self.assertEqual(html.count("ended, not yet recorded"), 1)
         self.assertNotIn("<script>", html)
 
+    def test_loop_cgroup_stays_out_of_the_page_snapshot(self):
+        answer = dict(self.answer, dispatcher=dict(self.answer["dispatcher"], cgroup="/user.slice/nashi.slice/run-1.scope"))
+        self.assertEqual(load().parse_dispatch_status(json.dumps(answer))["dispatcher"], self.answer["dispatcher"])
+
     def test_stopped_dispatcher_still_shows_its_queue(self):
         answer = dict(self.answer, dispatcher={"pid": None, "paused": False}, runs=[], load={})
         self.start_with(f"print({json.dumps(answer)!r})")

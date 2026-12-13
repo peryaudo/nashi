@@ -4,11 +4,11 @@
 they end (PROMPT.md §4.6). All it knows is in git, BACKLOG.md and harness/state/, read anew on
 every tick, so it can be stopped and started at any time.
 
-  tools/dispatch start            start it detached, unless one is running (./dev does this)
+  tools/dispatch start            start detached in its own user scope when possible (./dev does this)
   tools/dispatch run              the loop itself, in the foreground
   tools/dispatch stop             stop the loop; items that are running go on and are recorded by
                                   the next loop that is started
-  tools/dispatch status [--json]  the loop, what runs, what is held, the last events
+  tools/dispatch status [--json]  the loop and its cgroup, what runs, what is held, the last events
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
   tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
   tools/dispatch release <id>     let a held item be started again
@@ -62,6 +62,7 @@ PLANNER = "_planner"
 NIGHTLY = "nightly"
 NIGHTLY_HOLD_S, NIGHTLY_FAILURE_LIMIT = 3600, 3
 FOREVER = 1e18
+SLICE = "nashi.slice"  # Same aggregate ceiling as builds and tests (harness/limited).
 
 
 def path(*parts):
@@ -493,6 +494,51 @@ def add_inbox(entry):
             f.write(json.dumps(dict(entry, n=n)) + "\n")
 
 
+def launch_loop(argv, log):
+    child = subprocess.Popen(argv, cwd=ROOT, stdin=subprocess.DEVNULL, stdout=log,
+                             stderr=subprocess.STDOUT, start_new_session=True)
+    deadline = time.monotonic() + 5
+    while True:
+        pid = daemon_pid()
+        if pid:
+            return pid
+        if child.poll() is not None:
+            raise RuntimeError(f"exited {child.returncode}")
+        if time.monotonic() >= deadline:
+            # Do not leave a delayed scope launch behind when falling back.
+            child.kill()
+            code = child.wait()
+            raise RuntimeError(f"timed out before the loop wrote its pid (exit {code})")
+        time.sleep(0.1)
+
+
+def start_loop():
+    pid = daemon_pid()
+    if pid:
+        print("dispatch: already running (pid %s)" % pid)
+        return 0
+    check = tool("harness/agent-run", "--preflight")
+    if check.returncode != 0:
+        sys.stderr.write(check.stdout + check.stderr)
+        sys.stderr.write("dispatch: not started: a role cannot run on this machine (see above)\n")
+        return 1
+    os.makedirs(DISPATCH, exist_ok=True)
+    command = [sys.executable, os.path.abspath(__file__), "run"]
+    scope = ["systemd-run", "--user", "--scope", "-q", "--slice=" + SLICE, "--"]
+    with open(path("daemon.log"), "a") as log:
+        try:
+            pid = launch_loop(scope + command, log)
+        except (OSError, RuntimeError) as error:
+            sys.stderr.write(f"dispatch: systemd-run {error}, starting in the caller's cgroup\n")
+            try:
+                pid = launch_loop(command, log)
+            except (OSError, RuntimeError) as error:
+                sys.stderr.write(f"dispatch: the loop did not start ({error}); see {log.name}\n")
+                return 1
+    print("dispatch: started (pid %s)" % pid)
+    return 0
+
+
 def run_loop():
     os.makedirs(DISPATCH, exist_ok=True)
     lock = open(path("lock"), "w")
@@ -524,6 +570,34 @@ def run_loop():
     return 0
 
 
+def loop_cgroup(pid):
+    file = f"/proc/{pid}/cgroup"
+    groups = {}
+    seen = set()
+    try:
+        with open(file) as f:
+            for line in f:
+                hierarchy, controllers, group = line.rstrip("\n").split(":", 2)
+                if not re.fullmatch(r"0|[1-9][0-9]*", hierarchy) or not group.startswith("/"):
+                    raise ValueError("invalid cgroup entry")
+                if hierarchy in seen:
+                    raise ValueError("duplicate cgroup hierarchy")
+                seen.add(hierarchy)
+                for controller in controllers.split(","):
+                    if (hierarchy == "0") != (controller == ""):
+                        raise ValueError("invalid cgroup controller")
+                    if controller in groups:
+                        raise ValueError("duplicate cgroup controller")
+                    groups[controller] = group
+        # Unified hierarchy, or the systemd and memory controllers on v1.
+        for controller in ("", "name=systemd", "memory"):
+            if controller in groups:
+                return groups[controller]
+        raise ValueError("no unified, systemd or memory cgroup")
+    except (OSError, ValueError) as error:
+        sys.exit(f"dispatch: cannot read {file}: {error}")
+
+
 def status(as_json):
     """The JSON snapshot is shared with tools/profiler (harness/dispatch-status.md, version 1)."""
     control = read_json(path("control.json"), {})
@@ -552,8 +626,11 @@ def status(as_json):
             events = [json.loads(line) for line in f.read().splitlines()[-10:]]
     except (OSError, ValueError):
         events = []
+    d = {"pid": daemon_pid(), "paused": bool(control.get("paused"))}
+    if d["pid"]:
+        d["cgroup"] = loop_cgroup(d["pid"])
     answer = {
-        "dispatcher": {"pid": daemon_pid(), "paused": bool(control.get("paused"))},
+        "dispatcher": d,
         "load": read_json_text(tool("tools/load").stdout),
         "runs": running,
         "runnable": [item["id"] for item in work.get("runnable", [])],
@@ -566,8 +643,9 @@ def status(as_json):
     if as_json:
         print(json.dumps(answer))
         return 0
-    d = answer["dispatcher"]
     print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
+    if d["pid"]:
+        print("cgroup: " + d["cgroup"])
     print("load: %s" % json.dumps(answer["load"]))
     print("runs:" + ("" if answer["runs"] else " none"))
     for run in answer["runs"]:
@@ -588,25 +666,7 @@ def main():
     if verb == "run" and len(args) == 1:
         return run_loop()
     if verb == "start" and len(args) == 1:
-        if daemon_pid():
-            print("dispatch: already running (pid %s)" % daemon_pid())
-            return 0
-        check = tool("harness/agent-run", "--preflight")
-        if check.returncode != 0:
-            sys.stderr.write(check.stdout + check.stderr)
-            sys.stderr.write("dispatch: not started: a role cannot run on this machine (see above)\n")
-            return 1
-        os.makedirs(DISPATCH, exist_ok=True)
-        with open(path("daemon.log"), "a") as log:
-            subprocess.Popen([sys.executable, os.path.abspath(__file__), "run"], cwd=ROOT, stdin=subprocess.DEVNULL,
-                             stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-        for _ in range(50):
-            if daemon_pid():
-                print("dispatch: started (pid %s)" % daemon_pid())
-                return 0
-            time.sleep(0.1)
-        sys.stderr.write("dispatch: the loop did not start; see %s\n" % path("daemon.log"))
-        return 1
+        return start_loop()
     if verb == "stop" and len(args) == 1:
         pid = daemon_pid()
         if not pid:
