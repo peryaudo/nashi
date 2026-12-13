@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_OutputStream_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSOutputStream"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ae336d2e4f39ebb843774c676baebe8514c96189be27ddc1f841491a4b9f6b1"
+}

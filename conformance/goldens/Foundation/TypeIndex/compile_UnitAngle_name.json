@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitAngle_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitAngle"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a99b09aab3af84d19a8274f407ed579f09f5ef303f65dea675d403c62b44067"
+}

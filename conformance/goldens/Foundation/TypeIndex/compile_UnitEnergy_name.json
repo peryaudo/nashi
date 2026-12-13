@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitEnergy_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitEnergy"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc3d3bf2225dbf26693e96c3ea3a1d3aa09212bf1d66017f704814cfe813228f"
+}

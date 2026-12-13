@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UserDefaults_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUserDefaults"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b48e522db224e80da921390bedfd6ed2bf9580f70fbae9dc5acb739cbd08d14c"
+}

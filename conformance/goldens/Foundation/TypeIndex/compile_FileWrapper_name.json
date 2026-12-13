@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_FileWrapper_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSFileWrapper"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e43ac48ede5d12a7da45750d62d00819516ebe12f804671892c15ac26a6cd4f"
+}

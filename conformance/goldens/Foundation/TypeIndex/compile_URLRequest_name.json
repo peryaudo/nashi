@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLRequest_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "URLRequest"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f8277a9c2dc7e8697e20180e01ee865461a9e194cde11c0a92455fc998d502f"
+}

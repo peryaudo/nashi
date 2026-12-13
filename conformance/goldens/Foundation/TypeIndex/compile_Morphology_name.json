@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Morphology_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Morphology"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7941e67b9d426110c13b40891f250a2b5008140a22e2988c3ce53c31d1c84a58"
+}

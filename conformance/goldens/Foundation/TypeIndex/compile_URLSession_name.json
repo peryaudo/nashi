@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_URLSession_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSURLSession"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d32880d3f835902e90d2c0e0fa6fa8a56658dd67480137ce1ac1bf276f9862"
+}

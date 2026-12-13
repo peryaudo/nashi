@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Predicate_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "Predicate<Pack{Int}>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e6be354f298e5da2225759b12fe610329fe947a2c5a661bc0f04802658fb5a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Scanner_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSScanner"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc7fb80b9f874a20af3341f2818076b8a1cf43ed09b40f3d7eced88d0b4c77d"
+}

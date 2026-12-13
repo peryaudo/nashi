@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_UnitSpeed_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "NSUnitSpeed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af1527b2ac37268e8a161ee412c9c3d62476898adc871bbe58d536ee1d8d0fcc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_SortDescriptor_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "SortDescriptor<Int>"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "013e635c5b91ca2dfd4b8e9b2392e0653b8c19bc8694f42587d91de499d124fd"
+}
