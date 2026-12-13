@@ -354,7 +354,11 @@ Errors
   probes. `createDirectory_default_permissions` and `createFile_attributes_permissions`
   record default modes 0755 and 0644 with umask explicitly set to 0022.
   `createFile_attributes_permissions` also records 0600 for the explicitly requested mode.
-  Both probes restore the previous umask.
+  Both probes restore the previous umask. `createDirectory_attributes_permissions` records
+  the requested modes 0700 and 0750. `createFile_nil_contents` records successful creation
+  of a zero-byte file, and `createFile_over_existing_file` records successful replacement
+  of the bytes. `createFile_missing_parent` and `createFile_over_directory` record false
+  and leave the missing parent absent and the existing directory in place, respectively.
 - U9–U10, U26. `errors_exists_destination_keys` records Cocoa 516 with POSIX 17.
   Copy, move and hard link report both operation paths and use the source for the file path
   and URL. Their messages name the source and the destination's containing folder. A symbolic
@@ -435,6 +439,17 @@ Errors
   assigned. `setAttributes_follows_symlink` observes the mode change on the target. A missing
   item with permission attributes throws Cocoa 4 with POSIX 2 in `setAttributes_missing_item`.
   `setAttributes_unknown_key` succeeds and applies a known permission attribute in the same call.
+
+- U24. `contents_file` records the file's bytes, and `contents_empty_file` records non-nil
+  data with zero bytes. `contents_directory_and_missing` records nil for both inputs.
+  `contentsEqual_files` and `contentsEqual_directories` record equality for matching
+  bytes and trees, and inequality for differences in bytes, lengths or directory entries.
+  `contentsEqual_link_and_missing` records inequality between a link and its target or
+  copied file, and when either or both paths are missing.
+- U25. `currentDirectory_change_and_relative` records a successful change, the masked
+  current path, successful lookup and read of a relative file, and successful restoration.
+  `currentDirectory_change_failures` records false and preservation of the current
+  directory when asked to change to a missing path or a regular file.
 
 ## Not probed
 
