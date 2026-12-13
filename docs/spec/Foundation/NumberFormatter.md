@@ -914,6 +914,8 @@ The names below use the abbreviations in the public probe index above.
 
 ## Combined settings
 
+### Locale and style changes
+
 - In `combo_numberStyle_back_to_none_from_percent_fr_FR` the formatter
   switches from percent to none before its first conversion. It writes
   "12346" for 12345.678, reports grouping off and has a maximum of zero
@@ -930,6 +932,25 @@ The names below use the abbreviations in the public probe index above.
   `combo_number_from_fr_FR_percent_currency` reads 0.125 from "12,5 %"
   with U+00A0 and rejects the same input with U+202F. After a switch
   to currency it reads "9,99 €" as 9.99 and rejects "9,99".
+- With scientific style selected first, `combo_locale_change_scientific_fr_FR`
+  formats 0.0345 as "3.45E-2" in en_US and "3,45E-2" after assigning fr_FR.
+  In `combo_decimalSeparator_set_percent_scientific` the formatter starts
+  in en_US percent style, sets "~" as its decimal separator and then sets
+  a minimum of one fraction digit. It writes "25~5%" for 0.255. After a
+  switch to scientific, 12345 gives "1E4". That result has no separator
+  and does not establish what the separator getter would return.
+- In `combo_locale_set_before_style_de_CH_currency`, setting de_CH before
+  currency gives CHF and "CHF 1’234.50" for 1234.5. Assigning the same
+  locale again leaves that text unchanged. In ja_JP currency style,
+  `combo_style_decimal_digit_defaults_ja_JP` reports integer limits
+  1–2000000000, fraction limits 0–0 and grouping enabled with size three.
+  `combo_style_currency_roundtrip_ja_JP` writes "¥4,321" and reads it as 4321.
+- With `th_TH@numbers=thai`, `combo_string_from_thai_digits_percent` writes
+  "๓๘%" for 0.375 and, after switching to currency, "฿๑,๒๓๔.๕๐" for 1234.5.
+  In decimal style `combo_locale_thai_digits_parse` reads both "๒๓,๔๕๖"
+  and "23,456" as 23456. With `ar_EG@numbers=arab`,
+  `combo_locale_arabic_digits_percent` writes U+0663 U+0668 U+066A U+061C
+  for 0.375, including the final Arabic letter mark.
 - `combo_currencyCode_set_then_style_changed` sets SEK before selecting
   plural currency. In en_US, 2 gives "2.00 US dollars". Switching the
   same formatter to accounting gives "(SEK 3.50)" for -3.5.
@@ -946,6 +967,9 @@ The names below use the abbreviations in the public probe index above.
   U+00AD on each side of "und". In `combo_formattingContext_ordinal_decimal`,
   beginning-of-sentence context gives "1,234.5" in en_US decimal style
   and "3rd" for 3 after switching to ordinal.
+
+### Precision, patterns and input types
+
 - `combo_numberStyle_significant_flag_survives` enables significant
   digits with a maximum of two before switching to percent. The flag
   remains true and 0.12345 gives "12%". In decimal style,
@@ -958,6 +982,12 @@ The names below use the abbreviations in the public probe index above.
   enables significant digits, then sets a minimum of two and a maximum
   of four. The outputs for 5, 1234.5678 and 0.00123 are "5,0 €",
   "1.235 €" and "0,00123 €".
+- With significant digits enabled in fr_FR percent style and no explicit
+  limits, `combo_usesSignificantDigits_percent_fr_FR` writes "12,3456 %",
+  "0,05 %" and "250 %" for 0.123456, 0.0005 and 2.5. In de_DE decimal
+  style, `combo_significant_decimal_de_DE_grouping` enables significant
+  digits, sets a maximum of four and disables grouping. It writes
+  "1235000", "0,01235" and "-98,77" for 1234567, 0.0123456 and -98.7654.
 - In `combo_positiveFormat_digits_then_set`, setting a minimum of four
   fraction digits before the pattern `0.#` leaves the minimum getter at
   four and the maximum at one. The text for 2.55 in fr_FR is "2,6".
@@ -991,6 +1021,16 @@ The names below use the abbreviations in the public probe index above.
   symbols in percent style. In `combo_string_from_decimal_number_percent_de_DE`,
   a maximum of twelve fraction digits gives "12,345678901234 %" for
   the decimal input 0.123456789012345.
+- In `combo_string_from_integer_widths_currency` the de_DE currency
+  strings for Int8.min and UInt16.max are "-128,00 €" and "65.535,00 €".
+  The results for Int64.max and UInt64.max are "9.223.372.036.854.775.807,00 €"
+  and "18.446.744.073.709.551.615,00 €". With a maximum of 15 fraction
+  digits in en_US percent style, `combo_string_from_small_double_percent`
+  writes "10%", "66.66666666666666%" and "0.0000001%" for the Double
+  inputs 0.1, 2.0 / 3.0 and 1e-9.
+
+### Copying and coding
+
 - `combo_coding_round_trip_padding_currency` sets width twelve, then
   the padding character and its position. After decoding, the currency
   string for 42.5 is "$******42.50".
@@ -1003,6 +1043,9 @@ The names below use the abbreviations in the public probe index above.
   "1,50 E". Both spaces are U+00A0. In `combo_copy_keeps_padding_scientific`
   the copy reports width twelve and writes "1,23456789E4" in fr_FR.
   That text already fills the width, so it does not test the pad character.
+
+### Digit limits and rounding order
+
 - `combo_integer_digits_order_grouping` sets a maximum of two integer
   digits and then a minimum of five. Both limits read five and 123456.5
   gives "23 456,5" in fr_FR. In `combo_integer_digits_max_below_min_currency`
@@ -1035,6 +1078,27 @@ The names below use the abbreviations in the public probe index above.
   In `combo_significant_scientific_mode` the formatter enables significant
   digits, sets a maximum of two and then rounds away from zero. The
   en_US scientific strings for 12345 and 0.00123 are "1.3E4" and "1.3E-3".
+- In `combo_roundingMode_set_before_digits`, half-down is set before
+  selecting decimal style and still reads back afterward. There is no
+  explicit digit limit. The strings "2.675", "2.665" and "1.005" retain
+  all three fraction digits. In `combo_roundingMode_significant_floor`
+  the formatter enables significant digits and sets a maximum of two
+  before selecting floor. The results for 1.99, -1.99 and 199 are
+  "1.9", "-2" and "190".
+- `combo_roundingMode_halfEven_integers_currency` sets a maximum of zero
+  fraction digits before half-even in en_US currency. For -0.5, -1.5
+  and -2.5 it gives "-$0", "-$2" and "-$2". The corresponding positive
+  ties give "$0", "$2" and "$2". The results for 2.01 and -2.01 are
+  "$2" and "-$2". With the default fraction
+  limits in fr_FR percent, `combo_roundingMode_halfEven_percent_fr_FR`
+  gives "12 %", "14 %" and "-12 %" for 0.125, 0.135 and -0.125.
+  The results for 0.5, 0.0049 and -0.0051 are "50 %", "0 %" and "-1 %".
+  In fr_FR currency, `combo_roundingIncrement_currency_fr_FR` sets only
+  the increment to 0.05. It writes "1,00 €", "1,05 €", "1,00 €" and
+  "8,00 €" for 1.02, 1.03, 1.025 and 7.99.
+
+### Grouping and padding
+
 - `combo_secondaryGroupingSize_before_primary` sets the secondary size
   to two and then the primary to one. They read back unchanged and
   9876543 gives "98.76.54.3" in de_DE. With the position and character
@@ -1048,11 +1112,28 @@ The names below use the abbreviations in the public probe index above.
   In de_DE with no style selected, enabling grouping gives a size of
   three and "1.234.568" for 1234567.891
   (`combo_usesGroupingSeparator_true_none_de_DE`).
+- In en_US currency, `combo_groupingSize_set_currency_secondary` sets
+  the primary size to two and then the secondary to four. It writes
+  "$123,4567,89.50" for 123456789.5. Setting only the secondary size to
+  two in `combo_secondaryGroupingSize_en_US_currency` gives "$98,76,54,321.50"
+  and parses that text as 987654321.5. In de_DE percent,
+  `combo_usesGroupingSeparator_false_percent_de_DE` writes "12345 %"
+  for 123.45 with grouping disabled and "12.345 %" after reenabling it.
 - The four `combo_padding_*_percent_affixes` probes set the affixes,
   pad character, width and position in that order in fr_FR. For 0.5
   and -0.5 each inserts nine asterisks at the requested position.
   With padding before the suffix the results are "[50********* %" and
   "(-50*********)". The U+00A0 belongs to the positive suffix.
+
+### Symbols, affixes and parsing
+
+- In de_DE currency, `combo_currencyCode_chf_de_DE` sets the code to CHF.
+  Both symbol getters read "CHF" and 1234.56 gives "1.234,56 CHF".
+  In de_DE ISO currency, `combo_currencyGroupingSeparator_set_de_DE_isocode`
+  sets the currency grouping separator to "_" and writes "1_234_567,50 EUR".
+  In fr_FR currency, `combo_currencyDecimalSeparator_set_fr_FR_parse`
+  sets the currency decimal separator to ".", writes "1 234.50 €" for
+  1234.5 and reads "5.25 €" as 5.25.
 - `combo_currencyCode_bhd_fr_FR_digits` reads three for both fraction
   limits in ISO currency style with code BHD and writes "3,500 BHD".
   In de_DE ISO currency, `combo_internationalCurrencySymbol_set_de_DE`
@@ -1061,12 +1142,34 @@ The names below use the abbreviations in the public probe index above.
   `combo_currencySymbol_set_parse_en_US` replaces the currency symbol
   with "Rs". It writes "-Rs 12.50" for -12.5 and reads "Rs12.50" as
   12.5 while rejecting "$12.50".
+- In en_US percent, `combo_percentSymbol_set_parse` changes the symbol
+  to "pc". It writes "82pc" for 0.82 and accepts both "82pc" and "82%"
+  as 0.82. In `combo_groupingSeparator_set_percent_style`, setting the
+  grouping separator to "." and then the decimal separator to "," gives
+  "12.346%" for 123.456 and reads "1.500%" as 15.
+- In `combo_zeroSymbol_currency_de_DE_parse`, zero gives "gratis" and
+  "gratis" parses as zero, while 0.001 gives "0,00 €". In en_US decimal
+  style, `combo_notANumberSymbol_parse` sets the NaN symbol to "n.a." and
+  rejects both "n.a." and "NaN".
+- `combo_negativeAffixes_parse_both` sets the negative prefix to "<" and
+  suffix to ">" in en_US decimal. It writes and reads "<12.5>" for -12.5
+  and still reads "12.5" as positive. In fr_FR currency,
+  `combo_negativeSuffix_currency_fr_FR` replaces only the negative suffix.
+  The results for -45.5 and 45.5 are "-45,50 DEBIT" and "45,50 €".
 - `combo_multiplier_per_mille_parse` reads a multiplier of 1000 after
   applying `#0.#‰` to decimal style. It writes "123.4‰" for 0.1234
   and reads "250‰" as 0.25. `combo_perMillSymbol_set_parse_de_DE`
   sets "pm" after the pattern `#0‰` and round trips 0.25 as "250pm".
   In percent style `combo_positiveAffixes_percent_and_parse` replaces
   both positive affixes and round trips 0.4 as "+40 pct".
+- In `combo_multiplier_currency_de_DE` a factor of 1000 gives "1.500,00 €"
+  for 1.5 and reads "2.000,00 €" as 2. In en_US decimal,
+  `combo_multiplier_set_parse_decimal_negative` sets a factor of four,
+  writes "-9" for -2.25 and reads "-10" as -2.5.
+- In de_DE currency, `combo_allowsFloats_false_currency_de_DE` disables
+  floats and reads "12 €" as 12 but rejects "12,5 €". In fr_FR currency,
+  `combo_generatesDecimalNumbers_currency_fr_FR` enables decimal generation
+  and reads "1 234,56 €" as an NSDecimalNumber with text "1234.56".
 - In `combo_maximum_set_percent_multiplier_unusual` a multiplier of ten
   and a maximum of eight in percent style give "5%" for 0.5, read "70%"
   as seven and reject "90%". With floats disabled and the usual percent
@@ -1077,6 +1180,12 @@ The names below use the abbreviations in the public probe index above.
   `combo_generatesDecimalNumbers_large_fraction_de_DE` reads
   "1.234.567.890.123.456.789,125" as an NSDecimalNumber with text
   "1234567890123457000".
+- In en_US decimal, `combo_minimum_maximum_both_set_parse` sets the
+  minimum to zero and the maximum to nine. It accepts 0, 5 and 9 and
+  rejects -1 and 10. With a maximum of 50 in en_US currency,
+  `combo_maximum_set_parse_currency` accepts "$49.99" and "$50.00" and
+  rejects "$50.01". With a minimum of 1.5 in fr_FR decimal,
+  `combo_minimum_set_parse_fr_FR` accepts "1,5" and "1,6" and rejects "1,4".
 - In en_US decimal style, `combo_usesGroupingSeparator_false_parse_decimal`
   disables grouping, writes and reads "1234567.5" and rejects "1,234,567.5".
   In `combo_isLenient_currency_symbol_missing` lenient en_US currency
