@@ -688,6 +688,10 @@ Conformances
 - `dimension_init_converter_identity` records that a dimension stores the converter instance
   passed to its initializer. `dimension_base_unit_identity` records that all four unit
   classes return their predefined base unit instance from `baseUnit()`.
+- The kilometers converter returns 1500 for a forward input of 1.5 and 1.5 for a reverse
+  input of 1500. The Fahrenheit converter returns bits `0x407112666666668d` for 32 to base
+  and `0x403ffffffffffb99` for 273.15 from base
+  (`converter_to_base_linear`, `converter_from_base_linear`).
 - `converter_to_base_fused` records −2⁻⁵⁴ for a coefficient of 1/3, constant −1 and input 3,
   which identifies a fused multiply-add.
 - `converter_to_base_nonfinite` records +0.0 for a −0.0 input to the kilometers converter.
@@ -1018,11 +1022,11 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
 - P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
   (whether it equals `3 * coefficient + constant` rounded once)
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
-  `units_temperature_to_base`).
+  `units_temperature_to_base`). The length golden records 3000 m from 3 km and 3 m from 3 m.
 - P2 From the base unit: `Measurement(value: 1000, unit: base).converted(to: u).value` for each
   `u` (`(1000 - constant) / coefficient` by true division, or another rounding)
   (`units_length_from_base`, `units_mass_from_base`, `units_duration_from_base`,
-  `units_temperature_from_base`).
+  `units_temperature_from_base`). The length golden records 1 km and 1000 m from 1000 m.
 - P3 Selected source and destination pairs: length 1 mi in ft, 1 in in cm, 1 NM in km,
   1 pc in ly, 1 au in km, 1 smi in mi, 1 fur in yd, 1 ftm in ft, 1 µm in nm, 1 Mm in hm, 1 dam
   in dm, 1 mm in pm, 1 m in cm; mass 1 lb in oz, 1 st in lb, 1 ton in t, 1 oz t in g, 1 ct in mg, 1 slug in
@@ -1040,7 +1044,8 @@ pairwise probes exercise selected pairs. All three groups record doubles as bits
   (`units_temperature_pairwise`).
 - P4 Centigrams as the source of a non-base pair: `Measurement(value: 1, unit:
   UnitMass.centigrams).converted(to: .milligrams)`, the value as bits and the unit's symbol
-  (`units_mass_centigrams_convert`).
+  (`units_mass_centigrams_convert`). The golden records the double immediately above 10
+  (bits `0x4024000000000001`) and symbol `mg`.
 
 ### Oracle answers to review questions
 
