@@ -28,22 +28,31 @@ verb="$1"; name="$2"; shift 2
 case "$name" in ''|.|..|*[!A-Za-z0-9._-]*) echo "long-run: bad name: $name" >&2; exit 2 ;; esac
 top="$(git rev-parse --show-toplevel 2>/dev/null)" || { echo "long-run: not in a worktree" >&2; exit 2; }
 dir="$top/.harness/long-run/$name"
-# An unreaped wrapper still has a process entry after it exits.
+# The worker inherits this lock across exec. The command it starts does not.
+# The lock belongs to the open file description, independent of PID namespaces.
+lock_run() {
+    local status=0
+    flock --exclusive --nonblock --conflict-exit-code 3 9 || status=$?
+    case "$status" in
+        0|3) return "$status" ;;
+        *) echo "long-run: cannot lock $dir/lock" >&2; exit 1 ;;
+    esac
+}
 alive() {
-    local pid stat state
-    [ ! -f "$dir/exit" ] && [ -s "$dir/pid" ] || return 1
-    read -r pid < "$dir/pid" || return 1
-    [[ "$pid" =~ ^[1-9][0-9]*$ ]] || return 1
-    read -r stat 2>/dev/null < "/proc/$pid/stat" || return 1
-    state=${stat##*) }
-    [[ "$state" != Z\ * && "$state" != X\ * ]]
+    [ ! -f "$dir/exit" ] || return 1
+    if lock_run; then
+        flock --unlock 9 || exit 1
+        return 1
+    fi
 }
 case "$verb" in
   start)
     [ $# -ge 1 ] || usage
-    if alive; then echo "start=busy"; exit 3; fi
+    mkdir -p "$dir" || exit 1
+    exec 9>> "$dir/lock" || exit 1
+    if ! lock_run; then echo "start=busy"; exit 3; fi
     if [ $# -eq 1 ] && [[ "$1" == *" "* ]] && [ ! -e "$1" ]; then set -- bash -c "$1"; fi
-    mkdir -p "$dir" && rm -f "$dir/exit" "$dir/limit" && : > "$dir/pid" && : > "$dir/out" || exit 1
+    rm -f "$dir/exit" "$dir/limit" && : > "$dir/pid" && : > "$dir/out" || exit 1
     setsid python3 "$(dirname "$0")/long_run_worker.py" "$dir" "$@" > "$dir/out" 2>&1 < /dev/null &
     launcher=$!
     for _ in $(seq 100); do
@@ -60,6 +69,7 @@ case "$verb" in
     ;;
   wait)
     [ -f "$dir/pid" ] || { echo "long-run: no run named $name" >&2; exit 2; }
+    exec 9< "$dir/lock" || exit 1
     seconds="${1:-200}"
     [[ "$seconds" =~ ^0*([1-9][0-9]*|0)$ ]] || usage
     seconds=${BASH_REMATCH[1]}

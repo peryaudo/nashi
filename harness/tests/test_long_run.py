@@ -119,6 +119,17 @@ class LongRunTest(unittest.TestCase):
             os.kill(int(f.read()), 9)
         self.assertEqual(self.run_it("wait", "k", "30").stdout, "state=exited\nexit=killed\n")
 
+    def test_an_unrelated_live_pid_does_not_keep_a_run_alive(self):
+        started = self.run_it("start", "stale", "true")
+        self.assertEqual((started.returncode, started.stdout), (0, "start=ok\n"))
+        done = self.run_it("wait", "stale", "5")
+        self.assertEqual((done.returncode, done.stdout), (0, "state=exited\nexit=0\n"))
+        run = Path(self.repo, ".harness", "long-run", "stale")
+        (run / "exit").unlink()
+        (run / "pid").write_text(f"{os.getpid()}\n")
+        result = self.run_it("wait", "stale", "5")
+        self.assertEqual((result.returncode, result.stdout), (0, "state=exited\nexit=killed\n"))
+
     def write_script(self, relpath, body):
         path = os.path.join(self.repo, relpath)
         os.makedirs(os.path.dirname(path), exist_ok=True)
