@@ -319,6 +319,9 @@ golden of that text; each is repaired under its id.
   and ended with `state=exited` and `exit=killed` before the judge printed a verdict.
   At `9a7ac451c`, `tools/api-coverage Foundation` used `conformance/PASSING.txt` and
   reported 53 current UUID symbols, with zero covered in that verdict list.
+  A fresh check at `a55ed1cc8` verified the 47 links and their golden source hashes,
+  including both UUID initializers, and found exactly one target area entry.
+  The conformance rerun again ended with `exit=killed` before the judge printed a verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
