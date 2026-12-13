@@ -5,8 +5,9 @@
 // argument `nil-item` it converts a nil NSURLQueryItem, which ends the process; with
 // `subclass-copy` it prints what the copy of an object of its own subclass is; with
 // `subclass-convert`, `tagged-convert`, `subclass-force` or `subclass-conditional` it converts
-// such an object to URLComponents. The latter conversions and `url-init` reach unimplemented
-// members. With `item-description` it checks the unmasked address as well as both fields.
+// such an object to URLComponents. The latter conversions reach unimplemented members.
+// With `url-init` it checks NSURL() and its bridge (docs/spec/Foundation/NSURL.md C8 and B9).
+// With `item-description` it checks the unmasked address as well as both fields.
 
 import Foundation
 
@@ -69,8 +70,16 @@ if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "subclass-cop
 }
 
 if CommandLine.arguments.count == 2 && CommandLine.arguments[1] == "url-init" {
-    _ = NSURL()
-    print("returned")
+    let object = NSURL()
+    check(object.relativeString == "", "NSURL() relativeString")
+    check(object.absoluteString == "", "NSURL() absoluteString")
+    check(object.path == nil, "NSURL() path")
+    let empty = NSURL(string: "")
+    check(empty.map { object.isEqual($0) } == true, "NSURL() equals the empty URL")
+    let value = object as URL
+    check(value.relativeString == "", "bridged relativeString")
+    check(value.absoluteString == "", "bridged absoluteString")
+    print("checks: \(checks)")
     exit(0)
 }
 

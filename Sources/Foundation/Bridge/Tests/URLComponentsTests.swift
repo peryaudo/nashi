@@ -59,10 +59,13 @@ final class URLComponentsTests: XCTestCase {
         XCTAssertEqual(ended.errors, "")
     }
 
-    /// NSURL is declared by name only: making one is not implemented.
-    func testURLObjectInitializerIsUnimplemented() throws {
+    /// The default object and its bridge match docs/spec/Foundation/NSURL.md C8 and B9.
+    func testURLObjectInitializerAndBridge() throws {
         let program = try FrameworkBuild.made().program("URLComponents", in: urlComponentsPrograms)
-        try expectUnimplemented("NSURL.init()", of: program, reaching: "url-init")
+        let ended = try execute([program.path, "url-init"], seconds: 120)
+        XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)")
+        XCTAssertEqual(ended.output, "checks: 6\n")
+        XCTAssertEqual(ended.errors, "")
     }
 
     /// The conversion of an object of a program's own subclass is not implemented, by each of
