@@ -927,7 +927,8 @@ recorded as the hex of `bitPattern` wherever the last bit decides.
 
 #### P: the predefined units
 
-For each class three probes, with every unit of the class in one probe; doubles as bits.
+The to-base and from-base probes each exercise every predefined unit in their class. The
+pairwise probes exercise selected pairs. All three groups record doubles as bits.
 - P1 To the base unit: `Measurement(value: 3, unit: u).converted(to: base).value` for each `u`
   (whether it equals `3 * coefficient + constant` rounded once)
   (`units_length_to_base`, `units_mass_to_base`, `units_duration_to_base`,
@@ -936,11 +937,11 @@ For each class three probes, with every unit of the class in one probe; doubles 
   `u` (`(1000 - constant) / coefficient` by true division, or another rounding)
   (`units_length_from_base`, `units_mass_from_base`, `units_duration_from_base`,
   `units_temperature_from_base`).
-- P3 Between two non-base units, through the base: length 1 mi in ft, 1 in in cm, 1 NM in km,
+- P3 Selected source and destination pairs: length 1 mi in ft, 1 in in cm, 1 NM in km,
   1 pc in ly, 1 au in km, 1 smi in mi, 1 fur in yd, 1 ftm in ft, 1 µm in nm, 1 Mm in hm, 1 dam
-  in dm, 1 mm in pm; mass 1 lb in oz, 1 st in lb, 1 ton in t, 1 oz t in g, 1 ct in mg, 1 slug in
-  lb, 1 dg in cg, 1 µg in ng, 1 pg in ng; duration 1 hr in min, 1 min in ms, 1 ms in µs, 1 ns in
-  ps; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
+  in dm, 1 mm in pm, 1 m in cm; mass 1 lb in oz, 1 st in lb, 1 ton in t, 1 oz t in g, 1 ct in mg, 1 slug in
+  lb, 1 dg in cg, 1 µg in ng, 1 pg in ng, 1 kg in lb; duration 1 hr in min, 1 min in ms, 1 ms in µs, 1 ns in
+  ps, 1 s in ms; temperature −40 °C in °F, 0 °F in °C, 98.6 °F in °C, 0 °C in °F, 100 °C in °F
   (`units_length_pairwise`, `units_mass_pairwise`, `units_duration_pairwise`,
   `units_temperature_pairwise`).
 
@@ -982,6 +983,9 @@ For each class three probes, with every unit of the class in one probe; doubles 
   value encoded as an integer and as a real.
 
 ### Not probed (unit members)
+
+- Conversions from centigrams to another non-base unit. The mass pairwise probe uses
+  centigrams as a destination. Converting 1 cg to mg would exercise it as a source.
 
 - The finite `NSMeasurement` hash beyond the pairs in N5. The implementation hashes finite
   magnitudes and puts nonfinite amounts in the zero bucket. Opposite signed fractions,
