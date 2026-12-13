@@ -1,0 +1,533 @@
+{
+  "probe": "Foundation/String/range_regex_explicit_locale_grapheme_end",
+  "records": [
+    {
+      "key": "nil aBeforeMarks dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil aBeforeMarks letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil aBeforeMarks negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil aBeforeMarks accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aBeforeMarks wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "nil aBetweenMarks dot",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil aBetweenMarks letterClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aBetweenMarks negatedClass",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil aBetweenMarks accentClass",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil aBetweenMarks wordClass",
+      "kind": "value",
+      "value": [4, 6]
+    },
+    {
+      "key": "nil aAfterGrapheme dot",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil aAfterGrapheme letterClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil aAfterGrapheme accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil aOneFurther dot",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil aOneFurther letterClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aOneFurther negatedClass",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil aOneFurther accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil aOneFurther wordClass",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "nil iBeforeMark dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil iBeforeMark letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil iBeforeMark negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil iBeforeMark accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil iBeforeMark wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "nil iAfterGrapheme dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iAfterGrapheme letterClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil iAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iAfterGrapheme accentClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iOneFurther dot",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iOneFurther letterClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nil iOneFurther negatedClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iOneFurther accentClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "nil iOneFurther wordClass",
+      "kind": "value",
+      "value": [8, 10]
+    },
+    {
+      "key": "en_US aBeforeMarks dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBeforeMarks letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBeforeMarks negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBeforeMarks accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US aBeforeMarks wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBetweenMarks dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBetweenMarks letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBetweenMarks negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aBetweenMarks accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US aBetweenMarks wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aAfterGrapheme dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aAfterGrapheme letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aAfterGrapheme accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US aAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aOneFurther dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aOneFurther letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aOneFurther negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US aOneFurther accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US aOneFurther wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "en_US iBeforeMark dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iBeforeMark letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iBeforeMark negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iBeforeMark accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US iBeforeMark wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iAfterGrapheme dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iAfterGrapheme letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iAfterGrapheme accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US iAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iOneFurther dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iOneFurther letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iOneFurther negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "en_US iOneFurther accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "en_US iOneFurther wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR aBeforeMarks dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBeforeMarks letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBeforeMarks negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBeforeMarks accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR aBeforeMarks wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBetweenMarks dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBetweenMarks letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBetweenMarks negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aBetweenMarks accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR aBetweenMarks wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aAfterGrapheme dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aAfterGrapheme letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aAfterGrapheme accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR aAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aOneFurther dot",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aOneFurther letterClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aOneFurther negatedClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR aOneFurther accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR aOneFurther wordClass",
+      "kind": "value",
+      "value": [4, 5]
+    },
+    {
+      "key": "tr_TR iBeforeMark dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iBeforeMark letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iBeforeMark negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iBeforeMark accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR iBeforeMark wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iAfterGrapheme dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iAfterGrapheme letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iAfterGrapheme negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iAfterGrapheme accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR iAfterGrapheme wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iOneFurther dot",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iOneFurther letterClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iOneFurther negatedClass",
+      "kind": "value",
+      "value": [8, 9]
+    },
+    {
+      "key": "tr_TR iOneFurther accentClass",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "tr_TR iOneFurther wordClass",
+      "kind": "value",
+      "value": [8, 9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "355a3f3cccb454d8af3c36cd0f5b75127e00fe445a92579cc1fb3263ac920e14"
+}
