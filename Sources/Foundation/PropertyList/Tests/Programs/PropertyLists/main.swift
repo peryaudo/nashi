@@ -150,6 +150,13 @@ let decimal = NSDecimalNumber(string: "1.5")
 expect(validity([decimal]), [false, true, true], "v8_decimal")
 expect(xml(decimal), "<real>1.5</real>\n", "w9_kind_decimal_1_5")
 expect(binary(decimal), binary(Double(1.5))!, "a decimal writes a binary double")
+
+// S18. The description keeps decimal precision even though the writers use binary64.
+let digits = "12345678901234567890.0123456789"
+let precise = NSDecimalNumber(string: digits)
+expect(precise.description, digits, "decimal description")
+expect(NSDecimalNumber(string: nil).description, "NaN", "invalid decimal description")
+expect(xml(NSDecimalNumber(string: "0.1")), "<real>0.10000000000000001</real>\n", "decimal XML real")
 expect(xml(NSNumber(value: true)), "<true/>\n", "w9_kind_nsnumber_true")
 expect(xml(NSNumber(value: Int8(1))), "<integer>1</integer>\n", "w9_kind_nsnumber_int8_1")
 expect(validity([1: "a"]), [false, false, false], "v5_swift_int_keys")
@@ -305,6 +312,19 @@ destination.withUnsafeMutableBufferPointer { buffer in
     output.close()
 }
 expect(destination, Array(repeating: 0, count: 16), "no partial write")
+
+// S17. A short binary write exposes the stream error directly.
+destination.withUnsafeMutableBufferPointer { buffer in
+    let output = OutputStream(toBuffer: buffer.baseAddress!, capacity: buffer.count)
+    output.open()
+    var error: NSError?
+    expect(Serialization.writePropertyList("text", to: output, format: .binary, options: 0, error: &error), 0, "short binary write")
+    expect(error?.domain, NSPOSIXErrorDomain, "binary stream error domain")
+    expect(error?.code, 12, "binary stream error code")
+    expect(output.streamStatus, .error, "failed binary stream status")
+    output.close()
+}
+expect(destination, Array(repeating: 0, count: 16), "no partial binary write")
 
 // MARK: Reading XML
 

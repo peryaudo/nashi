@@ -80,6 +80,8 @@ open class PropertyListSerialization: NSObject {
                     let remaining = buffer.count - offset
                     let count = stream.write(buffer.baseAddress! + offset, maxLength: remaining)
                     guard count > 0, count <= remaining else {
+                        // S17. The binary writer passes through the stream's error.
+                        if format == .binary, let cause = stream.streamError { throw cause }
                         throw streamError(stream, .propertyListWriteStream,
                             "Property list writing could not be completed because the stream had an unknown error.")
                     }

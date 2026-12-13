@@ -35,7 +35,7 @@ open class Stream: NSObject {
         state = .closed
     }
 
-    open func property(forKey key: PropertyKey) -> AnyObject? {
+    open func property(forKey key: PropertyKey) -> Any? {
         memory.map { $0 as NSData }
     }
 

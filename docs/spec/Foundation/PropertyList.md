@@ -14,7 +14,9 @@ and Foundation; it is the code of the toolchain's Foundation on Linux and is no 
 the simulator. "Unspecified" marks what the pages do not say; each item states the inputs that
 make the open answers differ and the value that tells them apart (`nashi-probe-author.md` R59). The
 oracle's goldens of the public probes were recorded in commit c0e84b787, those of W10's two later
-probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12, under `conformance/goldens/Foundation/PropertyList/`; a statement of this memo is an oracle answer
+probes in 969b38249 and e8c400a3c, those of R10's probes on 2026-12-12 and the supporting
+compile probes and S16–S19 in 2d06dc5c9 and 2e22cb05c, under
+`conformance/goldens/Foundation/PropertyList/`. A statement of this memo is an oracle answer
 only where it names the golden it rests on, and every other item stays a question that those
 goldens answer probe by probe (`nashi-spec-author.md` R70). Where a page or the open source and a
 golden disagree, the golden decides (PROMPT.md §3), and the statement is then marked so.
@@ -106,6 +108,11 @@ in the same way.
   classes and their members, `NSDecimalNumber` members and `NSObject.classForKeyedArchiver`
   (2.0, as the standard row of this module). `NSErrorPointer` and `CocoaError.errorCode`
   have no availability recorded: their pages were not read for it in this item.
+- `compile_Stream_PropertyKey` also constructs a key with `init(rawValue:)` from a string.
+  The simulator accepts this call. The inventory lists the type and the memory stream key
+  but lacks this initializer. For `Stream.property(forKey:)`, the oracle rejected the
+  inventory's `AnyObject?` return type (commit 19c81d7dd) and accepted
+  `Any?` in `compile_Stream_property_forKey`. The target follows the latter signature.
 - Out: the members of `CocoaError` and `CocoaError.Code` that name the same codes belong
   to `Foundation/NSError`. The probes compare error codes with the global constants of [EC].
 - Out: `PropertyListEncoder` and `PropertyListDecoder` (their own areas; the encoder's memo is
@@ -113,7 +120,7 @@ in the same way.
   `NSDictionary` (`write(to:)`, `init(contentsOf:)`; their areas), `NSKeyedArchiver`
   (`Foundation/NSCoding`), and the Core Foundation functions of the same purpose, which need
   another module.
-- Out: stream behavior beyond the property-list calls and the observations in S1–S15.
+- Out: stream behavior beyond the property-list calls and the observations in S1–S15 and S17.
 - Deprecated: the two obsolete methods, since iOS 8.0 (their entries carry `deprecatedAt`).
 
 ## Documented behavior
@@ -818,6 +825,28 @@ the three formats, read with `[]`, `.mutableContainers`, `.mutableContainersAndL
   code with an underlying error, POSIX 2 in `e4_stream_underlying_error`.
 - S11–S12. `s11_short_3_bytes`, `s11_short_5_bytes` and `s12_empty_stream` give Cocoa 3840
   for too few bytes. `s11_short_6_bytes` succeeds, consistent with A8.
+- S16. All five reads report XML. With ISO-8859-2, bytes 41, A1 and FF decode to U+0041,
+  U+0104 and U+02D9 respectively (`s16_latin2_byte_41`, `s16_latin2_byte_a1`,
+  `s16_latin2_byte_ff`). The alias `latin2` decodes B1 to U+0105 (`s16_latin2_byte_b1`).
+  ISO-8859-1 instead decodes A1 to U+00A1 (`s16_latin1_byte_a1`). Nashi uses ICU for Latin-2
+  selected by the names in [swift-foundation's charset list](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/IANACharsetNames.swift).
+- S17. The binary write of `["a"]` at capacity 0 or 45 returns zero with POSIX 12
+  (`s17_buffer_capacity_0`, `s17_buffer_binary_capacity_45`). The XML write at capacity 1
+  returns zero with Cocoa 3851 (`s17_buffer_xml_capacity_1`). All three leave status 7 and
+  change no bytes. At capacities 46 and 47 the binary write returns 46, changes 46 bytes,
+  leaves status 2 and sets no error (`s17_buffer_binary_capacity_46`, `s17_buffer_binary_capacity_47`).
+- S18. `s18_decimal_string_valid` reports 12.5 as both description and double.
+  `s18_decimal_string_38_digits` preserves all 38 nines in the description and reports
+  1e38 as the double. In `s18_decimal_string_40_digits_fraction` the description keeps
+  the first 39 digits and drops the final zero. All three have a non-NaN decimal value.
+  Empty text, `abc` and nil give a NaN decimal described as `NaN` (`s18_decimal_string_empty`,
+  `s18_decimal_string_invalid`, `s18_decimal_string_nil`). In an array, decimal 0.1 writes
+  as `<real>0.10000000000000001</real>` (`s18_decimal_in_array_xml`). The binary read
+  gives double 0.1 and integer 0 (`s18_decimal_in_array_binary_read_back`).
+- S19. With only `NSData` allowed, `s19_unarchive_standalone_nsdata` recovers the data
+  bytes 1, 2, 3 and `s19_unarchive_standalone_nsdata_empty` records length zero. With only
+  `NSString` allowed, `s19_unarchive_standalone_nsdata_wrong_class` returns a non-nil
+  value without throwing. That probe does not record the returned class.
 - E1. `e1_read_error_bridging` and `e1_write_error_bridging` catch CocoaError with codes
   3840 and 3851 respectively. Each NSError has the same code and both views have one
   user info entry.
@@ -829,9 +858,9 @@ The cases the probe stage covers for each entry beyond its compile probe (PROMPT
 
 | Symbol | Normal | Boundary | Interaction |
 |---|---|---|---|
-| `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, V8's numbers | R6 with both readers; S1 with the stream writer; L1 |
-| `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7 | S8; S1 against D10's method; its output read by S9 |
-| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
+| `data(fromPropertyList:format:options:)` | W9, X1 to X5, B1 to B5 | W1 to W7, X6 to X13, B6 to B10, V8's numbers | R6 and S18 with both readers; S1 with the stream writer; L1 |
+| `writePropertyList(_:to:format:options:error:)` | S1 | S2 to S7, S17 | S8; S1 against D10's method; its output read by S9 |
+| `propertyList(from:options:format:)` | R2, R5, O1 | R1, R3, R4, R7 to R10, S16, P, Q, O2 to O9 | M1 to M5 with the options; R6 with the writer |
 | `propertyList(with:options:format:)` | S9 | S10 to S15 | S9 against the data form; S11 |
 | `propertyList(_:isValidFor:)` | V1, V2 | V3 to V8 | V9; each `false` of V3 to V7 against the throw of W3 to W7 for the same object |
 | `dataFromPropertyList(_:format:errorDescription:)` | L1 | L2, L3 | L1 against D10's method |
@@ -866,22 +895,15 @@ probes, and a probe that is quarantined) is also unobserved until the oracle ans
 - N8. The stream members with file and socket streams other than S15's missing file.
 - N9. An instance of the class and its inherited `NSObject` members; no initializer is
   documented.
-- N10. R10 settles the ASCII documents. To distinguish Latin-2 from Latin-1, declare
-  ISO-8859-2 and put byte A1 in the string. Nashi uses the toolchain ICU converter for
-  the encoding identified by [swift-foundation's charset list](https://github.com/swiftlang/swift-foundation/blob/swift-6.4.3-RELEASE/Sources/FoundationEssentials/String/IANACharsetNames.swift).
-- N11. Observed since the listing item by probes without a golden yet: a buffer stream one
-  byte short of, exactly at and one byte above the binary output of `["a"]`
-  (`s17_buffer_binary_capacity_45`, `_46`, `_47`), capacity 0 and 1 (`s17_buffer_capacity_0`,
-  `s17_buffer_xml_capacity_1`). Still open: the underlying error of S4, a second open, a
-  zero-length read.
-- N12. Probes without a golden yet: `NSDecimalNumber(string:)` of a valid, invalid, nil, empty,
-  38-digit and 40-significant-digit string (`s18_decimal_string_*`), a decimal in an array
-  written as XML and as binary (`s18_decimal_in_array_*`), a standalone `NSData` unarchived
-  with only `NSData`, with an empty one, and with only `NSString` allowed
-  (`s19_unarchive_standalone_nsdata*`). Non-ASCII Latin-2 decoding is `s16_latin2_byte_a1`,
-  `_b1`, `_ff`, with controls `s16_latin1_byte_a1` and `s16_latin2_byte_41`: the scalars read
-  tell Latin-2 (U+0104 for A1) from Latin-1 (U+00A1). Holdout covers the same behaviors
-  under `conformance/holdout/Foundation/PropertyList/`.
+- N10. A binary stream subclass that fails a write without setting `streamError` would
+  settle the fallback error. Nashi uses the same Cocoa write-stream error as for XML
+  when the stream supplies no cause.
+- N11. S4 records the presence of an underlying error. Record its domain and code on the
+  XML write to compare it with S17's binary result. A second open and a zero-length read
+  also remain unobserved.
+- N12. Replace the final zero in `s18_decimal_string_40_digits_fraction` with 9 to
+  distinguish rounding from truncation. Nashi uses swift-foundation's Decimal parser
+  and description.
 
 ## Ended the process
 
@@ -898,9 +920,10 @@ process" were answered.
 
 ## Probes
 
-The public probes are under `conformance/probes/Foundation/PropertyList/`. The 48 compile
-probes (prefix `compile_`) cover the original entries. Behavioral probe names begin with
-the item in lower case (`x3_`, `p14_`). Each independent case has its own probe. Holdout probes are counted here once they exist and never named.
+The public probes are under `conformance/probes/Foundation/PropertyList/`. The 79 compile
+probes (prefix `compile_`) cover the 48 original entries and 31 supporting declarations.
+Behavioral probe names begin with the item in lower case (`x3_`, `p14_`).
+Each independent case has its own probe.
 
 No two probe file names of the area, public and holdout together, may differ only in letter
 case: the oracle's checkout is on a case-insensitive file system, keeps one file of such a pair,
@@ -913,12 +936,13 @@ request lowers every name of the area and finds no repeat.
 
 The original table counted 701 public probes after S7 was removed, the quarantined
 `w10_mutable_inputs_binary` was discarded and W10's read-back and array-root probes and the first
-four R10 probes were added. The continuation of R10 brings the public total to 716.
+four R10 probes were added. The continuation of R10 brought the public total to 716.
+The 31 additional compile probes and 21 S16–S19 probes bring it to 768.
 The holdout column retains the earlier counts.
 
 | Group | Public | Holdout | Items |
 |---|---|---|---|
-| `compile_*` | 48 | 0 | one per `api-docs` entry (T6, L6) |
+| `compile_*` | 79 | 0 | one per `api-docs` entry (T6, L6) |
 | `t*` | 19 | 5 | T1 to T5 |
 | `v*` | 46 | 16 | V1 to V9 |
 | `w*` | 58 | 17 | W1 to W10 |
@@ -929,7 +953,7 @@ The holdout column retains the earlier counts.
 | `q*` | 49 | 12 | Q1 to Q8 |
 | `o*` | 64 | 15 | O1 to O10 |
 | `m*` | 23 | 5 | M1 to M5, with two control probes of the mutability reading |
-| `s*` | 23 | 8 | S1 to S15 |
+| `s*` | 44 | 8 | S1 to S19 |
 | `e*` | 3 | 1 | E1, E4; E2 and E3 are the error records of the failing probes of every group |
 | `l*` | 17 | 4 | L1 to L5 |
 
@@ -937,13 +961,14 @@ The holdout column retains the earlier counts.
   (other values, keys, widths, depths, encodings or option bits); the holdout has no probe of the
   calls marked "May end the process" and none of T1, V6, W2, W7, Q3, M4, S2, S3, S7, S10,
   S12, S15, L3.
-- Errors are recorded through one helper per file: domain, code, the five comparisons with the
+- The original error probes use one helper per file to record the domain, code, the five comparisons with the
   codes of D21, the sorted user-info keys, the debug description and `localizedDescription`,
   each text with every run of hexadecimal digits after `0x` replaced by `?`, so that no address
   is recorded (`nashi-probe-author.md` R67).
-- Every value read is recorded as a tagged shape: string, data as hexadecimal digits, date as
-  its interval, arrays and dictionaries nested, a number as the XML element the writer gives it
-  with its `int64Value` and `doubleValue` ("Means of observation").
+- The original read probes record tagged values. They record strings directly, data as
+  hexadecimal digits, dates as intervals, and arrays and dictionaries with their nesting.
+  For numbers they record the XML element the writer gives them with their `int64Value`
+  and `doubleValue` ("Means of observation").
 - Binary inputs are spelled as hexadecimal digits laid out by A5 with one-byte offsets and
   references; the trailer and offset faults of Q3 change one field of such an input.
 - On Linux (toolchain 6.4.3, a local run outside the runner, for the author only): the probes

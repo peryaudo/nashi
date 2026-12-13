@@ -28,4 +28,9 @@ open class NSDecimalNumber: NSNumber, @unchecked Sendable {
     }
 
     open override var decimalValue: Decimal { decimal ?? super.decimalValue }
+
+    // PropertyList.md S18. Printing the binary64 value loses significant digits.
+    internal override func describe() -> String {
+        decimal?.description ?? super.describe()
+    }
 }
