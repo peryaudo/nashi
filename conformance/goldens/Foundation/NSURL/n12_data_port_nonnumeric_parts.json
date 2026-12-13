@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n12_data_port_nonnumeric_parts",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "host"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": "/"
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "http"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6bc9d1ca17824773a0929450161783a3c2b3326e5bbc8ada2fcce05d1bb69a1"
+}

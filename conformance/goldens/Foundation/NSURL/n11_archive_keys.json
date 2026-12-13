@@ -1,0 +1,16 @@
+{
+  "probe": "Foundation/NSURL/n11_archive_keys",
+  "records": [
+    {
+      "key": "object_key_sets",
+      "kind": "value",
+      "value": [
+        ["$class", "NS.base", "NS.relative"],
+        ["$class", "NS.base", "NS.relative"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4eedd92fbde4af140cb117653b91426e4de2267bcfacefc89d30d2ff143180c"
+}

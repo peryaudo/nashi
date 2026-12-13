@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NSURL/n12_data_invalid_network_reference",
+  "records": [
+    {
+      "key": "class_absolute",
+      "kind": "value",
+      "value": "http://[invalid/path"
+    },
+    {
+      "key": "init_absolute",
+      "kind": "value",
+      "value": "http://[invalid/path"
+    },
+    {
+      "key": "class_relative",
+      "kind": "value",
+      "value": "http://[invalid/path"
+    },
+    {
+      "key": "init_relative",
+      "kind": "value",
+      "value": "http://[invalid/path"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a95b4fa6144be5af3ace01cb21e08a8e29f68f644de176a490a241a87918cb6"
+}
