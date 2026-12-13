@@ -922,7 +922,7 @@ func convert(_ value: %s) { struct Local { } }
 
     def test_check_keeps_both_ids_and_name_in_a_fresh_protected_report(self):
         self.put("conformance/probes/Alpha/Beta/PublicSide.swift", "func concealedName() {}")
-        self.put("conformance/holdout/Alpha/Beta/OtherSide.swift", "func concealedName() {}")
+        self.put(os.path.join(TREES[1][0], "Alpha/Beta/OtherSide.swift"), "func concealedName() {}")
         reports = set()
         for _ in range(2):
             result = self.run_tool("--check")

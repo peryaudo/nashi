@@ -100,7 +100,7 @@ class DaemonCase(test_run.OracleRunCase):
         shutil.copytree(os.path.join(REPO, "oracle", "OracleHost", "Sources"), os.path.join(self.main, "oracle", "OracleHost", "Sources"))
         for name in ("judge.py", "compare.py"):  # the reader of the lists of passing probes (ADR-0059)
             self.write("tools/comparator/" + name, self.read(os.path.join(REPO, "tools", "comparator", name)))
-        self.write("toolchain/SWIFT_VERSION", b"6.4.3\n")
+        self.write("toolchain/SWIFT_VERSION", self.read(os.path.join(REPO, "toolchain", "SWIFT_VERSION")))
         self.write(".gitignore", b".worktrees/\noracle/results/\noracle/cache/\noracle/queue/\nharness/state/\n")
         self.write("tools/r2", FAKE_R2.encode())
         os.chmod(os.path.join(self.main, "tools", "r2"), 0o755)
@@ -115,6 +115,9 @@ class DaemonCase(test_run.OracleRunCase):
         for name in list(self.environment):
             if name.startswith("GIT_") or name.startswith("R2_") or name == "SIMCTL_CHILD_TZ":
                 del self.environment[name]
+        # Keep the pinned compiler available to gen-registry when HOME moves into the fixture.
+        toolchains = os.environ.get("NASHI_TOOLCHAIN_DIR") or os.path.expanduser("~/.local/toolchains")
+        self.environment["NASHI_TOOLCHAIN_DIR"] = os.path.abspath(toolchains)
         os.makedirs(os.path.join(self.tmp, "home"))
         self.environment.update({"PATH": self.bin + os.pathsep + self.environment["PATH"], "FAKE_ORACLE": self.state,
                                  "HOME": os.path.join(self.tmp, "home"), "ORACLE_HOST": "fake-mac", "ORACLE_REPO_DIR": self.mac,
@@ -929,12 +932,20 @@ class HeldBack(DaemonCase):
 
     def test_redeclaration_is_cached_until_the_other_probe_changes(self):
         a = self.probe("Foundation/Data/count")
-        source = self.read(os.path.join(self.root, "conformance", "probes", a + ".swift")) + b"func helper() {}\n"
-        self.write("conformance/probes/%s.swift" % a, source)
+        public = "conformance/probes/%s.swift" % a
+        base = self.read(os.path.join(self.root, public))
+        self.write(public, base + b"func helper() {}\n")
         other = "conformance/%s/%s.swift" % (HELD, self.k)
         original = self.read(os.path.join(self.root, other))
         quoted = "func helper() { let %s = 1 }" % self.MARKER
         self.write(other, original + quoted.encode() + b"\n")
+        self.assertEqual(self.ask(a, self.k), 2, self.stderr)
+        self.assertRegex(self.result["error"], r"^gen-registry: Foundation/Data: see conformance/holdout/\.[\w-]+\.txt\Z")
+        self.assertEqual((self.queued(), self.sent()), ([], 0))
+
+        # An iOS-only clash reaches the daemon and exercises its build-error cache.
+        source = base + b"#if os(iOS)\nfunc helper() {}\n#endif\n"
+        self.write(public, source)
         self.machine["notes_into"] = {a: [self.k, quoted]}
         self.assertEqual(self.ask(a, self.k), 1, self.stderr)
         failed = self.probe_entry(a)
