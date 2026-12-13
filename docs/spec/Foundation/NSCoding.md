@@ -4,7 +4,7 @@
 **Ten-entry replacement (ADR-0140): done.** The kept branch already
 contains the probe author's replacement, commit `624394bf2`, which changes
 those ten entries and no other; a finding stated at `8b47f2448` predates it.
-All ten entries match main at `a4b4f0dff` in keys, key order and values,
+Each of the ten entry blocks matches main at `aadbfaccc` byte for byte,
 including `area`, `compileProbe` and `membersTranscribed`. The
 compile probes and goldens it asks to keep are present (two under NSCoding, the
 eight `Unit` classes' under Foundation/Measurement), and no listing entry names
@@ -2200,7 +2200,7 @@ Foundation/Measurement, the eight class entries under `Foundation/TypeIndex`.
 Under ADR-0140 these ten entries (`JSONSerialization`,
 `NSGetSizeAndAlignment(_:_:_:)` and the eight `Unit` classes) are main's, taken
 verbatim. All ten entries were rechecked against `api-docs/Foundation.json` at
-main `a4b4f0dff`: each has the same keys, key order and values. A request that
+main `aadbfaccc`: each entry block is the same text, byte for byte. A request that
 writes the function as `NSGetSizeAndAlignment(_:_:_:_:)` means the `(_:_:_:)`
 entry: the listing has three parameters and no entry under the four-label name.
 The entries name `Foundation/TypeIndex` compile probes from main. Those probe
