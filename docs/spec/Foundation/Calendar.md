@@ -572,9 +572,13 @@ Conformances of `Calendar` (no member pages)
   buddhist, republicOfChina, islamicTabular, iso8601, vietnamese, bangla, malayalam, odia, tamil)
   are probed at one instant in `component_isRepeatedDay_more_icu_calendars`: all answer false
   but `.iso8601`, which answers nil (as `.gregorian`).
-- Vietnamese dates before the astronomical zone change, leap months and dates outside
-  [AICU]'s tables. A scan of the 1967, 2025, 1800 and 2200 lunar months with
-  `isLeapMonth`, `date(from:)` and month addition would check these rules.
+- Vietnamese leap months, dates before the astronomical zone change and dates outside [AICU]'s
+  tables: public probes `identifier_vietnamese_leap_scan_2025`, `..._leap_scan_1967`,
+  `..._scan_1800` and `..._scan_2200` record year, month, day, `isLeapMonth` and the
+  `date(from:)` round trip over 400 days each; `..._month_add_across_leap_2025`,
+  `..._month_add_across_leap_1967` and `..._month_add_from_leap_2025` record `date(byAdding: .month)`
+  from -14 to +14 across a leap month (the add and roll paths, and the ordinal month resolution),
+  and the month and day ranges. Goldens come from the oracle.
 - Intercalary months of `.gujarati`, `.kannada`, `.marathi`, `.telugu`, `.vikram`: 2025 has none.
   `identifier_<id>_leap_month_2023` records era, year, month, day and `isLeapMonth` over 100 days
   from 2023-07-01 (the Hindu lunisolar leap month of 2023 falls in them) and the `date(from:)`
