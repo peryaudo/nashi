@@ -12,6 +12,7 @@ public func NSLog(_ format: String, _ args: any CVarArg...) {
 }
 
 public func NSLogv(_ format: String, _ args: CVaListPointer) {
+    let timestamp = Date()
     var kinds: [Int: String.FormatArgument] = [:]
     var objectPositions: [Int] = []
     _ = String.filled(format, wordAt: { position, kind in
@@ -39,7 +40,7 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     guard !message.isEmpty else { return }
 
     let processName = ProcessInfo.processInfo.processName
-    let prefix = "\(logTimestamp) \(processName)[\(getpid()):\(pthread_self())] "
+    let prefix = "\(logDateFormatter.string(from: timestamp)) \(processName)[\(getpid()):\(pthread_self())] "
     let line = prefix + message + (message.utf8.last == 10 ? "" : "\n")
     let bytes = Array(line.utf8)
     logWriteLock.lock()
@@ -57,8 +58,14 @@ public func NSLogv(_ format: String, _ args: CVaListPointer) {
     }
 }
 
-// Use the UTC Unix epoch until the runtime provides a virtual clock.
-private let logTimestamp = "1970-01-01 00:00:00.000"
+private let logDateFormatter: DateFormatter = {
+    let formatter = DateFormatter()
+    formatter.locale = Locale(identifier: "en_US_POSIX")
+    formatter.calendar = Calendar(identifier: .gregorian)
+    formatter.timeZone = TimeZone(secondsFromGMT: 0)
+    formatter.dateFormat = "yyyy-MM-dd HH:mm:ss.SSS"
+    return formatter
+}()
 private let logWriteLock = NSLock()
 
 /// Read a copy of the ABI's argument cursors.

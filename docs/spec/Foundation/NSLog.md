@@ -212,8 +212,8 @@ between runs (U7). What a probe can read through public API is:
 - Both functions use the `String(format:)` formatter and send the resulting UTF-8 message
   directly to the standard error descriptor. Empty formatted messages produce no write, as
   observed in U7 for an empty format and for `%@` with empty text.
-  The prefix uses the UTC Unix epoch with three fractional digits until the runtime provides
-  a virtual clock. It then includes the process name and the bracketed process ID and POSIX
+  The prefix formats the call time from `Date()` in UTC as `yyyy-MM-dd HH:mm:ss.SSS`.
+  It then includes the process name and the bracketed process ID and POSIX
   thread identifier separated by a colon. Concurrent writes are serialized and leave C
   standard I/O buffers alone. A newline is appended when the formatted message lacks a final LF.
 - Object formatting uses `descriptionWithLocale:` with `nil` when the object implements it
