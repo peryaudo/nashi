@@ -181,10 +181,10 @@ Blocks runtime storage symbol with the corresponding observed class name.
 
 Registration uses `NSBlock` as the immediate superclass for all three,
 following the superclass chains above. D4 and D6 identify the storage
-areas by their roles in construction and copying. The oracle supplies
-the registered name and ancestry for each role. For stack and global
-blocks, that oracle evidence comes from class lookup. The Linux
-BlockLiterals test below checks which registered class each literal uses.
+areas by their roles in construction and copying. The simulator records
+the heap name on Swift objects and confirms the stack and global names
+and ancestry by class lookup. The Linux BlockLiterals test below checks
+which registered classes the original Objective-C literals and their copies use.
 
 `make conform FILTER=Foundation/BlockClasses` judged the Nashi target and
 reported `Foundation/BlockClasses: public 20/20 PASS`.
