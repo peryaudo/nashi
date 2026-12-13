@@ -678,3 +678,10 @@ version. Its URL is in `api-docs/Foundation.json`.
 - `NSSwappedDouble` (struct; iOS 2.0)
 - `NSSwappedFloat` (struct; iOS 2.0)
 - `NSSwapShort(_:)` (function; iOS 2.0)
+
+## Probe files
+
+- Public: 268 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`, one per
+  entry with an iOS version, each recording `compiled` = true.
+- Holdout: a sample of the classes, structures and enumerations has a second probe over the same
+  name through its printed type name (`compile_<name>_other`). The public set covers every name.
