@@ -862,3 +862,11 @@ reported `state=exited` and `exit=killed` before the judge printed a verdict.
 A repeat run, tracked as `fm-conform`, also returned `state=exited` and
 `exit=killed`. Its only output was `tools/conform --filter Foundation/FileManager`,
 so it supplied no verdict for the current public probes.
+
+The next worker run, tracked as `filemanager`, also reported `state=exited`
+and `exit=killed` before the target judge printed a verdict.
+
+The kept branch's API index still differs from main for `FileManager` and
+`FileManagerDelegate`. Main has one entry for each type, while the kept branch
+has 73 and 18 entries respectively, counting members and conformances.
+ADR-0137 assigns the reconciliation to the spec author before landing.
