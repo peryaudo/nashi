@@ -213,6 +213,15 @@ scope and return only the strings and identity results to Swift. Passing the
 blocks back to Swift for inspection would leave the original storage in doubt.
 The missing observations are tracked in `docs/known-gaps.md`.
 
+Review answer (cycle of 2026-12-13): the review asked for probes of an uncopied capturing
+Objective-C literal and a file-scope Objective-C literal. No probe source can ask this under
+R29 and the oracle's build step: a probe is one Swift file, so it cannot contain an Objective-C
+block literal or an Objective-C helper, and every Swift route to a block object
+(`unsafeBitCast` of a `@convention(block)` value, including inside `withoutActuallyEscaping`)
+was observed in N1-N8 and gives the heap class. So no probe, public or holdout, was added,
+and no oracle request is needed. The open point stays open until the oracle can build an
+Objective-C helper target.
+
 ### Other areas
 
 The port leaves the garbage-collection areas, including `_NSConcreteAutoBlock`,
