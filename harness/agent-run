@@ -270,6 +270,10 @@ class PlannerSessionLost(Exception):
     pass
 
 
+class PlannerContextExhausted(PlannerSessionLost):
+    pass
+
+
 def planner_session_path():
     return Path(ROOT, "harness", "state", "planner-session")
 
@@ -305,20 +309,21 @@ def save_planner_session(session):
             temporary.unlink(missing_ok=True)
 
 
-def planner_session_loss(done, answer, reason, record):
+def check_planner_session_loss(done, answer, reason, record):
     turns = record.get("turns")
-    if done.returncode < 0 or answer is not None or (turns is not None and (type(turns) is not int or turns != 0)):
+    if done.returncode < 0 or answer is not None:
         return None
     diagnostics = [done.stderr, reason]
     if not done.stdout.lstrip().startswith(("{", "[")):
         diagnostics.append(done.stdout)
     if any(LIMIT.search(detail) for detail in diagnostics):
         return None
-    if turns == 0 and any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
-        return "Claude exhausted the session context"
-    if any(SESSION_REFUSED.search(detail) for detail in diagnostics):
-        return "Claude refused the stored session id"
-    return None
+    if any(CONTEXT_EXHAUSTED.search(detail) for detail in diagnostics):
+        raise PlannerContextExhausted("Claude exhausted the session context")
+    if (turns is None or (type(turns) is int and turns == 0)) and any(
+        SESSION_REFUSED.search(detail) for detail in diagnostics
+    ):
+        raise PlannerSessionLost("Claude refused the stored session id")
 
 
 def start_long_run(request, role, deadline, sandboxed):
@@ -516,24 +521,23 @@ def run_claude(role, front, schema, task, cleanup, deadline, saved_session=None)
         done, results, waited = run_session(command, prompt, role, cleanup, deadline)
         answer, reason, record = claude_answer(done, schema)
         reported_session = record.get("session")
-        if saved_session is not None and not turn and waited is None and not results:
-            loss = planner_session_loss(done, answer, reason, record)
-            if loss:
-                raise PlannerSessionLost(loss)
+        different_session = reported_session is not None and reported_session != session
+        if saved_session is not None:
+            check_planner_session_loss(done, answer, reason, record)
+            if different_session and (answer is not None or not reason):
+                raise PlannerSessionLost("Claude resumed a different session")
         if turn:
-            if saved_session is None and reported_session is not None and reported_session != session:
+            if different_session:
                 raise ContinuationFailed("Claude resumed a different session")
             if answer is None or (isinstance(answer, str) and not answer.strip()):
                 raise ContinuationFailed(f"Claude continuation gave no answer: {reason or 'missing or empty answer'}")
         if waited is None:
-            if turn and saved_session is not None and reported_session is not None:
-                cleanup["session"] = reported_session
             return answer, reason, record
 
-        if not turn or (saved_session is not None and reported_session is not None):
-            session = reported_session
-            if not isinstance(session, str) or not session.strip():
+        if not turn:
+            if not isinstance(reported_session, str) or not reported_session.strip():
                 raise ContinuationFailed("Claude cannot continue after a running command without a recorded session id")
+            session = reported_session
             cleanup["session"] = session
         if turn == MAX_CONTINUATIONS:
             raise ContinuationFailed(f"Claude reached the limit of {MAX_CONTINUATIONS} continuations (running command)")
@@ -752,6 +756,8 @@ def main():
                 try:
                     answer, reason, record = run_claude(role, front, schema, task, cleanup, deadline, saved_session)
                 except PlannerSessionLost as error:
+                    if isinstance(error, PlannerContextExhausted):
+                        planner_session_path().unlink(missing_ok=True)
                     session_mode = dict(session_mode="fresh", fresh_reason=str(error))
                     cleanup.update(session_mode)
                     cleanup.pop("session", None)
@@ -786,7 +792,7 @@ def main():
         if answer is not None:
             print(json.dumps(answer))
             return 0
-        if cleanup.get("continuations") or not LIMIT.search(reason):
+        if (cleanup.get("continuations") and not replacing_session) or not LIMIT.search(reason):
             break
         sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
         time.sleep(LIMIT_WAIT_S)

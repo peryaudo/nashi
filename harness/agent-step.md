@@ -21,9 +21,11 @@ The Claude planner keeps its last successful session id in the ignored
 `harness/state/planner-session` file. Each invocation uses `claude -p`
 with the usual flags, adds `--resume <id>` when there is a saved id, and
 sends the new task on stdin. If Claude refuses the id, returns a result
-from a different session or without a session id, or exhausts the
-session's context, the runner tries the same task once in a fresh
-session within the same time cap. An answer saves the id atomically.
+from a different session, or exhausts the session's context, even after
+work or during a continuation, the runner tries the same task once in a fresh
+session within the same time cap. Context exhaustion clears the stored id
+before the fresh attempt. An answer without a valid session id fails the
+step. An answer with a valid id saves it atomically.
 Usage limits, other API errors, the cap and signals leave the saved id
 in place. If the fresh attempt hits a usage limit, the runner waits and
 returns 75 so the caller can retry. Other roles never use the file.

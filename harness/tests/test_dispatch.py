@@ -3479,10 +3479,18 @@ if session and task == "refused":
     sys.exit("No conversation found with session ID: " + session)
 if task == "always-refused":
     sys.exit("No conversation found")
-if session and task == "continued-context":
+if session and task in ("continued-context", "continued-different"):
     subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.3)"])
 if session and task.endswith("Finish the task and give your final answer."):
-    task = "context"
+    previous = json.loads(Path("calls.jsonl").read_text().splitlines()[-2])
+    if previous["task"] == "continued-different":
+        task = "different"
+    else:
+        task = "context"
+if task == "always-context":
+    if not session:
+        sys.exit("Fresh attempt failed")
+    task = "context-after-work"
 if session and task in ("limit", "context", "context-after-work", "api"):
     error, status = {
         "limit": ("Usage limit reached", 429),
@@ -3495,7 +3503,11 @@ if session and task in ("limit", "context", "context-after-work", "api"):
                       "num_turns": int(task == "context-after-work")}))
     sys.exit(1)
 if session and task == "different":
-    session = "unexpected-session"
+    print(json.dumps({"session_id": "unexpected-session", "result": "discard this answer"}))
+    sys.exit(0)
+if task == "missing-id":
+    print(json.dumps({"result": task}))
+    sys.exit(0)
 print(json.dumps({"session_id": session or task + "-session", "result": task}))
 """, 0o755)
         self.planner_state = root / "harness/state/planner-session"
@@ -3536,6 +3548,8 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
         for task, reason in (
             ("refused", "Claude refused the stored session id"),
             ("context", "Claude exhausted the session context"),
+            ("context-after-work", "Claude exhausted the session context"),
+            ("different", "Claude resumed a different session"),
         ):
             with self.subTest(task=task):
                 previous = self.planner_state.read_text().strip()
@@ -3553,46 +3567,42 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
                 self.assertEqual((step["session_mode"], step["fresh_reason"], step["session"]),
                                  ("fresh", reason, task + "-session"))
 
-    def test_planner_accepts_an_answer_under_a_new_session_id(self):
-        self.planner_session_fixture()
-        first = self.plan("first")
-        self.assertEqual(first.returncode, 0, first.stderr)
-        ran = self.plan("different")
-        self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, "different"), ran.stderr)
-        self.assertEqual(self.planner_state.read_text(), "unexpected-session\n")
-        first_call, resumed = self.planner_records("calls.jsonl")
-        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
-                                   "task": "different"})
-        _, step = self.planner_records("steps.jsonl")
-        self.assertEqual((step["session_mode"], step["session"]), ("resumed", "unexpected-session"))
-
-    def test_planner_ends_the_step_when_context_runs_out_after_work(self):
-        self.planner_session_fixture()
-        first = self.plan("first")
-        self.assertEqual(first.returncode, 0, first.stderr)
-        ran = self.plan("context-after-work")
-        self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
-        self.assertIn("context_length_exceeded", ran.stderr)
-        self.assertEqual(self.planner_state.read_text(), "first-session\n")
-        first_call, resumed = self.planner_records("calls.jsonl")
-        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
-                                   "task": "context-after-work"})
-
-    def test_planner_ends_the_step_when_a_continuation_runs_out_of_context(self):
+    def test_planner_replays_the_original_task_when_a_continuation_loses_the_session(self):
         self.make_rebase(0, conflict=False)
         self.planner_session_fixture()
         first = self.plan("first")
         self.assertEqual(first.returncode, 0, first.stderr)
-        ran = self.plan("continued-context")
+        for task, reason in (
+            ("continued-context", "Claude exhausted the session context"),
+            ("continued-different", "Claude resumed a different session"),
+        ):
+            with self.subTest(task=task):
+                previous = self.planner_state.read_text().strip()
+                before = self.planner_records("calls.jsonl")
+                ran = self.plan(task)
+                self.assertEqual((ran.returncode, json.loads(ran.stdout)), (0, task), ran.stderr)
+                self.assertEqual(self.planner_state.read_text(), task + "-session\n")
+                resumed, continued, fresh = self.planner_records("calls.jsonl")[len(before):]
+                expected = before[0]["args"] + ["--resume", previous]
+                self.assertEqual(resumed, {"args": expected, "task": task})
+                self.assertEqual(continued["args"], expected)
+                self.assertTrue(continued["task"].endswith("Finish the task and give your final answer."))
+                self.assertEqual(fresh, {"args": before[0]["args"], "task": task})
+                step = self.planner_records("steps.jsonl")[-1]
+                self.assertEqual((step["session_mode"], step["fresh_reason"], step["session"]),
+                                 ("fresh", reason, task + "-session"))
+
+    def test_planner_rejects_an_answer_without_a_session_id(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        ran = self.plan("missing-id")
         self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
-        self.assertIn("Claude continuation gave no answer", ran.stderr)
-        self.assertIn("context_length_exceeded", ran.stderr)
+        self.assertIn("Claude answered without a valid planner session id", ran.stderr)
+        first_call, resumed = self.planner_records("calls.jsonl")
+        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
+                                   "task": "missing-id"})
         self.assertEqual(self.planner_state.read_text(), "first-session\n")
-        first_call, resumed, continued = self.planner_records("calls.jsonl")
-        expected = first_call["args"] + ["--resume", "first-session"]
-        self.assertEqual(resumed, {"args": expected, "task": "continued-context"})
-        self.assertEqual(continued["args"], expected)
-        self.assertTrue(continued["task"].endswith("Finish the task and give your final answer."))
 
     def test_planner_keeps_session_on_limit_and_other_api_errors(self):
         self.planner_session_fixture()
@@ -3626,6 +3636,19 @@ print(json.dumps({"session_id": session or task + "-session", "result": task}))
         _, step = self.planner_records("steps.jsonl")
         self.assertEqual((step["ok"], step["session_mode"], step["fresh_reason"]),
                          (False, "fresh", "Claude refused the stored session id"))
+
+    def test_failed_fresh_attempt_leaves_the_exhausted_id_cleared(self):
+        self.planner_session_fixture()
+        first = self.plan("first")
+        self.assertEqual(first.returncode, 0, first.stderr)
+        failed = self.plan("always-context")
+        self.assertEqual((failed.returncode, failed.stdout), (1, ""), failed.stderr)
+        self.assertIn("Fresh attempt failed", failed.stderr)
+        self.assertFalse(self.planner_state.exists())
+        first_call, resumed, fresh = self.planner_records("calls.jsonl")
+        self.assertEqual(resumed, {"args": first_call["args"] + ["--resume", "first-session"],
+                                   "task": "always-context"})
+        self.assertEqual(fresh, {"args": first_call["args"], "task": "always-context"})
 
     def test_other_role_ignores_the_planner_state_file(self):
         self.planner_session_fixture()
