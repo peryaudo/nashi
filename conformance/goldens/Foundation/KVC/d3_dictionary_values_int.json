@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/d3_dictionary_values_int",
+  "records": [
+    {
+      "key": "i",
+      "kind": "value",
+      "value": -6
+    },
+    {
+      "key": "keys",
+      "kind": "value",
+      "value": ["i"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3252e56e2f622dd75fd519e31ea69ae21ea22ccf529dd2341b0801a05d9323dc"
+}

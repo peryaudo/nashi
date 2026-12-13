@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m3_set_proxy_remove",
+  "records": [
+    {
+      "key": "count_after",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "tags",
+      "kind": "value",
+      "value": ["u", "w"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fac127ecac5d497f2a50d3ff922020ab55235bc031f4e6b7a9c0daf4dd95272c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/KVC/m2_indexed_methods_remove_at",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["remove:1"]
+    },
+    {
+      "key": "store",
+      "kind": "value",
+      "value": [5, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2a0fe6cb1f58c41ed31d43638f8a3647959497454e88c5d4e0dcf0ff678afb9"
+}
