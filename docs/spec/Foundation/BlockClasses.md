@@ -112,6 +112,12 @@ global storage under D6. The name and chain probes identify the inspected
 Swift objects as `__NSMallocBlock__`. N9 establishes the ancestry of the
 stack and global classes by name lookup.
 
+Not covered: the dynamic class of an uncopied Objective-C stack or global block
+literal. Probes are Swift only (R41), run on Linux as well, and Swift closures
+never yield an uncopied stack block, so no probe can observe those literals.
+The stack and global classes stay established by name and ancestry only, and
+no claim here ties them to a literal's dynamic class.
+
 ## Observed
 
 ### N1–N6. Names, superclass chains and copy identity
