@@ -426,6 +426,11 @@ and `NSLocale`, with every string written in ASCII escapes.
   as a bare subtag, with a variant after a region that is recased or aliased, and with a
   keyword: at which length, if any, the result stops being the canonical form, and what
   replaces it.
+- U47. `nslocale_measurement_system_for_key` and `nslocale_measurement_system_by_region`:
+  the string `NSLocale.object(forKey: .measurementSystem)` gives for US, UK and metric
+  locales; whether the `ms`, `measure` and `rg` keywords change it, and whether a bridged
+  `Locale` answers the same; and, over every two-letter region code, which regions give a
+  string other than "Metric".
 
 Domain sweeps. U39 to U43 record the alias and script-default domains whole instead of sampling
 them (R68). Most inputs come from a rule (every two- and three-letter language subtag, crossed
