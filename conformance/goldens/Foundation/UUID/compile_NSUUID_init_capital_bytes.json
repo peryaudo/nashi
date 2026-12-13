@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/UUID/compile_NSUUID_init_capital_bytes",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "878a62923a94d505a50c2cfb5a0ce3a0fc55ba50bbfc3f0d251bd4655463f25d"
+}
