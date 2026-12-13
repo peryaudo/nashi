@@ -92,6 +92,8 @@ request is needed for that.
 No replacement probe is added: the question is about the app bundle, and asking it some other
 way only so that it builds would fit the probe to the implementation. Until then the item's goal
 of public probes passing on the target is unmet for this one probe.
+A later check of `main`'s `Sources/` found no `Bundle` declaration and no
+`object(forInfoDictionaryKey:)`, and `Foundation/Bundle` is still open in `BACKLOG.md`.
 
 ### Not in this area
 
