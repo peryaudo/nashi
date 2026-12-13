@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/s8_string_to_selector",
+  "records": [
+    {
+      "key": "undefined_keys",
+      "kind": "value",
+      "value": ["sel"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_spelled_selector",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1604a341a9592a0a2bc1761a609d2edf30a7c24c1b60b0b1ded87cacb858859"
+}

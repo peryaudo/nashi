@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_string_to_cstring",
+  "records": [
+    {
+      "key": "undefined_keys",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad257950445a1d64e9a343dd957dd5899dc33cf96db423cbdf780b46a51f05d4"
+}

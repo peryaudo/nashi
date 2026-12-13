@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_responder_to_range",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "length",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "265de5b8faf6a3ac1ab7c9335cc2e95fac7ad811b4dddacc31b26df3f176025f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_string_to_pointer",
+  "records": [
+    {
+      "key": "undefined_keys",
+      "kind": "value",
+      "value": ["p"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "is_nil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3abd526f06c177283a7483b9edc67f5e58f51f8d2aac231a2ac7b070ece5f6f4"
+}

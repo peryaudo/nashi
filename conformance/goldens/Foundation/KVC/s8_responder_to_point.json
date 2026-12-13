@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_responder_to_point",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efaa2bc25203f9defe1dce46ca10a53226f7e1fe776ceb82c24cd65bc01184d2"
+}

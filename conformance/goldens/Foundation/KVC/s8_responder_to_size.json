@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/KVC/s8_responder_to_size",
+  "records": [
+    {
+      "key": "asked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0aececfde90b39aedfd1b19b8630417bccc57e15e4a713dff46285b0c95a22"
+}
