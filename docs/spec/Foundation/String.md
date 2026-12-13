@@ -377,6 +377,18 @@ Each item is followed by the public probes that record it.
   person `0..<2` (`range_partial_grapheme`, `range_zwj_sequence`).
 - Regex search with `backwards` still finds the first digit run at `1..<2`
   (`range_regex_backwards`). An empty match gives `0..<0` (`range_regex_empty_match`).
+- `range_regex_composed_literal_vs_decomposed` records a full match in both
+  directions between composed and decomposed spellings of é. A dot spans both
+  scalars of the decomposed grapheme, and a literal base character alone misses.
+  These results differ from matching those patterns with ICU's scalar semantics.
+- `range_regex_substring_subrange_options` records base-relative UTF-16 offsets
+  for a slice with an explicit search range. The match at the range start is
+  `6..<9` with regex alone, case-insensitive regex, and anchored case-insensitive
+  regex. Moving the range start back onto a space causes the anchored search to
+  miss. The caret matches at the range start.
+- Not probed for regex search: whether a non-nil Turkish locale changes a
+  case-insensitive match between `I` and dotless `ı` in an explicit subrange,
+  or how a word boundary matches next to an apostrophe.
 - With `numeric`, `7` matches `6..<7` in `file007` and `file7` misses (`range_numeric_option`).
 - Two options omitted by [range] change a miss into a match. `diacriticInsensitive`
   finds `naive` in `naïve` at `0..<5` (`range_diacritic_insensitive`), and
@@ -1323,13 +1335,12 @@ Unspecified: confirm with a probe (target declarations; probes named per item):
   `-` go, as do U+2018, U+2019 and U+201C (categories Pi and Pf). An input made only of
   full stops leaves the empty string. `$` (category Sc) stays, so currency symbols are not
   members. This fits the documented P* and adds no member beyond it.
-  Not probed: (a) Whether membership is exactly P* for every BMP and
-  supplementary scalar, or departs from it at some scalars the way `alphanumerics` does (Y5). A
-  probe recording `contains(_:)` for every scalar, one plane per probe, separates "exactly P*
-  of the target's Unicode version" from "P* with listed exceptions". (b) Whether symbol
-  categories next to punctuation (Sm `+`, Sk `^`, Sc `$`, So U+00A9) and the ASCII
-  characters `#`, `%`, `&`, `*`, `@`, `\`, `_` (all Po or Pc) are members. A probe over all
-  of ASCII, in the form of `characterSet_contains_ascii_<set>` (Y4), settles the ASCII cases.
+  Full scalar membership runs are recorded by `characterSet_punctuation_whole_bmp`
+  and `characterSet_punctuation_plane1` through `characterSet_punctuation_plane16`.
+  `characterSet_punctuation_ascii` and `characterSet_punctuation_latin1` record
+  the runs in those subdomains. In `characterSet_punctuation_adjacent_categories`,
+  all sampled punctuation scalars are members and all sampled symbols and separators
+  are absent.
 
 Not probed (target declarations): `letters.contains(_:)` for the two Tangut ranges
 in Y5 (Nashi uses the documented letter category there). For X16, check the same
