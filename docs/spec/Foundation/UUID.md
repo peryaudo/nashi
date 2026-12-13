@@ -279,6 +279,10 @@ golden of that text; each is repaired under its id.
   the Xcode version used to build it. Confirming runtime behavior also requires an iOS
   26.4 or later simulator and the deterministic generator case above.
   `docs/known-gaps.md` tracks this gap.
+  The review finding that asks for this confirmation was checked again on 2026-12-13:
+  `oracle/ORACLE_ENV.json` still pins Xcode 26.3 with iOS 26.2, and the golden's
+  `source_sha256` is that of the current probe text. No probe or golden changed, and a new
+  oracle request under this pin would not observe the call. It stays open until the pin moves.
 
 ## Declarations
 
