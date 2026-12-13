@@ -555,6 +555,9 @@ else:
     answer = {{"findings": []}}
 print(json.dumps({{"structured_output": answer}}))
 """, 0o755)
+        # Landing requires the scratch root to be clean.
+        git(root, "add", "--", "harness/agent-run", ".claude/agents", "claude")
+        git(root, "commit", "-qm", "install real runner and stand-in session")
         with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
             result = self.flow("fix", ARGS, timeout=15)
         self.assertEqual(result["status"], "landed", result)
