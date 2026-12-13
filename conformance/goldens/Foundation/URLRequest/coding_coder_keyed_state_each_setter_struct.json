@@ -1,0 +1,448 @@
+{
+  "probe": "Foundation/URLRequest/coding_coder_keyed_state_each_setter_struct",
+  "records": [
+    {
+      "key": "none_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "none_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "none_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "none_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "url_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "url_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "url_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "url_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "cachePolicy_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "cachePolicy_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cachePolicy_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cachePolicy_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):132"]
+    },
+    {
+      "key": "mainDocumentURL_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "mainDocumentURL_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "mainDocumentURL_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "mainDocumentURL_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "networkServiceType_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "networkServiceType_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "networkServiceType_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "networkServiceType_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "allowsCellularAccess_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allowsCellularAccess_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allowsCellularAccess_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsCellularAccess_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):12"]
+    },
+    {
+      "key": "allowsExpensiveNetworkAccess_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allowsExpensiveNetworkAccess_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allowsExpensiveNetworkAccess_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsExpensiveNetworkAccess_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "allowsConstrainedNetworkAccess_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allowsConstrainedNetworkAccess_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allowsConstrainedNetworkAccess_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsConstrainedNetworkAccess_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "allowsUltraConstrainedNetworkAccess_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allowsUltraConstrainedNetworkAccess_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allowsUltraConstrainedNetworkAccess_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsUltraConstrainedNetworkAccess_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "allowsPersistentDNS_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allowsPersistentDNS_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allowsPersistentDNS_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allowsPersistentDNS_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "assumesHTTP3Capable_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "assumesHTTP3Capable_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "assumesHTTP3Capable_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "assumesHTTP3Capable_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "requiresDNSSECValidation_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "requiresDNSSECValidation_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "requiresDNSSECValidation_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "requiresDNSSECValidation_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "attribution_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "attribution_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "attribution_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attribution_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "cookiePartitionIdentifier_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "cookiePartitionIdentifier_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "cookiePartitionIdentifier_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cookiePartitionIdentifier_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "httpMethod_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "httpMethod_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "httpMethod_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "httpMethod_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "allHTTPHeaderFields_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "allHTTPHeaderFields_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "allHTTPHeaderFields_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "allHTTPHeaderFields_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "setValue_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "setValue_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "setValue_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setValue_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "addValue_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "addValue_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "addValue_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "addValue_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "httpBody_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "httpBody_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "httpBody_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "httpBody_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "httpBodyStream_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "httpBodyStream_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "httpBodyStream_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "httpBodyStream_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):4"]
+    },
+    {
+      "key": "httpShouldHandleCookies_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "httpShouldHandleCookies_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "httpShouldHandleCookies_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "httpShouldHandleCookies_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):6"]
+    },
+    {
+      "key": "httpShouldUsePipelining_stored",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):0"]
+    },
+    {
+      "key": "httpShouldUsePipelining_failed",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "httpShouldUsePipelining_decodedNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "httpShouldUsePipelining_reencoded",
+      "kind": "value",
+      "value": ["number(c):0", "number(q):68"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1c2dc2b2ab52e99fa4ed0e9a5dfd42f5bdef3b6dc0e36f747e1fa02cf06da0e"
+}
