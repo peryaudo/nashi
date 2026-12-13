@@ -745,8 +745,7 @@ The following gaps include the answers from later runs where a public golden now
   each port with the input number's `intValue` for 42.75, NaN, both infinities,
   `Double.greatestFiniteMagnitude` and `UInt64.max`. Negative conversions reach the
   value type's negative-port precondition on the target. These are target choices. Public probes `NSURLComponents_members_getters_equal_value`,
-`…_ranges_port`, `…_ranges_non_ascii_host`, `…_setter_invalid_{scheme,user,host}`,
-`…_port_{fraction,nan,infinity,greatest_finite,uint64_max,negative}`, `…_init_encoding_invalid`,
+`…_ranges_port`, `…_ranges_non_ascii_host`, `…_port_{fraction,nan,infinity,greatest_finite}`, `…_init_encoding_invalid`,
 `…_init_url_resolving_{true,false}`, `compile_NSURLComponents_init_URL_resolvingAgainstBaseURL`,
 `…_url_relativeTo`, `…_ranges_nil_string`, `…_port_identity` and `…_percent_encoded_path_nil` ask
 U31 (a)–(f) on the oracle; the target's answers stay unverified until their goldens exist.
@@ -781,6 +780,18 @@ is recorded for any of their inputs:
   Unspecified: confirm with a probe whether the stop comes from the direct `as AnyObject` of the
   copy (a probe that only makes that cast and records `true` after it: returns, or stops) or from
   the load of its word. N9 stays open.
+
+Oracle request 001797128026326-85f7b6ac ran five probes that each ended the process on an uncaught
+`NSInvalidArgumentException` before recording; they never had a golden and were discarded:
+
+- Assigning `port` an `NSNumber` that is negative as a signed 64-bit value (receiver: `NSURLComponents`
+  from `"http://h/"` or `NSURLComponents()`; inputs: `-1`, `UInt64.max`): "negative port number".
+- Assigning an invalid string to `scheme` (`"1a"`), `percentEncodedUser` (`"a b"`) or
+  `percentEncodedHost` (`"["`) of an `NSURLComponents` from `"http://h/"`: "invalid characters in ...".
+  Precondition: assigning a value the component's syntax does not allow, or a negative port.
+  Bounding probes: `NSURLComponents_members_port_zero_step`, `..._port_int64_max_step`,
+  `..._setter_valid_scheme`, `..._setter_valid_user`, `..._setter_valid_host`, and the existing
+  `port_*` probes.
 
 No other call of this area is recorded as ending the oracle host's process. The target also
 stops on unconditional conversion of a nil `NSURLQueryItem` to `URLQueryItem` (T1).

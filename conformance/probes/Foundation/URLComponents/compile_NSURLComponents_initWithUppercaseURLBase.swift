@@ -4,6 +4,6 @@ import ProbeKit
 
 func probe_Foundation_URLComponents_compile_NSURLComponents_initWithUppercaseURLBase(_ r: Recorder) {
     let u = URL(string: "https://h/a")!
-    let o = NSURLComponents(URL: u, resolvingAgainstBaseURL: true)
+    let o = NSURLComponents(url: u, resolvingAgainstBaseURL: true)
     r.record("compiled", o != nil)
 }
