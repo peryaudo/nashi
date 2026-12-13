@@ -303,8 +303,9 @@ Each item names the inputs whose answers settle it. Paths are written as their i
   with zero length. Missing positions include -1, the end index, and `Int.max`, and return
   `NSNotFound`. Probes `ns_init_indexes_length_prefix_and_nil`,
   `ns_length_and_index_atposition_basic`, and `ns_index_atposition_out_of_range`.
-- U18 and U34 remain open. The address-normalized reference descriptions need a stable probe
-  for empty, short, and longer paths, including construction through the bridge.
+- U18 and U34 are probed, awaiting the oracle: `ns_description_address_normalized` (hex
+  addresses replaced by a token, for empty, `(index: 0)`, two and three indexes) and
+  `ns_description_bridged_vs_constructed` (bridged against constructed text).
 - U19–U20. Appending preserves the receiver and the supplied signed index. Removing the sole
   node or removing from an empty path gives an empty path. Reference comparison puts
   `[-1]` after `[0]` and `[Int.min]` after `[Int.max]`, opposite to value comparison.
