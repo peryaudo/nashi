@@ -188,15 +188,10 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 
 ### K: what the compiler decides (compile probes)
 
-- K1. Whether `ProcessInfo` is a subclass of `NSObject` on the simulator: a probe that assigns
-  `ProcessInfo.processInfo` to a constant of type `NSObject` compiles or is refused (the class page
-  lists `NSObject` as the superclass).
 - K2. Whether `ProcessInfo()` compiles: the page lists no initializer, `NSObject` has `init()`.
   Answers: compiles (and then whether the object is `processInfo`, P2), or refused.
 - K3. Whether `OperatingSystemVersion` is `Equatable`, `Hashable`, `Codable` on the simulator:
   three probes, each using one (`==`, a `Set`, `JSONEncoder`), compile or are refused.
-- K4. Whether a component of a `var OperatingSystemVersion` can be assigned
-  (`v.majorVersion = 1`): compiles or is refused.
 - K5. Whether `ProcessInfo.processInfo.userName` compiles for iOS: refused as unavailable is what
   the pages lead to.
 - K6. Whether `ThermalState` and `ActivityOptions` are `CaseIterable` / `Comparable`: the pages do
@@ -204,6 +199,12 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 - K7. Whether `operatingSystem()` warns as deprecated (the diagnostic text is the answer).
 
 ## Oracle results and implementation
+
+- K1. Assigning the shared instance to an `NSObject` compiles
+  (`compile_superclass_NSObject`).
+- K4. Both version initializers compile (`compile_OperatingSystemVersion_init`).
+  All three components can be reassigned and read back
+  (`compile_OperatingSystemVersion_mutable`).
 
 - P1, P3–P6. The shared object retains its identity across reads
   (`p1_shared_identity*`). Arguments equal the Swift command line (`p3_arguments_equal_commandline`).
@@ -218,7 +219,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
   is the process identifier in decimal without zero padding
   (`g2_shape`, `g2_contains_pid`). The last is 16 uppercase hexadecimal digits.
   Two reads produced distinct strings with the same field count and PID
-  (`g3_changing_field`).
+  (`g3_changing_field`). In the pair recorded by `g4_field_repetition`, every field
+  except the PID differed, and the PID field had five digits. The decimal PID
+  spelling observed by `g2_shape` and `g2_contains_pid` varies in width with the PID.
   The hostname was absent (`g2_contains_host`), contrary to the documentation. The
   target uses a fresh UUID, the unpadded decimal PID,
   and a process-local counter.
@@ -262,9 +265,9 @@ longer than needed for an asynchronous block (`performExpiringActivity`), and bo
 
 ## Not probed
 
-- The compile probes establish the member types and Sendable conformances. Direct superclass
-  assignment, construction, version conformance checks, component assignment, availability,
-  and the deprecated OS diagnostic remain open (K1–K7). The deprecated OS return values
+- The compile probes establish the member types and Sendable conformances. Separate construction
+  of the process agent, version conformance checks, availability and the deprecated OS
+  diagnostic remain open (K2, K3, K5–K7). The deprecated OS return values
   require calling both methods on the simulator (O5).
 - The hostname source requires observing a host whose network name, configured local name
   and gethostname value differ. The unique-string suffix requires a probe comparing its
