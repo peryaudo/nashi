@@ -298,11 +298,9 @@ golden of that text; each is repaired under its id.
   The last completed item run of `make conform FILTER=Foundation/UUID` took 33 seconds
   and exited 0. The judge reported `Foundation/UUID: public 186/186 PASS` against the
   Nashi target build, including the Linux compile check for `random(using:)`.
-  A fresh `make conform FILTER=Foundation/UUID` run under `harness/long-run`
-  (`uuid-conform`) returned `state=exited` and `exit=killed` without a judge verdict.
-  The earlier 186/186 result is the latest available verdict. All 47 current Apple
-  documentation entries link to public compile probes in this area, and each golden's
-  probe ID and source hash match.
+  The latest rerun of `make conform FILTER=Foundation/UUID` under `harness/long-run`
+  (`uuid-conform`) also returned `state=exited` and `exit=killed` before the judge
+  printed a verdict. The earlier 186/186 result remains the latest available verdict.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
