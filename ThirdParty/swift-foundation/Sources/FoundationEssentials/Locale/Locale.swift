@@ -52,21 +52,27 @@ public struct Locale : Hashable, Equatable, Sendable {
     /// An alias for the standard set of language directions.
     public typealias LanguageDirection = NSLocale.LanguageDirection
 #else
-    public enum LanguageDirection : UInt, Sendable {
-        /// The direction of the language is unknown.
-        case unknown
+    public struct LanguageDirection: RawRepresentable, Hashable, Sendable, CustomDebugStringConvertible {
+        public let rawValue: UInt
 
-        /// The language direction is from left to right.
-        case leftToRight
+        public init?(rawValue: UInt) {
+            self.init(rawValue)
+        }
 
-        /// The language direction is from right to left.
-        case rightToLeft
+        private init(_ rawValue: UInt) {
+            self.rawValue = rawValue
+        }
 
-        /// The language direction is from top to bottom.
-        case topToBottom
+        public static let unknown = Self(0)
+        public static let leftToRight = Self(1)
+        public static let rightToLeft = Self(2)
+        public static let topToBottom = Self(3)
+        public static let bottomToTop = Self(4)
 
-        /// The language direction is from bottom to top.
-        case bottomToTop
+        @_spi(SwiftCorelibsFoundation)
+        public var debugDescription: String {
+            "NSLocaleLanguageDirection(rawValue: \(rawValue))"
+        }
     }
 #endif
 
@@ -190,7 +196,11 @@ public struct Locale : Hashable, Equatable, Sendable {
     /// - Parameter languageComponents: A ``Locale/Language/Components`` instance that provides language components that identify a locale.
     @available(macOS 13, iOS 16, tvOS 16, watchOS 9, *)
     public init(languageComponents: Locale.Language.Components) {
+#if FOUNDATION_FRAMEWORK
         self = Locale(identifier: languageComponents.identifier)
+#else
+        self = Locale(identifier: languageComponents.omittingDefaultScript.identifier)
+#endif
     }
 
     /// Creates a locale with the specified language code, script, and region identifier.
@@ -894,8 +904,11 @@ public struct Locale : Hashable, Equatable, Sendable {
                 })
                 let delimiter = languageForm ? "-" : separator
                 if !hasScript && isScript {
-                    result += "-"
-                    result += subtag.prefix(1).uppercased() + subtag.dropFirst().lowercased()
+                    let script = Script(String(subtag))
+                    if languageForm || separator != "_" || end == base.endIndex || base[end] != "_"
+                        || Language.Components(identifier: String(base)).omittingDefaultScript.script != nil {
+                        result += "-" + script._normalizedIdentifier
+                    }
                     hasScript = true
                 } else if !hasRegion && isRegion {
                     result.append(delimiter)
@@ -909,7 +922,11 @@ public struct Locale : Hashable, Equatable, Sendable {
                     result += subtag.lowercased()
                 }
             } else {
-                result += subtag.lowercased()
+                switch subtag.lowercased() {
+                case "iw": result += "he"
+                case "no": result += "nb"
+                default: result += subtag.lowercased()
+                }
             }
 
             guard end < base.endIndex else { break }

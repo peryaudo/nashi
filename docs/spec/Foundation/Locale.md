@@ -378,8 +378,16 @@ All probe names in this section are under `Foundation/Locale`.
 - U1, U3. `identifier_of_strings` and `canonical_identifier_from` record `EN_us` as
   `en_US`, `en-US` unchanged, and `en_POSIX` as `en-posix`. The legacy language
   conversion uses hyphens, including `en-US-POSIX`, and preserves the keyword suffix in
-  `canonical_language_identifier_from`. `nslocale_canonical_identifiers` records
-  the legacy conversions through the reference API too.
+  `canonical_language_identifier_from`. `canonical_identifier_from` and
+  `nslocale_canonical_identifiers` record `zh_HK` for `zh_Hant_HK` and preserve
+  `zh-Hant-HK` for hyphenated input. The legacy language conversion produces
+  `zh-Hant-HK` for both. The canonical locale and language conversions record
+  `he_IL` / `he-IL` for `iw_IL` and `nb_NO` / `nb-NO` for `no_NO`.
+- U2. `identifier_of_strings`, `identifier_type_from_string` and
+  `identifier_types_of_locales` record the same locale normalization where they
+  exercise those inputs. `language_init_forms` records `en_US` from the language
+  components of `en-Latn-US` and `zh-Hant_HK` from the separate code, script and
+  region initializer.
 - U4. `components_from_identifier` records the `kCFLocale` keys for language, region, script
   and variant, and legacy names such as `calendar` and `currency` for keywords.
 - U5. `nslocale_windows_locale_code` records 0 for an empty or unknown identifier.
@@ -401,6 +409,9 @@ All probe names in this section are under `Foundation/Locale`.
   record complete lists of 257, 620 and 124 identifiers. `list_relations` records that
   the deprecated region list differs from the modern list even after sorting. The deprecated
   currency and language lists match their modern counterparts mapped to identifiers.
+- `nslocale_language_direction_values` records the named raw values 0 through 4,
+  successful initialization from unnamed raw values 5 and 6, and interpolation
+  in the form `NSLocaleLanguageDirection(rawValue: 0)`.
 - U22. `language_directions` records left-to-right characters and top-to-bottom lines for
   empty and unknown identifiers, although the documentation describes an unknown result
   when direction cannot be determined.
@@ -422,6 +433,13 @@ All probe names in this section are under `Foundation/Locale`.
 - The complete ordered languages returned by `Locale.Language.systemLanguages` on the
   pinned host. `current_pinned_locale` records a count and the first five entries
   only. Record the full sequence of language components.
+- Legacy alias conversion outside the observed regions and redundant scripts in
+  other identifier forms. Try `no`, `no_SE`, `iw_US`, `en_Latn_GB` and
+  `sr_Cyrl_RS` through both legacy conversions, and pass the last two through the
+  language-components initializer.
+- `exemplar_character_set` uses `CharacterSet.contains(_:)` to read the set.
+  The scalar membership method needs a documented API inventory entry and a
+  target implementation so the public probe can compile.
 
 - The values of `current`, `autoupdatingCurrent`, `preferredLanguages` and `preferredLocales`
   under any other settings than the pin of [ENV], their change after a settings change, and
@@ -457,10 +475,9 @@ whole of `Locale_ObjC.swift`. Nashi supplies the reference bridge and reference 
   of [N]; `NSLocale.Key` with `init(rawValue:)`, `rawValue`, `==`, `hash(into:)` and its 19 keys,
   declared as computed type properties (the pages declare them as constants; reading them is the
   same in source).
-- `NSLocale.LanguageDirection` is a type alias of [SF]'s `Locale.LanguageDirection` enumeration
-  (raw type `UInt`, the five cases in the documented order), so that the two names denote one type
-  as [dir] states; on Apple's platforms the alias runs the other way. Its cases and
-  `init(rawValue:)` are [SF]'s.
+- `NSLocale.LanguageDirection` aliases the target's `Locale.LanguageDirection`,
+  so both names denote one type as [dir] states. The target uses a raw-value
+  wrapper to preserve unnamed values as observed by `nslocale_language_direction_values`.
 
 The vendored non-framework implementation returns an empty `Language.systemLanguages`
 list. The complete oracle sequence is required to replace it.

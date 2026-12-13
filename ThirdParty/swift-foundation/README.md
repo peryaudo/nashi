@@ -793,3 +793,13 @@ Foundation implementation SPI (Foundation/Locale memo, U3).
 
 Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
 `Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.
+
+### `locale-language-subtags-and-direction`
+
+Use the inferred script to remove a redundant script from legacy underscore
+identifiers and from the language-components initializer. Normalize the observed
+legacy language aliases and preserve unnamed language direction raw values.
+See the Foundation/Locale memo, U1–U3 and the language direction observation.
+
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
+`Sources/FoundationEssentials/Locale/Locale+Language.swift`.

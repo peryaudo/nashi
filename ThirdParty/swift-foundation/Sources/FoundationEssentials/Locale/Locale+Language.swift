@@ -61,6 +61,13 @@ extension Locale {
             }
             
 #if !FOUNDATION_FRAMEWORK
+            var omittingDefaultScript: Self {
+                guard let script else { return self }
+                var withoutScript = self
+                withoutScript.script = nil
+                return Language(components: withoutScript).script == script ? withoutScript : self
+            }
+
             @_spi(SwiftCorelibsFoundation) public var _identifier: String { identifier }
 #endif
         }
