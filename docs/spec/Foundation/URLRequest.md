@@ -211,7 +211,9 @@ Coding, copying and types
 
 ## Not probed
 
-- U8. The case-conflict dictionary probes have no golden. Assign
+- U8. The original case-conflict probes were quarantined (three oracle runs disagreed, so the winning
+  entry is not stable) and discarded. `header_assign_case_conflict_count_{mut,struct}` record only the
+  count, lowercased keys and value membership, which do not depend on entry order. Old text: the case-conflict dictionary probes have no golden. Assign
   `["X-A": "1", "x-a": "2"]` and record the dictionary and both lookups. The
   implementation processes dictionary entries in sorted key order.
 - Assign a relative URL with a base to an existing mutable reference and record its
@@ -222,3 +224,7 @@ Coding, copying and types
   Decode each archive with secure coding enabled and disabled, record the archive keys,
   and distinguish a nil decode from a thrown error. The existing nonsecure probe uses a
   mutable root and `try?`, so both outcomes produce the same records.
+
+- Archive probes `coding_archive_{mutable,immutable}_{secure,nonsecure}` and
+  `coding_archive_keys_nonsecure` separate nil decodes from thrown errors and record the archive keys.
+- `httpBodyStream` stays unprobed: the target has no `InputStream` (a gap in the target, not in the probes).

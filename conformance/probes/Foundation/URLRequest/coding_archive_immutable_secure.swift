@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import ProbeKit
+
+func probe_Foundation_URLRequest_coding_archive_immutable_secure(_ r: Recorder) {
+    let u = URL(string: "https://example.com/a")!
+    let m = NSURLRequest(url: u)
+    m.httpMethod = "PUT"
+    do {
+        let data = try NSKeyedArchiver.archivedData(withRootObject: m, requiringSecureCoding: true)
+        r.record("archived", true)
+        let obj = try NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(data)
+        r.record("decodedNil", obj == nil)
+        if let d = obj as? NSURLRequest {
+            r.record("method", d.httpMethod)
+        }
+    } catch {
+        r.record("threw", true)
+    }
+    do {
+        let data = try NSKeyedArchiver.archivedData(withRootObject: m, requiringSecureCoding: true)
+        let d = try NSKeyedUnarchiver.unarchivedObject(ofClass: NSURLRequest.self, from: data)
+        r.record("secureDecodeNil", d == nil)
+        r.record("secureDecodeMethod", d?.httpMethod)
+    } catch {
+        r.record("secureDecodeThrew", true)
+    }
+}
