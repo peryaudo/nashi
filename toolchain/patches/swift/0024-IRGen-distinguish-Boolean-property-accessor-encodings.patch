@@ -10,6 +10,7 @@ the lowered ObjCBool as a Boolean in property and accessor metadata.
 The thunk and its calling convention still use the existing byte.
 
 diff --git a/lib/IRGen/GenObjC.cpp b/lib/IRGen/GenObjC.cpp
+index aa971abf05e4d4880b15cf7c7a8121ac4f7912a3..9c5d787cb28e304103151aff2f76a74516331758 100644
 --- a/lib/IRGen/GenObjC.cpp
 +++ b/lib/IRGen/GenObjC.cpp
 @@ -30,6 +30,7 @@
