@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+// Compile probe of NSObject.mutableOrderedSetValue(forKey:): the declaration api-docs records.
+import Foundation
+import ProbeKit
+
+func probe_Foundation_KVC_compile_NSObject_mutableOrderedSetValue_forKey(_ r: Recorder) {
+let f: (NSObject, String) -> NSMutableOrderedSet = { $0.mutableOrderedSetValue(forKey: $1) }
+    _ = f
+    r.record("compiled", true)
+}
