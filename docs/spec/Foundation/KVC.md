@@ -495,6 +495,14 @@ repaired in `c641e38d3` have no golden for the failing call.
 - M4. With the same setter-only receiver, `add` alone on a mutable set or ordered-set proxy
   (no read) also ended the process with `NSUnknownKeyException` from `valueForKey:`. Both
   isolated probes were discarded in `f80e9a902` and have no golden. Creation alone succeeds.
+- M4. With nil-valued relationships (getter returns nil) a mutable array, set or ordered-set
+  proxy's `add`, `insert` or count ended the process with `NSInternalInconsistencyException`
+  ("value for key ... is nil"); `removeLastObject` on an empty array-valued ivar ended it with
+  an unrecognized selector, and on an empty indexed accessor receiver with `Index out of range`.
+  The probes for the `add` and `insert` setter forms, the two empty `remove last` forms,
+  and the signed/unsigned 16-bit and unsigned 8-bit string assignments (S3: `shortValue`,
+  `unsignedShortValue`, `unsignedCharValue` unrecognized on NSString) were discarded and have no
+  golden. The ivar forms of the nil `add` and the setter `remove last` probes stay short of them.
 
 Precondition (general): the key or operator is not handled by the receiver and no override
 turns the failure into a value. Public probes one step short: the keys that exist, overrides
