@@ -248,6 +248,12 @@ must name the occupied class, including `__NSMallocBlock__` for the heap.
 
 ## Not probed
 
+### Swift global function reference before copying
+
+Repeat the `n8_chain_global_function` construction and walk the chain
+after converting the block to `AnyObject` and before calling `copy()`.
+`n8_filescope_literal` covers that order for a Swift literal.
+
 ### Dynamic classes of Objective-C literals
 
 N9 measures class registrations and ancestry. The Swift observations in N1–N5,

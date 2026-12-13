@@ -235,8 +235,9 @@ static bool findBlocksRuntime(const Scopes &scopes, BlocksRuntime &found)
 * Making the areas of a Blocks runtime classes.
 **********************************************************************/
 
-// Foundation/BlockClasses N1–N5 and N8 observe the heap class on Swift block objects.
-// N9 observes the stack and global classes by name lookup. All three inherit from NSBlock.
+// Foundation/BlockClasses n1_chain_nocapture records the heap class chain.
+// n9_stack_class_lookup and n9_global_class_lookup record the other chains.
+// The storage area symbols follow the Block ABI and libclosure (memo D4 and D6).
 static const char * const StackBlockClassName = "__NSStackBlock__";
 static const char * const MallocBlockClassName = "__NSMallocBlock__";
 static const char * const GlobalBlockClassName = "__NSGlobalBlock__";
