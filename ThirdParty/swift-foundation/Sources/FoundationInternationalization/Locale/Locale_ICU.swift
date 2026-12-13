@@ -11,7 +11,7 @@
 //===----------------------------------------------------------------------===//
 
 #if canImport(FoundationEssentials)
-import FoundationEssentials
+@_spi(SwiftCorelibsFoundation) import FoundationEssentials
 #endif
 
 #if FOUNDATION_FRAMEWORK

@@ -791,4 +791,5 @@ See the Foundation/Locale memo, U1, U3, U6, U17 and U24.
 Share the legacy locale identifier conversion with Nashi's NSLocale through the
 Foundation implementation SPI (Foundation/Locale memo, U3).
 
-Files changed: `Sources/FoundationEssentials/Locale/Locale.swift`.
+Files changed: `Sources/FoundationEssentials/Locale/Locale.swift` and
+`Sources/FoundationInternationalization/Locale/Locale_ICU.swift`.
