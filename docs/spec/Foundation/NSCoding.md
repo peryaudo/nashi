@@ -2014,6 +2014,13 @@ These cases lack direct observations. The inputs that would settle them are name
   writing the merged set leaves a readable archive. The `CodingMembers`
   test merges 2³¹ and 2³¹ + 1, then writes and reads back a single
   multiplicity of 2³² + 1 in binary and XML.
+  A read that accepts a large multiplicity is slow, while a rejection is
+  fast, so only the rejection side can be bounded within R19. The public probe
+  `y19_g_counted_3x2p58` (3 * 2^58, 864,691,128,455,135,232) is a rejection-side
+  bound: if the limit is a signed byte size of the reference run, it is
+  rejected at once, and a rejection there narrows the limit to
+  (2^28, 3 * 2^58). Acceptance above 2^28 cannot be observed within the
+  budget; this remains the open part of the limit.
   Establishing the simulator limit would require a bounded observation
   that distinguishes acceptance at the largest count from rejection at
   the next integer.
