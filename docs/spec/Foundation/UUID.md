@@ -57,8 +57,10 @@ The Objective-C selectors named below are the `externalID` fields of those pages
 
 - D-ns-synth are two pages generated for the same Objective-C selectors as `init(uuidBytes:)` and
   `init(uuidString:)` (their `externalID` ends in `SYNTHESIZED`), spelled with capitalised labels
-  `UUIDBytes:` and `UUIDString:`. No page says whether Swift 5/6 code may call them. They are
-  recorded in `api-docs` but not declared until K3 is answered (`docs/known-gaps.md`).
+  `UUIDBytes:` and `UUIDString:`. The oracle's compiler refuses both as obsoleted in Swift 3 (K3
+  in "Oracle observations"). They are unavailable, not deprecated: their `api-docs` entries carry
+  `null` availability for every platform, `"deprecated": false`, and no compile probe, and Nashi
+  does not declare them.
 - `compare(_:)` takes a `UUID` in Swift although its selector `compare:` names another `NSUUID`
   (D-ns-compare); it is declared with the Swift type the page shows and without `@objc`, since
   the page's abstract states its Swift use only.
@@ -227,13 +229,23 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   Nashi enforces that requirement by trapping whenever `allowsKeyedCoding` is false, before
   calling `decodeBytes(forKey:returnedLength:)`.
 
+### What the oracle's build refused
+
+The first texts of three compile probes (commit bbf0849b5) did not build, so none of them has a
+golden of that text; each is repaired under its id.
+
+- K3. `NSUUID(UUIDBytes: nil)` and `NSUUID(UUIDString:)` with a string literal are refused:
+  `'init(UUIDBytes:)' has been renamed to 'init(uuidBytes:)'` and the like for the string, each
+  noted as obsoleted in Swift 3. `compile_NSUUID_init_capital_bytes` and
+  `compile_NSUUID_init_capital_string` now compile the renamed spellings.
+- K5. `UUID.random(using:)` inside `if #available(iOS 26.4, *)` is refused with
+  `type 'UUID' has no member 'random'`: the SDK of iOS 26.2 does not declare it.
+
 ## Not probed
 
 - The non-keyed `decodeBytes(withReturnedLength:)` path and other byte lengths with a non-keyed
   coder. The recorded process exits cover a nil pointer and a 16-byte result from
   `decodeBytes(forKey:returnedLength:)`.
-- K3, K5 are asked by the three compile probes named in "Declarations". (K4, assigning to
-  `uuid`, is answered above; no probe asks it again.)
 - `random(using:)` at run time: the oracle (iOS 26.2) lacks it. Settled by a run on iOS 26.4 or
   later with a deterministic generator (for example one that returns a fixed sequence of
   `UInt64`), recording the bytes. D-random and OSS describe the API pending that observation.
@@ -255,17 +267,13 @@ repaired under their ids to calls the oracle completes, and no probe asks either
   `compile_NSUUID_<member>` for each member (`init(coder:)` by `compile_NSUUID_init_coder_label`),
   `compile_bridge_*` for the four bridging requirements. Every one of those has a golden recording
   that it compiles on the oracle.
-- Three entries with a documentation page name a compile probe that has no oracle answer yet:
-  - `UUID.random(using:)` (`compile_random_using_guarded`): available from iOS 26.4 (D-random), and
-    the oracle is 26.2. Whether the oracle's SDK declares it at all is Unspecified. The probe calls
-    it inside `if #available(iOS 26.4, *)`: it builds (the SDK declares it) or the compiler refuses
-    the name (it does not). The older `compile_random_using` only makes a `UUID()` and says nothing
-    about `random(using:)`.
-  - `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` (`compile_NSUUID_init_capital_bytes`,
-    `compile_NSUUID_init_capital_string`; D-ns-synth, K3): whether Swift code may call the
-    capitalised labels is Unspecified. Each probe either builds (declare the initializer) or is
-    refused (the entry describes a spelling Swift cannot call, and the finding goes to
-    `docs/known-gaps.md`).
+- `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
+  not declare the method (K5), so the probe names it only where Darwin cannot be imported: its
+  golden attests nothing about the signature, which rests on D-random and OSS until an oracle of
+  iOS 26.4 or later compiles it, and its Linux build checks that Nashi declares it. The older
+  `compile_random_using` only makes a `UUID()`.
+- `NSUUID.init(UUIDBytes:)` and `NSUUID.init(UUIDString:)` name no compile probe, being
+  unavailable to Swift (K3).
 - The two entries whose URL is OSS-bridge, `NSUUID:_HasCustomAnyHashableRepresentation` and
   `NSUUID._toCustomAnyHashable()`, name no compile probe; their behavior is what
   `bridge_anyhashable_equal`, `bridge_anyhashable_set` and `bridge_anyhashable_payload` record.

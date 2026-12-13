@@ -64440,36 +64440,34 @@
       "kind": "init",
       "declaration": "convenience init(UUIDBytes bytes: UnsafePointer<UInt8>?)",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.8",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidbytes:)-4fntq",
-      "area": "Foundation/UUID",
-      "compileProbe": "Foundation/UUID/compile_NSUUID_init_capital_bytes"
+      "area": "Foundation/UUID"
     },
     {
       "name": "NSUUID.init(UUIDString:)",
       "kind": "init",
       "declaration": "convenience init?(UUIDString string: String)",
       "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "macOS": "10.8",
-        "tvOS": "9.0",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
+        "iOS": null,
+        "iPadOS": null,
+        "macCatalyst": null,
+        "macOS": null,
+        "tvOS": null,
+        "visionOS": null,
+        "watchOS": null
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/nsuuid/init(uuidstring:)-8kcx",
-      "area": "Foundation/UUID",
-      "compileProbe": "Foundation/UUID/compile_NSUUID_init_capital_string"
+      "area": "Foundation/UUID"
     },
     {
       "name": "NSUUID.init(coder:)",
