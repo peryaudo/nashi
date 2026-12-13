@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_fraction",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55d5de3767b55d71701600b348daaf057ad761816652d8386831ffacf42a6411"
+}

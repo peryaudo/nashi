@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_ranges_nil_string",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [true, 0]
+    },
+    {
+      "key": "emptyPath",
+      "kind": "value",
+      "value": [false, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5180f45bbd51ffcf3d77d0e79cf57c6a1e686e4db31da019d44556fa69add53b"
+}

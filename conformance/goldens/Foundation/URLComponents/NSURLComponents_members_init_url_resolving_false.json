@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_init_url_resolving_false",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29240e1e5f49b17455f5544a4cffb750ff3534db7ff0d8c6a3e1b7bad285891a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_ranges_port",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": [12, 9]
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": [22, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31615e75668dbafb4f5746ce64ba3a04c820642d828dc30f85faa43679087ee4"
+}

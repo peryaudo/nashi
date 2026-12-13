@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_getters_equal_value",
+  "records": [
+    {
+      "key": "scheme:https://u:p@h.example:8080/a%20b?q=1&r#f",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "rest:https://u:p@h.example:8080/a%20b?q=1&r#f",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "string:https://u:p@h.example:8080/a%20b?q=1&r#f",
+      "kind": "value",
+      "value": "https://u:p@h.example:8080/a%20b?q=1&r#f"
+    },
+    {
+      "key": "scheme:mailto:a@b",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "rest:mailto:a@b",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "string:mailto:a@b",
+      "kind": "value",
+      "value": "mailto:a@b"
+    },
+    {
+      "key": "scheme://h/p",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "rest://h/p",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "string://h/p",
+      "kind": "value",
+      "value": "//h/p"
+    },
+    {
+      "key": "scheme:",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "rest:",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "string:",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92704d034c7363a2d9af37ba8e03518a9ee0eee431b427e35d791c28fde82674"
+}

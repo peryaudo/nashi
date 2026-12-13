@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_identity",
+  "records": [
+    {
+      "key": "sameAsSet",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameAcrossReads",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 80
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0788b63dc18c093f0db66d6231df3f95eddca8cbcf17e62c9f76714735b9fad4"
+}

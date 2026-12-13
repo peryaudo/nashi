@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_ranges_non_ascii_host",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": [8, 14]
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": [22, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bc3564e0c0e87cf71646ae0b197e7f3a5f681ca5e7f91d6d7c01cb454b36e1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_percent_encoded_path_nil",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "https://h"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b857cf75166357b81877574fc29086cbc8968c830dc4ec10ee7031ec73d59238"
+}

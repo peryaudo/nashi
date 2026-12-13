@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_infinity",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 9223372036854775807
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5eecf26aa3cc1dc565e29f5b64776dd680fabbba2617cec3c40d7f666dabd6e1"
+}

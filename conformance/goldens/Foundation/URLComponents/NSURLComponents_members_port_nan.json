@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_port_nan",
+  "records": [
+    {
+      "key": "port",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f794b869f064bf0615421d2d1e2d72140e9bbaeddcde40488f8ae1c2ded6bdd9"
+}

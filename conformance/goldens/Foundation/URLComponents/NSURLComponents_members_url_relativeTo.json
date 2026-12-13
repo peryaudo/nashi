@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_url_relativeTo",
+  "records": [
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": "https://h/a/b"
+    },
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": "b"
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": "b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb66fe26ab62255a4df97edebfa2f7d7973fda484d9c3ddf4baa5fc24f5ceb6b"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/URLComponents/NSURLComponents_members_init_encoding_invalid",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "percentEncodedPath",
+      "kind": "value",
+      "value": "a%20b"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a14e73258594c81bc238c83cef7d17cb65edcdc8a1b1949393d06238fc17be30"
+}
