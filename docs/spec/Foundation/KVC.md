@@ -507,6 +507,16 @@ Probe names below are relative to `Foundation/KVC`.
 - M5. `m5_key_path_set_proxy` and `m5_key_path_ordered_set_proxy` both record
   ["x"] in the initially empty collection at `inner.tags` after an add.
 
+- M6. What reads through a mutable ordered-set proxy answer, directly and after edits, and
+  what lookup answers for a member that indexed accessors hold at two positions.
+  `m6_ordered_set_proxy_reads_indexed` (indexed accessors) and
+  `m6_ordered_set_proxy_reads_property` (property with a setter) record the count, every
+  element, and the first and last member before and after an insertion and a removal.
+  `m6_ordered_set_proxy_lookup_indexed` looks up a present member and an absent one, then
+  adds "q" to ["p", "q", "s"] and records `contains`, `index(of:)` (-1 for `NSNotFound`),
+  the count and the element at index 3. Index 1 or 3 and count 4 or 3 tell apart a proxy
+  that forwards every indexed position from one that removes duplicates.
+
 ## Boundaries and interactions of each symbol
 
 | Symbol | Happy path | Edge (empty / nil) | Error |
@@ -522,7 +532,7 @@ Probe names below are relative to `Foundation/KVC`.
 | `setValuesForKeys(_:)` | D4 | D4 (NSNull for optional and scalar) | U5 |
 | `accessInstanceVariablesDirectly` | G15 | — | G11 |
 | `validateValue` (both) | V1, V2, V3 | — | V2 (throwing) |
-| mutable proxies | M1–M3 (key), M5 (array path) | M4, M5 (empty array) | M4 (count or add without a getter) |
+| mutable proxies | M1–M3 (key), M5 (array path), M6 (ordered-set reads) | M4, M5 (empty array) | M4 (count or add without a getter) |
 | constants | C1–C3 | — | — |
 
 ## Observed
@@ -659,12 +669,6 @@ The `kvc-conform` target run exited `killed` after printing the
 `tools/conform` invocation. It produced no probe verdicts.
 
 ## Not probed
-
-- M2. Through a mutable ordered-set proxy backed only by indexed accessors, read
-  count and the first and last objects of a nonempty relationship before and
-  after an indexed edit. Look up a present member, an absent member, and a member
-  present at two indexes after an indexed append. The implementation forwards
-  reads to the indexed relationship and uses its first matching index for lookup.
 
 - S8. Assign a one-double box to a size and a box with two integer fields
   to a point and a size to settle those conversions.
