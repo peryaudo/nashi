@@ -1622,6 +1622,13 @@ two distinct members, `"a"` with multiplicity 2 and `"b"` with multiplicity 3.
 This second probe uses different members, so it does not settle how the
 reader combines unequal counts for the same reference.
 
+`y19_g_counted_2p61` (2⁶¹) and `y19_g_counted_2p55` (2⁵⁵) are rejection-side
+probes added to narrow the upper bound: a rejection returns at once, whereas
+an accepted read is slow, so a golden for either gives the first rejected
+size below 2⁶², and a timeout would show the limit lies above it. Whether
+the limit lies between 2²⁸ and 2⁴⁸ cannot be settled within one second
+(R19), since an accepted read costs time in proportion to the multiplicity.
+
 The largest accepted multiplicity remains unknown. Oracle reads at 2²⁹, 2³⁰
 and 2⁴⁸ timed out and were discarded without goldens. See Y19 under
 “Not probed” for the discarded runs and the target's range check.
