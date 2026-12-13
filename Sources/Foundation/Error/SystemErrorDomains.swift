@@ -176,6 +176,8 @@ internal enum SystemErrorDomains {
             switch invalid {
             case let string as String:
                 rendered = "“\(string)”"
+            case let number as Float where type(of: invalid) == Float.self:
+                rendered = nonfiniteFormattingText(number) ?? String(number)
             case let number as NSNumber:
                 rendered = nonfiniteFormattingText(number.doubleValue) ?? number.stringValue
             case let number as any BinaryFloatingPoint:

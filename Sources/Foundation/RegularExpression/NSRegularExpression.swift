@@ -337,6 +337,7 @@ private func regexProgress(_ context: UnsafeRawPointer?) -> Int8 {
 }
 
 extension NSRegularExpression {
+    @frozen
     public struct Options: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
 
@@ -361,6 +362,7 @@ extension NSRegularExpression {
 }
 
 extension NSRegularExpression {
+    @frozen
     public struct MatchingOptions: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
 
@@ -381,6 +383,7 @@ extension NSRegularExpression {
 }
 
 extension NSRegularExpression {
+    @frozen
     public struct MatchingFlags: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
 

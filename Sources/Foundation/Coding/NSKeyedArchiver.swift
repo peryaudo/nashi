@@ -203,8 +203,12 @@ open class NSKeyedArchiver: NSCoder {
         }
     }
 
-    // NSRegularExpression.md R6. Equal boxed range components share an object reference.
+    // NSRegularExpression.md R6. Small boxed range components share an object reference.
     internal func encodeRangeComponent(_ value: Int, forKey key: String) {
+        guard Int32(exactly: value) != nil else {
+            encode(NSNumber(value: value), forKey: key)
+            return
+        }
         let number = rangeComponentNumbers[value] ?? NSNumber(value: value)
         rangeComponentNumbers[value] = number
         encode(number, forKey: key)

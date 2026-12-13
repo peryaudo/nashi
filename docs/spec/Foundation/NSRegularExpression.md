@@ -552,14 +552,21 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
   unsigned digits in both places (`e6_invalid_value_large_unsigned`). NaN and the
   two infinities read as `NaN`, `INF` and `-INF` in the localized text and as
   `nan`, `+infinity` and `-infinity` in user info (`e6_invalid_value_nan`,
-  `e6_invalid_value_infinity`, `e6_invalid_value_negative_infinity`).
+  `e6_invalid_value_infinity`, `e6_invalid_value_negative_infinity`). Native values
+  give the same Boolean and nonfinite spellings (`e6_native_value_boolean`,
+  `e6_native_value_nan`, `e6_native_value_infinity`, `e6_native_value_negative_infinity`).
+  The native minimum integer keeps all its signed digits (`e6_native_value_integer_min`).
+  The native Float reads as `0.1` in the localized text and as `0.10000000149011612`
+  in user info (`e6_native_value_float`).
 - C4, R6. The expression XML archive stores `NSOptions` as a scalar integer and
   `NSPattern` as a reference to a string (`c4_archive_xml`). Both result archives
   store `NSRegularExpression` as an object reference, the whole-match location and length
   as scalar integers, and `NSRangeArray` as a mutable array of boxed ranges in match and
   capture order. Each `NSValue` box has scalar `NS.special` equal to 4 and object
-  references under `NS.rangeval.length` and `NS.rangeval.location`. Equal boxed
-  components in these archives refer to the same object. An absent capture is boxed
+  references under `NS.rangeval.length` and `NS.rangeval.location`. References for equal small integers
+  are reused within and across results in one archive. References for `NSNotFound`
+  and `1 << 56` are distinct for each occurrence (`r6_result_archive_xml_two_absent`,
+  `r6_result_archive_xml_two_results`, `r6_result_archive_xml_large_equal`). An absent capture is boxed
   with location `NSNotFound` and length zero
   (`r6_result_archive_xml_absent`, `r6_result_archive_xml_present`).
 - K1. A bare expression has zero option bits and finds zero matches on `"abc"`.
@@ -589,3 +596,8 @@ probe has no golden and was discarded (R64). Nashi must end the process there to
 - Unicode data: which characters `\w`, `\d`, `\p{...}` accept depends on the Unicode version of
   iOS's ICU and of the pinned ICU of the target; probes use characters of long standing only.
   A probe of a recently encoded character would settle the version.
+
+- The range of integers whose archive references are reused is unspecified. Nashi
+  limits reuse to values representable as signed 32-bit integers. Archive repeated
+  range components just below, at, and above integer storage boundaries to determine
+  the oracle rule.

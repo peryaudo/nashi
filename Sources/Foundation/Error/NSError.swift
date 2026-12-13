@@ -187,12 +187,13 @@ internal enum ErrorText {
         return String(describing: value)
     }
 
-    // Boxed user-info values use the spellings observed in NSRegularExpression.md, E6.
+    // Numeric user-info values use the spellings observed in NSRegularExpression.md, E6.
     static func userInfoValue(_ value: Any) -> String {
-        if type(of: value) is NSNumber.Type, let number = value as? NSNumber {
+        if let number = value as? NSNumber {
             if number.isBoolean { return String(number.boolValue) }
             let scalar = number.doubleValue
             if scalar.isInfinite { return scalar.sign == .minus ? "-infinity" : "+infinity" }
+            if type(of: value) == Float.self { return String(scalar) }
         }
         return of(value)
     }

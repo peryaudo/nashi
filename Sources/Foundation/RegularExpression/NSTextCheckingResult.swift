@@ -134,6 +134,7 @@ internal func regexResult(_ ranges: [NSRange], _ expression: NSRegularExpression
 }
 
 extension NSTextCheckingResult {
+    @frozen
     public struct CheckingType: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt64
 
