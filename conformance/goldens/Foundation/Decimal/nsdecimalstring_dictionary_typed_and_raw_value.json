@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_typed_and_raw_value",
+  "records": [
+    {
+      "key": "same_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typed_first",
+      "kind": "value",
+      "value": "1^25"
+    },
+    {
+      "key": "string_first",
+      "kind": "value",
+      "value": "1~25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "334f4cf82b4506eaca3f68cf84ec71bce8cd2742f39e00c0e016ef3037824a6a"
+}

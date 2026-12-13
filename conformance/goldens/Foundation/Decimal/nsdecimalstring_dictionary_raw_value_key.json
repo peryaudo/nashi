@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_raw_value_key",
+  "records": [
+    {
+      "key": "string",
+      "kind": "value",
+      "value": "1^25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d3759d91a335a6f98056b1b661fe9262fdeed4e40214289c5e7171f9e6aa5b"
+}

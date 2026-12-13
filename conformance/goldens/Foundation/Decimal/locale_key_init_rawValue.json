@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/locale_key_init_rawValue",
+  "records": [
+    {
+      "key": "arbitrary",
+      "kind": "value",
+      "value": "nashi.key"
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce3f681b318afe71f9764a6d7dc645da24fedf0fbd065dbb8cc52d67048a3fa"
+}

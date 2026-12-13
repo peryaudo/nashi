@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/locale_key_rawValue_decimalSeparator",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": "kCFLocaleDecimalSeparatorKey"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f080d68fb9f0965fa107d603c79f2c0748c34b9d5e92d7e718213279223e498b"
+}

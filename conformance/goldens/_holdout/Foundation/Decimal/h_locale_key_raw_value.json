@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/h_locale_key_raw_value",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": " Clave ñ "
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "built",
+      "kind": "value",
+      "value": "-60:875"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6aa31aaa1481651962c3fd5b9074add1a8e6fb05b9d960647089657a784306ab"
+}

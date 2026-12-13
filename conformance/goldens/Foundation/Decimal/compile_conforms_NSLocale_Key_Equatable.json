@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7030bb01374de6be0aa9b8607ea6dc709ed4878e3a0ffad39386696aff6d1c8e"
+}

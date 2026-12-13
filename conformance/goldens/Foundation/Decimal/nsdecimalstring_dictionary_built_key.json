@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_built_key",
+  "records": [
+    {
+      "key": "separator",
+      "kind": "value",
+      "value": "1=25"
+    },
+    {
+      "key": "legacy",
+      "kind": "value",
+      "value": "1/25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "857043cbb12ab45ade5c8d2c5899790b178792e110cc7380beb979587d630f90"
+}

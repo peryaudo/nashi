@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/Decimal/locale_key_rawValue_equality",
+  "records": [
+    {
+      "key": "rebuilt_equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "set_count",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50fbed961ec77cc66f55c656874fdf341b043256cec722346887f683648b24b2"
+}

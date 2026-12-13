@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_raw_value_and_legacy",
+  "records": [
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "1^25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d03fae0b5f9c36ebc16cb25c34fb79001eef88067f99839cdc9f2fe9c3203f80"
+}

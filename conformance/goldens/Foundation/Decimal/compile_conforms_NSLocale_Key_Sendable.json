@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_conforms_NSLocale_Key_Sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dc11bdbf47cfb36380ef0f3443acf2186514893ee269d0beacd5ff2ae448a33"
+}

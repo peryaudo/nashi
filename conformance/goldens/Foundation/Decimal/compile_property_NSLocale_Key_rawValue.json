@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Decimal/compile_property_NSLocale_Key_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af2032363833b3efc754db13ec8b8eec839afb536110471160a93e80bbf3ea2"
+}

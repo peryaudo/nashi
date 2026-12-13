@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/h_nsdecimal_string_raw_value_key",
+  "records": [
+    {
+      "key": "alone",
+      "kind": "value",
+      "value": "-60*875"
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": "-60!875"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77807b594b9510860d99a10a6b9c2cca1c8895cdc9db5580a83242090e29552a"
+}

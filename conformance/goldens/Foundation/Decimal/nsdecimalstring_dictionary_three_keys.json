@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/Decimal/nsdecimalstring_dictionary_three_keys",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": "1~25"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93e15cac499d32d54d6cbd32caf21265709717688eb10cbd838422bebf7cb196"
+}
