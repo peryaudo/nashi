@@ -71,8 +71,7 @@ for the page `https://developer.apple.com/documentation/<path>`).
 - Nashi declares the two aliases in the module Foundation
   (`Sources/Foundation/CombineAliases/CombineAliases.swift`), targeting the types of the module
   Combine. Nashi's Combine imports no Foundation (`Sources/Combine`), so Foundation can import
-  Combine without a cycle; making Combine visible to Foundation's build is the implementer's.
-  Whether more of Combine than the two names becomes visible to a Foundation-only file is U4.
+  Combine without a cycle. The name lookup results below describe which names are visible.
 
 ## Oracle results
 
@@ -99,6 +98,10 @@ so the `compile_member_*` goldens do not show that a lone Foundation-only file f
 
 ## Answers from the public goldens
 
+- `compile_typealias_Published` and `compile_typealias_ObservableObject` both record
+  `compiled = true` with `Foundation` and `ProbeKit` imported in the probe files. They
+  exercise the wrapper and its metatype, and the conformance and its existential, respectively.
+
 - U1. `published_type_names` reflects `Combine.Published<Swift.Int>` and
   `Combine.Published<Swift.String>.Publisher`. `observable_object_type_name` reflects
   `Combine.ObservableObject`. `published_same_type_as_combine` and
@@ -107,8 +110,8 @@ so the `compile_member_*` goldens do not show that a lone Foundation-only file f
 - U2. `published_sink_values` records `[20, 25]` after the first set and `[20, 25, 25]`
   after the second. `object_will_change_reads_value` records `[20]` and then `[20, 25]`.
   Setting an equal value emits again on both publishers.
-- U3. `compile_objectWillChange_publisher_comparison` records equal metatypes with both
-  imports. `observable_object_publisher_type_name` reflects `Combine.ObservableObjectPublisher`
+- U3. `compile_objectWillChange_publisher_comparison` and
+  `object_publisher_same_type_as_combine` record equal metatypes with both imports. `observable_object_publisher_type_name` reflects `Combine.ObservableObjectPublisher`
   through the associated type using Foundation alone. The first-run diagnostic above covers
   lookup of the publisher by its unqualified name.
 - U4. The first-run diagnostics above give the Foundation-only name lookup results.
@@ -123,21 +126,31 @@ so the `compile_member_*` goldens do not show that a lone Foundation-only file f
 - U7. `compile_qualified_attribute` records compilation of `@Foundation.Published`.
 - `observable_object_nsobject_subclass` records `[0]` from the change callback when an
   `NSObject` subclass sets its published property from `0` to `1`.
+- `observable_object_dynamic_cast` records `[true, false]` for casts of a conforming and
+  a nonconforming instance to `any ObservableObject`, in that order.
+- `observable_object_instances_independent` records two callbacks for the mutated instance
+  and zero for the second instance of the same class.
+- `observable_object_without_published` records zero callbacks after setting the plain
+  property and one after explicitly calling `objectWillChange.send()`.
+- `published_assign_to_published` records a mirrored value of `8` and two change callbacks
+  on the destination.
+- `published_optional_values` records `["<nil>", "a", "<nil>"]` for the initial nil, a
+  string assignment, and the subsequent nil assignment.
 
-## U5 in a module without import Combine
+## U5 in a probe module without an explicit Combine import
 
-The area `Foundation/CombineMemberLookup` asks U5 apart from this area: every probe file in it,
-public and holdout, imports only `Foundation` and `ProbeKit`, and the oracle builds the probes of
-an area it is asked for as their own module. `sink` records the values received, `assign_to` the
-mirrored property before and after a set, and `map` the reflected type of the result. A golden
-there shows that the member resolves in that module; a build diagnostic naming the member shows
-that it does not. The `compile_member_*` goldens of this area answer neither.
+The separate `Foundation/CombineMemberLookup` oracle run records member lookup for probe files
+that import `Foundation` and `ProbeKit`. Its public goldens record:
 
-The module is not free of other imports altogether: it also holds the oracle host's own files,
-which import `Foundation`, `ProbeKit` and `UIKit` (`oracle/OracleHost/Sources`), none of them
-`Combine` by name.
+- `sink` receives `[3, 8]` from the projected property.
+- `assign_to` records the destination values `[4, 9]` after subscription and mutation.
+- `map` reflects `Combine.Publishers.Map<Combine.Published<Swift.Int>.Publisher, Swift.Int>`.
+
+The oracle host files in this build import `Foundation`, `ProbeKit` and `UIKit`
+(`oracle/OracleHost/Sources`).
 
 ## Not probed
 
-- A single file built with no other file at all. The host's files named above are always part of
-  the module.
+- Isolated member lookup. Compile one source file that imports only `Foundation`, declares
+  an `@Published var value = 3`, and calls `sink`, `assign(to:)`, and `map` on the projected
+  publisher, with no oracle host files in its module.
