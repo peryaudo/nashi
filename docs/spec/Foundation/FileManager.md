@@ -906,6 +906,14 @@ for U1–U44. Every behavior probe works only below a directory it makes under
 
 ## State on the target
 
+At `212dd7ffb`, the public target judge exited with status 2 and reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
+probes and five direct resource lookup probes trapped at
+`URLResourceValues.isPackage`. The shared compile-failure record lock could
+not be opened. The area appears once in `conformance/TARGET_AREAS.txt`.
+Package classification still requires a permitted source of system type
+declarations, as described under "Package classification".
+
 At `9949dba13`, the Nashi target judge exited with status 2 and reported
 `Foundation/FileManager: public 318/332 PASS (14 TRAP)`. Nine URL enumeration
 probes and five direct resource lookup probes trapped at
