@@ -113,7 +113,7 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     }
 
     public convenience init(orderedSet set: NSOrderedSet) {
-        self.init(members: set.members)
+        self.init(members: set.memberSnapshot)
     }
 
     public convenience init(orderedSet set: NSOrderedSet, copyItems flag: Bool) {
@@ -162,8 +162,11 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     // MARK: - Queries and copies
 
     @objc open var count: Int { members.order.count }
-    @objc open var firstObject: Any? { members.order.first?.object }
-    @objc open var lastObject: Any? { members.order.last?.object }
+    @objc open var firstObject: Any? { count == 0 ? nil : object(at: 0) }
+    @objc open var lastObject: Any? {
+        let end = count
+        return end == 0 ? nil : object(at: end - 1)
+    }
 
     @objc(objectAtIndex:)
     open func object(at idx: Int) -> Any { members.order[idx].object }
@@ -182,17 +185,25 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     @objc(containsObject:)
     open func contains(_ object: Any) -> Bool { index(of: object) != NSNotFound }
 
-    open var array: [Any] { members.order.map { $0.object } }
-    open var set: Set<AnyHashable> { Set(members.order.map { $0.object as! AnyHashable }) }
+    open var array: [Any] { (0..<count).map { object(at: $0) } }
+    open var set: Set<AnyHashable> { Set(array.map { $0 as! AnyHashable }) }
+
+    // K10. Subclasses may provide their own storage through count and object(at:).
+    fileprivate var memberSnapshot: OrderedMembers {
+        if type(of: self) == NSOrderedSet.self || type(of: self) == NSMutableOrderedSet.self {
+            return members
+        }
+        return OrderedMembers(unique: array.map(Member.init))
+    }
 
     open var reversed: NSOrderedSet {
-        NSOrderedSet(members: OrderedMembers(unique: members.order.reversed()))
+        NSOrderedSet(members: OrderedMembers(unique: memberSnapshot.order.reversed()))
     }
 
     open func copy(with zone: NSZone? = nil) -> Any { self }
 
     open func mutableCopy(with zone: NSZone? = nil) -> Any {
-        NSMutableOrderedSet(members: members)
+        NSMutableOrderedSet(members: memberSnapshot)
     }
 
     // V1 to V6. Order matters to equality. Equal counts can share a hash.
@@ -205,11 +216,11 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
 
     @objc(isEqualToOrderedSet:)
     open func isEqual(to other: NSOrderedSet) -> Bool {
-        members.order.elementsEqual(other.members.order) { $0.matches($1) }
+        memberSnapshot.order.elementsEqual(other.memberSnapshot.order) { $0.matches($1) }
     }
 
     open func intersects(_ other: NSOrderedSet) -> Bool {
-        members.order.contains { other.contains($0.object) }
+        memberSnapshot.order.contains { other.contains($0.object) }
     }
 
     open func intersectsSet(_ set: Set<AnyHashable>) -> Bool {
@@ -217,7 +228,7 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
     }
 
     open func isSubset(of other: NSOrderedSet) -> Bool {
-        members.order.allSatisfy { other.contains($0.object) }
+        memberSnapshot.order.allSatisfy { other.contains($0.object) }
     }
 
     open func isSubset(of set: Set<AnyHashable>) -> Bool {
@@ -226,7 +237,7 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
 
     // MARK: - Enumeration
 
-    private var snapshot: NSArray { members.order.map { $0.object } as NSArray }
+    private var snapshot: NSArray { array as NSArray }
 
     @objc open func objectEnumerator() -> NSEnumerator { snapshot.objectEnumerator() }
     @objc open func reverseObjectEnumerator() -> NSEnumerator { snapshot.reverseObjectEnumerator() }
@@ -247,20 +258,25 @@ open class NSOrderedSet: NSObject, NSCopying, NSMutableCopying, NSSecureCoding, 
         enumerateObjects(options: [], using: block)
     }
 
-    // E6. Finish the batch already read. If the set grew, read another batch from
-    // the beginning, limited to the number of visits still owed.
+    // E6. Forward callbacks see live members. After growth the final callback
+    // keeps its index but receives the first member.
     open func enumerateObjects(options opts: NSEnumerationOptions = [], using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) {
-        var visited = 0
+        let initialCount = count
         var stop = ObjCBool(false)
-        while visited < count {
-            let batch = members.order
-            let remaining = batch.count - visited
-            for offset in 0..<remaining {
-                let index = opts.contains(.reverse) ? batch.count - 1 - offset : offset
-                block(batch[index].object, index, &stop)
+        if opts.contains(.reverse) {
+            for index in (0..<initialCount).reversed() where index < count {
+                block(object(at: index), index, &stop)
                 if stop.boolValue { return }
-                visited += 1
             }
+            return
+        }
+        var index = 0
+        while !stop.boolValue {
+            let end = count
+            guard index < end else { return }
+            let wraps = end > initialCount && index == end - 1
+            block(object(at: wraps ? 0 : index), index, &stop)
+            index += 1
         }
     }
 
@@ -346,7 +362,7 @@ open class NSMutableOrderedSet: NSOrderedSet {
     }
 
     open override func copy(with zone: NSZone? = nil) -> Any {
-        NSOrderedSet(members: members)
+        NSOrderedSet(members: memberSnapshot)
     }
 
     // MARK: - Insertion and removal (D32 to D34)
@@ -426,18 +442,14 @@ open class NSMutableOrderedSet: NSOrderedSet {
         members = OrderedMembers(unique: order)
     }
 
-    // M12, M13. Bulk replacement removes the selected members before insertion.
+    // M12. Keep the supplied insertion indexes even when a duplicate is skipped.
     open func replaceObjects(at indexes: IndexSet, with objects: [Any]) {
         precondition(indexes.count == objects.count)
         removeObjects(at: indexes)
-        var skipped = 0
-        for (index, object) in zip(indexes, objects) {
-            let before = count
-            insert(object, at: index - skipped)
-            if count == before { skipped += 1 }
-        }
+        insert(objects, at: indexes)
     }
 
+    // M13. A range advances only by the number of actual insertions.
     open func replaceObjects(in range: NSRange, with objects: UnsafePointer<AnyObject>?, count: Int) {
         let replacements = buffer(objects, count)
         removeObjects(in: range)
