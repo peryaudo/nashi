@@ -1,0 +1,21 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_by_region",
+  "records": [
+    {
+      "key": "metricCount",
+      "kind": "value",
+      "value": 674
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": {
+        "U.K.": ["GB", "MM", "UK"],
+        "U.S.": ["LR", "US"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf638f9c664742c24e2cf52c472b353ef6133f43c4e0252b3354e07ccf8cb68"
+}

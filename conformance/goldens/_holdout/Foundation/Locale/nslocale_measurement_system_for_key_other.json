@@ -1,0 +1,63 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_for_key_other",
+  "records": [
+    {
+      "key": "i:es_US",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:cy_GB",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:de_AT",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:es_LR",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_MM",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_IN@ms=uksystem",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:fr_CA@ms=ussystem",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:es_US@ms=metric",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_AU@measure=ussystem",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_GB@rg=frzzzz",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:es_US@rg=gbzzzz",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4ce417606a908dd79f51e2835ea88c311d2a4092b86e4685ebf2a3d384e7b4c"
+}

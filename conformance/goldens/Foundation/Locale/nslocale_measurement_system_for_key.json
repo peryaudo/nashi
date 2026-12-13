@@ -1,0 +1,103 @@
+{
+  "probe": "Foundation/Locale/nslocale_measurement_system_for_key",
+  "records": [
+    {
+      "key": "i:en_US",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_GB",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:fr_FR",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:ja_JP",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US_POSIX",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:my_MM",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_LR",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:root",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:xx_YY",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_US@ms=metric",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_US@ms=uksystem",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:fr_FR@ms=ussystem",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:en_GB@ms=metric",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_US@measure=metric",
+      "kind": "value",
+      "value": ["Metric", "Metric"]
+    },
+    {
+      "key": "i:fr_FR@measure=ussystem",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:en_US@rg=gbzzzz",
+      "kind": "value",
+      "value": ["U.K.", "U.K."]
+    },
+    {
+      "key": "i:en_GB@rg=uszzzz",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    },
+    {
+      "key": "i:fr_FR@rg=uszzzz",
+      "kind": "value",
+      "value": ["U.S.", "U.S."]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8dff14f1ba6582da9794f803f9ac3c707d3c92ec332a6654eb6af2b37a1767f"
+}
