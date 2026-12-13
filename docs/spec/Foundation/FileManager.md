@@ -1365,8 +1365,10 @@ skip and post-order cases, and the resource-value cases all trapped at
 open the shared compile-failure record lock. The two TypeIndex entries
 matched main in key order and values, and the target area was listed once.
 
-The rerun at `f2f25d26b` reported `Foundation/FileManager: public 318/332
-PASS (14 TRAP)` and exited with status 2. All 14 traps named
-`URLResourceValues.isPackage`. The shared compile-failure record lock could
-not be opened. Both TypeIndex entries matched main in field order and values,
-and the target area was listed once.
+The reruns at `f2f25d26b` and `8b4287915` each reported
+`Foundation/FileManager: public 318/332 PASS (14 TRAP)` and exited with
+status 2. The 14 traps named `URLResourceValues.isPackage`. They cover URL
+enumeration with package skipping and direct requests for the package
+resource value. The judge also reported that it could not open the shared
+compile-failure record lock. Both TypeIndex entries matched main in field
+order and values, and the target area was listed once.
