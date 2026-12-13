@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/b11_post_counts",
+  "records": [
+    {
+      "key": "block_for_name",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "block_for_other",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b362a0877c3b658d058b13302971334ae8ed92926412e9b28b2a7e7fdd9e5beb"
+}

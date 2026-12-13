@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/s8_remove_whole_observer",
+  "records": [
+    {
+      "key": "calls_per_name",
+      "kind": "value",
+      "value": [0, 0, 0]
+    },
+    {
+      "key": "block_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4245d205cd3db906cd80d8bbd804cc952b8fb39a9d363546a222c65ef586e3d"
+}

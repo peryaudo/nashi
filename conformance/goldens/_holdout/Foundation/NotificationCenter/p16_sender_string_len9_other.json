@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/p16_sender_string_len9_other",
+  "records": [
+    {
+      "key": "calls_held_constant_built",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ccd63c96849fdbe484ed80c2514b073a050dca3a03544c253475de74bf6e560"
+}

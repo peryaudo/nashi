@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/o4_order_after_removal_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["2", "3", "4", "6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9da9200cba1e474ebf6155c054ff5aa2f1edcb3e75e2bc2390776939038fd90"
+}

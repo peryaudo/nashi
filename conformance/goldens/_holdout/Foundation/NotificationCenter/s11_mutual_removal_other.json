@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/s11_mutual_removal_other",
+  "records": [
+    {
+      "key": "methods_called_first_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "methods_called_second_post",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e4d94c409cb7914175d68415964df13fcc2b4c8aa341fa70547fc937fc63b10"
+}

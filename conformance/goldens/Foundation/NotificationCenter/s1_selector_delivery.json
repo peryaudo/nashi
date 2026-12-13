@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/s1_selector_delivery",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.s1_selector_delivery.A"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["before", "obs", "method", "after"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32d86fa6d128e3a7d338ba5cc5c345357241ff5b20b6bd475b079ba0e10047bd"
+}

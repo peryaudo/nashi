@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/b11_post_fields",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.b11_post_fields.A"
+    },
+    {
+      "key": "object_identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b41cc408259cca481e3361f2082bfd0d0cd2808d3b0a95a25c3e75daa389ebce"
+}

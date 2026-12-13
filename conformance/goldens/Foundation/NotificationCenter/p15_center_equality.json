@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/p15_center_equality",
+  "records": [
+    {
+      "key": "equal_operator_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_equal_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash_equal_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_to_itself",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_operator_registered",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "829537d052469c259b761d6e0607afb5bb788271983f56f0c7662c59f215083d"
+}

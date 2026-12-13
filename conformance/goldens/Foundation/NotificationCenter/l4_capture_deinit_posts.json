@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/l4_capture_deinit_posts",
+  "records": [
+    {
+      "key": "remove_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_B_after_removal",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "calls_A_after_removal",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73648080204d4a341f34b15996995147a61645860a36b4bbbe70abedde4491a2"
+}

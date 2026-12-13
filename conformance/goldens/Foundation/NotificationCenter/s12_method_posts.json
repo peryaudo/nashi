@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/s12_method_posts",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["obs", "A-begin", "B", "A-end"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b1193155dddd7dbf985bc430f7cea29fd743a395340b412e6277943616d2937"
+}

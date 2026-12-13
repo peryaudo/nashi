@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/s2_selector_filters_other",
+  "records": [
+    {
+      "key": "name_Y_object_nil",
+      "kind": "value",
+      "value": ["Y-q", "Y-p", "Y-nil"]
+    },
+    {
+      "key": "name_nil_object_q",
+      "kind": "value",
+      "value": ["Y-q", "X-q"]
+    },
+    {
+      "key": "name_Y_object_q",
+      "kind": "value",
+      "value": ["Y-q"]
+    },
+    {
+      "key": "name_nil_object_nil",
+      "kind": "value",
+      "value": ["Y-q", "X-q", "Y-p", "X-nil", "Y-nil", "X-p"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4f24d8e63538a5f464be6c004ff4908a59df8b4f2563996511a0292ccc77194"
+}

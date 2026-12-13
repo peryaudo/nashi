@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/c3_archive_no_object",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsnotification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object_nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "userInfo_nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cef8e00edbad002ecd4a2e87a4f001b4b780ea8d58371f485414417e033e8402"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/p16_sender_int_2p32_other",
+  "records": [
+    {
+      "key": "calls_held_constant_built",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fcbb5eea1ac95ffaf7e518208d1939ef804b75536cb290c24012cfebd5cdf15"
+}

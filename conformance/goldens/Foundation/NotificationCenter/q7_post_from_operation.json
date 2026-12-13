@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/q7_post_from_operation",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "block_on_operation_thread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d546f763228390c9732576f79255ebe8fc06acb9fe6c6fd8b62f7d5ff659cbed"
+}

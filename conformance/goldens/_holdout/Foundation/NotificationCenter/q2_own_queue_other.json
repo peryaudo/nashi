@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/q2_own_queue_other",
+  "records": [
+    {
+      "key": "calls_after_wait",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "ran_on_posting_thread",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9aa6b4a54788d7acd1e2077c91f9e243960104ee98492a958238673ca2e31e1"
+}

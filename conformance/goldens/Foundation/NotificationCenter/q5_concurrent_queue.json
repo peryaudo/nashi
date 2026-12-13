@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/q5_concurrent_queue",
+  "records": [
+    {
+      "key": "both_ran_when_post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls_after_wait",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2eaec751f43939ccc76c8e5b690a47a983de5d8d73503ca0756e3f637ccd960d"
+}

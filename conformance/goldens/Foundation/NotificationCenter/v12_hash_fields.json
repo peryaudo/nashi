@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/v12_hash_fields",
+  "records": [
+    {
+      "key": "distinct_hashes_object_only",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "distinct_hashes_value_only",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "distinct_hashes_name_only",
+      "kind": "value",
+      "value": 16
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f131802617c1b71856d0e1358a3eda85b0113a1bbecdaba48de0e549581dd48"
+}

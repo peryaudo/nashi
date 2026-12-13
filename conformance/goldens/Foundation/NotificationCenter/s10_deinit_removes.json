@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/s10_deinit_removes",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "block_calls",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74cd4e902a7831ffbe48878420c97f454b6f063527ab747d37da5610c9957181"
+}

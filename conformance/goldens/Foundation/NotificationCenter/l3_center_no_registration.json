@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/l3_center_no_registration",
+  "records": [
+    {
+      "key": "center_released",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b02f790153854394aa81db8416e5a181e9a3aad553860dd194d5d5a3f6d5eba"
+}

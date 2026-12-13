@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/s9_observer_not_kept",
+  "records": [
+    {
+      "key": "observer_released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "post_returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6b595f5378beb00c0cdf53615cb8f22a90f6f43b13267856a18c4811c7cf3ee"
+}

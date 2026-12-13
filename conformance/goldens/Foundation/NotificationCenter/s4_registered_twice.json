@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/s4_registered_twice",
+  "records": [
+    {
+      "key": "calls_first_post",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "calls_after_one_removal",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e7272ad0648951d476cf38ff745efe3c8c716cac9c1f02e6762755a641b3f7"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NotificationCenter/n6_empty_name_vs_nil",
+  "records": [
+    {
+      "key": "nil_block_after_empty_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "empty_block_after_empty_post",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nil_block_after_two_posts",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty_block_after_two_posts",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e68ba2a3406eeab77ce4439b1036493904c1ba581afb060530bf9a604f06e08a"
+}

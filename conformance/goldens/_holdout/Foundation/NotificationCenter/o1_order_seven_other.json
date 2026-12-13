@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/o1_order_seven_other",
+  "records": [
+    {
+      "key": "first_post",
+      "kind": "value",
+      "value": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+    },
+    {
+      "key": "second_post",
+      "kind": "value",
+      "value": ["t1", "t2", "t3", "t4", "t5", "t6", "t7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf45323bf9c2022d955493d7996d509e238c51cf36b6132faef6fd8498fbe87"
+}

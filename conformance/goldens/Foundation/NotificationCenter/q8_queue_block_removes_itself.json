@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/q8_queue_block_removes_itself",
+  "records": [
+    {
+      "key": "calls_per_post",
+      "kind": "value",
+      "value": [1, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ebfcf44615620e4e24b82042da0e5d297080aceb70d77502b5771b91652cdc3"
+}

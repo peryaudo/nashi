@@ -1,0 +1,33 @@
+{
+  "probe": "Foundation/NotificationCenter/b10_description_fields",
+  "records": [
+    {
+      "key": "has_name",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_key",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "has_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "description_equals_debug",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d74647b77a4af4ce6643c766c27f549caddd895e0f6b911b1b00e877ea31fff"
+}

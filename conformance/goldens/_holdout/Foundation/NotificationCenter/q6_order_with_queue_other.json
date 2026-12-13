@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/q6_order_with_queue_other",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["d2", "d4", "q1", "q3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "922783cc8a0bfecf5b14e8667d56d53f992e8e4c836826ef18946cfbe0602bbf"
+}

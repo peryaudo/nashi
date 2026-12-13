@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/q3_queue_and_no_queue_other",
+  "records": [
+    {
+      "key": "direct_calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "queued_calls",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a722120e6fa4993b56c67e77dcc0b2ba565a9831d074a2f22dc12dc376a9a446"
+}

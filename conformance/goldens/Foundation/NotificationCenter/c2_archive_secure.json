@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NotificationCenter/c2_archive_secure",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "domain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "code",
+      "kind": "value",
+      "value": 4866
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "640f76b2e46fa5c3ee7a176db8eed0532a07219f89b95cca3b29a2f6c58d647a"
+}

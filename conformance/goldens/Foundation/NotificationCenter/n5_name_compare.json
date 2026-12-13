@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/n5_name_compare",
+  "records": [
+    {
+      "key": "calls_literal_built_decoded_bridged",
+      "kind": "value",
+      "value": [1, 1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8019550ffaa23d7cac803e9a4ccf44fa7493ef1ecb169ae3e1ea18aa78e88456"
+}

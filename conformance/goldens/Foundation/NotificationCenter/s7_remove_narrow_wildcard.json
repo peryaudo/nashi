@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/s7_remove_narrow_wildcard",
+  "records": [
+    {
+      "key": "names_received",
+      "kind": "value",
+      "value": ["probe.NotificationCenter.s7_remove_narrow_wildcard.A", "probe.NotificationCenter.s7_remove_narrow_wildcard.B"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33257a66aac6606f94ba12155c6b01690b6afdf0facd5b745f4838f7998cc4a3"
+}

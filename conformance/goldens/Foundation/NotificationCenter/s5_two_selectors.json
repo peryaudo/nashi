@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/s5_two_selectors",
+  "records": [
+    {
+      "key": "received_calls",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["obs", "obs.second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b94bf9e5a2ad7fbf7686bc3a08a8e353bcb69a53502226cbc60c12285484173"
+}

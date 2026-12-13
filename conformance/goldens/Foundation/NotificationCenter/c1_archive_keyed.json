@@ -1,0 +1,48 @@
+{
+  "probe": "Foundation/NotificationCenter/c1_archive_keyed",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "is_nsnotification",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "probe.NotificationCenter.c1_archive_keyed.A"
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": "probeObject"
+    },
+    {
+      "key": "userInfo_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "userInfo_value",
+      "kind": "value",
+      "value": "v"
+    },
+    {
+      "key": "is_equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf00063ad1ffdbcbb187a266759b241c493df77cfaafb5104f16b5d7714ccb7d"
+}

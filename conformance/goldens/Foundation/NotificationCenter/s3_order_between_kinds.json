@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/s3_order_between_kinds",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["block1", "obs1", "block2", "obs2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ac209c2cd5aaa08d8e79444cae09c2d547aaf705b8ef26da0edf316fa6406e"
+}

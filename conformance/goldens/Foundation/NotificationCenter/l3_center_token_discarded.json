@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/l3_center_token_discarded",
+  "records": [
+    {
+      "key": "center_released",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "captured_released",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dc8294f6c5b999b4372ec1e30d736b75bfbd2fa0e25ab8c076ed4a35c87e4c1"
+}

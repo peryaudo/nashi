@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/NotificationCenter/m3_add_during_delivery_other",
+  "records": [
+    {
+      "key": "new_block_calls_per_post",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "x_calls",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ce9e36c17d1b4de7320a5a1c51f588fe9f3c5d766ef5e7a4a8a5feaec549819"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NotificationCenter/s6_remove_pair_observer_other",
+  "records": [
+    {
+      "key": "calls_per_pair",
+      "kind": "value",
+      "value": [1, 1, 1, 1, 0, 0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c8242aa4caf9c0bbe4d2e82e4cd8a8b3ce8653a0fc8e1a8f0f3a84cb329249b"
+}
