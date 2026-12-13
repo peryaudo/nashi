@@ -1631,6 +1631,14 @@ among the large positive multiplicities is 2⁶⁰. Oracle reads at 2²⁹, 2³�
 2⁴⁸, 2⁵⁵, 2⁵⁶, 2⁵⁸ and 2⁵⁹ timed out and were discarded without goldens.
 The exact maximum remains unknown. The attempted reads inside the bracket
 exceeded the one-second probe budget (R19) and yielded no decode result.
+
+This limit is not probeable under R19: the reader's cost grows with the
+multiplicity, so any value between 2²⁸ and 2⁶⁰ that the reader accepts takes
+longer than one second to read, and one it rejects is only told apart by
+waiting. No probe can record where acceptance ends within the time budget, so
+the maximum is left open on purpose and no further reads in the bracket are
+asked. The public probes at 2²⁸ (accepted) and 2⁶⁰ (rejected) are the
+whole observable boundary.
 See Y19 under “Not probed” for the target's range check.
 
 ## Boundaries and interactions of each symbol
