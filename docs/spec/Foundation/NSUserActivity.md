@@ -347,10 +347,12 @@ ordered list of calls seen.
 
 ## Ended the process
 
-Each call below ended the process on the oracle host. The `init()` row describes a historical
-process exit. The current public golden for `c3_info_types_absent` records only the missing
-`NSUserActivityTypes` key, so passing that probe will verify the bundle lookup. The
-`compile_init` probe checks the declaration.
+Each call below ended the process on the oracle host, an app whose `Info.plist` has no
+`NSUserActivityTypes` (`c3_info_types_absent`). For `init()` with the key absent, the probes
+`c3_init_no_argument`, `c3_init_no_argument_current` and `c3_init_no_argument_title` each ended
+the process and were discarded (commit 331995877), so that answer has no golden and cannot get
+one. The precondition in its row comes from [Init0]; no call with the key present has been
+observed.
 
 | Call | Receiver and state | Inputs | Precondition | Bounding probes |
 |---|---|---|---|---|
@@ -471,10 +473,12 @@ process exit. The current public golden for `c3_info_types_absent` records only 
   assignment from the pending flag associated with the activation.
 
 - Set an expiration date with NaN or infinite reference intervals to test readback.
-- Call the deprecated initializer with `NSUserActivityTypes` absent and with a nonempty array
-  containing two distinct types. Observe whether the absent-key call ends the process and whether
-  the populated-key call reads back the first type. Also check the explicit empty type when the
-  key is present.
+- The deprecated `init()` in an app whose `NSUserActivityTypes` holds two distinct types
+  (expected from [Init0]: `activityType` reads the first), and `init(activityType: "")` in that
+  app. The key is read from the running app's `Info.plist`; the oracle's probe app has none, and
+  a probe has no public API to add one. Settled only by an oracle host app that lists the two
+  types, which is a change of the harness, not of a probe. With the key absent, the answer is
+  under "Ended the process"; a further probe of that call would get no golden either.
 - Handoff, Spotlight indexing, Siri suggestions, scene selection by `targetContentIdentifier`,
   expiry by the system, `userActivityWasContinued(_:)` and the continuation streams: each needs a
   second device or a system service; settled only by an activity continued from another device,
@@ -501,7 +505,8 @@ inputs.
   `c3_info_types_absent`, `c1_type_one_character`, `c1_type_single_space`,
   `i5_invalid_value_unassigned`, `i5_add_null_url_values`, `w1_webpage_mixed_https`,
   `w1_webpage_http_opaque` and `w1_webpage_rejected_unassigned`; `init()` itself has only its
-  compile probe.
+  compile probe, short of the three of R26, for the reasons under "Ended the process" and
+  "Not probed".
 - A wait for delegate calls spins the main run loop for 0.8 s, not the 1 s of U-G1, so that the
   probe ends within one second.
 - No probe can trigger `userActivityWasContinued(_:)` or the stream method from the system; the
