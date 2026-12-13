@@ -57,7 +57,7 @@ ordered-set members and the constants take the versions their own pages give.
 
 ### The declarations
 
-41 entries of `api-docs/Foundation.json` have `"area": "Foundation/KVC"`:
+40 entries of `api-docs/Foundation.json` have `"area": "Foundation/KVC"`:
 
 - 18 members of `NSObject` [KVC]: `value(forKey:)`, `value(forKeyPath:)`,
   `dictionaryWithValues(forKeys:)`, `value(forUndefinedKey:)`, `setValue(_:forKey:)`,
@@ -69,13 +69,13 @@ ordered-set members and the constants take the versions their own pages give.
   `mutableOrderedSetValue(forKeyPath:)`.
 - `NSExceptionName.undefinedKeyException` [exc] and the global `NSKeyValueValidationError`
   [verr].
-- `NSKeyValueOperator` [op] with `init(rawValue:)`, `rawValue`, `==`, `hash(into:)`, its five
+- Members of `NSKeyValueOperator` [op]: `init(rawValue:)`, `rawValue`, `==`, `hash(into:)`, five
   conformances (`Equatable`, `Hashable`, `RawRepresentable`, `Sendable`, `SendableMetatype`)
   and the eleven operators `averageKeyValueOperator`, `countKeyValueOperator`,
   `distinctUnionOfArraysKeyValueOperator`, `distinctUnionOfObjectsKeyValueOperator`,
   `distinctUnionOfSetsKeyValueOperator`, `maximumKeyValueOperator`, `minimumKeyValueOperator`,
   `sumKeyValueOperator`, `unionOfArraysKeyValueOperator`, `unionOfObjectsKeyValueOperator`,
-  `unionOfSetsKeyValueOperator`.
+  `unionOfSetsKeyValueOperator`. The struct itself is listed in `Foundation/TypeIndex`.
 
 The public probes cover the root methods, validation and mutable relationships as well as
 the constants. See the oracle answers below for the cases exercised.
