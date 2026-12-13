@@ -680,9 +680,20 @@ URL resource keys as strings
   and U35 probes read back in the writing process. Settled by: set a date
   on a mode-`0o444` or mode-`0o000` file, then have a fresh process read
   it in the same container. The target's fallback lasts for the writing
-  process only.
+  process only. No probe of this area can do that: `Process` exists on macOS and Mac
+  Catalyst but not on iOS (https://developer.apple.com/documentation/foundation/process),
+  and a write in one probe read back in another would make the record depend on run order
+  and on state the host left behind (R67). A birth-time read through `stat` does not stand in
+  for it either: `st_birthtimespec` is a member of Darwin's `struct stat` that the Linux
+  build of the same probe source does not have. It therefore needs an oracle host that
+  relaunches between the write and the read. Until then, persistence on iOS is unverified.
 - System package extensions beyond the U20 and U27 samples: no public list and
-  no enumerating lookup is known. Probes can only sample extensions
+  no enumerating lookup is known. The list of system-declared types
+  (https://developer.apple.com/documentation/uniformtypeidentifiers/system-declared-uniform-type-identifiers)
+  is a list of types, not of every package extension the system declares, and
+  `UTType(filenameExtension:conformingTo:)` answers only for the extension it is given
+  (https://developer.apple.com/documentation/uniformtypeidentifiers/uttype-swift.struct/init(filenameextension:conformingto:)),
+  so neither yields the registry. Probes can only sample extensions
   (`resource_values_package_suffixes_further`, `resource_values_package_suffixes_other` and
   `resource_values_package_suffixes_rest` add samples), and extensions form no bounded domain
   that could be recorded whole (R68), so the full registry stays unverified whatever they
