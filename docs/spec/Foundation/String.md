@@ -290,30 +290,31 @@ Format initializers [fmt], [fmtArgs], [fmtLoc], [fmtLocArgs], [fmtSpec]
 Each item is followed by the public probes that record it.
 
 `range(of:options:range:locale:)` with `regularExpression` on a slice
-- Inside an explicit subrange of a nonzero-origin `Substring` over decomposed é, which UTF-16
-  bounds does a precomposed pattern give, in the same or the other letter case, with
-  `caseInsensitive` and `anchored` separately and together? Does a range starting one
-  character early make the anchored forms miss?
-  (`range_regex_substring_precomposed_pattern`)
-- Which bounds does a dot give for that grapheme, alone, after a literal prefix and before a
-  following character, under the same four option sets?
-  (`range_regex_substring_dot_grapheme`)
-  The swift-foundation regex branch in `String+Comparison.swift` uses Swift Regex.
+- The precomposed pattern matches the decomposed text at base-relative UTF-16
+  offsets 5..<10. Either tested range start works without anchoring. With
+  anchoring, only the start at 5 works. The uppercase pattern requires
+  `caseInsensitive` (`range_regex_substring_precomposed_pattern`).
+- A dot spans the decomposed grapheme at 8..<10 in all four option combinations.
+  The lowercase pattern ending in a dot and an exclamation point spans 5..<11
+  in all four. The uppercase prefix followed by a dot spans 5..<10 only with
+  `caseInsensitive` (`range_regex_substring_dot_grapheme`).
 
 `rangeOfCharacter(from:options:range:)` on a slice with split bounds
-- With both bounds splitting surrogate pairs and `backwards` without `anchored`, what is found
-  for a set holding only the lower pair, only the upper pair, or everything but an absent-here
-  letter, with the pairs adjacent and with BMP letters between them?
-  (`rangeOfCharacter_surrogate_both_ends_backwards`)
-- With the lower bound inside a pair, the upper bound inside the grapheme that the pair's
-  scalar forms with combining marks, and `[.anchored, .backwards]`, is the pair or a mark
-  returned? (`rangeOfCharacter_surrogate_start_grapheme_end`)
+- With backwards search and split surrogate pairs at both bounds, the lower-pair
+  set matches 3..<5 and the upper-pair set gives nil in both inputs. The inverted
+  set matches 3..<5 for adjacent pairs and 6..<7 with BMP letters between them
+  (`rangeOfCharacter_surrogate_both_ends_backwards`).
+- With backwards anchoring and a lower bound inside the pair, an upper bound
+  at 4 yields 2..<4 for the scalar and inverted sets. At 5, inside the grapheme,
+  the marks and inverted sets match 4..<5. The marks set at 4 and the scalar
+  set at 5 give nil (`rangeOfCharacter_surrogate_start_grapheme_end`).
 
 `lengthOfBytes(using: .nonLossyASCII)`
-- How does the count compare with the bytes of strict and lossy `data(using:)` for concrete
-  `String`, a nonzero-origin `Substring` and both through a generic `StringProtocol` call,
-  on Latin-1, BMP, backslash and supplementary input?
-  (`lengthOfBytes_non_lossy_ascii_receivers`)
+- All four receiver forms count 25 bytes for the mixed ASCII, Latin-1, BMP,
+  backslash and supplementary sample. The slice and both generic calls produce
+  the same 25 escaped bytes with either loss setting. Concrete `String` returns
+  nil for strict conversion and five bytes with three question-mark
+  substitutions for lossy conversion (`lengthOfBytes_non_lossy_ascii_receivers`).
 
 `capitalized`
 - The simulator splits more words than [cap] suggests. It gives `Well-Known`, `A.B`,
@@ -779,7 +780,9 @@ exited 0 and reported **908/908 PASS** on the Nashi target. After the plane 1
 letter exclusions, split-surrogate bounds and protocol non-lossy ASCII changes
 (Y5, Y10–Y11), it exited 0 with **922/922 PASS** on the Nashi target.
 With the oracle goldens for Y15–Y17, the same command exited 0 with
-**933/933 PASS** on the Nashi target.
+**933/933 PASS** on the Nashi target. With the five additional slice search
+and byte-count goldens in `3d03ed4e3`, the same command exited 0 and reported
+**938/938 PASS** on the Nashi target.
 
 Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
