@@ -1,0 +1,21 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Pre-landing lint result, version 1
+
+Before each landing, `harness/flows/fix.js` runs `harness/preland-lints <id>`
+from the root checkout. The command rebases the item branch onto main and
+uses the rebased worktree's `tools/check` command list and lint runner.
+It prints one JSON object on one line. The exit code and `status` must agree.
+
+| Exit | `status` | Other fields and flow action |
+| --- | --- | --- |
+| 0 | `passed` | `output` identifies the successful run. Proceed to `harness/land`. |
+| 1 | `failed` | At least one lint exited 1 and the rest exited 0 or 1. Give `output` to a fresh implementer, review the repair and repeat the lints on the same attempt (ADR-0116). |
+| 1 | `conflict` | After aborting the rebase, report `item`, `paths` and `protected`. Count this with conflicts from landing (ADR-0105). |
+| 1 | `dirty` | Tracked changes blocked the rebase. Handle `item`, `paths` and `protected` as in [landing result version 1](land-result.md). |
+| 2 | `error` | Stop the item as stuck with `reason` and, when available, `output`. A lint exit outside 0 and 1 takes precedence over any lint findings. |
+
+`output` is the absolute path of a fresh file under the item's `.build/`.
+It records each command, exit status and combined standard output and error.
+The runner keeps a copy with the step. An absent or invalid result stops the
+item as stuck. The two item flows exercise this contract in
+`harness/tests/test_dispatch.py`.

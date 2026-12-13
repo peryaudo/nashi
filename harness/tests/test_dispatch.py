@@ -313,6 +313,25 @@ class RunFlowTest(Scratch):
         with open(os.path.join(self.root, "harness/state/runs/Foundation_Demo/result.json")) as f:
             self.assertEqual(json.load(f), result)
 
+    def test_preland_conflicts_abort_before_lints_and_use_the_conflict_limit(self):
+        wt = subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True,
+                            capture_output=True, text=True).stdout.strip()
+        write(Path(self.root, "Sources/demo.txt"), "concurrent edit\n")
+        git(self.root, "add", "--", "Sources/demo.txt")
+        git(self.root, "commit", "-qm", "concurrent edit", "--", "Sources/demo.txt")
+        # The stand-in keeps appending to the item side, so each retry conflicts again.
+        result = self.flow("fix", ARGS)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("conflict-limit", "four rebase conflicts in one run"))
+        self.assertEqual(git(wt, "symbolic-ref", "--short", "HEAD").strip(), "item/Foundation_Demo")
+        self.assertEqual(git(wt, "status", "--porcelain"), "")
+        self.assertEqual(git(wt, "show", "HEAD:Sources/demo.txt"), "x\n" * 4)
+        tasks = [c["task"] for c in self.calls() if c["role"] == "implementer"]
+        self.assertEqual([t.count('rebase conflict in ["Sources/demo.txt"]') for t in tasks], [0, 1, 1, 1])
+        run = Path(self.root, "harness/state/runs/Foundation_Demo")
+        self.assertEqual(list(run.glob("*.judge.out")), [])
+        self.assertNotIn(f"shell start [.] harness/land {ITEM}\n", (run / "log").read_text())
+
     def test_what_the_judge_measured_is_in_the_log_of_the_run(self):
         self.flow("fix", ARGS)
         with open(os.path.join(self.root, "harness/state/runs/Foundation_Demo/log")) as f:
@@ -713,6 +732,37 @@ if [ "$lines" -le {failures} ]; then exit 1; fi
         self.assertEqual((result["status"], result["reason"]),
                          ("landed", git(self.root, "rev-parse", "--short", "main").strip()))
 
+    def assert_lint_stopped(self):
+        result = self.run_item([])
+        self.assertEqual(result["status"], "stuck", result)
+        self.assertEqual([c["role"] for c in self.calls() if c["role"] in ("implementer", "reviewer")],
+                         ["implementer", "reviewer"])
+        log = (self.run_dir / "log").read_text()
+        self.assertEqual(log.count(f"shell start [.] harness/preland-lints {ITEM}\n"), 1)
+        self.assertNotIn(f"shell start [.] harness/land {ITEM}\n", log)
+        return result["reason"]
+
+    def test_lint_exit_two_stops_even_when_another_lint_found_a_problem(self):
+        write(Path(self.root, LINTS[0]), "#!/bin/sh\nexit 1\n", 0o755)
+        write(Path(self.root, LINTS[2]), "#!/bin/sh\necho unavailable >&2\nexit 2\n", 0o755)
+        git(self.root, "commit", "-qm", "broken lint", "--", LINTS[0], LINTS[2])
+        reason = self.assert_lint_stopped()
+        report, = self.run_dir.glob("*.judge.out")
+        answer = json.loads(report.with_name(report.name.replace(".judge.out", ".out")).read_text())
+        self.assertEqual(answer["status"], "error")
+        self.assertEqual(reason, "harness/preland-lints: could not run tools/thirdparty-similarity (exit 2): " +
+                         answer["output"])
+        self.assertIn("unavailable", report.read_text().splitlines())
+
+    def test_no_lint_json_stops_with_the_diagnostic_even_on_exit_zero(self):
+        write(Path(self.root, "harness/preland-lints"), "#!/bin/sh\necho missing >&2\n", 0o755)
+        self.assertEqual(self.assert_lint_stopped(), "harness/preland-lints gave no valid result: exit 0: missing")
+
+    def test_two_success_lines_do_not_authorize_landing(self):
+        line = '{"status":"passed","output":"lints.out"}'
+        write(Path(self.root, "harness/preland-lints"), f"#!/bin/sh\necho '{line}'\necho '{line}'\n", 0o755)
+        self.assertEqual(self.assert_lint_stopped(), f"harness/preland-lints gave no valid result: exit 0: {line}\n{line}")
+
     def test_check_failure_then_conflict_is_reviewed_again_and_lands(self):
         result = self.run_item([self.check, self.conflict])
         self.assertEqual(result["status"], "landed", result)
@@ -843,6 +893,75 @@ class LandingTest(Scratch):
         self.planned = self.backlog() + "- [ ] fix Foundation/Next -- next\n"
         write(os.path.join(self.root, "BACKLOG.md"), self.planned)
         self.elapsed = 0
+
+    def preland(self, code):
+        ran = subprocess.run(["harness/preland-lints", ITEM], cwd=self.root, env=scratch_env(),
+                             capture_output=True, text=True, timeout=10)
+        self.assertEqual((ran.returncode, ran.stderr), (code, ""), ran.stdout)
+        line, = ran.stdout.splitlines()
+        return json.loads(line)
+
+    def test_preland_runs_the_rebased_check_commands_and_preserves_previous_output(self):
+        first = self.preland(0)
+        earlier = Path(first["output"]).read_text()
+        check = Path(self.root, "tools/check")
+        check.write_text(check.read_text().replace('"tools/license-check"', '"tools/license-check --updated"'))
+        git(self.root, "commit", "-qm", "change lint invocation", "--", "tools/check")
+        second = self.preland(0)
+        self.assertEqual((first["status"], second["status"]), ("passed", "passed"))
+        self.assertNotEqual(first["output"], second["output"])
+        self.assertEqual(Path(first["output"]).read_text(), earlier)
+        self.assertIn("limited bash -c tools/license-check", earlier.splitlines())
+        lines = Path(second["output"]).read_text().splitlines()
+        self.assertIn("limited bash -c tools/license-check --updated", lines)
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        self.assertEqual(git(wt, "rev-parse", "HEAD^"), git(self.root, "rev-parse", "main"))
+        self.assertEqual(lines.count(git(wt, "rev-parse", "HEAD").strip()), len(LINTS))
+
+    def test_preland_requires_the_regular_worktree_check_script(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        script = wt / "tools/check"
+        git(wt, "mv", "--", "tools/check", "tools/.check")
+        git(wt, "commit", "-qm", "hide check", "--", "tools/check", "tools/.check")
+        shutil.copy2(script.with_name(".check"), script.with_name("Check"))
+        for kind in ("missing", "symlink", "fifo", "directory"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    script.symlink_to(".check")
+                elif kind == "fifo":
+                    os.mkfifo(script)
+                elif kind == "directory":
+                    script.mkdir()
+                self.assertEqual(self.preland(2), {"status": "error",
+                                                   "reason": "tools/check is missing or not a regular file"})
+                if kind in ("symlink", "fifo"):
+                    script.unlink()
+
+    def test_preland_reports_tracked_edits_that_block_rebase(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        write(wt / "Sources/demo.txt", "unfinished\n")
+        self.assertEqual(self.preland(1), {"status": "dirty", "item": ITEM, "paths": ["Sources/demo.txt"],
+                                           "protected": False})
+        self.assertEqual((wt / "Sources/demo.txt").read_text(), "unfinished\n")
+
+    def test_preland_rejects_an_output_directory_replaced_by_a_file_fifo_or_symlink(self):
+        wt = Path(self.root, ".worktrees/Foundation_Demo")
+        build = wt / ".build"
+        other = wt / ".Build"
+        other.mkdir()
+        for kind in ("file", "fifo", "symlink"):
+            with self.subTest(kind=kind):
+                if kind == "file":
+                    build.touch()
+                elif kind == "fifo":
+                    os.mkfifo(build)
+                else:
+                    build.symlink_to(other)
+                answer = self.preland(2)
+                self.assertEqual(answer["status"], "error")
+                self.assertIn(str(build), answer["reason"])
+                self.assertEqual(list(other.iterdir()), [])
+                build.unlink()
 
     def land(self, during_wait=None):
         # Advance only land's clock. Git and commit-main use the real shared lock.

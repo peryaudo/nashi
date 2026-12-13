@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import runpy
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -16,16 +17,23 @@ def report(code, status, **fields):
     return code
 
 
+def regular(name):
+    path = Path(name)
+    if path.parent.is_symlink() or path.is_symlink() or not path.is_file():
+        raise ValueError(f"{name} is missing or not a regular file")
+    return str(path)
+
+
 def rebase(root, item):
     done = subprocess.run(["git", "rebase", "main"], capture_output=True)
     if done.returncode == 0:
         return None
 
-    # Import the landing path rules without entering land.main().
-    unmerged = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U"])
+    unmerged = subprocess.check_output(["git", "diff", "--no-renames", "--name-only", "-z", "--diff-filter=U"],
+                                       stderr=subprocess.PIPE)
     if unmerged:
         subprocess.run(["git", "rebase", "--abort"], capture_output=True, check=True)
-        land = runpy.run_path(str(root / "harness/land"))
+        land = runpy.run_path(regular(root / "harness/land"))
         paths = os.fsdecode(unmerged).split("\0")[:-1]
         protected = any(land["PROTECTED"].match(p) for p in paths)
         # Apply the same redaction as a dirty report before logging any paths.
@@ -33,9 +41,10 @@ def rebase(root, item):
         return report(1, "conflict", item=item, paths=paths, protected=protected)
 
     # Tracked edits can prevent a rebase. Preserve the normal dirty repair loop.
-    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"])
+    status = subprocess.check_output(["git", "status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"],
+                                     stderr=subprocess.PIPE)
     if status:
-        land = runpy.run_path(str(root / "harness/land"))
+        land = runpy.run_path(regular(root / "harness/land"))
         paths, protected = land["dirty_paths"](root, item, status)
         return report(1, "dirty", item=item, paths=paths, protected=protected)
     return report(2, "error", reason=f"git rebase main failed (exit {done.returncode})")
@@ -45,10 +54,12 @@ def main(item):
     root = Path(__file__).resolve().parent.parent
     slug = item.replace("/", "_")
     wt = root / ".worktrees" / slug
-    if (wt.is_symlink() or not wt.is_dir() or (wt / ".git").is_symlink() or not (wt / ".git").is_file()):
+    if slug in (".", "..") or wt.parent.is_symlink() or wt.is_symlink() or not wt.is_dir():
         raise ValueError(f"missing item worktree: {wt}")
+    regular(wt / ".git")
     os.chdir(wt)
-    if subprocess.check_output(["git", "symbolic-ref", "--short", "HEAD"], text=True).strip() != "item/" + slug:
+    branch = subprocess.check_output(["git", "symbolic-ref", "--short", "HEAD"], text=True, stderr=subprocess.PIPE)
+    if branch.strip() != "item/" + slug:
         raise ValueError(f"wrong branch in {wt}")
     stopped = rebase(root, item)
     if stopped is not None:
@@ -58,14 +69,17 @@ def main(item):
     build.mkdir(exist_ok=True)
     if build.is_symlink() or not build.is_dir():
         raise ValueError(f"invalid build directory: {build}")
-    source = Path("tools/check")
-    if source.is_symlink() or not source.is_file():
-        raise ValueError("tools/check is missing or not a regular file")
-    check = runpy.run_path(str(source))
-    commands = check["PRELAND_LINTS"]
-    if len(set(commands)) != 3 or len(commands) != 3 or any(check["LINT"].count(c) != 1 for c in commands):
+    check = runpy.run_path(regular("tools/check"))
+    commands = check.get("PRELAND_LINTS", ())
+    if len(commands) != 3 or any(check.get("LINT", ()).count(c) != 1 for c in commands):
         raise ValueError("missing or duplicate pre-landing lint in tools/check")
+    programs = [shlex.split(command) for command in commands]
+    if any(not args for args in programs) or len({regular(args[0]) for args in programs}) != 3:
+        raise ValueError("invalid or duplicate lint program in tools/check")
+    regular("harness/limited")
     results = check["phase"]("lint", commands, {})
+    if [command for command, _, _ in results] != list(commands):
+        raise ValueError("lint results do not match the requested commands")
     with tempfile.NamedTemporaryFile(mode="w", dir=build, prefix="preland-", suffix=".out", delete=False) as out:
         for command, code, text in results:
             print(f"$ {command} (exit {code})\n{text}", file=out)
@@ -82,5 +96,5 @@ if __name__ == "__main__":
         sys.exit("usage: harness/preland-lints <id>")
     try:
         sys.exit(main(sys.argv[1]))
-    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, KeyError, TypeError, SyntaxError, subprocess.CalledProcessError) as error:
         sys.exit(report(2, "error", reason=str(error)))

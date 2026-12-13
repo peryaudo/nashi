@@ -39,6 +39,10 @@ const worker = (agentType, task, phase) => agent(`${task}\nMilestone (for commit
 // What the probe author is told about discard and repair, the same text as in area.js.
 const QUARANTINED = 'A probe listed in conformance/quarantine.txt, or for the holdout in conformance/goldens/_holdout/quarantine.txt, is never edited in place: the oracle refuses a golden for an id either list holds. Discard it with `tools/conform --discard <Module>/<Area>/<name>`, commit what the tool changed, and give up what it asked or ask it under a new name (ADR-0059, ADR-0075). For an unquarantined probe that crashed or timed out, repair it in place or discard it with the same command. Discard only if the last cached answer for the current source was a crash or timeout, no request for the probe or its area is outstanding, and neither set has ever held a golden or a passing line for the id, including in the history of the branch and main (ADR-0108, ADR-0109). Repair in place a probe that did not build.'
 const parsed = ran => { try { return JSON.parse(ran.json) } catch { return null } }
+// Path reports follow harness/land-result.md, version 1.
+const validPaths = report => report.item === id && typeof report.protected === 'boolean' &&
+  Array.isArray(report.paths) && report.paths.length > 0 && new Set(report.paths).size === report.paths.length &&
+  report.paths.every(p => typeof p === 'string' && !p.includes('\0') && p.split('/').every(s => s && s !== '.' && s !== '..'))
 
 const author = (task, phase) => worker('nashi-probe-author', `${task}\n${QUARANTINED}`, phase)
 
@@ -277,7 +281,7 @@ for (;;) {
   if (!land || ran.output !== ran.json) {
     return result('stuck', `harness/preland-lints gave no valid result: ${ran ? 'exit ' + ran.exit + ': ' + ran.tail.slice(-300) : 'no answer'}`)
   }
-  const output = typeof land.output === 'string' && land.output.trim()
+  const output = typeof land.output === 'string' && !land.output.includes('\0') && land.output.trim()
   if (land.status === 'error' && ran.exit === 2 && typeof land.reason === 'string' && land.reason.trim()) {
     return result('stuck', `harness/preland-lints: ${land.reason}${output ? ': ' + output : ''}`)
   }
@@ -290,16 +294,14 @@ for (;;) {
     ran = await run('.', `harness/land ${id}`, 'Land')
     land = ran && parsed(ran)
     if (!land) return result('stuck', `harness/land gave no result: ${ran ? ran.tail.slice(-300) : 'no answer'}`)
-  } else if (ran.exit !== 1 || land.item !== id || !['dirty', 'conflict'].includes(land.status)) {
+  } else if (ran.exit !== 1 || !['dirty', 'conflict'].includes(land.status) || !validPaths(land)) {
     return result('stuck', `invalid report from harness/preland-lints (exit ${ran.exit})`)
   }
   if (land.status === 'merged') return result('landed', land.commit)
   let task
   if (land.status === 'dirty') {
     // harness/land-result.md, version 1. Never send an incomplete report to a worker.
-    if (ran.exit !== 1 || land.item !== id || typeof land.protected !== 'boolean' ||
-        !Array.isArray(land.paths) || !land.paths.length || new Set(land.paths).size !== land.paths.length ||
-        !land.paths.every(p => typeof p === 'string' && !p.includes('\0') && p.split('/').every(s => s && s !== '.' && s !== '..'))) {
+    if (ran.exit !== 1 || !validPaths(land)) {
       return result('stuck', 'invalid dirty report from harness/land')
     }
     const paths = JSON.stringify(land.paths)
