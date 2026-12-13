@@ -44,6 +44,7 @@ private func errorText(_ error: (any Error)?, module: String) -> [String: Any] {
                 i = t.index(after: i)
             }
         }
+        while let open = out.range(of: " [/"), let close = out[open.upperBound...].firstIndex(of: "]") { out.removeSubrange(open.lowerBound...close) }
         return out
     }
     return ["debug": clean(ns.userInfo[NSDebugDescriptionErrorKey] as? String), "localized": clean(ns.localizedDescription), "domain": ns.domain, "code": ns.code]

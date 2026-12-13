@@ -30,9 +30,10 @@ private func errorText(_ error: (any Error)?, module: String) -> [String: Any] {
                 i = t.index(after: i)
             }
         }
+        while let open = out.range(of: " [/"), let close = out[open.upperBound...].firstIndex(of: "]") { out.removeSubrange(open.lowerBound...close) }
         return out
     }
-    return ["debug": clean(ns.userInfo[NSDebugDescriptionErrorKey] as? String), "localized": clean(ns.localizedDescription), "domain": ns.domain, "code": ns.code]
+    return ["localized": clean(ns.localizedDescription), "domain": ns.domain, "code": ns.code]
 }
 
 private func moduleName(_ type: Any.Type) -> String {
@@ -52,7 +53,9 @@ func probe_Foundation_NSCoding_y12_e_root_integer(_ r: Recorder) {
         r.record("read", false)
         return
     }
-    if let top = plist["$top"] as? NSMutableDictionary { top["root"] = 99 }
+    var applied = false
+    if let top = plist["$top"] as? NSMutableDictionary { top["root"] = 99; applied = (top["root"] as? Int) == 99 }
+    r.record("edit_applied", applied)
     guard let edited = try? PropertyListSerialization.data(fromPropertyList: plist, format: .binary, options: 0) else {
         r.record("serialized", false)
         return

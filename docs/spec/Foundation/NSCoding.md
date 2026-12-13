@@ -996,8 +996,8 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   | `["a", 1]` | `s10_a_leaf_outside_list` | `s10_h_onecall_array_leaf` | Both elements |
   | `[Node, "s"]` | `s10_b_node_beside_string` | `s10_i_onecall_array_node` | 4864, `NS.objects` |
   | `[1: "v"]` | `s10_c_number_key` | `s10_j_onecall_dictionary_number_key` | Number key and string value |
-  | `[Node: "v"]` | `s10_d_node_key` | Unobserved | 4864, `NS.keys` |
-  | `["k": 1]` | `s10_e_leaf_value` | Unobserved | String key and number value |
+  | `[Node: "v"]` | `s10_d_node_key` | `s10_m_onecall_dictionary_node_key` | 4864, `NS.keys` (one-call result in its golden) |
+  | `["k": 1]` | `s10_e_leaf_value` | `s10_n_onecall_dictionary_number_value` | String key and number value (one-call result in its golden) |
   | `["k": Node]` | `s10_f_node_value` | `s10_k_onecall_dictionary_node_value` | 4864, `NS.objects` |
   | `["k": 1]`, number on key list | `s10_g_value_class_on_key_list` | `s10_l_onecall_dictionary_value_class_on_key_list` | String key and number value |
 
@@ -1012,8 +1012,10 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   and `0x?`. The S10 refusals say “The data couldn’t be read because it isn’t in the correct
   format.” The debug text identifies the unexpected node class under the key in the table,
   then lists `NSString` and the outer collection class (`NSArray` or `NSDictionary`).
-  The full strings in the cited goldens still include simulator and application bundle paths
-  with device and installation identifiers. The inner reads record both descriptions. For
+  The probes remove every bracketed path (` [/...]`) from the debug text, so no simulator or
+  application path remains. `y12_e_*` do not record the debug text, only localized text, domain
+  and code, because it names a private selector. `y12_e_null_replaced` and `y12_e_root_integer`
+  record `edit_applied`, whether the edit reached the property list. The inner reads record both descriptions. For
   the outer throw the holder probes record only the domain and code.
 
 ### F: failures, the policy, and the error
@@ -1215,6 +1217,8 @@ its own the name of each overridden method called and the type code it receives 
   (9223372036854775807) for `"probe.NoSuchClass"`. In `x8_version_coder_short` the probe's
   override supplies 3 and `NSNotFound` respectively. Its inherited `systemVersion` is 1000.
   Calling the inherited `version(forClassName:)` ended the process (see below).
+  The answer depends on the class: `x8_version_archiver_classes` and `x8_version_unarchiver_classes`
+  ask five known class names (`NSString`, `NSArray`, `NSNumber`, `NSDictionary`, `NSData`).
 
 ### G: what every class inherits from NSObject
 
@@ -1536,7 +1540,7 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 
 ## Holdout coverage
 
-The separate coverage account is under `conformance/goldens/_holdout/`.
+The account of which behaviors the holdout covers is in `conformance/holdout/Foundation/NSCoding/COVERAGE.md`.
 
 ## Not probed
 
@@ -1588,11 +1592,7 @@ These cases lack direct observations. The inputs that would settle them are name
 - Y12(c). Repeat `y12_c_remapped_class` on a fresh reader with the two reads of `b`
   reversed. Record identity, the error after each read and both initialization counts
   to isolate the effect of changing the class mapping.
-- Y12(e). Verify the edits in the serialized input before decoding. `y12_e_null_replaced`
-  edits only if a mutable array cast succeeds and the array is nonempty.
-  `y12_e_root_integer` edits only if `$top` casts to a mutable dictionary. Neither golden
-  records the branch taken or the replacement value. Read back `$objects[0]` and
-  `$top.root` in the respective probes to confirm the string `"y"` and the integer 99.
+- Y12(e). The probes now record `edit_applied`; read it in the goldens before relying on the decoded result.
 - Y15. Archive a concrete `NSNumber` subclass that implements the primitives needed for
   construction and inherits the encoder. Record the class dictionary and the result,
   `objCType`, value and error on reading with the Y15 class list. For each Y15 subclass,
