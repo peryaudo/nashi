@@ -62,6 +62,10 @@ public struct CharacterSet: Sendable {
 
     public static var newlines: CharacterSet { CharacterSet(.newlines) }
 
+    public static var punctuationCharacters: CharacterSet {
+        nashiUnimplemented("CharacterSet.punctuationCharacters")
+    }
+
     public static var urlQueryAllowed: CharacterSet { CharacterSet(.url(.query)) }
 
     public static var urlPathAllowed: CharacterSet { CharacterSet(.url(.path)) }
