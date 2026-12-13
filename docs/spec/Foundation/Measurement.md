@@ -521,7 +521,10 @@ simulator is right over the documentation. It has no `api-docs` entry and no com
 a probe that requires it does not build and so can have no golden. A form that builds only by
 silencing the diagnostic would not require the conformance, so none stands in for the compile
 probe. So of the 70 symbols the
-backlog entry counts, 69 have a compile probe, and the refused one can have none. What the
+backlog entry counts, 69 have a compile probe, and the refused one can have none. A review
+finding that asked for the 70th positive compile probe is answered by this: no probe, golden or
+`api-docs` entry is owed for it, and every `api-docs` entry of this area names a compile probe
+that has a golden. What the
 simulator does instead has goldens: `unitconverterlinear_sendable_overload` (the refusal),
 `unitconverterlinear_sendable_convert`, `unitconverterlinear_sendable_task` and
 `unitconverterlinear_sendable_two_tasks` (a converter used in a detached task). No holdout twin
