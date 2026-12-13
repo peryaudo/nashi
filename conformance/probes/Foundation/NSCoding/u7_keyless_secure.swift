@@ -1,0 +1,36 @@
+// SPDX-License-Identifier: Apache-2.0
+// U7: decodeTopLevelObject() (secure). May end the process.
+import Foundation
+import ProbeKit
+
+/// An error as its domain and code only.
+private func errorInfo(_ error: (any Error)?) -> [String: Any]? {
+    guard let error = error else { return nil }
+    let ns = error as NSError
+    return ["domain": ns.domain, "code": ns.code]
+}
+
+func probe_Foundation_NSCoding_u7_keyless_secure(_ r: Recorder) {
+    let archiver = NSKeyedArchiver(requiringSecureCoding: false)
+    archiver.encode(NSString(string: "x") as Any?)
+    archiver.finishEncoding()
+    guard let u = try? NSKeyedUnarchiver(forReadingFrom: archiver.encodedData) else {
+        r.record("opened", false)
+        return
+    }
+    r.record("opened", true)
+    var threw = false
+    var caught: (any Error)? = nil
+    var value: Any? = nil
+    do {
+        value = try u.decodeTopLevelObject()
+    } catch {
+        threw = true
+        caught = error
+    }
+    r.record("threw", threw)
+    r.record("thrown", errorInfo(caught))
+    r.record("value", (value as? NSString).map { $0 as String })
+    r.record("value_is_nil", value == nil)
+    r.record("error_after", errorInfo(u.error))
+}
