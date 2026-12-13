@@ -850,10 +850,12 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
 
 ## Probes
 
-- Compile probes (§7.5 item 2), one per symbol, named `compile_<symbol>`; each only binds the
-  symbol to a variable of its documented type (a key path for a property, a function type for an
-  initializer or method) and records `compiled: true`. `api-docs` names the compile probe of each
-  symbol in `compileProbe`. The conformances are checked by `compile_URLComponents_conformances`
+- Compile probes (§7.5 item 2) typically bind a symbol to a variable of its documented
+  type and record `compiled: true`. The `compileProbe` entries in `api-docs` for both
+  `NSURLComponents` URL initializer spellings point to the same lower-case binding.
+  The separate `compile_NSURLComponents_initWithUppercaseURLBase` calls the lower-case
+  initializer too (A31 e, N15).
+  The conformances are checked by `compile_URLComponents_conformances`
   and `compile_URLQueryItem_conformances`, and `ReferenceType` by the two `…_reference_type`
   probes, which need `NSURLComponents` and `NSURLQueryItem` to exist as types.
 - Behavior probes: at least three per symbol (a plain case, a boundary, an interaction with
@@ -895,6 +897,10 @@ oracle and N10's value questions have no recorded answer. A31 records the U31 be
   `NSURLComponents` members (T4, A31), `make conform FILTER=Foundation/URLComponents`
   reported `Foundation/URLComponents: public 371/371 PASS` on the Nashi target.
   The three discarded probes under "Ended the process" are outside this count.
+- After the integer port identity change, `make conform FILTER=Foundation/URLComponents`
+  reported `Foundation/URLComponents: public 391/391 PASS` on the Nashi target.
+  The 20 additional probes cover component getters and ranges, valid assignments,
+  port conversions and identity, and URL construction and resolution (A31).
 
 ## On the target (M4)
 
