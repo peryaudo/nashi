@@ -1,0 +1,26 @@
+{
+  "probe": "Foundation/NSCoding/y19_f_dup_sum_small",
+  "records": [
+    {
+      "key": "edit_applied",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": {
+        "count_a": "12",
+        "distinct": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e256126a313359211d81c9c2477acd001d019f3e5d7e6b4e6d9bfd8d6212593b"
+}
