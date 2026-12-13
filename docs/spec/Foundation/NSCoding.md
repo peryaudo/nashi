@@ -39,14 +39,10 @@ run covers the baseline probes, the later collection and value coding probes
 and `y1_file_corrupt_member`. It also covers the secure coding flag
 transitions and setter preconditions in S11 and the WritingOptions raw-value
 probes described under Target dependencies. Subsequent verification attempts
-ended before a verdict. On kept branch revision `d09702332`, both
-`make conform FILTER=Foundation/NSCoding` and `make build` reported
+ended before a verdict. On kept branch revision `72611d10a`,
+both `make build` and `make conform FILTER=Foundation/NSCoding` reported
 `state=exited` and `exit=killed` after printing their underlying commands.
-The conformance retry gave no probe count. A further retry from `a0c347b17`
-printed `tools/conform --filter Foundation/NSCoding` and again reported
-`state=exited` and `exit=killed`, with no probe count. The same target check
-from `b4b8a4378` produced the same output and no new verdict. The target check
-from `46ff7f698` also exited with `exit=killed` before printing any probe count.
+The conformance attempt printed no probe count.
 The oracle answers and remaining coverage gaps are recorded in
 [Unspecified](#unspecified-by-the-pages-and-answers-from-public-probes) and
 [Not probed](#not-probed).
