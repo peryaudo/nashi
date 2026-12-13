@@ -211,8 +211,8 @@ Oracle answers about the units (goldens under `conformance/goldens/Foundation/Me
   one symbol (`equal_length_same_symbol_other_coefficient`).
 - `baseUnit()` gives `m`, `kg`, `s`, `K` (`unit_base_unit_class`). On a user subclass of
   `UnitLength` with no members of its own it returns, typed as the subclass, a unit of symbol `m`
-  that is `isEqual` to `UnitLength.meters` (`unit_base_unit_subclass`); since `isEqual` needs the
-  same class, that object is of class `UnitLength`, not the subclass. A unit of such a subclass
+  that is `isEqual` to `UnitLength.meters` (`unit_base_unit_subclass`). The predefined unit's
+  exact runtime class is covered by `units_coder_class_length`. A unit of such a subclass
   converts like a `UnitLength` (10 of coefficient 0.2286 is 2.286 m) and is a `UnitLength`
   (`unit_subclass_convert`).
 
@@ -458,7 +458,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-301 probes: 244 public and 57 holdout (18.9%). Every member and operator of `Measurement` has
+The target judge reported 247 public probes passing. Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -507,7 +507,7 @@ the units" states. No probe ended the process.
 
 Added 2026-12-13 for the 70 symbols of this area in `api-docs/Foundation.json` that had
 no compile probe: the members of `Unit`, `Dimension`, `UnitConverter`, `UnitConverterLinear`,
-`NSMeasurement`, the 47 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
+`NSMeasurement`, the 48 predefined units of `UnitLength`, `UnitMass`, `UnitDuration` and
 `UnitTemperature`, and the conformances `Unit : NSCopying, NSSecureCoding, Sendable`,
 `UnitConverterLinear : NSSecureCoding, Sendable`, `NSMeasurement : NSCopying, NSSecureCoding`
 (69 remain: the oracle refused `UnitConverterLinear : Sendable`, see "Conformances").
@@ -609,7 +609,7 @@ Conformances
 
 ### Oracle answers already recorded
 
-- Symbols, coefficients and constants of all 47 predefined units, to the bit, and that each
+- Symbols, coefficients and constants of all 48 predefined units, to the bit, and that each
   class property is one object on every read: see "Oracle answers about the units" above
   (`units_table_*`, `units_duration_subsecond`, `units_class_property_identity`).
 - `copy()` of a plain unit, a predefined unit, a custom dimension and an `NSMeasurement` is the
@@ -630,6 +630,8 @@ Conformances
   `ofClass: NSMeasurement.self` alone without throwing and not nil (`r10_measurement_classes`,
   `r10_measurement_class_only`).
 
+- `unit_coder_plain_round_trip` reads an equal, distinct object of class `Unit` with symbol
+  `pts`. `unit_secure_in_array` reads the two unit symbols `pts` and `goal`.
 - `unit_coder_specifier_table` records the archive specifier for every predefined unit in
   this area. The custom length has a specifier of −1.0, and the plain unit has no specifier key.
 - `unit_coder_dimension_round_trip` reads both the custom length and Fahrenheit as equal
@@ -644,6 +646,14 @@ Conformances
 - `unit_secure_subclass_read` reports `NSCocoaErrorDomain` 4866 during secure archive creation
   for the private Swift subclass. No read is reached. `unit_supports_secure_coding` separately
   records that a user subclass inherits a true `supportsSecureCoding`.
+- The repaired `unit_secure_named_subclass_read`, `unit_secure_named_subclass_superclass`,
+  `unit_secure_named_dimension_read` and `unit_secure_named_dimension_superclass` all archive
+  and read successfully and return objects of the original subclass, including when the
+  allowed class is its superclass. The decoded symbols are `goal`, `point`, `cubit` and
+  `span`, respectively.
+- `dimension_init_converter_identity` records that a dimension stores the converter instance
+  passed to its initializer. `dimension_base_unit_identity` records that all four unit
+  classes return their predefined base unit instance from `baseUnit()`.
 - `converter_to_base_fused` records −2⁻⁵⁴ for a coefficient of 1/3, constant −1 and input 3,
   which identifies a fused multiply-add.
 - `converter_from_base_division` records the correctly rounded quotients for 7 divided by 10
@@ -679,11 +689,12 @@ Each records one value (a probe that records nothing stops the run). `api-docs` 
 | `compile_unitconverterlinear_conformances` | `UnitConverterLinear:NSSecureCoding` | as above |
 | `compile_nsmeasurement_conformances` | `NSMeasurement:NSCopying`, `NSMeasurement:NSSecureCoding` | as above |
 
-### Unspecified: confirm with a probe (unit members)
+### Behavior probes for details left unspecified in the documentation
 
-Each item names the inputs, the open answers and the value that tells them apart, then the
-probes (three behavior probes per symbol: normal, boundary, interaction; a probe may serve
-several symbols). Doubles are recorded as the hex of `bitPattern` wherever the last bit decides.
+Each item describes the inputs and what the public probe measures. The recorded results
+are in the named goldens, with implementation-relevant answers summarized above. The probes
+cover normal, boundary and interaction cases and may cover several symbols. Doubles are
+recorded as the hex of `bitPattern` wherever the last bit decides.
 
 #### U: `Unit`
 
