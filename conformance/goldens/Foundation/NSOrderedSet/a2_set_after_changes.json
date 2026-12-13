@@ -5,9 +5,19 @@
       "key": "count",
       "kind": "value",
       "value": 3
+    },
+    {
+      "key": "hasAdded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasRemoved",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "6cce5a6688016728834d4b539d797ed3b023da26e56429479ddc78ad3016d75f"
+  "source_sha256": "fef42ee4588298bf9b4482114c5252e2c81ca7b72d55876c15aff38181e1a269"
 }
