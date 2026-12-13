@@ -283,8 +283,9 @@ golden of that text; each is repaired under its id.
   unavailable capitalised initializers below. The four bridging requirements with OSS-bridge
   URLs name `compile_bridge_*` probes with goldens.
 - `Foundation/UUID` is listed in `conformance/TARGET_AREAS.txt`.
-  `make conform FILTER=Foundation/UUID` reported `Foundation/UUID: public 186/186 PASS`
-  against the Nashi target build.
+  With the public goldens recorded in commit `6e51dd3a2`,
+  `make conform FILTER=Foundation/UUID` exited 0 and reported
+  `Foundation/UUID: public 186/186 PASS` against the Nashi target build.
 - `UUID.random(using:)` (iOS 26.4) names `compile_random_using_guarded`. The oracle's SDK does
   not declare the method (K5), so the probe names it on Darwin only under `compiler(>=6.3)`: its
   golden of Xcode 26.3 attests nothing about the signature, which rests on D-random and OSS until
