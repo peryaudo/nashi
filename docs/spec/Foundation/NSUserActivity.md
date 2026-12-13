@@ -88,8 +88,8 @@ the initializer itself.
 The API inventory lists `Bundle` under `Foundation/TypeIndex` with its members pending
 transcription. The queued `Foundation/Bundle` area covers both `main` and
 `object(forInfoDictionaryKey:)`.
-The backlog makes `Foundation/Bundle` a prerequisite for this area. Completion is pending
-until that item supplies the lookup and the existing golden passes on the target.
+Completion is pending until `Foundation/Bundle` lands and the existing golden passes
+on the target.
 The oracle already built the probe and recorded the missing key.
 
 ### Not in this area
