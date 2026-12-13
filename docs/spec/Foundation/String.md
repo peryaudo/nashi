@@ -373,6 +373,8 @@ Each item is followed by the public probes that record it.
   `range_diacritic_insensitive`, `range_width_insensitive`.
 - Both nil and `en_US` miss dotless i in `DIYARBAKIR` and plain i in `İZMİR`
   (`range_locale_turkish`, `range_locale_turkish_capital_dot`, E7 and E18).
+- With `caseInsensitive`, a search for U+0131 in `I` finds UTF-16 range `0..<1` for `tr`,
+  `trv_TW`, `azb_IR` and `az`, and no match for `tk` or `en_US` (`range_locale_turkic_codes`, E18).
 - A match cut by the search range: `range_search_range_excludes`.
 
 `rangeOfCharacter(from:options:range:)`
@@ -453,6 +455,8 @@ Each item is followed by the public probes that record it.
 - `diacriticInsensitive`, `widthInsensitive`, and `forcedOrdering`, which [cmp] does not list:
   `compare_diacritic_insensitive`, `compare_width_insensitive`, `compare_forced_ordering`.
 - An empty range: `compare_range_empty`.
+- With `caseInsensitive`, `I` compares equal to U+0131 for `tr`, `trv_TW`, `azb_IR` and `az`,
+  and sorts before it for `tk` and `en_US` (`compare_locale_turkic_codes`, E18).
 - Without a locale, ä sorts after z as it does in Swedish (`compare_locale`, E7).
 - A scalar outside the BMP against a BMP character above the surrogates: `compare_non_bmp`.
 
@@ -471,6 +475,8 @@ Each item is followed by the public probes that record it.
 - Options other than the three documented ones: `folding_other_options_ignored`.
 - Both nil and `en_US` fold I to `i` and U+0130 to `i` followed by U+0307
   (`folding_locale_turkish`, `folding_locale_turkish_capital_dot`, E7 and E18).
+- With `caseInsensitive`, `I` folds to U+0131 for `trv_TW` and `azb_IR` and to `i` for `tk`
+  (`folding_locale_turkic_codes`, E18).
 
 `appending(_:)`
 - Whether a combining mark or a second regional indicator joins the receiver's last character:
@@ -609,10 +615,10 @@ Public probes cover the encoding tables (`shift_jis_*`, `euc_jp_*`, `windows_125
 `macOSRoman_*`) and byte count bounds (`maximumLengthOfBytes_every_encoding`). E6, E15 and E19
 give the lossy conversion results.
 
-The public set has 654 probes (495 when the area was first written; the later ones record
-the encodings, transforms and percent sets the memo cites by name, the input classes the
-holdout covered alone, and the localized format conversions listed above). Every one of the 41
-entries has one compile
+The public set has 656 probes (495 when the area was first written; the later ones record
+the encodings, transforms and percent sets the memo cites by name, locale-dependent casing,
+the input classes the holdout covered alone, and the localized format conversions listed
+above). Every one of the 41 entries has one compile
 probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under `compileProbe`). A member
 of `StringProtocol` is bound to a function type or key path on `String` and on `Substring`,
 with a `Substring` argument where the declaration is generic over the argument, which only a
@@ -647,7 +653,7 @@ The oracle's build checks the names and types in the compile probes.
 
 The 26 String failures in the 2026-11-25 baseline in `docs/known-gaps.md` were on the
 toolchain's Foundation. With `Foundation/String` listed in `conformance/TARGET_AREAS.txt`,
-`make conform FILTER=Foundation/String` reported `public 626/626 PASS` on the Nashi target
+`make conform FILTER=Foundation/String` reported `public 628/628 PASS` on the Nashi target
 on 2026-12-12, including those cases.
 
 ### The target (item `Foundation/String`, 2026-12-08)
@@ -956,8 +962,10 @@ Answered by the oracle run (public goldens), as the implementation uses them:
   folds to U+0131 (`folding_locale_azerbaijani`).
   For `tr`, `trv_TW`, `azb_IR`, `az` and `az_Latn_AZ`, case-insensitive folding maps
   `I` to U+0131. For `tk` it gives U+0069 (`folding_locale_turkic_codes`, formerly X8).
-  The three-letter codes rule out exact language-code matching. Nashi applies Turkic
-  casing when the language code starts with `tr` or `az`.
+  For `trv_TW` and `azb_IR`, `I` and U+0131 compare equal and match over the full string with
+  `caseInsensitive` (`compare_locale_turkic_codes`, `range_locale_turkic_codes`, formerly X8).
+  Nashi uses a language code starting with `tr` or `az` to select Turkic casing in all three
+  operations, following the shared locale handling in Core Foundation's `CFString.c`.
 - E19. The Mac OS Roman tables cover every single byte (`macOSRoman_decode_single_bytes`)
   and BMP scalar (`macOSRoman_encode_scalars_0000_02ff`, `macOSRoman_encode_scalars_0300_ffff`).
   Both `é` and `e\u{301}` encode as byte 142, and U+20AC as 219. Strict encoding returns nil
@@ -997,12 +1005,6 @@ assumes least, and the probe that would settle it:
 - X7. `newlines` holds U+000A to U+000D, U+0085, U+2028 and U+2029 (`isNewline` of
   `CFUniChar.c`), `alphanumerics` follows Y5, and `inverted` takes the complement, a
   lone surrogate included. The oracle confirms `newlines` over U+0000 to U+FFFF (Y3).
-- X8. Nashi uses E18's prefix rule for localized comparison and search as well as folding,
-  following the shared locale handling in Core Foundation's `CFString.c`. To check those
-  operations for three-letter codes, compare `"I"` with `"ı"` and search for `"ı"` in
-  `"I"` with `.caseInsensitive` under `trv_TW` and `azb_IR`. The public probes `compare_locale_turkic_codes` and
-  `range_locale_turkic_codes` do so, with `tr`, `az`, `tk` and `en_US` as controls; the code
-  keeps the prefix rule for them only until their goldens say otherwise.
 - X13. Nashi applies E15 left to right to longer byte sequences, taking a single byte
   whenever possible and otherwise a pair. An invalid or incomplete pair fails the conversion.
   To check the EUC rows in mixed text, decode `41 A0 42 A4 22 8E 01 43` with and without

@@ -683,7 +683,7 @@ let decodedEUC = String(data: Data(mixedEUC), encoding: .japaneseEUC)
 check(decodedEUC.map { Array($0.utf16) } == [0x41, 0xA9, 0x3042, 0xFEC1, 0x43], "Japanese EUC pair boundaries")
 check(String(data: Data(mixedEUC + [0x8E]), encoding: .japaneseEUC) == nil, "Japanese EUC incomplete last pair")
 
-// String.md E18 and X8: comparison and search share folding's language prefix rule.
+// String.md E18: comparison and search share folding's language prefix rule.
 let capitalI = "I"
 for (identifier, folded) in [("trv_TW", "\u{131}"), ("azb_IR", "\u{131}"), ("tk", "i")] {
     let locale = Locale(identifier: identifier)
