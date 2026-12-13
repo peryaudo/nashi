@@ -468,8 +468,11 @@ Calls that ended the oracle's process through no fault of the probe's own code (
   `ns_identity_middle_lengths`.
 - U47. A leaf subclass inheriting an intermediate class's true `supportsSecureCoding`
   override fails secure archiving with code 4866. Nonsecure archiving records its full
-  class chain. Reading those bytes fails with code 4864 for both tested allowlists.
+  class chain. Secure reads of those bytes fail with code 4864 for both tested allowlists.
   Probe `ns_subclass_archive_inherited_secure`.
+- U48. With `requiresSecureCoding` false, all four tested subclasses decode with their
+  original classes and indexes and no reader error. The custom `init(coder:)` runs once.
+  Probes `ns_subclass_archive_nonsecure_read` and `ns_subclass_archive_nonsecure_read_inherited`.
 
 ## Probes
 
@@ -492,10 +495,9 @@ Public behavior and compilation probes are in `conformance/probes/Foundation/Ind
   The empty initializer, singleton initializer, and value bridge use the pointer
   initializer. Both initializers remain designated for subclass calls.
 - `supportsSecureCoding` returns true for the base class and is inherited by subclasses.
-  Inherited encoding for secure archives and inherited decoding require the concrete
-  subclass to implement that class property and return true (U29, U38, U47).
-  Those observations cover secure archiving and secure reads; decoding without secure coding
-  is open until U48 has its oracle answer.
+  When secure coding is required, the inherited encoder and decoder require the concrete
+  subclass to implement that class property and return true (U29, U38, U47). The decoder
+  skips this subclass check when secure coding is disabled (U48).
 - Keyed coding uses unsigned base-128 groups of the index bit patterns for the multi-index
   payload, as inferred from U27. Decoding requires `NSIndexPathLength`, bounds the count
   by the payload length for multi-index paths, and requires exactly that many
