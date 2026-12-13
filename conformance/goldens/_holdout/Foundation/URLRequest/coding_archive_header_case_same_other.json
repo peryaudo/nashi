@@ -1,0 +1,58 @@
+{
+  "probe": "Foundation/URLRequest/coding_archive_header_case_same_other",
+  "records": [
+    {
+      "key": "publicKeys",
+      "kind": "value",
+      "value": ["X-Client-Tag"]
+    },
+    {
+      "key": "publicValues",
+      "kind": "value",
+      "value": ["9"]
+    },
+    {
+      "key": "plain_outerKeys",
+      "kind": "value",
+      "value": ["X-Client-Tag"]
+    },
+    {
+      "key": "plain_outerValues",
+      "kind": "value",
+      "value": ["9"]
+    },
+    {
+      "key": "plain_payloadKeys",
+      "kind": "value",
+      "value": ["X-Client-Tag"]
+    },
+    {
+      "key": "plain_payloadValues",
+      "kind": "value",
+      "value": ["[9]"]
+    },
+    {
+      "key": "secure_outerKeys",
+      "kind": "value",
+      "value": ["X-Client-Tag"]
+    },
+    {
+      "key": "secure_outerValues",
+      "kind": "value",
+      "value": ["9"]
+    },
+    {
+      "key": "secure_payloadKeys",
+      "kind": "value",
+      "value": ["X-Client-Tag"]
+    },
+    {
+      "key": "secure_payloadValues",
+      "kind": "value",
+      "value": ["[9]"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "816bc2a69e78841275027c13644aeca66cc73b20c5b20f5dba030e95458586f2"
+}
