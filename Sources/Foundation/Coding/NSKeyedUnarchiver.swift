@@ -23,10 +23,11 @@ open class NSKeyedUnarchiver: NSCoder {
     private var scope: DecodingScope
     private var decoded: [Int: Result<AnyObject?, any Error>] = [:]
     private var allowed: [AnyClass]?
-    // NotificationCenter C1/C3: the initial secure default can be changed before reading.
-    // Once explicitly enabled or used, secure coding stays on (NSCoding D28).
-    private var securitySetting: Bool?
-    private var secure: Bool { securitySetting ?? true }
+    // D28, S6 and Y10b. A fresh reader's secure default can be changed
+    // before secure coding is explicitly required or used for a read.
+    private enum Security { case initial, required, disabled }
+    private var security = Security.initial
+    private var secure: Bool { security != .disabled }
     private var finished = false
     private let empty = UnsafeMutablePointer<UInt8>.allocate(capacity: 1)
 
@@ -51,7 +52,7 @@ open class NSKeyedUnarchiver: NSCoder {
     @available(iOS, introduced: 2.0, deprecated: 12.0)
     public convenience init(forReadingWith data: Data) {
         try! self.init(forReadingFrom: data)
-        securitySetting = false
+        security = .disabled
         returningErrors = false
     }
 
@@ -67,8 +68,8 @@ open class NSKeyedUnarchiver: NSCoder {
     open override var requiresSecureCoding: Bool {
         get { secure }
         set {
-            precondition(securitySetting != true || newValue)
-            securitySetting = newValue
+            precondition(security != .required || newValue)
+            security = newValue ? .required : .disabled
         }
     }
 
@@ -106,7 +107,7 @@ open class NSKeyedUnarchiver: NSCoder {
 
     private func field(_ key: String) -> Any? {
         precondition(!finished)
-        securitySetting = secure
+        if security == .initial { security = .required }
         guard error == nil else {
             scope.interrupted = true
             return nil
@@ -456,7 +457,7 @@ extension NSKeyedUnarchiver {
     @available(iOS, introduced: 9.0, deprecated: 12.0)
     @nonobjc public class func unarchiveTopLevelObjectWithData(_ data: Data) throws -> Any? {
         guard let reader = try? NSKeyedUnarchiver(forReadingFrom: data) else { return nil }
-        reader.securitySetting = false
+        reader.security = .disabled
         defer { reader.finishDecoding() }
         return try reader.decodeTopLevelObject(forKey: NSKeyedArchiveRootObjectKey)
     }

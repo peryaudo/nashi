@@ -74,6 +74,10 @@ if let argument = CommandLine.arguments.dropFirst().first {
             _ = reader.decodeInteger(forKey: "answer")
         }
         reader.requiresSecureCoding = false
+    case "disable-required":
+        let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+        reader.requiresSecureCoding = true
+        reader.requiresSecureCoding = false
     case "read":
         let reader = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
         reader.finishDecoding()
@@ -141,6 +145,8 @@ struct Broken: Encodable {
 let pair = Pair(a: 8, b: "nine")
 try writer.encodeEncodable(pair, forKey: "pair")
 try writer.encodeEncodable(13, forKey: "int")
+try writer.encodeEncodable(true, forKey: "boolean")
+try writer.encodeEncodable(1.25, forKey: "real")
 do {
     try writer.encodeEncodable(Broken(), forKey: "absent")
     fatalError("expected encoding to throw")
@@ -161,6 +167,14 @@ configurable.requiresSecureCoding = false
 check(!configurable.requiresSecureCoding && configurable.decodeInteger(forKey: "answer") == 42)
 configurable.requiresSecureCoding = true
 check(configurable.requiresSecureCoding)
+// S6, Y10b. Configure the fresh reader before the first read.
+let configured = try read()
+check(configured.requiresSecureCoding)
+configured.requiresSecureCoding = false
+check(!configured.requiresSecureCoding)
+check(try configured.decodeTopLevelDecodable(Bool.self, forKey: "boolean") == true)
+check(try configured.decodeTopLevelDecodable(Double.self, forKey: "real") == 1.25)
+check(try configured.decodeTopLevelDecodable(Pair.self, forKey: "pair") == pair)
 let reader = try read()
 check(reader.requiresSecureCoding && reader.decodingFailurePolicy == .setErrorAndReturn)
 check(reader.decodeInteger(forKey: "min") == Int.min && reader.decodeInteger(forKey: "max") == Int.max)

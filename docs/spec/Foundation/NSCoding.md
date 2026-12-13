@@ -383,7 +383,8 @@ the probes themselves are the probe author's stage.
   raises; with it on, decoding a class that does not adopt `NSSecureCoding` raises (under the
   policy that raises) [KUm `requiressecurecoding`]. The simulator allows turning off the
   initial secure default before reading (Foundation/NotificationCenter `c1_archive_keyed`
-  and `c3_archive_no_object` both do so and decode successfully).
+  and `c3_archive_no_object` both do so and decode successfully). See “Where the goldens contradict the pages”
+  for Y10b.
 - D29. `finishDecoding()` ends the decoding; after it nothing more can be decoded [KUm]. The guide
   calls it before the unarchiver is released [G-Cr].
 - D30. `unarchivedObject(ofClass:from:)` and both `unarchivedObject(ofClasses:from:)` decode the
@@ -953,8 +954,7 @@ Each through `archivedData(withRootObject:requiringSecureCoding: true)` and
   cast with `as? AnyClass`, is `=== NSString.self`), each read logged in a static of the probe.
   Observed in `s3_allowed_classes_nested`, `s3_allowed_classes_top`. The outer set has one class and
   excludes NSString. The nested read has two classes including NSString.
-- S4. `decodeObject(of:forKey:)` on an unarchiver with `requiresSecureCoding` off (an unarchiver
-  from `init(forReadingFrom:)` on which it cannot be turned off: one from the deprecated
+- S4. `decodeObject(of:forKey:)` on an unarchiver with `requiresSecureCoding` off (the deprecated
   `init(forReadingWith:)`, whose default is read first): the class asked for does not match, and
   by D8 the object comes back unchecked (the object, or `nil`).
   Observed in `s4_unchecked_classes_form`, `s4_unchecked_type_form`. With security off the classes
@@ -1359,6 +1359,9 @@ and in Y18 also `init(coder:)` ([Cg]).
   reference under `s` or `n` in `$top`, and `$objects` equal to `["$null", 7]` or
   `["$null", -3]` respectively. In `y10b_calls_scalar` a recording `NSKeyedArchiver` subclass
   sees one call for 7, the keyed object encoder with an `NSNumber` under `s`.
+  In `y10b_encodable_scalar_roundtrip` none of the three encodes throws. After
+  setting `requiresSecureCoding` to false on a fresh reader, the probe reads
+  `true`, `1.5` and a pair equal to the original with `decodeTopLevelDecodable`.
 - Y11. `systemVersion` is 2000 on a fresh reader from `init(forReadingFrom:)`
   (`y11_fresh_reader`) and on one from `init(forReadingWith:)` (`y11_deprecated_reader`).
   It stays 2000 after `decodeObject(of: NSString.self, forKey: NSKeyedArchiveRootObjectKey)`
@@ -1727,6 +1730,10 @@ the documented answer as the expected one (S1, S2, F3, F5, F7, P10, R3, R11) are
 - D11, F5: `error` is not the first error met. Two `failWithError(_:)` calls in one
   `init(coder:)` (codes 42 and 43) leave `error` with code 43, the second, and a later
   `decodeInteger(forKey:)` of a key holding 5 answers 0 (`f5_fail_twice`).
+- D28, S6, Y10b. `s6_secure_defaults` records that `init(forReadingFrom:)` starts
+  with secure coding on. In `y10b_encodable_scalar_roundtrip` assigning false
+  immediately after this initializer returns normally. The probe records the
+  decoded values but does not read the flag back.
 - D30, F3: `unarchiveTopLevelObjectWithData(_:)` does not throw for data that is not an archive:
   for the empty input and for the ASCII bytes `"hello"` it returns `nil` without a throw
   (`f3_empty`, `f3_ascii`).
@@ -1773,11 +1780,14 @@ These cases lack direct observations. The inputs that would settle them are name
   probe may not use absolute paths (`nashi-probe-author.md` R20). They would be settled by a probe
   that writes to and reads from a file in a temporary directory, recording only the results, and by
   `unarchiveObject(withFile:)` of a path where no file is (`nil` by D27).
-- Y2. The documented exceptions (D15, D25, D27, D28): `unarchiveObject(with:)` and
-  `init(forReadingWith:)` with data that is not an archive, `requiresSecureCoding` set to
-  `false` after explicitly setting `true` or after the first secure field lookup on an
-  unarchiver (D28, distinct from changing the initial default), a secure archiver asked with
-  `encode(_:forKey:)` to encode an object of a class that does not adopt `NSSecureCoding`, a
+- Y2, D28. Read back the flag after the assignment in Y10b and decode an object
+  without secure coding support. Repeat the assignment after explicitly setting
+  the flag to true and separately after reading a field with the secure default.
+  Nashi lets the caller disable the initial default and applies D28 after
+  an explicit requirement or the first secure field lookup.
+- Y2. The documented exceptions (D15, D25, D27): `unarchiveObject(with:)` and
+  `init(forReadingWith:)` with data that is not an archive, a secure archiver asked
+  to encode an object of a class that does not adopt `NSSecureCoding` with `encode(_:forKey:)`, a
   range or coercion failure and `failWithError(_:)` under the policy `raiseException`. Each would
   end the process; the pages say what happens. The same failures under `setErrorAndReturn` are
   items (P7, P8, F4 to F6).
@@ -1899,12 +1909,15 @@ These cases lack direct observations. The inputs that would settle them are name
   For `NS.count`, Nashi reads nonnegative Int64 sizes one record at a time.
   Test a size of 2³² with a zero first multiplicity to distinguish a size
   error from an error on the first record.
-  For `NS.count0`, try bounded reads on either side of 2³¹ and 2³² and just
-  below the rejected values, recording only the error and `count(for:)`
-  without enumerating the result. The existing UInt32 restriction on an
-  individual keyed multiplicity remains unverified. A larger combined
-  count written back as one field will still fail that check on reread.
-  The `I` in Y18(d) applies only to unkeyed writes.
+  For `NS.count0`, the keyed coder uses Int64 (Y18). The `I` in Y18(d)
+  applies only to unkeyed writes. Neither observation establishes a limit
+  on an individual field in a keyed archive. Nashi still checks that field
+  against UInt32, so a larger duplicate total fails on reread as one field.
+  To locate the boundary, try bounded single-member XML reads at 2³¹ − 1,
+  2³¹, 2³² − 1, 2³² and just below the two high rejections. Record only the
+  error and `count(for:)`, without enumerating. A largest successful count
+  and an adjacent rejected count would distinguish a limit from an
+  unsupported assumption about the field width.
   For duplicate references Nashi adds counts with native overflow checking.
   Try 2 and 3, then two counts whose sum crosses 2³². Record the resulting
   multiplicity or error and compare with the same sum in one field.
@@ -1958,9 +1971,8 @@ choice, the answer below is Nashi's.
 - Y10: `y10_custom_unit_roundtrip` records symbol, equality with `meters` and the
   converter result for a hand-made unit and for `meters`. Nashi: the symbol and
   converter survive; a custom dimension is archived with specifier -1.
-- Y10b: `y10b_encodable_scalar_roundtrip` records Bool, Double and a Codable struct
-  through `encodeEncodable` and `decodeTopLevelDecodable`. Nashi: numbers are boxed,
-  compound values use property-list data.
+- Y10b. `y10b_encodable_scalar_roundtrip` confirms the values above. It does
+  not inspect the archive representation.
 - Y15 (error): `y15_error_empty_user_info` records absent, empty and one-entry user info
   after a round trip (Nashi writes a null reference for the first two);
   `y15_error_subclass_renamed_secure` records a renamed subclass read securely

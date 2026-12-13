@@ -302,6 +302,10 @@ expectError(4866) { try archive(NSError(domain: "bad", code: 1, userInfo: ["note
 
 let writer = NSKeyedArchiver(requiringSecureCoding: false)
 writer.encode(note, forKey: "event")
+let configured = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
+configured.requiresSecureCoding = false
+let decodedEvent = configured.decodeObject(of: NSNotification.self, forKey: "event")
+check(decodedEvent?.name.rawValue == "event" && configured.error == nil)
 let legacy = try NSKeyedUnarchiver(forReadingFrom: writer.encodedData)
 check(legacy.decodeObject(of: NSNotification.self, forKey: "event") == nil && (legacy.error as NSError?)?.code == 4864)
 protocol Legacy {

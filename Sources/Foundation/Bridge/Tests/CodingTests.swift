@@ -8,15 +8,15 @@ private let codingPrograms = repository.appendingPathComponent("Sources/Foundati
 
 final class CodingTests: XCTestCase {
     func testPrimitivesSequentialCodingAndFailures() throws {
-        try expectChecks(71, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
+        try expectChecks(76, of: try FrameworkBuild.made().program("Coders", in: codingPrograms))
     }
 
     func testObjectGraphsClassChecksAndCodingMembers() throws {
-        try expectChecks(98, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
+        try expectChecks(99, of: try FrameworkBuild.made().program("Archives", in: codingPrograms))
     }
 
     func testSecureCodingMembersInBinaryAndXML() throws {
-        try expectChecks(141, of: try FrameworkBuild.made().program("CodingMembers", in: codingPrograms))
+        try expectChecks(143, of: try FrameworkBuild.made().program("CodingMembers", in: codingPrograms))
     }
 
     func testKeyedValueMethodsRejectPointers() throws {
@@ -34,7 +34,7 @@ final class CodingTests: XCTestCase {
     func testInvalidOperationsEndTheProcess() throws {
         let program = try FrameworkBuild.made().program("Coders", in: codingPrograms)
         for argument in ["empty-reader", "format", "finish", "array", "fail", "conditional", "read",
-                         "disable-after-enable", "disable-after-read"] {
+                         "disable-after-enable", "disable-after-read", "disable-required"] {
             let ended = try execute([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument) returned \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
