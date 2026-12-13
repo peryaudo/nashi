@@ -458,7 +458,7 @@ subclasses return a value and are recorded: `equal_plain_unit_class`,
 
 ## Probes
 
-291 probes: 236 public and 55 holdout (18.9%). Every member and operator of `Measurement` has
+301 probes: 244 public and 57 holdout (18.9%). Every member and operator of `Measurement` has
 one compile probe (`compile_*`, PROMPT.md §7.5 item 2; `api-docs` names it under
 `compileProbe`) and at least three behavior probes (normal, boundary, interaction). The nine
 class entries (`Unit`, `Dimension`, the unit classes, the converters, `NSMeasurement`) and the
@@ -724,6 +724,17 @@ several symbols). Doubles are recorded as the hex of `bitPattern` wherever the l
   `ofClasses: [Unit.self]`: throws, nil or reads, and the class read
   (`unit_secure_subclass_read`); a secure archive of `Unit` inside an `NSArray` read with
   `[NSArray.self, Unit.self]` (`unit_secure_in_array`).
+- U3 The runtime class of each predefined unit after a secure round trip: whether `type(of:)` of
+  the original and of the unit read is the declared unit class, and whether the two are the same
+  (`units_coder_class_length`, `units_coder_class_mass`, `units_coder_class_duration`,
+  `units_coder_class_temperature`).
+- U5 Secure archives of unit subclasses under an explicit archive name, given by
+  `setClassName(_:for:)` on the archiver and `setClass(_:forClassName:)` on the unarchiver (an
+  `@objc` name does not build on Linux). Errors of writing and reading, the symbol and the class
+  read: a `Unit` subclass with the subclass allowed (`unit_secure_named_subclass_read`) and with
+  only `Unit` allowed (`unit_secure_named_subclass_superclass`); a `UnitLength` subclass with
+  the subclass allowed (`unit_secure_named_dimension_read`) and with only `UnitLength` allowed
+  (`unit_secure_named_dimension_superclass`), `UnitConverterLinear` allowed in both.
 - U6 `Sendable`: a unit created on the main thread and read in a `Task.detached` gives the same
   symbol and `===` (`unit_sendable_task`); the same for a converter
   (`unitconverterlinear_sendable_task`); and for a predefined unit read first inside two
@@ -832,10 +843,6 @@ For each class three probes, with every unit of the class in one probe; doubles 
 
 ### Not probed (unit members)
 
-- The runtime class before and after archiving each of the other predefined units. Compare
-  `type(of:)` on each original and its decoded counterpart, as for Fahrenheit.
-- Secure archives of unit subclasses with a stable Objective-C name or a class-name override.
-  Archive and read each with the subclass and then with only its superclass in the allowlist.
 - Equality and hashes for distinct `NSMeasurement` objects containing signed zeros, NaNs
   and infinities. Compare each pair with the same unit and equal plain units.
 - A re-archive after reading a dimension whose specifier is missing or contains an unknown
