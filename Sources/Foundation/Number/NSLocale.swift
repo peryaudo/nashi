@@ -51,4 +51,15 @@ open class NSLocale: NSObject, NSSecureCoding {
 }
 
 // The value's reference keeps the underlying locale, including its updating behavior.
-internal final class SwiftLocaleReference: NSLocale {}
+internal final class SwiftLocaleReference: NSLocale {
+    // The coding classes selected by swift-foundation's Locale_ObjC.swift.
+    internal var classForKeyedArchiver: AnyClass {
+        if locale == .autoupdatingCurrent {
+            return AutoLocaleArchive.self
+        }
+        return NSLocale.self
+    }
+}
+
+@objc(NSAutoLocale)
+internal final class AutoLocaleArchive: NSLocale {}
